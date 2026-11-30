@@ -1,0 +1,7 @@
+/* Ring bind spell state dispatcher. */
+#include "common.h"
+#include "ring/ring_act.h"
+
+void ring_act_bind_update(RingActSpell *spell) {
+    D_0034C2F0[spell->state](spell);
+}

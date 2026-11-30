@@ -1,0 +1,156 @@
+/* libkernl.a(glue.o): POSIX stubs, sbrk, and glue .data (0x001D0660..0x001D08E0). */
+#include <eeregs.h>
+#include <eekernel.h>
+#include <errno.h>
+#include <signal.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <libkernl_internal.h>
+
+extern char _end[];
+
+static int tty_opened = 0;
+static char *heap_ptr = _end;
+
+int write(int fd, const void *buf, int size)
+{
+    if (fd - 1 < 2U) {
+        if (tty_opened == 0) {
+            if (sceTtyInit() == 0) {
+                return -1;
+            }
+            tty_opened = 1;
+        }
+        return sceTtyWrite(buf, size);
+    }
+    return -1;
+}
+
+int read(int fd, void *buf, int size)
+{
+    if (fd == 0) {
+        if (tty_opened == 0) {
+            if (sceTtyInit() == 0) {
+                return -1;
+            }
+            tty_opened = 1;
+        }
+        return sceTtyRead(buf, size);
+    }
+    return -1;
+}
+
+int open(void)
+{
+    *(int *)__errno() = 5;
+    return -1;
+}
+
+int close(int fd)
+{
+    return -1;
+}
+
+int ioctl(void)
+{
+    return -1;
+}
+
+long lseek(int fd, long offset, int whence)
+{
+    return -1;
+}
+
+__asm__(".section .text\n"
+        "    .set noat\n"
+        "    .set noreorder\n"
+        ".global sbrk\n"
+        ".type sbrk, @function\n"
+        "    .align 3\n"
+        "sbrk:\n"
+        "    addiu $29, $29, -0x40\n"
+        "    sd $31, 0x30($29)\n"
+        "    sd $18, 0x20($29)\n"
+        "    sd $17, 0x10($29)\n"
+        "    sd $16, 0x0($29)\n"
+        "    mfc0 $16, $12\n"
+        "    lui $2, (0x10000 >> 16)\n"
+        "    and $16, $16, $2\n"
+        "    beqz $16, 1f\n"
+        "    lui $18, %hi(heap_ptr)\n"
+        "    lui $3, (0x10000 >> 16)\n"
+        "    nop\n"
+        "3:\n"
+        "    di\n"
+        "    sync.p\n"
+        "    mfc0 $2, $12\n"
+        "    and $2, $2, $3\n"
+        "    nop\n"
+        "    bnez $2, 3b\n"
+        "    nop\n"
+        "1:\n"
+        "    lw $2, %lo(heap_ptr)($18)\n"
+        "    jal EndOfHeap\n"
+        "    addu $17, $2, $4\n"
+        "    sltu $2, $2, $17\n"
+        "    beql $2, $0, 2f\n"
+        "    lw $2, %lo(heap_ptr)($18)\n"
+        "    jal __errno\n"
+        "    nop\n"
+        "    addiu $3, $0, 0xC\n"
+        "    sw $3, 0x0($2)\n"
+        "    ei\n"
+        "    lui $2, (0xFFFFFFFF >> 16)\n"
+        "    b 4f\n"
+        "    ori $2, $2, (0xFFFFFFFF & 0xFFFF)\n"
+        "2:\n"
+        "    beqz $16, 4f\n"
+        "    sw $17, %lo(heap_ptr)($18)\n"
+        "    ei\n"
+        "4:\n"
+        "    ld $31, 0x30($29)\n"
+        "    ld $18, 0x20($29)\n"
+        "    ld $17, 0x10($29)\n"
+        "    ld $16, 0x0($29)\n"
+        "    jr $31\n"
+        "    addiu $29, $29, 0x40\n"
+        ".size sbrk, . - sbrk\n"
+        "    .set reorder\n"
+        "    .set at\n");
+
+int isatty(int fd)
+{
+    return 1;
+}
+
+int fstat(int fd, struct stat *st)
+{
+    st->st_blksize = 0;
+    st->st_mode = S_IFCHR;
+    return 0;
+}
+
+int getpid(void)
+{
+    return 1;
+}
+
+int kill(int pid, int sig)
+{
+    if (pid == 1) {
+        Exit(sig);
+    }
+    return 0;
+}
+
+int stat(void)
+{
+    *(int *)__errno() = 5;
+    return -1;
+}
+
+int unlink(void)
+{
+    *(int *)__errno() = 5;
+    return -1;
+}

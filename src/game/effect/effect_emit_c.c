@@ -1,0 +1,12 @@
+/* Orb slot effect update (0x0015F880 - 0x0015F953). */
+#include "common.h"
+#include "effect/effect_emit_c.h"
+
+void effect_emit_c_orb_slot_update(EffectEmitCEffect *effect) {
+    u32 phase;
+
+    D_00330938[effect->duration](effect);
+    Vector_Copy(effect->pos, D_00210BB0[effect->hold_len].pos);
+    phase = (game_frame_counter + (effect->hold_len * 0x14)) % 120U;
+    effect->rot[2] = (((f32)phase / 120.0f) * D_00359EA4) + D_00359EA8;
+}
