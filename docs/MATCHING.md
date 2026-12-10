@@ -383,6 +383,36 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `while (p->active != 0)` with the counter test inside is 81 of 87 off, and the same loop
   with the spawn inside `if (i < 0x200) { ... } return NULL;` is further off than the early
   return. The three stores of kind, index and model then go in the order active, type, model.
+- **A float constant that retail keeps in the unit's `.lit4` is a literal, not a named
+  extern.** `SkySpell_Init` (`sky_spell_init.c`) pitches the spell down by -PI/2; with the value
+  read from a declared `f32 D_0035A9C0`, reorg filled the `beqz` delay slot with that load and
+  the timer constant moved (2 of 47 differ); written `-PI / 2` it matches. `unit.py funcs` lists
+  the `.lit4` pieces a function owns.
+- **A store-order search settles most spawn-parameter blocks; the source order is often the
+  reverse of retail's.** `BurstSpell_Update` (`burst_spell.c`) stores life, fade, ctrl and the
+  three scale components; one order of 720 matches (`life; fade; ctrl; scale[2]; scale[1];
+  scale[0];` against retail's life, ctrl, scale[0], fade, scale[2], scale[1]). The same held for
+  `HealOrbSpell_Sparkle`, `TargetBoltSpell_Fly`, `TargetSpell_SpawnBolts` and
+  `BurstSpell_SpawnSprites`.
+- **One byte of `ParticleParams.ctrl` goes through `PARTICLE_CTRL_BYTE` (`particle.h`).** The
+  spawners that set a flag in byte 2 (`lbu 2($n)` / `ori` / `sb 2($n)` with `$n` = params +
+  0x1C) match with `PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 0x10;`, a member of a
+  byte record reached through `&params.ctrl`; a plain `u8 *` cast folds the offset to 0x1E,
+  and a `volatile` view keeps the base but schedules the read-modify-write in place
+  (`SkySpell_Fall`, 7 of 119 differ). `player_w40_d_emit_beam_hit` clears byte 3 the same way.
+- **`(void)&local;` silences clang's sometimes-uninitialized warning without changing the code.**
+  `BurstSpell_Update` leaves its alpha unset when the timer is past 32, as retail does; the
+  one-field struct wrapper (`struct { f32 value; } alpha;`) moved it through `mfc1`/`mtc1`
+  (69 of 120 differ), taking its address in a void expression compiles to nothing.
+- **A counting-up `for` whose counter the body never reads is reversed by gcc.**
+  `BurstSpell_SpawnSprites` and `HealSpell_SpawnSprites` run `for (i = 0; i < 16; i++)` as a
+  down-counter with `bgez`; the reversed counter is allocated after the hoisted `% 640`
+  divisor, which a hand-written `do { } while (--i >= 0)` does not reproduce (10 differ).
+- **A void wrapper retail called as an int function moves a later temporary off `$2`.**
+  `SkySpell_Dissipate` (`sky_spell.c`) tests `spell->timer & 3` in `$3` after
+  `menu_spell_clear_extra(spell)`; with the void prototype gcc picks `$2` (3 of 174 differ).
+  The call is written `CALL_UNPROTOTYPED(s32, menu_spell_clear_extra, (Spell *))(spell)`; the
+  wrapper stays void (it also matches as `s32` with no `return`, which lint refuses).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
