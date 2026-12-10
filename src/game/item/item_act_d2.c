@@ -1,6 +1,5 @@
 /* Ring menu close animation step. */
 #include "common.h"
-#include "item/item_act_d.h"
 #include "game/item.h"
 #include "game/ring.h"
 #include "game/ui.h"

@@ -20,7 +20,5 @@ typedef struct {
 
 extern u8 common_archive_buf[];
 extern u8 *common_archive_ptr;
-extern u8 *item_info_table;
 extern u8 *D_0035B8D4;
-extern u8 *magic_info_table;
 #endif

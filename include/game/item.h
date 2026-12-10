@@ -38,7 +38,57 @@ typedef struct {
 } IconImage;
 
 extern IconImage icon_images[];
-extern u8 *magic_info_table;
+
+/* One item of item_info_table (common archive entry 6, 0x80 bytes per item id): its name and
+   description. */
+typedef struct {
+    u8 pad_00[4];
+    char name[0x14];
+    char desc[0x68];
+} ItemInfo;
+
+/* One magic spell of magic_info_table (common archive entry 7, 0x80 bytes per magic id): two
+   leading bytes (unk_00 is also the spell's palette index), its name and description. */
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u8 pad_02[2];
+    char name[0x18];
+    char desc[0x64];
+} MagicInfo;
+
+extern ItemInfo *item_info_table;
+extern MagicInfo *magic_info_table;
+
+/* The item menu's icon texture state (item_tex_state): the texture buffers, the eight ring slot
+   ids and the slot icon upload. */
+typedef struct {
+    s32 state;
+    s16 unk_04;
+    s16 slot_state;
+    s32 unk_08;
+    u8 *magic_tex_buf;
+    s16 slots[8];
+    s32 timer;
+    u8 *icon_tex_buf;
+    s32 unk_28;
+    s32 slot_idx;
+    s32 upload_active;
+    s32 unk_34;
+    u8 pad_38[0x7C8];
+} ItemTexState;
+
+extern ItemTexState *item_tex_state;
+
+/* One of the six item menu slot records D_01ADE978 points at. */
+typedef struct {
+    u8 pad_00[0x30];
+    s32 unk_30;
+    u8 active;
+    u8 pad_35[0x4B];
+} ItemMenuSlot;
+
+extern ItemMenuSlot *D_01ADE978[6];
 
 /* An item dropped by a killed enemy: its model (a copy of the stage item model with the same
    id), frames alive, slot number + 1 while in use (0: free) and kind (1: falls to the floor,
@@ -89,7 +139,7 @@ void item_act_h_reset_font_state(void);
 void item_act_h_upload_glyph_tex(void *glyph_data, void *clut_data, s32 flags);
 void item_act_h_upload_small_glyph(s32 glyph_idx, s32 load_clut);
 void IconImage_Upload(s32 icon_id, s32 mode);
-void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
+void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, const char *text, s32 color);
 void item_act_h_draw_text_fmt_d(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 void menu_spell_noop_a(void);
 s32 menu_spell_return_zero(void);

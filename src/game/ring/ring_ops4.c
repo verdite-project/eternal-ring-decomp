@@ -1,6 +1,7 @@
 /* Owned magic menu list builder. */
 #include "ring/ring_ops.h"
 #include "game/ring.h"
+#include "game/item.h"
 
 void ring_build_magic_list(void) {
     s32 i;
@@ -21,7 +22,7 @@ void ring_build_magic_list(void) {
         if (magic_levels[i] != 0) {
             ring_menu_list_entries[entry_count].slot_id = i;
             ring_menu_list_entries[entry_count].quantity = (u8)magic_levels[i];
-            ring_menu_list_entries[entry_count].category = *(u8 *)(magic_info_table + i * 0x80);
+            ring_menu_list_entries[entry_count].category = magic_info_table[i].unk_00;
             entry_count += 1;
         }
     }

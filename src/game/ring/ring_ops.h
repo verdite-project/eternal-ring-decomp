@@ -40,6 +40,4 @@ extern const s8 D_0035C1D8[];
 extern const s8 D_0035C1E0[];
 extern const s8 D_0035C1E8[];
 extern u8 *stage_asset_buf_a;
-extern u8 *item_info_table;
-extern u8 *magic_info_table;
 #endif

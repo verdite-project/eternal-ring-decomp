@@ -48,6 +48,6 @@ void Boot_LoadCommonArchive(u8 *archive_buf) {
     spell_def_table = archive_buf + entries[3]->offset;
     spell_entry_table = (RingDef *)(archive_buf + entries[4]->offset);
     ring_info_table = (RingInfo *)(archive_buf + entries[5]->offset);
-    item_info_table = archive_buf + entries[6]->offset;
-    magic_info_table = archive_buf + entries[7]->offset;
+    item_info_table = (ItemInfo *)(archive_buf + entries[6]->offset);
+    magic_info_table = (MagicInfo *)(archive_buf + entries[7]->offset);
 }

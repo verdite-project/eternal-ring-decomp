@@ -2,6 +2,7 @@
 #include "ring/ring_ops.h"
 #include "sdk/string.h"
 #include "game/ring.h"
+#include "game/item.h"
 
 void ring_build_shop_list(s32 shop_idx) {
     s32 i;
@@ -15,8 +16,7 @@ void ring_build_shop_list(s32 shop_idx) {
         if (slot->active != 0) {
             if (slot->kind == 0) {
                 item_id = slot->item_id;
-                strcpy((void *)ring_menu_buffer->names[entry_count],
-                        (const void *)(item_info_table + item_id * 0x80 + 4));
+                strcpy((void *)ring_menu_buffer->names[entry_count], item_info_table[item_id].name);
                 ring_menu_buffer->icon_ids[entry_count] = *((u8 *)item_icon_flags + item_id);
                 ring_menu_buffer->flags[entry_count] = 0;
                 ring_menu_buffer->item_kinds[entry_count] = slot->count;
@@ -64,11 +64,10 @@ void ring_build_magic_menu_entries(void) {
     magic_levels = magic_level_table;
     for (i = 0; i < 0x40; i++) {
         if (magic_levels[i] != 0) {
-            strcpy((void *)ring_menu_buffer->names[entry_count],
-                    (const void *)(magic_info_table + i * 0x80 + 4));
+            strcpy((void *)ring_menu_buffer->names[entry_count], magic_info_table[i].name);
             ring_menu_buffer->icon_ids[entry_count] = magic_levels[i];
-            ring_menu_buffer->item_kinds[entry_count] = magic_info_table[i * 0x80 + 1];
-            ring_menu_buffer->magic_ids[entry_count] = magic_info_table[i * 0x80];
+            ring_menu_buffer->item_kinds[entry_count] = magic_info_table[i].unk_01;
+            ring_menu_buffer->magic_ids[entry_count] = magic_info_table[i].unk_00;
             ring_menu_buffer->flags[entry_count] = 0;
             ring_menu_buffer->slot_indices[entry_count] = i;
             entry_count += 1;

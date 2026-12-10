@@ -6,6 +6,8 @@
 #include "game/ui.h"
 #include "game/core.h"
 #include "sdk/stdio.h"
+#include "game/effect.h"
+#include "game/ring.h"
 
 void StatusPanel_DrawStatBadge(s32 stat, s32 pos_x, s32 pos_y) {
     s32 pos[2][4];
@@ -270,3 +272,251 @@ void UiOption_DrawChoice(s32 lower_half, s32 pos_x, s32 pos_y, s32 alpha) {
 }
 
 INCLUDE_ASM(func_0016AFB8);
+
+void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha) {
+    s32 coords[2][4];
+    s32 color[4];
+    f32 tex_uv[4];
+    s32 row;
+    f32 u_base;
+    f32 v_base;
+
+    row = elem_idx / 4;
+    v_base = (f32)row * 0.25f;
+    u_base = (f32)(elem_idx - (row * 4)) * 0.25f;
+    coords[0][3] = 0;
+    coords[0][2] = 0;
+    coords[1][3] = 0;
+    coords[1][2] = 0;
+    func_00110748(0, 1, 0, 1, 0, 1);
+    color[3] = alpha;
+    color[2] = shade + 0x10;
+    color[1] = color[2];
+    color[0] = color[2];
+    func_00166410(0x29, 0, 0);
+    tex_uv[2] = u_base + 0.1874f;
+    tex_uv[3] = v_base + 0.1874f;
+    coords[0][0] = (pos_x + GS_SCREEN_ORIGIN_X) * 16;
+    coords[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y) * 16;
+    coords[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 24) * 16;
+    coords[1][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 12) * 16;
+    tex_uv[0] = u_base;
+    tex_uv[1] = v_base;
+    func_00178700(color, coords, 0x40078805DD312640ULL, tex_uv, 0x302B4000, 1);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+}
+
+void effect_emit_a_noop(void) {
+    s32 unused[16]; /* never read; gives retail's frame size */
+
+    (void)unused;
+}
+
+void ListMenu_Open(s32 menu_id, s32 selected) {
+    s32 i;
+    s32 flag; /* the 1 is loaded before the loop counter only through a local */
+
+    effect_config_menus[menu_id].timer = 0;
+    effect_config_menus[menu_id].state = 1;
+    effect_config_menus[menu_id].selected = selected;
+    flag = 1;
+    for (i = 7; i >= 0; i--) {
+        effect_config_menus[menu_id].sfx_ids[i] = flag;
+    }
+
+    for (i = 0; i < 8; i++) {
+        effect_config_menus[menu_id].cur_x[i] = effect_config_menus[menu_id].start_x;
+        effect_config_menus[menu_id].cur_y[i] = effect_config_menus[menu_id].start_y;
+    }
+
+    item_act_a_set_cursor_target(effect_config_menus[menu_id].pos_x - 16,
+            effect_config_menus[menu_id].pos_y + effect_config_menus[menu_id].selected * 16,
+            effect_config_menus[menu_id].open_frames);
+}
+
+void effect_emit_a_close_menu(s32 menu_id) {
+    effect_config_menus[menu_id].timer = 0;
+    effect_config_menus[menu_id].state = 0;
+}
+
+INCLUDE_ASM(func_0016B6F0);
+INCLUDE_ASM(func_0016BC38);
+
+void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y) {
+    s32 coords[2][4];
+    s32 rgba[4];
+    f32 tex_uv[4];
+    s32 desc_id;
+
+    func_00167B20(pos_x, pos_y, 264, 8, 0x80);
+    if (item_id == 0) {
+        return;
+    }
+
+    coords[0][3] = 0;
+    coords[0][2] = 0;
+    coords[1][3] = 0;
+    coords[1][2] = 0;
+    if (category == 0) {
+        desc_id = item_id + 0x44C;
+    }
+
+    if (category == 1) {
+        desc_id = item_id + 0x64;
+    }
+
+    if (category == 2) {
+        desc_id = item_id + 0x3E8;
+    }
+
+    if (category == 3) {
+        desc_id = item_id + 0x384;
+    }
+
+    if (category == 1 && item_id == 0x7F) {
+        desc_id = 0x64;
+    }
+
+    if (item_act_g_poll_cd_read() == desc_id) {
+        func_00110748(0, 1, 0, 1, 0, 1);
+        coords[0][3] = 0;
+        coords[0][2] = 0;
+        coords[1][3] = 0;
+        coords[1][2] = 0;
+        rgba[2] = 0x80;
+        rgba[1] = 0x80;
+        rgba[0] = 0x80;
+        rgba[3] = 0x80;
+        ring_upload_64x64_texture(0, ring_menu_buffer->desc_buf);
+        tex_uv[0] = 0.001f;
+        tex_uv[1] = 0.001f;
+        tex_uv[2] = 0.999f;
+        tex_uv[3] = 0.999f;
+        coords[0][0] = (pos_x + GS_SCREEN_ORIGIN_X + 8) * 16;
+        coords[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 4) * 16;
+        coords[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 72) * 16;
+        coords[1][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 36) * 16;
+        func_00178700(rgba, coords, 0x4007880598006640ULL, tex_uv, 0x302B4000, 1);
+        while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+        }
+    }
+
+    switch (category) {
+    case 0:
+        item_act_h_draw_text_fmt_c(pos_x + 80, pos_y + 6, item_info_table[item_id].name, 0x774);
+        item_act_h_draw_text_fmt_c(pos_x + 80, pos_y + 18, item_info_table[item_id].desc, 0x555);
+        break;
+    case 1:
+        item_act_h_draw_text_fmt_c(pos_x + 80, pos_y + 6, spell_entry_table[item_id].name, 0x774);
+        item_act_h_draw_text_fmt_c(pos_x + 80, pos_y + 18, spell_entry_table[item_id].desc, 0x555);
+        break;
+    case 2:
+        item_act_h_draw_text_fmt_c(pos_x + 80, pos_y + 6, magic_info_table[item_id].name, 0x774);
+        item_act_h_draw_text_fmt_c(pos_x + 80, pos_y + 18, magic_info_table[item_id].desc, 0x555);
+        break;
+    case 3:
+        item_act_h_draw_text_fmt_c(pos_x + 80, pos_y + 6, ring_info_table[item_id].name, 0x774);
+        item_act_h_draw_text_fmt_c(pos_x + 80, pos_y + 18, ring_info_table[item_id].desc, 0x555);
+        break;
+    }
+}
+
+INCLUDE_ASM(func_0016C2D8);
+INCLUDE_ASM(func_0016C760);
+INCLUDE_ASM(func_0016C9A0);
+INCLUDE_ASM(func_0016C9F0);
+
+void item_act_c_reset_list_menu(RingMenuList *list) {
+    s32 cursor_off;
+
+    list->state = 0;
+    list->step = 0;
+    list->scroll = 0;
+    list->result = 0;
+    cursor_off = list->selected * 14 + 8;
+    item_act_a_set_cursor_target(list->pos_x - 16, list->pos_y + cursor_off, 8);
+    if (list->item_count == 0) {
+        item_act_a_set_cursor_target(-96, list->pos_y + cursor_off, 8);
+    }
+}
+
+INCLUDE_ASM(func_0016CAC0);
+INCLUDE_ASM(func_0016D7A8);
+INCLUDE_ASM(func_0016DA60);
+INCLUDE_ASM(func_0016DFF8);
+INCLUDE_ASM(func_0016E180);
+
+void item_act_c_upload_slot_icon(void) {
+    item_tex_state->upload_active = 1;
+    ring_upload_64x64_texture(
+            0x2740, item_tex_state->icon_tex_buf + (item_tex_state->slot_idx << 14));
+}
+
+void item_act_c_clear_ring_slots(void) {
+    s16 *slot_ptr;
+    s32 i;
+
+    item_tex_state->slot_state = 0;
+    slot_ptr = &item_tex_state->slots[7];
+    for (i = 7; i >= 0; i--) {
+        *slot_ptr-- = 0;
+    }
+}
+
+void item_act_d_reset_menu_slots(void) {
+    ItemMenuSlot **slot_ptr;
+    ItemMenuSlot *slot;
+    s32 i;
+
+    item_tex_state->unk_04 = 0;
+    item_tex_state->timer = 0;
+    slot_ptr = D_01ADE978;
+    for (i = 5; i >= 0; i--) {
+        slot = *slot_ptr++;
+        slot->unk_30 = 0;
+        slot->active = 0;
+    }
+}
+
+/* retail calls it without a prototype, with three or four arguments */
+extern void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, const char *text, ...);
+
+void item_act_d_draw_page_tabs(s32 page, s32 show_all) {
+    switch (page) {
+    case 0:
+        effect_emit_a_draw_element_icon(1, 272, 198, 0x80, 0x80);
+        effect_emit_a_draw_element_icon(0, 372, 198, 0x80, 0x80);
+        item_act_h_draw_text_fmt_b(144, 188, "Choose a ring.");
+        item_act_h_draw_text_fmt_b(304, 201, "_777OK");
+        item_act_h_draw_text_fmt_b(404, 201, "_777Cancel", 0x668);
+        break;
+    case 1:
+        effect_emit_a_draw_element_icon(1, 152, 198, 0x80, 0x80);
+        effect_emit_a_draw_element_icon(2, 232, 198, 0x80, 0x80);
+        effect_emit_a_draw_element_icon(3, 312, 198, 0x80, (show_all == 0) ? 0x30 : 0x80);
+        effect_emit_a_draw_element_icon(0, 408, 198, 0x80, 0x80);
+        item_act_h_draw_text_fmt_b(144, 188, "Choose a location.");
+        item_act_h_draw_text_fmt_b(184, 201, "_777OK");
+        item_act_h_draw_text_fmt_b(264, 201, "_777Reset");
+        item_act_h_draw_text_fmt_b(344, 201, (show_all == 0) ? "_233Combine" : "_777Combine");
+        item_act_h_draw_text_fmt_b(440, 201, "_777Cancel");
+        break;
+    case 2:
+        effect_emit_a_draw_element_icon(1, 272, 198, 0x80, 0x80);
+        effect_emit_a_draw_element_icon(0, 372, 198, 0x80, 0x80);
+        item_act_h_draw_text_fmt_b(144, 188, "Choose a Gem to combine.");
+        item_act_h_draw_text_fmt_b(304, 201, "_777OK");
+        item_act_h_draw_text_fmt_b(404, 201, "_777Cancel", 0x668);
+        break;
+    }
+}
+
+INCLUDE_ASM(func_0016E638);
+INCLUDE_ASM(func_0016E7C8);
+INCLUDE_ASM(func_0016E910);
+INCLUDE_ASM(func_0016EBF8);
+INCLUDE_ASM(func_0016FB60);
+INCLUDE_ASM(func_0016FD70);
+INCLUDE_ASM(func_00170AC0);
+INCLUDE_ASM(func_00170D18);

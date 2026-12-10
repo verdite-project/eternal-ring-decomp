@@ -12,10 +12,29 @@ typedef struct {
     u8 pad_03;
 } RingMenuListEntry;
 
-/* The ring/item menu work buffer (ring_menu_buffer): list entries, names, per-entry ids and
-   flags, then the description text. */
+/* The scrolling list window of the ring/item menu (the head of ring_menu_buffer): its step and
+   state, position and size, rows per page, entry count, selection and scroll. */
 typedef struct {
-    u8 pad_00[0x20];
+    u32 flags;
+    s16 step;
+    s16 state;
+    s16 pos_x;
+    s16 pos_y;
+    s16 width;
+    s16 height;
+    s16 page_rows;
+    s16 item_count;
+    s16 selected;
+    s16 prev_selected;
+    s16 scroll;
+    s16 icon_id;
+    s32 result;
+} RingMenuList;
+
+/* The ring/item menu work buffer (ring_menu_buffer): the list window, list entries, names,
+   per-entry ids and flags, then the description text. */
+typedef struct {
+    RingMenuList list;
     RingMenuListEntry list_items[128];
     u8 pad_0220[0x12];
     s16 menu_mode;
@@ -124,6 +143,7 @@ void ring_build_magic_menu_entries(void);
 void RingMenu_FormatEquippedLabels(void);
 void ring_format_accessory_name(void);
 void ring_clear_menu_selection(void);
+void item_act_c_reset_list_menu(RingMenuList *list);
 void ring_upload_64x64_texture(s32 tex_vram, void *tex_data);
 void ring_upload_256x64_texture(s32 tex_vram, void *tex_data);
 void ring_load_category_desc(s32 category, s32 item_id);

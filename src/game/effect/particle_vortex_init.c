@@ -24,10 +24,10 @@ void Particle_InitVortex(Particle *particle) {
     vortex->angle_idx = (s32)((particle->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
     vortex->rise_accel = (f32)((f64)((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.001f) + 0.005);
     vortex->spin = vortex->spin_accel = vortex->radius = 0.0f;
-    vortex->dist = (f32)(((f32)(s8)magic_info_table[vortex->magic_id * 0x80 + 1] * 0.2 +
+    vortex->dist = (f32)(((f32)(s8)magic_info_table[vortex->magic_id].unk_01 * 0.2 +
                                  (f64)((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f))) *
                          0.5);
     vortex->dist_step = (f32)((f64)-vortex->dist / 60.0);
     menu_spell_get_palette_color(
-            particle->color, (s8)magic_info_table[vortex->magic_id * 0x80], 1.0f);
+            particle->color, (s8)magic_info_table[vortex->magic_id].unk_00, 1.0f);
 }
