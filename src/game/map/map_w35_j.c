@@ -74,7 +74,6 @@ void map_w35_j_calc_leap_vel(ActorCtrl *ctrl) {
 
 INCLUDE_ASM(func_001459A8);
 INCLUDE_ASM(func_00145D08);
-extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 
 void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, MapW35JHit *hit) {
     f32 local_pos[4];

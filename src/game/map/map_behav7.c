@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_lerp_actor_yaw(
-        ActorCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
@@ -35,8 +33,8 @@ void map_lurker_action_step(ActorCtrl *ctrl, ModelInstance *actor) {
         delta = entity_act_h_wrap_angle_diff(
                 wrapped - PI, ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0]);
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer += 1;
-        if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkAim)->action_timer, 0x14,
-                    ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], delta) != 0) {
+        if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], delta,
+                    ACTOR_WORK(ctrl, ActorWorkAim)->action_timer, 0x14) != 0) {
             entity_w41_b_set_band_step_handler(ctrl, map_lurker_action_attack, func_0014A238,
                     func_0014A500, func_00149EE8, map_lurker_action_idle);
         }

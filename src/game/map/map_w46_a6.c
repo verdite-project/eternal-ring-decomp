@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_w46_a.h"
 #include "actor.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
@@ -40,7 +41,7 @@ void map_w46_a_beholder_die_step(ActorCtrl *ctrl, ModelInstance *actor) {
             map_beholder_spawn_beam(ctrl, actor, 0);
         }
 
-        func_00149700(ctrl, actor);
+        Beholder_DriftTowardTarget(ctrl, actor);
         if (ctrl->step_timer >= 0x123) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;

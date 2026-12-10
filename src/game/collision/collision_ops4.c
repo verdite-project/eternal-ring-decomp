@@ -3,6 +3,7 @@
 #include "collision/collision_ops.h"
 #include "actor.h"
 #include "game/collision.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
@@ -19,5 +20,5 @@ void colossus_idle_sleep(ActorCtrl *ctrl) {
 void colossus_walk_alert(ActorCtrl *ctrl) {
     entity_motion_op_b6b0(ctrl, 0xC, 1, 0.06f);
     entity_w41_b_set_band_step_handler(ctrl, colossus_select_attack, colossus_patrol_step,
-            map_w37_d_colossus_hover_wait, colossus_hover_track, func_00143480);
+            map_w37_d_colossus_hover_wait, colossus_hover_track, Colossus_TurnToTarget);
 }

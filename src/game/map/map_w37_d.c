@@ -3,6 +3,7 @@
 #include "map/map_w37_d.h"
 #include "actor.h"
 #include "game/collision.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
@@ -62,7 +63,7 @@ void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     case 3:
         if (entity_motion_op_b890(ctrl, 0xE, ctrl->step_timer, 0xA, 0, 0.3f) != 0) {
             if (entity_motion_op_ba30(actor, 0xE) != 0) {
-                entity_w31_d_queue_step_handler(ctrl, func_00143480);
+                entity_w31_d_queue_step_handler(ctrl, Colossus_TurnToTarget);
             }
         }
 
@@ -123,7 +124,7 @@ void map_w37_d_colossus_beam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = next_timer;
         if (next_timer < 0) {
             colossus_set_core_visible(actor, 1);
-            entity_w31_d_queue_step_handler(ctrl, func_00143480);
+            entity_w31_d_queue_step_handler(ctrl, Colossus_TurnToTarget);
         }
 
         break;

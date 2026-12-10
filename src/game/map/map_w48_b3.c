@@ -7,7 +7,6 @@
 
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern void func_00142A68(void *ctrl, void *target);
 
 void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor) {

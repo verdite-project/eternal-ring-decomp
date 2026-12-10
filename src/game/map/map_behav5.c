@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_lerp_actor_yaw(
-        ActorCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
@@ -42,8 +40,8 @@ void map_sentry_action_turn(ActorCtrl *ctrl, ModelInstance *actor) {
         delta = entity_act_h_wrap_angle_diff(
                 wrapped - PI, ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0]);
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer += 1;
-        if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkAim)->action_timer, 0x28,
-                    ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], delta) != 0) {
+        if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], delta,
+                    ACTOR_WORK(ctrl, ActorWorkAim)->action_timer, 0x28) != 0) {
             entity_w31_d_queue_step_handler(ctrl, map_w47_j_sentry_action_attack);
         }
     }

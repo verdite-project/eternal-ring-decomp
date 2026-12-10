@@ -6,7 +6,6 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 
-extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef

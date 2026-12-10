@@ -63,7 +63,6 @@ void sentry_scout_update(ActorCtrl *ctrl, void *target);
 void sentry_scout_on_death(ActorCtrl *ctrl, void *target);
 void sentry_scout_set_cooldown(ActorCtrl *ctrl, s32 min_val, s32 max_val);
 s32 sentry_scout_cooldown_ready(ActorCtrl *ctrl);
-void func_00143480(ActorCtrl *ctrl, ModelInstance *actor);
 void colossus_idle_sleep(ActorCtrl *ctrl);
 void colossus_walk_alert(ActorCtrl *ctrl);
 void colossus_patrol_step(ActorCtrl *ctrl, ModelInstance *actor);

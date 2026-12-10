@@ -23,7 +23,7 @@ void map_w46_a_beholder_hover_step(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x78, 1, 0.05f);
-    func_00149700(ctrl, actor);
+    Beholder_DriftTowardTarget(ctrl, actor);
     if ((ctrl->step_timer & 0x3F) == 0) {
         map_beholder_spawn_beam(ctrl, actor, 1);
     }

@@ -13,7 +13,7 @@ extern f32 entity_ctrl_add_strafe_xz_vel();
 extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_0012CB70(f32 *out, void *actor, f32 *pos);
+extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 
 void map_w48_e_flyer_evade_check(
         ActorCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info) {

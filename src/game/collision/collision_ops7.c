@@ -5,6 +5,7 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/math.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/effect.h"
 
@@ -31,14 +32,14 @@ void colossus_on_die_fx(void) {
 void colossus_on_push(ActorCtrl *ctrl, ModelInstance *actor) {
     colossus_set_core_visible(actor, 1);
     if (effect_push_step_primary(ctrl, 3) != 0) {
-        entity_w31_d_queue_step_handler(ctrl, func_00143480);
+        entity_w31_d_queue_step_handler(ctrl, Colossus_TurnToTarget);
     }
 }
 
 void colossus_on_wake(ActorCtrl *ctrl) {
     if (entity_w31_d_get_step_handler(ctrl) == colossus_idle_sleep) {
         entity_play_sfx_1c4(ctrl);
-        entity_w31_d_queue_step_handler(ctrl, func_00143480);
+        entity_w31_d_queue_step_handler(ctrl, Colossus_TurnToTarget);
     }
 }
 

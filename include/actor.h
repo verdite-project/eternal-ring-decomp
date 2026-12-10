@@ -194,7 +194,9 @@ typedef struct ActorWorkCallbacks {
     s8 state_a;
     s8 state_b;
     s8 move_state;
-    u8 pad_0B[0x19];
+    u8 pad_0B[0x9];
+    s32 unk_14;
+    u8 pad_18[0xC];
     s32 move_timer;
     s32 timer_b;
     s32 timer_a;
@@ -391,6 +393,14 @@ typedef struct ActorWorkOrb {
     f32 *orb_pos;
     u8 pad_50[0x8];
 } ActorWorkOrb;
+
+typedef struct ActorWorkBoneFx {
+    u8 pad_00[0x24];
+    BoneFxHandle *primary_fx[3];
+    u8 pad_30[0x18];
+    BoneFxHandle *aux_fx[2];
+    u8 pad_50[0x8];
+} ActorWorkBoneFx;
 
 typedef struct ActorAuxSfx {
     u8 pad_00[0x150];

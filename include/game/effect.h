@@ -56,7 +56,6 @@ s32 effect_sfx_motion_primary(ActorCtrl *ctrl, s32 anim_base);
 s32 effect_motion_mask_primary(ActorCtrl *ctrl, s32 anim_base);
 s32 effect_push_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 s32 effect_sfx_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
-s32 func_001500C8(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 void effect_free_voice_cb(ActorCtrl *ctrl);
 void effect_set_origin(ActorCtrl *ctrl, f32 *vec);
 s32 effect_beam_on_trigger_a(ActorCtrl *ctrl);

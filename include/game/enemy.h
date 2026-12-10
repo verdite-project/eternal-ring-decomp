@@ -16,6 +16,8 @@ extern void (*D_003306D8[])(void *wave);
 
 extern f32 D_00330380[7][4];
 extern f32 D_003303F0[7];
+extern s32 D_0032FF40[];
+extern f32 D_0035BC90;
 
 void enemy_act_b_noop(void);
 void enemy_debug_menu_noop(void);
@@ -125,4 +127,13 @@ s32 func_00151330(ActorCtrl *ctrl, s32 aim_flag);
 void func_0013A490(ActorCtrl *ctrl);
 void func_00136760(ActorCtrl *ctrl, ModelInstance *target);
 s32 func_00154800(ActorCtrl *ctrl, Spell *summon);
+void Swooper_Update(ActorCtrl *ctrl, ModelInstance *actor);
+void Colossus_Init(ActorCtrl *ctrl);
+void Colossus_TurnToTarget(ActorCtrl *ctrl, ModelInstance *actor);
+void SentinelBeacon_Init(ActorCtrl *ctrl);
+void func_00146350(ActorCtrl *ctrl, ModelInstance *actor, s32 event);
+void Beholder_StepWrappedAngle(f32 *angle, f32 *rate, f32 limit);
+void Beholder_DriftTowardTarget(ActorCtrl *ctrl, ModelInstance *actor);
+void HoverGuard_Init(ActorCtrl *ctrl);
+void HoverEntity_TurnToward(ActorCtrl *ctrl, f32 *target_pos, f32 turn_step, f32 max_rate);
 #endif

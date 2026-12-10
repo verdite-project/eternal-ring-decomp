@@ -137,7 +137,7 @@ s32 mapobj_flyer_steer_to_goal(ActorCtrl *ctrl, s32 check_anim) {
     ACTOR_WORK(ctrl, ActorWorkAim)->attack_active = 0;
     status = mapobj_flyer_play_anim_b(ctrl, 1, 0xF, 1, 0.2f);
     if (status != 0) {
-        f32 progress = func_0014F550(ctrl, check_anim);
+        f32 progress = Flyer_GetAnimPhase(ctrl, check_anim);
 
         delta[0] = ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] - actor->pos[0];
         delta[1] = ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1] - actor->pos[1];

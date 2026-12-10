@@ -13,8 +13,6 @@ extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-extern s32 entity_lerp_actor_yaw(
-        ActorCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 /* retail calls it without a prototype */
 extern void entity_set_step_state();
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);

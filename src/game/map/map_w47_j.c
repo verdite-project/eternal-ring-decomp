@@ -3,6 +3,7 @@
 #include "map/map_w47_j.h"
 #include "actor.h"
 #include "game/collision.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
@@ -33,7 +34,7 @@ void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         if (entity_motion_op_ba30(actor, 0xA) != 0) {
             ctrl->wait_timer += 1;
             if ((s16)ctrl->wait_timer >= 0x1F) {
-                entity_w31_d_queue_step_handler(ctrl, func_00143480);
+                entity_w31_d_queue_step_handler(ctrl, Colossus_TurnToTarget);
             }
         }
 

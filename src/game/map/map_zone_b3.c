@@ -3,6 +3,7 @@
 #include "map/map_zone_b.h"
 #include "actor.h"
 #include "game/collision.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
@@ -31,7 +32,7 @@ s32 map_zone_b_dispatch_enter_a(ActorCtrl *ctrl) {
 }
 
 void map_zone_b_init_b(ActorCtrl *ctrl) {
-    ctrl->on_update = func_00146EF0;
+    ctrl->on_update = Swooper_Update;
     ctrl->on_hit_b = ctrl->on_hit_a = map_w31_c_recover_push;
     ctrl->unk_F8 = map_w31_c_on_wake;
     entity_w31_d_queue_step_handler(ctrl, map_zone_b_action_idle_b);

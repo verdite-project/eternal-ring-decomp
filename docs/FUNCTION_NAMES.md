@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 71 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 66 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 75 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -177,6 +177,20 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015B7F8` | `func_0015B7F8` - -> `Particle_CircleCamera` 2 | kind 25 update: adds the turn change to the turn and the turn to the angle, wraps the angle to -PI..PI and places the particle at radius around the camera on that angle |
 | 2026-12-10 | `0015BAE0` | `func_0015BAE0` - -> `Particle_UpdateChain` 2 | kind 28 update: on the last frame while segments_left > 0 it picks a turn, spawns kind 28 again one segment length further along pitch and yaw with segments_left - 1, sometimes twice; afterwards it fades the colour over the last 30 frames |
 | 2026-12-10 | `0015AB40` | `func_0015AB40` - -> `Particle_UpdateJitterFall` 2 | kind 19 update: each frame puts the particle at a random point within radius of a centre on x and z, drops it by a growing fall speed, optionally rolls it at random, and ends it below the floor height or when a scale shrinks below zero |
+| 2026-12-10 | `00146EF0` | `func_00146EF0` - -> `Swooper_Update` 2 | Installed as on_update by map_zone_b_init_b; keeps the actor at or above ground height, clears the swoop height and steps its animation. |
+| 2026-12-10 | `00143358` | `func_00143358` - -> `Colossus_Init` 3 | Installs the colossus_* update, hit, wake and death handlers, clears the five bone effect handles bone_fx_release_all frees and queues colossus_idle_sleep. |
+| 2026-12-10 | `00144E68` | `func_00144E68` - -> `SentinelBeacon_Init` 2 | Arms a sentinel beacon whose child is entity 0x19: installs the beacon update, alert and shrink handlers, defaults and shares its engage range with the child, queues sentinel_beacon_idle. |
+| 2026-12-10 | `0014F550` | `func_0014F550` - -> `Flyer_GetAnimPhase` 2 | While the flyer channel-1 animation is its current one, maps bone 10 frame over the clip duration to -1..1 (mapobj_flyer_steer_to_goal steers with it); frame 20 triggers func_0012F9C0. |
+| 2026-12-10 | `00149330` | `func_00149330` - -> `Beholder_StepWrappedAngle` 2 | Clamps *rate to +-limit degrees, adds it to *angle in radians and wraps the angle to -PI..PI; map_beholder_update_eye turns two eye bones with it. |
+| 2026-12-10 | `00149700` | `func_00149700` - -> `Beholder_DriftTowardTarget` 2 | Moves the controller by a local velocity of +-aim_pos[2] per axis, signed by where its target lies in the actor frame, and steps the two eye turn rates the same way. |
+| 2026-12-10 | `00144218` | `func_00144218` - -> `HoverGuard_Init` 2 | When its parent is entity 0x1A: clears its goal, places it at the parent anchor, installs the hover_entity_* handlers and queues map_w38_g_hover_guard_drop_step. |
+| 2026-12-10 | `0014E2E8` | `func_0014E2E8` - -> `Flyer_Init` 3 | installs the flyer callbacks (mapobj_flyer_on_hit, mapobj_flyer_check_aggro, flyer on_update), sets the flyer goal to the anchor and queues map_w41_h_flyer_hover for entity 0x26, else map_w30_c_flyer_idle_setup |
+| 2026-12-10 | `0014EC58` | `func_0014EC58` - -> `Flyer_Update` 3 | installed as on_update by Flyer_Init; per frame clamps the vertical velocity, eases the body to the flyer goal_pos, steps the anim channels and tilts the wings |
+| 2026-12-10 | `001500C8` | `func_001500C8` - -> `Actor_PlayHitReaction` 2 | step 0 picks variant (action_param + 1 if the previous step was the on_hit_a/on_hit_b handler, else rand) mod 3 and frees the voice; later steps play anim_base + variant on every channel in part_mask, returning 1 once all finished; called by effect_sfx_and_step_motion |
+| 2026-12-10 | `00144BF0` | `func_00144BF0` - -> `HoverEntity_TurnToward` 2 | sits among the hover_entity_* functions; adds entity_actor_yaw_turn_step toward target_pos to the work turn_rate, clamps it to +-max_rate and damps it by 0.9 on overshoot or once the facing is within max_rate of the target yaw |
+| 2026-12-10 | `0014D930` | `func_0014D930` - -> `WingedFlyer_Init` 2 | clears the map_w31_i pitch/yaw/move speeds, hides the wing bones 2-5 from animation, installs map_w31_i_update_flyer and the map_w30_c flyer hit/death handlers, defaults height_limit/clip_dist, queues map_w31_b_nop_init and sets the map_w31_i pitch/yaw/move callbacks |
+| 2026-12-10 | `0014B528` | `func_0014B528` - -> `Guardian_TurnToTarget` 3 | fifth band handler of the guardian (map_ops5.c table); turns at once when the target is within 10 degrees, else plays turn anim 0xF and lerps the yaw toward the target over 30 frames, then map_guardian_check_transitions or back to map_guardian_action_idle |
+| 2026-12-10 | `00143480` | `func_00143480` - -> `Colossus_TurnToTarget` 3 | fifth band handler set by colossus_walk_alert; turns at once when the target is within 10 degrees, else plays anim 0xD and lerps the yaw toward the target over 40 frames, then back to colossus_walk_alert (same shape as Guardian_TurnToTarget) |
 
 ## Functions
 
@@ -814,8 +828,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00143280` | sentry_scout_set_cooldown | 0 | inherited from the handover, not reviewed |
 | `001432D8` | sentry_scout_cooldown_ready | 0 | inherited from the handover, not reviewed |
 | `001432E8` | map_w48_b_sentry_fire_shot | 0 | inherited from the handover, not reviewed |
+| `00143358` | Colossus_Init | 3 | Installs the colossus_* update, hit, wake and death handlers, clears the five bone effect handles bone_fx_release_all frees and queues colossus_idle_sleep. |
 | `001433C0` | colossus_idle_sleep | 0 | inherited from the handover, not reviewed |
 | `00143420` | colossus_walk_alert | 0 | inherited from the handover, not reviewed |
+| `00143480` | Colossus_TurnToTarget | 3 | fifth band handler set by colossus_walk_alert; turns at once when the target is within 10 degrees, else plays anim 0xD and lerps the yaw toward the target over 40 frames, then back to colossus_walk_alert (same shape as Guardian_TurnToTarget) |
 | `001435C8` | colossus_patrol_step | 0 | inherited from the handover, not reviewed |
 | `00143710` | colossus_select_attack | 0 | inherited from the handover, not reviewed |
 | `00143790` | map_w37_d_colossus_melee_attack | 0 | inherited from the handover, not reviewed |
@@ -834,6 +850,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00144100` | map_w47_j_colossus_update_bone_fx | 0 | inherited from the handover, not reviewed |
 | `001441B0` | bone_fx_release_all | 0 | inherited from the handover, not reviewed |
 | `001441F8` | bone_fx_release | 0 | inherited from the handover, not reviewed |
+| `00144218` | HoverGuard_Init | 2 | When its parent is entity 0x1A: clears its goal, places it at the parent anchor, installs the hover_entity_* handlers and queues map_w38_g_hover_guard_drop_step. |
 | `00144308` | map_w38_g_hover_guard_drop_step | 0 | inherited from the handover, not reviewed |
 | `00144488` | map_w38_g_hover_guard_idle_step | 0 | inherited from the handover, not reviewed |
 | `00144930` | hover_entity_update | 0 | inherited from the handover, not reviewed |
@@ -843,9 +860,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00144AE0` | hover_entity_on_death | 0 | inherited from the handover, not reviewed |
 | `00144B28` | map_w47_j_hover_knockback_step | 0 | inherited from the handover, not reviewed |
 | `00144BB8` | hover_entity_beacon_alerted | 0 | inherited from the handover, not reviewed |
+| `00144BF0` | HoverEntity_TurnToward | 2 | sits among the hover_entity_* functions; adds entity_actor_yaw_turn_step toward target_pos to the work turn_rate, clamps it to +-max_rate and damps it by 0.9 on overshoot or once the facing is within max_rate of the target yaw |
 | `00144D18` | hover_entity_apply_velocity | 0 | inherited from the handover, not reviewed |
 | `00144D78` | map_w47_j_hover_ease_pitch | 0 | inherited from the handover, not reviewed |
 | `00144E48` | hover_entity_release_trail_fx | 0 | inherited from the handover, not reviewed |
+| `00144E68` | SentinelBeacon_Init | 2 | Arms a sentinel beacon whose child is entity 0x19: installs the beacon update, alert and shrink handlers, defaults and shares its engage range with the child, queues sentinel_beacon_idle. |
 | `00144F10` | sentinel_beacon_idle | 0 | inherited from the handover, not reviewed |
 | `00144F18` | sentinel_beacon_update | 0 | inherited from the handover, not reviewed |
 | `00144F90` | map_w46_g_beacon_alert_step | 0 | inherited from the handover, not reviewed |
@@ -879,6 +898,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00146888` | map_zone_b_action_attack_b | 0 | inherited from the handover, not reviewed |
 | `00146C20` | map_zone_b_action_swoop_b | 0 | inherited from the handover, not reviewed |
 | `00146DF8` | map_w46_f_calc_swoop_arc | 0 | inherited from the handover, not reviewed |
+| `00146EF0` | Swooper_Update | 2 | Installed as on_update by map_zone_b_init_b; keeps the actor at or above ground height, clears the swoop height and steps its animation. |
 | `00146F10` | map_w31_c_recover_push | 0 | inherited from the handover, not reviewed |
 | `00146F60` | map_w31_c_on_wake | 0 | inherited from the handover, not reviewed |
 | `00146FC0` | map_w31_c_init_hit_react | 0 | inherited from the handover, not reviewed |
@@ -920,10 +940,12 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001490B0` | map_w46_a_beholder_hover_step | 0 | inherited from the handover, not reviewed |
 | `00149170` | map_w46_a_beholder_beam_step | 0 | inherited from the handover, not reviewed |
 | `001492D0` | map_beholder_update_eye | 0 | inherited from the handover, not reviewed |
+| `00149330` | Beholder_StepWrappedAngle | 2 | Clamps *rate to +-limit degrees, adds it to *angle in radians and wraps the angle to -PI..PI; map_beholder_update_eye turns two eye bones with it. |
 | `001493F8` | map_beholder_on_hit | 0 | inherited from the handover, not reviewed |
 | `00149498` | map_beholder_on_extra | 0 | inherited from the handover, not reviewed |
 | `001494A0` | map_w46_a_beholder_die_step | 0 | inherited from the handover, not reviewed |
 | `001496E8` | map_beholder_set_hover_params | 0 | inherited from the handover, not reviewed |
+| `00149700` | Beholder_DriftTowardTarget | 2 | Moves the controller by a local velocity of +-aim_pos[2] per axis, signed by where its target lies in the actor frame, and steps the two eye turn rates the same way. |
 | `001497D0` | map_beholder_spawn_beam | 0 | inherited from the handover, not reviewed |
 | `00149880` | map_beholder_set_voice | 0 | inherited from the handover, not reviewed |
 | `001498D8` | map_w46_a_sentry_init | 0 | inherited from the handover, not reviewed |
@@ -963,6 +985,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014B3E0` | map_guardian_branch_approach | 0 | inherited from the handover, not reviewed |
 | `0014B420` | map_guardian_branch_patrol | 0 | inherited from the handover, not reviewed |
 | `0014B4C8` | map_guardian_branch_guard | 0 | inherited from the handover, not reviewed |
+| `0014B528` | Guardian_TurnToTarget | 3 | fifth band handler of the guardian (map_ops5.c table); turns at once when the target is within 10 degrees, else plays turn anim 0xF and lerps the yaw toward the target over 30 frames, then map_guardian_check_transitions or back to map_guardian_action_idle |
 | `0014B688` | map_w49_e_guardian_cast | 0 | inherited from the handover, not reviewed |
 | `0014B7C0` | map_guardian_action_approach | 0 | inherited from the handover, not reviewed |
 | `0014B898` | map_w49_e_guardian_combo | 0 | inherited from the handover, not reviewed |
@@ -1024,6 +1047,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014D8E8` | map_w31_b_set_action | 0 | inherited from the handover, not reviewed |
 | `0014D8F8` | map_w31_b_set_action_if_changed | 0 | inherited from the handover, not reviewed |
 | `0014D918` | map_w31_b_get_target_height_diff | 0 | inherited from the handover, not reviewed |
+| `0014D930` | WingedFlyer_Init | 2 | clears the map_w31_i pitch/yaw/move speeds, hides the wing bones 2-5 from animation, installs map_w31_i_update_flyer and the map_w30_c flyer hit/death handlers, defaults height_limit/clip_dist, queues map_w31_b_nop_init and sets the map_w31_i pitch/yaw/move callbacks |
 | `0014DA78` | map_w31_b_nop_init | 0 | inherited from the handover, not reviewed |
 | `0014DA80` | map_w31_b_approach_step | 0 | inherited from the handover, not reviewed |
 | `0014DAB8` | map_w31_b_nop_a | 0 | inherited from the handover, not reviewed |
@@ -1045,6 +1069,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014E248` | map_w30_c_nop_hit | 0 | inherited from the handover, not reviewed |
 | `0014E250` | map_w30_c_nop_die | 0 | inherited from the handover, not reviewed |
 | `0014E2C8` | map_w30_c_clear_effect | 0 | inherited from the handover, not reviewed |
+| `0014E2E8` | Flyer_Init | 3 | installs the flyer callbacks (mapobj_flyer_on_hit, mapobj_flyer_check_aggro, flyer on_update), sets the flyer goal to the anchor and queues map_w41_h_flyer_hover for entity 0x26, else map_w30_c_flyer_idle_setup |
 | `0014E3E8` | map_w30_c_flyer_idle_setup | 0 | inherited from the handover, not reviewed |
 | `0014E450` | map_w41_h_flyer_takeoff | 0 | inherited from the handover, not reviewed |
 | `0014E608` | map_w41_h_flyer_hover | 0 | inherited from the handover, not reviewed |
@@ -1053,6 +1078,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014E960` | mapobj_flyer_roost_attack | 0 | inherited from the handover, not reviewed |
 | `0014EA70` | mapobj_flyer_spawn_proj | 0 | inherited from the handover, not reviewed |
 | `0014EAD0` | mapobj_flyer_steer_to_goal | 0 | inherited from the handover, not reviewed |
+| `0014EC58` | Flyer_Update | 3 | installed as on_update by Flyer_Init; per frame clamps the vertical velocity, eases the body to the flyer goal_pos, steps the anim channels and tilts the wings |
 | `0014EDF8` | mapobj_flyer_check_aggro | 0 | inherited from the handover, not reviewed |
 | `0014EE68` | mapobj_flyer_check_slot_aggro | 0 | inherited from the handover, not reviewed |
 | `0014EEF0` | map_w48_e_flyer_evade_check | 0 | inherited from the handover, not reviewed |
@@ -1065,6 +1091,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014F328` | mapobj_flyer_tilt_wings | 0 | inherited from the handover, not reviewed |
 | `0014F480` | mapobj_flyer_set_goal_pos | 0 | inherited from the handover, not reviewed |
 | `0014F490` | mapobj_flyer_set_orbit_goal | 0 | inherited from the handover, not reviewed |
+| `0014F550` | Flyer_GetAnimPhase | 2 | While the flyer channel-1 animation is its current one, maps bone 10 frame over the clip duration to -1..1 (mapobj_flyer_steer_to_goal steers with it); frame 20 triggers func_0012F9C0. |
 | `0014F5F8` | mapobj_flyer_start_death | 0 | inherited from the handover, not reviewed |
 | `0014F618` | mapobj_flyer_get_variant_idx | 0 | inherited from the handover, not reviewed |
 | `0014F680` | mapobj_drake_enter_init | 0 | inherited from the handover, not reviewed |
@@ -1084,6 +1111,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014FF78` | effect_motion_mask_primary | 0 | inherited from the handover, not reviewed |
 | `0014FF98` | effect_push_and_step_motion | 0 | inherited from the handover, not reviewed |
 | `00150070` | effect_sfx_and_step_motion | 0 | inherited from the handover, not reviewed |
+| `001500C8` | Actor_PlayHitReaction | 2 | step 0 picks variant (action_param + 1 if the previous step was the on_hit_a/on_hit_b handler, else rand) mod 3 and frees the voice; later steps play anim_base + variant on every channel in part_mask, returning 1 once all finished; called by effect_sfx_and_step_motion |
 | `001501D8` | effect_free_voice_cb | 0 | inherited from the handover, not reviewed |
 | `001501E0` | effect_is_within_arena | 0 | inherited from the handover, not reviewed |
 | `00150220` | effect_set_origin | 0 | inherited from the handover, not reviewed |

@@ -11,6 +11,6 @@ void map_zone_b_spawn_jump_fx_a(ActorCtrl *ctrl, ModelInstance *actor, s32 bone_
     }
 
     if (bone_state == 8) {
-        entity_ctrl_spawn_local_effect(ctrl, 0x8F, 2, (f32 *)0x17, actor->rot);
+        entity_ctrl_spawn_local_effect(ctrl, 0x8F, 2, 0x17, actor->rot);
     }
 }

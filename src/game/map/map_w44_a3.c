@@ -5,10 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void map_w31_i_ease_move_speed(void *ctrl);
-extern void map_w31_i_set_cb_c_if_changed(void *ctrl, MapW44AFlyerCb callback);
-extern void map_w31_i_step_move_speed(void *ctrl);
-
 void map_w44_a_flyer_pitch_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 height_diff;
     f32 min_pitch;

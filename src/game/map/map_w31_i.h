@@ -7,13 +7,6 @@
 
 typedef void (*MapW31ICallbackFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
-void map_w31_i_step_move_speed(ActorCtrl *ctrl);
-void map_w31_i_ease_move_speed(ActorCtrl *ctrl);
-void map_w31_i_set_cb_b(ActorCtrl *ctrl, MapW31ICallbackFn callback);
-void map_w31_i_set_cb_a(ActorCtrl *ctrl, MapW31ICallbackFn callback);
-void map_w31_i_set_cb_c(ActorCtrl *ctrl, MapW31ICallbackFn callback);
-void map_w31_i_set_cb_c_if_changed(ActorCtrl *ctrl, MapW31ICallbackFn callback);
-
 extern u32 game_frame_counter;
 extern f32 D_0035BEA8;
 extern f32 D_0035BEAC;

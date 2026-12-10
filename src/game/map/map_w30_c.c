@@ -6,9 +6,6 @@
 #include "game/entity.h"
 
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_w31_i_set_cb_b(ActorCtrl *ctrl, void *callback);
-extern void map_w31_i_set_cb_a(ActorCtrl *ctrl, void *callback);
-extern void map_w31_i_set_cb_c(ActorCtrl *ctrl, void *callback);
 
 void map_w30_c_nop_init(void) {}
 

@@ -7,7 +7,7 @@
 #include "game/collision.h"
 #include "game/map.h"
 
-extern void *entity_actor_spawn_local_effect(void *actor, s8 effect_id, f32 *local_pos);
+extern void *entity_actor_spawn_local_effect(void *actor, s8 effect_id, s32 bone_idx);
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
@@ -20,7 +20,7 @@ void map_w31_j_stalker_update_orb(ActorCtrl *ctrl, ModelInstance *actor) {
 
     if (ACTOR_WORK(ctrl, ActorWorkOrb)->orb_fx == NULL) {
         effect_particle_params.fade = 0x1B;
-        orb = entity_actor_spawn_local_effect(actor, 0x2B, (f32 *)9);
+        orb = entity_actor_spawn_local_effect(actor, 0x2B, 9);
         if (orb == NULL) {
             return;
         }

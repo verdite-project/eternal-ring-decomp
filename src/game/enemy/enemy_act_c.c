@@ -61,8 +61,8 @@ void enemy_act_c_idle_turn(ActorCtrl *ctrl, ModelInstance *actor) {
             ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw);
     ACTOR_WORK(ctrl, ActorWorkLinked)->turn_yaw_diff = delta_yaw;
     ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0]++;
-    if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0], 0x28,
-                ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw, delta_yaw) != 0) {
+    if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw, delta_yaw,
+                ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0], 0x28) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00154DD8);
     }
 }

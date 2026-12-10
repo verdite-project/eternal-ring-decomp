@@ -4,6 +4,13 @@
 #include "common.h"
 #include "actor.h"
 
+extern f32 D_0032FFE0[];
+extern f32 D_0035BED0;
+extern f32 D_0035BEE8;
+extern f32 D_0035BEEC;
+extern f32 D_0035BEF0;
+extern f32 D_0035BEF4;
+
 void mapobj_act_a_noop(void);
 void mapobj_act_b_noop_a(void);
 void mapobj_act_b_noop_b(void);
@@ -20,7 +27,7 @@ void mapobj_flyer_swoop_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void mapobj_flyer_roost_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void mapobj_flyer_spawn_proj(ActorCtrl *ctrl);
 s32 mapobj_flyer_steer_to_goal(ActorCtrl *ctrl, s32 check_anim);
-f32 func_0014F550(ActorCtrl *ctrl, s32 check_anim);
+f32 Flyer_GetAnimPhase(ActorCtrl *ctrl, s32 check_anim);
 s32 mapobj_flyer_check_aggro(ActorCtrl *ctrl);
 s32 mapobj_flyer_check_slot_aggro(ActorCtrl *ctrl, ModelInstance *actor);
 void mapobj_flyer_on_hit(ActorCtrl *ctrl);
@@ -55,4 +62,8 @@ void mapobj_winged_update(ActorCtrl *ctrl, ModelInstance *actor);
 void mapobj_winged_aim_bones(ActorCtrl *ctrl, ModelInstance *actor);
 void mapobj_winged_on_hit(ActorCtrl *ctrl);
 void mapobj_winged_on_damage(ActorCtrl *ctrl, s32 hit_info);
+void func_0014C110(ActorCtrl *ctrl, ModelInstance *actor);
+void Flyer_Init(ActorCtrl *ctrl);
+void WingedFlyer_Init(ActorCtrl *ctrl);
+void Flyer_Update(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

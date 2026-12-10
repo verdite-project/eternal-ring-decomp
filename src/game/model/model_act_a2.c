@@ -8,7 +8,7 @@
 #include "game/model.h"
 #include "game/script.h"
 
-extern void *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, f32 *local_pos);
+extern void *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, s32 bone_idx);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
@@ -61,7 +61,7 @@ void model_act_a_on_alert(ActorCtrl *ctrl) {
 
 void model_act_a_on_death(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
-        entity_actor_spawn_local_effect(target, 0x13, NULL);
+        entity_actor_spawn_local_effect(target, 0x13, 0);
     }
 
     effect_burst_run(ctrl, target);

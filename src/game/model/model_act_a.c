@@ -6,8 +6,6 @@
 #include "game/model.h"
 
 extern s32 entity_motion_op_b6b0(ActorCtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
-extern s32 entity_lerp_actor_yaw(
-        ActorCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
@@ -55,9 +53,9 @@ void model_act_a_patrol_turn(ActorCtrl *ctrl, ModelInstance *target) {
         ctrl->wait_timer = 0;
         if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 6, 1, 0.3f) != 0) {
             ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_10 += 1;
-            if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_10, 0x14,
-                        ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist,
-                        ACTOR_WORK(ctrl, ActorWorkAnchor)->target_delta) != 0) {
+            if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist,
+                        ACTOR_WORK(ctrl, ActorWorkAnchor)->target_delta,
+                        ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_10, 0x14) != 0) {
                 entity_w31_d_queue_step_handler(ctrl, model_act_a_patrol_turn);
             }
         }

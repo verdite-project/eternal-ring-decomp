@@ -41,7 +41,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   expensive-optimizations and force-mem (each changes 87 to 170 units). Every function earlier
   matched with a per-unit `-fno-gcse` (`beam_step.c`, `shockwave_spawn.c` and seven more on
   other branches) gives the same code with `-fno-edge-lcm`, and with that default none of them
-  needs a line of its own.
+  needs a line of its own; the same holds for the eight units of the 0x143000-0x150200
+  stretch first matched with `-fno-gcse` (`SentinelBeacon_Init`, `Flyer_Update`,
+  `Guardian_TurnToTarget`, ...).
 - **Include resolution.** `compile_c.sh` passes `-I include`, then every `src/sce/<lib>` in
   alphabetical order, then `src/game`. A quoted include not found next to the including file
   is searched in that order. Before `include/sdk/` existed, a game file's `#include "eeregs.h"`
@@ -143,6 +145,14 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `f32`. `model_behav_sentinel_idle` (`model_behav4.c`) uses `TWO_PI` three times and
   `HALF_PI` and `-HALF_PI` twice each; its `.lit4` piece is five words, as in retail.
 
+- **A caller loads its arguments in the prototype's parameter order.** With float and integer
+  parameters mixed, the order of the parameters does not change the callee (floats go to `$f12`
+  upwards, integers to `$4` upwards wherever they stand) but it changes every caller: the
+  argument loads come out in declaration order. `entity_lerp_actor_yaw` is
+  `(ctrl, f32 base_yaw, f32 delta_yaw, s32 elapsed, s32 duration)`: `Guardian_TurnToTarget`
+  matches only with it (with `elapsed, duration` first, the `lh` of the timer moves ahead of
+  the `lwc1` of the base yaw: 2 instructions differ), and the definition and the five other
+  callers stay identical with the arguments reordered.
 - **No anonymous unions or structs in C.** ee-gcc 2.9 rejects them ("unnamed struct/union that
   defines no instances"); every union member needs a name.
 - **An access through a union schedules differently from the same access through a struct.**

@@ -56,7 +56,7 @@ s32 effect_sfx_motion_primary(ActorCtrl *ctrl, s32 anim_base) {
 }
 
 s32 effect_motion_mask_primary(ActorCtrl *ctrl, s32 anim_base) {
-    return func_001500C8(ctrl, anim_base, 1);
+    return Actor_PlayHitReaction(ctrl, anim_base, 1);
 }
 
 s32 effect_push_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask) {
@@ -84,5 +84,5 @@ s32 effect_sfx_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask) {
         entity_play_sfx_1c4(ctrl);
     }
 
-    return func_001500C8(ctrl, anim_base, part_mask);
+    return Actor_PlayHitReaction(ctrl, anim_base, part_mask);
 }

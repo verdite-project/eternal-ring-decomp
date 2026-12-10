@@ -41,25 +41,25 @@ void map_w31_i_ease_move_speed(ActorCtrl *ctrl) {
             &ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_speed, D_0035BEA8, 0.01f, D_0035BEB4[0]);
 }
 
-void map_w31_i_set_cb_b(ActorCtrl *ctrl, MapW31ICallbackFn callback) {
+void map_w31_i_set_cb_b(ActorCtrl *ctrl, ActorStepFn callback) {
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_b = callback;
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_b = 0;
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->state_b = 0;
 }
 
-void map_w31_i_set_cb_a(ActorCtrl *ctrl, MapW31ICallbackFn callback) {
+void map_w31_i_set_cb_a(ActorCtrl *ctrl, ActorStepFn callback) {
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_a = callback;
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_a = 0;
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->state_a = 0;
 }
 
-void map_w31_i_set_cb_c(ActorCtrl *ctrl, MapW31ICallbackFn callback) {
+void map_w31_i_set_cb_c(ActorCtrl *ctrl, ActorStepFn callback) {
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_c = callback;
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_c = 0;
     ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_state = 0;
 }
 
-void map_w31_i_set_cb_c_if_changed(ActorCtrl *ctrl, MapW31ICallbackFn callback) {
+void map_w31_i_set_cb_c_if_changed(ActorCtrl *ctrl, ActorStepFn callback) {
     if (ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_c != callback) {
         map_w31_i_set_cb_c(ctrl, callback);
     }

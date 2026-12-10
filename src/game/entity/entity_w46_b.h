@@ -16,9 +16,6 @@ extern s32 entity_act_c_step_blend_and_play(
 extern s32 entity_act_c_try_play_anim(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, f32 speed, s32 loop);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-// match: retail caller passes f32 yaw args before s32 timer/duration
-extern s32 entity_lerp_actor_yaw(
-        ActorCtrl *ctrl, f32 start_yaw, f32 delta_yaw, s32 timer, s32 duration);
 // match: retail caller passes s32 return of entity_rand_range without s16 cast
 extern void entity_set_step_state(ActorCtrl *ctrl, void *handler, s32 timer);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);

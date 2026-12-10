@@ -6,8 +6,6 @@
 #include "game/map.h"
 #include "game/math.h"
 
-extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
-
 void map_w44_a_wing_play_idle(ActorCtrl *ctrl) {
     entity_act_c_blend_or_play(
             ctrl, 1, 0, ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer, 0x14, 0.2f, 1);

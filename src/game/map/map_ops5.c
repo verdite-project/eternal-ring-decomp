@@ -68,7 +68,7 @@ void map_guardian_on_hit(ActorCtrl *ctrl) {
 s32 map_guardian_check_transitions(ActorCtrl *ctrl) {
     return entity_w41_b_change_band_step_handler(ctrl, map_guardian_branch_lunge,
             map_guardian_branch_approach, map_guardian_branch_patrol, map_guardian_branch_guard,
-            func_0014B528);
+            Guardian_TurnToTarget);
 }
 
 void map_guardian_play_idle(ActorCtrl *ctrl) {

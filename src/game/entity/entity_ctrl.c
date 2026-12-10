@@ -5,8 +5,7 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-// match: caller passes f32 *local_pos in $a1 instead of s32 bone_idx matching retail callsite
-extern void func_00113C30(ModelInstance *actor, f32 *in_pos, f32 *out_pos);
+extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 // match: caller omits trailing s32 arg to match callsite register allocation
 extern void entity_w31_a_get_bone_pos_and_angles(f32 *out_pos, f32 *out_rot, ModelInstance *actor);
@@ -52,10 +51,10 @@ void *entity_ctrl_spawn_bone_up_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32
 }
 
 void *entity_ctrl_spawn_local_effect(
-        ActorCtrl *ctrl, u16 effect_id, s32 flag, f32 *local_pos, f32 *rot) {
+        ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx, f32 *rot) {
     f32 world_pos[4];
 
-    func_00113C30(ctrl->actor, local_pos, world_pos);
+    func_00113C30(ctrl->actor, bone_idx, world_pos);
 
     return func_0012C360(ctrl, effect_id, flag, world_pos, rot);
 }
@@ -64,10 +63,10 @@ Spell *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot) {
     return effect_w29_b_spawn_spell(effect_id, pos, rot, 0, 0);
 }
 
-Spell *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, f32 *local_pos) {
+Spell *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, s32 bone_idx) {
     f32 world_pos[4];
 
-    func_00113C30(actor, local_pos, world_pos);
+    func_00113C30(actor, bone_idx, world_pos);
 
     return effect_w29_b_spawn_spell(effect_id, world_pos, actor->rot, 0, 0);
 }
