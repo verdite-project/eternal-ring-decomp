@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 295 |
-| 1 | subsystem clear, exact role guessed | 108 |
+| 1 | subsystem clear, exact role guessed | 109 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -540,6 +540,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00182720` | `func_00182720` - -> `FloatOrbSpell_SpinRings` 2 | Kind 0xB state 2 (FloatOrbSpell_Fly sets state 2, timer 0x12D): on its first frame (timer 0x12C) a burst of eight smoke puffs and 24 sparks; then five ring sprites turning about the orb at periods 60, 96, 128, 256 and 384 frames, 4 to 6 across and growing in over the first 30 frames, fading in over the first 120 and out over the last 60 (the timer counts down) |
 | 2026-12-10 | `00184E68` | `func_00184E68` - -> `RadialShockwave_Update` 2 | Update of spell kind 0x16, sibling of ShockwaveRing_Update (0x17) and ForwardShockwave_Update (0x19): flat rings at timers 0, 12 and 24, four ring puffs 150-400 out at timers 0-3, two ring flashes and a wave (0x23) at timer 40, and from timer 36 six flares (0x22) and six rising smoke trails (0xC) a frame thrown in all directions |
 | 2026-12-10 | `00186E28` | `func_00186E28` - -> `ArcBurstSpell_Fly` 1 | Kind 0x1A state 1 (D_0034C150[1]): moves by the state table with two points orbiting it joined by beams (Spell_OrbitPointPair, Spell_EmitBeam); on contact it expires (wrong faction, lost target or wall hit 0x100), sets timer 1 when ring_cast_f_probe_max_height finds room, else enters state 2 with timer 0xD3 and marks the target |
+| 2026-12-10 | `001AEDB8` | `func_001AEDB8` - -> `LobSpell_Fly` 1 | Update of the thrown spell LobSpell_Init sets up: at frame 300 sets the launch velocity (ring_w33_a_set_launch_vel), moves through the gravity step effect_spell_state_funcs[2], ends with SE 0x1773 on landing or on a func_0017C738 hit, else spawns its trail particle (kind 0x8E) |
 
 ## Functions
 
@@ -2428,7 +2429,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001AE4D8` | RankSpell_Launch | 1 | State 0 of the spell whose state table is D_0034C778 (init ring_cast_g_spell_b_init): spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state for 101 frames (as FactionSpell_Launch) |
 | `001AE568` | RankSpell_Fly | 2 | State 1 of the spell of D_0034C778: runs the move step and func_0017C738, leaves a turning trail particle (0x1C) and two sparks (0x22); a 0x200 hit raises the target spell_rank to 600 through effect_w29_b_max_actor_rank, a hit then plays sound 0x205 and starts state 2 for 61 frames |
 | `001AEC58` | ring_cast_g_spell_c_init | 0 | inherited from the handover, not reviewed |
-| `001AED88` | LobSpell_Init | 1 | Init of a thrown spell: move speed 25, gravity 1, vertical speed 0, 300-frame timer; its update func_001AEDB8 sets the launch velocity at frame 300 and moves through the gravity step effect_spell_state_funcs[2] |
+| `001AED88` | LobSpell_Init | 1 | Init of a thrown spell: move speed 25, gravity 1, vertical speed 0, 300-frame timer; its update LobSpell_Fly sets the launch velocity at frame 300 and moves through the gravity step effect_spell_state_funcs[2] |
+| `001AEDB8` | LobSpell_Fly | 1 | Update of the thrown spell LobSpell_Init sets up: at frame 300 sets the launch velocity (ring_w33_a_set_launch_vel), moves through the gravity step effect_spell_state_funcs[2], ends with SE 0x1773 on landing or on a func_0017C738 hit, else spawns its trail particle (kind 0x8E) |
 | `001AEF18` | ring_w33_a_set_launch_vel | 0 | inherited from the handover, not reviewed |
 | `001AEF90` | BurstShotSpell_Init | 1 | Init of the spell updated by func_001AEFC0: gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer |
 | `001AEFC0` | BurstShotSpell_Update | 1 | Moves the spell through the gravity step effect_spell_state_funcs[2] and func_0017C738; at frame 120 spawns four sparks (kind 0xC) a quarter turn apart round it, sized by the burst scale set in BurstShotSpell_Init |

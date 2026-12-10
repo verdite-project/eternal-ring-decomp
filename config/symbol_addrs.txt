@@ -2561,6 +2561,7 @@ RankSpell_Launch = 0x001AE4D8; // type:func
 RankSpell_Fly = 0x001AE568; // type:func
 ring_cast_g_spell_c_init = 0x001AEC58; // type:func
 LobSpell_Init = 0x001AED88; // type:func
+LobSpell_Fly = 0x001AEDB8; // type:func
 ring_w33_a_set_launch_vel = 0x001AEF18; // type:func
 BurstShotSpell_Init = 0x001AEF90; // type:func
 BurstShotSpell_Update = 0x001AEFC0; // type:func
