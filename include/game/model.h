@@ -18,6 +18,11 @@ extern CombatDodge combat_dodge_right;
 extern CombatDodge combat_dodge_left;
 extern f32 D_0032FE00[4];
 extern f32 D_0032FE10[4];
+extern f32 D_0035BA68;
+extern f32 D_0035BA70;
+extern f32 D_0035BAA4;
+extern f32 D_0035BAA8;
+extern f32 D_0035BAAC;
 /* The factor a stalker keeps of its speed when it moves the wrong way for its distance. */
 extern f32 stalker_speed_damping;
 

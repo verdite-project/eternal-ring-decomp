@@ -1193,6 +1193,7 @@ model_act_a_init_flyer = 0x0013A410; // type:func
 model_act_a_flyer_move = 0x0013A888; // type:func
 collision_w41_f_flyer_hover_step = 0x0013AD40; // type:func
 collision_w39_h_wing_attack = 0x0013AEA0; // type:func
+Flyer_DiveDrop = 0x0013AFC8; // type:func
 collision_w39_h_flyer_update = 0x0013B170; // type:func
 script_behav_hit_return_a = 0x0013B218; // type:func
 script_behav_burst_run = 0x0013B260; // type:func

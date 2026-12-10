@@ -22,7 +22,7 @@ void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, CollisionW41FActor *actor
         entity_w31_d_queue_step_handler(ctrl, collision_w39_h_wing_attack);
         break;
     case 1:
-        entity_w31_d_pick_step_handler(ctrl, 0x46, func_0013AFC8, collision_w39_h_wing_attack);
+        entity_w31_d_pick_step_handler(ctrl, 0x46, Flyer_DiveDrop, collision_w39_h_wing_attack);
         break;
     case 2:
     case 3:
@@ -33,7 +33,7 @@ void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, CollisionW41FActor *actor
 
         break;
     case 4:
-        entity_w31_d_queue_step_handler(ctrl, func_0013AFC8);
+        entity_w31_d_queue_step_handler(ctrl, Flyer_DiveDrop);
         break;
     }
 }

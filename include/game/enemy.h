@@ -130,7 +130,7 @@ void Ambusher_OrbitTarget(ActorCtrl *ctrl, ModelInstance *actor);
 void PatrolBoss_Die(ActorCtrl *ctrl, ModelInstance *actor);
 void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0013D088(ActorCtrl *ctrl, ModelInstance *actor);
-void func_0013AFC8(ActorCtrl *ctrl);
+void Flyer_DiveDrop(ActorCtrl *ctrl, ModelInstance *actor);
 void func_001527B0(ActorCtrl *ctrl, ModelInstance *actor);
 void Orb_Init(ActorCtrl *ctrl, ModelInstance *actor);
 void Orb_FireVolley(ActorCtrl *ctrl, ModelInstance *actor);

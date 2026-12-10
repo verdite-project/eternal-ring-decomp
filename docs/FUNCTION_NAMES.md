@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 188 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 189 |
 | 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
@@ -321,6 +321,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00141EE8` | `func_00141EE8` - -> `OrbStalker_TurnToTarget` 2 | turns the orb stalker toward its target: picks turn anim 12/13/14 from entity_ctrl_yaw_diff_to_target (beyond 100 deg), then hands back to the spit attack/idle step band |
 | 2026-12-10 | `0013D838` | `func_0013D838` - -> `PartSpin_Step` 2 | ramps ctrl velocity z to a cap over 18 frames, then decays it until the channel anim ends, advancing the spin angle each frame; returns 1 when the spin is done (collision_w47_i_part_idle waits on it) |
 | 2026-12-10 | `0013D9D0` | `func_0013D9D0` - -> `PartSpin_PlaceOnCircle` 2 | wraps the spin phase by its period, places the actor on a circle of the work radius around anchor_pos with cosf/sinf, sets its yaw and the yaw of stage prop 46 |
+| 2026-12-10 | `0013AFC8` | `func_0013AFC8` - -> `Flyer_DiveDrop` 2 | plays dive anim 0xE then 0xF, drops the flyer 124 units with a falling speed that grows each frame while it moves forward at a capped speed, then queues the flyer hover step func_0013A490 |
 
 ## Functions
 
@@ -842,6 +843,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013A888` | model_act_a_flyer_move | 0 | inherited from the handover, not reviewed |
 | `0013AD40` | collision_w41_f_flyer_hover_step | 0 | inherited from the handover, not reviewed |
 | `0013AEA0` | collision_w39_h_wing_attack | 0 | inherited from the handover, not reviewed |
+| `0013AFC8` | Flyer_DiveDrop | 2 | plays dive anim 0xE then 0xF, drops the flyer 124 units with a falling speed that grows each frame while it moves forward at a capped speed, then queues the flyer hover step func_0013A490 |
 | `0013B170` | collision_w39_h_flyer_update | 0 | inherited from the handover, not reviewed |
 | `0013B218` | script_behav_hit_return_a | 0 | inherited from the handover, not reviewed |
 | `0013B260` | script_behav_burst_run | 0 | inherited from the handover, not reviewed |

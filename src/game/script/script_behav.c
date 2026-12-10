@@ -9,7 +9,7 @@
 
 void script_behav_hit_return_a(ActorCtrl *ctrl) {
     if (effect_push_step_primary(ctrl, 3) != 0) {
-        entity_w31_d_queue_step_handler(ctrl, func_0013AFC8);
+        entity_w31_d_queue_step_handler(ctrl, Flyer_DiveDrop);
     }
 }
 
