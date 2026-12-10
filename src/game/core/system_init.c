@@ -36,7 +36,7 @@ void System_ClearWorkBuffers(void) {
     D_0035B8E4 = 0;
     for (i = 0; i < 0x100; i++) {
         func_00103F68(&entity_model_slots[i]);
-        entity_model_slots[i].tex_shifted = 0;
+        entity_model_slots[i].tex_bank_shifted = 0;
     }
 }
 

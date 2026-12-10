@@ -64,7 +64,7 @@ typedef struct {
     s16 active_id; /* 0x00 */
     s8 sub_state; /* 0x02 */
     u8 attr_flag; /* 0x03 */
-    EntityModelSlot *model; /* 0x04 */
+    ModelInstance *model; /* 0x04 */
     s32 type; /* 0x08 */
     s32 timer; /* 0x0C */
     f32 pos[4]; /* 0x10 */
