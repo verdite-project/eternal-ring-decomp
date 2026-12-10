@@ -463,6 +463,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `Spell_EmitWaveSpark` (`ring_wave_burst.c`) divides the elapsed time by 6 for `life`; written
   inline in the store it is scheduled before the position updates, as `life = elapsed / 6;`
   after them it matches.
+- **A double operation passes a short constant in an integer register.** Doubles go through
+  the soft-float helpers (`fptodp`, `dpsub`, `dptofp`); `TargetSnareSpell_SpawnSpark`
+  (`target_snare_spell_strike_fx.c`) builds 768.0 as `ori 0x8110` + `dsll32 15` with no
+  `.rodata` entry. Written `spell->pos[1] - 768.0` it matches; the value must be exact (784.0
+  gives a different `ori`), and a float literal drops the helper calls.
 - **A chained float zero stays in an FPU register.** `rot[0] = rot[1] = 0.0f;` stores
   `swc1 $fN` of an `mtc1 $0` register; separate statements store `sw $0`.
 
