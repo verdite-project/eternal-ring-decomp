@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 271 |
-| 1 | subsystem clear, exact role guessed | 67 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 272 |
+| 1 | subsystem clear, exact role guessed | 68 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -475,6 +475,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A6140` | `func_001A6140` - -> `SnareSpell_SpawnLockBurst` 2 | ring_spell_snare_lock calls it once at timer 0x20 with the lock sounds; spawns 16 particles (kind 0x97) fanned round the point in front of the caster, each with a SnareSpell_SpawnLockSparks cluster |
 | 2026-12-10 | `001A5F00` | `func_001A5F00` - -> `SnareSpell_SpawnLockSparks` 2 | called only by SnareSpell_SpawnLockBurst, once per burst particle: four small rising particles (kind 0xC) at the given point |
 | 2026-12-10 | `001A2820` | `func_001A2820` - -> `PillarSpell_SpawnBurst` 1 | PillarSpell_Burst calls it once at timer 4 with the burst sounds; four expanding particles (kinds 0x8B, 0x1E) at the spell position and four random sparks (0x29) |
+| 2026-12-10 | `00188020` | `func_00188020` - -> `SpinSpell_Charge` 2 | kind 0x1B state 0 (D_0034C168): at timer 10 spawns the cast effect, below 2 plays the launch sound and enters state 1 for 45 frames, as the other spell charges |
+| 2026-12-10 | `001880B8` | `func_001880B8` - -> `SpinSpell_Fly` 1 | kind 0x1B state 1: moves the spell, emits a dual burst on a hit and spawns a sprite each frame whose model yaw turns with the timer (a spinning spell) |
 
 ## Functions
 
@@ -1984,6 +1986,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00186DD8` | effect_w33_e_update | 0 | inherited from the handover, not reviewed |
 | `00186E10` | effect_w33_e_state_0 | 0 | inherited from the handover, not reviewed |
 | `00187FD8` | effect_w31_g_spell_a_update | 0 | inherited from the handover, not reviewed |
+| `00188020` | SpinSpell_Charge | 2 | kind 0x1B state 0 (D_0034C168): at timer 10 spawns the cast effect, below 2 plays the launch sound and enters state 1 for 45 frames, as the other spell charges |
+| `001880B8` | SpinSpell_Fly | 1 | kind 0x1B state 1: moves the spell, emits a dual burst on a hit and spawns a sprite each frame whose model yaw turns with the timer (a spinning spell) |
 | `001882B8` | effect_w38_i_spell_init | 0 | inherited from the handover, not reviewed |
 | `00188308` | effect_w31_g_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `00189198` | effect_w34_a_spell_init | 0 | inherited from the handover, not reviewed |

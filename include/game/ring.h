@@ -150,6 +150,8 @@ Spell *TrackSpell_FindNearestSpell(Spell *self, s32 team);
 Spell *OrbSpell_FindNearestSpell(Spell *self, s32 team);
 void func_00193300(f32 *from, f32 *to);
 void Spell_EmitGyroRings(Spell *spell);
+void SpinSpell_Charge(Spell *spell);
+void SpinSpell_Fly(Spell *spell);
 void TrapSpell_Charge(Spell *spell);
 void GroundTrailSpell_Charge(Spell *spell);
 void LatchSpell_Charge(Spell *spell);

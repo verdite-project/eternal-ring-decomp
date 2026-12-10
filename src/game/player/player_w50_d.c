@@ -5,8 +5,9 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "game/player.h"
 
-void player_w50_d_emit_dual_burst(PlayerW50DSpell *spell) {
+void player_w50_d_emit_dual_burst(Spell *spell) {
     f32 work_rot[4];
     Vec4 scale;
     Vec4 color;
