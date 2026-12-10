@@ -18,7 +18,7 @@ void VortexSpell_Grow(Spell *spell) {
         func_001A4A68(spell, SPELL_WORK(spell, SpellWorkVortex)->unk_3C,
                 SPELL_WORK(spell, SpellWorkVortex)->unk_40, 0.4f);
         SPELL_WORK(spell, SpellWorkVortex)->unk_40 += 2.5f;
-        func_001A4BC8(spell);
+        VortexSpell_SpawnSpark(spell);
     } else {
         color.vec[0] = color.vec[1] = 32.0f;
         color.vec[2] = 128.0f;
@@ -42,7 +42,7 @@ void VortexSpell_Strike(Spell *spell) {
     ring_spell_snare_release_target(spell);
     func_001A4A68(spell, SPELL_WORK(spell, SpellWorkVortex)->unk_3C,
             SPELL_WORK(spell, SpellWorkVortex)->unk_40, 0.4f);
-    func_001A4BC8(spell);
+    VortexSpell_SpawnSpark(spell);
     if (spell->timer == 0x91) {
         ring_cast_h_spawn_rings_a(spell);
         sound_ops_a_play_se_3d(0x215, 0x37007F, spell->pos, 2560.0f);
@@ -93,7 +93,7 @@ void VortexSpell_Shrink(Spell *spell) {
         alpha = (f32)(spell->timer - 0x40) * 0.015625f;
         color.vec[0] = color.vec[1] = color.vec[2] = 128.0f;
         effect_w33_c_spawn_camera_flash(color.vec, alpha);
-        func_001A4BC8(spell);
+        VortexSpell_SpawnSpark(spell);
     }
 
     color.vec[0] = color.vec[1] = (f32)spell->timer * 223.0f * 0.0078125f + 32.0f;
@@ -102,5 +102,5 @@ void VortexSpell_Shrink(Spell *spell) {
             SPELL_WORK(spell, SpellWorkVortex)->unk_40, 0.4f);
     SPELL_WORK(spell, SpellWorkVortex)->unk_3C -= 32.0f;
     SPELL_WORK(spell, SpellWorkVortex)->unk_40 *= 0.95f;
-    func_001A4BC8(spell);
+    VortexSpell_SpawnSpark(spell);
 }

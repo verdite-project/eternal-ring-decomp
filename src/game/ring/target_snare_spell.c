@@ -20,7 +20,7 @@ void TargetSnareSpell_Grow(Spell *spell) {
     }
 
     func_001A75D0(spell, scale_a, scale_b);
-    func_001A7418(spell, scale_a, scale_b);
+    TargetSnareSpell_SpawnSpinRing(spell, scale_a, scale_b);
     func_001A7130(spell, (f32)(0xB4 - spell->timer) / 180.0f);
     if (spell->timer == 1) {
         func_001A7BD0(spell);
@@ -44,20 +44,20 @@ void TargetSnareSpell_Strike(Spell *spell) {
         }
 
         func_001A75D0(spell, 1.0f, scale);
-        func_001A7418(spell, 1.0f, 1.0f);
+        TargetSnareSpell_SpawnSpinRing(spell, 1.0f, 1.0f);
     } else {
-        func_001A7418(spell, 1.0f, (f32)spell->timer / 38.0f);
+        TargetSnareSpell_SpawnSpinRing(spell, 1.0f, (f32)spell->timer / 38.0f);
     }
 
     func_001A7130(spell, 1.0f);
     ring_cast_k_release_target(spell);
-    func_001A8668(spell);
+    TargetSnareSpell_SpawnSpark(spell);
     if (spell->timer - 0x42 < 5U) {
         func_001A81B0(spell);
     }
 
     if (spell->timer == 0x46) {
-        func_001A7D78(spell);
+        TargetSnareSpell_SpawnRings(spell);
         func_001A7FD0(spell);
         sound_ops_a_play_se_3d(0x216, 0x3C006C, spell->pos, 2560.0f);
     }

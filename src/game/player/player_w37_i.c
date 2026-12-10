@@ -24,7 +24,7 @@ void player_w37_i_sky_charge(PlayerW37ISpell *spell) {
 
     Vector_Copy(work_vec, spell->pos);
     work_vec[1] = spell->param_a;
-    func_001A2528(work_vec, 0x3C - spell->timer, 1.0f);
+    SkySpell_SpawnColumn(work_vec, 0x3C - spell->timer, 1.0f);
     if (spell->timer == 1) {
         spell->timer = 2;
         spell->state = 1;

@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 247 |
-| 1 | subsystem clear, exact role guessed | 40 |
+| 1 | subsystem clear, exact role guessed | 46 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -424,6 +424,12 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019EBC0` | `func_0019EBC0` - -> `Spell_EmitGyroRings` 2 | three ring particles (kind 0x17) at the spell on crossed axes (base, +90 degrees pitch, +90 degrees yaw) turning with the frame counter, each pulsing by its own sine and faded in over the first 60 frames |
 | 2026-12-10 | `0019D090` | `func_0019D090` - -> `Spell_EmitScaledBeam` 2 | Spell_EmitBeam with the beam width scaled by a radius argument (radius * 0.15 / 5 across, radius / 16 deep), palette colour 4 at double strength; ring_act_spawn_random_arc draws its arcs with it |
 | 2026-12-10 | `001A04D8` | `func_001A04D8` - -> `Spell_EmitWaveSpark` 2 | spawns one particle (kind 0x21) at a random heading on a circle round the spell whose radius grows with elapsed/180 (up to 350), life 30 + elapsed/6; StormSpell_Charge runs it with Spell_EmitWaveRing |
+| 2026-12-10 | `001A2528` | `func_001A2528` - -> `SkySpell_SpawnColumn` 1 | Called by the sky spell states; spawns one upright particle (kind 0x88) 600 below the given point, its height grown with the timer. |
+| 2026-12-10 | `001A3A40` | `func_001A3A40` - -> `DropSpell_SpawnShards` 1 | Called by DropSpell_Lift; spawns three particles (kind 0x58) at the spell, each turned by a random angle from the spell rotation reversed. |
+| 2026-12-10 | `001A4BC8` | `func_001A4BC8` - -> `VortexSpell_SpawnSpark` 1 | Called by the vortex states; spawns one particle (kind 0x25) at a random point within 350 of the spell. |
+| 2026-12-10 | `001A7418` | `func_001A7418` - -> `TargetSnareSpell_SpawnSpinRing` 1 | Called by TargetSnareSpell_Grow/Strike; spawns one particle (kind 0x8B) under the spell, turning with the frame counter, scaled by its arguments. |
+| 2026-12-10 | `001A7D78` | `func_001A7D78` - -> `TargetSnareSpell_SpawnRings` 1 | Called by TargetSnareSpell_Strike; spawns four flat particles (kinds 0x94, 0x23) at the spell in palette colours 4 and 5. |
+| 2026-12-10 | `001A8668` | `func_001A8668` - -> `TargetSnareSpell_SpawnSpark` 1 | Called by TargetSnareSpell_Strike; spawns one particle (kind 0x25) at a random point within 350 of the spell, 768 below it (as VortexSpell_SpawnSpark). |
 
 ## Functions
 
@@ -2168,17 +2174,20 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A21B8` | Spell_EmitGroundSpray | 2 | spawns 32 particles (kind 0x57) 16 units off the given point at random headings and upward pitches; SkySpell_Fall runs it at its ground point |
 | `001A2438` | ring_cast_d_init_target_ground_pos | 0 | inherited from the handover, not reviewed |
 | `001A24A8` | ring_cast_d_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
+| `001A2528` | SkySpell_SpawnColumn | 1 | Called by the sky spell states; spawns one upright particle (kind 0x88) 600 below the given point, its height grown with the timer. |
 | `001A26E8` | player_w40_d_emit_beam_hit | 0 | inherited from the handover, not reviewed |
 | `001A2F58` | ring_cast_d_spawn_swirl_particle | 0 | inherited from the handover, not reviewed |
 | `001A3190` | ring_cast_d_spawn_pillar_burst | 0 | inherited from the handover, not reviewed |
 | `001A33B8` | ring_cast_d_spawn_aura_pulse | 0 | inherited from the handover, not reviewed |
 | `001A36E0` | ring_cast_h_init_target_pos_a | 0 | inherited from the handover, not reviewed |
 | `001A3738` | ring_cast_h_snap_pos_to_ground_a | 0 | inherited from the handover, not reviewed |
+| `001A3A40` | DropSpell_SpawnShards | 1 | Called by DropSpell_Lift; spawns three particles (kind 0x58) at the spell, each turned by a random angle from the spell rotation reversed. |
 | `001A3D00` | ring_cast_h_spawn_glow_a | 0 | inherited from the handover, not reviewed |
 | `001A3EC0` | ring_cast_h_init_target_pos_b | 0 | inherited from the handover, not reviewed |
 | `001A3F30` | ring_cast_h_snap_pos_to_ground_b | 0 | inherited from the handover, not reviewed |
 | `001A40A0` | ring_cast_h_spawn_rings_a | 0 | inherited from the handover, not reviewed |
 | `001A4710` | ring_cast_h_spawn_orb_a | 0 | inherited from the handover, not reviewed |
+| `001A4BC8` | VortexSpell_SpawnSpark | 1 | Called by the vortex states; spawns one particle (kind 0x25) at a random point within 350 of the spell. |
 | `001A4DC0` | ring_cast_c_snap_target_to_ground | 0 | inherited from the handover, not reviewed |
 | `001A4E18` | ring_cast_c_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
 | `001A5360` | ring_cast_c_calc_front_pos | 0 | inherited from the handover, not reviewed |
@@ -2189,8 +2198,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A6640` | ring_cast_c_snap_pos_floor | 0 | inherited from the handover, not reviewed |
 | `001A6AD8` | ring_cast_b_emit_charge_ring | 0 | inherited from the handover, not reviewed |
 | `001A6BA0` | ring_w50_g_update_orbit_pos | 0 | inherited from the handover, not reviewed |
+| `001A7418` | TargetSnareSpell_SpawnSpinRing | 1 | Called by TargetSnareSpell_Grow/Strike; spawns one particle (kind 0x8B) under the spell, turning with the frame counter, scaled by its arguments. |
 | `001A7CA8` | ring_cast_b_sync_target_pos | 0 | inherited from the handover, not reviewed |
 | `001A7CE0` | ring_cast_b_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
+| `001A7D78` | TargetSnareSpell_SpawnRings | 1 | Called by TargetSnareSpell_Strike; spawns four flat particles (kinds 0x94, 0x23) at the spell in palette colours 4 and 5. |
+| `001A8668` | TargetSnareSpell_SpawnSpark | 1 | Called by TargetSnareSpell_Strike; spawns one particle (kind 0x25) at a random point within 350 of the spell, 768 below it (as VortexSpell_SpawnSpark). |
 | `001A8A00` | ring_cast_a_spawn_random_bolt | 0 | inherited from the handover, not reviewed |
 | `001A8DC8` | ring_w37_g_spawn_floor_ripple | 0 | inherited from the handover, not reviewed |
 | `001A91A8` | ring_cast_a_probe_max_height | 0 | inherited from the handover, not reviewed |

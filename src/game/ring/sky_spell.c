@@ -32,7 +32,7 @@ void SkySpell_Fall(Spell *spell) {
     Spell_EmitGroundDust(spell->pos);
     Vector_Copy(pos, spell->pos);
     pos[1] = SPELL_WORK(spell, SpellWorkSky)->origin_y;
-    func_001A2528(pos, 60, 1.0f);
+    SkySpell_SpawnColumn(pos, 60, 1.0f);
     Vector_Copy(ground, spell->pos);
     ring_cast_d_snap_pos_to_ground(ground);
     if (spell->pos[1] > ground[1]) {
@@ -88,7 +88,7 @@ void SkySpell_Strike(Spell *spell) {
         steps = 60;
     }
 
-    func_001A2528(pos, steps, 1.0f);
+    SkySpell_SpawnColumn(pos, steps, 1.0f);
     if (spell->timer == 1) {
         spell->timer = 0x5D;
         spell->state = 3;

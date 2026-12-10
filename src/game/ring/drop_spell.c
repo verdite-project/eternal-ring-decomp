@@ -38,7 +38,7 @@ void DropSpell_Lift(Spell *spell) {
     }
 
     if (spell->timer < 16) {
-        func_001A3A40(spell);
+        DropSpell_SpawnShards(spell);
         func_001A37C0(spell);
     }
 
