@@ -321,6 +321,19 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkGlide;
 
+/* The vortex kind: the angle round its centre (index into sin_cos_table), the rise per frame
+   and its change, the spin per frame and its change, and the radius. */
+typedef struct {
+    u8 pad_00[0x6C];
+    s32 angle_idx;
+    f32 rise;
+    f32 rise_accel;
+    f32 spin;
+    f32 spin_accel;
+    f32 radius;
+    u8 pad_84[0xC];
+} ParticleWorkVortex;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */

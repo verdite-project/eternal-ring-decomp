@@ -9,6 +9,7 @@ extern s32 D_003306F8[4][4];
 extern f32 D_0034C310[4];
 extern const Vec4 D_00354DA0;
 extern const Vec4 D_00354DB0;
+extern const Vec4 D_00354DD0;
 
 s32 effect_behav_rand_slot(void);
 void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible);
@@ -177,6 +178,7 @@ void Particle_UpdateGlide(Particle *particle);
 void Particle_UpdateDriftFade(Particle *particle);
 void Particle_UpdateBeamDrift(Particle *particle);
 void Particle_UpdateSpiralRise(Particle *particle);
+void Particle_LiftVortex(Particle *particle);
 void Particle_InitCenteredGlow(Particle *particle);
 void Particle_UpdateCenteredGlow(Particle *particle);
 void Particle_UpdateGlowRise(Particle *particle);
