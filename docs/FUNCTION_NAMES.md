@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 97 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 233 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 234 |
 | 1 | subsystem clear, exact role guessed | 39 |
 | 0 | best guess | 1815 |
 
@@ -407,6 +407,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019C3A0` | `func_0019C3A0` - -> `Spell_CenterOnOwnerBones` 2 | Places the spell midway between two bones (0x1A, 0x1D) of its owner and sparks between them while they are closer than 30; ends when the owner is gone. |
 | 2026-12-10 | `0019BEC8` | `func_0019BEC8` - -> `RingSeal_Strike` 1 | State 0 of the seal ring (D_0034C300[0]): runs its effect over the timer, then sets state 1, spawns the seal effect and runs the hit test (scale 0.75), with a sound on a hit. |
 | 2026-12-10 | `0019BFA0` | `func_0019BFA0` - -> `RingSeal_Restrike` 1 | State 1 of the seal ring (D_0034C300[1]): runs its effect over the timer, then sets state 2 (hold), clears the hit record and runs the hit test again (scale 0.25), with a sound on a hit. |
+| 2026-12-10 | `0019BB08` | `func_0019BB08` - -> `RingBind_Strike` 2 | State 1 of the bind ring (D_0034C2F0[1]): hit tests at frames 0x38, 0x62, 0x94 (scale 0.2) and 0xC (0.4) with a sound on each hit, then state 2 (hold). |
 
 ## Functions
 
@@ -2084,6 +2085,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019B9A8` | ring_act_aura_noop | 0 | inherited from the handover, not reviewed |
 | `0019B9B0` | RingBind_Init | 2 | spell init table entry: on a free slot with a target within 2048 it snaps to the target centre, marks it (0x120) and starts state 0, else ends in state 3; ring_act_bind_update, the next function, runs its states, as ring_act_seal_init precedes ring_act_seal_update |
 | `0019BA58` | ring_act_bind_update | 0 | inherited from the handover, not reviewed |
+| `0019BB08` | RingBind_Strike | 2 | State 1 of the bind ring (D_0034C2F0[1]): hit tests at frames 0x38, 0x62, 0x94 (scale 0.2) and 0xC (0.4) with a sound on each hit, then state 2 (hold). |
 | `0019BCD8` | ring_act_bind_hold | 0 | inherited from the handover, not reviewed |
 | `0019BCE0` | ring_act_bind_fade | 0 | inherited from the handover, not reviewed |
 | `0019BDB0` | ring_act_hide_target | 0 | inherited from the handover, not reviewed |
