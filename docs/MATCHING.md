@@ -298,6 +298,25 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`gfx.h`, the same `while` inside `do { } while (0)`) three stores of the texture coordinates
   before the draw call move (3 of 84 instructions differ), written out as the bare `while` it
   matches. `UiBorder_DrawVLine` and the other sprite draws of the unit match with the macro.
+- **A function declared with a value type that returns no value keeps the return register
+  live on every exit.** `func_0013D088` (the patrol boss turn-and-charge step, package 11)
+  matches only as `s32` with no `return` value: as `void`, reorg fills the delay slot of
+  the `beqz` to the epilogue with `addiu $2, $0, 4` and the function is one instruction
+  short. Written as `s32` the build matches, but host clang reports `-Wreturn-type`, so it is
+  not committed (see match/pkg11/func_0013D088/).
+- **A clamp written as one nested conditional gives `bc1tl` into a shared store; the
+  `if`/`else if` form gives `bc1f` and a `b`.** `Flyer_Circle` (`flyer_circle.c`)
+  matches with a file-local `CLAMP(x, lo, hi)` (`x < lo ? lo : hi < x ? hi : x`) and with
+  `rate = (limit <= v) ? v : (v <= -limit) ? v : (v < 0.0f) ? -limit : limit;` for the
+  keep-a-minimum-turn case. `PartSpin_Step` (`part_spin.c`) matches only as
+  `v = MAX(v + inc, cap);` with no local (a local, or `if`, inverts the branch).
+- **`cur = m; m = c ? cur + a : cur - a;` loads the member once into the branch delay slot
+  and stores once after the join.** `Flyer_Circle`: `+=`/`-=` in each arm loads in each
+  arm (50 of 248 differ).
+- **The same expression passed as two arguments is computed once into the first argument
+  register and copied with `mov.s`.** `Stalker_ChaseTarget` (`stalker_chase.c`) passes
+  `D_0035BBEC * PI / 180.0f` twice to `entity_act_h_rand_signed_range_f32`; a local
+  computes into a temporary first.
 - **The colour-step statements of an init callback are part of the store-order search.**
   `Particle_InitGrowTumble` (`particle_tumble.c`) matches only with its three colour-step
   divides between the growth store and the scale stores (all 5,040 orders of the other stores
