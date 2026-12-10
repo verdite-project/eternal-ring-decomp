@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 252 |
-| 1 | subsystem clear, exact role guessed | 46 |
+| 1 | subsystem clear, exact role guessed | 50 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -435,6 +435,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001914A8` | `func_001914A8` - -> `MinorHealSpell_Update` 2 | Update of spell kind 0x3A (D_0034BD68): camera flash while the timer runs down, adds func_001BBC00(stats, elem_power) * 16 / 10 HP at 0x30 (HealSpell_Update adds * 32 / 10). |
 | 2026-12-10 | `00191640` | `func_00191640` - -> `MinorHealSpell_SpawnSprites` 2 | Called by the kind 0x3A init (map_zone_a_heal_init_a): spawns 16 screen sprites (kind 0x35) at random points, as HealSpell_SpawnSprites does for the larger heal. |
 | 2026-12-10 | `0018EE70` | `func_0018EE70` - -> `GroundTrailSpell_Charge` 2 | State 0 of spell kind 0x35 (D_0034C1D0): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x218 and enters state 1, which runs the ground move step. |
+| 2026-12-10 | `0018E200` | `func_0018E200` - -> `TrapSpell_Charge` 1 | State 0 of spell kind 0x34 (D_0034C1C0): spawns the cast effect 0xE at timer 10, then plays SE 0x1F4 and enters state 1, which waits up to 0x4B0 frames for a hit or the ground. |
+| 2026-12-10 | `0018F200` | `func_0018F200` - -> `LatchSpell_Charge` 1 | State 0 of spell kind 0x36 (D_0034C1D8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 follows the struck target (effect_w33_c_follow_target_center). |
+| 2026-12-10 | `00190238` | `func_00190238` - -> `WhirlSpell_Charge` 1 | State 0 of spell kind 0x38 (D_0034C1E8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 spins the spell where it struck. |
+| 2026-12-10 | `00190720` | `func_00190720` - -> `GroundRushSpell_Charge` 1 | State 0 of spell kind 0x39 (D_0034C1F8): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x1F7 and enters state 1, which runs the ground move step. |
 
 ## Functions
 
@@ -1981,16 +1985,20 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018D9C8` | effect_w35_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `0018E180` | effect_emit_b_ring_init | 0 | inherited from the handover, not reviewed |
 | `0018E1C8` | effect_emit_b_ring_update | 0 | inherited from the handover, not reviewed |
+| `0018E200` | TrapSpell_Charge | 1 | State 0 of spell kind 0x34 (D_0034C1C0): spawns the cast effect 0xE at timer 10, then plays SE 0x1F4 and enters state 1, which waits up to 0x4B0 frames for a hit or the ground. |
 | `0018EDF0` | effect_emit_b_trail_init | 0 | inherited from the handover, not reviewed |
 | `0018EE38` | effect_emit_b_trail_update | 0 | inherited from the handover, not reviewed |
 | `0018EE70` | GroundTrailSpell_Charge | 2 | State 0 of spell kind 0x35 (D_0034C1D0): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x218 and enters state 1, which runs the ground move step. |
 | `0018F170` | effect_emit_b_orb_init | 0 | inherited from the handover, not reviewed |
 | `0018F1C8` | effect_emit_b_orb_update | 0 | inherited from the handover, not reviewed |
+| `0018F200` | LatchSpell_Charge | 1 | State 0 of spell kind 0x36 (D_0034C1D8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 follows the struck target (effect_w33_c_follow_target_center). |
 | `0018FC10` | effect_emit_b_ground_init | 0 | inherited from the handover, not reviewed |
 | `001901A0` | player_w50_h_burst_spell_init | 0 | inherited from the handover, not reviewed |
 | `001901F0` | player_w30_g_spell_update | 0 | inherited from the handover, not reviewed |
+| `00190238` | WhirlSpell_Charge | 1 | State 0 of spell kind 0x38 (D_0034C1E8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 spins the spell where it struck. |
 | `00190688` | player_w34_b_spell_init | 0 | inherited from the handover, not reviewed |
 | `001906D8` | player_w34_b_spell_update | 0 | inherited from the handover, not reviewed |
+| `00190720` | GroundRushSpell_Charge | 1 | State 0 of spell kind 0x39 (D_0034C1F8): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x1F7 and enters state 1, which runs the ground move step. |
 | `00191440` | map_zone_a_heal_init_a | 0 | inherited from the handover, not reviewed |
 | `001914A8` | MinorHealSpell_Update | 2 | Update of spell kind 0x3A (D_0034BD68): camera flash while the timer runs down, adds func_001BBC00(stats, elem_power) * 16 / 10 HP at 0x30 (HealSpell_Update adds * 32 / 10). |
 | `00191640` | MinorHealSpell_SpawnSprites | 2 | Called by the kind 0x3A init (map_zone_a_heal_init_a): spawns 16 screen sprites (kind 0x35) at random points, as HealSpell_SpawnSprites does for the larger heal. |
