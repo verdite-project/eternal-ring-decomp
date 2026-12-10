@@ -133,7 +133,7 @@ void func_001A3490(Spell *spell, f32 fall, f32 rise);
 void func_001A3608(Spell *spell);
 void func_001A37C0(Spell *spell);
 void func_001A3A40(Spell *spell);
-void func_001A0E68(Spell *spell);
+void Spell_EmitStarBurst(Spell *spell);
 void player_w40_d_emit_beam_hit(Spell *spell, f32 *pos, f32 *target_pos);
 void func_001A1B90(f32 *pos);
 void func_001A21B8(f32 *pos);

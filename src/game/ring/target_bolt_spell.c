@@ -31,7 +31,7 @@ void TargetBoltSpell_Fly(Spell *spell) {
         case 1:
         case 0x200:
             Spell_EmitFloorSpray(spell);
-            func_001A0E68(spell);
+            Spell_EmitStarBurst(spell);
             sound_ops_a_play_se_3d(5, 0x3A0080, spell->pos, 2560.0f);
             break;
         case 0x100:
