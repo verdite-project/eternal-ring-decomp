@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 289 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 290 |
 | 1 | subsystem clear, exact role guessed | 105 |
 | 0 | best guess | 1815 |
 
@@ -531,6 +531,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001845B8` | `func_001845B8` - -> `DustRing_Update` 1 | Update of spell kind 0x14 (spawned by entity_w46_h_spawn_spell_params with count, life and speed; init effect_w34_c_wave_spell_init): spawns max_timer brown particles fanned round the spell at the floor height |
 | 2026-12-10 | `001823F0` | `func_001823F0` - -> `FloatOrbSpell_Fly` 1 | State 1 of spell kind 0xB (D_0034C120, init effect_emit_f_orb_d_init): moves by the 3D move step bobbing on a sine of the frame counter with a palette-1 glow and two sparks; a hit or the end of its time plays sounds 0x200/0x201 and starts state 2 |
 | 2026-12-10 | `00181EF8` | `func_00181EF8` - -> `GreenOrbSpell_Linger` 1 | State 2 of spell kind 0xA (D_0034C110, init effect_emit_f_orb_c_init; state 0 spawns a ring of green particles): stays in place with a hit test every frame, at timer 60 bursts grey dust and 24 green sparks |
+| 2026-12-10 | `00183948` | `func_00183948` - -> `ImpactBurst_Update` 2 | Update of spell kind 0x10, which Spell_FallAndSpawnImpact spawns where a falling spell lands (init effect_emit_d_burst_init, 60 frames): a looping sound, and at timer 0x3C a flash, a spark and up to eight beams cast outward along the floor |
 
 ## Functions
 
@@ -2030,6 +2031,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001835E0` | ChargeOrbSpell_Init | 1 | Init of spell kind 0xF (D_0034BB30): fall speed 25, gravity 1 and a charge of 0.1 that ChargeOrbSpell_Update grows the orb by |
 | `00183618` | ChargeOrbSpell_Update | 1 | Update of spell kind 0xF (D_0034BD68): while charging it sits between two bones of its caster scaled by the charge, at full charge it is thrown and falls, spawning kind 0x10 on impact |
 | `00183930` | effect_emit_d_burst_init | 0 | inherited from the handover, not reviewed |
+| `00183948` | ImpactBurst_Update | 2 | Update of spell kind 0x10, which Spell_FallAndSpawnImpact spawns where a falling spell lands (init effect_emit_d_burst_init, 60 frames): a looping sound, and at timer 0x3C a flash, a spark and up to eight beams cast outward along the floor |
 | `00183D78` | effect_emit_d_beam_init | 0 | inherited from the handover, not reviewed |
 | `00183D88` | effect_emit_d_beam_update | 0 | inherited from the handover, not reviewed |
 | `00183E90` | effect_emit_d_arc_init | 0 | inherited from the handover, not reviewed |
