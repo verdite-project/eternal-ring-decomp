@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 133 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 341 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 134 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 342 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -633,6 +633,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C5188` | `func_001C5188` - -> `Movie_PlayStream` 3 | the movie play loop (Sony ezmpeg playMpeg): reads the file into the read buffer, demuxes it, starts display and audio once both are preset, lets the pad skip after 16 frames, then flushes the decoder; called by Movie_RunStream between Movie_InitPlayback and Movie_StopPlayback |
 | 2026-12-10 | `00176F98` | `func_00176F98` - -> `MenuParticle_StepDrift` 2 | Menu particle step callback (step table entries 0 and 3): adds the velocity to the position, damps x/z by 0.99, scales y by 1.01 and lowers the alpha by 2 |
 | 2026-12-10 | `0017B810` | `func_0017B810` - -> `HudMessage_Update` 2 | Draws the first active hud_messages entry centred at y 0xC0 with its fade and colour, fades it in over 16 frames and out under 0x33 frames left, frees it when the timer runs out, then moves active entries to the front |
+| 2026-12-10 | `001C2B10` | `func_001C2B10` - -> `McSave_PickSlot` 2 | State 2 of McSave_UpdateScreen: polls the slot menu, stores choice - 1 as active_slot and in load mode refuses a slot whose slot_to_dir is -1 (empty) |
+| 2026-12-10 | `001C2BB8` | `func_001C2BB8` - -> `McSave_ConfirmSlot` 3 | Draws the Save?/Load?/Overwrite? box with a Yes/No cursor; Yes returns state 4 (the save or load), No or cancel return state 2 (the slot list) |
 
 ## Functions
 
@@ -2801,6 +2803,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C2258` | McSave_PollCardInfo | 2 | issues sceMcGetInfo through McSave_RequestCardInfo, returns -1 while it is pending, then the error screen state for a removed or changed card; called by the later card states |
 | `001C2400` | McSave_RequestDir | 0 | inherited from the handover, not reviewed |
 | `001C2440` | McSave_Noop | 0 | inherited from the handover, not reviewed |
+| `001C2B10` | McSave_PickSlot | 2 | State 2 of McSave_UpdateScreen: polls the slot menu, stores choice - 1 as active_slot and in load mode refuses a slot whose slot_to_dir is -1 (empty) |
+| `001C2BB8` | McSave_ConfirmSlot | 3 | Draws the Save?/Load?/Overwrite? box with a Yes/No cursor; Yes returns state 4 (the save or load), No or cancel return state 2 (the slot list) |
 | `001C3030` | McSave_OpenWriteFile | 0 | inherited from the handover, not reviewed |
 | `001C3060` | McSave_OpenReadFile | 0 | inherited from the handover, not reviewed |
 | `001C3090` | McSave_WriteFile | 0 | inherited from the handover, not reviewed |

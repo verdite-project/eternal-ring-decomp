@@ -27,11 +27,11 @@ s32 McSave_UpdateScreen(void) {
         break;
     case 2:
         item_w44_h_set_icon_flag();
-        next = func_001C2B10();
+        next = McSave_PickSlot();
         mc_save_work.pending_op = mc_save_work.current_op;
         break;
     case 3:
-        next = func_001C2BB8();
+        next = McSave_ConfirmSlot();
         mc_save_work.pending_op = mc_save_work.current_op;
         break;
     case 4:

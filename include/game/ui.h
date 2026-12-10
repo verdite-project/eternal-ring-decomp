@@ -174,6 +174,7 @@ void func_00170D18(void);
 s32 func_0016B6F0(s32 mode, s32 param1);
 void func_00177858(s32 pos_x, s32 pos_y, const char *text);
 void func_00178028(s32 pos_x, s32 pos_y, const char *text);
+void func_0017ADC0(s32 x, s32 y, s32 width, s32 height, s32 color, s32 alpha);
 void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 void ListMenu_Open(s32 menu_id, s32 selected);
 void func_0016AB80(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha);
