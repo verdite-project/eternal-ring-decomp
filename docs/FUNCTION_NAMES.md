@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 95 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 210 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 212 |
 | 1 | subsystem clear, exact role guessed | 13 |
 | 0 | best guess | 1815 |
 
@@ -356,6 +356,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00156178` | `func_00156178` - -> `Wyvern_FlyToGoalAndLand` 1 | step handler: turns toward the target or swims to the goal at 0x30/0x34/0x54, plays the land animation (anim 9) with a landing hit, folds the wings (anim 8), then queues enemy_w41_e_wyvern_combo_step |
 | 2026-12-10 | `00193020` | `func_00193020` - -> `TrackSpell_FindNearestSpell` 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_track_update stores it as its target spell |
 | 2026-12-10 | `001934E0` | `func_001934E0` - -> `OrbSpell_FindNearestSpell` 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_orb_init/update store it as the target spell |
+| 2026-12-10 | `00193B68` | `func_00193B68` - -> `StormSpell_Charge` 2 | state 0 of the storm spell (D_0034C218[0], dispatched by player_spell_storm_update): grows the ring wave over 0xB4 frames, starts the looping sound, then switches to state 1 |
+| 2026-12-10 | `00193F68` | `func_00193F68` - -> `StormSpell_FadeOut` 2 | state 2 of the storm spell (D_0034C218[2]): stops the looping sound at frame 40, shrinks the ring effect and fades the camera flash |
 
 ## Functions
 
@@ -1929,6 +1931,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00193608` | player_spell_burst_init | 0 | inherited from the handover, not reviewed |
 | `00193AA0` | player_spell_storm_init | 0 | inherited from the handover, not reviewed |
 | `00193B30` | player_spell_storm_update | 0 | inherited from the handover, not reviewed |
+| `00193B68` | StormSpell_Charge | 2 | state 0 of the storm spell (D_0034C218[0], dispatched by player_spell_storm_update): grows the ring wave over 0xB4 frames, starts the looping sound, then switches to state 1 |
+| `00193F68` | StormSpell_FadeOut | 2 | state 2 of the storm spell (D_0034C218[2]): stops the looping sound at frame 40, shrinks the ring effect and fades the camera flash |
 | `001940F8` | player_spell_fade_color_a | 0 | inherited from the handover, not reviewed |
 | `00194440` | player_w38_f_target_spell_init | 0 | inherited from the handover, not reviewed |
 | `001944E8` | player_spell_barrage_update | 0 | inherited from the handover, not reviewed |

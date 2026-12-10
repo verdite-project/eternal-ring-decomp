@@ -720,7 +720,7 @@ typedef struct SpellWorkEmit {
 typedef struct SpellWorkMove {
     u8 pad_00[0x24];
     Particle *active_slot;
-    void *effect;
+    Particle *effect;
     u8 pad_2C[0x4];
     f32 move_speed;
     u8 pad_34[0x8];
