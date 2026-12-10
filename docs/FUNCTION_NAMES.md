@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 284 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 286 |
 | 1 | subsystem clear, exact role guessed | 88 |
 | 0 | best guess | 1815 |
 
@@ -509,6 +509,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018E7B0` | `func_0018E7B0` - -> `TrapSpell_Spring` 2 | Trap spell state 2, set by TrapSpell_AwaitTrigger when an actor touches the trap: its sparks and burst; at timer 1 stops the loop sound and plays SE 0x1F8. |
 | 2026-12-10 | `0018F298` | `func_0018F298` - -> `LatchSpell_Fly` 2 | Latch spell state 1 (between LatchSpell_Charge and LatchSpell_Cling): runs the move step, bobs the spell and draws two turning sprites; a hit (func_0017C738) starts state 2 with timer 0x12D, marks the target and plays SE 0x209. |
 | 2026-12-10 | `00193C10` | `func_00193C10` - -> `StormSpell_Strike` 2 | Storm spell state 1 (StormSpell_Charge sets state 1, timer 0x141): every 15 frames a bolt (0x77) at a random point 50-300 from the spell with SE 0x211, burst, splash and a hit test; at timer 1 state 2 (StormSpell_FadeOut). |
+| 2026-12-10 | `00199760` | `func_00199760` - -> `BoltSpell_Fly` 2 | State 0 of the bolt spell (D_0034C2C0[0]): runs the move step, draws two pulsing sprites (0x21, 0x22) that shrink over its last 16 frames; a hit (func_0017C738) starts state 1 with timer 2. |
+| 2026-12-10 | `00199AE0` | `func_00199AE0` - -> `BoltSpell_Burst` 2 | State 1 of the bolt spell (D_0034C2C0[1], entered from BoltSpell_Fly on a hit): a flash (0x22) and six sparks (0xC) spread round a full turn. |
 
 ## Functions
 
@@ -2209,6 +2211,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00198F08` | BoltStormSpell_Update | 2 | update of spell kind 0x53 (update table D_0034BD68): charges until timer 0x40, then spawns 32 spells 0x54 (the bolt, BoltSpell_Init) with SPELL_DEF(0x2D) and plays 0x1FB three times |
 | `00199660` | BoltSpell_Init | 1 | Init of the kind whose update is ring_cast_k_update_bolt (init table D_0034BB30): binds the target and starts the spell 32 units back along its direction. |
 | `00199718` | ring_cast_k_update_bolt | 0 | inherited from the handover, not reviewed |
+| `00199760` | BoltSpell_Fly | 2 | State 0 of the bolt spell (D_0034C2C0[0]): runs the move step, draws two pulsing sprites (0x21, 0x22) that shrink over its last 16 frames; a hit (func_0017C738) starts state 1 with timer 2. |
+| `00199AE0` | BoltSpell_Burst | 2 | State 1 of the bolt spell (D_0034C2C0[1], entered from BoltSpell_Fly on a hit): a flash (0x22) and six sparks (0xC) spread round a full turn. |
 | `00199D48` | player_w39_c_spell_init | 0 | inherited from the handover, not reviewed |
 | `00199E08` | ring_cast_k_update_snare | 0 | inherited from the handover, not reviewed |
 | `00199E40` | TargetSnareSpell_Grow | 1 | State 0 of the kind updated by ring_cast_k_update_snare (state table D_0034C2C8): scales its effects up over 120 frames, then hides and releases the target. |
