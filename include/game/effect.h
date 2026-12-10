@@ -185,6 +185,7 @@ void effect_w33_b_spell_6_init(Spell *spell);
 void effect_w33_b_spell_7_init(Spell *spell);
 void SparkEmitter_Update(Spell *spell);
 void LightningSpell_Aim(Spell *spell);
+void LightningSpell_Strike(Spell *spell);
 void effect_w33_c_find_spell_target(Spell *spell);
 s32 effect_w33_c_is_actor_hit(Spell *spell, ActorCtrl *actor_slot);
 void effect_w33_c_mark_actor_hit(Spell *spell, ActorCtrl *actor_slot);

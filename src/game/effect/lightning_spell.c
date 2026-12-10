@@ -8,6 +8,8 @@
 #include "game/math.h"
 #include "game/ring.h"
 #include "game/sound.h"
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void LightningSpell_Aim(Spell *spell) {
     Vec4 target;
@@ -54,4 +56,92 @@ void LightningSpell_Aim(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_0018D500);
+void LightningSpell_Strike(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    s32 i;
+    s32 hit;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    effect_w29_b_copy_target_pos(spell);
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    hit = func_0017C738(spell, 2, 1.0f);
+    if (hit != 0) {
+        if (hit == 0x100) {
+            spell->timer = 1;
+
+            return;
+        }
+    }
+
+    sound_ops_a_play_se_3d(0x1FD, 0x3C006C, spell->pos, 2560.0f);
+    effect_particle_params.life = 0x10;
+    effect_particle_params.fade = 8;
+    effect_particle_params.ctrl = 0;
+    effect_particle_extra.unk_04 = effect_particle_extra.unk_08 = effect_particle_extra.unk_0C =
+            0.0f;
+    menu_spell_get_palette_color(effect_particle_extra.color, 9, 0.5f);
+    menu_spell_get_palette_color(color.vec, 9, 1.0f);
+    scale.vec[0] = 0.0f;
+    scale.vec[1] = 10.0f;
+    for (i = 0; i < 4; i++) {
+        rot[0] = 0.0f;
+        rot[2] = 0.0f;
+        rot[1] = (f32)i * PI * 0.25f;
+        Particle_Spawn(0x17, 0x12, spell->pos, rot, &scale, &color);
+    }
+
+    for (i = 0; i < 4; i++) {
+        if (i != 2) {
+            rot[0] = (f32)i * PI * 0.25f;
+            rot[1] = rot[2] = 0.0f;
+            Particle_Spawn(0x17, 0x12, spell->pos, rot, &scale, &color);
+        }
+    }
+
+    for (i = 1; i < 4; i++) {
+        if (i != 2) {
+            rot[0] = (f32)i * PI * 0.25f;
+            rot[1] = HALF_PI;
+            rot[2] = 0.0f;
+            Particle_Spawn(0x17, 0x12, spell->pos, rot, &scale, &color);
+        }
+    }
+
+    effect_particle_params.life = 0x3C;
+    effect_particle_extra.unk_04 = effect_particle_extra.unk_08 = effect_particle_extra.unk_0C =
+            0.0f;
+    effect_particle_params.fade = 0x37;
+    effect_particle_params.ctrl = 0;
+    menu_spell_get_palette_color(effect_particle_extra.color, 9, 0.5f);
+    menu_spell_get_palette_color(color.vec, 9, 1.5f);
+    rot[2] = 0.0f;
+    rot[1] = 0.0f;
+    rot[0] = 0.0f;
+    scale.vec[0] = 10.0f;
+    scale.vec[1] = 10.0f;
+    Particle_Spawn(0x22, 0x10, spell->pos, rot, &scale, &color);
+    effect_particle_params.life = 0x18;
+    effect_particle_params.fade = 8;
+    effect_particle_params.ctrl = 0;
+    scale.vec[0] = 1.0f;
+    for (i = 0; i < 32; i++) {
+        effect_particle_extra.unk_00 = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 6.0f + 6.0f;
+        effect_particle_extra.unk_04 = 0.2f;
+        effect_particle_extra.unk_08 = 0.0f;
+        menu_spell_get_palette_color(effect_particle_extra.color, 5, 1.0f);
+        menu_spell_get_palette_color(color.vec, 5, 0.5f);
+        rot[0] = HALF_PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * PI;
+        rot[1] = PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+        rot[2] = 0.0f;
+        scale.vec[1] = 2.0f * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) + 1.0f;
+        Particle_Spawn(2, 0x14, spell->pos, rot, &scale, &color);
+    }
+}

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 253 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 254 |
 | 1 | subsystem clear, exact role guessed | 53 |
 | 0 | best guess | 1815 |
 
@@ -443,6 +443,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018C780` | `func_0018C780` - -> `SparkEmitter_Update` 2 | Update of spell kind 0x2A (init effect_w31_h_spark_emitter_init copies the spawn parameters into the spell): every interval frames spawns one particle of kind 0x27 with a random tilt and spin. |
 | 2026-12-10 | `0018D300` | `func_0018D300` - -> `LightningSpell_Aim` 1 | State 0 of spell kind 0x2F (D_0034C1B8): takes the nearest target (func_0017C500), places the strike point, spawns the bolt particle (kind 0x32) and enters state 1 when the target is within 1024. |
 | 2026-12-10 | `0018F6D0` | `func_0018F6D0` - -> `LatchSpell_Cling` 1 | State 2 of spell kind 0x36 (D_0034C1D8): eases onto the struck target centre, then follows it (effect_w33_c_follow_target_center) spawning two spinning particles each frame. |
+| 2026-12-10 | `0018D500` | `func_0018D500` - -> `LightningSpell_Strike` 2 | kind 0x2F state 1 (D_0034C1B8[1]); plays the strike se, spawns the bolt cross, the flash and 32 sparks |
 
 ## Functions
 
@@ -1988,6 +1989,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018D2B0` | effect_w32_c_lightning_clear | 0 | inherited from the handover, not reviewed |
 | `0018D2C8` | effect_w32_c_lightning_update | 0 | inherited from the handover, not reviewed |
 | `0018D300` | LightningSpell_Aim | 1 | State 0 of spell kind 0x2F (D_0034C1B8): takes the nearest target (func_0017C500), places the strike point, spawns the bolt particle (kind 0x32) and enters state 1 when the target is within 1024. |
+| `0018D500` | LightningSpell_Strike | 2 | kind 0x2F state 1 (D_0034C1B8[1]); plays the strike se, spawns the bolt cross, the flash and 32 sparks |
 | `0018D9C8` | effect_w35_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `0018E180` | effect_emit_b_ring_init | 0 | inherited from the handover, not reviewed |
 | `0018E1C8` | effect_emit_b_ring_update | 0 | inherited from the handover, not reviewed |
