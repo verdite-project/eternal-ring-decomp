@@ -1,7 +1,6 @@
 /* Entity yaw interpolation, XZ basis, and bone euler aiming helpers (0x0012DA68 - 0x0012DDA0). */
 #include "common.h"
 #include "entity/entity_util.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"

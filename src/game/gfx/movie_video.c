@@ -1,6 +1,6 @@
 /* MPEG video decoder wrapper and libmpeg callbacks (videoDecCreate..videoDecTimeStamp). */
 #include "gfx/movie.h"
-#include "input/pad.h"
+#include "game/input.h"
 #include "sdk/eeregs.h"
 #include <libkernl_internal.h>
 #include "sdk/stdio.h"

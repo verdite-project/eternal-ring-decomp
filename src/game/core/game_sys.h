@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "game/gfx.h"
 #include "sdk/libgraph.h"
 #include "actor.h"
 #include "game_work.h"
@@ -11,7 +12,6 @@
 #define STAGE_SPR_BASE 0x70000000
 
 extern f32 sin_cos_table[];
-extern sceVu0FMATRIX world_view_matrix;
 extern GameWork game_work_state;
 extern u8 menu_spell_slots[];
 extern s8 D_003541F0[];

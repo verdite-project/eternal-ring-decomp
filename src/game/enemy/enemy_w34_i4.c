@@ -1,7 +1,6 @@
 /* Particle inverse-matrix direction and color fade init (0x00159B20 - 0x00159C6F). */
 #include "common.h"
 #include "enemy/enemy_w34_i.h"
-#include "math/vu0.h"
 #include "sdk/string.h"
 #include "game/math.h"
 

@@ -3,7 +3,7 @@
 #define ER_RING_RING_CAST_I_H
 
 #include "common.h"
-#include "math/vu0.h"
+#include "game/math.h"
 #include "actor.h"
 
 typedef struct {

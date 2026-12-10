@@ -1,7 +1,6 @@
 /* Entity XZ velocity impulse and vertical step helpers (0x0012D7C0 - 0x0012DA18). */
 #include "common.h"
 #include "entity/entity_util.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"

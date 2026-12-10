@@ -1,7 +1,6 @@
 /* Colossus callbacks and bone transform helpers (0x00143EB8 - 0x001440A0). */
 #include "common.h"
 #include "collision/collision_ops.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/collision.h"

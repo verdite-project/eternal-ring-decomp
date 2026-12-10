@@ -1,6 +1,5 @@
 /* Flying enemy dive attack step handler (0x0013E410 - 0x0013E677). */
 #include "common.h"
-#include "math/vu0.h"
 #include "collision/collision_w47_h.h"
 #include "actor.h"
 #include "game/math.h"

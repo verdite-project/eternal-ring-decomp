@@ -2,7 +2,6 @@
 #include "common.h"
 #include "core/memory.h"
 #include "enemy/enemy_ai.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "game/enemy.h"
 #include "game/math.h"

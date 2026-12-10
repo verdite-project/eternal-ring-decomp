@@ -1,7 +1,6 @@
 /* Entity aim euler, oscillation, and step handler helpers (0x0012E198 - 0x0012E428). */
 #include "common.h"
 #include "entity/entity_util.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"

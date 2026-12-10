@@ -1,7 +1,6 @@
 /* Effect-driven creature slot and bone aiming helpers (part 3: 0x001524D8 - 0x00152778). */
 #include "common.h"
 #include "effect/effect_behav.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/effect.h"

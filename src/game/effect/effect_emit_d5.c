@@ -1,8 +1,6 @@
 /* Beam and arc emitter handlers (0x00183D78 - 0x00183EDF). */
 #include "common.h"
 #include "effect/effect_emit_d.h"
-#include "math/vec_math.h"
-#include "math/vu0.h"
 #include "sdk/string.h"
 #include "game/math.h"
 #include "actor.h"

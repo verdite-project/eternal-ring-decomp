@@ -1,7 +1,6 @@
 /* Particle burst, rise, and orbit callbacks (0x00159188 - 0x00159573). */
 #include "common.h"
 #include "enemy/enemy_w34_i.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "game/enemy.h"

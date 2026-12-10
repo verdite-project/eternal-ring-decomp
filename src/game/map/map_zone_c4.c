@@ -1,7 +1,6 @@
 /* Map zone C guardian attack B, update, head aiming, and hit handler (0x00150D40 - 0x001511FF). */
 #include "common.h"
 #include "map/map_zone_c.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/entity.h"

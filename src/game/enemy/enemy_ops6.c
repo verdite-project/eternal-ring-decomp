@@ -1,6 +1,5 @@
 /* Wind zone actor reset helper. */
 #include "enemy/enemy_ops.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/math.h"
 

@@ -1,7 +1,6 @@
 /* Entity bone target band helper (0x0012CF90 - 0x0012D138). */
 #include "common.h"
 #include "entity/entity_util.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"

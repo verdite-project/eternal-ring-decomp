@@ -1,7 +1,6 @@
 /* Player render work initialization. */
 #include "common.h"
 #include "core/core_w43_i.h"
-#include "math/vu0.h"
 #include "sdk/string.h"
 #include "include_asm.h"
 #include "game/core.h"

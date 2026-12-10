@@ -2,7 +2,6 @@
 #include "common.h"
 #include "map_object/mapobj_ops.h"
 #include "effect/effect_ops.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/map.h"

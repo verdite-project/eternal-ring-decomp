@@ -1,7 +1,6 @@
 /* Entity local movement and velocity clamping helpers (0x0012D2D8 - 0x0012D600). */
 #include "common.h"
 #include "entity/entity_util.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"

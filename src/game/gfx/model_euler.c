@@ -1,7 +1,6 @@
 /* Model part and instance Euler rotation world-matrix builders. */
 #include "gfx/model_matrix.h"
 #include "core/game.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/gfx.h"
 #include "game/math.h"

@@ -1,7 +1,6 @@
 /* Enemy debug menu scale, transform, hit state, and pose reset handlers. */
 #include "common.h"
 #include "enemy/enemy_ai.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/enemy.h"
 #include "game/entity.h"

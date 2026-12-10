@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 0 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 0 |
-| 1 | subsystem clear, exact role guessed | 0 |
-| 0 | best guess | 1931 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 68 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 43 |
+| 1 | subsystem clear, exact role guessed | 1 |
+| 0 | best guess | 1819 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -36,6 +36,118 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 
 | date | address | change | evidence |
 | --- | --- | --- | --- |
+| 2026-12-10 | `001CA170` | `TextLog_LoadFont` 0 -> `TextLog_LoadFont` 3 | Uploads the unit's 256x128 4-bit font image and its 8x2 palette with sceGsExecLoadImage, then sends a GIF packet over DMA channel 2. |
+| 2026-12-10 | `001CA370` | `TextLog_SetWindow` 0 -> `TextLog_SetWindow` 3 | Stores left/top/width/height/depth of the text window from its arguments, resets the colour to white and empties the text buffer. |
+| 2026-12-10 | `001CA408` | `TextLog_PutChar` 0 -> `TextLog_PutChar` 3 | Writes one sprite (two corners with UV from the character code, colour and position) into the text packet and advances it. |
+| 2026-12-10 | `001CA4F0` | `TextLog_SendGsRegs` 0 -> `TextLog_SendGsRegs` 3 | Builds an A+D GIF packet of TEX0 (font and palette base), TEX1, PABE, ALPHA and other GS registers and sends it over DMA channel 2. |
+| 2026-12-10 | `001CA630` | `TextLog_AppendV` 0 -> `TextLog_AppendV` 3 | vsprintf into a local buffer, then memcpy onto the end of the 0x800-byte log text, clipped at its size. |
+| 2026-12-10 | `001CA6B0` | `TextLog_Printf` 0 -> `TextLog_Printf` 3 | Varargs wrapper: va_start and a call to TextLog_AppendV with the format. |
+| 2026-12-10 | `001CA6E8` | `TextLog_Flush` 0 -> `TextLog_Flush` 3 | Walks the log text, places each character with TextLog_PutChar (newline and wrap at the window), sends the sprite packet and empties the log. |
+| 2026-12-10 | `001CA8B0` | `TextLog_SetColor` 0 -> `TextLog_SetColor` 3 | Copies three ints from its argument into the log's red, green and blue. |
+| 2026-12-10 | `001014A8` | `GamePad_Init` 0 -> `GamePad_Init` 3 | Calls Pad_Init(0) and Pad_OpenPort(0, 0), sets pad_enabled and zeroes the game's pad report and button words. |
+| 2026-12-10 | `001CA8D8` | `Pad_Read` 0 -> `Pad_Read` 3 | Calls scePadRead into a local report and, when its status is 0, stores it with the held bits inverted; returns -1 when the pad type changed. |
+| 2026-12-10 | `001CA9A8` | `Pad_StepRepeat` 0 -> `Pad_StepRepeat` 3 | For each of the 16 buttons in repeat_mask, sets its repeated bit on the press and again each time its countdown (delay, then interval) runs out. |
+| 2026-12-10 | `001CAA58` | `Pad_Init` 0 -> `Pad_Init` 3 | Resets every pad slot's phase, mode and repeat state and returns scePadInit(mode). |
+| 2026-12-10 | `001CAAC0` | `Pad_OpenPort` 0 -> `Pad_OpenPort` 3 | Marks the port/slot open and returns scePadPortOpen with the slot's DMA buffer. |
+| 2026-12-10 | `001CAB10` | `Pad_Update` 0 -> `Pad_Update` 3 | Per open port and slot: scePadGetState/GetReqState, the identify/mode-switch/actuator-align state machine (scePadInfoMode, SetMainMode, EnterPressMode, SetActAlign), reading and edge detection. |
+| 2026-12-10 | `001CB218` | `Pad_GetState` 0 -> `Pad_GetState` 3 | Returns the slot's last scePadGetState result. |
+| 2026-12-10 | `001CB240` | `Pad_GetRequestState` 0 -> `Pad_GetRequestState` 3 | Returns the slot's last scePadGetReqState result. |
+| 2026-12-10 | `001CB268` | `Pad_GetReport` 0 -> `Pad_GetReport` 3 | Returns the address of the slot's report. |
+| 2026-12-10 | `001CB288` | `Pad_GetButtons` 0 -> `Pad_GetButtons` 3 | Returns the slot report's held buttons. |
+| 2026-12-10 | `001CB2B0` | `Pad_GetPressed` 0 -> `Pad_GetPressed` 3 | Returns the slot report's newly pressed buttons. |
+| 2026-12-10 | `001CB2D8` | `Pad_GetRepeated` 0 -> `Pad_GetRepeated` 3 | Returns the slot report's auto-repeated buttons. |
+| 2026-12-10 | `001CB300` | `Pad_SetRepeat` 0 -> `Pad_SetRepeat` 3 | Adds the buttons to the slot's repeat mask and sets delay and interval for each of them. |
+| 2026-12-10 | `001CB388` | `Pad_ClearRepeat` 0 -> `Pad_ClearRepeat` 3 | Clears the buttons from the slot's repeat mask. |
+| 2026-12-10 | `001CB3C0` | `Pad_SetActuators` 0 -> `Pad_SetActuators` 3 | Copies six actuator bytes into the slot (sent with scePadSetActDirect by Pad_Update). |
+| 2026-12-10 | `001CB410` | `Pad_SetRumble` 0 -> `Pad_SetRumble` 3 | Sets actuator 0 (the small motor) on when power is non-zero and actuator 1 (the large motor) to power. |
+| 2026-12-10 | `001CB450` | `Pad_RequestDigital` 0 -> `Pad_RequestDigital` 3 | Sets the slot's requested mode to digital with the lock flag. |
+| 2026-12-10 | `001CB478` | `Pad_RequestAnalog` 0 -> `Pad_RequestAnalog` 3 | When the pad can switch modes, sets its requested mode to analog with the lock flag and returns TRUE. |
+| 2026-12-10 | `001CB4C0` | `Pad_RequestPressure` 0 -> `Pad_RequestPressure` 3 | When the pad has pressure-sensitive buttons, sets its requested mode to pressure and returns TRUE. |
+| 2026-12-10 | `001CB500` | `Pad_GetMode` 0 -> `Pad_GetMode` 3 | Returns the slot's current mode. |
+| 2026-12-10 | `00111480` | `Vec_Distance3D` 0 -> `Vec_Distance3D` 3 | sqrtf of the squared x, y and z of the difference of its two vectors. |
+| 2026-12-10 | `001114E8` | `Vec_DistanceXZ` 0 -> `Vec_DistanceXZ` 3 | sqrtf of the squared x and z of the difference of its two vectors. |
+| 2026-12-10 | `00111548` | `Vec_AngleXZ` 0 -> `Vec_AngleXZ` 3 | atan2f(dx, dz) of the difference of its two vectors: the heading in the ground plane. |
+| 2026-12-10 | `00111578` | `Vec_AnglePitch` 0 -> `Vec_AnglePitch` 3 | atan2f(dy, horizontal distance) of the difference of its two vectors. |
+| 2026-12-10 | `001115E0` | `Math_StepTowardZero` 0 -> `Math_StepToward` 3 | Adds 0.01 to *value when it is below the target and subtracts 0.01 otherwise: one step toward the target, not toward zero. |
+| 2026-12-10 | `00111620` | `Vu0_SetModelMatrix` 0 -> `Vu0_ProjectWorldToScreen` 3 | Loads world_view_matrix with Vu0_LoadMatrix and projects its point to a screen position with Vu0_ProjectToScreen; it sets no model matrix. |
+| 2026-12-10 | `00111660` | `Actor_SelectBestSlot` 0 -> `Actor_SelectBestSlot` 1 | Returns the index of the largest of the seven s16 scores its record points at; what the scores and the chosen slot are is not shown. |
+| 2026-12-10 | `001C9B18` | `Vector_Copy` 0 -> `Vector_Copy` 3 | One lq/sq quadword copy from src to dst. |
+| 2026-12-10 | `001C9B28` | `Vector_CopyQuadword` 0 -> `Vector_CopyQuadword` 3 | One lq/sq quadword copy from src to dst, a second copy of Vector_Copy. |
+| 2026-12-10 | `001C9B38` | `Vu0_LoadMatrix` 0 -> `Vu0_LoadMatrix` 3 | lqc2 of four rows into vf1-vf4, the matrix the projection functions of the unit multiply by. |
+| 2026-12-10 | `001C9B50` | `Vu0_LoadLightDirections` 0 -> `Vu0_LoadLightDirections` 2 | lqc2 of three rows into vf5-vf7, which Vu0_LightColor multiplies the normal by and clamps at zero (the light directions). |
+| 2026-12-10 | `001C9B60` | `Vu0_LoadLightColors` 0 -> `Vu0_LoadLightColors` 2 | lqc2 of four rows into vf8-vf11, which Vu0_LightColor weights by the light amounts and adds as ambient (the light colors). |
+| 2026-12-10 | `001C9B78` | `Vu0_LoadFogTerms` 0 -> `Vu0_LoadFogTerms` 2 | lqc2 of two vectors into vf12 and vf13, from which the fog projections build w as vf12.w + vf13.w / w. |
+| 2026-12-10 | `001C9B88` | `Vu0_ProjectToScreen` 0 -> `Vu0_ProjectToScreen` 3 | Point times the vf1-vf4 matrix, divided by w (vdiv/vmulq) and converted with vftoi4: a screen position in 12.4 fixed point. |
+| 2026-12-10 | `001C9BF0` | `Vu0_ProjectToScreenFog` 0 -> `Vu0_ProjectToScreenFog` 3 | Vu0_ProjectToScreen whose w is vf12.w + vf13.w / w (the fog value). |
+| 2026-12-10 | `001C9C58` | `Vu0_ProjectToScreen3` 0 -> `Vu0_ProjectToScreen3` 3 | The Vu0_ProjectToScreen sequence for three points and three outputs, interleaved. |
+| 2026-12-10 | `001C9D00` | `Vu0_ProjectToScreenFog3` 0 -> `Vu0_ProjectToScreenFog3` 3 | The Vu0_ProjectToScreenFog sequence for three points and three outputs, interleaved. |
+| 2026-12-10 | `001C9DB0` | `Vu0_LightColor` 0 -> `Vu0_LightColor` 3 | Normal times vf5-vf7 clamped at zero (vmaxx), times vf8-vf11 plus ambient, times the vertex colour, vftoi0 into the output. |
+| 2026-12-10 | `001C9E28` | `Vu0_LightColor3` 0 -> `Vu0_LightColor3` 3 | The Vu0_LightColor sequence for three normals and colours, interleaved. |
+| 2026-12-10 | `001C9EE8` | `Matrix_Multiply` 0 -> `Matrix_Multiply` 3 | Four vmulax/vmadday/vmaddaz/vmaddw column products: dst = matrix * src for 4x4 matrices. |
+| 2026-12-10 | `001C9F60` | `Vector_ApplyMatrix` 0 -> `Vector_ApplyMatrix` 3 | One vmulax/vmadday/vmaddaz/vmaddw product: dst = matrix * src, four components. |
+| 2026-12-10 | `001C9F90` | `Vector_MultiplyComponents` 0 -> `Vector_MultiplyComponents` 3 | vmul.xyzw of the two vectors. |
+| 2026-12-10 | `001C9FA8` | `Vector_ToFixed4` 0 -> `Vector_ToFixed4` 3 | vftoi4.xyzw: floats to integers with 4 fraction bits. |
+| 2026-12-10 | `001C9FB8` | `Vector_ToInt` 0 -> `Vector_ToInt` 3 | vftoi0.xyzw: floats to integers. |
+| 2026-12-10 | `001C9FC8` | `Vector_FromFixed4` 0 -> `Vector_FromFixed4` 3 | vitof4.xyzw: integers with 4 fraction bits to floats. |
+| 2026-12-10 | `001C9FD8` | `Vector_FromInt` 0 -> `Vector_FromInt` 3 | vitof0.xyzw: integers to floats. |
+| 2026-12-10 | `001C9FE8` | `Vector_Add` 0 -> `Vector_Add` 3 | vadd.xyz of the two vectors. |
+| 2026-12-10 | `001CA000` | `Vector_Add4` 0 -> `Vector_Add4` 3 | vadd.xyzw of the two vectors. |
+| 2026-12-10 | `001CA018` | `Vector_Subtract` 0 -> `Vector_Subtract` 3 | vsub.xyz of the two vectors. |
+| 2026-12-10 | `001CA030` | `Vector_Subtract4` 0 -> `Vector_Subtract4` 3 | vsub.xyzw of the two vectors. |
+| 2026-12-10 | `001CA048` | `Vector_Scale` 0 -> `Vector_Scale` 3 | vmulx.xyz of the vector by the float moved into a VU0 register. |
+| 2026-12-10 | `001CA060` | `Vector_Scale4` 0 -> `Vector_Scale4` 3 | vmulx.xyzw of the vector by the float moved into a VU0 register. |
+| 2026-12-10 | `001CA078` | `Vector_Cross` 0 -> `Vector_Cross` 3 | vopmula/vopmsub: the cross product of the two vectors. |
+| 2026-12-10 | `001CA090` | `Vector_WeightedSum4` 0 -> `Vector_WeightedSum4` 3 | vmulax/vmadday/vmaddaz/vmaddw.xyz of four vectors by the four components of weights. |
+| 2026-12-10 | `001CA0C0` | `Vector_Normalize` 0 -> `Vector_Normalize` 3 | Squared length, vsqrt, then 1 / length with vdiv and a multiply: the x, y, z of src scaled to length 1. |
+| 2026-12-10 | `001CB528` | `SoundDriver_Init` 0 -> `SoundDriver_Init` 3 | body (SDK calls and driver command ids): Starts the sound driver: binds its RPC service on the IOP, then resets the driver state, |
+| 2026-12-10 | `001CB750` | `SoundDriver_ReleaseAll` 0 -> `SoundDriver_ReleaseAll` 2 | body (SDK calls and driver command ids): Turns the sound output off, stops both streams (command 0x3030), frees every sequence and voice and |
+| 2026-12-10 | `001CB808` | `SoundDriver_Remote` 0 -> `SoundDriver_Remote` 3 | body (SDK calls and driver command ids): Sends a command and its arguments to the sound driver on the IOP (fssnd_Remote) and returns the |
+| 2026-12-10 | `001CB918` | `SoundDriver_StartUpload` 0 -> `SoundDriver_StartUpload` 3 | body (SDK calls and driver command ids): Starts sending size bytes at src to dest in IOP memory, 0x4000 bytes at a time (SoundDriver_StepUpload |
+| 2026-12-10 | `001CBA08` | `SoundDriver_StepUpload` 0 -> `SoundDriver_StepUpload` 3 | body (SDK calls and driver command ids): Keeps the upload SoundDriver_StartUpload started going: once the piece in flight has arrived it is |
+| 2026-12-10 | `001CBB48` | `SoundDriver_EnableOutput` 0 -> `SoundDriver_EnableOutput` 3 | body (SDK calls and driver command ids): Turns the sound output on, once. |
+| 2026-12-10 | `001CBB88` | `SoundDriver_DisableOutput` 0 -> `SoundDriver_DisableOutput` 3 | body (SDK calls and driver command ids): Turns the sound output off if it is on. |
+| 2026-12-10 | `001CBBC0` | `SoundDriver_SetMono` 0 -> `SoundDriver_SetMono` 2 | body (SDK calls and driver command ids): Mono output (the sound option): tells the driver (command 0xC0, 0) and switches every loaded voice |
+| 2026-12-10 | `001CBD00` | `SoundDriver_SetStereo` 0 -> `SoundDriver_SetStereo` 2 | body (SDK calls and driver command ids): Stereo output (the sound option): tells the driver (command 0xC0, 1) and switches every loaded voice |
+| 2026-12-10 | `001CBE48` | `SoundDriver_FindFreeVoice` 0 -> `SoundDriver_FindFreeVoice` 3 | body (SDK calls and driver command ids): The index of the first free voice, or -1 when all 16 are taken. |
+| 2026-12-10 | `001CC0C8` | `SoundDriver_LoadVoice` 0 -> `SoundDriver_LoadVoice` 2 | body (SDK calls and driver command ids): Loads a voice from memory: header data to its two IOP blocks, sample data to sound memory. |
+| 2026-12-10 | `001CC348` | `SoundDriver_LoadVoiceBuffered` 0 -> `SoundDriver_LoadVoiceBuffered` 2 | body (SDK calls and driver command ids): Loads a voice from memory like SoundDriver_LoadVoice, but sends the sample data through a temporary |
+| 2026-12-10 | `001CC6A0` | `SoundDriver_BindIopVoice` 0 -> `SoundDriver_BindIopVoice` 2 | body (SDK calls and driver command ids): Sets up a free voice from data that is already on the IOP: its first header block and its |
+| 2026-12-10 | `001CC848` | `SoundDriver_ResendVoiceSamples` 0 -> `SoundDriver_ResendVoiceSamples` 2 | body (SDK calls and driver command ids): Sets a voice's transfer channel and sends its samples from the IOP copy to sound memory again; |
+| 2026-12-10 | `001CC8B0` | `SoundDriver_MoveVoiceSamples` 0 -> `SoundDriver_MoveVoiceSamples` 2 | body (SDK calls and driver command ids): Moves a voice's samples to spu_addr in sound memory (sent again from the IOP copy over channel) and |
+| 2026-12-10 | `001CC988` | `SoundDriver_IsTransferDone` 0 -> `SoundDriver_IsTransferDone` 2 | body (SDK calls and driver command ids): Asks the driver (command 0x80 without waiting) whether the sample transfer on a channel has finished; |
+| 2026-12-10 | `001CC9B0` | `SoundDriver_FreeVoice` 0 -> `SoundDriver_FreeVoice` 2 | body (SDK calls and driver command ids): Frees a voice: its IOP sample copy and both header copies, then finds the end of the used sound memory |
+| 2026-12-10 | `001CCAB0` | `SoundDriver_FreeSampleBuffer` 0 -> `SoundDriver_FreeSampleBuffer` 2 | body (SDK calls and driver command ids): Frees the IOP copy of a voice's samples, which is no longer needed once they are in sound memory; |
+| 2026-12-10 | `001CCB08` | `SoundDriver_CompactMemory` 0 -> `SoundDriver_CompactMemory` 2 | body (SDK calls and driver command ids): Packs sound memory: sorts the voices by where their sample data sits, moves each one down |
+| 2026-12-10 | `001CCD98` | `SoundDriver_SetVoiceAddress` 0 -> `SoundDriver_SetVoiceAddress` 2 | body (SDK calls and driver command ids): Sets where in sound memory a voice's data goes. |
+| 2026-12-10 | `001CCDC0` | `SoundDriver_SetVoicePriority` 0 -> `SoundDriver_SetVoicePriority` 2 | body (SDK calls and driver command ids): Sets the priority of a voice's synth port (command 0x1040). |
+| 2026-12-10 | `001CCDE0` | `SoundDriver_SetVoiceMaxPolyphony` 0 -> `SoundDriver_SetVoiceMaxPolyphony` 2 | body (SDK calls and driver command ids): Sets how many SPU2 voices a voice's synth port may sound at once (command 0x1050). |
+| 2026-12-10 | `001CCE00` | `SoundDriver_SetVoiceVolume` 0 -> `SoundDriver_SetVoiceVolume` 2 | body (SDK calls and driver command ids): Sets a voice's volume (command 0x1060). 0, or -1 for a bad index or a free voice. |
+| 2026-12-10 | `001CCE58` | `SoundDriver_SetVoiceMono` 0 -> `SoundDriver_SetVoiceMono` 2 | body (SDK calls and driver command ids): SoundDriver_SetMono for one voice and the sequences that play it: output off while the voice is |
+| 2026-12-10 | `001CCF60` | `SoundDriver_SetVoiceStereo` 0 -> `SoundDriver_SetVoiceStereo` 2 | body (SDK calls and driver command ids): SoundDriver_SetStereo for one voice and the sequences that play it. 0, or -1 if the driver refused. |
+| 2026-12-10 | `001CD068` | `SoundDriver_LoadSequenceFile` 0 -> `SoundDriver_LoadSequenceFile` 2 | body (SDK calls and driver command ids): Loads a sequence file to the IOP and hands it to the driver with the voice it plays (commands 0x1010, |
+| 2026-12-10 | `001CD1D0` | `SoundDriver_LoadSequence` 0 -> `SoundDriver_LoadSequence` 2 | body (SDK calls and driver command ids): Loads a sequence from memory into the first free of the four sequence slots: allocates IOP memory for |
+| 2026-12-10 | `001CD360` | `SoundDriver_BindIopSequence` 0 -> `SoundDriver_BindIopSequence` 2 | body (SDK calls and driver command ids): Takes the first free sequence slot for sequence data already in IOP memory and hands it and its voice |
+| 2026-12-10 | `001CD468` | `SoundDriver_FreeSequence` 0 -> `SoundDriver_FreeSequence` 2 | body (SDK calls and driver command ids): Frees a sequence's IOP memory; 0, or -1 if it held none or the free failed. |
+| 2026-12-10 | `001CD4C8` | `SoundDriver_PlaySequence` 0 -> `SoundDriver_PlaySequence` 2 | body (SDK calls and driver command ids): Starts a sequence playing (command 0x2030). 0, or -1 with the output off, a bad index or an empty slot. |
+| 2026-12-10 | `001CD530` | `SoundDriver_IsSequencePlaying` 0 -> `SoundDriver_IsSequencePlaying` 2 | body (SDK calls and driver command ids): Whether a sequence is playing (command 0x2010); -1 for a bad index. |
+| 2026-12-10 | `001CD570` | `SoundDriver_StopSequence` 0 -> `SoundDriver_StopSequence` 2 | body (SDK calls and driver command ids): Stops a sequence (command 0x2040). 0, or -1 for a bad index or an empty slot. |
+| 2026-12-10 | `001CD5C8` | `SoundDriver_PauseSequence` 0 -> `SoundDriver_PauseSequence` 2 | body (SDK calls and driver command ids): Pauses a sequence (command 0x2050). 0, or -1 for a bad index, an empty slot or a refusal. |
+| 2026-12-10 | `001CD620` | `SoundDriver_ResumeSequence` 0 -> `SoundDriver_ResumeSequence` 2 | body (SDK calls and driver command ids): Resumes a paused sequence (command 0x2060). 0, or -1 with the output off, a bad index, an empty slot or a refusal. |
+| 2026-12-10 | `001CD680` | `SoundDriver_SetSequenceVolume` 0 -> `SoundDriver_SetSequenceVolume` 2 | body (SDK calls and driver command ids): Sets a sequence's volume (command 0x1060). |
+| 2026-12-10 | `001CD6B8` | `SoundDriver_NoteOn` 0 -> `SoundDriver_NoteOn` 2 | body (SDK calls and driver command ids): Starts a note in slot `slot` on a voice: queues, in the command list SoundDriver_FlushCommands sends, |
+| 2026-12-10 | `001CD8D8` | `SoundDriver_NoteOff` 0 -> `SoundDriver_NoteOff` 2 | body (SDK calls and driver command ids): Ends the note in a slot: queues its note command with velocity 0 and marks the slot stopped. |
+| 2026-12-10 | `001CD9C8` | `SoundDriver_SetNoteControl` 0 -> `SoundDriver_SetNoteControl` 2 | body (SDK calls and driver command ids): Changes the note in slot `slot`: queues a 10-byte command, kind 0 its volume, 1 its pan (0x3F with mono |
+| 2026-12-10 | `001CDB60` | `SoundDriver_ProgramChange` 0 -> `SoundDriver_ProgramChange` 2 | body (SDK calls and driver command ids): Queues a program change (0xC0 + channel, program) for a voice. 0; -1: output off, -2: the list is full. |
+| 2026-12-10 | `001CDC08` | `SoundDriver_FlushCommands` 0 -> `SoundDriver_FlushCommands` 2 | body (SDK calls and driver command ids): Sends the queued note commands (sound_command_list, its byte count first) to the driver's buffer on the |
+| 2026-12-10 | `001CDCE0` | `SoundDriver_OpenStreamFile` 0 -> `SoundDriver_OpenStreamFile` 2 | body (SDK calls and driver command ids): Opens a file as stream `stream & 1` (command 0x3000 with the file name), then gives the stream its |
+| 2026-12-10 | `001CDDA0` | `SoundDriver_PlayStreamFile` 0 -> `SoundDriver_PlayStreamFile` 2 | body (SDK calls and driver command ids): Starts a stream (command 0x3040) and sends it the name of the file to play (command 0x30A0 + stream); |
+| 2026-12-10 | `001CDE58` | `SoundDriver_SetStreamSector` 0 -> `SoundDriver_SetStreamSector` 2 | body (SDK calls and driver command ids): Sets a stream to play straight from the disc (command 0x30C0). Returns the stream, or -1 on failure. |
+| 2026-12-10 | `001CDEA0` | `SoundDriver_AddReverb` 0 -> `SoundDriver_AddReverb` 2 | body (SDK calls and driver command ids): Stores reverb settings (mode, depths, delay, feedback) for SPU2 core 1 in the first free of the four |
+| 2026-12-10 | `001CDF78` | `SoundDriver_FreeReverb` 0 -> `SoundDriver_FreeReverb` 2 | body (SDK calls and driver command ids): Frees a reverb slot; 0, or -1 for a bad index or a free slot. |
+| 2026-12-10 | `001CDFD0` | `SoundDriver_ApplyReverb` 0 -> `SoundDriver_ApplyReverb` 2 | body (SDK calls and driver command ids): Sends the settings of a reverb slot to the driver (command 0x40070), waiting for the call. |
+| 2026-12-10 | `001CE038` | `SoundDriver_GetFileSize` 0 -> `SoundDriver_GetFileSize` 3 | body (SDK calls and driver command ids): Opens the file (retrying until it works), takes its size, and rounds it up to a multiple of 64. |
+| 2026-12-10 | `001CE0D8` | `SoundDriver_LoadIopFile` 0 -> `SoundDriver_LoadIopFile` 3 | body (SDK calls and driver command ids): Loads a file into IOP memory at addr (sceSifLoadIopHeap, retried until it works) and remembers the |
+| 2026-12-10 | `001CBE90` | `SoundDriver_LoadVoiceFiles` 0 -> `SoundDriver_LoadVoiceFiles` 2 | body (SDK calls and driver command ids): Loads a voice from files: the header file to its two IOP blocks and, if one is named, the sample file. |
 
 ## Functions
 
@@ -52,7 +164,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00101270` | Memory_ResetArenas | 0 | inherited from the handover, not reviewed (handover note: recomputes MemoryArena cursors in D_001F6AF0) |
 | `001012C8` | Memory_ConfigureArenas | 0 | inherited from the handover, not reviewed (handover note: optionally resets sizes and clears arenas) |
 | `00101370` | Boot_InitIopAndModules | 0 | inherited from the handover, not reviewed (handover note: reboots IOP with IOPRP165.IMG and loads 9 IRX modules) |
-| `001014A8` | GamePad_Init | 0 | inherited from the handover, not reviewed (handover note: initializes libpad port 0 and clears DualShock work buffers) |
+| `001014A8` | GamePad_Init | 3 | Calls Pad_Init(0) and Pad_OpenPort(0, 0), sets pad_enabled and zeroes the game's pad report and button words. |
 | `001016B0` | Debug_ClearPadFlag | 0 | inherited from the handover, not reviewed (handover note: clears pad active flag) |
 | `001016B8` | Debug_PrintVector4 | 0 | inherited from the handover, not reviewed (handover note: prints 4-component float vector via printf) |
 | `00101740` | Boot_InitSubsystems | 0 | inherited from the handover, not reviewed (handover note: initializes arenas, sound/data subsystems, and loads common archive) |
@@ -118,13 +230,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00110948` | GsState_SetTexA | 0 | inherited from the handover, not reviewed (handover note: submits GS TEXA alpha expansion register packet) |
 | `001109C8` | GsState_SetFogColor | 0 | inherited from the handover, not reviewed (handover note: submits GS FOGCOL RGB register packet) |
 | `00110BB0` | TimeOfDay_Tick | 0 | inherited from the handover, not reviewed (handover note: advances in-game time-of-day frame counter when unpaused) |
-| `00111480` | Vec_Distance3D | 0 | inherited from the handover, not reviewed (handover note: computes 3D Euclidean distance between two vectors) |
-| `001114E8` | Vec_DistanceXZ | 0 | inherited from the handover, not reviewed (handover note: computes 2D XZ planar distance between two vectors) |
-| `00111548` | Vec_AngleXZ | 0 | inherited from the handover, not reviewed (handover note: computes atan2f XZ angle between two vectors) |
-| `00111578` | Vec_AnglePitch | 0 | inherited from the handover, not reviewed (handover note: computes atan2f pitch angle from Y delta and XZ distance) |
-| `001115E0` | Math_StepTowardZero | 0 | inherited from the handover, not reviewed (handover note: steps float toward zero by offset magnitude) |
-| `00111620` | Vu0_SetModelMatrix | 0 | inherited from the handover, not reviewed (handover note: copies and prepares active VU0 model matrix) |
-| `00111660` | Actor_SelectBestSlot | 0 | inherited from the handover, not reviewed (handover note: selects highest-scoring actor slot from score array) |
+| `00111480` | Vec_Distance3D | 3 | sqrtf of the squared x, y and z of the difference of its two vectors. |
+| `001114E8` | Vec_DistanceXZ | 3 | sqrtf of the squared x and z of the difference of its two vectors. |
+| `00111548` | Vec_AngleXZ | 3 | atan2f(dx, dz) of the difference of its two vectors: the heading in the ground plane. |
+| `00111578` | Vec_AnglePitch | 3 | atan2f(dy, horizontal distance) of the difference of its two vectors. |
+| `001115E0` | Math_StepToward | 3 | Adds 0.01 to *value when it is below the target and subtracts 0.01 otherwise: one step toward the target, not toward zero. |
+| `00111620` | Vu0_ProjectWorldToScreen | 3 | Loads world_view_matrix with Vu0_LoadMatrix and projects its point to a screen position with Vu0_ProjectToScreen; it sets no model matrix. |
+| `00111660` | Actor_SelectBestSlot | 1 | Returns the index of the largest of the seven s16 scores its record points at; what the scores and the chosen slot are is not shown. |
 | `001116A8` | Timer_CountOverflow | 0 | inherited from the handover, not reviewed (handover note: timer 0 overflow handler, increments timer_overflow_count) |
 | `001116D0` | Timer_Restart | 0 | inherited from the handover, not reviewed (handover note: clears timer_overflow_count and resets T0_COUNT) |
 | `001116E0` | Timer_GetTicks | 0 | inherited from the handover, not reviewed (handover note: returns elapsed timer 0 ticks at 60000 per overflow) |
@@ -1867,108 +1979,108 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C8D58` | Movie_OnMpegTimeStamp | 0 | inherited from the handover, not reviewed (handover note: libmpeg timestamp callback returning current PTS/DTS) |
 | `001C8DA0` | MovieVideo_CopyTwoAreas | 0 | inherited from the handover, not reviewed (handover note: copies split source buffers into split ring buffers) |
 | `001C8ED0` | Movie_PumpAudio | 0 | inherited from the handover, not reviewed (handover note: forwards waiting movie PCM samples to IOP audio) |
-| `001C9B18` | Vector_Copy | 0 | inherited from the handover, not reviewed (handover note: copies one 16-byte vector via quadword load/store) |
-| `001C9B28` | Vector_CopyQuadword | 0 | inherited from the handover, not reviewed (handover note: copies one 16-byte vector via quadword load/store) |
-| `001C9B38` | Vu0_LoadMatrix | 0 | inherited from the handover, not reviewed (handover note: loads 4x4 projection matrix into VU0 vf1-vf4) |
-| `001C9B50` | Vu0_LoadLightDirections | 0 | inherited from the handover, not reviewed (handover note: loads three light direction vectors into VU0 vf5-vf7) |
-| `001C9B60` | Vu0_LoadLightColors | 0 | inherited from the handover, not reviewed (handover note: loads light and ambient color rows into VU0 vf8-vf11) |
-| `001C9B78` | Vu0_LoadFogTerms | 0 | inherited from the handover, not reviewed (handover note: loads fog projection constants into VU0 vf12-vf13) |
-| `001C9B88` | Vu0_ProjectToScreen | 0 | inherited from the handover, not reviewed (handover note: projects vertex with vf1-vf4 and converts to 4-bit fixed point) |
-| `001C9BF0` | Vu0_ProjectToScreenFog | 0 | inherited from the handover, not reviewed (handover note: projects vertex with vf1-vf4 and computes fog weight in w) |
-| `001C9C58` | Vu0_ProjectToScreen3 | 0 | inherited from the handover, not reviewed (handover note: batch projects three vertices with vf1-vf4) |
-| `001C9D00` | Vu0_ProjectToScreenFog3 | 0 | inherited from the handover, not reviewed (handover note: batch projects three vertices with fog weights in w) |
-| `001C9DB0` | Vu0_LightColor | 0 | inherited from the handover, not reviewed (handover note: computes vertex lighting from loaded VU0 lights) |
-| `001C9E28` | Vu0_LightColor3 | 0 | inherited from the handover, not reviewed (handover note: batch computes vertex lighting for three vertices) |
-| `001C9EE8` | Matrix_Multiply | 0 | inherited from the handover, not reviewed (handover note: multiplies two 4x4 matrices on VU0) |
-| `001C9F60` | Vector_ApplyMatrix | 0 | inherited from the handover, not reviewed (handover note: transforms 4-component vector by 4x4 matrix on VU0) |
-| `001C9F90` | Vector_MultiplyComponents | 0 | inherited from the handover, not reviewed (handover note: multiplies two vectors componentwise on VU0) |
-| `001C9FA8` | Vector_ToFixed4 | 0 | inherited from the handover, not reviewed (handover note: converts float vector to 4-bit fixed-point integers on VU0) |
-| `001C9FB8` | Vector_ToInt | 0 | inherited from the handover, not reviewed (handover note: converts float vector to integer vector on VU0) |
-| `001C9FC8` | Vector_FromFixed4 | 0 | inherited from the handover, not reviewed (handover note: converts 4-bit fixed-point vector to floats on VU0) |
-| `001C9FD8` | Vector_FromInt | 0 | inherited from the handover, not reviewed (handover note: converts integer vector to float vector on VU0) |
-| `001C9FE8` | Vector_Add | 0 | inherited from the handover, not reviewed (handover note: adds xyz components of two vectors on VU0) |
-| `001CA000` | Vector_Add4 | 0 | inherited from the handover, not reviewed (handover note: adds all four components of two vectors on VU0) |
-| `001CA018` | Vector_Subtract | 0 | inherited from the handover, not reviewed (handover note: subtracts xyz components of two vectors on VU0) |
-| `001CA030` | Vector_Subtract4 | 0 | inherited from the handover, not reviewed (handover note: subtracts all four components of two vectors on VU0) |
-| `001CA048` | Vector_Scale | 0 | inherited from the handover, not reviewed (handover note: scales xyz components of vector by scalar float on VU0) |
-| `001CA060` | Vector_Scale4 | 0 | inherited from the handover, not reviewed (handover note: scales all four components of vector by scalar float on VU0) |
-| `001CA078` | Vector_Cross | 0 | inherited from the handover, not reviewed (handover note: computes 3D cross product of two vectors on VU0) |
-| `001CA090` | Vector_WeightedSum4 | 0 | inherited from the handover, not reviewed (handover note: computes weighted xyz linear combination of four vectors on VU0) |
-| `001CA0C0` | Vector_Normalize | 0 | inherited from the handover, not reviewed (handover note: normalizes xyz vector to unit length on VU0) |
+| `001C9B18` | Vector_Copy | 3 | One lq/sq quadword copy from src to dst. |
+| `001C9B28` | Vector_CopyQuadword | 3 | One lq/sq quadword copy from src to dst, a second copy of Vector_Copy. |
+| `001C9B38` | Vu0_LoadMatrix | 3 | lqc2 of four rows into vf1-vf4, the matrix the projection functions of the unit multiply by. |
+| `001C9B50` | Vu0_LoadLightDirections | 2 | lqc2 of three rows into vf5-vf7, which Vu0_LightColor multiplies the normal by and clamps at zero (the light directions). |
+| `001C9B60` | Vu0_LoadLightColors | 2 | lqc2 of four rows into vf8-vf11, which Vu0_LightColor weights by the light amounts and adds as ambient (the light colors). |
+| `001C9B78` | Vu0_LoadFogTerms | 2 | lqc2 of two vectors into vf12 and vf13, from which the fog projections build w as vf12.w + vf13.w / w. |
+| `001C9B88` | Vu0_ProjectToScreen | 3 | Point times the vf1-vf4 matrix, divided by w (vdiv/vmulq) and converted with vftoi4: a screen position in 12.4 fixed point. |
+| `001C9BF0` | Vu0_ProjectToScreenFog | 3 | Vu0_ProjectToScreen whose w is vf12.w + vf13.w / w (the fog value). |
+| `001C9C58` | Vu0_ProjectToScreen3 | 3 | The Vu0_ProjectToScreen sequence for three points and three outputs, interleaved. |
+| `001C9D00` | Vu0_ProjectToScreenFog3 | 3 | The Vu0_ProjectToScreenFog sequence for three points and three outputs, interleaved. |
+| `001C9DB0` | Vu0_LightColor | 3 | Normal times vf5-vf7 clamped at zero (vmaxx), times vf8-vf11 plus ambient, times the vertex colour, vftoi0 into the output. |
+| `001C9E28` | Vu0_LightColor3 | 3 | The Vu0_LightColor sequence for three normals and colours, interleaved. |
+| `001C9EE8` | Matrix_Multiply | 3 | Four vmulax/vmadday/vmaddaz/vmaddw column products: dst = matrix * src for 4x4 matrices. |
+| `001C9F60` | Vector_ApplyMatrix | 3 | One vmulax/vmadday/vmaddaz/vmaddw product: dst = matrix * src, four components. |
+| `001C9F90` | Vector_MultiplyComponents | 3 | vmul.xyzw of the two vectors. |
+| `001C9FA8` | Vector_ToFixed4 | 3 | vftoi4.xyzw: floats to integers with 4 fraction bits. |
+| `001C9FB8` | Vector_ToInt | 3 | vftoi0.xyzw: floats to integers. |
+| `001C9FC8` | Vector_FromFixed4 | 3 | vitof4.xyzw: integers with 4 fraction bits to floats. |
+| `001C9FD8` | Vector_FromInt | 3 | vitof0.xyzw: integers to floats. |
+| `001C9FE8` | Vector_Add | 3 | vadd.xyz of the two vectors. |
+| `001CA000` | Vector_Add4 | 3 | vadd.xyzw of the two vectors. |
+| `001CA018` | Vector_Subtract | 3 | vsub.xyz of the two vectors. |
+| `001CA030` | Vector_Subtract4 | 3 | vsub.xyzw of the two vectors. |
+| `001CA048` | Vector_Scale | 3 | vmulx.xyz of the vector by the float moved into a VU0 register. |
+| `001CA060` | Vector_Scale4 | 3 | vmulx.xyzw of the vector by the float moved into a VU0 register. |
+| `001CA078` | Vector_Cross | 3 | vopmula/vopmsub: the cross product of the two vectors. |
+| `001CA090` | Vector_WeightedSum4 | 3 | vmulax/vmadday/vmaddaz/vmaddw.xyz of four vectors by the four components of weights. |
+| `001CA0C0` | Vector_Normalize | 3 | Squared length, vsqrt, then 1 / length with vdiv and a multiply: the x, y, z of src scaled to length 1. |
 | `001CA0F0` | Timer_Setup | 0 | inherited from the handover, not reviewed (handover note: configures EE timer registers and registers INTC handler) |
-| `001CA170` | TextLog_LoadFont | 0 | inherited from the handover, not reviewed (handover note: uploads debug 4-bit font texture and CLUT to GS and flushes texture cache) |
-| `001CA370` | TextLog_SetWindow | 0 | inherited from the handover, not reviewed (handover note: configures debug text log screen window, depth, and resets buffer) |
-| `001CA408` | TextLog_PutChar | 0 | inherited from the handover, not reviewed (handover note: queues one debug font glyph sprite into the text log GIF packet) |
-| `001CA4F0` | TextLog_SendGsRegs | 0 | inherited from the handover, not reviewed (handover note: sends GS texture and alpha state registers for debug text rendering) |
-| `001CA630` | TextLog_AppendV | 0 | inherited from the handover, not reviewed (handover note: formats and appends a varargs string into the debug text log buffer) |
-| `001CA6B0` | TextLog_Printf | 0 | inherited from the handover, not reviewed (handover note: printf wrapper forwarding varargs to TextLog_AppendV) |
-| `001CA6E8` | TextLog_Flush | 0 | inherited from the handover, not reviewed (handover note: builds glyph sprites from buffered log text and submits GIF DMA transfer) |
-| `001CA8B0` | TextLog_SetColor | 0 | inherited from the handover, not reviewed (handover note: sets RGB color used for subsequent debug text log glyphs) |
-| `001CA8D8` | Pad_Read | 0 | inherited from the handover, not reviewed (handover note: reads controller report via scePadRead and inverts held button bits) |
-| `001CA9A8` | Pad_StepRepeat | 0 | inherited from the handover, not reviewed (handover note: updates per-button auto-repeat countdown timers for a pad slot) |
-| `001CAA58` | Pad_Init | 0 | inherited from the handover, not reviewed (handover note: clears all pad slot state and initializes libpad) |
-| `001CAAC0` | Pad_OpenPort | 0 | inherited from the handover, not reviewed (handover note: marks controller slot open and calls scePadPortOpen with its DMA buffer) |
-| `001CAB10` | Pad_Update | 0 | inherited from the handover, not reviewed (handover note: steps controller setup state machine, reads reports, and updates rumble) |
-| `001CB218` | Pad_GetState | 0 | inherited from the handover, not reviewed (handover note: returns cached scePadGetState value for a port and slot) |
-| `001CB240` | Pad_GetRequestState | 0 | inherited from the handover, not reviewed (handover note: returns cached scePadGetReqState value for a port and slot) |
-| `001CB268` | Pad_GetReport | 0 | inherited from the handover, not reviewed (handover note: returns pointer to the latest PadReport for a port and slot) |
-| `001CB288` | Pad_GetButtons | 0 | inherited from the handover, not reviewed (handover note: returns currently held button bitmask for a port and slot) |
-| `001CB2B0` | Pad_GetPressed | 0 | inherited from the handover, not reviewed (handover note: returns newly pressed button bitmask for a port and slot) |
-| `001CB2D8` | Pad_GetRepeated | 0 | inherited from the handover, not reviewed (handover note: returns auto-repeated button bitmask for a port and slot) |
-| `001CB300` | Pad_SetRepeat | 0 | inherited from the handover, not reviewed (handover note: enables auto-repeat delay and interval for selected buttons) |
-| `001CB388` | Pad_ClearRepeat | 0 | inherited from the handover, not reviewed (handover note: disables auto-repeat for selected buttons on a port and slot) |
-| `001CB3C0` | Pad_SetActuators | 0 | inherited from the handover, not reviewed (handover note: copies six actuator bytes into a pad slot rumble buffer) |
-| `001CB410` | Pad_SetRumble | 0 | inherited from the handover, not reviewed (handover note: sets DualShock large and small rumble motors from a power byte) |
-| `001CB450` | Pad_RequestDigital | 0 | inherited from the handover, not reviewed (handover note: requests digital controller mode and lock setting for a pad slot) |
-| `001CB478` | Pad_RequestAnalog | 0 | inherited from the handover, not reviewed (handover note: requests analog controller mode if supported by the connected pad) |
-| `001CB4C0` | Pad_RequestPressure | 0 | inherited from the handover, not reviewed (handover note: requests pressure-sensitive button mode if supported by the pad) |
-| `001CB500` | Pad_GetMode | 0 | inherited from the handover, not reviewed (handover note: returns active PAD_MODE_* state for a port and slot) |
-| `001CB528` | SoundDriver_Init | 0 | inherited from the handover, not reviewed (handover note: binds fssnd IOP RPC service and resets all sound driver slots) |
-| `001CB750` | SoundDriver_ReleaseAll | 0 | inherited from the handover, not reviewed (handover note: stops output and frees all loaded sequences, voices, and driver resources) |
-| `001CB808` | SoundDriver_Remote | 0 | inherited from the handover, not reviewed (handover note: sends varargs command packet to fssnd IOP server over SIF RPC) |
-| `001CB918` | SoundDriver_StartUpload | 0 | inherited from the handover, not reviewed (handover note: begins chunked SIF DMA upload of sound data to IOP memory) |
-| `001CBA08` | SoundDriver_StepUpload | 0 | inherited from the handover, not reviewed (handover note: advances active chunked SIF DMA upload to IOP memory) |
-| `001CBB48` | SoundDriver_EnableOutput | 0 | inherited from the handover, not reviewed (handover note: unmutes SPU2 master output volume via fssnd RPC) |
-| `001CBB88` | SoundDriver_DisableOutput | 0 | inherited from the handover, not reviewed (handover note: mutes SPU2 master output volume via fssnd RPC) |
-| `001CBBC0` | SoundDriver_SetMono | 0 | inherited from the handover, not reviewed (handover note: switches all loaded voices to mono output headers) |
-| `001CBD00` | SoundDriver_SetStereo | 0 | inherited from the handover, not reviewed (handover note: switches all loaded voices to stereo output headers) |
-| `001CBE48` | SoundDriver_FindFreeVoice | 0 | inherited from the handover, not reviewed (handover note: returns index of first unused voice slot or -1) |
-| `001CBE90` | SoundDriver_LoadVoiceFiles | 0 | inherited from the handover, not reviewed (handover note: loads HD/BD voice files directly from IOP filesystem into SPU2 memory) |
-| `001CC0C8` | SoundDriver_LoadVoice | 0 | inherited from the handover, not reviewed (handover note: uploads HD/BD voice buffers from EE memory into IOP and SPU2 memory) |
-| `001CC348` | SoundDriver_LoadVoiceBuffered | 0 | inherited from the handover, not reviewed (handover note: uploads HD/BD voice buffers using a temporary IOP streaming buffer) |
-| `001CC6A0` | SoundDriver_BindIopVoice | 0 | inherited from the handover, not reviewed (handover note: registers voice header and samples already resident in IOP memory) |
-| `001CC848` | SoundDriver_ResendVoiceSamples | 0 | inherited from the handover, not reviewed (handover note: re-transfers a voice slot sample buffer from IOP to SPU2 memory) |
-| `001CC8B0` | SoundDriver_MoveVoiceSamples | 0 | inherited from the handover, not reviewed (handover note: relocates a voice slot sample buffer to a new SPU2 address) |
-| `001CC988` | SoundDriver_IsTransferDone | 0 | inherited from the handover, not reviewed (handover note: queries whether SPU2 sample DMA transfer has completed) |
-| `001CC9B0` | SoundDriver_FreeVoice | 0 | inherited from the handover, not reviewed (handover note: frees IOP heap buffers for a voice slot and clears its state) |
-| `001CCAB0` | SoundDriver_FreeSampleBuffer | 0 | inherited from the handover, not reviewed (handover note: frees only the IOP sample buffer for a voice slot after SPU2 transfer) |
-| `001CCB08` | SoundDriver_CompactMemory | 0 | inherited from the handover, not reviewed (handover note: compacts remaining voice sample allocations down to SPU2 base address) |
-| `001CCD98` | SoundDriver_SetVoiceAddress | 0 | inherited from the handover, not reviewed (handover note: records a voice slot SPU2 sample base address) |
-| `001CCDC0` | SoundDriver_SetVoicePriority | 0 | inherited from the handover, not reviewed (handover note: sets playback priority for a voice slot) |
-| `001CCDE0` | SoundDriver_SetVoiceMaxPolyphony | 0 | inherited from the handover, not reviewed (handover note: sets maximum simultaneous polyphony for a voice slot) |
-| `001CCE00` | SoundDriver_SetVoiceVolume | 0 | inherited from the handover, not reviewed (handover note: sets playback volume for a voice slot via fssnd RPC) |
-| `001CCE58` | SoundDriver_SetVoiceMono | 0 | inherited from the handover, not reviewed (handover note: switches a single voice slot to mono header mode) |
-| `001CCF60` | SoundDriver_SetVoiceStereo | 0 | inherited from the handover, not reviewed (handover note: switches a single voice slot to stereo header mode) |
-| `001CD068` | SoundDriver_LoadSequenceFile | 0 | inherited from the handover, not reviewed (handover note: loads an SQ sequence file from IOP filesystem and binds it to a voice) |
-| `001CD1D0` | SoundDriver_LoadSequence | 0 | inherited from the handover, not reviewed (handover note: uploads an SQ sequence buffer from EE memory and binds it to a voice) |
-| `001CD360` | SoundDriver_BindIopSequence | 0 | inherited from the handover, not reviewed (handover note: binds an SQ sequence already resident in IOP memory to a voice) |
-| `001CD468` | SoundDriver_FreeSequence | 0 | inherited from the handover, not reviewed (handover note: frees IOP heap memory for a sequence slot and clears it) |
-| `001CD4C8` | SoundDriver_PlaySequence | 0 | inherited from the handover, not reviewed (handover note: starts playback of a loaded sequence slot via fssnd RPC) |
-| `001CD530` | SoundDriver_IsSequencePlaying | 0 | inherited from the handover, not reviewed (handover note: queries whether a sequence slot is currently playing) |
-| `001CD570` | SoundDriver_StopSequence | 0 | inherited from the handover, not reviewed (handover note: stops playback of a sequence slot via fssnd RPC) |
-| `001CD5C8` | SoundDriver_PauseSequence | 0 | inherited from the handover, not reviewed (handover note: pauses playback of a sequence slot via fssnd RPC) |
-| `001CD620` | SoundDriver_ResumeSequence | 0 | inherited from the handover, not reviewed (handover note: resumes playback of a paused sequence slot via fssnd RPC) |
-| `001CD680` | SoundDriver_SetSequenceVolume | 0 | inherited from the handover, not reviewed (handover note: sets playback volume for a sequence slot via fssnd RPC) |
-| `001CD6B8` | SoundDriver_NoteOn | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI note-on command into the per-frame sound command list) |
-| `001CD8D8` | SoundDriver_NoteOff | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI note-off command for an active note slot) |
-| `001CD9C8` | SoundDriver_SetNoteControl | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI volume, pan, or pitch-bend change for an active note slot) |
-| `001CDB60` | SoundDriver_ProgramChange | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI program-change command for a voice slot and channel) |
-| `001CDC08` | SoundDriver_FlushCommands | 0 | inherited from the handover, not reviewed (handover note: DMAs queued MIDI commands to IOP and triggers fssnd processing) |
-| `001CDCE0` | SoundDriver_OpenStreamFile | 0 | inherited from the handover, not reviewed (handover note: opens an ADS stream file on IOP and allocates its stream buffer) |
-| `001CDDA0` | SoundDriver_PlayStreamFile | 0 | inherited from the handover, not reviewed (handover note: allocates a stream buffer and starts ADS stream playback from filename) |
-| `001CDE58` | SoundDriver_SetStreamSector | 0 | inherited from the handover, not reviewed (handover note: configures an ADS stream to read directly from a disc sector) |
-| `001CDEA0` | SoundDriver_AddReverb | 0 | inherited from the handover, not reviewed (handover note: stores SPU2 reverb parameters into the first free effect slot) |
-| `001CDF78` | SoundDriver_FreeReverb | 0 | inherited from the handover, not reviewed (handover note: releases a reverb effect slot) |
-| `001CDFD0` | SoundDriver_ApplyReverb | 0 | inherited from the handover, not reviewed (handover note: uploads a reverb effect slot to SPU2 via fssnd RPC) |
-| `001CE038` | SoundDriver_GetFileSize | 0 | inherited from the handover, not reviewed (handover note: opens an IOP file, measures its size, and rounds up to 64 bytes) |
-| `001CE0D8` | SoundDriver_LoadIopFile | 0 | inherited from the handover, not reviewed (handover note: loads a file into an IOP heap address via sceSifLoadIopHeap with retry) |
+| `001CA170` | TextLog_LoadFont | 3 | Uploads the unit's 256x128 4-bit font image and its 8x2 palette with sceGsExecLoadImage, then sends a GIF packet over DMA channel 2. |
+| `001CA370` | TextLog_SetWindow | 3 | Stores left/top/width/height/depth of the text window from its arguments, resets the colour to white and empties the text buffer. |
+| `001CA408` | TextLog_PutChar | 3 | Writes one sprite (two corners with UV from the character code, colour and position) into the text packet and advances it. |
+| `001CA4F0` | TextLog_SendGsRegs | 3 | Builds an A+D GIF packet of TEX0 (font and palette base), TEX1, PABE, ALPHA and other GS registers and sends it over DMA channel 2. |
+| `001CA630` | TextLog_AppendV | 3 | vsprintf into a local buffer, then memcpy onto the end of the 0x800-byte log text, clipped at its size. |
+| `001CA6B0` | TextLog_Printf | 3 | Varargs wrapper: va_start and a call to TextLog_AppendV with the format. |
+| `001CA6E8` | TextLog_Flush | 3 | Walks the log text, places each character with TextLog_PutChar (newline and wrap at the window), sends the sprite packet and empties the log. |
+| `001CA8B0` | TextLog_SetColor | 3 | Copies three ints from its argument into the log's red, green and blue. |
+| `001CA8D8` | Pad_Read | 3 | Calls scePadRead into a local report and, when its status is 0, stores it with the held bits inverted; returns -1 when the pad type changed. |
+| `001CA9A8` | Pad_StepRepeat | 3 | For each of the 16 buttons in repeat_mask, sets its repeated bit on the press and again each time its countdown (delay, then interval) runs out. |
+| `001CAA58` | Pad_Init | 3 | Resets every pad slot's phase, mode and repeat state and returns scePadInit(mode). |
+| `001CAAC0` | Pad_OpenPort | 3 | Marks the port/slot open and returns scePadPortOpen with the slot's DMA buffer. |
+| `001CAB10` | Pad_Update | 3 | Per open port and slot: scePadGetState/GetReqState, the identify/mode-switch/actuator-align state machine (scePadInfoMode, SetMainMode, EnterPressMode, SetActAlign), reading and edge detection. |
+| `001CB218` | Pad_GetState | 3 | Returns the slot's last scePadGetState result. |
+| `001CB240` | Pad_GetRequestState | 3 | Returns the slot's last scePadGetReqState result. |
+| `001CB268` | Pad_GetReport | 3 | Returns the address of the slot's report. |
+| `001CB288` | Pad_GetButtons | 3 | Returns the slot report's held buttons. |
+| `001CB2B0` | Pad_GetPressed | 3 | Returns the slot report's newly pressed buttons. |
+| `001CB2D8` | Pad_GetRepeated | 3 | Returns the slot report's auto-repeated buttons. |
+| `001CB300` | Pad_SetRepeat | 3 | Adds the buttons to the slot's repeat mask and sets delay and interval for each of them. |
+| `001CB388` | Pad_ClearRepeat | 3 | Clears the buttons from the slot's repeat mask. |
+| `001CB3C0` | Pad_SetActuators | 3 | Copies six actuator bytes into the slot (sent with scePadSetActDirect by Pad_Update). |
+| `001CB410` | Pad_SetRumble | 3 | Sets actuator 0 (the small motor) on when power is non-zero and actuator 1 (the large motor) to power. |
+| `001CB450` | Pad_RequestDigital | 3 | Sets the slot's requested mode to digital with the lock flag. |
+| `001CB478` | Pad_RequestAnalog | 3 | When the pad can switch modes, sets its requested mode to analog with the lock flag and returns TRUE. |
+| `001CB4C0` | Pad_RequestPressure | 3 | When the pad has pressure-sensitive buttons, sets its requested mode to pressure and returns TRUE. |
+| `001CB500` | Pad_GetMode | 3 | Returns the slot's current mode. |
+| `001CB528` | SoundDriver_Init | 3 | body (SDK calls and driver command ids): Starts the sound driver: binds its RPC service on the IOP, then resets the driver state, |
+| `001CB750` | SoundDriver_ReleaseAll | 2 | body (SDK calls and driver command ids): Turns the sound output off, stops both streams (command 0x3030), frees every sequence and voice and |
+| `001CB808` | SoundDriver_Remote | 3 | body (SDK calls and driver command ids): Sends a command and its arguments to the sound driver on the IOP (fssnd_Remote) and returns the |
+| `001CB918` | SoundDriver_StartUpload | 3 | body (SDK calls and driver command ids): Starts sending size bytes at src to dest in IOP memory, 0x4000 bytes at a time (SoundDriver_StepUpload |
+| `001CBA08` | SoundDriver_StepUpload | 3 | body (SDK calls and driver command ids): Keeps the upload SoundDriver_StartUpload started going: once the piece in flight has arrived it is |
+| `001CBB48` | SoundDriver_EnableOutput | 3 | body (SDK calls and driver command ids): Turns the sound output on, once. |
+| `001CBB88` | SoundDriver_DisableOutput | 3 | body (SDK calls and driver command ids): Turns the sound output off if it is on. |
+| `001CBBC0` | SoundDriver_SetMono | 2 | body (SDK calls and driver command ids): Mono output (the sound option): tells the driver (command 0xC0, 0) and switches every loaded voice |
+| `001CBD00` | SoundDriver_SetStereo | 2 | body (SDK calls and driver command ids): Stereo output (the sound option): tells the driver (command 0xC0, 1) and switches every loaded voice |
+| `001CBE48` | SoundDriver_FindFreeVoice | 3 | body (SDK calls and driver command ids): The index of the first free voice, or -1 when all 16 are taken. |
+| `001CBE90` | SoundDriver_LoadVoiceFiles | 2 | body (SDK calls and driver command ids): Loads a voice from files: the header file to its two IOP blocks and, if one is named, the sample file. |
+| `001CC0C8` | SoundDriver_LoadVoice | 2 | body (SDK calls and driver command ids): Loads a voice from memory: header data to its two IOP blocks, sample data to sound memory. |
+| `001CC348` | SoundDriver_LoadVoiceBuffered | 2 | body (SDK calls and driver command ids): Loads a voice from memory like SoundDriver_LoadVoice, but sends the sample data through a temporary |
+| `001CC6A0` | SoundDriver_BindIopVoice | 2 | body (SDK calls and driver command ids): Sets up a free voice from data that is already on the IOP: its first header block and its |
+| `001CC848` | SoundDriver_ResendVoiceSamples | 2 | body (SDK calls and driver command ids): Sets a voice's transfer channel and sends its samples from the IOP copy to sound memory again; |
+| `001CC8B0` | SoundDriver_MoveVoiceSamples | 2 | body (SDK calls and driver command ids): Moves a voice's samples to spu_addr in sound memory (sent again from the IOP copy over channel) and |
+| `001CC988` | SoundDriver_IsTransferDone | 2 | body (SDK calls and driver command ids): Asks the driver (command 0x80 without waiting) whether the sample transfer on a channel has finished; |
+| `001CC9B0` | SoundDriver_FreeVoice | 2 | body (SDK calls and driver command ids): Frees a voice: its IOP sample copy and both header copies, then finds the end of the used sound memory |
+| `001CCAB0` | SoundDriver_FreeSampleBuffer | 2 | body (SDK calls and driver command ids): Frees the IOP copy of a voice's samples, which is no longer needed once they are in sound memory; |
+| `001CCB08` | SoundDriver_CompactMemory | 2 | body (SDK calls and driver command ids): Packs sound memory: sorts the voices by where their sample data sits, moves each one down |
+| `001CCD98` | SoundDriver_SetVoiceAddress | 2 | body (SDK calls and driver command ids): Sets where in sound memory a voice's data goes. |
+| `001CCDC0` | SoundDriver_SetVoicePriority | 2 | body (SDK calls and driver command ids): Sets the priority of a voice's synth port (command 0x1040). |
+| `001CCDE0` | SoundDriver_SetVoiceMaxPolyphony | 2 | body (SDK calls and driver command ids): Sets how many SPU2 voices a voice's synth port may sound at once (command 0x1050). |
+| `001CCE00` | SoundDriver_SetVoiceVolume | 2 | body (SDK calls and driver command ids): Sets a voice's volume (command 0x1060). 0, or -1 for a bad index or a free voice. |
+| `001CCE58` | SoundDriver_SetVoiceMono | 2 | body (SDK calls and driver command ids): SoundDriver_SetMono for one voice and the sequences that play it: output off while the voice is |
+| `001CCF60` | SoundDriver_SetVoiceStereo | 2 | body (SDK calls and driver command ids): SoundDriver_SetStereo for one voice and the sequences that play it. 0, or -1 if the driver refused. |
+| `001CD068` | SoundDriver_LoadSequenceFile | 2 | body (SDK calls and driver command ids): Loads a sequence file to the IOP and hands it to the driver with the voice it plays (commands 0x1010, |
+| `001CD1D0` | SoundDriver_LoadSequence | 2 | body (SDK calls and driver command ids): Loads a sequence from memory into the first free of the four sequence slots: allocates IOP memory for |
+| `001CD360` | SoundDriver_BindIopSequence | 2 | body (SDK calls and driver command ids): Takes the first free sequence slot for sequence data already in IOP memory and hands it and its voice |
+| `001CD468` | SoundDriver_FreeSequence | 2 | body (SDK calls and driver command ids): Frees a sequence's IOP memory; 0, or -1 if it held none or the free failed. |
+| `001CD4C8` | SoundDriver_PlaySequence | 2 | body (SDK calls and driver command ids): Starts a sequence playing (command 0x2030). 0, or -1 with the output off, a bad index or an empty slot. |
+| `001CD530` | SoundDriver_IsSequencePlaying | 2 | body (SDK calls and driver command ids): Whether a sequence is playing (command 0x2010); -1 for a bad index. |
+| `001CD570` | SoundDriver_StopSequence | 2 | body (SDK calls and driver command ids): Stops a sequence (command 0x2040). 0, or -1 for a bad index or an empty slot. |
+| `001CD5C8` | SoundDriver_PauseSequence | 2 | body (SDK calls and driver command ids): Pauses a sequence (command 0x2050). 0, or -1 for a bad index, an empty slot or a refusal. |
+| `001CD620` | SoundDriver_ResumeSequence | 2 | body (SDK calls and driver command ids): Resumes a paused sequence (command 0x2060). 0, or -1 with the output off, a bad index, an empty slot or a refusal. |
+| `001CD680` | SoundDriver_SetSequenceVolume | 2 | body (SDK calls and driver command ids): Sets a sequence's volume (command 0x1060). |
+| `001CD6B8` | SoundDriver_NoteOn | 2 | body (SDK calls and driver command ids): Starts a note in slot `slot` on a voice: queues, in the command list SoundDriver_FlushCommands sends, |
+| `001CD8D8` | SoundDriver_NoteOff | 2 | body (SDK calls and driver command ids): Ends the note in a slot: queues its note command with velocity 0 and marks the slot stopped. |
+| `001CD9C8` | SoundDriver_SetNoteControl | 2 | body (SDK calls and driver command ids): Changes the note in slot `slot`: queues a 10-byte command, kind 0 its volume, 1 its pan (0x3F with mono |
+| `001CDB60` | SoundDriver_ProgramChange | 2 | body (SDK calls and driver command ids): Queues a program change (0xC0 + channel, program) for a voice. 0; -1: output off, -2: the list is full. |
+| `001CDC08` | SoundDriver_FlushCommands | 2 | body (SDK calls and driver command ids): Sends the queued note commands (sound_command_list, its byte count first) to the driver's buffer on the |
+| `001CDCE0` | SoundDriver_OpenStreamFile | 2 | body (SDK calls and driver command ids): Opens a file as stream `stream & 1` (command 0x3000 with the file name), then gives the stream its |
+| `001CDDA0` | SoundDriver_PlayStreamFile | 2 | body (SDK calls and driver command ids): Starts a stream (command 0x3040) and sends it the name of the file to play (command 0x30A0 + stream); |
+| `001CDE58` | SoundDriver_SetStreamSector | 2 | body (SDK calls and driver command ids): Sets a stream to play straight from the disc (command 0x30C0). Returns the stream, or -1 on failure. |
+| `001CDEA0` | SoundDriver_AddReverb | 2 | body (SDK calls and driver command ids): Stores reverb settings (mode, depths, delay, feedback) for SPU2 core 1 in the first free of the four |
+| `001CDF78` | SoundDriver_FreeReverb | 2 | body (SDK calls and driver command ids): Frees a reverb slot; 0, or -1 for a bad index or a free slot. |
+| `001CDFD0` | SoundDriver_ApplyReverb | 2 | body (SDK calls and driver command ids): Sends the settings of a reverb slot to the driver (command 0x40070), waiting for the call. |
+| `001CE038` | SoundDriver_GetFileSize | 3 | body (SDK calls and driver command ids): Opens the file (retrying until it works), takes its size, and rounds it up to a multiple of 64. |
+| `001CE0D8` | SoundDriver_LoadIopFile | 3 | body (SDK calls and driver command ids): Loads a file into IOP memory at addr (sceSifLoadIopHeap, retried until it works) and remembers the |

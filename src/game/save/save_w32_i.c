@@ -21,7 +21,7 @@ void save_w32_i_project_screen(SaveW32ICmd *cmd) {
     world_pos[0] = cmd->slots[0].value.as_f32;
     world_pos[1] = cmd->slots[1].value.as_f32;
     world_pos[2] = cmd->slots[2].value.as_f32;
-    Vu0_SetModelMatrix(world_pos, screen_out);
+    Vu0_ProjectWorldToScreen(world_pos, screen_out);
     save_w32_j_write_target_s32(&cmd->slots[2].target, screen_out[0]);
     save_w32_j_write_target_s32(&cmd->slots[3].target, screen_out[1]);
     save_w32_j_write_target_s32(&cmd->slots[4].target, screen_out[2]);

@@ -2,7 +2,6 @@
 #include "gfx/model_matrix.h"
 #include "core/game.h"
 #include "sdk/eeregs.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "sdk/string.h"
 #include "actor.h"

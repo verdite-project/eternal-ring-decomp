@@ -1,8 +1,6 @@
 /* Map object / spell particle action helpers (0x0015E118 - 0x0015E727). */
 #include "common.h"
 #include "map_object/mapobj_act_a.h"
-#include "math/vec_math.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"

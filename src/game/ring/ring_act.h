@@ -5,9 +5,8 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "core/game.h"
-#include "math/vu0.h"
-#include "math/vec_math.h"
 #include "actor.h"
+#include "game/math.h"
 
 typedef struct {
     u8 pad_00[0xE8];

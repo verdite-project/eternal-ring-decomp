@@ -3,17 +3,9 @@
 #define ER_CORE_GAME_H
 
 #include "common.h"
-#include "input/pad.h"
+#include "game/input.h"
 #include "game_work.h"
 #include "actor.h"
-
-typedef union {
-    u32 raw;
-    struct {
-        u16 low;
-        u16 high;
-    } parts;
-} SplitWord;
 
 typedef struct {
     f32 camera_matrix[4][4]; /* 0x000 */
@@ -38,13 +30,11 @@ typedef struct {
     u32 pad15C[9]; /* 0x15C */
 } EntityModelSlot;
 
-extern PadReport pad_report;
 extern u32 game_clock_state[];
 extern RenderWorkState player_render_work;
 extern GameWork game_work_state;
 extern EntityModelSlot entity_model_slots[0x100];
 extern u32 game_frame_counter;
-extern SplitWord pad_buttons_held;
 extern char *tex_table_base_ptr;
 
 void func_00103F68(EntityModelSlot *slot);

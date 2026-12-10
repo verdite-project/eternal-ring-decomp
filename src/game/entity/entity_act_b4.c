@@ -1,7 +1,6 @@
 /* Light matrix color copy helper (0x0012A140 - 0x0012A19C). */
 #include "common.h"
 #include "entity/entity_act_b.h"
-#include "math/vu0.h"
 #include "game/entity.h"
 #include "game/math.h"
 

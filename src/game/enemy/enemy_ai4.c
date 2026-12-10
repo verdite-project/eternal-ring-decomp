@@ -1,8 +1,6 @@
 /* Shockwave push field callbacks and pool clear helper. */
 #include "common.h"
 #include "enemy/enemy_ai.h"
-#include "math/vec_math.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "game/enemy.h"
 #include "game/entity.h"

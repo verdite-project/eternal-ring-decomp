@@ -40,7 +40,7 @@ void map_w38_g_hover_guard_drop_step(ActorCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 2:
-        if ((pad_buttons_held.raw & pad_buttons_pressed & 0x4000) != 0) {
+        if ((pad_buttons_held & pad_buttons_pressed & 0x4000) != 0) {
             entity_w31_d_queue_step_handler(ctrl, map_w38_g_hover_guard_drop_step);
         }
 
@@ -51,12 +51,12 @@ void map_w38_g_hover_guard_drop_step(ActorCtrl *ctrl, ModelInstance *actor) {
 void map_w38_g_hover_guard_idle_step(ActorCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 20.0f);
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0xF, 1, 0.2f);
-    if ((*(volatile u32 *)&pad_buttons_held.raw & *(volatile s32 *)&pad_buttons_pressed & 0x1000) !=
+    if ((*(volatile u32 *)&pad_buttons_held & *(volatile s32 *)&pad_buttons_pressed & 0x1000) !=
             0) {
         entity_w31_d_queue_step_handler(ctrl, func_00144718);
     }
 
-    if ((*(volatile u32 *)&pad_buttons_held.raw & *(volatile s32 *)&pad_buttons_pressed & 0x4000) !=
+    if ((*(volatile u32 *)&pad_buttons_held & *(volatile s32 *)&pad_buttons_pressed & 0x4000) !=
             0) {
         entity_w31_d_queue_step_handler(ctrl, func_00144520);
     }

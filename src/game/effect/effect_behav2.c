@@ -1,7 +1,6 @@
 /* Effect-driven creature behavior state machines (part 2: 0x001520F0 - 0x001524D8). */
 #include "common.h"
 #include "effect/effect_behav.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/effect.h"
 #include "game/enemy.h"

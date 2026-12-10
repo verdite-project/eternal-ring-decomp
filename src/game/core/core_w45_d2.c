@@ -2,7 +2,6 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "core/core_w45_d.h"
-#include "math/vu0.h"
 #include "game/core.h"
 #include "game/math.h"
 

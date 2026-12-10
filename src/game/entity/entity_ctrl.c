@@ -1,7 +1,6 @@
 /* Entity effect spawner helpers (0x0012FCA0 - 0x0012FF78). */
 #include "common.h"
 #include "entity/entity_ctrl.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"

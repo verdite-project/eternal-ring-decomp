@@ -1,7 +1,6 @@
 /* Script-driven entity handler setup and anchor checks (part 2: 0x0013B370 - 0x0013B3F0). */
 #include "common.h"
 #include "script/script_behav.h"
-#include "math/vec_math.h"
 #include "actor.h"
 #include "game/math.h"
 

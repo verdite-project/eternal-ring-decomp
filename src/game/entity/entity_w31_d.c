@@ -1,7 +1,6 @@
 /* Entity movement velocity and turning helpers (0x00130A88 - 0x00130D64). */
 #include "common.h"
 #include "entity/entity_w31_d.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/math.h"

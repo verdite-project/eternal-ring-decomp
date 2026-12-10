@@ -25,7 +25,7 @@ void script_op_set_camera_params(ScriptOpContext *cmd) {
 }
 
 void script_op_wait_input_mask(ScriptOpContext *cmd) {
-    if ((pad_buttons_held.raw & cmd->slots[0].value.as_s32) != 0) {
+    if ((pad_buttons_held & cmd->slots[0].value.as_s32) != 0) {
         cmd->active = 0;
     }
 }

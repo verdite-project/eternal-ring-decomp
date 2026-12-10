@@ -6,7 +6,7 @@
 #include "sdk/libvu0.h"
 #include "sdk/math.h"
 #include "core/game.h"
-#include "math/vu0.h"
+#include "game/math.h"
 #include "ring/ring_spell.h"
 #include "actor.h"
 

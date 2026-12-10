@@ -159,3 +159,13 @@ Traps:
 - Units are placed by masked byte search: a unit consisting of very short
   INCLUDE_ASM functions only may match in several places; INCLUDE_ASM
   names (`func_XXXXXXXX` or `symbol_addrs.txt`) pick the right one.
+
+## Unit notes
+
+Merges are proven only by the build staying byte-identical; a merge that shifts bytes is a
+boundary and is recorded here.
+
+| unit | merged | result |
+| --- | --- | --- |
+| core/memory.c 0x101160-0x101370 | Memory_InitArenas + memory.c + INCLUDE_ASM Memory_ResetArenas, Memory_ConfigureArenas | accepted |
+| save/save_ops.c 0x1C4240-0x1C46C4 | INCLUDE_ASM func_001C4240, func_001C4390 + the five McSave_Show functions (.rodata 0x356788, 0xC2 bytes) | accepted |

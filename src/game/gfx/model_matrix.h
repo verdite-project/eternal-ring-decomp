@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "game/gfx.h"
 #include "actor.h"
 
 #define MODEL_PI 3.1415927f
@@ -72,6 +73,5 @@ extern sceVu0FMATRIX identity_matrix;
 extern sceVu0FMATRIX D_001F57C0;
 extern sceVu0FMATRIX D_001FF100;
 extern sceVu0FMATRIX D_001FF140;
-extern sceVu0FMATRIX world_view_matrix;
 extern f32 game_camera_rot[];
 #endif

@@ -65,7 +65,7 @@ void map_w41_h_flyer_takeoff(ActorCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 4:
-        if ((pad_buttons_held.raw & pad_buttons_pressed & 0x8000) != 0) {
+        if ((pad_buttons_held & pad_buttons_pressed & 0x8000) != 0) {
             Vector_Copy(actor->pos, ctrl->anchor_pos);
             entity_w31_d_queue_step_handler(ctrl, map_w41_h_flyer_takeoff);
         }

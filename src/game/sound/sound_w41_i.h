@@ -2,7 +2,7 @@
 #define ER_SOUND_SOUND_W41_I_H
 
 #include "common.h"
-#include "sound/sound.h"
+#include "game/sound.h"
 
 typedef struct {
     u8 bytes[4]; /* 0x00 */

@@ -6,6 +6,9 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
+/* The camera matrix every model draw multiplies its world matrix by. */
+extern sceVu0FMATRIX world_view_matrix;
+
 void Backdrop_DrawSkyQuad(void);
 void Backdrop_DrawHorizonBand(void);
 void Backdrop_DrawDepthFogLayers(void);

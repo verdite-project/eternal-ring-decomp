@@ -1,8 +1,6 @@
 /* Entity yaw/pitch targeting, distance, and range band helpers (0x001301F8 - 0x001307E0). */
 #include "common.h"
 #include "entity/entity_ctrl.h"
-#include "math/vec_math.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"
