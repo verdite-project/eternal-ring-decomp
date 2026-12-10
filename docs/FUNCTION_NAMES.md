@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 153 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 154 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -274,6 +274,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015A800` | `func_0015A800` - -> `Particle_InitGrowTumble` 2 | Init callback of particle kind 18 (init table D_00330738): grow per frame from scale[0] to scale[1] over the duration, pitch flipped, colour step over the fade span; its update spins all three angles |
 | 2026-12-10 | `0015A8B8` | `func_0015A8B8` - -> `Particle_UpdateGrowTumble` 2 | Update callback of particle kind 18 (update table D_00330830): grows on the axes axis_flags leaves free, adds spin[0..2] to rot[0..2] with the angle wrap, colour fade |
 | 2026-12-10 | `0015B070` | `func_0015B070` - -> `Particle_InitFlyGrowFlipPitch` 2 | Init callback of particle kind 21 (init table D_00330738): Particle_InitFlyGrow with sub_state 0 and rot[0] negated after pitch_idx is taken from it |
+| 2026-12-10 | `00159C70` | `func_00159C70` - -> `Particle_UpdateFlyDir` 2 | Update callback of particle kind 12 (update table D_00330830): moves pos back along the direction its init (enemy_w34_i_matrix_fade_init) set, at a speed changed by accel each frame, or with flag 0x10 snaps behind the player and offsets by the distance flown; colour fade |
 
 ## Functions
 
@@ -1406,6 +1407,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00159828` | enemy_w34_i_noop_d | 0 | inherited from the handover, not reviewed |
 | `00159830` | Particle_InitColorFade | 2 | Sets the timer to duration and turns the target colour in the work area into a per-frame step over the frames from duration to fade_start. |
 | `00159B20` | enemy_w34_i_matrix_fade_init | 0 | inherited from the handover, not reviewed |
+| `00159C70` | Particle_UpdateFlyDir | 2 | Update callback of particle kind 12 (update table D_00330830): moves pos back along the direction its init (enemy_w34_i_matrix_fade_init) set, at a speed changed by accel each frame, or with flag 0x10 snaps behind the player and offsets by the distance flown; colour fade |
 | `00159E88` | Particle_InitFlyFade | 2 | kind 13 init: sets the sin_cos_table pitch and yaw indexes, flips rot[0], sets timer and the colour step over the fade span |
 | `0015A0F8` | enemy_act_b_part_track_init | 0 | inherited from the handover, not reviewed |
 | `0015A228` | enemy_act_b_spin_init | 0 | inherited from the handover, not reviewed |

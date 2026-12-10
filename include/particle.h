@@ -396,6 +396,18 @@ typedef struct {
     u8 pad_84[0xC];
 } ParticleWorkArcBolt;
 
+/* Kinds that fly along a direction set at init (from rot[2] through an inverse matrix): the flags
+   (bit 4: stay behind the player, at the distance flown so far), the speed and its change per
+   frame, the direction and the colour change per frame. */
+typedef struct {
+    u8 pad_00[0x6C];
+    u32 flags;
+    f32 speed;
+    f32 accel;
+    f32 dir[3];
+    f32 color_step[3];
+} ParticleWorkFlyDir;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */

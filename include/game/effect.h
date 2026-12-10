@@ -162,6 +162,7 @@ void Particle_InitChain(Particle *particle);
 void Particle_UpdateChain(Particle *particle);
 void Particle_PickChainTurn(Particle *particle, f32 *angles);
 void Particle_InitDrop(Particle *particle);
+void Particle_UpdateFlyDir(Particle *particle);
 void Particle_InitFlyFade(Particle *particle);
 void Particle_UpdateSwell(Particle *particle);
 void effect_fx_snap_behind_player(Particle *particle);

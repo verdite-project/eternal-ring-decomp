@@ -1804,6 +1804,7 @@ enemy_w34_i_neg_rot_init = 0x00159808; // type:func
 enemy_w34_i_noop_d = 0x00159828; // type:func
 Particle_InitColorFade = 0x00159830; // type:func
 enemy_w34_i_matrix_fade_init = 0x00159B20; // type:func
+Particle_UpdateFlyDir = 0x00159C70; // type:func
 Particle_InitFlyFade = 0x00159E88; // type:func
 enemy_act_b_part_track_init = 0x0015A0F8; // type:func
 enemy_act_b_spin_init = 0x0015A228; // type:func
