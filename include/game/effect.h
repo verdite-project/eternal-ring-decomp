@@ -158,6 +158,7 @@ void Particle_InitMotionKeepColor(Particle *particle);
 void func_00159600(Particle *particle);
 void func_001597D0(Particle *particle);
 void Particle_InitColorFade(Particle *particle);
+void Particle_UpdateArch(Particle *particle);
 void Particle_InitChain(Particle *particle);
 void Particle_UpdateChain(Particle *particle);
 void Particle_PickChainTurn(Particle *particle, f32 *angles);

@@ -366,6 +366,7 @@ typedef struct {
     f32 dist;
     f32 dist_step;
 } ParticleWorkVortex;
+
 /* Kinds that fly out along pitch_idx and yaw_idx, hang for a while, then drop under gravity and
    bounce on a floor while they fade: the frames they hang, the floor height, the launch speed and
    the velocity it gives, and the colour change per frame. */
@@ -407,6 +408,19 @@ typedef struct {
     f32 dir[3];
     f32 color_step[3];
 } ParticleWorkFlyDir;
+
+/* Kinds that widen from nothing to width over their life (unless keep_width is set) while their
+   height swells and sinks as a half sine wave, roll and fade: the flag, the width, the height,
+   the roll per frame of rot[1] and the colour change per frame. */
+typedef struct {
+    u8 pad_00[0x6F];
+    u8 keep_width;
+    f32 width;
+    f32 height;
+    f32 roll;
+    u8 pad_7C[8];
+    f32 color_step[3];
+} ParticleWorkArch;
 
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
