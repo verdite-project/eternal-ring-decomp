@@ -224,6 +224,12 @@ def check(src):
         addr = next(iter(bases))
         _, size, _, sdata = o.secs[sec]
         vbase, rdata = retail[sec]
+        if addr < vbase or addr + size > vbase + len(rdata):
+            # a reference whose retail instruction differs decodes to a bogus address
+            bad += 1
+            print(f"  {sec}: cannot place it (the references from .text give {addr:08X}, outside "
+                  f"retail {sec} {vbase:08X}-{vbase + len(rdata):08X}); fix .text first")
+            continue
         m = o.mask(sec)
         diff = None
         for i in range(size // 4):

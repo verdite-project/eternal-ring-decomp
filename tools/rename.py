@@ -33,8 +33,12 @@ ROW = re.compile(r"^\| `([0-9A-F]{8})` \| (\w+) \| (\d) \| (.*) \|$")
 
 
 def tracked(*prefixes):
-    out = subprocess.run(["git", "ls-files", "-z", "--", *prefixes], cwd=ROOT, capture_output=True,
-                         check=True).stdout.decode()
+    """Tracked files under the prefixes, plus untracked ones git does not ignore (a new unit
+    not added yet)."""
+    out = ""
+    for extra in ([], ["--others", "--exclude-standard"]):
+        out += subprocess.run(["git", "ls-files", "-z", *extra, "--", *prefixes], cwd=ROOT,
+                              capture_output=True, check=True).stdout.decode()
     return [p for p in out.split("\0") if p and os.path.isfile(os.path.join(ROOT, p))
             and not os.path.islink(os.path.join(ROOT, p))]
 
