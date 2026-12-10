@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 260 |
-| 1 | subsystem clear, exact role guessed | 60 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 263 |
+| 1 | subsystem clear, exact role guessed | 62 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -457,6 +457,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001AC1F0` | `func_001AC1F0` - -> `FactionPillarSpell_Launch` 1 | State 0 of the faction pillar spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |
 | 2026-12-10 | `001AC9D0` | `func_001AC9D0` - -> `BoundSpell_Launch` 1 | State 0 of the spell that ring_w49_j_init_bound_spell inits (state table D_0034C750): spawns cast effect 0xE at timer 10, then the 141-frame flight state with sound 0x1FB (as MissileSpell_Launch). |
 | 2026-12-10 | `001AD980` | `func_001AD980` - -> `LastingSpell_Launch` 1 | State 0 of the spell that ring_cast_g_spell_a_init inits (state table D_0034C760; its hit state lasts 901 frames): spawns cast effect 0xE at timer 10, then sound 0x1FB and the 181-frame flight state. |
+| 2026-12-10 | `001ABC48` | `func_001ABC48` - -> `FactionSpell_Fly` 2 | State 1 of the faction spell (state table D_0034C730): runs the move step and func_0017C738; flying it leaves a trail particle (0x1C) turning with the frame counter, on a hit unless the target data has flag 0x40 it plays sound 0x205 and starts state 2 for 121 frames, otherwise it ends. |
+| 2026-12-10 | `001ABE20` | `func_001ABE20` - -> `FactionSpell_RingTarget` 1 | State 2 of the faction spell: follows the target centre, draws a column of ring particles (0x17) over the target height that builds up and fades out over 120 frames, and calls effect_w29_b_set_spell_faction at frame 120. |
+| 2026-12-10 | `001AC280` | `func_001AC280` - -> `FactionPillarSpell_Fly` 2 | State 1 of the faction pillar spell (state table D_0034C740): as FactionSpell_Fly with two extra spark particles (0x22) and target data flag 0x20 blocking the hit. |
+| 2026-12-10 | `001AC4C8` | `func_001AC4C8` - -> `FactionPillarSpell_RingTarget` 1 | State 2 of the faction pillar spell: FactionSpell_RingTarget with the second probe and sine helpers, plus one tall particle (0x56) at the target each frame. |
+| 2026-12-10 | `001ADA10` | `func_001ADA10` - -> `LastingSpell_Fly` 2 | State 1 of the lasting spell (state table D_0034C760): runs the move step, trail particles 0x5E and every 8 frames 0x5F; on a hit unless the target data has flag 0x80 or the spell already has a sibling it plays sound 0x1F5 and starts state 2 for 901 frames, otherwise state 4. |
 
 ## Functions
 
@@ -2262,9 +2267,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001ABB20` | FactionSpell_Init | 1 | Init table entry whose states are func_001ABBB8 (launch), func_001ABC48 (flight, blocked by target data flag 0x40) and func_001ABE20 (hit effect that calls effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
 | `001ABB70` | ring_cast_i_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `001ABBB8` | FactionSpell_Launch | 1 | State 0 of the faction spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |
+| `001ABC48` | FactionSpell_Fly | 2 | State 1 of the faction spell (state table D_0034C730): runs the move step and func_0017C738; flying it leaves a trail particle (0x1C) turning with the frame counter, on a hit unless the target data has flag 0x40 it plays sound 0x205 and starts state 2 for 121 frames, otherwise it ends. |
+| `001ABE20` | FactionSpell_RingTarget | 1 | State 2 of the faction spell: follows the target centre, draws a column of ring particles (0x17) over the target height that builds up and fades out over 120 frames, and calls effect_w29_b_set_spell_faction at frame 120. |
 | `001AC158` | FactionPillarSpell_Init | 1 | Init table entry whose states are func_001AC1F0 (launch), func_001AC280 (flight, blocked by target data flag 0x20) and func_001AC4C8 (pillar of particles on the target, effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
 | `001AC1A8` | ring_cast_i_spell_c_update | 0 | inherited from the handover, not reviewed |
 | `001AC1F0` | FactionPillarSpell_Launch | 1 | State 0 of the faction pillar spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |
+| `001AC280` | FactionPillarSpell_Fly | 2 | State 1 of the faction pillar spell (state table D_0034C740): as FactionSpell_Fly with two extra spark particles (0x22) and target data flag 0x20 blocking the hit. |
+| `001AC4C8` | FactionPillarSpell_RingTarget | 1 | State 2 of the faction pillar spell: FactionSpell_RingTarget with the second probe and sine helpers, plus one tall particle (0x56) at the target each frame. |
 | `001AC938` | ring_w49_j_init_bound_spell | 0 | inherited from the handover, not reviewed |
 | `001AC988` | ring_w34_g_update_spell | 0 | inherited from the handover, not reviewed |
 | `001AC9D0` | BoundSpell_Launch | 1 | State 0 of the spell that ring_w49_j_init_bound_spell inits (state table D_0034C750): spawns cast effect 0xE at timer 10, then the 141-frame flight state with sound 0x1FB (as MissileSpell_Launch). |
@@ -2272,6 +2281,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001AD8F0` | ring_cast_g_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `001AD948` | ring_cast_g_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `001AD980` | LastingSpell_Launch | 1 | State 0 of the spell that ring_cast_g_spell_a_init inits (state table D_0034C760; its hit state lasts 901 frames): spawns cast effect 0xE at timer 10, then sound 0x1FB and the 181-frame flight state. |
+| `001ADA10` | LastingSpell_Fly | 2 | State 1 of the lasting spell (state table D_0034C760): runs the move step, trail particles 0x5E and every 8 frames 0x5F; on a hit unless the target data has flag 0x80 or the spell already has a sibling it plays sound 0x1F5 and starts state 2 for 901 frames, otherwise state 4. |
 | `001AE440` | ring_cast_g_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `001AE490` | ring_cast_g_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `001AEC58` | ring_cast_g_spell_c_init | 0 | inherited from the handover, not reviewed |

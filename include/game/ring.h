@@ -346,4 +346,9 @@ void FactionPillarSpell_Init(Spell *spell);
 void FactionPillarSpell_Launch(Spell *spell);
 void BoundSpell_Launch(Spell *spell);
 void LastingSpell_Launch(Spell *spell);
+void FactionSpell_Fly(Spell *spell);
+void FactionSpell_RingTarget(Spell *spell);
+void FactionPillarSpell_Fly(Spell *spell);
+void FactionPillarSpell_RingTarget(Spell *spell);
+void LastingSpell_Fly(Spell *spell);
 #endif
