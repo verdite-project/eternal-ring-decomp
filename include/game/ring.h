@@ -276,6 +276,7 @@ void ring_spell_snare_init(Spell *spell);
 void ring_spell_snare_update(Spell *spell);
 void ring_spell_snare_charge(Spell *spell);
 void ring_spell_snare_lock(Spell *spell);
+void func_001A5F00(f32 *pos);
 void func_001A6140(Spell *spell);
 void func_001A4EA0(Spell *spell);
 void func_001A53E8(f32 *pos);
