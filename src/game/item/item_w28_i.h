@@ -4,14 +4,8 @@
 
 #include "common.h"
 
-typedef struct {
-    u8 pad_00[0x2200]; /* 0x0000 */
-    u8 desc_buf[0x8000]; /* 0x2200 */
-} ItemW28IMenuBuffer;
-
 extern u8 *item_info_table;
 extern u8 *spell_entry_table;
 extern u8 *magic_info_table;
 extern u8 *ring_info_table;
-extern ItemW28IMenuBuffer *ring_menu_buffer;
 #endif

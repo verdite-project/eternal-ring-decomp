@@ -4,6 +4,58 @@
 #include "common.h"
 #include "actor.h"
 
+/* One entry of the ring menu's item list: what it shows and how many. */
+typedef struct {
+    u8 category;
+    u8 slot_id;
+    u8 quantity;
+    u8 pad_03;
+} RingMenuListEntry;
+
+/* The ring/item menu work buffer (ring_menu_buffer): list entries, names, per-entry ids and
+   flags, then the description text. */
+typedef struct {
+    u8 pad_00[0x20];
+    RingMenuListEntry list_items[128];
+    u8 pad_0220[0x12];
+    s16 menu_mode;
+    u8 pad_0234[0x0C];
+    s8 names[64][20];
+    u8 pad_0740[0xF00];
+    u8 icon_ids[64];
+    u8 pad_1680[0xC0];
+    u8 magic_ids[64];
+    u8 pad_1780[0xC0];
+    u8 flags[64];
+    u8 slot_indices[64];
+    u8 item_kinds[64];
+    u8 entry_types[64];
+    u8 categories[64];
+    u8 pad_1980[0x880];
+    u8 desc_buf[0x8000];
+} RingMenuBuffer;
+
+/* The ring menu state (ring_menu_work). */
+typedef struct {
+    s32 state;
+    s32 step;
+    s32 frame_count;
+    s32 result;
+    s16 page_index;
+    u8 pad_012[2];
+    s16 sub_menu_a;
+    s16 sub_menu_b;
+    u8 pad_018[0x78];
+    s16 equip_slots[64];
+    s16 pending_slot;
+    u8 pad_112[0x42];
+} RingMenuWork;
+
+extern RingMenuWork ring_menu_work;
+extern RingMenuBuffer *ring_menu_buffer;
+extern RingMenuListEntry *ring_menu_list_entries;
+extern s32 ring_menu_entry_count;
+
 void ring_act_aura_noop(void);
 void ring_act_bind_hold(void);
 void ring_cast_b_snap_pos_to_ground(f32 *pos);

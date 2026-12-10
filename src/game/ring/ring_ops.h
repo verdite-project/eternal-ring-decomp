@@ -25,46 +25,6 @@ typedef struct {
 } RingPromptSlot;
 
 typedef struct {
-    u8 category; /* 0x00 */
-    u8 slot_id; /* 0x01 */
-    u8 quantity; /* 0x02 */
-    u8 pad_03; /* 0x03 */
-} RingMenuListEntry;
-
-typedef struct {
-    u8 pad_00[0x20]; /* 0x0000 */
-    RingMenuListEntry list_items[128]; /* 0x0020 */
-    u8 pad_0220[0x12]; /* 0x0220 */
-    s16 menu_mode; /* 0x0232 */
-    u8 pad_0234[0x0C]; /* 0x0234 */
-    s8 names[64][20]; /* 0x0240 */
-    u8 pad_0740[0xF00]; /* 0x0740 */
-    u8 icon_ids[64]; /* 0x1640 */
-    u8 pad_1680[0xC0]; /* 0x1680 */
-    u8 magic_ids[64]; /* 0x1740 */
-    u8 pad_1780[0xC0]; /* 0x1780 */
-    u8 flags[64]; /* 0x1840 */
-    u8 slot_indices[64]; /* 0x1880 */
-    u8 item_kinds[64]; /* 0x18C0 */
-    u8 entry_types[64]; /* 0x1900 */
-    u8 categories[64]; /* 0x1940 */
-    u8 pad_1980[0x880]; /* 0x1980 */
-    u8 desc_buf[0x8000]; /* 0x2200 */
-} RingMenuBuffer;
-
-typedef struct {
-    s32 state; /* 0x000 */
-    s32 step; /* 0x004 */
-    s32 frame_count; /* 0x008 */
-    s32 result; /* 0x00C */
-    s16 page_index; /* 0x010 */
-    u8 pad_012[0x7E]; /* 0x012 */
-    s16 equip_slots[64]; /* 0x090 */
-    s16 pending_slot; /* 0x110 */
-    u8 pad_112[0x42]; /* 0x112 */
-} RingMenuWork;
-
-typedef struct {
     s8 active; /* 0x00 */
     s8 kind; /* 0x01 */
     s16 item_id; /* 0x02 */
@@ -73,11 +33,6 @@ typedef struct {
 } RingShopSlot;
 
 extern RingPromptSlot se_voice_slots[64];
-extern RingMenuWork ring_menu_work;
-extern s16 D_01ADE8A0[];
-extern RingMenuBuffer *ring_menu_buffer;
-extern RingMenuListEntry *ring_menu_list_entries;
-extern s32 ring_menu_entry_count;
 extern u32 ring_icon_flags[];
 extern u32 item_icon_flags[];
 extern u32 ring_owned_counts[];

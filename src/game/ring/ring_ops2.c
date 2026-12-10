@@ -80,7 +80,7 @@ void ring_draw_menu_prompts(void) {
 
         break;
     case 12:
-        if (D_01ADE8A0[0] == 3 || D_01ADE8A0[0] == 5) {
+        if (ring_menu_work.equip_slots[0] == 3 || ring_menu_work.equip_slots[0] == 5) {
             item_act_a_draw_item_icon(5, 2, 0x80, 0xCA);
             item_act_a_draw_item_icon(4, 4, 0xE8, 0xCA);
             item_act_a_draw_item_icon(0, 9, 0x168, 0xCA);
@@ -92,7 +92,7 @@ void ring_draw_menu_prompts(void) {
 
         break;
     case 13:
-        if (D_01ADE8A0[0] == 0) {
+        if (ring_menu_work.equip_slots[0] == 0) {
             item_act_a_draw_item_icon(5, 2, 0x80, 0xCA);
             item_act_a_draw_item_icon(1, 8, 0xE8, 0xCA);
             item_act_a_draw_item_icon(0, 9, 0x15C, 0xCA);

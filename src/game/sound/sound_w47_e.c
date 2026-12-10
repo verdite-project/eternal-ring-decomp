@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sound/sound_w47_e.h"
+#include "game/ring.h"
 #include "game/sound.h"
 
 void sound_w47_e_build_item_list(void) {
@@ -7,7 +8,7 @@ void sound_w47_e_build_item_list(void) {
     s32 entry_count;
 
     for (i = 0; i < 0x80; i++) {
-        SoundW47ERingMenuListEntry *list = ring_menu_list_entries;
+        RingMenuListEntry *list = ring_menu_list_entries;
 
         list[i].slot_id = 0;
         list[i].quantity = 0;

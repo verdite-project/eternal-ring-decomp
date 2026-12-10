@@ -1,6 +1,7 @@
 /* Ring menu list builder (0x00165EA8). */
 #include "common.h"
 #include "sound/sound_w49_a.h"
+#include "game/ring.h"
 #include "game/sound.h"
 
 void sound_w49_a_build_ring_list(s32 mode) {
@@ -9,7 +10,7 @@ void sound_w49_a_build_ring_list(s32 mode) {
     s32 equipped;
 
     for (i = 0; i < 0x80; i++) {
-        SoundW49AMenuListEntry *list = ring_menu_list_entries;
+        RingMenuListEntry *list = ring_menu_list_entries;
 
         list[i].slot_id = 0;
         list[i].quantity = 0;
