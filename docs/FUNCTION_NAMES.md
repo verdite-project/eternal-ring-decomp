@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 181 |
-| 1 | subsystem clear, exact role guessed | 9 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 182 |
+| 1 | subsystem clear, exact role guessed | 10 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -312,6 +312,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001416B8` | `func_001416B8` - -> `OrbStalker_Init` 2 | AI kind 21 init (kind init table): clears the orb handle, spawns the orb (map_w31_j_stalker_update_orb) and installs the player_stalker callbacks and idle step |
 | 2026-12-10 | `0013DBC0` | `func_0013DBC0` - -> `PatrolFlyer_Init` 1 | AI kind 15 init (kind init table): wing-flap flyer callbacks, home yaw from the actor, default clip and engage ranges, deactivates when the parent is dead, else queues its hover step around the anchor |
 | 2026-12-10 | `001417E8` | `func_001417E8` - -> `OrbStalker_Alert` 1 | OrbStalker step: plays sound 3 and animation 15 once, then hands over to the chase step func_001418B8 or the idle step by target band |
+| 2026-12-10 | `00140C18` | `func_00140C18` - -> `PerchFlyer_TakeOff` 2 | band step after player_flyer_perch_wait: sets a goal height 200 below, backs off, eases pitch and turns the yaw half a circle over 30 frames, then hands over to player_flyer_dispatch |
+| 2026-12-10 | `0013CF78` | `func_0013CF78` - -> `PatrolBoss_Advance` 1 | mode-0 sub-step of collision_w29_d_update: plays channel animation b and moves forward (sound at frame 46) until the animation ends, then switches to the tracked sub mode |
 
 ## Functions
 
@@ -873,6 +875,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013CCE8` | collision_w29_d_check_guard | 0 | inherited from the handover, not reviewed |
 | `0013CD68` | collision_w29_d_on_hit | 0 | inherited from the handover, not reviewed |
 | `0013CDD0` | collision_w29_d_on_damage | 0 | inherited from the handover, not reviewed |
+| `0013CF78` | PatrolBoss_Advance | 1 | mode-0 sub-step of collision_w29_d_update: plays channel animation b and moves forward (sound at frame 46) until the animation ends, then switches to the tracked sub mode |
 | `0013D068` | collision_w29_d_sub_step_1 | 0 | inherited from the handover, not reviewed |
 | `0013D378` | collision_w41_g_ease_bone_aim | 0 | inherited from the handover, not reviewed |
 | `0013D440` | collision_w31_f_init_parts | 0 | inherited from the handover, not reviewed |
@@ -936,6 +939,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00140AA8` | player_behav_copy_parent_bone | 0 | inherited from the handover, not reviewed |
 | `00140AC0` | collision_w46_c_flyer_init | 0 | inherited from the handover, not reviewed |
 | `00140B88` | player_flyer_perch_wait | 0 | inherited from the handover, not reviewed |
+| `00140C18` | PerchFlyer_TakeOff | 2 | band step after player_flyer_perch_wait: sets a goal height 200 below, backs off, eases pitch and turns the yaw half a circle over 30 frames, then hands over to player_flyer_dispatch |
 | `00140D00` | collision_w46_c_flyer_turn_back | 0 | inherited from the handover, not reviewed |
 | `00140DD8` | player_flyer_dispatch | 0 | inherited from the handover, not reviewed |
 | `00140E00` | collision_w46_c_flyer_chase | 0 | inherited from the handover, not reviewed |

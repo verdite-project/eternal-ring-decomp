@@ -5,7 +5,5 @@
 #include "common.h"
 #include "actor.h"
 
-extern f32 D_0035BB8C;
-extern f32 D_0035BB90;
 extern f32 D_0035BBB4;
 #endif

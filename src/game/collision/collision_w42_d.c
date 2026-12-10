@@ -1,6 +1,6 @@
 /* Collision channel animation selection helpers (0x0013D4D0 - 0x0013D5D0). */
 #include "common.h"
-#include "collision/collision_w42_d.h"
+#include "game/collision.h"
 #include "collision/collision_w31_f.h"
 #include "game/entity.h"
 

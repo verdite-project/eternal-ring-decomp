@@ -12,8 +12,6 @@ typedef struct {
 
 s32 player_behav_check_owner_hit(ActorCtrl *ctrl, PlayerBehavHitInfo *hit);
 
-extern f32 D_0035BB8C;
-extern f32 D_0035BB90;
 extern f32 D_0035BC0C;
 extern f32 D_0035BC10;
 #endif

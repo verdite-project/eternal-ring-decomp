@@ -6,6 +6,8 @@
 
 /* Set while the player is in combat (a byte inside player_render_work). */
 extern u8 player_combat_flag[];
+extern f32 D_0035BB8C;
+extern f32 D_0035BB90;
 /* Height of the player's eye above its position (inside player_render_work). */
 extern f32 player_eye_height_offset[];
 
@@ -19,7 +21,6 @@ s32 player_w33_d_snap_pos_to_floor(f32 *pos);
 void func_00193828(void);
 void func_00197590(void);
 void player_behav_copy_parent_bone(ActorCtrl *ctrl, ModelInstance *target);
-void func_00140C18(ActorCtrl *ctrl, ModelInstance *target);
 void OrbStalker_Alert(ActorCtrl *ctrl);
 void player_flyer_perch_wait(ActorCtrl *ctrl, ModelInstance *target);
 void player_flyer_dispatch(ActorCtrl *ctrl);

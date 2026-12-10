@@ -82,6 +82,8 @@ void collision_w29_d_sub_step_1(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w31_f_init_parts(ActorCtrl *ctrl);
 void collision_w31_f_set_track_flag(ActorCtrl *ctrl, s32 track_flag);
 s32 collision_w31_f_is_channel_anim_finished(ActorCtrl *ctrl);
+s32 collision_w42_d_play_channel_anim_a(ActorCtrl *ctrl);
+s32 collision_w42_d_play_channel_anim_b(ActorCtrl *ctrl);
 void collision_w31_f_init_ctrl(ActorCtrl *ctrl);
 void collision_w31_f_step_update(ActorCtrl *ctrl);
 void collision_w31_f_on_hit(ActorCtrl *ctrl);

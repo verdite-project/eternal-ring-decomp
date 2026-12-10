@@ -72,7 +72,7 @@ void collision_w29_d_update(ActorCtrl *ctrl, ModelInstance *actor) {
     ACTOR_WORK(ctrl, ActorWorkAim)->move_timer += 1;
     switch (mode) {
     case 0:
-        func_0013CF78(ctrl, actor);
+        PatrolBoss_Advance(ctrl, actor);
         break;
     case 1:
         collision_w29_d_sub_step_1(ctrl, actor);
