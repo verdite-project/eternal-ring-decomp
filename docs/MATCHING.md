@@ -623,6 +623,22 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `RingBind_EmitFinalStarBurst` and `RingSeal_EmitStarBurst` were each 2 off in the same two
   stores; one 120-order search on one of them (particle parameters in field order: life, fade,
   unk_0C, unk_08, ctrl, then the float extras) closed all three.
+- **A literal `-0.0f` is its own constant.** gcc does not fold it into `0.0f`/`$0`: it emits
+  the word 0x80000000 as a data constant and loads it with `lui`/`lwc1 %lo` (the
+  `effect_particle_extra.color[0] = -0.0f;` stores of the func_001AE7A0 and func_001AFBE0 drafts
+  give retail's `lwc1 %lo(D_0035C374)` / `%lo(D_0035C378)` form; both functions are still asm,
+  so the constant's placement is not gate-proven yet). A `-0.0` word among a unit's constants
+  is a `-0.0f` literal, not a named extern.
+- **A literal zero next to a reloaded zero gets its own register.** `func_001B30D8`
+  (`faction_bolt_spell.c`) stores `effect_particle_extra.unk_04 = 0.0f;`, reads it back into
+  `zero` for two stores and a palette scale, and writes the angle wrap with a literal:
+  `rot[2] -= (rot[2] > PI) ? TWO_PI : ((rot[2] < -PI) ? -TWO_PI : 0.0f);`. gcc reuses `zero`'s
+  register for the literal and copies it (`mov.s`) into a separate saved register before the
+  loop; writing `zero` in the wrap drops that copy and one saved FP register (199 of 215 off).
+- **`if (hit != 0) { switch (hit) { case 1: case 0x100: case 0x200: ... } } else { ... }`**
+  gives retail's `beqz` first, the `0x100` / `< 0x101` tree after it and the switch body placed
+  before the else body (`func_001B1248`, `scatter_spell.c`); one `switch` with a `case 0:`
+  puts the zero test inside the tree (70 off).
 
 ## Carried over from another project: verify before relying on
 
