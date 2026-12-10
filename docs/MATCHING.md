@@ -700,6 +700,29 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `Hud_ClearOverlays` (`ui/hud_messages.c`) zeroes six message window members;
   `fade_state = alpha = open_size = wait = frames = entry_count = 0;` gives retail's
   0x1A, 0x4, 0xE, 0x10, 0x12, 0x18; no order of separate statements does (13-14 off).
+- **A call retail made with no prototype in scope changes the registers of the code after it,
+  even when its value is unused.** `Movie_InitPlayback` (`save/save_ops7.c`) needs
+  `CALL_UNPROTOTYPED(s32, MovieOut_Init, (...))(...)` (2 off with the void prototype: the loop
+  bound after it lands in `$2`), and `Movie_PlayStream` (`save/save_ops6.c`) needs the
+  per-frame pad poll `func_001014F8` called the same way (3 off: the `pad_report.held` load swaps
+  its address and value registers).
+- **`extern void *_gp;` with `&_gp`, not `extern char _gp[];`.** With the array, CSE keeps the
+  address in a saved register across both `CreateThread` parameter blocks and every register
+  after it shifts (`Movie_InitPlayback`, 67 off); the object form rematerialises `lui`/`addiu`
+  each time as retail does.
+- **Address sums: the operand order is retail's register order.** `MovieStream_RestartDma`
+  (`gfx/movie_stream_stop.c`) needs `index * sizeof(MovieDmaTag) + (u32)stream->tags`
+  (`(u32)(stream->tags + index)` 25 off) and `(u32)stream->data + x % size` (`x % size + data`
+  1 off, `addu` operands swapped).
+- **A ring position kept in a second local.** `MovieStream_AddDma` (`gfx/movie_stream.c`)
+  computes `read_start = (start + count) % n;` and copies it with `pos = read_start;` before the
+  loop, the previous tag index written from the fields again (`(start + count - 1 + n) % n`,
+  which CSE shares with the first sum): one `pos` local gives an extra copy and shifts every
+  register (58 off); the ternary tag id as a loop-body local
+  (`s32 tag_id = (i == read_count - 1) ? 0 : 3;`) orders the `xor`/`movn` first (8 -> 0).
+- **Byte flags.** `Movie_PlayStream` keeps its two skip flags as `s8`; as `s32` the allocator
+  swaps them with the remaining-bytes counter (13 off). It also needs a 32-byte unused frame
+  array for retail's 0xD0 frame.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
