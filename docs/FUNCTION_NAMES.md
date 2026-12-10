@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 140 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 141 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 365 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
@@ -665,6 +665,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00126728` | `func_00126728` - -> `Stage_BobFloatingModels` 2 | moves stage models 0x236-0x272 up and down by a sine of the frame counter and animates the packets of models 0x236 and 0x2C9; a stage update table hook |
 | 2026-12-10 | `00126828` | `func_00126828` - -> `Stage_CenterModelsOnCamera` 2 | puts stage models 0 and 1 at the camera x and z each frame, turns model 1 slowly and sets or clears their flags by the camera z; a stage update table hook |
 | 2026-12-10 | `00126338` | `func_00126338` - -> `Stage_Update` 2 | calls stage_update_table[current_stage_id] each frame, then the item-use and examine buttons (func_0012AA70, func_001BCE20) and the turn of a sky model when stage_control asks; called from main |
+| 2026-12-10 | `00123BA8` | `func_00123BA8` - -> `Model_IsBeyondRangeXZ` 3 | returns 1 when the point lies outside the square or the circle of the given radius around the model position in x/z, else 0 |
 
 ## Functions
 
@@ -816,6 +817,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00120D08` | core_w33_i_check_spell_actor_hit | 0 | inherited from the handover, not reviewed |
 | `00122988` | core_w45_h_test_point_capsule | 0 | inherited from the handover, not reviewed |
 | `001239B0` | core_w45_d_drop_onto_triangle | 0 | inherited from the handover, not reviewed |
+| `00123BA8` | Model_IsBeyondRangeXZ | 3 | returns 1 when the point lies outside the square or the circle of the given radius around the model position in x/z, else 0 |
 | `00123C28` | core_w45_d_cylinder_cylinder | 0 | inherited from the handover, not reviewed |
 | `00123D70` | core_w45_d_point_cylinder | 0 | inherited from the handover, not reviewed |
 | `00124370` | game_loop_b_sphere_cylinder | 0 | inherited from the handover, not reviewed |

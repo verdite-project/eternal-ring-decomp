@@ -24,6 +24,7 @@ void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
 void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate);
 void func_00121720(void);
 s32 func_001220A0(void);
+s32 Model_IsBeyondRangeXZ(ModelInstance *model, f32 *point, f32 range);
 s32 func_00121438(f32 *pos, f32 *out_y);
 void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_act_a_free_voice(ActorCtrl *ctrl);

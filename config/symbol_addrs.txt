@@ -823,6 +823,7 @@ core_w33_i_check_bone_player_hit = 0x00120C80; // type:func
 core_w33_i_check_spell_actor_hit = 0x00120D08; // type:func
 core_w45_h_test_point_capsule = 0x00122988; // type:func
 core_w45_d_drop_onto_triangle = 0x001239B0; // type:func
+Model_IsBeyondRangeXZ = 0x00123BA8; // type:func
 core_w45_d_cylinder_cylinder = 0x00123C28; // type:func
 core_w45_d_point_cylinder = 0x00123D70; // type:func
 game_loop_b_sphere_cylinder = 0x00124370; // type:func
