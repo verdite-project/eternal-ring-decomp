@@ -21,5 +21,5 @@ void gfx_spawn_stage_particles_c(void) {
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
-    func_00158AD8(0x35, 0x11, pos, vel, &scale, &color);
+    Particle_Spawn(0x35, 0x11, pos, vel, &scale, &color);
 }

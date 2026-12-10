@@ -21,5 +21,5 @@ void ring_cast_h_spawn_glow_a(Spell *spell, f32 color_scale) {
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     menu_spell_get_palette_color(color.vec, 2, color_scale);
-    func_00158AD8(0x9D, 0xA, spell->pos, rot_vec.vec, scale.vec, color.vec);
+    Particle_Spawn(0x9D, 0xA, spell->pos, rot_vec.vec, scale.vec, color.vec);
 }

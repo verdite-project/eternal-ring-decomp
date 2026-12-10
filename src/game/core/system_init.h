@@ -10,6 +10,5 @@
 extern u32 stage_world_flags[];
 extern u32 stage_entity_spawn_flags[];
 extern u32 D_00210370[];
-extern u32 memory_work_buf_primary[];
 extern s32 D_0035B8E4;
 #endif

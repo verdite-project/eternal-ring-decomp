@@ -31,7 +31,7 @@ void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha) {
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     color[3] = alpha * 255.0f;
-    func_00158AD8(0x6A, 0xA, pos, game_camera.rot, scale.vec, color);
+    Particle_Spawn(0x6A, 0xA, pos, game_camera.rot, scale.vec, color);
 }
 
 void effect_w33_c_copy_camera_ground_pos(void) {

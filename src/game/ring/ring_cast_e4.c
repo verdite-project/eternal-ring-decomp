@@ -27,5 +27,5 @@ void ring_cast_e_emit_ring_wave(Spell *spell, s32 angle) {
     effect_particle_params.ctrl = 0;
     Vector_Scale(&scale, &scale, ratio);
     menu_spell_get_palette_color((f32 *)&color, 4, 2.0f);
-    func_00158AD8(0x7D, 0xA, spell->pos, rot, &scale, &color);
+    Particle_Spawn(0x7D, 0xA, spell->pos, rot, &scale, &color);
 }

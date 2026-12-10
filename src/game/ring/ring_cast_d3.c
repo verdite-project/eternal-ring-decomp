@@ -39,7 +39,7 @@ void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius) {
     size = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 3.0f + 2.0f;
     scale.vec[1] = size;
     scale.vec[0] = size;
-    func_00158AD8(0x56, 0x14, spawn_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x56, 0x14, spawn_pos, vel, scale.vec, color.vec);
 }
 
 void ring_cast_d_spawn_pillar_burst(RingCastDSpell *spell) {
@@ -66,21 +66,21 @@ void ring_cast_d_spawn_pillar_burst(RingCastDSpell *spell) {
     effect_particle_extra.unk_00 = 10.0f;
     effect_particle_extra.unk_04 = 10.0f;
     effect_particle_extra.unk_08 = PI / 16.0f;
-    func_00158AD8(0x95, 0xB, spell_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x95, 0xB, spell_pos, vel, scale.vec, color.vec);
     effect_particle_extra.unk_08 = -PI / 16.0f;
-    func_00158AD8(0x95, 0xB, spell_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x95, 0xB, spell_pos, vel, scale.vec, color.vec);
     effect_particle_extra.unk_00 = 24.0f;
     effect_particle_extra.unk_08 = 0.0f;
     effect_particle_extra.unk_04 = 6.0f;
-    func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
     effect_particle_extra.unk_00 = 16.0f;
     effect_particle_extra.unk_08 = 0.0f;
     effect_particle_extra.unk_04 = 9.0f;
-    func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
     effect_particle_extra.unk_00 = 8.5f;
     effect_particle_extra.unk_08 = 0.0f;
     effect_particle_extra.unk_04 = 12.0f;
-    func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
 }
 
 void ring_cast_d_spawn_aura_pulse(RingCastDSpell *spell, f32 scale_factor) {
@@ -99,5 +99,5 @@ void ring_cast_d_spawn_aura_pulse(RingCastDSpell *spell, f32 scale_factor) {
     vel[1] = 0.0f;
     vel[2] = 0.0f;
     Vector_Scale(color.vec, color.vec, scale_factor);
-    func_00158AD8(0x96, 0xA, spell->pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x96, 0xA, spell->pos, vel, scale.vec, color.vec);
 }

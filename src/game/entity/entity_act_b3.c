@@ -3,6 +3,7 @@
 #include "entity/entity_act_b.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/core.h"
 
 void entity_act_b_clear_owner_particles(s32 owner_id) {
     Spell *particle;

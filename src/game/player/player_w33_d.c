@@ -28,7 +28,7 @@ void player_w33_d_emit_ring_burst(f32 *pos) {
     scale.vec[1] = 0.0f;
     scale.vec[2] = 2.0f;
     scale.vec[0] = 2.0f;
-    func_00158AD8(0x7F, 0xB, pos, work_vec, scale.vec, color.vec);
+    Particle_Spawn(0x7F, 0xB, pos, work_vec, scale.vec, color.vec);
 }
 
 void player_w33_d_noop(void) {}

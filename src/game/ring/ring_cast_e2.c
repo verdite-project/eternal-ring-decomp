@@ -34,7 +34,7 @@ void ring_cast_e_emit_core_glow(Spell *spell) {
     Vector_Scale(&next_color, &D_0034BFB0[next_idx], 1.0f - blend_t);
     Vector_Add(&color, &color, &next_color);
     Vector_Scale(&scale, &scale, fade_scale);
-    func_00158AD8(0x22, 9, spell->pos, spell->rot, &scale, &color);
+    Particle_Spawn(0x22, 9, spell->pos, spell->rot, &scale, &color);
 }
 
 void ring_cast_e_orbit_follow_a(Spell *spell, s32 mode) {

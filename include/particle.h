@@ -26,7 +26,7 @@ typedef struct {
 } ParticleExtra;
 
 /* One particle of the particle pool (0x200 of them in memory_work_buf_primary), as
-   func_00158AD8 spawns and returns it: `active` is its pool index + 1 while in use, the model
+   Particle_Spawn spawns and returns it: `active` is its pool index + 1 while in use, the model
    it draws, its kind (`type` indexes the kinds' init and update callback tables), a frame
    timer, position, angles, scale and colour. Spells keep one where they track their effect.
    The area `work` is laid out per kind by the ParticleWork* records (reached with
@@ -47,9 +47,15 @@ typedef struct Particle {
     u8 pad_58[0xC];
     s32 pitch_idx;
     s32 yaw_idx;
-    u8 pad_6C[4];
+    u8 pad_6C[2];
+    u8 spawn_flags;
+    u8 pad_6F;
     u8 work[0x20];
 } Particle;
+
+/* A kind's init or update callback. */
+typedef void (*ParticleFn)(Particle *particle);
+
 
 /* Kinds that fly along an angle: speed and its change per frame, the spin added to rot[2] per
    frame, and the cosine and sine of rot[0] (pitch) and rot[1] (yaw). */
@@ -457,9 +463,26 @@ typedef struct {
     u8 pad_70[0x20];
 } ParticleWorkPartCycle;
 
+/* Kinds placed on a circle: the angle (0x1000 to a turn) taken from rot[1] and the offset from
+   the centre it gives. */
+typedef struct {
+    u8 pad_00[0x50];
+    s32 angle;
+    u8 pad_54[0x1C];
+    f32 offset[4];
+    u8 pad_80[0x10];
+} ParticleWorkCircleSpot;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
 extern ParticleParams effect_particle_params;
 extern ParticleExtra effect_particle_extra;
+/* The particle pool. */
+extern Particle memory_work_buf_primary[0x200];
+/* Where the next spawn starts looking for a free particle. */
+extern s32 D_0035C1BC;
+/* Init and update callbacks, indexed by kind. */
+extern ParticleFn D_00330738[];
+extern ParticleFn D_00330830[];
 #endif

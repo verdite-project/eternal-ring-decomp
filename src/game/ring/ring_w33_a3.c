@@ -56,7 +56,7 @@ void ring_w33_a_beam_fire_update(Spell *spell) {
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     Vector_Scale(color.vec, color.vec, scale_factor);
-    func_00158AD8(0x4A, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
+    Particle_Spawn(0x4A, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
     if (spell->timer == 1) {
         spell->timer = 2;
     }

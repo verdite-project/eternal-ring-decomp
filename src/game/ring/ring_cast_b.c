@@ -19,5 +19,5 @@ void ring_cast_b_emit_charge_ring(RingCastBSpell *spell) {
     }
 
     Vector_Scale(scale.vec, scale.vec, factor);
-    func_00158AD8(0xC, 9, spell->pos, spell->rot, scale.vec, color.vec);
+    Particle_Spawn(0xC, 9, spell->pos, spell->rot, scale.vec, color.vec);
 }

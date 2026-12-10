@@ -35,10 +35,10 @@ void effect_w32_b_pillar_active(EffectW32BSpell *spell) {
     color.vec[2] = bright;
     color.vec[1] = bright;
     color.vec[0] = bright;
-    func_00158AD8(0x2B, 0xA, spell->pos, rot_vec, scale.vec, color.vec);
+    Particle_Spawn(0x2B, 0xA, spell->pos, rot_vec, scale.vec, color.vec);
     Vector_Copy(work_vec, spell->pos);
     work_vec[1] = -1.0f;
-    func_00158AD8(0x2C, 0xA, work_vec, rot_vec, scale.vec, color.vec);
+    Particle_Spawn(0x2C, 0xA, work_vec, rot_vec, scale.vec, color.vec);
     if (spell->timer == 1) {
         spell->timer = 0x4B;
         spell->state++;

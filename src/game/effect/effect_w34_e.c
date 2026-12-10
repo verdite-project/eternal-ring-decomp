@@ -34,13 +34,13 @@ void effect_w34_e_ring_burst_emit(Spell *spell) {
     work_rot[0] = zero;
     scale.vec[0] = zero;
     scale.vec[1] = 2.5f;
-    func_00158AD8(0x17, 0x10, spell->pos, work_rot, scale.vec, color.vec);
+    Particle_Spawn(0x17, 0x10, spell->pos, work_rot, scale.vec, color.vec);
     scale.vec[0] = zero;
     scale.vec[1] = 4.0f;
-    func_00158AD8(0x22, 0x10, spell->pos, work_rot, scale.vec, color.vec);
+    Particle_Spawn(0x22, 0x10, spell->pos, work_rot, scale.vec, color.vec);
     scale.vec[0] = zero;
     scale.vec[1] = 3.5f;
-    func_00158AD8(0x17, 0x10, spell->pos, work_rot, scale.vec, color.vec);
+    Particle_Spawn(0x17, 0x10, spell->pos, work_rot, scale.vec, color.vec);
 }
 
 void effect_w34_e_spell_end(Spell *spell) {

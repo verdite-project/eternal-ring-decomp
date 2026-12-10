@@ -29,7 +29,7 @@ void mapobj_act_a_spawn_burst(Particle *particle) {
         pos[0] += 32.0f - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f);
         pos[1] += 32.0f - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f);
         pos[2] += 32.0f - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f);
-        func_00158AD8(0x22, 0x10, pos, particle->rot, &scale, particle->color);
+        Particle_Spawn(0x22, 0x10, pos, particle->rot, &scale, particle->color);
     }
 }
 

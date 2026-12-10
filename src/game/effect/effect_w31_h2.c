@@ -19,7 +19,7 @@ void effect_w31_h_beam_emitter_init(Spell *spell) {
     effect_particle_params.fade = 1;
     effect_particle_params.ctrl = 0x01000000;
     SPELL_AS(spell, SpellEffectState)->effect =
-            func_00158AD8(spell->sub_timer, 0xE, spell->pos, spell->rot, scale.vec, color.vec);
+            Particle_Spawn(spell->sub_timer, 0xE, spell->pos, spell->rot, scale.vec, color.vec);
     spell->active_flag = 0;
 }
 

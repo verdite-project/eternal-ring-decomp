@@ -34,7 +34,7 @@ void ring_w49_b_burst_spell_update(RingW49BSpell *spell) {
                  (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * (PI / 12.0f));
     rot_vec[1] = (spell->rot[1] + (PI / 24.0f)) -
                  (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * (PI / 12.0f));
-    func_00158AD8(4, 0x14, spell->pos, rot_vec, scale.vec, color.vec);
+    Particle_Spawn(4, 0x14, spell->pos, rot_vec, scale.vec, color.vec);
     effect_particle_extra.unk_00 = 27.0f;
     effect_particle_extra.unk_04 = -0.02f;
     scale.vec[2] = 4.0f;
@@ -43,7 +43,7 @@ void ring_w49_b_burst_spell_update(RingW49BSpell *spell) {
     rot_vec[1] = (spell->rot[1] + (PI / 32.0f)) -
                  (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * (PI / 16.0f));
     color.vec[0] = color.vec[1] = color.vec[2] = color.vec[3] = 128.0f;
-    func_00158AD8(4, 7, spell->pos, rot_vec, scale.vec, color.vec);
+    Particle_Spawn(4, 7, spell->pos, rot_vec, scale.vec, color.vec);
     effect_particle_params.life = 0x3C;
     effect_particle_extra.unk_00 = 8.0f;
     effect_particle_extra.unk_10 = 0.04f;
@@ -53,5 +53,5 @@ void ring_w49_b_burst_spell_update(RingW49BSpell *spell) {
     rot_vec[2] = PI - (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * TWO_PI);
     color.vec[0] = color.vec[1] = color.vec[2] = 96.0f;
     color.vec[3] = 48.0f;
-    func_00158AD8(5, 0x27, spell->pos, rot_vec, scale.vec, color.vec);
+    Particle_Spawn(5, 0x27, spell->pos, rot_vec, scale.vec, color.vec);
 }

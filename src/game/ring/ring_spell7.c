@@ -23,7 +23,7 @@ void ring_spell_beam_sustain(Spell *spell) {
     effect_particle_params.fade = 0;
     ((volatile RingParticleFlags *)&effect_particle_params.ctrl)->flag_20 = 1;
     ring_w50_g_update_orbit_pos(spell, 0);
-    func_00158AD8(0x8A, 0xA, spell->pos, spell->rot, unused_vec.vec, color.vec);
+    Particle_Spawn(0x8A, 0xA, spell->pos, spell->rot, unused_vec.vec, color.vec);
     if (spell->timer == 1) {
         spell->state = 2;
         spell->timer = 0x3D;

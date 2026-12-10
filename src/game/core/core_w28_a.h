@@ -17,7 +17,5 @@ typedef struct {
 
 extern AnimBank D_002044E0;
 
-/* retail callers here treat it as returning int (no prototype in scope); it returns nothing */
-extern s32 Memory_ZeroWords(void *dst, s32 word_count);
 u8 *core_w28_a_bind_anim_pack_static(u8 *data, ModelInstance *model);
 #endif

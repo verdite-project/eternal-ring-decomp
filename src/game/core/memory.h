@@ -29,7 +29,5 @@ extern u8 *stage_asset_buf_c;
 extern u8 memory_pool_storage[];
 extern u8 D_0185C700[];
 extern u8 D_018BC700[];
-extern u32 memory_work_buf_primary[];
 
-void Memory_ZeroWords(void *dst, s32 word_count);
 #endif

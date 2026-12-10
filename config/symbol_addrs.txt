@@ -1834,6 +1834,7 @@ shockwave_update_expand_3d = 0x00158680; // type:func
 shockwave_update_ring_rise = 0x00158788; // type:func
 shockwave_update_ring_fade = 0x00158890; // type:func
 shockwave_clear_all = 0x00158988; // type:func
+Particle_Spawn = 0x00158AD8; // type:func
 particle_dispatch_init = 0x00158C38; // type:func
 particle_update_all = 0x00158C70; // type:func
 particle_init_flash = 0x00158CF0; // type:func

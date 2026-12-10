@@ -37,7 +37,7 @@ void effect_w35_g_camera_flash_init(EffectW35GSpell *spell) {
     scale.vec[1] = 6.0f;
     scale.vec[0] = 6.0f;
     menu_spell_get_palette_color(color.vec, 1, 0.25f);
-    func_00158AD8(0xC, 9, spawn_pos, spawn_rot, scale.vec, color.vec);
+    Particle_Spawn(0xC, 9, spawn_pos, spawn_rot, scale.vec, color.vec);
     spell->timer = 2;
 }
 

@@ -24,7 +24,6 @@ typedef struct {
 } CoreW44BSpriteVertex;
 
 extern u8 D_00204360[];
-extern u32 memory_work_buf_primary[];
 extern u32 memory_arena_primary_size;
 extern u32 memory_arena_mid_size;
 extern u32 memory_arena_tail_size;
@@ -40,7 +39,6 @@ extern u8 memory_pool_storage[];
 extern u8 D_0185C700[];
 extern u8 D_018BC700[];
 
-extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern void item_w29_c_init_stage_model(void *model, u8 *buf, s32 stage_id);
 extern u8 *Texture_UploadTable(u8 *base, s32 upload);
 extern s32 func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);

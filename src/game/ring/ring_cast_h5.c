@@ -19,5 +19,5 @@ void ring_cast_h_spawn_orb_a(Spell *spell, f32 *color) {
     vel[0] = 0.0f;
     vel[1] = 0.0f;
     vel[2] = 0.0f;
-    func_00158AD8(0x8F, 0xA, spell->pos, vel, scale.vec, color);
+    Particle_Spawn(0x8F, 0xA, spell->pos, vel, scale.vec, color);
 }

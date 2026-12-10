@@ -30,9 +30,9 @@ void player_w50_d_emit_dual_burst(PlayerW50DSpell *spell) {
     work_rot[1] = zero;
     scale.vec[0] = zero;
     scale.vec[1] = 4.0f;
-    func_00158AD8(0x17, 0x12, spell->pos, work_rot, scale.vec, color.vec);
+    Particle_Spawn(0x17, 0x12, spell->pos, work_rot, scale.vec, color.vec);
     scale.vec[0] = zero;
     scale.vec[1] = 2.0f;
     menu_spell_get_palette_color(effect_particle_extra.color, 2, 1.0f);
-    func_00158AD8(0x3B, 0x12, spell->pos, work_rot, scale.vec, color.vec);
+    Particle_Spawn(0x3B, 0x12, spell->pos, work_rot, scale.vec, color.vec);
 }

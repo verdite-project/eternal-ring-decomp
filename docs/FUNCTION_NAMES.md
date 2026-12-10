@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 94 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 95 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 208 |
 | 1 | subsystem clear, exact role guessed | 12 |
 | 0 | best guess | 1815 |
@@ -352,6 +352,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015DE00` | `func_0015DE00` - -> `Particle_UpdateArcBolt` 2 | Kind 43 entry of the particle update table D_00330830; on the ParticleWorkArcBolt spawn frame it spawns the next bolt segment from the row table and possibly one branch |
 | 2026-12-10 | `00160518` | `func_00160518` - -> `Particle_UpdateBolt` 2 | Kind 50 entry of the particle update table D_00330830 (Particle_InitBolt is its init); fades the palette colour in its last 30 frames and on the ParticleWorkBolt spawn frame spawns the next segment and possibly one branch |
 | 2026-12-10 | `00157B60` | `func_00157B60` - -> `EnemyDebugMenu_RunMainPage` 2 | enemy_debug_menu_init opens it as the first page and the other pages return to it on button 0x4000; moves the cursor over the nine lines of enemy_debug_menu_pages and opens the selected page on button 0x2000 |
+| 2026-12-10 | `00158AD8` | `func_00158AD8` - -> `Particle_Spawn` 3 | takes the first free slot of the 0x200-particle pool, zeroes it, sets kind/model/pos/rot/scale/colour, copies effect_particle_params and calls the kind init callback; returns the particle or NULL |
 
 ## Functions
 
@@ -1514,6 +1515,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00158788` | shockwave_update_ring_rise | 0 | inherited from the handover, not reviewed |
 | `00158890` | shockwave_update_ring_fade | 0 | inherited from the handover, not reviewed |
 | `00158988` | shockwave_clear_all | 0 | inherited from the handover, not reviewed |
+| `00158AD8` | Particle_Spawn | 3 | takes the first free slot of the 0x200-particle pool, zeroes it, sets kind/model/pos/rot/scale/colour, copies effect_particle_params and calls the kind init callback; returns the particle or NULL |
 | `00158C38` | particle_dispatch_init | 0 | inherited from the handover, not reviewed |
 | `00158C70` | particle_update_all | 0 | inherited from the handover, not reviewed |
 | `00158CF0` | particle_init_flash | 0 | inherited from the handover, not reviewed |

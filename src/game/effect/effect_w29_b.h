@@ -29,7 +29,6 @@ extern EffectW29BSpellFunc D_0034C0E0[];
 extern ActorCtrl *D_0034C320[];
 extern s32 D_0035C370;
 
-extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern void effect_w33_c_find_spell_target(void);
 s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 void effect_w29_b_init_actor_target(

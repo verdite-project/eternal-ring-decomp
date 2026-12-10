@@ -50,6 +50,6 @@ void player_w48_h_burst_trail_update(Spell *spell) {
         scale.vec[0] = 0.0f;
         scale.vec[1] = ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 3.0f) + 2.0f;
         menu_spell_get_palette_color(effect_particle_extra.color, 4, 0.5f);
-        func_00158AD8(0xC, 0x10, spawn_pos, spell->rot, scale.vec, color.vec);
+        Particle_Spawn(0xC, 0x10, spawn_pos, spell->rot, scale.vec, color.vec);
     }
 }

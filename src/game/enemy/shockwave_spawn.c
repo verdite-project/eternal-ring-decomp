@@ -1,9 +1,7 @@
 #include "common.h"
+#include "game/core.h"
 #include "game/enemy.h"
 #include "game/math.h"
-
-/* Retail called it with no prototype in scope, so as returning int; it returns nothing. */
-extern s32 Memory_ZeroWords(void *dst, s32 word_count);
 
 void *Shockwave_Spawn(s32 type, f32 *pos, f32 *dir, s32 duration, f32 strength, f32 radius) {
     ShockwaveEffect *wave;
@@ -20,7 +18,8 @@ void *Shockwave_Spawn(s32 type, f32 *pos, f32 *dir, s32 duration, f32 strength, 
         return NULL;
     }
 
-    Memory_ZeroWords(wave, 0x10);
+    /* retail called it with no prototype in scope, so as returning int */
+    CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))(wave, 0x10);
     wave->type = type;
     wave->active_id = i + 1;
     Vector_Copy(wave->pos, pos);

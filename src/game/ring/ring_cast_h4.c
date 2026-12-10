@@ -31,13 +31,13 @@ void ring_cast_h_spawn_rings_a(Spell *spell) {
     effect_particle_extra.unk_00 = 24.0f;
     effect_particle_extra.unk_08 = 0.0f;
     effect_particle_extra.unk_04 = 5.0f;
-    func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
     effect_particle_extra.unk_00 = 16.0f;
     effect_particle_extra.unk_08 = 0.0f;
     effect_particle_extra.unk_04 = 8.0f;
-    func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
     effect_particle_extra.unk_00 = 8.5f;
     effect_particle_extra.unk_08 = 0.0f;
     effect_particle_extra.unk_04 = 10.0f;
-    func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
+    Particle_Spawn(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
 }

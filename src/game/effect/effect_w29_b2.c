@@ -1,5 +1,6 @@
 /* Spell slot allocation and init table dispatch. */
 #include "common.h"
+#include "game/core.h"
 #include "effect/effect_w29_b.h"
 #include "game/item.h"
 #include "game/math.h"

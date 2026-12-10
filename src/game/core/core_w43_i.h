@@ -11,5 +11,4 @@
 
 extern ModelInstance player_actor_data;
 
-extern void Memory_ZeroWords(void *dst, s32 word_count);
 #endif

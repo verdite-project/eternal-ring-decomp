@@ -16,6 +16,4 @@ extern ModelInstance *stage_actor_model_slots;
 extern u32 D_01ADE260[];
 extern u32 D_01ADE2E0[];
 
-/* retail callers here treat it as returning int (no prototype in scope); it returns nothing */
-extern s32 Memory_ZeroWords(void *dst, s32 word_count);
 #endif

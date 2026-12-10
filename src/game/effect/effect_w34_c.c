@@ -34,7 +34,7 @@ void effect_w34_c_spawn_mist_trail(EffectW34CSpell *spell) {
         spawn_pos[0] += 16.0f - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 32.0f);
         spawn_pos[1] += 16.0f - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 32.0f);
         spawn_pos[2] += 16.0f - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 32.0f);
-        func_00158AD8(0x69, 0x10, spawn_pos, spell->rot, scale.vec, color.vec);
+        Particle_Spawn(0x69, 0x10, spawn_pos, spell->rot, scale.vec, color.vec);
     }
 }
 

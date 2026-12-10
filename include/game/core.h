@@ -120,6 +120,7 @@ s32 System_GuardCheckStubB(void);
 void Boot_InitHardware(void);
 void Boot_InitIopAndModules(void);
 void Memory_CopyWords(void *dst, const void *src, s32 word_count);
+void Memory_ZeroWords(void *dst, s32 word_count);
 s32 Movie_PlayText0(void);
 s32 Movie_PlayEndingStaff(void);
 void Movie_UnusedStub(void);

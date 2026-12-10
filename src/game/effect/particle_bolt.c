@@ -92,7 +92,7 @@ again:
         effect_particle_params.unk_14 = (effect_particle_params.unk_14 + 100) / 2;
     }
 
-    func_00158AD8(kind, 0x32, pos, rot, scale, particle->color);
+    Particle_Spawn(kind, 0x32, pos, rot, scale, particle->color);
     if (!branched) {
         if ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) > (f32)bolt->branch_chance / 100.0f) {
             branched = 1;

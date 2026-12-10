@@ -32,5 +32,5 @@ void ui_w32_h_spell_fly(UiW32HSpell *spell) {
     effect_particle_params.ctrl = 0;
     effect_particle_params.fade = 0;
     ((volatile UiW32HParticleFlags *)&effect_particle_params.ctrl)->flag_18 = 1;
-    func_00158AD8(0x9F, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
+    Particle_Spawn(0x9F, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
 }

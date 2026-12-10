@@ -56,7 +56,7 @@ void Particle_UpdateChain(Particle *particle) {
             pos[2] -= length * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx + 0x400];
             item_w44_c_copy_block64(&particle->duration, &effect_particle_params);
             effect_particle_params.unk_08--;
-            func_00158AD8(0xB, 0x1C, pos, angles, scale.vec, color.vec);
+            Particle_Spawn(0xB, 0x1C, pos, angles, scale.vec, color.vec);
             particle->timer = 30;
             PARTICLE_WORK(particle, ParticleWorkChain)->segments_left = 0;
             if (particle->duration < rand() % 100 || branched != 0) {

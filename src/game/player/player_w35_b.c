@@ -35,5 +35,5 @@ void player_w35_b_emit_scatter_spark(Spell *spell) {
     scale.vec[0] = scale.vec[1] = scale.vec[2] = 6.0f;
     menu_spell_get_palette_color(effect_particle_extra.color, 4, 1.0f);
     menu_spell_get_palette_color(color.vec, 3, 1.0f);
-    func_00158AD8(0x21, 0x10, spawn_pos, work_rot, scale.vec, color.vec);
+    Particle_Spawn(0x21, 0x10, spawn_pos, work_rot, scale.vec, color.vec);
 }

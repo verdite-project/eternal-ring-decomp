@@ -35,7 +35,7 @@ void ui_menu_effect_spawn_core_orb(Spell *spell) {
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     SPELL_AS(spell, SpellEffectState)->effect =
-            func_00158AD8(0x22, 9, spell->pos, spell->rot, scale.vec, color.vec);
+            Particle_Spawn(0x22, 9, spell->pos, spell->rot, scale.vec, color.vec);
 }
 
 void ui_menu_effect_pulse_core_orb(Spell *spell) {

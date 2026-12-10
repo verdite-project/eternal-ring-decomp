@@ -57,7 +57,7 @@ void Particle_ScatterBurst(Particle *particle) {
         Vector_Copy(rot, particle->rot);
         rot[0] += (PI / 16.0f) - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 8.0f));
         rot[1] += (PI / 6.0f) - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 3.0f));
-        func_00158AD8(0x12, 0x21, pos, rot, &scale, color.vec);
+        Particle_Spawn(0x12, 0x21, pos, rot, &scale, color.vec);
     }
 
     particle->timer = 1;

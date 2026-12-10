@@ -24,7 +24,7 @@ void player_w48_h_beam_charge_update(Spell *spell) {
     effect_particle_params.fade = 0;
     ((volatile PlayerW48HParticleFlags *)&effect_particle_params.ctrl)->flag_20 = 1;
     ring_w50_g_update_orbit_pos(spell, spell->timer);
-    effect_slot = func_00158AD8(0x8A, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
+    effect_slot = Particle_Spawn(0x8A, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
     /* match: prevent CSE of timer across the < 0x29 check */
     if ((u32)((volatile Spell *)spell)->timer < 0x29U) {
         if ((effect_slot->model->render_flags & 1) != 0) {

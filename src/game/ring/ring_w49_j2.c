@@ -33,11 +33,11 @@ void ring_w49_j_emit_triple_ring(Spell *spell) {
     rot_vec[0] = zero;
     scale.vec[0] = zero;
     scale.vec[1] = 2.5f;
-    func_00158AD8(0x17, 0x10, spell->pos, rot_vec, scale.vec, color.vec);
+    Particle_Spawn(0x17, 0x10, spell->pos, rot_vec, scale.vec, color.vec);
     scale.vec[0] = zero;
     scale.vec[1] = 4.0f;
-    func_00158AD8(0x22, 0x10, spell->pos, rot_vec, scale.vec, color.vec);
+    Particle_Spawn(0x22, 0x10, spell->pos, rot_vec, scale.vec, color.vec);
     scale.vec[0] = zero;
     scale.vec[1] = 3.5f;
-    func_00158AD8(0x17, 0x10, spell->pos, rot_vec, scale.vec, color.vec);
+    Particle_Spawn(0x17, 0x10, spell->pos, rot_vec, scale.vec, color.vec);
 }

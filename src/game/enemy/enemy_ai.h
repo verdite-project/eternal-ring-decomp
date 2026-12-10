@@ -34,27 +34,6 @@ typedef struct {
     f32 tune_scale; /* 0x0C */
 } EnemyDebugTuneData;
 
-typedef struct {
-    s16 active_id; /* 0x00 */
-    s8 sub_state; /* 0x02 */
-    u8 attr_flag; /* 0x03 */
-    ModelInstance *model; /* 0x04 */
-    s32 type; /* 0x08 */
-    s32 timer; /* 0x0C */
-    f32 pos[4]; /* 0x10 */
-    f32 vel[4]; /* 0x20 */
-    f32 rot[4]; /* 0x30 */
-    f32 color[4]; /* 0x40 */
-    s32 angle; /* 0x50 */
-    u8 pad54[0x1A]; /* 0x54 */
-    u8 attr_byte; /* 0x6E */
-    u8 pad6F; /* 0x6F */
-    f32 origin[4]; /* 0x70 */
-    u8 pad80[0x10]; /* 0x80 */
-} ParticleEffect; /* 0x90 */
-
-typedef void (*ParticleCallback)(ParticleEffect *particle);
-
 void enemy_debug_menu_edit_flags(EnemyDebugMenu *panel, ActorCtrl *ctrl, EnemyDebugFlags *flags);
 void enemy_debug_menu_edit_params(
         EnemyDebugMenu *panel, ActorCtrl *ctrl, EnemyDebugParamTable *params);
@@ -70,10 +49,6 @@ void shockwave_update_push_3d(ShockwaveEffect *wave);
 void shockwave_update_expand_3d(ShockwaveEffect *wave);
 void shockwave_update_ring_rise(ShockwaveEffect *wave);
 void shockwave_update_ring_fade(ShockwaveEffect *wave);
-void particle_dispatch_init(ParticleEffect *particle);
-void particle_init_flash(ParticleEffect *particle);
-void particle_init_orbit(ParticleEffect *particle);
-void particle_update_reset_color(ParticleEffect *particle);
 
 extern DebugTuneS16 D_00330458[];
 extern DebugTuneS16 D_003304C8[];
@@ -84,6 +59,4 @@ extern DebugTuneF32 D_00330660[];
 extern ActorTargetRange enemy_debug_transform;
 extern ShockwaveCallback D_003306E8[];
 extern f32 sin_cos_table[];
-extern ParticleCallback D_00330738[];
-extern ParticleCallback D_00330830[];
 #endif

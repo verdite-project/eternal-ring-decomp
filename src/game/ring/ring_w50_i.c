@@ -25,5 +25,5 @@ void ring_w50_i_spawn_cast_flash(Spell *spell) {
     effect_particle_params.ctrl = 0;
     ((volatile RingW50IParticleFlags *)&effect_particle_params.ctrl)->flag_20 = 1;
     SPELL_WORK(spell, SpellWorkMove)->active_slot =
-            func_00158AD8(0x79, 0xA, spell->pos, vel, scale.vec, color.vec);
+            Particle_Spawn(0x79, 0xA, spell->pos, vel, scale.vec, color.vec);
 }

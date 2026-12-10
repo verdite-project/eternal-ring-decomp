@@ -59,7 +59,7 @@ void effect_fx_arc_update(Particle *particle) {
             }
 
             effect_id = D_003306F8[3][rand() % 4];
-            func_00158AD8(effect_id, 0x3A, pos, rot, scale, particle->color);
+            Particle_Spawn(effect_id, 0x3A, pos, rot, scale, particle->color);
         }
     }
 }

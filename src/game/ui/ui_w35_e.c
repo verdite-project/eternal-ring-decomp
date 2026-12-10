@@ -73,7 +73,7 @@ void ui_w35_e_ring_b_update(Spell *spell) {
                       (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * (PI / 16.0f));
         work_vel[1] = PI - (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * TWO_PI);
         work_vel[2] = zero;
-        func_00158AD8(5, 0x27, spell->pos, work_vel, work_scale, color.vec);
+        Particle_Spawn(5, 0x27, spell->pos, work_vel, work_scale, color.vec);
         effect_w29_b_set_spell_faction(spell, 0);
     }
 }

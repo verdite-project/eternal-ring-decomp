@@ -30,6 +30,6 @@ void player_w40_d_emit_beam_hit(PlayerW40DSpell *spell, f32 *pos, f32 *target_po
         scale.vec[0] = 0.5f;
         scale.vec[2] = 0.375f;
         menu_spell_get_palette_color(color.vec, 2, 2.0f);
-        func_00158AD8(0xB, 0x2B, pos, spell->rot, scale.vec, color.vec);
+        Particle_Spawn(0xB, 0x2B, pos, spell->rot, scale.vec, color.vec);
     }
 }

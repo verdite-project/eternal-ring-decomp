@@ -41,7 +41,7 @@ void ring_cast_c_spawn_random_spark(f32 *pos) {
     effect_particle_extra.unk_08 = 0.0f;
     menu_spell_get_palette_color(effect_particle_extra.color, 4, 1.0f);
     menu_spell_get_palette_color(color.vec, 4, 1.5f);
-    func_00158AD8(kinds[kind_idx], 0x14, emit_pos, vel.vec, scale.vec, color.vec);
+    Particle_Spawn(kinds[kind_idx], 0x14, emit_pos, vel.vec, scale.vec, color.vec);
 }
 
 void ring_cast_c_spawn_charge_orb(Spell *spell, f32 scale) {
@@ -68,5 +68,5 @@ void ring_cast_c_spawn_charge_orb(Spell *spell, f32 scale) {
     vel[1] = 0.0f;
     vel[2] = 0.0f;
     Vector_Scale(color.vec, color.vec, scale);
-    func_00158AD8(0x98, 0xA, pos, vel, scale_vec.vec, color.vec);
+    Particle_Spawn(0x98, 0xA, pos, vel, scale_vec.vec, color.vec);
 }

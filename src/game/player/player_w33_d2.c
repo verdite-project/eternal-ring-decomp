@@ -47,7 +47,7 @@ void player_w33_d_emit_target_aura(Spell *spell, f32 scale_factor) {
     scale[0] = scale[1] = scale[2] = aura_scale;
     menu_spell_get_palette_color(color, 3, 1.0f);
     Vector_Scale(color, color, scale_factor);
-    func_00158AD8(0x59, 9, spell->pos, spell->rot, scale, color);
+    Particle_Spawn(0x59, 9, spell->pos, spell->rot, scale, color);
 }
 
 f32 player_w33_d_get_target_scale(Spell *spell) {

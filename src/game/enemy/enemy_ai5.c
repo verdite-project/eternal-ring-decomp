@@ -3,24 +3,25 @@
 #include "core/memory.h"
 #include "enemy/enemy_ai.h"
 #include "sdk/libvu0.h"
+#include "game/effect.h"
 #include "game/enemy.h"
 #include "game/math.h"
 
 const Vec4 D_00354D70 = { { 128.0f, 128.0f, 128.0f, 128.0f } };
 
-void particle_dispatch_init(ParticleEffect *particle) {
+void particle_dispatch_init(Particle *particle) {
     D_00330738[particle->type](particle);
 }
 
 void particle_update_all(void) {
     s32 remaining;
-    ParticleEffect *particle;
+    Particle *particle;
 
     remaining = 0x1FF;
-    particle = (ParticleEffect *)memory_work_buf_primary;
+    particle = memory_work_buf_primary;
     do {
         remaining -= 1;
-        if (particle->active_id != 0) {
+        if (particle->active != 0) {
             D_00330830[particle->type](particle);
             particle->timer -= 1;
         }
@@ -29,7 +30,7 @@ void particle_update_all(void) {
     } while (remaining >= 0);
 }
 
-void particle_init_flash(ParticleEffect *particle) {
+void particle_init_flash(Particle *particle) {
     Vec4 default_color = D_00354D70;
 
     particle->timer = 2;
@@ -39,18 +40,19 @@ void particle_init_flash(ParticleEffect *particle) {
 
 void particle_update_noop(void) {}
 
-void particle_init_orbit(ParticleEffect *particle) {
+void particle_init_orbit(Particle *particle) {
+    ParticleWorkCircleSpot *orbit = PARTICLE_WORK(particle, ParticleWorkCircleSpot);
     s32 angle;
 
     particle->timer = 0x3C;
-    angle = (s32)((particle->vel[1] * 4096.0f) / TWO_PI) & 0xFFF;
-    particle->angle = angle;
-    particle->origin[0] = sin_cos_table[angle] * 100.0f;
-    particle->origin[2] = sin_cos_table[angle + 0x400] * 100.0f;
+    angle = (s32)((particle->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
+    orbit->angle = angle;
+    orbit->offset[0] = sin_cos_table[angle] * 100.0f;
+    orbit->offset[2] = sin_cos_table[angle + 0x400] * 100.0f;
     particle->sub_state = 1;
 }
 
-void particle_update_reset_color(ParticleEffect *particle) {
+void particle_update_reset_color(Particle *particle) {
     Vec4 default_color = D_00354D70;
 
     Vector_Copy(particle->color, default_color.vec);

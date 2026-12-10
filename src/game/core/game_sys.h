@@ -17,7 +17,6 @@ extern s8 D_003541F0[];
 extern u32 game_frame_counter;
 extern s8 D_0035B950[];
 
-extern void Memory_ZeroWords(void *dst, s32 word_count);
 /* retail calls it without arguments and without a prototype */
 extern s32 System_GuardCheckStubA();
 extern s32 printf(const s8 *fmt, ...);

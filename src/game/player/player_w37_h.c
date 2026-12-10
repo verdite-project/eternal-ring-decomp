@@ -37,6 +37,6 @@ void player_w37_h_emit_floor_ring(Spell *spell) {
         scale.vec[0] = scale.vec[1] = scale.vec[2] = 3.0f;
         menu_spell_get_palette_color(color.vec, 4, (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f));
         effect_w46_e_scale_vectors_by_life(spell, scale.vec, color.vec, floor_y);
-        func_00158AD8(0x22, 0xA, ring_pos, ring_rot, scale.vec, color.vec);
+        Particle_Spawn(0x22, 0xA, ring_pos, ring_rot, scale.vec, color.vec);
     }
 }

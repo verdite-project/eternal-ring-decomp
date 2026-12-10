@@ -70,7 +70,7 @@ again:
         scale[2] = depth;
     }
 
-    func_00158AD8(kind, 0x2B, pos, rot, scale, particle->color);
+    Particle_Spawn(kind, 0x2B, pos, rot, scale, particle->color);
     if (!branched) {
         if ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) > (f32)arc->branch_chance / 100.0f) {
             branched = 1;
