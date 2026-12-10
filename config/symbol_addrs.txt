@@ -2250,6 +2250,7 @@ player_spell_orb_update = 0x00193230; // type:func
 player_spell_rotate_dir_b = 0x00193440; // type:func
 OrbSpell_FindNearestSpell = 0x001934E0; // type:func
 player_spell_burst_init = 0x00193608; // type:func
+BurstSpell_Update = 0x00193658; // type:func
 player_spell_storm_init = 0x00193AA0; // type:func
 player_spell_storm_update = 0x00193B30; // type:func
 StormSpell_Charge = 0x00193B68; // type:func
