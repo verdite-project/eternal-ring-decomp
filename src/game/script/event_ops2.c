@@ -23,7 +23,7 @@ void script_op_get_packed_pair(ScriptOpContext *cmd) {
 
 void script_op_query_range_a(ScriptOpContext *cmd) {
     u8 stack_pad[0x10];
-    s32 result = func_00165218(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32,
+    s32 result = Sound_PlaySeAtPoint(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32,
             cmd->slots[2].value.as_s32, cmd->slots[3].value.as_f32, cmd->slots[4].value.as_f32,
             cmd->slots[5].value.as_f32, cmd->slots[6].value.as_f32);
 
@@ -34,7 +34,7 @@ void script_op_query_range_a(ScriptOpContext *cmd) {
 
 void script_op_query_range_b(ScriptOpContext *cmd) {
     u8 stack_pad[0x10];
-    s32 result = func_00165280(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32,
+    s32 result = Sound_PlaySeLoopAtPoint(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32,
             cmd->slots[2].value.as_s32, cmd->slots[3].value.as_f32, cmd->slots[4].value.as_f32,
             cmd->slots[5].value.as_f32, cmd->slots[6].value.as_f32);
 

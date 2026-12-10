@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 131 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 133 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -252,6 +252,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00162E28` | `func_00162E28` - -> `Particle_ScatterBurst` 2 | End step of the scatter kind when its mode is set (enemy_w39_a_step_scatter): spawns four kind 0x12/0x21 particles along its pitch and yaw, shrinking with distance, then sets the timer to 1. |
 | 2026-12-10 | `00163158` | `func_00163158` - -> `Particle_ScatterFall` 2 | End step of the scatter kind when its mode is clear: moves by the velocity under gravity, bounces at start_y and fades the colour in toward 255 then out after fade_start. |
 | 2026-12-10 | `00164120` | `func_00164120` - -> `Sound_ApplyBgmVolume` 2 | sets bgm_driver_state volume from the BGM volume option (x4 - 1) less 4 per fade step, min 1, and sends it to the playing sequence |
+| 2026-12-10 | `00165218` | `func_00165218` - -> `Sound_PlaySeAtPoint` 2 | fills se_voice_scratch_ptr as a 3D sound effect (state 1) at a given point and range with no position pointer, program 60 by default, then starts it |
+| 2026-12-10 | `00165280` | `func_00165280` - -> `Sound_PlaySeLoopAtPoint` 2 | as Sound_PlaySeAtPoint with state 2 and the loop flag set, like sound_ops_a_play_se_3d_loop |
 
 ## Functions
 
@@ -1505,6 +1507,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00165128` | sound_ops_a_play_se_loop | 0 | inherited from the handover, not reviewed |
 | `00165170` | sound_ops_a_play_se_3d | 0 | inherited from the handover, not reviewed |
 | `001651C0` | sound_ops_a_play_se_3d_loop | 0 | inherited from the handover, not reviewed |
+| `00165218` | Sound_PlaySeAtPoint | 2 | fills se_voice_scratch_ptr as a 3D sound effect (state 1) at a given point and range with no position pointer, program 60 by default, then starts it |
+| `00165280` | Sound_PlaySeLoopAtPoint | 2 | as Sound_PlaySeAtPoint with state 2 and the loop flag set, like sound_ops_a_play_se_3d_loop |
 | `001652E8` | sound_ops_a_set_se_pos | 0 | inherited from the handover, not reviewed |
 | `00165340` | ring_update_prompt_param | 0 | inherited from the handover, not reviewed |
 | `00165388` | ring_format_item_code | 0 | inherited from the handover, not reviewed |

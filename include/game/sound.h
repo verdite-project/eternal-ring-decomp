@@ -182,7 +182,6 @@ extern s32 bgm_transfer_substep;
 extern s32 bgm_voice_upload_substep;
 extern BgmDriverState *bgm_driver_state_alt;
 extern SeVoiceSlot *se_voice_scratch_ptr;
-
 /* shared COMMON filename buffer (0x01B7B900) */
 extern char sound_rpc_file_name[];
 
@@ -249,11 +248,11 @@ void sound_w49_i_draw_hline(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
 void func_00163CA8(void);
 void Sound_ApplyBgmVolume(void);
 void func_001649F8(void);
-s32 func_00165280(
-        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
+s32 Sound_PlaySeLoopAtPoint(
+        s32 se_id, s32 sound_id, s32 program, f32 pos_x, f32 pos_y, f32 pos_z, f32 range);
 void func_00164198(void);
-s32 func_00165218(
-        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
+s32 Sound_PlaySeAtPoint(
+        s32 se_id, s32 sound_id, s32 program, f32 pos_x, f32 pos_y, f32 pos_z, f32 range);
 s32 func_00164CA0(void);
 s32 sound_ops_a_play_se_simple(s32 se_id, s32 packed_param);
 #endif

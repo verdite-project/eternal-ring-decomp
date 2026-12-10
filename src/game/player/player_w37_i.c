@@ -18,7 +18,7 @@ void player_w37_i_sky_charge(PlayerW37ISpell *spell) {
     aux_color = D_00355DA0;
     base_color = effect_color_128_vec4;
     if (spell->timer == 0x3C) {
-        spell->se_slot = func_00165280(
+        spell->se_slot = Sound_PlaySeLoopAtPoint(
                 0x210, 0x6C, 0x3C, spell->pos[0], spell->pos[1] + 5120.0f, spell->pos[2], 2560.0f);
     }
 
