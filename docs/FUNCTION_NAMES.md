@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 295 |
-| 1 | subsystem clear, exact role guessed | 107 |
+| 1 | subsystem clear, exact role guessed | 108 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -539,6 +539,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001866F8` | `func_001866F8` - -> `ForwardShockwave_Update` 2 | Update of spell kind 0x19, the larger sibling of ShockwaveRing_Update (kind 0x17): four ring puffs 250-550 out at timers 0-3, two flat ring flashes and a wave (0x24) along its yaw at timer 40, and from timer 36 six flares (0x22) a frame thrown backward along its yaw within PI/8 either side |
 | 2026-12-10 | `00182720` | `func_00182720` - -> `FloatOrbSpell_SpinRings` 2 | Kind 0xB state 2 (FloatOrbSpell_Fly sets state 2, timer 0x12D): on its first frame (timer 0x12C) a burst of eight smoke puffs and 24 sparks; then five ring sprites turning about the orb at periods 60, 96, 128, 256 and 384 frames, 4 to 6 across and growing in over the first 30 frames, fading in over the first 120 and out over the last 60 (the timer counts down) |
 | 2026-12-10 | `00184E68` | `func_00184E68` - -> `RadialShockwave_Update` 2 | Update of spell kind 0x16, sibling of ShockwaveRing_Update (0x17) and ForwardShockwave_Update (0x19): flat rings at timers 0, 12 and 24, four ring puffs 150-400 out at timers 0-3, two ring flashes and a wave (0x23) at timer 40, and from timer 36 six flares (0x22) and six rising smoke trails (0xC) a frame thrown in all directions |
+| 2026-12-10 | `00186E28` | `func_00186E28` - -> `ArcBurstSpell_Fly` 1 | Kind 0x1A state 1 (D_0034C150[1]): moves by the state table with two points orbiting it joined by beams (Spell_OrbitPointPair, Spell_EmitBeam); on contact it expires (wrong faction, lost target or wall hit 0x100), sets timer 1 when ring_cast_f_probe_max_height finds room, else enters state 2 with timer 0xD3 and marks the target |
 
 ## Functions
 
@@ -2067,6 +2068,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00186D70` | ArcBurstSpell_Init | 2 | Init of spell kind 0x1A (D_0034BB30), whose strike state is ArcBurstSpell_Strike; same body as WaveSpell_Init |
 | `00186DD8` | effect_w33_e_update | 0 | inherited from the handover, not reviewed |
 | `00186E10` | effect_w33_e_state_0 | 0 | inherited from the handover, not reviewed |
+| `00186E28` | ArcBurstSpell_Fly | 1 | Kind 0x1A state 1 (D_0034C150[1]): moves by the state table with two points orbiting it joined by beams (Spell_OrbitPointPair, Spell_EmitBeam); on contact it expires (wrong faction, lost target or wall hit 0x100), sets timer 1 when ring_cast_f_probe_max_height finds room, else enters state 2 with timer 0xD3 and marks the target |
 | `00187640` | ArcBurstSpell_Strike | 2 | kind 0x1A state 3 (D_0034C150[3]); same body as WaveSpell_Strike (target damage at timer 0x3C, flashes, spark burst at 0x2D, sparks pulled in from a sphere) with palettes 4/8 |
 | `00187F78` | SpinSpell_Init | 2 | kind 0x1B init (D_0034BB30): places the spell 96 ahead, binds its target and starts state 0 with a 10-frame timer, as the other spell inits; the kind of SpinSpell_Charge/Fly |
 | `00187FD8` | effect_w31_g_spell_a_update | 0 | inherited from the handover, not reviewed |

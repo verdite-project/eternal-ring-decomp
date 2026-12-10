@@ -7,13 +7,77 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "game/player.h"
 #include "game/ring.h"
 #include "game/sound.h"
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 
-INCLUDE_ASM(func_00186E28);
+void ArcBurstSpell_Fly(Spell *spell) {
+    f32 rot[4];
+    f32 pos_a[4];
+    f32 pos_b[4];
+    Vec4 scale;
+    ActorCtrl *target;
+    s32 hit;
+    f32 radius;
+
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    memset(pos_a, 0, sizeof(pos_a));
+    pos_a[3] = 1.0f;
+    memset(pos_b, 0, sizeof(pos_b));
+    scale = effect_scale_one_vec4;
+    pos_b[3] = 1.0f;
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    effect_spell_state_funcs[0](spell);
+    hit = func_0017C738(spell, 2, 1.0f);
+    if (hit != 0) {
+        target = spell->target;
+        if (((spell->flags & 0x300) >> 8) == 2 || ring_act_check_target_timeout(spell) == 0 ||
+                hit == 0x100) {
+            spell->state = 4;
+            spell->timer = 2;
+
+            return;
+        }
+
+        if (ring_cast_f_probe_max_height(spell, &SPELL_WORK(spell, SpellWorkWave)->max_height) !=
+                0) {
+            spell->timer = 1;
+        } else {
+            spell->state = 2;
+            spell->timer = 0xD3;
+            effect_w29_b_max_actor_mark(target, 0xD2);
+        }
+
+        return;
+    }
+
+    radius = (sinf((f32)(game_frame_counter & 0x3F) * 0.015625f * TWO_PI) * 0.5f + 1.0f) * 24.0f;
+    Spell_OrbitPointPair(spell, pos_a, pos_b, radius);
+    if (spell->timer == 1) {
+        spell->state = 4;
+        spell->timer = 2;
+
+        return;
+    }
+
+    rot[0] = PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+    rot[1] = PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+    rot[2] = PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+    scale.vec[0] = 0.5f;
+    scale.vec[1] = 0.875f;
+    func_0019D380(pos_a, rot, scale.vec, 128.0f);
+    func_0019D380(pos_b, rot, scale.vec, 128.0f);
+    Spell_EmitBeam(spell, pos_a, pos_b);
+    Spell_EmitBeam(spell, pos_b, pos_a);
+    player_w37_h_emit_floor_ring(spell);
+    if (rand() % 100 >= 0x5B) {
+        sound_ops_a_play_se_3d(0x20A, 0x3C0018, spell->pos, 2560.0f);
+    }
+}
 
 INCLUDE_ASM(func_00187150);
 

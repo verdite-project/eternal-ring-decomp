@@ -2200,6 +2200,7 @@ ForwardShockwave_Update = 0x001866F8; // type:func
 ArcBurstSpell_Init = 0x00186D70; // type:func
 effect_w33_e_update = 0x00186DD8; // type:func
 effect_w33_e_state_0 = 0x00186E10; // type:func
+ArcBurstSpell_Fly = 0x00186E28; // type:func
 ArcBurstSpell_Strike = 0x00187640; // type:func
 SpinSpell_Init = 0x00187F78; // type:func
 effect_w31_g_spell_a_update = 0x00187FD8; // type:func
