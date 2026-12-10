@@ -122,6 +122,7 @@ void tex_ops_c_run_active_callbacks(void);
 char *Texture_UploadChunkGuarded(s32 guard_flag, char *chunk, s32 upload);
 char *Texture_UploadChunk(char *chunk, s32 upload);
 void Texture_SendTexFlush(void);
+void Texture_UploadStagePage(s32 unused, s32 page);
 char *Texture_UploadTableGuarded(s32 guard_flag, char *base, s32 upload);
 void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
@@ -150,4 +151,12 @@ void LightMatrix_BuildScaled(
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
 u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);
 void func_00103F68(ModelInstance *slot);
+
+/* Waits until the path-2 DMA and the GIF are idle after an image transfer (needs sdk/eeregs.h). */
+#define GS_WAIT_TRANSFER_IDLE()                                                     \
+    do {                                                                            \
+        while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) { \
+        }                                                                           \
+    } while (0)
+
 #endif

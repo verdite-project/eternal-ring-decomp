@@ -234,6 +234,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   prototype.** `entity_alloc_voice` (`entity_ops4.c`) takes a fifth `f32 range` it passes on to
   `sound_ops_a_play_se_3d_loop`; the body never touches `$f12`, so from the callee it looks
   like four parameters. The five-parameter prototype settles the conflict for all callers.
+- **A constant argument read from a local can be loaded ahead of the arguments before it.**
+  `Texture_UploadStagePage` (`page_upload.c`) calls `sceGsSetDefLoadImage` twice; in the
+  second call retail loads the VRAM address (`$5`) before the packet pointer (`$4`). With the
+  literal `0x3C40` in the call the two swap (2 of 70 differ); with `s32 clut_vram = 0x3C40;`
+  declared at the top and passed, it matches. The first call's order is the same either way
+  (its address may be a literal or a local too).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 

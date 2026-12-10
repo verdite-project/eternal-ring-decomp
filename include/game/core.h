@@ -5,6 +5,8 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
+extern u8 *stage_asset_buf_a;
+
 void Boot_InitSubsystems(void);
 void Boot_LoadCommonArchive(u8 *archive_buf);
 void core_w29_a_set_packet_tex0_context2(ModelInstance *model, u8 *packet_data, s64 tex0);

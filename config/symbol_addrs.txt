@@ -1894,6 +1894,7 @@ ring_build_shop_list = 0x00165F68; // type:func
 ring_build_magic_menu_entries = 0x00166130; // type:func
 ring_format_accessory_name = 0x00166370; // type:func
 ring_clear_menu_selection = 0x001663D0; // type:func
+Texture_UploadStagePage = 0x001665C0; // type:func
 ring_upload_64x64_texture = 0x001666D8; // type:func
 ring_upload_256x64_texture = 0x00166788; // type:func
 ring_load_category_desc = 0x00166838; // type:func

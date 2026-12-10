@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 90 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 91 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -207,6 +207,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00132938` | `func_00132938` - -> `Actor_ResyncPeers` 2 | switches every other active actor slot with the same entity_id whose step handler is not entity_act_e_init_health to the entity_act_e_sync_entity_id step, then returns 1; the debug enter callbacks call it before changing mode |
 | 2026-12-10 | `001775B0` | `func_001775B0` - -> `IconImage_Upload` 2 | uploads entry icon_id (0x7F means 0) of the icon image table as a 32x32 8-bit texture with its 16x16 palette and waits for each transfer; the quick-item icon drawer calls it with its icon id |
 | 2026-12-10 | `0019B9B0` | `func_0019B9B0` - -> `RingBind_Init` 2 | spell init table entry: on a free slot with a target within 2048 it snaps to the target centre, marks it (0x120) and starts state 0, else ends in state 3; ring_act_bind_update, the next function, runs its states, as ring_act_seal_init precedes ring_act_seal_update |
+| 2026-12-10 | `001665C0` | `func_001665C0` - -> `Texture_UploadStagePage` 2 | uploads 256x256 8-bit page number page of the stage asset buffer (0x10000 bytes each after 0x800) to VRAM 0x2640 and its 16x16 palette (0x400 bytes each at the start) to 0x3C40, waiting for each transfer |
 
 ## Functions
 
@@ -1429,6 +1430,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00166130` | ring_build_magic_menu_entries | 0 | inherited from the handover, not reviewed |
 | `00166370` | ring_format_accessory_name | 0 | inherited from the handover, not reviewed |
 | `001663D0` | ring_clear_menu_selection | 0 | inherited from the handover, not reviewed |
+| `001665C0` | Texture_UploadStagePage | 2 | uploads 256x256 8-bit page number page of the stage asset buffer (0x10000 bytes each after 0x800) to VRAM 0x2640 and its 16x16 palette (0x400 bytes each at the start) to 0x3C40, waiting for each transfer |
 | `001666D8` | ring_upload_64x64_texture | 0 | inherited from the handover, not reviewed |
 | `00166788` | ring_upload_256x64_texture | 0 | inherited from the handover, not reviewed |
 | `00166838` | ring_load_category_desc | 0 | inherited from the handover, not reviewed |
