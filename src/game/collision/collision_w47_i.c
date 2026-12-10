@@ -38,7 +38,7 @@ void collision_w47_i_boss_init(ActorCtrl *ctrl) {
     ctrl->actor->bones[4].skip_anim = 1;
     actor = ctrl->actor;
     actor->scale[2] = actor->scale[1] = actor->scale[0] = 1.5f;
-    func_0012B540(actor, 1, 0, 0);
-    func_0012B540(ctrl->actor, 0, 0, 0);
+    Actor_PlayAnim(actor, 1, 0, 0);
+    Actor_PlayAnim(ctrl->actor, 0, 0, 0);
     entity_w31_d_queue_step_handler(ctrl, script_behav_boss_idle);
 }

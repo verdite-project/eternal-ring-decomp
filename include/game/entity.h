@@ -283,7 +283,7 @@ void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *a
 s32 Actor_PlaySfx(ActorCtrl *ctrl, s32 index);
 s32 Actor_PlaySfxRange(ActorCtrl *ctrl, s32 index, f32 range);
 s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
+s32 Actor_PlayAnim(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 s32 Actor_PlayHitReaction(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, ActorStepFn handler);
 ActorStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl);

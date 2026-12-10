@@ -12,7 +12,7 @@ void enemy_wyvern_action_hover(ActorCtrl *ctrl) {
     case 0:
         phase = 1;
         ACTOR_WORK(ctrl, ActorWorkWalk)->sub_timer = entity_rand_range(0x12C, 0x1A4);
-        func_0012B540(ctrl->actor, 2, 0xB, 0);
+        Actor_PlayAnim(ctrl->actor, 2, 0xB, 0);
     /* fallthrough */
     case 1:
         if (ACTOR_WORK(ctrl, ActorWorkWalk)->sub_state >

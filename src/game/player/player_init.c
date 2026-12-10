@@ -13,6 +13,6 @@ void func_00133FC0(ActorCtrl *ctrl) {
     ctrl->actor->bones[1].skip_anim = 1;
     entity_set_part_flag(ctrl->actor, 0, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 22, 32, 2);
-    func_0012B540(ctrl->actor, 1, 10, 1);
+    Actor_PlayAnim(ctrl->actor, 1, 10, 1);
     entity_w31_d_queue_step_handler(ctrl, player_motion_idle_blend);
 }

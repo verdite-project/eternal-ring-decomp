@@ -30,7 +30,7 @@ s32 collision_w42_d_play_channel_anim_a(ActorCtrl *ctrl) {
         break;
     }
 
-    func_0012B540(ctrl->actor, 1, next_anim, 0);
+    Actor_PlayAnim(ctrl->actor, 1, next_anim, 0);
 
     return next_anim;
 }
@@ -61,7 +61,7 @@ s32 collision_w42_d_play_channel_anim_b(ActorCtrl *ctrl) {
         break;
     }
 
-    func_0012B540(ctrl->actor, 1, next_anim, 0);
+    Actor_PlayAnim(ctrl->actor, 1, next_anim, 0);
 
     return next_anim;
 }

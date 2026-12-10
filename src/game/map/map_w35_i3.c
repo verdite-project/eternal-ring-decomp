@@ -13,7 +13,7 @@ void map_w35_i_fire_beam(ActorCtrl *ctrl, s32 anim_id, u16 effect_id, s32 attack
     f32 wrapped_yaw;
 
     actor = ctrl->actor;
-    func_0012B540(actor, 0, anim_id, 0);
+    Actor_PlayAnim(actor, 0, anim_id, 0);
     target_pos = ctrl->target_pos;
     aim_pos[0] = target_pos[0];
     aim_pos[1] = target_pos[1] + 50.0f;

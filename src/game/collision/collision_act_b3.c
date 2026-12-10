@@ -54,7 +54,7 @@ void collision_act_b_boss_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] = 0.0f;
         ACTOR_WORK(ctrl, ActorWorkAim)->aim_z_offset = -D_0035BB70;
-        func_0012B540(actor, 1, 2, 0);
+        Actor_PlayAnim(actor, 1, 2, 0);
         ctrl->step_state += 1;
     /* fall through */
     case 1:

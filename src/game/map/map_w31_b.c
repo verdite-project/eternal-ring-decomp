@@ -38,7 +38,7 @@ void map_w31_b_rise_step(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_act_h_ease_f32_clamped(
                 &actor->pos[1], ctrl->target_pos[1] - D_0035BE50, 0.1f, D_0035BE68);
         if ((ctrl->step_timer >= 0x1F) && (entity_act_c_is_anim_finished(actor, 1, 0xD) != 0)) {
-            func_0012B540(actor, 1, 0, 1);
+            Actor_PlayAnim(actor, 1, 0, 1);
         }
 
         break;

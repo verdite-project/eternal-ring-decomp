@@ -10,8 +10,8 @@
 void map_stalker_action_init(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         map_stalker_set_phase(ctrl, 0);
-        func_0012B540(actor, 0, 0, 0);
-        func_0012B540(actor, 1, 0, 0);
+        Actor_PlayAnim(actor, 0, 0, 0);
+        Actor_PlayAnim(actor, 1, 0, 0);
         ctrl->step_state += 1;
     }
 

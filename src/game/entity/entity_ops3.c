@@ -5,7 +5,7 @@
 #include "game/entity.h"
 
 s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags) {
-    return func_0012B540(actor, 0, anim_id, flags);
+    return Actor_PlayAnim(actor, 0, anim_id, flags);
 }
 
 s32 entity_motion_op_b5f8(ModelInstance *actor, s32 anim_id, s32 blend, s32 loop) {

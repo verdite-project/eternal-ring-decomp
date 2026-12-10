@@ -332,6 +332,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00140250` | `func_00140250` - -> `PartBoss_SolveNeckChain` 2 | two-pass IK on the part boss neck bones 17-23: pulls each joint toward the head target keeping its bone length, then re-aims each bone at the next joint with collision_act_c_clamp_bone_euler, wraps the angles and rebuilds the bone matrices |
 | 2026-12-10 | `0012CC68` | `func_0012CC68` - -> `Actor_CalcBoneTargetAngles` 3 | Transforms a world point into a bone frame (entity_w31_a_world_to_bone_local) and writes its pitch and yaw (atan2f), returning the yaw. |
 | 2026-12-10 | `0012CB70` | `func_0012CB70` - -> `Actor_WorldToLocalPos` 3 | Subtracts the actor position from a world point and rotates the difference into the actor frame (transposed view matrix). |
+| 2026-12-10 | `0012B540` | `func_0012B540` - -> `Actor_PlayAnim` 3 | Checks the id against the bank clip count, sets the channel loop/active bits and channel anim, and restarts every bone of the channel at keyframe 0 (entity_act_c_try_play_anim plays through it). |
 
 ## Functions
 
@@ -518,6 +519,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012B208` | entity_act_c_advance_ctrl | 0 | inherited from the handover, not reviewed |
 | `0012B218` | entity_act_c_step_ctrl_masked | 0 | inherited from the handover, not reviewed |
 | `0012B238` | entity_act_c_step_ctrl | 0 | inherited from the handover, not reviewed |
+| `0012B540` | Actor_PlayAnim | 3 | Checks the id against the bank clip count, sets the channel loop/active bits and channel anim, and restarts every bone of the channel at keyframe 0 (entity_act_c_try_play_anim plays through it). |
 | `0012B5F8` | entity_act_c_seek_anim | 0 | inherited from the handover, not reviewed |
 | `0012B6B0` | entity_act_c_try_play_anim | 0 | inherited from the handover, not reviewed |
 | `0012B7C0` | entity_act_c_blend_channels | 0 | inherited from the handover, not reviewed |

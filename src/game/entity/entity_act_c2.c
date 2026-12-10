@@ -53,7 +53,7 @@ s32 entity_act_c_try_play_anim(
     channel_bit = (s16)(1 << channel);
     if (actor->channel_anims[channel] != anim_id) {
         if (entity_act_c_blend_pose(actor, channel, anim_id & 0xFF, blend_speed) != 0) {
-            return func_0012B540(ctrl->actor, channel, anim_id, loop);
+            return Actor_PlayAnim(ctrl->actor, channel, anim_id, loop);
         }
 
         ctrl->actor->anim_flags &= ~channel_bit;
@@ -100,7 +100,7 @@ s32 entity_act_c_blend_or_play(ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 ti
     if (timer >= blend) {
         actor = ctrl->actor;
         if (actor->channel_anims[channel] != anim_id) {
-            return func_0012B540(actor, channel, anim_id, loop);
+            return Actor_PlayAnim(actor, channel, anim_id, loop);
         }
 
         return 1;
@@ -131,7 +131,7 @@ s32 entity_act_c_step_blend_and_play(ActorCtrl *ctrl, s32 channel, s32 anim_id, 
     if (timer == blend) {
         actor = ctrl->actor;
         if (actor->channel_anims[channel] != anim_id) {
-            return func_0012B540(actor, channel, anim_id, loop);
+            return Actor_PlayAnim(actor, channel, anim_id, loop);
         }
 
         channel_bit = 1 << channel;

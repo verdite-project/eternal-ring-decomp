@@ -39,8 +39,8 @@ void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_d_turn_toward_target(ctrl, D_0035C124);
         if (ctrl->step_timer > (s32)D_0035C120) {
             ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 1;
-            func_0012B540(actor, 1, 0x10, 0);
-            func_0012B540(actor, 0, 0x10, 0);
+            Actor_PlayAnim(actor, 1, 0x10, 0);
+            Actor_PlayAnim(actor, 0, 0x10, 0);
             ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub = 0;
             ctrl->step_timer = 0;
             ctrl->step_state = 3;

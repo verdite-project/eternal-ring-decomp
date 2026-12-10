@@ -101,7 +101,7 @@ void effect_behav_hover_cycle(ActorCtrl *ctrl, ModelInstance *actor) {
         wave = effect_behav_calc_flap_wave(ctrl);
         ctrl->velocity[1] += D_0035BFAC * wave;
         if (entity_act_c_is_anim_finished(actor, 0, 0xA) != 0) {
-            func_0012B540(actor, 0, 1, 1);
+            Actor_PlayAnim(actor, 0, 1, 1);
         }
 
         if (actor->pos[1] < -D_0035BFB4 && wave < -0.68f) {

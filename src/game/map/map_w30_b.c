@@ -40,7 +40,7 @@ void map_w30_b_special_action(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_a_world_to_bone_local(bone_pos, actor, 5, ctrl->target_pos);
         if ((entity_act_c_blend_or_play(ctrl, 0, 0xB, ctrl->step_timer, 0x14, 0.2f, 0) != 0) &&
                 (entity_act_c_is_anim_finished(actor, 0, 0xB) != 0)) {
-            func_0012B540(actor, 0, 0x11, 1);
+            Actor_PlayAnim(actor, 0, 0x11, 1);
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }

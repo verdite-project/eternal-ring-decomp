@@ -7,8 +7,8 @@
 
 void map_w30_c_flyer_idle_setup(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
-        func_0012B540(actor, 0, 0, 1);
-        func_0012B540(actor, 1, 0, 1);
+        Actor_PlayAnim(actor, 0, 0, 1);
+        Actor_PlayAnim(actor, 1, 0, 1);
         ctrl->step_state++;
     }
 }
