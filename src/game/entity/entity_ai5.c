@@ -46,8 +46,8 @@ void entity_caster_update(ActorCtrl *ctrl, ModelInstance *actor) {
 
 void entity_caster_aim_bones(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
-    func_0012DDA0(actor, 9, 2, ctrl->target_pos, D_00330310, D_0035C074);
+    Bone_AimAtPoint(actor, 9, 2, ctrl->target_pos, &D_00330310, D_0035C074);
     entity_w31_a_update_actor_matrices(actor);
-    func_0012DDA0(actor, 0xB, 0xA, ctrl->target_pos, D_00330320, D_0035C070);
+    Bone_AimAtPoint(actor, 0xB, 0xA, ctrl->target_pos, &D_00330320, D_0035C070);
     entity_w31_a_update_actor_matrices(actor);
 }

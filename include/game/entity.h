@@ -4,6 +4,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/math.h"
 
 /* Pitch and yaw limits of a bone aim, in radians (entity_calc_aim_euler,
    entity_w31_d_build_aim_basis). */
@@ -110,7 +111,10 @@ s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 grav
 void Actor_AimBoneAtTarget(
         ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 height, f32 *rates);
 void func_0012A320(s32 stage_id);
-void func_0012DDA0(ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+void Bone_AimAtPoint(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
+        AimLimits *limits, f32 rate);
+void Bone_AimAtPointDeg(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
+        f32 *limits_deg, f32 rate, f32 pitch_offset);
 void func_0012B240(ModelInstance *actor, s32 channel_mask, s32 step_delta, f32 blend_alpha);
 s32 Aim_ClampDirection(
         f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
@@ -330,4 +334,38 @@ ActorStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, ActorStepFn f
         ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
 void entity_w42_h_select_band_action(ActorCtrl *ctrl);
 s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
+
+/* The body of entity_w31_d_build_aim_basis, which retail inlines into Bone_AimAtPoint and
+   Bone_AimAtPointDeg (a call compiles differently). */
+static inline void entity_w31_d_build_aim_basisInline(sceVu0FMATRIX out_basis, Bone *parent_bone,
+        f32 *local_offset, f32 *target_pos, AimLimits *limits) {
+    sceVu0FMATRIX parent_inv;
+    f32 world_pos[4];
+    f32 pad_vec[4]; /* never used; retail reserves its frame space */
+    f32 up_dir[4];
+    f32 proj[4];
+
+    (void)pad_vec;
+    Vector_ApplyMatrix(world_pos, parent_bone, local_offset);
+    entity_act_h_transpose_matrix(parent_inv, parent_bone->mat);
+    Vector_Subtract(up_dir, world_pos, target_pos);
+    Vector_ApplyMatrix(out_basis[2], parent_inv, up_dir);
+    if (limits != NULL) {
+        Aim_ClampDirection(out_basis[2], out_basis[2], limits->pitch_min, limits->pitch_max,
+                limits->yaw_min, limits->yaw_max);
+    }
+
+    Vector_Normalize(out_basis[2], out_basis[2]);
+    up_dir[0] = 0.0f;
+    up_dir[1] = 1.0f;
+    up_dir[2] = 0.0f;
+    up_dir[3] = 0.0f;
+    Vector_ApplyMatrix(up_dir, parent_inv, D_0032F530);
+    Vector_Scale(proj, out_basis[2],
+            out_basis[2][0] * up_dir[0] + out_basis[2][1] * up_dir[1] +
+                    out_basis[2][2] * up_dir[2]);
+    Vector_Subtract(out_basis[1], up_dir, proj);
+    Vector_Normalize(out_basis[1], out_basis[1]);
+    Vector_Cross(out_basis[0], out_basis[1], out_basis[2]);
+}
 #endif

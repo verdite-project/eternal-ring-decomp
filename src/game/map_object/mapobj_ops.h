@@ -6,6 +6,7 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/entity.h"
 
 typedef void (*MapObjActionFn)(ActorCtrl *ctrl, ModelInstance *actor);
 typedef void (*MapObjUpdateFn)(ActorCtrl *ctrl, ModelInstance *actor);
@@ -17,8 +18,8 @@ void mapobj_set_action_if_changed(ActorCtrl *ctrl, MapObjActionFn action_fn);
 
 extern f32 D_0035BE1C;
 extern f32 D_0035BE20;
-extern u8 D_0032FF90[];
-extern u8 D_0032FFA0[];
+extern AimLimits D_0032FF90;
+extern AimLimits D_0032FFA0;
 extern f32 D_0035BE24;
 extern f32 D_0035BE28;
 extern f32 D_0035BE3C;

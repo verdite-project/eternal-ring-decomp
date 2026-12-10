@@ -340,6 +340,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012F418` | `func_0012F418` - -> `DebugTune_EditF32` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_f32. |
 | 2026-12-10 | `0012D600` | `func_0012D600` - -> `Aim_ClampDirection` 3 | Takes the pitch and yaw of a direction (atan2f), clamps them to the given limits and, if either was clamped, rebuilds the direction from the clamped angles with its old length; returns whether it clamped (AimLimits callers). |
 | 2026-12-10 | `0012F160` | `func_0012F160` - -> `Bone_EaseRotTowardMatrix` 2 | Converts a matrix to three angles (entity_get_target_vec -> func_0012EEB0) and eases each of the given angles toward them (entity_act_h_ease_angle_toward); func_0012DDA0/func_0012DF90 pass bones[i].rot. |
+| 2026-12-10 | `0012DDA0` | `func_0012DDA0` - -> `Bone_AimAtPoint` 2 | Builds an aim basis from the bone (in its parent frame) toward a world point, clamped by AimLimits, and eases the bone rotation toward it (Bone_EaseRotTowardMatrix); entity_aim_bone_clamped_deg wraps it with limits in degrees. |
+| 2026-12-10 | `0012DF90` | `func_0012DF90` - -> `Bone_AimAtPointDeg` 2 | As Bone_AimAtPoint with the limits given in degrees and a pitch offset in degrees applied to the basis (entity_act_h_rot_matrix_x) before easing. |
 
 ## Functions
 
@@ -582,7 +584,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012DAF8` | entity_turn_toward_pos | 0 | inherited from the handover, not reviewed |
 | `0012DB88` | entity_build_xz_basis | 0 | inherited from the handover, not reviewed |
 | `0012DC10` | entity_aim_bone_euler | 0 | inherited from the handover, not reviewed |
+| `0012DDA0` | Bone_AimAtPoint | 2 | Builds an aim basis from the bone (in its parent frame) toward a world point, clamped by AimLimits, and eases the bone rotation toward it (Bone_EaseRotTowardMatrix); entity_aim_bone_clamped_deg wraps it with limits in degrees. |
 | `0012DF30` | entity_aim_bone_clamped_deg | 0 | inherited from the handover, not reviewed |
+| `0012DF90` | Bone_AimAtPointDeg | 2 | As Bone_AimAtPoint with the limits given in degrees and a pitch offset in degrees applied to the basis (entity_act_h_rot_matrix_x) before easing. |
 | `0012E198` | entity_calc_aim_euler | 0 | inherited from the handover, not reviewed |
 | `0012E320` | entity_ping_pong_deg | 0 | inherited from the handover, not reviewed |
 | `0012E3B0` | entity_set_step_state | 0 | inherited from the handover, not reviewed |

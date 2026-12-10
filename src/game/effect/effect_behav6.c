@@ -15,7 +15,7 @@ void effect_orb_update(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);
     if (entity_w31_d_get_step_handler(ctrl) != ctrl->on_damage) {
         entity_w31_a_update_actor_matrices(actor);
-        func_0012DDA0(actor, 5, 4, ctrl->target_pos, D_003302B0, D_0035BFDC);
+        Bone_AimAtPoint(actor, 5, 4, ctrl->target_pos, &D_003302B0, D_0035BFDC);
     }
 
     entity_clamp_arena_pos(actor);

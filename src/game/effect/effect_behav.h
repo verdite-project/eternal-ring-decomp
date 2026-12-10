@@ -6,6 +6,7 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/entity.h"
 
 typedef struct {
     u8 pad_00[0x1A4];
@@ -44,7 +45,7 @@ extern f32 D_00330240[][4];
 extern f32 D_0035BFC0;
 extern f32 D_0035BFC4;
 extern f32 D_0035BFC8;
-extern u8 D_003302B0[];
+extern AimLimits D_003302B0;
 extern f32 D_0035BFDC;
 extern f32 D_0035C014;
 extern f32 D_0035C018;

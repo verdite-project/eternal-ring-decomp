@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/entity.h"
 
 typedef struct {
     f32 x;
@@ -42,8 +43,8 @@ extern EntityOffsetPair D_003302F0[];
 extern f32 D_0035C0A8;
 extern f32 D_0035C0AC;
 extern f32 D_0035C0C0;
-extern u8 D_00330310[];
-extern u8 D_00330320[];
+extern AimLimits D_00330310;
+extern AimLimits D_00330320;
 extern f32 D_0035C070;
 extern f32 D_0035C074;
 #endif

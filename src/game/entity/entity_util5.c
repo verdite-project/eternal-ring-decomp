@@ -6,12 +6,15 @@
 
 void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate) {
-    f32 limits_rad[4];
+    AimLimits limits_rad;
+    f32 *limit;
     s32 i;
 
+    /* the four limits in member order, as the degree table lists them */
+    limit = &limits_rad.pitch_min;
     for (i = 0; i < 4; i++) {
-        limits_rad[i] = (limits_deg[i] * PI) / 180.0f;
+        limit[i] = (limits_deg[i] * PI) / 180.0f;
     }
 
-    func_0012DDA0(actor, bone_idx, parent_idx, target_pos, limits_rad, rate);
+    Bone_AimAtPoint(actor, bone_idx, parent_idx, target_pos, &limits_rad, rate);
 }

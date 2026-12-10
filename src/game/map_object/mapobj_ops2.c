@@ -14,9 +14,9 @@ s32 mapobj_blend_idle_anim(ActorCtrl *ctrl, s32 timer) {
 
 void mapobj_aim_upper_bones(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
-    func_0012DDA0(actor, 3, 2, ctrl->target_pos, D_0032FF90, D_0035BE24);
+    Bone_AimAtPoint(actor, 3, 2, ctrl->target_pos, &D_0032FF90, D_0035BE24);
     entity_w31_a_update_actor_matrices(actor);
-    func_0012DDA0(actor, 5, 4, ctrl->target_pos, D_0032FFA0, D_0035BE28);
+    Bone_AimAtPoint(actor, 5, 4, ctrl->target_pos, &D_0032FFA0, D_0035BE28);
     entity_w31_a_update_actor_matrices(actor);
 }
 

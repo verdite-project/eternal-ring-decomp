@@ -59,7 +59,7 @@ void enemy_act_c_update_linked(ActorCtrl *ctrl, void *actor) {
 
 void enemy_act_c_aim_head(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
-    func_0012DDA0(actor, 4, 3, ctrl->target_pos, D_00330330, D_0035C0E4);
+    Bone_AimAtPoint(actor, 4, 3, ctrl->target_pos, &D_00330330, D_0035C0E4);
 }
 
 s32 enemy_act_c_check_linked_los(ActorCtrl *ctrl) {

@@ -5,9 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-extern void func_0012DF90(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
-        f32 *limits, f32 rate, f32 pitch_offset);
-
 extern f32 D_00330340[4];
 extern f32 D_00330350[4];
 extern f32 D_0035C0E8;
