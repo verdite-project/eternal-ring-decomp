@@ -7,22 +7,11 @@
 #include "actor.h"
 #include "game/script.h"
 
-typedef struct {
-    s32 state; /* 0x00 */
-    s32 busy; /* 0x04 */
-    s32 pad_08[2]; /* 0x08 */
-} ScriptExternalState;
-
 extern u8 D_001FFAA4[];
-extern ScriptExternalState D_0034B6E0;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
 
-void script_op_nop(ScriptCmd *cmd);
-void script_op_wait(ScriptCmd *cmd);
-void script_op_run_async_task(ScriptCmd *cmd);
-void script_op_reset_state(ScriptCmd *cmd);
 void script_op_set_pair(ScriptCmd *cmd);
 void script_op_set_packed_pair(ScriptCmd *cmd);
 void script_op_get_packed_pair(ScriptCmd *cmd);

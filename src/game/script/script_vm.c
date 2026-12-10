@@ -1,7 +1,52 @@
-/* Script VM slot dispatch and bytecode step loop. */
+/* The script VM: starting and stepping the VMs, the bytecode loop, operand and variable access
+   and the first command handlers. */
 #include "common.h"
+#include "game/libdev.h"
 #include "include_asm.h"
 #include "game/script.h"
+#include "game/effect.h"
+
+INCLUDE_ASM(func_001BCDA0);
+INCLUDE_ASM(func_001BCE20);
+
+s32 script_vm_is_active(s32 slot_idx) {
+    return script_vm_contexts[slot_idx].script_id != 0;
+}
+
+INCLUDE_ASM(func_001BCF68);
+
+u32 *script_vm_skip_op(u32 *code) {
+    u32 word = *code;
+    u32 arg = word & 0xFFFF;
+
+    code += 1;
+    switch (word >> 16) {
+    case 0x190:
+    case 0x191:
+    case 0x194:
+    case 0x195:
+    case 0x197:
+        break;
+    case 0x192:
+        code += ((s32)arg >> 8) * 5 + 1;
+        break;
+    case 0x196:
+        code += arg;
+        break;
+    case 0x19D:
+        code += arg + 1;
+        break;
+    default:
+        code += arg * 2;
+        break;
+    }
+
+    return code;
+}
+
+INCLUDE_ASM(func_001BD028);
+INCLUDE_ASM(func_001BD0C0);
+INCLUDE_ASM(func_001BD158);
 
 s32 save_w41_a_update_slots(ScriptVm *script) {
     ScriptCmd *slot;
@@ -114,21 +159,21 @@ void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset) {
 
     switch (type) {
     case 0:
-        out->value.as_s32 = *(s8 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s8);
         break;
     case 1:
-        out->value.as_s32 = *(u8 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, u8);
         break;
     case 2:
-        out->value.as_s32 = *(s16 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s16);
         break;
     case 3:
-        out->value.as_s32 = *(u16 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, u16);
         break;
     case 4:
     case 5:
     case 6:
-        out->value.as_s32 = *(s32 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
 
@@ -145,21 +190,21 @@ void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset) {
 
     switch (type) {
     case 0:
-        out->value.as_s32 = *(s8 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s8);
         break;
     case 1:
-        out->value.as_s32 = *(u8 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, u8);
         break;
     case 2:
-        out->value.as_s32 = *(s16 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s16);
         break;
     case 3:
-        out->value.as_s32 = *(u16 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, u16);
         break;
     case 4:
     case 5:
     case 6:
-        out->value.as_s32 = *(s32 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
 
@@ -176,21 +221,21 @@ void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32
 
     switch (type) {
     case 0:
-        out->value.as_s32 = *(s8 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s8);
         break;
     case 1:
-        out->value.as_s32 = *(u8 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, u8);
         break;
     case 2:
-        out->value.as_s32 = *(s16 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s16);
         break;
     case 3:
-        out->value.as_s32 = *(u16 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, u16);
         break;
     case 4:
     case 5:
     case 6:
-        out->value.as_s32 = *(s32 *)addr;
+        out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
 
@@ -204,16 +249,16 @@ void save_w41_a_write_table_var(ScriptArg *src, u32 packed, s32 offset) {
     switch (type) {
     case 0:
     case 1:
-        *(u8 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, u8) = src->value.as_s32;
         break;
     case 2:
     case 3:
-        *(u16 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, u16) = src->value.as_s32;
         break;
     case 4:
     case 5:
     case 6:
-        *(s32 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, s32) = src->value.as_s32;
         break;
     }
 }
@@ -229,16 +274,16 @@ void save_w41_a_write_global_var(ScriptArg *src, u32 packed, s32 offset) {
     switch (type) {
     case 0:
     case 1:
-        *(u8 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, u8) = src->value.as_s32;
         break;
     case 2:
     case 3:
-        *(u16 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, u16) = src->value.as_s32;
         break;
     case 4:
     case 5:
     case 6:
-        *(s32 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, s32) = src->value.as_s32;
         break;
     }
 }
@@ -254,16 +299,16 @@ void save_w41_a_write_cur_local_var(ScriptArg *src, u32 packed, s32 offset) {
     switch (type) {
     case 0:
     case 1:
-        *(u8 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, u8) = src->value.as_s32;
         break;
     case 2:
     case 3:
-        *(u16 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, u16) = src->value.as_s32;
         break;
     case 4:
     case 5:
     case 6:
-        *(s32 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, s32) = src->value.as_s32;
         break;
     }
 }
@@ -279,16 +324,106 @@ void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s3
     switch (type) {
     case 0:
     case 1:
-        *(u8 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, u8) = src->value.as_s32;
         break;
     case 2:
     case 3:
-        *(u16 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, u16) = src->value.as_s32;
         break;
     case 4:
     case 5:
     case 6:
-        *(s32 *)addr = src->value.as_s32;
+        SCRIPT_VAR(addr, s32) = src->value.as_s32;
         break;
     }
 }
+
+INCLUDE_ASM(func_001BDEE8);
+INCLUDE_ASM(func_001BDFA0);
+
+void save_w32_j_write_target_s32(ScriptArg *target, s32 value) {
+    ScriptArg write_buf;
+    s32 packed = target->type;
+    s32 param = target->value.as_s32;
+    s32 kind = packed & 0xFF;
+    s32 shift = packed >> 8;
+
+    write_buf.value.as_s32 = value;
+    switch (kind) {
+    case 17:
+        save_w41_a_write_table_var(&write_buf, shift, param);
+        break;
+    case 18:
+        save_w41_a_write_cur_local_var(&write_buf, shift, param);
+        break;
+    case 19:
+        save_w41_a_write_global_var(&write_buf, shift, param);
+        break;
+    default:
+        D_001FF993[0] = 1;
+        break;
+    }
+}
+
+void save_w32_j_write_target_f32(ScriptArg *target, f32 value) {
+    ScriptValue conv;
+    ScriptArg write_buf;
+    s32 packed;
+    s32 param;
+    s32 kind;
+    s32 shift;
+
+    conv.as_f32 = value;
+    packed = target->type;
+    param = target->value.as_s32;
+    write_buf.value.as_s32 = conv.as_s32;
+    kind = packed & 0xFF;
+    shift = packed >> 8;
+    switch (kind) {
+    case 17:
+        save_w41_a_write_table_var(&write_buf, shift, param);
+        break;
+    case 18:
+        save_w41_a_write_cur_local_var(&write_buf, shift, param);
+        break;
+    case 19:
+        save_w41_a_write_global_var(&write_buf, shift, param);
+        break;
+    default:
+        D_001FF994[0] = 1;
+        break;
+    }
+}
+
+void script_op_nop(ScriptCmd *cmd) {
+    (void)cmd;
+}
+
+void script_op_wait(ScriptCmd *cmd) {
+    cmd->args[0].value.as_s32 -= 1;
+    if (cmd->args[0].value.as_s32 <= 0) {
+        cmd->opcode = 0;
+    }
+}
+
+void script_op_run_async_task(ScriptCmd *cmd) {
+    if (cmd->step == 0) {
+        cmd->step = 1;
+        cmd->state = func_001BCE20(cmd->args[0].value.as_s32, 0);
+        if (cmd->args[1].value.as_s32 == 1) {
+            cmd->opcode = 0;
+        }
+    } else if (script_vm_is_active(cmd->state) == 0) {
+        cmd->opcode = 0;
+    }
+}
+
+void script_op_reset_state(ScriptCmd *cmd) {
+    D_0034B6E0.state = 0;
+    D_0034B6E0.busy = 0;
+    func_0017BC40();
+    cmd->opcode = 0;
+}
+
+INCLUDE_ASM(func_001BE218);
+INCLUDE_ASM(func_001BE250);
