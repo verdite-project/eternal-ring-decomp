@@ -10,7 +10,7 @@ has shown it (AGENTS.md, rule 31).
 
 | code | compiler | flags | assembler |
 | --- | --- | --- | --- |
-| the game (`src/game/`) | ee-gcc 2.9-ee-991111-01 | `-O2 -G 8` | ee-as 2.9 patched to fill delay slots |
+| the game (`src/game/`) | ee-gcc 2.9-ee-991111-01 | `-O2 -G 8 -fno-edge-lcm` (`text_log.c`, `pad.c`, `sound.c`: `-O2 -G 8`) | ee-as 2.9 patched to fill delay slots |
 | `src/sce/libc`, `libm`, `libgcc` | ee-gcc 2.9-ee-991111-01 | `-O2 -G 0 -fno-builtin` | stock ee-as 2.9 |
 | `src/sce/libvu0`, `src/sce/libkernl/sifrpc_ops.c` | ee-gcc 2.9-ee-991111-01 | `-O2 -G 0` | SCE ee-as 2.10 (from ee-gcc 2.96) |
 | the rest of `src/sce/` (Sony SDK 1.6.x) | ee-gcc 2.9-ee-990721 | `-O2 -G 0` | ee-as 2.9 patched to fill delay slots |
@@ -24,6 +24,23 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `mtc1; cvt.s.w; <branch or jump>; nop`, so the game is assembled with a copy of
   ee-as 2.9 whose last fill test always passes (a one-byte patch, made per checkout in
   `build/ee-as-2.9-fill`), and the ROM matches with it.
+- **The game's gcse is the classic partial-redundancy pass: `-fno-edge-lcm`.** This cc1 has
+  Cygnus options of its own (`-fedge-lcm`, on by default; `-fedge-lm`, `-fedge-sm`,
+  `-flive-range`, `-fsched-interblock`, `-fsched-spec`, `-foptimize-comparisons`; 990721's cc1
+  has no `-fedge-lcm`). Retail game code keeps loads and address arithmetic that the default
+  edge-based LCM removes: `Shockwave_Spawn` (`shockwave_spawn.c`) keeps its free-slot loop
+  exit, `func_00150350` (`beam_step.c`) reloads the step timer for the call after the `if`;
+  with the default they differ in 44 and 18 instructions. Compiling every matched game function with
+  `-fno-edge-lcm` changes only the last three game units before the SDK (`text_log.c`, `pad.c`,
+  `sound.c`: 44 of their 76 functions change, `Pad_Update`, `SoundDriver_AddReverb`, ...), which
+  keep the default (`config/game_cflags.txt`), and one function whose old spelling only matched
+  with edge-based LCM (`gfx_enable_stage_model_groups`, `gfx_ops.c`, now plain `for` loops that
+  match either way). gcse itself is on (`-fno-gcse` changes 52 units), strict aliasing is on
+  (`-fno-strict-aliasing` changes 92), and so are cse-follow-jumps, rerun-cse-after-loop,
+  expensive-optimizations and force-mem (each changes 87 to 170 units). Every function earlier
+  matched with a per-unit `-fno-gcse` (`beam_step.c`, `shockwave_spawn.c` and seven more on
+  other branches) gives the same code with `-fno-edge-lcm`, and with that default none of them
+  needs a line of its own.
 - **Include resolution.** `compile_c.sh` passes `-I include`, then every `src/sce/<lib>` in
   alphabetical order, then `src/game`. A quoted include not found next to the including file
   is searched in that order. Before `include/sdk/` existed, a game file's `#include "eeregs.h"`

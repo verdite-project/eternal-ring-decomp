@@ -9,10 +9,17 @@
 #   src/sce/libc|libm|libgcc   ee-gcc 2.9-991111-01: -O2 -G 0 -fno-builtin, ee-as 2.9
 #   src/sce/libvu0, sifrpc_ops ee-gcc 2.9-991111-01: -O2 -G 0, SCE ee-as 2.10
 #   src/sce/*                  ee-gcc 2.9-990721:    -O2 -G 0, ee-as 2.9 (filling)
-#   everything else (the game) ee-gcc 2.9-991111-01: -O2 -G 8, ee-as 2.9 (filling)
+#   everything else (the game) ee-gcc 2.9-991111-01: -O2 -G 8 -fno-edge-lcm,
+#                              ee-as 2.9 (filling)
 # A game unit listed in config/game_cflags.txt gets the flags given there
-# instead of -G 8; GAME_CFLAGS (environment) overrides both. Every assembler
-# step also searches asm/, where INCLUDE_ASM finds asm/funcs/<name>.s.
+# instead of the game default; GAME_CFLAGS (environment) overrides both. Every
+# assembler step also searches asm/, where INCLUDE_ASM finds asm/funcs/<name>.s.
+# -fno-edge-lcm: the game's gcse is the classic partial-redundancy pass, not
+# 991111's default edge-based LCM. Retail keeps loads and address arithmetic
+# that edge-based LCM removes (func_001313A8 reloads ctrl->parent after the
+# loop test, Shockwave_Spawn keeps its free-slot loop exit), and every matched
+# game function outside the last three units (text_log, pad, sound: the
+# compiler default, see config/game_cflags.txt) is unchanged by the option.
 # The game is -O2 like the SDK: loops with calls (func_00102558, func_00123158,
 # func_0019CCB0) match only at -O2. -g changes no game bytes, under either
 # assembler below (its line labels only keep ee-as from filling a delay slot
@@ -83,7 +90,7 @@ case "${SRC}" in
         # config/game_cflags.txt: `<path> <flags...>` replaces the game flags for one unit
         UNIT_FLAGS="$(awk -v p="${SRC}" '{sub(/#.*/, "")} $1 == p {$1 = ""; print; exit}' \
                       "${ROOT}/config/game_cflags.txt" 2>/dev/null || true)"
-        FLAGS="${GAME_CFLAGS:-${UNIT_FLAGS:--G 8}}"; GNUM=8; game_as; AS="${AS_GAME}" ;;
+        FLAGS="${GAME_CFLAGS:-${UNIT_FLAGS:--G 8 -fno-edge-lcm}}"; GNUM=8; game_as; AS="${AS_GAME}" ;;
 esac
 
 INCS="-I${ROOT}/include"

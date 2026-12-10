@@ -38,7 +38,8 @@ Each step runs only when its inputs changed (`build.sh` decides).
   PROVIDEs the retail address of every symbol `asm/funcs/` references.
 
 Per-unit compiler flags: `config/game_cflags.txt`, one line `<path> <flags>`
-with a comment saying why; the flags replace the game default `-G 8`.
+with a comment saying why; the flags replace the game default
+`-G 8 -fno-edge-lcm` (docs/MATCHING.md says why).
 
 ## INCLUDE_ASM
 

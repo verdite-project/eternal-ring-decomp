@@ -2,7 +2,7 @@
 
 A byte-for-byte matching decompilation of **Eternal Ring** (FromSoftware, 2000) for the PlayStation 2 (`SLUS_200.15`, USA NTSC-U v1.00). The goal is clean, human-readable GNU C99 source in `src/` that compiles and links with the period Emotion Engine toolchain back to the exact SHA-1-verified bytes of the retail executable (`build/er.ok`).
 
-Compilers: the game is built with `ee-gcc 2.9-ee-991111-01` (`-O2 -G 8`); most Sony SDK units with `ee-gcc 2.9-ee-990721`; libc/libm/libgcc, libvu0 and `sifrpc_ops` with `ee-gcc 2.9-ee-991111-01` (`-G 0`). `ee-gcc 2.96` is used only for its SCE `ee-as 2.10` (libvu0, `sifrpc_ops`); see `tools/compile_c.sh`; the link is GNU `ld 2.10` built from source (`tools/setup.sh`).
+Compilers: the game is built with `ee-gcc 2.9-ee-991111-01` (`-O2 -G 8 -fno-edge-lcm`; three units without `-fno-edge-lcm`); most Sony SDK units with `ee-gcc 2.9-ee-990721`; libc/libm/libgcc, libvu0 and `sifrpc_ops` with `ee-gcc 2.9-ee-991111-01` (`-G 0`). `ee-gcc 2.96` is used only for its SCE `ee-as 2.10` (libvu0, `sifrpc_ops`); see `tools/compile_c.sh`; the link is GNU `ld 2.10` built from source (`tools/setup.sh`).
 
 **Status (measured 2026-12-10, `ninja progress` on a clean build):** `1,090` matched & linked units (`392,812 / 977,084` code bytes, `40.20%`): `778` `src/game/` C units (`1,915 / 2,830` functions, `274,296 / 838,368` bytes, `32.72%`) plus `312` `src/sce/` SDK/CRT units (`740 / 779` functions, `118,516 / 138,716` bytes, `85.44%`).
 
