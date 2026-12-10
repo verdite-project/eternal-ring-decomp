@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 109 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 111 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -228,6 +228,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015DB38` | `func_0015DB38` - -> `Particle_UpdateSpiralRise` 2 | Update callback of particle kind 42 (init mapobj_act_b_spiral_rise_init_b): turns around a centre or the camera at a radius that grows, rises, fades the colour over the timer and steps the scale (in thousandths) before or after scale_delay |
 | 2026-12-10 | `0015D480` | `func_0015D480` - -> `Particle_UpdateDriftFade` 2 | Update callback of particle kind 39 (init mapobj_act_b_drift_fade_init): fades the colour over the timer, raises alpha by 4 up to the start alpha the init kept, slows the velocity by 0.99, pushes it by D_0034C310 and a rise of 0.016, moves and grows |
 | 2026-12-10 | `00160348` | `func_00160348` - -> `Particle_UpdateBeamDrift` 1 | Update callback of particle kind 49 (init effect_emit_c_beam_init): the same body as Particle_UpdateDriftFade in a unit of its own |
+| 2026-12-10 | `0015CE60` | `func_0015CE60` - -> `Particle_StepColorFade` 2 | Called by the kind 33 update: adds colour_step clamped at 255 while timer > fade_start; at fade_start sets colour_step = colour / fade_start (and clears flags bit 0x10 unless the model render flag bit 0 is set); afterwards subtracts it clamped at 0 |
+| 2026-12-10 | `0015D038` | `func_0015D038` - -> `Particle_UpdateArc` 2 | Update callback of particle kind 34 (init Particle_InitArc): adds gravity 0.294 to the velocity, moves by it and runs the colour fade of Particle_StepColorFade inline |
 
 ## Functions
 
@@ -1378,7 +1380,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015C740` | enemy_act_a_init_bounce_fade | 0 | inherited from the handover, not reviewed |
 | `0015CB00` | Particle_InitBounce | 2 | kind 33 init: clears the bounce count, launch velocity from speed, pitch and yaw, optional quarter turn |
 | `0015CDB8` | enemy_act_a_orient_from_vel | 0 | inherited from the handover, not reviewed |
+| `0015CE60` | Particle_StepColorFade | 2 | Called by the kind 33 update: adds colour_step clamped at 255 while timer > fade_start; at fade_start sets colour_step = colour / fade_start (and clears flags bit 0x10 unless the model render flag bit 0 is set); afterwards subtracts it clamped at 0 |
 | `0015CFA8` | Particle_InitArc | 2 | kind 34 init: velocity from speed and the sines and cosines of rot[0] and rot[1], timer |
+| `0015D038` | Particle_UpdateArc | 2 | Update callback of particle kind 34 (init Particle_InitArc): adds gravity 0.294 to the velocity, moves by it and runs the colour fade of Particle_StepColorFade inline |
 | `0015D210` | item_w44_g_enable_effect_timer | 0 | inherited from the handover, not reviewed |
 | `0015D240` | item_w44_g_reset_effect_timer | 0 | inherited from the handover, not reviewed |
 | `0015D250` | item_w44_g_disable_effect_timer | 0 | inherited from the handover, not reviewed |
