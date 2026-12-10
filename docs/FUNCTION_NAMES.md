@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 240 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 241 |
 | 1 | subsystem clear, exact role guessed | 40 |
 | 0 | best guess | 1815 |
 
@@ -417,6 +417,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A1490` | `func_001A1490` - -> `Spell_EmitFloorSpray` 2 | spawns 12 particles (kind 0x59) 50 units behind spell->pos along a randomly jittered heading, with the floor height below the spell |
 | 2026-12-10 | `001A0E68` | `func_001A0E68` - -> `Spell_EmitStarBurst` 1 | spawns 8 particles (kind 0x25) fanned round the roll axis at 45-degree steps, then one flash particle (kind 0x9E); TargetBoltSpell_Fly runs it on a hit |
 | 2026-12-10 | `001A1B90` | `func_001A1B90` - -> `Spell_EmitGroundRing` 2 | spawns 16 particles (kind 0xC) whose yaw steps round the circle, at the floor height of the given point; SkySpell_Fall runs it at its ground point |
+| 2026-12-10 | `001A21B8` | `func_001A21B8` - -> `Spell_EmitGroundSpray` 2 | spawns 32 particles (kind 0x57) 16 units off the given point at random headings and upward pitches; SkySpell_Fall runs it at its ground point |
 
 ## Functions
 
@@ -2152,6 +2153,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A1B90` | Spell_EmitGroundRing | 2 | spawns 16 particles (kind 0xC) whose yaw steps round the circle, at the floor height of the given point; SkySpell_Fall runs it at its ground point |
 | `001A1E10` | ring_cast_d_spawn_ripple_rings | 0 | inherited from the handover, not reviewed |
 | `001A2000` | ring_cast_d_spawn_shockwave_rings | 0 | inherited from the handover, not reviewed |
+| `001A21B8` | Spell_EmitGroundSpray | 2 | spawns 32 particles (kind 0x57) 16 units off the given point at random headings and upward pitches; SkySpell_Fall runs it at its ground point |
 | `001A2438` | ring_cast_d_init_target_ground_pos | 0 | inherited from the handover, not reviewed |
 | `001A24A8` | ring_cast_d_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
 | `001A26E8` | player_w40_d_emit_beam_hit | 0 | inherited from the handover, not reviewed |

@@ -39,6 +39,7 @@ extern const Vec4 D_00355F00;
 extern const Vec4 D_00355F80;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 effect_scale_one_vec4;
+extern const Vec4 player_spell_scale_vec4;
 extern f32 effect_last_spawn_pos[];
 /* [0] is the step most travelling spells run each frame before their own (move, hit checks);
    the steps return how the move ended */

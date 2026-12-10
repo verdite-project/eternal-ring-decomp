@@ -7,7 +7,6 @@
 #include "actor.h"
 
 extern const Vec4 effect_color_128_vec4;
-extern const Vec4 player_spell_scale_vec4;
 
 extern s32 ring_cast_b_sync_target_pos(Spell *spell);
 #endif

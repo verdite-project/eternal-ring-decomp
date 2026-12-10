@@ -39,7 +39,7 @@ void SkySpell_Fall(Spell *spell) {
         Spell_EmitGroundRing(ground);
         ring_cast_d_spawn_ripple_rings(ground);
         ring_cast_d_spawn_shockwave_rings(ground);
-        func_001A21B8(ground);
+        Spell_EmitGroundSpray(ground);
         sound_ops_a_play_se_3d(0x20D, 0x3C0080, spell->pos, 5120.0f);
         spell->timer = 90;
         SPELL_WORK(spell, SpellWorkSky)->struck_target = spell->target;

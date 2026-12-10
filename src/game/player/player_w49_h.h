@@ -8,7 +8,6 @@
 #include "actor.h"
 
 extern const Vec4 effect_color_128_vec4;
-extern const Vec4 player_spell_scale_vec4;
 
 // match: retail callers pass dist in $f12 even though callee ignores it
 extern s32 ring_cast_c_snap_target_to_ground(Spell *spell, f32 dist);
