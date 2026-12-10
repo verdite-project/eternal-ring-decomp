@@ -174,6 +174,8 @@ typedef void (*ActorStepFn)();
 /* A controller's per-frame callback (ActorCtrl.on_update, unk_F8): called with the controller and
    its model instance; most take the controller only. */
 typedef void (*ActorEventFn)(ActorCtrl *ctrl, ModelInstance *actor);
+/* A controller callback that takes only the controller (on_in_range, unk_E0). */
+typedef void (*ActorCallbackFn)(ActorCtrl *ctrl);
 
 typedef struct ActorWorkCombat {
     u8 pad_00[0xF];
@@ -619,6 +621,8 @@ extern ActorCtrl active_actor_slots[0x40];
 extern ActorCtrl player_actor_slot;
 /* The entity model pool, set up by System_Init. */
 extern ModelInstance entity_model_slots[0x100];
+/* The stage environment models (StageControl.slot_count of them). */
+extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 /* The stage's item models (StageControl.item_count of them): hidden once taken, and the
    templates item drops are copied from. */

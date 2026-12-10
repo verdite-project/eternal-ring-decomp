@@ -6,6 +6,7 @@
 #include "game/collision.h"
 #include "game/entity.h"
 #include "game/script.h"
+#include "game/libdev.h"
 #include "game/ui.h"
 #include "actor.h"
 #include "game/effect.h"
@@ -18,7 +19,7 @@ void core_w32_d_reset_stage_and_spells(void) {
     CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))(D_01ADE2E0, 0x20);
     entity_w49_c_init_controllers(
             stage_control->active_slots, active_actor_slots, stage_actor_model_slots);
-    func_001BAE58();
+    Actor_UpdateRangeCallbacks();
     func_00119DF0();
     stage_init_table[current_stage_id]();
     func_001BCE20(0x7FFF, 0);

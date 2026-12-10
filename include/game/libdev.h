@@ -41,5 +41,9 @@ void func_001BB2C8(void);
 void func_001BB750(void);
 void func_001BBF40(s32 exp_gain, s32 play_se);
 s32 actor_update_range_flag(ActorCtrl *slot);
+void Ui_DrawGreyPulse(s32 enabled);
+void Actor_ApplyHitDamage(ActorCtrl *ctrl);
+s32 Actor_UpdateCulling(ActorCtrl *slot);
+void Actor_UpdateRangeCallbacks(void);
 void player_award_enemy_exp(ActorData *data);
 #endif

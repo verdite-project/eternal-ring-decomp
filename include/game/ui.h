@@ -44,6 +44,8 @@ typedef struct {
 extern ListMenu effect_config_menus[];
 extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
+/* a frame counter the fullscreen pulse overlay takes its alpha from */
+extern s16 D_001FFB06[];
 
 void ui_menu_effect_noop_a(void);
 void ui_menu_effect_noop_b(void);
@@ -99,7 +101,6 @@ void ui_w35_e_noop_l(void);
 void ui_w35_e_noop_m(void);
 void ui_w35_e_noop_n(void);
 void Ui_InitImageTable(UiImageBlock *block);
-void func_001BAE58(void);
 void func_00166CD0(void);
 void func_00169FC8(s32 x, s32 y);
 void func_0016A808(s32 x, s32 y, s32 height, s32 active);

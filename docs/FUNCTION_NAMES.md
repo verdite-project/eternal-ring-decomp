@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 101 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 300 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 102 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 303 |
 | 1 | subsystem clear, exact role guessed | 109 |
 | 0 | best guess | 1815 |
 
@@ -548,6 +548,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001B9338` | `func_001B9338` - -> `Spell_BlendCycleColor` 3 | Writes into color the blend of two neighbouring entries of spell_color_cycle chosen by the spell timer (20 frames per step, 60 per cycle) |
 | 2026-12-10 | `001B9458` | `func_001B9458` - -> `Spell_EmitSpark` 2 | Spawns one particle (kind 1) with fixed warm colours at a random point 32-128 units around the spell, life 15-19; spark spells call it each frame |
 | 2026-12-10 | `001B96C0` | `func_001B96C0` - -> `Spell_EmitPaletteSpark` 2 | Same spawn as Spell_EmitSpark but coloured from spell palette entry 0xA via menu_spell_get_palette_color |
+| 2026-12-10 | `001BAB58` | `func_001BAB58` - -> `Ui_DrawGreyPulse` 2 | When enabled, draws a fullscreen grey (0xA0) quad whose alpha pulses with the D_001FFB06 counter, like its neighbours ui_w28_j_draw_pulse_yellow/magenta |
+| 2026-12-10 | `001BABE8` | `func_001BABE8` - -> `Actor_ApplyHitDamage` 3 | Subtracts the pending hit_damage from health, clamped so health does not go below zero |
+| 2026-12-10 | `001BAC18` | `func_001BAC18` - -> `Actor_UpdateCulling` 2 | Hides an actor beyond its range_sq from the camera (flags 0x43, out-of-range callback once) and otherwise follows its stage model visibility, calling on_in_range when it comes back |
+| 2026-12-10 | `001BAE58` | `func_001BAE58` - -> `Actor_UpdateRangeCallbacks` 2 | For every active actor slot, updates its range flag (actor_update_range_flag) and calls its out-of-range (unk_E0) or in-range callback; called from the stage reset |
 
 ## Functions
 
@@ -2553,9 +2557,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B9F20` | ui_w36_j_spell_align_to_target | 0 | inherited from the handover, not reviewed |
 | `001BAAA8` | ui_w28_j_draw_pulse_yellow | 0 | inherited from the handover, not reviewed |
 | `001BAB00` | ui_w28_j_draw_pulse_magenta | 0 | inherited from the handover, not reviewed |
+| `001BAB58` | Ui_DrawGreyPulse | 2 | When enabled, draws a fullscreen grey (0xA0) quad whose alpha pulses with the D_001FFB06 counter, like its neighbours ui_w28_j_draw_pulse_yellow/magenta |
+| `001BABE8` | Actor_ApplyHitDamage | 3 | Subtracts the pending hit_damage from health, clamped so health does not go below zero |
+| `001BAC18` | Actor_UpdateCulling | 2 | Hides an actor beyond its range_sq from the camera (flags 0x43, out-of-range callback once) and otherwise follows its stage model visibility, calling on_in_range when it comes back |
 | `001BAD68` | ui_w29_g_sync_actor_model_flag | 0 | inherited from the handover, not reviewed |
 | `001BADC8` | libdev_noop | 0 | inherited from the handover, not reviewed |
 | `001BADD0` | ui_w29_g_reset_actor_and_update_range | 0 | inherited from the handover, not reviewed |
+| `001BAE58` | Actor_UpdateRangeCallbacks | 2 | For every active actor slot, updates its range flag (actor_update_range_flag) and calls its out-of-range (unk_E0) or in-range callback; called from the stage reset |
 | `001BAEE0` | actor_update_range_flag | 0 | inherited from the handover, not reviewed |
 | `001BBD40` | craft_clear_preview | 0 | inherited from the handover, not reviewed |
 | `001BBEB8` | player_award_enemy_exp | 0 | inherited from the handover, not reviewed |
