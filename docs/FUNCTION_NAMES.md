@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 279 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 280 |
 | 1 | subsystem clear, exact role guessed | 88 |
 | 0 | best guess | 1815 |
 
@@ -504,6 +504,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001AF870` | `func_001AF870` - -> `Spell_EmitChargeFlashes` 1 | Called by ring_w33_a_beam_charge_update with a point before an actor: at timer 0x46, 0x41 and 0x2D spawns the flash and ring particles (0x19, 0x17, 0x21) of the charge |
 | 2026-12-10 | `001B0398` | `func_001B0398` - -> `WindBladeSpell_Update` 1 | Update between ui_panel_c_init_wind_blade and ui_panel_c_step_wind_blade (one retail unit): steps the blade with ui_panel_c_step_wind_blade, runs func_0017C738, grows the SpellWorkDrift scale by 0.1 and spawns a spinning particle (kind 4) |
 | 2026-12-10 | `00193300` | `func_00193300` - -> `OrbSpell_EmitBeam` 2 | Same body as WaveSpell_EmitBeam: a beam particle (kinds 0xB/0x2B) from one point toward another when they are 50 or more apart; the orb spell ring (OrbSpell_SpawnRing) calls it. |
+| 2026-12-10 | `0018E290` | `func_0018E290` - -> `TrapSpell_AwaitTrigger` 2 | Trap spell state 1: glows until an actor touches it (func_0017C738 hit 1/0x100/0x200), then state 2 and marks the target; ends on a ground hit. |
 
 ## Functions
 
@@ -2072,6 +2073,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018E180` | effect_emit_b_ring_init | 0 | inherited from the handover, not reviewed |
 | `0018E1C8` | effect_emit_b_ring_update | 0 | inherited from the handover, not reviewed |
 | `0018E200` | TrapSpell_Charge | 1 | State 0 of spell kind 0x34 (D_0034C1C0): spawns the cast effect 0xE at timer 10, then plays SE 0x1F4 and enters state 1, which waits up to 0x4B0 frames for a hit or the ground. |
+| `0018E290` | TrapSpell_AwaitTrigger | 2 | Trap spell state 1: glows until an actor touches it (func_0017C738 hit 1/0x100/0x200), then state 2 and marks the target; ends on a ground hit. |
 | `0018EDF0` | effect_emit_b_trail_init | 0 | inherited from the handover, not reviewed |
 | `0018EE38` | effect_emit_b_trail_update | 0 | inherited from the handover, not reviewed |
 | `0018EE70` | GroundTrailSpell_Charge | 2 | State 0 of spell kind 0x35 (D_0034C1D0): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x218 and enters state 1, which runs the ground move step. |

@@ -482,11 +482,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **A chained float zero stays in an FPU register.** `rot[0] = rot[1] = 0.0f;` stores
   `swc1 $fN` of an `mtc1 $0` register; separate statements store `sw $0`.
 - **A value read back from a member just stored gives retail's store-then-reload.** In the trap
-  spell's armed state (`func_0018E290` in `trap_spell.c`, still asm at 4 off), at timer 0x4B0 retail
+  spell's armed state (`TrapSpell_AwaitTrigger` in `trap_spell.c`), at timer 0x4B0 retail
   stores 0 to `effect_particle_extra.unk_08` and then loads it with `lwc1` into the alpha
   register used for the palette call and the angle stores. `alpha = extra.unk_08 = 0.0f;`
   gives `mtc1 $0` (155 of 327 differ); `extra.unk_08 = 0.0f; alpha = extra.unk_08;` gives the
-  reload (39, then 4 after a store-order search).
+  reload (39, then 4 after a store-order search; the last 4 closed by writing the control byte as a bit-field, see below).
 - **`rand() % 32` feeding two parameters is one local with the larger offset folded in.** The
   six sparks of the trap's sprung state (`func_0018E7B0`) and the ground rush burst
   (`func_00190D78`) write life `r + 0x30` and fade `r + 0x2C`; retail's register order comes

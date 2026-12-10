@@ -2240,6 +2240,7 @@ effect_w35_a_spell_init = 0x0018D9C8; // type:func
 effect_emit_b_ring_init = 0x0018E180; // type:func
 effect_emit_b_ring_update = 0x0018E1C8; // type:func
 TrapSpell_Charge = 0x0018E200; // type:func
+TrapSpell_AwaitTrigger = 0x0018E290; // type:func
 effect_emit_b_trail_init = 0x0018EDF0; // type:func
 effect_emit_b_trail_update = 0x0018EE38; // type:func
 GroundTrailSpell_Charge = 0x0018EE70; // type:func
