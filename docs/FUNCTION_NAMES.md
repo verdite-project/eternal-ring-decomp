@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 117 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 315 |
-| 1 | subsystem clear, exact role guessed | 110 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 316 |
+| 1 | subsystem clear, exact role guessed | 111 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -580,6 +580,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C1CA8` | `func_001C1CA8` - -> `McSave_CheckDirectory` 2 | returns 10000 for no card, 20000 for a card of the wrong type, else requests the card directory with McSave_RequestDir and maps the libmc result to the next screen state, storing the file count |
 | 2026-12-10 | `001C1E38` | `func_001C1E38` - -> `McSave_WatchPorts` 2 | called from main and the main loop; alternates between the two card ports, requests card info, records whether a formatted card is present and its free space, bumps op_seq after each port |
 | 2026-12-10 | `001C0BB8` | `func_001C0BB8` - -> `ScriptOp_WalkEntityToPoint` 2 | turns the target entity toward the point in operands 8 and 9 by the operand 5 angle step, moves it forward by the operand 3 speed with operand 2 and 4 ramp-ups, inside the operand 10 radius slides it onto the point (mode 1) or stops (mode 2), ends after the operand 6 frame count |
+| 2026-12-10 | `001BF840` | `func_001BF840` - -> `ScriptOp_AdvanceEntityAnim` 2 | steps the target entity model with func_001132B0 once, then again until tex_ops_c_is_anim_finished when operand 2 is -1, else operand 2 minus one more times, all in one frame |
+| 2026-12-10 | `001BF940` | `func_001BF940` - -> `ScriptOp_ShowItemModel` 1 | points player_render_work.unk_F8 at stage_item_model_slots[operand 0], stores the slot in unk_160, sets unk_161 to 0xFF, pauses the clock and sets the camera anchor flag to 2 |
 
 ## Functions
 
@@ -2654,7 +2656,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BF748` | script_op_apply_camera_anchor | 0 | inherited from the handover, not reviewed |
 | `001BF7C8` | ScriptOp_OpenMenu | 2 | Sets GameWork.menu_request to 1, which main runs as the item and ring menu (func_0016E638 resets the menu pages), and finishes when the menu clears it. |
 | `001BF808` | script_op_set_actor_motion | 0 | inherited from the handover, not reviewed |
+| `001BF840` | ScriptOp_AdvanceEntityAnim | 2 | steps the target entity model with func_001132B0 once, then again until tex_ops_c_is_anim_finished when operand 2 is -1, else operand 2 minus one more times, all in one frame |
 | `001BF8E0` | ScriptOp_SetLookAtTarget | 1 | Sets the target position and two speeds of the player_render_work look-at block from its operands and marks it started. |
+| `001BF940` | ScriptOp_ShowItemModel | 1 | points player_render_work.unk_F8 at stage_item_model_slots[operand 0], stores the slot in unk_160, sets unk_161 to 0xFF, pauses the clock and sets the camera anchor flag to 2 |
 | `001BF990` | script_op_trigger_event_12a8c8 | 0 | inherited from the handover, not reviewed |
 | `001BF9C0` | script_op_trigger_event_121720 | 0 | inherited from the handover, not reviewed |
 | `001BF9E8` | script_op_start_dialog | 0 | inherited from the handover, not reviewed |
