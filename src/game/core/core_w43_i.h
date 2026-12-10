@@ -7,9 +7,9 @@
 #include "actor.h"
 #include "game_work.h"
 #include "game/math.h"
+#include "game/core.h"
 
 extern ModelInstance player_actor_data;
-extern GameWork game_work_state;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
 #endif

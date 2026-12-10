@@ -8,11 +8,11 @@
 #include "sdk/libgraph.h"
 #include "actor.h"
 #include "game_work.h"
+#include "game/core.h"
 
 #define STAGE_SPR_BASE 0x70000000
 
 extern f32 sin_cos_table[];
-extern GameWork game_work_state;
 extern s8 D_003541F0[];
 extern u32 game_frame_counter;
 extern s8 D_0035B950[];

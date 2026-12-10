@@ -5,6 +5,7 @@
 #include "common.h"
 #include "actor.h"
 #include "game_work.h"
+#include "game/core.h"
 
 typedef union {
     u32 raw;
@@ -27,7 +28,6 @@ typedef struct {
     f32 alpha;
 } MenuColorEntry;
 
-extern GameWork game_work_state;
 extern f32 sin_cos_table[];
 extern u8 spell_damage_attacker_buf[];
 extern u8 D_00202A50[];

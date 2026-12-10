@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "game_work.h"
+#include "game/core.h"
 
 typedef union {
     s32 as_s32;
@@ -30,7 +31,6 @@ typedef struct {
     u8 pad_25[0x1B]; /* 0x25 */
 } SaveW32ICameraAnchor;
 
-extern GameWork game_work_state;
 extern u8 D_001FFAA3[];
 extern SaveW32ICameraAnchor save_camera_anchor;
 

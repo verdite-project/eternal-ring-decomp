@@ -1,7 +1,7 @@
 #include "common.h"
 #include "include_asm.h"
-#include "core/game.h"
 #include "game/sound.h"
+#include "game/core.h"
 
 void Sound_ApplyBgmVolume(void) {
     s32 fade;

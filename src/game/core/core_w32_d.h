@@ -5,6 +5,7 @@
 #include "common.h"
 #include "actor.h"
 #include "game_work.h"
+#include "game/core.h"
 
 typedef struct {
     u8 spell_table_idx; /* 0x00 */
@@ -12,16 +13,10 @@ typedef struct {
     u8 payload[0xF0]; /* 0x10 */
 } CoreW32DSpellEntry;
 
-typedef struct {
-    u32 pad_00; /* 0x00 */
-    u8 *primary_base; /* 0x04 */
-} CoreW32DMemoryArena;
-
 typedef void (*CoreW32DStageInitFunc)(void);
 
 extern CoreW32DStageInitFunc stage_init_table[];
 extern s32 current_stage_id;
-extern CoreW32DMemoryArena *memory_arena;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_actor_model_slots;
 extern u8 *spell_entry_table;

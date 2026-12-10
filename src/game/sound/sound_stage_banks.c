@@ -1,11 +1,10 @@
 #include "common.h"
 #include "include_asm.h"
-#include "core/game.h"
-#include "core/memory.h"
 #include "game/item.h"
 #include "game/sound.h"
 #include "sdk/eekernel.h"
 #include "sdk/libgraph.h"
+#include "game/core.h"
 
 void Sound_LoadStageSeVoice(void) {
     StageHeader *header = memory_arena->stage_header;

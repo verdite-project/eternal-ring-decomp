@@ -4,14 +4,9 @@
 
 #include "common.h"
 #include "sdk/libgraph.h"
+#include "game/core.h"
 
 #define TEX_OPS_A_GIF_MODE ((volatile s32 *)0x10003010)
-
-typedef struct {
-    u32 pad_00[8]; /* 0x00 */
-    u8 *vram_buf_a; /* 0x20 */
-    u8 *vram_buf_b; /* 0x24 */
-} TexOpsAMemoryArena;
 
 typedef struct {
     u8 pad_00[0x101]; /* 0x000 */
@@ -37,7 +32,6 @@ extern u8 D_002748C0[];
 extern u8 D_002C48C0[];
 extern const s8 D_003541B0[];
 extern const s8 D_003541C8[];
-extern TexOpsAMemoryArena *memory_arena;
 extern s32 D_0035B8E4;
 extern sceGsLoadImage tex_gs_load_image;
 

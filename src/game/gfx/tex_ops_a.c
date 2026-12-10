@@ -27,13 +27,13 @@ void tex_ops_a_load_vram_pair(s32 use_alt) {
 
     sceGsSetDefLoadImage(&load_img, 0x1A40, 8, 0, 0, 0, 0x200, 0x80);
     FlushCache(0);
-    sceGsExecLoadImage(&load_img, memory_arena->vram_buf_a);
+    sceGsExecLoadImage(&load_img, memory_arena->mid_base);
     while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
     }
 
     sceGsSetDefLoadImage(&load_img, 0x1E40, 8, 0, 0, 0, 0x200, 0x80);
     FlushCache(0);
-    sceGsExecLoadImage(&load_img, memory_arena->vram_buf_a + 0x40000);
+    sceGsExecLoadImage(&load_img, memory_arena->mid_base + 0x40000);
     while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
     }
 }
@@ -59,13 +59,13 @@ void tex_ops_a_store_vram_pair(s32 use_alt) {
 
     sceGsSetDefStoreImage(&store_img, 0x1A40, 8, 0, 0, 0, 0x200, 0x80);
     FlushCache(0);
-    sceGsExecStoreImage(&store_img, memory_arena->vram_buf_a);
+    sceGsExecStoreImage(&store_img, memory_arena->mid_base);
     while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
     }
 
     sceGsSetDefStoreImage(&store_img, 0x1E40, 8, 0, 0, 0, 0x200, 0x80);
     FlushCache(0);
-    sceGsExecStoreImage(&store_img, memory_arena->vram_buf_a + 0x40000);
+    sceGsExecStoreImage(&store_img, memory_arena->mid_base + 0x40000);
     while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
     }
 }
@@ -75,11 +75,11 @@ void tex_ops_a_load_vram_half(s32 slot) {
     if (slot == 0) {
         sceGsSetDefLoadImage(&tex_gs_load_image, 0x1A40, 8, 0, 0, 0, 0x200, 0x80);
         FlushCache(0);
-        sceGsExecLoadImage(&tex_gs_load_image, memory_arena->vram_buf_a);
+        sceGsExecLoadImage(&tex_gs_load_image, memory_arena->mid_base);
     } else if (slot == 1) {
         sceGsSetDefLoadImage(&tex_gs_load_image, 0x1E40, 8, 0, 0, 0, 0x200, 0x80);
         FlushCache(0);
-        sceGsExecLoadImage(&tex_gs_load_image, memory_arena->vram_buf_a + 0x40000);
+        sceGsExecLoadImage(&tex_gs_load_image, memory_arena->mid_base + 0x40000);
     } else if (slot == 2) {
         sceGsSetDefLoadImage(&tex_gs_load_image, 0x1A40, 8, 0, 0, 0, 0x200, 0x80);
         FlushCache(0);

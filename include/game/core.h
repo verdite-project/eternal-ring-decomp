@@ -4,9 +4,46 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game_work.h"
 
 extern u8 *stage_asset_buf_a;
 extern u32 game_frame_counter;
+
+/* The loaded stage file's header: its sound banks are found through sound_data (0, 1: sound
+   effect voice header and samples; 2, 3: BGM voice; 4-7: sequences) and sound_sizes. */
+typedef struct StageHeader {
+    u8 pad_000[0x124];
+    u8 bgm_mode; /* 1: four sequences (day and night), else one */
+    u8 bgm_kind;
+    u8 pad_126[2];
+    s32 sound_data[8];
+    s32 sound_sizes[8];
+} StageHeader;
+
+typedef struct MemoryArena {
+    StageHeader *stage_header;
+    u8 *primary_base;
+    u8 *tail_base;
+    u8 *primary_cursor;
+    u8 *tail_cursor;
+    u32 pad_14[3];
+    u8 *mid_base;
+    u8 *vram_buf_b;
+} MemoryArena;
+
+/* The in-game clock (6 words, saved whole). */
+typedef struct GameClock {
+    u8 pad_00[3];
+    u8 hour; /* 0 to 23 */
+    u32 unk_04;
+    u32 frames; /* counted up by TimeOfDay_Tick */
+    u32 unk_0C[3];
+} GameClock;
+
+extern MemoryArena memory_arena_work;
+extern MemoryArena *memory_arena;
+extern GameClock game_clock_state;
+extern GameWork game_work_state;
 
 void Boot_InitSubsystems(void);
 void Boot_LoadCommonArchive(u8 *archive_buf);

@@ -4,6 +4,6 @@
 
 #include "common.h"
 #include "game_work.h"
+#include "game/core.h"
 
-extern GameWork game_work_state;
 #endif
