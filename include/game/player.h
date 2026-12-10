@@ -24,7 +24,7 @@ void player_flyer_noop_a(void);
 void player_flyer_noop_b(void);
 void player_w33_d_emit_ring_burst(f32 *pos);
 void player_w50_d_emit_dual_burst(Spell *spell);
-void player_w33_d_noop(void);
+void player_w33_d_noop(f32 *pos);
 s32 player_w33_d_snap_pos_to_floor(f32 *pos);
 void player_behav_copy_parent_bone(ActorCtrl *ctrl, ModelInstance *target);
 void OrbStalker_Alert(ActorCtrl *ctrl);

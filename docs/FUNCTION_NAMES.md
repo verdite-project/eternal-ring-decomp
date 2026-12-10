@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 283 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 284 |
 | 1 | subsystem clear, exact role guessed | 88 |
 | 0 | best guess | 1815 |
 
@@ -508,6 +508,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00190D78` | `func_00190D78` - -> `GroundRushSpell_Burst` 2 | Ground rush spell state 2 (after GroundRushSpell_Run): stops the loop sound, plays SE 0x1FF and spawns its puffs, sparks and flakes. |
 | 2026-12-10 | `0018E7B0` | `func_0018E7B0` - -> `TrapSpell_Spring` 2 | Trap spell state 2, set by TrapSpell_AwaitTrigger when an actor touches the trap: its sparks and burst; at timer 1 stops the loop sound and plays SE 0x1F8. |
 | 2026-12-10 | `0018F298` | `func_0018F298` - -> `LatchSpell_Fly` 2 | Latch spell state 1 (between LatchSpell_Charge and LatchSpell_Cling): runs the move step, bobs the spell and draws two turning sprites; a hit (func_0017C738) starts state 2 with timer 0x12D, marks the target and plays SE 0x209. |
+| 2026-12-10 | `00193C10` | `func_00193C10` - -> `StormSpell_Strike` 2 | Storm spell state 1 (StormSpell_Charge sets state 1, timer 0x141): every 15 frames a bolt (0x77) at a random point 50-300 from the spell with SE 0x211, burst, splash and a hit test; at timer 1 state 2 (StormSpell_FadeOut). |
 
 ## Functions
 
@@ -2132,6 +2133,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00193AA0` | player_spell_storm_init | 0 | inherited from the handover, not reviewed |
 | `00193B30` | player_spell_storm_update | 0 | inherited from the handover, not reviewed |
 | `00193B68` | StormSpell_Charge | 2 | state 0 of the storm spell (D_0034C218[0], dispatched by player_spell_storm_update): grows the ring wave over 0xB4 frames, starts the looping sound, then switches to state 1 |
+| `00193C10` | StormSpell_Strike | 2 | Storm spell state 1 (StormSpell_Charge sets state 1, timer 0x141): every 15 frames a bolt (0x77) at a random point 50-300 from the spell with SE 0x211, burst, splash and a hit test; at timer 1 state 2 (StormSpell_FadeOut). |
 | `00193F68` | StormSpell_FadeOut | 2 | state 2 of the storm spell (D_0034C218[2]): stops the looping sound at frame 40, shrinks the ring effect and fades the camera flash |
 | `001940F8` | player_spell_fade_color_a | 0 | inherited from the handover, not reviewed |
 | `001941C8` | BarrierSpell_Init | 3 | init of spell kind 0x45: prints "barrier redo!!" when it replaces a running copy, sets the player aura timer to 600 frames |

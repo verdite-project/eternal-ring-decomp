@@ -32,7 +32,10 @@ void player_w33_d_emit_ring_burst(f32 *pos) {
     Particle_Spawn(0x7F, 0xB, pos, work_vec, scale.vec, color.vec);
 }
 
-void player_w33_d_noop(void) {}
+/* An empty hook: the storm spell still passes it the strike position. */
+void player_w33_d_noop(f32 *pos) {
+    (void)pos;
+}
 
 s32 player_w33_d_snap_target_to_floor(Spell *spell) {
     ActorCtrl *target;

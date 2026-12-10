@@ -2296,6 +2296,7 @@ BurstSpell_SpawnSprites = 0x00193828; // type:func
 player_spell_storm_init = 0x00193AA0; // type:func
 player_spell_storm_update = 0x00193B30; // type:func
 StormSpell_Charge = 0x00193B68; // type:func
+StormSpell_Strike = 0x00193C10; // type:func
 StormSpell_FadeOut = 0x00193F68; // type:func
 player_spell_fade_color_a = 0x001940F8; // type:func
 BarrierSpell_Init = 0x001941C8; // type:func
