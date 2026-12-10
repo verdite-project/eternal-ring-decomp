@@ -488,8 +488,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   gives `mtc1 $0` (155 of 327 differ); `extra.unk_08 = 0.0f; alpha = extra.unk_08;` gives the
   reload (39, then 4 after a store-order search; the last 4 closed by writing the control byte as a bit-field, see below).
 - **`rand() % 32` feeding two parameters is one local with the larger offset folded in.** The
-  six sparks of the trap's sprung state (`func_0018E7B0`) and the ground rush burst
-  (`func_00190D78`) write life `r + 0x30` and fade `r + 0x2C`; retail's register order comes
+  six sparks of the trap's sprung state (`TrapSpell_Spring`) and the ground rush burst
+  (`GroundRushSpell_Burst`) write life `r + 0x30` and fade `r + 0x2C`; retail's register order comes
   from `r = rand() % 32 + 0x30; life = r; fade = r - 4;` (20 -> 12 and 22 -> 6 of the
   remaining differences), not from `r = rand() % 32` with two additions.
 - **A discarded `rand()` call is a statement of its own.** `GroundRushSpell_Run`

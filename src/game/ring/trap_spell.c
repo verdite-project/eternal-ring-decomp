@@ -11,6 +11,7 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "sdk/math.h"
+#include "game/core.h"
 
 void TrapSpell_Charge(Spell *spell) {
     if (spell->timer == 0xA) {
@@ -126,4 +127,86 @@ void TrapSpell_AwaitTrigger(Spell *spell) {
         Particle_Spawn(2, 0x14, pos, rot, &scale, &color);
     }
 }
-INCLUDE_ASM(func_0018E7B0);
+void TrapSpell_Spring(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 size;
+    s32 i;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    if (spell->timer == 0x60) {
+        spell->se_slot = sound_ops_a_play_se_3d_loop(0x1F6, 0x300040, spell->pos, 2560.0f);
+    }
+
+    if (!(game_frame_counter & 1)) {
+        effect_particle_params.life = 0x18;
+        effect_particle_params.fade = 0xC;
+        effect_particle_params.ctrl = 0;
+        effect_particle_extra.unk_10 = 0.0f;
+        effect_particle_extra.color[2] = 160.0f;
+        effect_particle_extra.color[1] = 160.0f;
+        effect_particle_extra.color[0] = 160.0f;
+        Vector_Copy(pos, spell->pos);
+        pos[0] = spell->pos[0] + (64.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 128.0f);
+        pos[1] = spell->pos[1] - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 120.0f;
+        pos[2] = spell->pos[2] + (64.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 128.0f);
+        scale.vec[0] = 0.0f;
+        size = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) / 1.5f + 0.1f;
+        color.vec[0] = color.vec[1] = color.vec[2] = 0.0f;
+        scale.vec[2] = size;
+        scale.vec[1] = size;
+        Particle_Spawn(0x21, 0x10, pos, rot, &scale, &color);
+    }
+
+    if (spell->timer == 1) {
+        Sound_StopOrFadeSeSlot(spell->se_slot, 0);
+        sound_ops_a_play_se_3d(0x1F8, 0x3C006C, spell->pos, 2560.0f);
+        for (i = 0; i < 6; i++) {
+            s32 r = rand() % 32 + 0x30;
+
+            effect_particle_params.ctrl = 0;
+            effect_particle_extra.unk_10 = 0.0f;
+            scale.vec[0] = 0.0f;
+            effect_particle_params.life = r;
+            effect_particle_params.fade = r - 4;
+            scale.vec[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 6.0 + 6.0;
+            Vector_Copy(pos, spell->pos);
+            pos[0] -= 96.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 192.0f;
+            pos[1] -= (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 96.0f + 64.0;
+            pos[2] -= 96.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 192.0f;
+            menu_spell_get_palette_color(color.vec, 4, 0.0f);
+            menu_spell_get_palette_color(effect_particle_extra.color, 4,
+                    (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.5f + 0.5f);
+            rot[2] = 0.0f;
+            rot[1] = 0.0f;
+            rot[0] = 0.0f;
+            Particle_Spawn(0xC, 0x10, pos, rot, &scale, &color);
+        }
+    }
+
+    if (spell->timer > 0x60 && (game_frame_counter & 1)) {
+        effect_particle_params.life = 0x3C;
+        effect_particle_params.fade = 0xF;
+        effect_particle_params.unk_08 = spell->timer;
+        effect_particle_params.ctrl = 0;
+        effect_particle_params.unk_0C = spell->pos[1];
+        effect_particle_extra.unk_00 = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 12.0f + 8.0f;
+        effect_particle_extra.unk_10 = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 1.5f + 0.25f;
+        rot[0] = HALF_PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 4.0f);
+        rot[1] = PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+        rot[1] -= (rot[1] > PI) ? TWO_PI : ((rot[1] < -PI) ? -TWO_PI : 0.0f);
+        effect_particle_params.ctrl = 0;
+        scale.vec[2] = scale.vec[1] = scale.vec[0] = 0.0f;
+        color.vec[0] = color.vec[1] = color.vec[2] = 64.0f;
+        effect_particle_extra.color[0] = effect_particle_extra.color[1] = effect_particle_extra.color[2] = 128.0f;
+        PARTICLE_CTRL_BITS(&effect_particle_params)->top = 1;
+        Particle_Spawn(0x27, 0x1B, spell->pos, rot, &scale, &color);
+    }
+}

@@ -123,7 +123,7 @@ void GroundRushSpell_Run(Spell *spell) {
     }
 }
 
-void func_00190D78(Spell *spell) {
+void GroundRushSpell_Burst(Spell *spell) {
     f32 pos[4];
     f32 rot[4];
     Vec4 scale;
