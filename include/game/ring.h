@@ -182,6 +182,8 @@ void FloatOrbSpell_Fly(Spell *spell);
 void SpiralBoltSpell_Launch(Spell *spell);
 void SpiralBoltSpell_Fly(Spell *spell);
 void SpiralBoltSpell_Burst(Spell *spell);
+void HoldBoltSpell_Launch(Spell *spell);
+void HoldBoltSpell_Hold(Spell *spell);
 void GreenOrbSpell_Linger(Spell *spell);
 void ImpactBurst_Update(Spell *spell);
 void ArcBolt_Update(Spell *spell);

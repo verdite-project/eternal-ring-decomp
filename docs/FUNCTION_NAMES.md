@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 118 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 317 |
-| 1 | subsystem clear, exact role guessed | 114 |
+| 1 | subsystem clear, exact role guessed | 116 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -587,6 +587,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017DC30` | `func_0017DC30` - -> `SpiralBoltSpell_Launch` 1 | state 0 of spell 0 (D_0034C0E0): spawns the cast effect 0xE at timer 0xA, then plays the launch sound and starts the flight |
 | 2026-12-10 | `0017DCC0` | `func_0017DCC0` - -> `SpiralBoltSpell_Fly` 1 | state 1 of spell 0: moves, tests hits (sound 0x1F5 and the burst state on a hit) and trails sprites whose roll turns with the frame counter |
 | 2026-12-10 | `0017E1C8` | `func_0017E1C8` - -> `SpiralBoltSpell_Burst` 1 | state 2 of spell 0: at timer 0x1E clears its faction and scatters 24 sparks and 4 puffs |
+| 2026-12-10 | `0017E610` | `func_0017E610` - -> `HoldBoltSpell_Launch` 1 | state 0 of spell 1 (D_0034C0F0): spawns the cast effect 0xE at timer 0xA, then plays the launch sound and starts the flight (BoundSpell_Launch with another timer) |
+| 2026-12-10 | `0017ED40` | `func_0017ED40` - -> `HoldBoltSpell_Hold` 1 | state 2 of spell 1, entered when the flight hits and marks the target: glows at the spell, starts a sound loop and sparks at timer 0x3C, ends it with floor splashes at timer 1 (as BoundSpell_Hold) |
 
 ## Functions
 
@@ -2064,6 +2066,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017E1C8` | SpiralBoltSpell_Burst | 1 | state 2 of spell 0: at timer 0x1E clears its faction and scatters 24 sparks and 4 puffs |
 | `0017E578` | effect_w34_d_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `0017E5C8` | effect_w34_d_spell_b_update | 0 | inherited from the handover, not reviewed |
+| `0017E610` | HoldBoltSpell_Launch | 1 | state 0 of spell 1 (D_0034C0F0): spawns the cast effect 0xE at timer 0xA, then plays the launch sound and starts the flight (BoundSpell_Launch with another timer) |
+| `0017ED40` | HoldBoltSpell_Hold | 1 | state 2 of spell 1, entered when the flight hits and marks the target: glows at the spell, starts a sound loop and sparks at timer 0x3C, ends it with floor splashes at timer 1 (as BoundSpell_Hold) |
 | `0017F3C0` | effect_w34_e_ring_burst_emit | 0 | inherited from the handover, not reviewed |
 | `0017F570` | effect_w34_e_spell_end | 0 | inherited from the handover, not reviewed |
 | `0017FAC8` | effect_w45_a_reset_spell_ground | 0 | inherited from the handover, not reviewed |
