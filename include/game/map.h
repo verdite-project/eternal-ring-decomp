@@ -58,7 +58,6 @@ void map_w44_a_wing_nop(void);
 void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad);
 void GuardianLeaper_SpinJump(ActorCtrl *ctrl, ModelInstance *actor);
 void GuardianLeaper_Update(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00191640(void);
 void func_00150350(ActorCtrl *ctrl);
 void map_beholder_update_eye(ActorCtrl *ctrl, ModelInstance *actor);
 void Lurker_AimSpit(ActorCtrl *ctrl, ModelInstance *actor);

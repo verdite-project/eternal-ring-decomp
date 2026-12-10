@@ -6,6 +6,7 @@
 #include "actor.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "game/ring.h"
 
 void map_zone_a_heal_init_a(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);
@@ -18,5 +19,5 @@ void map_zone_a_heal_init_a(Spell *spell) {
     spell->timer = 0x30;
     spell->active_flag = 0;
     sound_ops_a_play_se_simple(0x203, 0x3C006C);
-    func_00191640();
+    MinorHealSpell_SpawnSprites();
 }

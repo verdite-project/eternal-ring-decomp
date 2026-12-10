@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 249 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 251 |
 | 1 | subsystem clear, exact role guessed | 46 |
 | 0 | best guess | 1815 |
 
@@ -432,6 +432,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A8668` | `func_001A8668` - -> `TargetSnareSpell_SpawnSpark` 1 | Called by TargetSnareSpell_Strike; spawns one particle (kind 0x25) at a random point within 350 of the spell, 768 below it (as VortexSpell_SpawnSpark). |
 | 2026-12-10 | `00191950` | `func_00191950` - -> `HealOrbSpell_Charge` 2 | State 0 of the heal orb spell (D_0034C208 before HealOrbSpell_Sparkle): spawns the cast effect 0xE at timer 10 and enters state 1 with timer 0x8D. |
 | 2026-12-10 | `001919E8` | `func_001919E8` - -> `HealOrbSpell_Fly` 2 | State 1 of the heal orb spell: runs the move state, and on a func_0017C738 hit plays SE 0x200/0x201 and enters the sparkle state 2. |
+| 2026-12-10 | `001914A8` | `func_001914A8` - -> `MinorHealSpell_Update` 2 | Update of spell kind 0x3A (D_0034BD68): camera flash while the timer runs down, adds func_001BBC00(stats, elem_power) * 16 / 10 HP at 0x30 (HealSpell_Update adds * 32 / 10). |
+| 2026-12-10 | `00191640` | `func_00191640` - -> `MinorHealSpell_SpawnSprites` 2 | Called by the kind 0x3A init (map_zone_a_heal_init_a): spawns 16 screen sprites (kind 0x35) at random points, as HealSpell_SpawnSprites does for the larger heal. |
 
 ## Functions
 
@@ -1988,6 +1990,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00190688` | player_w34_b_spell_init | 0 | inherited from the handover, not reviewed |
 | `001906D8` | player_w34_b_spell_update | 0 | inherited from the handover, not reviewed |
 | `00191440` | map_zone_a_heal_init_a | 0 | inherited from the handover, not reviewed |
+| `001914A8` | MinorHealSpell_Update | 2 | Update of spell kind 0x3A (D_0034BD68): camera flash while the timer runs down, adds func_001BBC00(stats, elem_power) * 16 / 10 HP at 0x30 (HealSpell_Update adds * 32 / 10). |
+| `00191640` | MinorHealSpell_SpawnSprites | 2 | Called by the kind 0x3A init (map_zone_a_heal_init_a): spawns 16 screen sprites (kind 0x35) at random points, as HealSpell_SpawnSprites does for the larger heal. |
 | `001918B8` | player_w40_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `00191908` | map_zone_a_orb_update | 0 | inherited from the handover, not reviewed |
 | `00191950` | HealOrbSpell_Charge | 2 | State 0 of the heal orb spell (D_0034C208 before HealOrbSpell_Sparkle): spawns the cast effect 0xE at timer 10 and enters state 1 with timer 0x8D. |
