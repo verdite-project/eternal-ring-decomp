@@ -117,7 +117,6 @@ void effect_w35_c_beam_noop_b(void);
 s32 effect_w45_a_is_special_spell(s32 spell_id);
 s32 Effect_TurnToward(f32 *pos, f32 *rot, f32 *target, f32 max_angle);
 void Effect_AimAngles(f32 *from, f32 *to, f32 *out_pitch, f32 *out_yaw);
-void func_0017BC40(void);
 void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha);
 void effect_behav_emerge_step(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor);

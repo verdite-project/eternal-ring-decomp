@@ -88,6 +88,7 @@ extern RingSelectBar ring_select_bar;
 extern HudMessage hud_messages[32];
 extern MessageWindow message_window;
 extern s32 hud_hp_flash_timer;
+extern char D_0035C340[];
 extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
 
@@ -106,7 +107,6 @@ s32 CdArchive_PollSync(void);
 s32 CdArchive_UpdateRead(void);
 void CdArchive_WaitAll(void);
 /* Puts text in a free slot of the 32 on-screen message slots. */
-void func_0017B708(char *text, s32 style);
 void McSave_InitWork(s32 port, s32 mode);
 s32 McSave_RequestCardInfo(void);
 s32 McSave_RequestDir(void);
@@ -213,4 +213,8 @@ void UiBorder_DrawHLine(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
 void UiBorder_DrawVLine(s32 pos_x, s32 pos_y, s32 height);
 void func_00179AE8(s32 small);
 void RingSelectBar_Show(void);
+void HudMessage_Add(const char *text, s32 color);
+void HudMessage_AddPrefixed(const char *text, s32 color);
+void Hud_Reset(void);
+void Hud_ClearOverlays(void);
 #endif

@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 123 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 333 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 124 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 336 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -615,6 +615,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BBF40` | `func_001BBF40` - -> `Player_GainExp` 3 | adds exp (x1.2 with mode flag 0x400), levels up while the gain reaches next_exp (level_exp_table): max HP/MP and element levels grow, Level up! message once |
 | 2026-12-10 | `001BD4C0` | `func_001BD4C0` - -> `Script_EvalCondition` 3 | evaluates the count comparisons of a script condition (float when either operand has type 6), joins them with or (mode 0) or and, stores the code pointer and returns the jump offset when false |
 | 2026-12-10 | `0017A298` | `func_0017A298` - -> `RingSelectBar_Show` 2 | Restarts ring_select_bar.timer (0xB4, or 0xA4 when already shown) and syncs its slot with the selected ring, clearing the charge on a change |
+| 2026-12-10 | `0017B708` | `func_0017B708` - -> `HudMessage_Add` 3 | Takes the first free line of hud_messages and fills it with the text and colour, 0xAA frames, no fade |
+| 2026-12-10 | `0017B788` | `func_0017B788` - -> `HudMessage_AddPrefixed` 2 | Like HudMessage_Add but formats the text behind the font control byte 1 and shows it 0x80 frames |
+| 2026-12-10 | `0017BBB8` | `func_0017BBB8` - -> `Hud_Reset` 2 | Closes the message window and ring select bar, clears every message line, the ring charge and the regeneration frame count; called from main |
+| 2026-12-10 | `0017BC40` | `func_0017BC40` - -> `Hud_ClearOverlays` 2 | Closes the message window and ring select bar and clears every message line; the script reset command calls it |
 
 ## Functions
 
@@ -2044,6 +2048,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017A298` | RingSelectBar_Show | 2 | Restarts ring_select_bar.timer (0xB4, or 0xA4 when already shown) and syncs its slot with the selected ring, clearing the charge on a change |
 | `0017A2E0` | item_act_f_close_quick_item_bar | 0 | inherited from the handover, not reviewed |
 | `0017A898` | effect_w28_e_draw_item_icon | 0 | inherited from the handover, not reviewed |
+| `0017B708` | HudMessage_Add | 3 | Takes the first free line of hud_messages and fills it with the text and colour, 0xAA frames, no fade |
+| `0017B788` | HudMessage_AddPrefixed | 2 | Like HudMessage_Add but formats the text behind the font control byte 1 and shows it 0x80 frames |
+| `0017BBB8` | Hud_Reset | 2 | Closes the message window and ring select bar, clears every message line, the ring charge and the regeneration frame count; called from main |
+| `0017BC40` | Hud_ClearOverlays | 2 | Closes the message window and ring select bar and clears every message line; the script reset command calls it |
 | `0017C0C8` | menu_spell_move_3d | 0 | inherited from the handover, not reviewed |
 | `0017C1D0` | menu_spell_move_ground | 0 | inherited from the handover, not reviewed |
 | `0017C2C0` | menu_spell_move_gravity | 0 | inherited from the handover, not reviewed |

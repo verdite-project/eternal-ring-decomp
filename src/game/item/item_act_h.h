@@ -25,7 +25,6 @@ extern s8 D_003559D0[];
 extern s8 D_003559E0[];
 extern u8 *stage_asset_buf_a;
 extern s32 D_0035C33C;
-extern s8 D_0035C340[];
 extern s8 D_0035C348[];
 extern u8 *D_0035C530;
 extern u8 *D_0035C540;

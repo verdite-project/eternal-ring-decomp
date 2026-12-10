@@ -635,7 +635,7 @@ void script_op_run_async_task(ScriptCmd *cmd) {
 void script_op_reset_state(ScriptCmd *cmd) {
     message_window.state = 0;
     message_window.entry_count = 0;
-    func_0017BC40();
+    Hud_ClearOverlays();
     cmd->opcode = 0;
 }
 
