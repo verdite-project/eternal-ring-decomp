@@ -239,7 +239,7 @@ ActorStepFn DebugMode_Update(ActorCtrl *ctrl);
 void entity_w48_i_player_alert_blend(ActorCtrl *ctrl, ModelInstance *target);
 void entity_w48_i_player_alert_push(ActorCtrl *ctrl, ModelInstance *target);
 ActorCtrl *entity_w49_c_find_nearest_peer(ActorCtrl *ctrl, f32 max_dist);
-void func_001318D8(ActorCtrl *parent, ActorCtrl *child);
+void Actor_AttachChild(ActorCtrl *parent, ActorCtrl *child);
 Spell *entity_w46_h_spawn_spell_params(f32 *pos, s32 max_timer, s32 sub_timer, f32 move_speed);
 void *entity_w30_e_spawn_aimed_spell_at_offset(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx,
         f32 *spawn_pos, f32 offset_y, f32 offset_xz);

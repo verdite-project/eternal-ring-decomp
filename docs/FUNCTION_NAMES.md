@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 93 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 94 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -210,6 +210,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001665C0` | `func_001665C0` - -> `Texture_UploadStagePage` 2 | uploads 256x256 8-bit page number page of the stage asset buffer (0x10000 bytes each after 0x800) to VRAM 0x2640 and its 16x16 palette (0x400 bytes each at the start) to 0x3C40, waiting for each transfer |
 | 2026-12-10 | `00169E80` | `func_00169E80` - -> `UiBorder_DrawVLine` 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
 | 2026-12-10 | `001378D8` | `func_001378D8` - -> `Stalker_KeepDistance` 2 | turns toward the target, damps the move speed when it points the wrong way, accelerates away (to -3) inside target_dist and toward (to 4) outside it, and moves forward; the stalker steps call it with their range thresholds and 210 |
+| 2026-12-10 | `001318D8` | `func_001318D8` - -> `Actor_AttachChild` 2 | appends child to the end of the parent child/sibling chain unless it is already there (as a node or a node child); entity_w49_c_init_controllers links each controller to its parent with it |
 
 ## Functions
 
@@ -559,6 +560,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00131688` | entity_act_d_is_past_anim_end | 0 | inherited from the handover, not reviewed |
 | `001316A8` | entity_w49_c_init_controllers | 0 | inherited from the handover, not reviewed |
 | `001318A0` | entity_act_d_find_first_child | 0 | inherited from the handover, not reviewed |
+| `001318D8` | Actor_AttachChild | 2 | appends child to the end of the parent child/sibling chain unless it is already there (as a node or a node child); entity_w49_c_init_controllers links each controller to its parent with it |
 | `00132020` | entity_w43_j_run_step_and_check_changed | 0 | inherited from the handover, not reviewed |
 | `00132060` | entity_w43_j_tick_wait_timer | 0 | inherited from the handover, not reviewed |
 | `001320A8` | entity_w43_j_noop_a | 0 | inherited from the handover, not reviewed |

@@ -46,7 +46,7 @@ void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *a
     for (i = 0; i < count; i++, ctrl++) {
         ctrl->child = entity_act_d_find_first_child(ctrl, ctrls, count);
         if (ctrl->parent != NULL) {
-            func_001318D8(ctrl->parent, ctrl);
+            Actor_AttachChild(ctrl->parent, ctrl);
         }
     }
 

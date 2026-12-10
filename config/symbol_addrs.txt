@@ -1021,6 +1021,7 @@ entity_act_d_set_mode = 0x00131678; // type:func
 entity_act_d_is_past_anim_end = 0x00131688; // type:func
 entity_w49_c_init_controllers = 0x001316A8; // type:func
 entity_act_d_find_first_child = 0x001318A0; // type:func
+Actor_AttachChild = 0x001318D8; // type:func
 entity_w43_j_run_step_and_check_changed = 0x00132020; // type:func
 entity_w43_j_tick_wait_timer = 0x00132060; // type:func
 entity_w43_j_noop_a = 0x001320A8; // type:func
