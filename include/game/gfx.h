@@ -177,6 +177,7 @@ void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
 void Vu1_UploadMicroprograms(void);
 u8 *func_00112E18(u8 *data, ModelInstance *model);
+void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 void func_001122E8(void *buf, s32 slot_idx);
 void func_0010F768(void);

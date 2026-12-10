@@ -7,6 +7,4 @@
 
 extern f32 sin_cos_table[];
 extern f32 effect_last_spawn_pos[];
-
-extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);
 #endif

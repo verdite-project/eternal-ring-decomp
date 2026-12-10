@@ -19,6 +19,4 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355EF0;
 extern const Vec4 D_00355F00;
 extern u32 game_frame_counter;
-
-extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);
 #endif

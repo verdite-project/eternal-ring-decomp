@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 229 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 97 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 233 |
 | 1 | subsystem clear, exact role guessed | 37 |
 | 0 | best guess | 1815 |
 
@@ -400,6 +400,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019ACD8` | `func_0019ACD8` - -> `WaveSpell_Strike` 1 | state 3 of the wave spell (state table D_0034C2D8): at timer 0x3C it adds the target health as hit damage and bursts particles, at 0x2D a second burst |
 | 2026-12-10 | `001969F8` | `func_001969F8` - -> `VortexSpell_Shrink` 1 | state 2 of the vortex spell (state table D_0034C278): its ring sizes shrink each frame (unk_3C -= 32, unk_40 *= 0.95) while the orb fades |
 | 2026-12-10 | `00198F08` | `func_00198F08` - -> `BoltStormSpell_Update` 2 | update of spell kind 0x53 (update table D_0034BD68): charges until timer 0x40, then spawns 32 spells 0x54 (the bolt, BoltSpell_Init) with SPELL_DEF(0x2D) and plays 0x1FB three times |
+| 2026-12-10 | `0019C1C8` | `func_0019C1C8` - -> `Spell_CalcPulseScale` 3 | Scale grows over the first 30 frames, then pulses by a 32-frame sine (same body as ui_menu_effect_calc_pulse_scale). |
+| 2026-12-10 | `0019C2A0` | `func_0019C2A0` - -> `Spell_FallAndSpawnImpact` 2 | Moves through menu_spell_move_gravity and spawns spell 0x10 (the impact ui_w36_j_spell_spawn_impact spawns) when it lands or its hit test passes. |
+| 2026-12-10 | `0019C610` | `func_0019C610` - -> `Spell_EmitSparkle` 2 | Every 8th frame spawns one particle at a random offset of up to 32 around the spell in palette colour 7. |
+| 2026-12-10 | `0019C7F8` | `func_0019C7F8` - -> `Spell_WanderToTarget` 2 | Turns toward the target point in its work area with a random wander that grows with the distance; ends on arrival, timeout or a hit (spawning the impact spell 0x10). |
+| 2026-12-10 | `0019C3A0` | `func_0019C3A0` - -> `Spell_CenterOnOwnerBones` 2 | Places the spell midway between two bones (0x1A, 0x1D) of its owner and sparks between them while they are closer than 30; ends when the owner is gone. |
 
 ## Functions
 
@@ -2086,6 +2091,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019C078` | ring_act_seal_hold | 0 | inherited from the handover, not reviewed |
 | `0019C080` | ring_act_seal_fade | 0 | inherited from the handover, not reviewed |
 | `0019C150` | ring_act_set_xy_velocity | 0 | inherited from the handover, not reviewed |
+| `0019C1C8` | Spell_CalcPulseScale | 3 | Scale grows over the first 30 frames, then pulses by a 32-frame sine (same body as ui_menu_effect_calc_pulse_scale). |
+| `0019C2A0` | Spell_FallAndSpawnImpact | 2 | Moves through menu_spell_move_gravity and spawns spell 0x10 (the impact ui_w36_j_spell_spawn_impact spawns) when it lands or its hit test passes. |
+| `0019C3A0` | Spell_CenterOnOwnerBones | 2 | Places the spell midway between two bones (0x1A, 0x1D) of its owner and sparks between them while they are closer than 30; ends when the owner is gone. |
+| `0019C610` | Spell_EmitSparkle | 2 | Every 8th frame spawns one particle at a random offset of up to 32 around the spell in palette colour 7. |
+| `0019C7F8` | Spell_WanderToTarget | 2 | Turns toward the target point in its work area with a random wander that grows with the distance; ends on arrival, timeout or a hit (spawning the impact spell 0x10). |
 | `0019CA20` | ring_act_steer_target | 0 | inherited from the handover, not reviewed |
 | `0019CC70` | ring_act_check_target_timeout | 0 | inherited from the handover, not reviewed |
 | `0019CE20` | ring_act_spawn_random_arc | 0 | inherited from the handover, not reviewed |

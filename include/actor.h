@@ -728,6 +728,19 @@ typedef struct SpellWorkMove {
     f32 dir[4];
 } SpellWorkMove;
 
+/* Kinds that wander toward a point: the frames they may seek (0: no limit), their speed, the
+   point, the distance (in 64ths) that counts as arrived and the scale of their hit test. */
+typedef struct SpellWorkSeek {
+    u8 pad_00[0x28];
+    s32 seek_frames;
+    u8 pad_2C[0x4];
+    f32 move_speed;
+    f32 target[3];
+    u8 pad_40[0x8];
+    f32 arrive_dist;
+    f32 hit_scale;
+} SpellWorkSeek;
+
 typedef struct SpellWorkSlot {
     u8 pad_00[0x24];
     s32 unk_24;

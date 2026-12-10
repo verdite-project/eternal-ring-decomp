@@ -13,6 +13,5 @@ extern f32 effect_last_spawn_pos[];
 extern EffectW32CStateFunc D_0034C1B8[];
 extern u32 game_frame_counter;
 
-extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);
 extern void effect_w33_c_find_spell_target(void);
 #endif
