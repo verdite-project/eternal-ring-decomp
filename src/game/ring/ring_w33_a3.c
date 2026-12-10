@@ -24,7 +24,7 @@ void ring_w33_a_beam_charge_update(Spell *spell) {
     Vector_Copy(pos, stage_actor_model_slots[24].pos);
     pos[1] -= 115.0f;
     ui_menu_effect_step_back_by_rot(pos, stage_actor_model_slots[24].rot);
-    func_001AF870(spell, pos, stage_actor_model_slots[24].rot);
+    Spell_EmitChargeFlashes(spell, pos, stage_actor_model_slots[24].rot);
     timer = spell->timer;
     if (timer == 1) {
         spell->state = timer;

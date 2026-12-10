@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 277 |
-| 1 | subsystem clear, exact role guessed | 82 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 278 |
+| 1 | subsystem clear, exact role guessed | 88 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -496,6 +496,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001ADC70` | `func_001ADC70` - -> `LastingSpell_HoldTarget` 1 | State 2 of the lasting spell (D_0034C760): rings the target with eight particles from ui_menu_effect_calc_radial_offset while the timer runs, bursts sparks round the target at 0x348 and ends when effect_w33_c_follow_target_center loses it |
 | 2026-12-10 | `001AE078` | `func_001AE078` - -> `LastingSpell_Burst` 1 | State 3 of the lasting spell (D_0034C760): spawns its eight particle kinds fanned over a 2 x 4 grid of directions, sized to the target |
 | 2026-12-10 | `001AE2B0` | `func_001AE2B0` - -> `LastingSpell_TurnBack` 1 | State 4 of the lasting spell (D_0034C760), entered when the hit finds no target: turns the spell round (yaw + PI, pitch negated) and spawns a burst, as WhirlSpell_TurnBack |
+| 2026-12-10 | `001AE4D8` | `func_001AE4D8` - -> `RankSpell_Launch` 1 | State 0 of the spell whose state table is D_0034C778 (init ring_cast_g_spell_b_init): spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state for 101 frames (as FactionSpell_Launch) |
+| 2026-12-10 | `001AE568` | `func_001AE568` - -> `RankSpell_Fly` 2 | State 1 of the spell of D_0034C778: runs the move step and func_0017C738, leaves a turning trail particle (0x1C) and two sparks (0x22); a 0x200 hit raises the target spell_rank to 600 through effect_w29_b_max_actor_rank, a hit then plays sound 0x205 and starts state 2 for 61 frames |
+| 2026-12-10 | `001AED88` | `func_001AED88` - -> `LobSpell_Init` 1 | Init of a thrown spell: move speed 25, gravity 1, vertical speed 0, 300-frame timer; its update func_001AEDB8 sets the launch velocity at frame 300 and moves through the gravity step effect_spell_state_funcs[2] |
+| 2026-12-10 | `001AEF90` | `func_001AEF90` - -> `BurstShotSpell_Init` 1 | Init of the spell updated by func_001AEFC0: gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer |
+| 2026-12-10 | `001AEFC0` | `func_001AEFC0` - -> `BurstShotSpell_Update` 1 | Moves the spell through the gravity step effect_spell_state_funcs[2] and func_0017C738; at frame 120 spawns four sparks (kind 0xC) a quarter turn apart round it, sized by the burst scale set in BurstShotSpell_Init |
+| 2026-12-10 | `001AF870` | `func_001AF870` - -> `Spell_EmitChargeFlashes` 1 | Called by ring_w33_a_beam_charge_update with a point before an actor: at timer 0x46, 0x41 and 0x2D spawns the flash and ring particles (0x19, 0x17, 0x21) of the charge |
+| 2026-12-10 | `001B0398` | `func_001B0398` - -> `WindBladeSpell_Update` 1 | Update between ui_panel_c_init_wind_blade and ui_panel_c_step_wind_blade (one retail unit): steps the blade with ui_panel_c_step_wind_blade, runs func_0017C738, grows the SpellWorkDrift scale by 0.1 and spawns a spinning particle (kind 4) |
 
 ## Functions
 
@@ -2352,16 +2359,23 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001AE2B0` | LastingSpell_TurnBack | 1 | State 4 of the lasting spell (D_0034C760), entered when the hit finds no target: turns the spell round (yaw + PI, pitch negated) and spawns a burst, as WhirlSpell_TurnBack |
 | `001AE440` | ring_cast_g_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `001AE490` | ring_cast_g_spell_b_update | 0 | inherited from the handover, not reviewed |
+| `001AE4D8` | RankSpell_Launch | 1 | State 0 of the spell whose state table is D_0034C778 (init ring_cast_g_spell_b_init): spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state for 101 frames (as FactionSpell_Launch) |
+| `001AE568` | RankSpell_Fly | 2 | State 1 of the spell of D_0034C778: runs the move step and func_0017C738, leaves a turning trail particle (0x1C) and two sparks (0x22); a 0x200 hit raises the target spell_rank to 600 through effect_w29_b_max_actor_rank, a hit then plays sound 0x205 and starts state 2 for 61 frames |
 | `001AEC58` | ring_cast_g_spell_c_init | 0 | inherited from the handover, not reviewed |
+| `001AED88` | LobSpell_Init | 1 | Init of a thrown spell: move speed 25, gravity 1, vertical speed 0, 300-frame timer; its update func_001AEDB8 sets the launch velocity at frame 300 and moves through the gravity step effect_spell_state_funcs[2] |
 | `001AEF18` | ring_w33_a_set_launch_vel | 0 | inherited from the handover, not reviewed |
+| `001AEF90` | BurstShotSpell_Init | 1 | Init of the spell updated by func_001AEFC0: gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer |
+| `001AEFC0` | BurstShotSpell_Update | 1 | Moves the spell through the gravity step effect_spell_state_funcs[2] and func_0017C738; at frame 120 spawns four sparks (kind 0xC) a quarter turn apart round it, sized by the burst scale set in BurstShotSpell_Init |
 | `001AF2E8` | ring_w33_a_copy_particle_timer | 0 | inherited from the handover, not reviewed |
 | `001AF320` | ring_w49_b_burst_spell_update | 0 | inherited from the handover, not reviewed |
 | `001AF658` | ring_w33_a_init_beam_spell | 0 | inherited from the handover, not reviewed |
 | `001AF668` | ring_w33_a_update_beam_spell | 0 | inherited from the handover, not reviewed |
 | `001AF6A0` | ring_w33_a_beam_charge_update | 0 | inherited from the handover, not reviewed |
 | `001AF730` | ring_w33_a_beam_fire_update | 0 | inherited from the handover, not reviewed |
+| `001AF870` | Spell_EmitChargeFlashes | 1 | Called by ring_w33_a_beam_charge_update with a point before an actor: at timer 0x46, 0x41 and 0x2D spawns the flash and ring particles (0x19, 0x17, 0x21) of the charge |
 | `001AFB30` | ring_w33_a_init_floor_spell | 0 | inherited from the handover, not reviewed |
 | `001B0270` | ui_panel_c_init_wind_blade | 0 | inherited from the handover, not reviewed |
+| `001B0398` | WindBladeSpell_Update | 1 | Update between ui_panel_c_init_wind_blade and ui_panel_c_step_wind_blade (one retail unit): steps the blade with ui_panel_c_step_wind_blade, runs func_0017C738, grows the SpellWorkDrift scale by 0.1 and spawns a spinning particle (kind 4) |
 | `001B0510` | ui_panel_c_step_wind_blade | 0 | inherited from the handover, not reviewed |
 | `001B0600` | ui_panel_c_init_tornado | 0 | inherited from the handover, not reviewed |
 | `001B0650` | ui_panel_c_dispatch_tornado | 0 | inherited from the handover, not reviewed |
