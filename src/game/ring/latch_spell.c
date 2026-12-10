@@ -28,7 +28,59 @@ void LatchSpell_Charge(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_0018F298);
+/* Size of the latch sprite: grows over the first 30 frames, then pulses with the timer. */
+static inline f32 LatchSpell_CalcPulseSize(u32 timer) {
+    if (timer < 0x1E) {
+        return (f32)timer / 30.0f;
+    }
+
+    return sin_cos_table[(timer & 0x3F) << 6] * 0.05f + 0.95f;
+}
+
+void LatchSpell_Fly(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 size;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    effect_w33_c_find_spell_target(spell);
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    effect_spell_state_funcs[0](spell);
+    if (func_0017C738(spell, 2, 0.0f) != 0) {
+        spell->state = 2;
+        spell->timer = 0x12D;
+        SPELL_WORK(spell, SpellWorkEmit)->radius_scale = ring_cast_e_get_target_scale(spell);
+        effect_w29_b_max_actor_mark(spell->target, 0x12C);
+        sound_ops_a_play_se_3d(0x209, 0x43006C, spell->pos, 2560.0f);
+        return;
+    }
+
+    size = LatchSpell_CalcPulseSize(spell->timer);
+    spell->pos[1] += sinf((f32)(spell->timer & 0x3F) * 0.015625f * TWO_PI) * 0.5f;
+    effect_particle_params.life = 1;
+    effect_particle_params.fade = 0;
+    effect_particle_params.ctrl = 0;
+    scale.vec[2] = size;
+    scale.vec[1] = size;
+    scale.vec[0] = size;
+    menu_spell_get_palette_color(color.vec, 2, 1.0f);
+    rot[0] = PI - (f32)(game_frame_counter & 0x7F) * 0.0078125f * TWO_PI;
+    rot[1] = PI - ((f32)(game_frame_counter % 192) / 192.0f) * TWO_PI;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x19, 0xA, spell->pos, rot, &scale, &color);
+    rot[0] = HALF_PI - (f32)(game_frame_counter & 0x7F) * 0.0078125f * TWO_PI;
+    rot[0] -= (rot[0] > PI) ? TWO_PI : ((rot[0] < -PI) ? -TWO_PI : 0.0f);
+    rot[1] = PI - ((f32)(game_frame_counter % 192) / 192.0f) * TWO_PI;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x19, 0xA, spell->pos, rot, &scale, &color);
+}
 
 void LatchSpell_Cling(Spell *spell) {
     f32 pos[4];

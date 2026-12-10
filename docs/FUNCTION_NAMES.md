@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 282 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 283 |
 | 1 | subsystem clear, exact role guessed | 88 |
 | 0 | best guess | 1815 |
 
@@ -507,6 +507,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018E290` | `func_0018E290` - -> `TrapSpell_AwaitTrigger` 2 | Trap spell state 1: glows until an actor touches it (func_0017C738 hit 1/0x100/0x200), then state 2 and marks the target; ends on a ground hit. |
 | 2026-12-10 | `00190D78` | `func_00190D78` - -> `GroundRushSpell_Burst` 2 | Ground rush spell state 2 (after GroundRushSpell_Run): stops the loop sound, plays SE 0x1FF and spawns its puffs, sparks and flakes. |
 | 2026-12-10 | `0018E7B0` | `func_0018E7B0` - -> `TrapSpell_Spring` 2 | Trap spell state 2, set by TrapSpell_AwaitTrigger when an actor touches the trap: its sparks and burst; at timer 1 stops the loop sound and plays SE 0x1F8. |
+| 2026-12-10 | `0018F298` | `func_0018F298` - -> `LatchSpell_Fly` 2 | Latch spell state 1 (between LatchSpell_Charge and LatchSpell_Cling): runs the move step, bobs the spell and draws two turning sprites; a hit (func_0017C738) starts state 2 with timer 0x12D, marks the target and plays SE 0x209. |
 
 ## Functions
 
@@ -2083,6 +2084,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018F170` | effect_emit_b_orb_init | 0 | inherited from the handover, not reviewed |
 | `0018F1C8` | effect_emit_b_orb_update | 0 | inherited from the handover, not reviewed |
 | `0018F200` | LatchSpell_Charge | 1 | State 0 of spell kind 0x36 (D_0034C1D8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 follows the struck target (effect_w33_c_follow_target_center). |
+| `0018F298` | LatchSpell_Fly | 2 | Latch spell state 1 (between LatchSpell_Charge and LatchSpell_Cling): runs the move step, bobs the spell and draws two turning sprites; a hit (func_0017C738) starts state 2 with timer 0x12D, marks the target and plays SE 0x209. |
 | `0018F6D0` | LatchSpell_Cling | 1 | State 2 of spell kind 0x36 (D_0034C1D8): eases onto the struck target centre, then follows it (effect_w33_c_follow_target_center) spawning two spinning particles each frame. |
 | `0018FC10` | effect_emit_b_ground_init | 0 | inherited from the handover, not reviewed |
 | `001901A0` | player_w50_h_burst_spell_init | 0 | inherited from the handover, not reviewed |
