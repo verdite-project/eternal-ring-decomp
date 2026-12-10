@@ -19,7 +19,6 @@ extern u32 memory_arena_mid_size;
 extern u32 memory_arena_tail_size;
 extern u32 memory_arena_main_offset;
 extern u32 memory_arena_sub_offset;
-extern u8 *D_0035B864;
 extern u8 *D_0035B86C;
 extern u8 *D_0035B870;
 extern u8 *memory_main_pool_addr;

@@ -110,6 +110,9 @@ typedef struct ItemDrop {
 
 extern ItemDrop item_drops[128];
 extern ModelInstance item_drop_models[128];
+/* the equipped weapon's model and the buffer its model file is read into */
+extern ModelInstance D_00204360;
+extern u8 *D_0035B864;
 
 void ItemDrop_Update(void);
 s32 item_act_a_get_item_tier(s32 item_id);
@@ -168,6 +171,7 @@ s32 Sound_ScaleSeVolume(s32 volume);
 void Sound_StopOrFadeSeSlot(s32 slot_index, s32 fade);
 void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y);
 void item_w29_c_load_stage_data(void *dst_buf, s32 stage_id);
+void item_w29_c_init_stage_model(ModelInstance *model, u8 *model_buf, s32 anim_slot);
 void item_w44_c_copy_block64(void *src, void *dst);
 s32 item_w44_c_find_active_part(ModelInstance *model);
 s32 item_w44_h_poll_menu_choice(s32 mode);
