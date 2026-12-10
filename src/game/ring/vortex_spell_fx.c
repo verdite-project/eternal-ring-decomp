@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
+#include "sdk/libvu0.h"
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
@@ -13,7 +14,27 @@
 #include "game/ring.h"
 
 INCLUDE_ASM(func_001A47B0);
-INCLUDE_ASM(func_001A4A68);
+
+void func_001A4A68(Spell *spell, f32 size_a, f32 size_b, f32 alpha) {
+    sceVu0FVECTOR pos = { spell->pos[0], size_a, spell->pos[2], 1.0f };
+    f32 rot[4];
+
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    {
+        f32 scale[4] = { 5.0f, size_b, 5.0f, 1.0f };
+        Vec4 color = effect_color_128_vec4;
+
+        effect_particle_params.life = 1;
+        effect_particle_params.fade = 0;
+        effect_particle_params.ctrl = 0;
+        rot[0] = 0.0f;
+        rot[1] = PI - (f32)(game_frame_counter & 0x1FF) * (2 * PI) / 512.0f;
+        rot[2] = 0.0f;
+        Vector_Scale(color.vec, color.vec, alpha);
+        Particle_Spawn(0x90, 0xA, pos, rot, scale, color.vec);
+    }
+}
 
 void VortexSpell_SpawnSpark(Spell *spell) {
     f32 pos[4];

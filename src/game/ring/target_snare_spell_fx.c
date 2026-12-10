@@ -13,7 +13,49 @@
 #include "game/sound.h"
 
 INCLUDE_ASM(func_001A7000);
-INCLUDE_ASM(func_001A7130);
+
+void func_001A7130(Spell *spell, f32 scale) {
+    f32 pos[4];
+    f32 to[4];
+    f32 rot[4];
+    f32 radius;
+    f32 yaw;
+    f32 drop;
+    s32 angle;
+    s32 pitch;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(to, 0, sizeof(to));
+    to[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    radius = scale * 512.0f;
+    yaw = PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (2 * PI);
+    angle = (s32)(yaw * 4096.0f / (2 * PI)) & 0xFFF;
+    Vector_Copy(pos, spell->pos);
+    rot[1] = yaw;
+    rot[0] = -PI / 4;
+    rot[2] = 0.0f;
+    pos[1] -= 1024.0f;
+    drop = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 256.0f + 384.0f;
+    pos[0] -= radius * sin_cos_table[angle + 0x400];
+    pos[2] -= radius * sin_cos_table[angle];
+    to[0] = pos[0] - drop * sin_cos_table[0xE00 + 0x400] * sin_cos_table[angle + 0x400];
+    to[1] = pos[1] - drop * sin_cos_table[0xE00];
+    to[2] = pos[2] - drop * sin_cos_table[0xE00 + 0x400] * sin_cos_table[angle];
+    func_001A7000(pos, rot, to);
+    Vector_Copy(pos, to);
+    rot[0] = -1.3744469f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 8);
+    pitch = (s32)(rot[0] * 4096.0f / (2 * PI)) & 0xFFF;
+    to[0] = pos[0] - sin_cos_table[pitch + 0x400] * 1024.0f * sin_cos_table[angle + 0x400];
+    to[1] = pos[1] - sin_cos_table[pitch] * 1024.0f;
+    to[2] = pos[2] - sin_cos_table[pitch + 0x400] * 1024.0f * sin_cos_table[angle];
+    func_001A7000(pos, rot, to);
+    if ((game_frame_counter & 7) == 0) {
+        sound_ops_a_play_se_3d(0x20A, 0x3E0050, pos, 2560.0f);
+    }
+}
 
 void TargetSnareSpell_SpawnSpinRing(Spell *spell, f32 scale_a, f32 scale_b) {
     f32 pos[4];

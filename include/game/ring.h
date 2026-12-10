@@ -237,6 +237,7 @@ void TargetSnareSpell_Grow(Spell *spell);
 void TargetSnareSpell_Strike(Spell *spell);
 void ring_cast_k_hide_target(Spell *spell);
 void ring_cast_k_release_target(Spell *spell);
+void func_001A7000(f32 *from, f32 *rot, f32 *to);
 void func_001A7130(Spell *spell, f32 scale);
 void TargetSnareSpell_SpawnSpinRing(Spell *spell, f32 scale_a, f32 scale_b);
 void func_001A75D0(Spell *spell, f32 scale_a, f32 scale_b);
