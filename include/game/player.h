@@ -20,7 +20,7 @@ void func_00193828(void);
 void func_00197590(void);
 void player_behav_copy_parent_bone(ActorCtrl *ctrl, ModelInstance *target);
 void func_00140C18(ActorCtrl *ctrl, ModelInstance *target);
-void func_001417E8(ActorCtrl *ctrl);
+void OrbStalker_Alert(ActorCtrl *ctrl);
 void player_flyer_perch_wait(ActorCtrl *ctrl, ModelInstance *target);
 void player_flyer_dispatch(ActorCtrl *ctrl);
 void player_flyer_return_anchor(ActorCtrl *ctrl, ModelInstance *target);

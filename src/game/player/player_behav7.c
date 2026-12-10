@@ -18,7 +18,7 @@ void player_stalker_idle(ActorCtrl *ctrl) {
         next_timer = ACTOR_WORK(ctrl, ActorWorkAim)->action_timer - 1;
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = next_timer;
         if (next_timer < 0) {
-            entity_w31_d_queue_step_handler(ctrl, func_001417E8);
+            entity_w31_d_queue_step_handler(ctrl, OrbStalker_Alert);
         }
     }
 }

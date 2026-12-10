@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 181 |
-| 1 | subsystem clear, exact role guessed | 7 |
+| 1 | subsystem clear, exact role guessed | 9 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -310,6 +310,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001407F0` | `func_001407F0` - -> `BossPart_SyncSpellMarks` 2 | for the paired entity ids 0x13/0x20 (boss and its part, callers pass parent or child) copies the higher spell_mark and spell_rank to the other controller |
 | 2026-12-10 | `0013F4C0` | `func_0013F4C0` - -> `PartBoss_Init` 1 | AI kind 19 init (kind init table): marks bones 17-24 as not animated, sets a part flag and installs the multi-part boss callbacks (collision_act_b_boss_*) before queueing the boss idle step |
 | 2026-12-10 | `001416B8` | `func_001416B8` - -> `OrbStalker_Init` 2 | AI kind 21 init (kind init table): clears the orb handle, spawns the orb (map_w31_j_stalker_update_orb) and installs the player_stalker callbacks and idle step |
+| 2026-12-10 | `0013DBC0` | `func_0013DBC0` - -> `PatrolFlyer_Init` 1 | AI kind 15 init (kind init table): wing-flap flyer callbacks, home yaw from the actor, default clip and engage ranges, deactivates when the parent is dead, else queues its hover step around the anchor |
+| 2026-12-10 | `001417E8` | `func_001417E8` - -> `OrbStalker_Alert` 1 | OrbStalker step: plays sound 3 and animation 15 once, then hands over to the chase step func_001418B8 or the idle step by target band |
 
 ## Functions
 
@@ -886,6 +888,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013D7D8` | collision_w31_f_on_hit | 0 | inherited from the handover, not reviewed |
 | `0013D820` | collision_w31_f_on_damage | 0 | inherited from the handover, not reviewed |
 | `0013D828` | collision_w31_f_reset_motion_timers | 0 | inherited from the handover, not reviewed |
+| `0013DBC0` | PatrolFlyer_Init | 1 | AI kind 15 init (kind init table): wing-flap flyer callbacks, home yaw from the actor, default clip and engage ranges, deactivates when the parent is dead, else queues its hover step around the anchor |
 | `0013DEE8` | collision_w36_b_should_engage_target | 0 | inherited from the handover, not reviewed |
 | `0013E410` | collision_w47_h_flyer_attack | 0 | inherited from the handover, not reviewed |
 | `0013E678` | collision_act_a_wing_flap_update | 0 | inherited from the handover, not reviewed |
@@ -944,6 +947,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001416B0` | player_flyer_noop_b | 0 | inherited from the handover, not reviewed |
 | `001416B8` | OrbStalker_Init | 2 | AI kind 21 init (kind init table): clears the orb handle, spawns the orb (map_w31_j_stalker_update_orb) and installs the player_stalker callbacks and idle step |
 | `00141748` | player_stalker_idle | 0 | inherited from the handover, not reviewed |
+| `001417E8` | OrbStalker_Alert | 1 | OrbStalker step: plays sound 3 and animation 15 once, then hands over to the chase step func_001418B8 or the idle step by target band |
 | `00141E20` | player_stalker_hover_pause | 0 | inherited from the handover, not reviewed |
 | `00142058` | map_w48_b_stalker_spit_attack | 0 | inherited from the handover, not reviewed |
 | `001423E0` | map_w48_b_stalker_leap_attack | 0 | inherited from the handover, not reviewed |

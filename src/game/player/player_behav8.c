@@ -2,10 +2,9 @@
 #include "common.h"
 #include "player/player_behav.h"
 #include "actor.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/player.h"
-
-extern void func_001418B8(ActorCtrl *ctrl, ModelInstance *target);
 
 void player_stalker_hover_pause(ActorCtrl *ctrl) {
     if (entity_w41_b_set_band_step_handler(ctrl, func_001418B8, func_001418B8, NULL, NULL, NULL) !=

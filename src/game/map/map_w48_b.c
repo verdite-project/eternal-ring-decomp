@@ -1,10 +1,9 @@
 /* Stalker spit attack state (0x00142058). */
 #include "common.h"
 #include "actor.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
-
-extern void func_001418B8(void *ctrl, void *target);
 
 void map_w48_b_stalker_spit_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
