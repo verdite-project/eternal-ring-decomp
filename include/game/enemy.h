@@ -10,6 +10,7 @@ extern f32 D_0035BF8C;
 extern f32 D_0035BF90;
 extern f32 D_003302A0[4];
 
+extern void (*D_003306D8[])(void *wave);
 void enemy_act_b_noop(void);
 void enemy_debug_menu_noop(void);
 void shockwave_update_all(void);
@@ -33,7 +34,7 @@ void func_00140250(ModelInstance *actor, f32 *pos);
 void func_001411E8(void);
 void func_001414A0(void);
 u8 *func_001589C0(u8 *pool_ptr);
-void *func_00158480(s32 kind, f32 *pos, f32 *rot, s32 param, f32 scale_a, f32 scale_b);
+void *shockwave_spawn(s32 type, f32 *pos, f32 *dir, s32 duration, f32 strength, f32 radius);
 void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 void func_00144718(void *ctrl, void *actor);
 void func_00147100(void *ctrl, void *actor);

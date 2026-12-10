@@ -1724,6 +1724,7 @@ enemy_debug_menu_reset_pose = 0x00158200; // type:func
 enemy_w47_c_debug_menu_edit_sfx = 0x00158280; // type:func
 enemy_debug_menu_noop = 0x001583F0; // type:func
 shockwave_update_all = 0x001583F8; // type:func
+shockwave_spawn = 0x00158480; // type:func
 shockwave_init_none = 0x00158590; // type:func
 shockwave_init_expand_3d = 0x00158598; // type:func
 shockwave_init_ring_rise = 0x001585A8; // type:func

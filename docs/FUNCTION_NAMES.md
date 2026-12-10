@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 70 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 53 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 54 |
 | 1 | subsystem clear, exact role guessed | 1 |
 | 0 | best guess | 1819 |
 
@@ -160,6 +160,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00159578` | `func_00159578` - -> `Particle_InitMotionKeepColor` 2 | Particle_InitMotion without the colour reset: 60-frame timer and the motion area (speed, accel, spin, cos/sin of pitch and yaw) from scale and rot. |
 | 2026-12-10 | `00159830` | `func_00159830` - -> `Particle_InitColorFade` 2 | Sets the timer to duration and turns the target colour in the work area into a per-frame step over the frames from duration to fade_start. |
 | 2026-12-10 | `00152980` | `func_00152980` - -> `Orb_Init` 2 | effect_orb_enter queues it as the first step; it installs the orb update, hit, child-hit and damage handlers, clears the linked bone effect and picks the first mode with effect_orb_choose_mode. |
+| 2026-12-10 | `00158480` | `func_00158480` - -> `shockwave_spawn` 2 | takes the first free entry of the 32-entry shockwave pool (D_00205B70, run by shockwave_update_all), fills type, position, direction, strength, radius and duration, calls the type init from D_003306D8 and returns the entry (NULL when full) |
 
 ## Functions
 
@@ -1212,6 +1213,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00158280` | enemy_w47_c_debug_menu_edit_sfx | 0 | inherited from the handover, not reviewed |
 | `001583F0` | enemy_debug_menu_noop | 0 | inherited from the handover, not reviewed |
 | `001583F8` | shockwave_update_all | 0 | inherited from the handover, not reviewed |
+| `00158480` | shockwave_spawn | 2 | takes the first free entry of the 32-entry shockwave pool (D_00205B70, run by shockwave_update_all), fills type, position, direction, strength, radius and duration, calls the type init from D_003306D8 and returns the entry (NULL when full) |
 | `00158590` | shockwave_init_none | 0 | inherited from the handover, not reviewed |
 | `00158598` | shockwave_init_expand_3d | 0 | inherited from the handover, not reviewed |
 | `001585A8` | shockwave_init_ring_rise | 0 | inherited from the handover, not reviewed |

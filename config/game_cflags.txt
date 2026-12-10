@@ -8,3 +8,4 @@
 # Example:
 #   src/game/core/example.c -G 0   # reads its small globals with lui/addiu
 src/game/map/beam_step.c -G 8 -fno-gcse   # reloads step_timer for the call after the if; gcse PRE would reuse the compare's load
+src/game/enemy/shockwave_spawn.c -G 8 -fno-gcse   # keeps the free-slot loop and its exit test as retail lays them out; gcse merges the bound test into a found flag

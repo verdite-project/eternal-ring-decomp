@@ -37,7 +37,7 @@ void effect_behav_dive_finish(ActorCtrl *ctrl, ModelInstance *actor) {
             if (D_0035BF74 < (f32)(++ACTOR_WORK(ctrl, ActorWorkSpawn)->action_timer)) {
                 effect_behav_copy_spawn_pos(
                         pos, ctrl, ACTOR_WORK(ctrl, ActorWorkSpawn)->spawn_slot);
-                func_00158480(3, pos, actor->rot, (s32)D_0035BF80, D_0035BF78, D_0035BF7C);
+                shockwave_spawn(3, pos, actor->rot, (s32)D_0035BF80, D_0035BF78, D_0035BF7C);
                 ctrl->step_state++;
             }
         }
