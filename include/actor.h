@@ -357,7 +357,9 @@ typedef struct ActorWorkAction {
 } ActorWorkAction;
 
 typedef struct ActorWorkBeam {
-    u8 pad_00[0xE];
+    u8 pad_00[0x8];
+    s8 hit_flag;
+    u8 pad_09[0x5];
     s8 turn_side;
     s8 sub_phase;
     u8 pad_10[0x4];

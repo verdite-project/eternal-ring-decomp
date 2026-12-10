@@ -39,7 +39,7 @@ void Stalker_Init(ActorCtrl *ctrl);
 void func_00137428(ActorCtrl *ctrl);
 void Stalker_MeleeAttack(ActorCtrl *ctrl, ModelInstance *target);
 void Stalker_KeepDistance(ActorCtrl *ctrl, f32 target_dist);
-void func_001381D0(ActorCtrl *ctrl, ModelInstance *target);
+void Sentinel_MeleeStrike(ActorCtrl *ctrl, ModelInstance *actor);
 s32 model_behav_try_dodge(ActorCtrl *ctrl);
 s32 model_behav_can_dodge_dir(ActorCtrl *ctrl, f32 dir_x, f32 dir_z);
 void model_behav_stalk_approach(ActorCtrl *ctrl);

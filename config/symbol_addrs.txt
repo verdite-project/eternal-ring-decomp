@@ -1128,6 +1128,7 @@ model_behav_stalk_update = 0x001378D0; // type:func
 Stalker_KeepDistance = 0x001378D8; // type:func
 Sentinel_Init = 0x001379A0; // type:func
 model_behav_sentinel_idle = 0x00137A10; // type:func
+Sentinel_MeleeStrike = 0x001381D0; // type:func
 model_w46_i_sentinel_beam = 0x00138370; // type:func
 model_behav_sentinel_update = 0x00138540; // type:func
 model_behav_sentinel_clear_beam = 0x001385E8; // type:func

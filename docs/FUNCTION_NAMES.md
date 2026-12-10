@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 141 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 142 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -262,6 +262,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00161E00` | `effect_fx_orient_from_vel` 0 -> `Particle_OrientToVelocity` 2 | sets rot from the toss velocity (yaw atan2 x/z, pitch atan2 -y/xz) plus a quarter turn unless flag 0x100 |
 | 2026-12-10 | `00132278` | `func_00132278` - -> `ActorDebug_RunMenu` 2 | steps a cursor over the five-line actor_debug_menu table with the debug pad and starts the chosen line step handler on confirm |
 | 2026-12-10 | `00136760` | `func_00136760` - -> `ModelCombat_CastAimedSpell` 2 | turns to the target, plays anim 10, spawns aimed spell 0x83 from bone 10 at frame 26, back to model_combat_idle when the anim ends |
+| 2026-12-10 | `001381D0` | `func_001381D0` - -> `Sentinel_MeleeStrike` 2 | plays sfx 1 and anim 16, in close range plays sfx 0 and applies a hit while bone 3 is in frames 30-43, then back to model_behav_sentinel_idle |
 
 ## Functions
 
@@ -718,6 +719,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001378D8` | Stalker_KeepDistance | 2 | turns toward the target, damps the move speed when it points the wrong way, accelerates away (to -3) inside target_dist and toward (to 4) outside it, and moves forward; the stalker steps call it with their range thresholds and 210 |
 | `001379A0` | Sentinel_Init | 2 | installs the sentinel callbacks (model_behav_sentinel_update, _clear_beam, _on_damage, _on_death, model_w46_i_sentinel_on_alert), clears its beam and work state and queues model_behav_sentinel_idle |
 | `00137A10` | model_behav_sentinel_idle | 0 | inherited from the handover, not reviewed |
+| `001381D0` | Sentinel_MeleeStrike | 2 | plays sfx 1 and anim 16, in close range plays sfx 0 and applies a hit while bone 3 is in frames 30-43, then back to model_behav_sentinel_idle |
 | `00138370` | model_w46_i_sentinel_beam | 0 | inherited from the handover, not reviewed |
 | `00138540` | model_behav_sentinel_update | 0 | inherited from the handover, not reviewed |
 | `001385E8` | model_behav_sentinel_clear_beam | 0 | inherited from the handover, not reviewed |

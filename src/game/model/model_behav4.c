@@ -37,7 +37,7 @@ void model_behav_sentinel_idle(ActorCtrl *ctrl, ModelInstance *target) {
         if (ctrl->wait_timer <= 0) {
             if (ACTOR_WORK(ctrl, ActorWorkBeam)->idle_frames >= 0x79) {
                 if (band == 0) {
-                    entity_w31_d_queue_step_handler(ctrl, func_001381D0);
+                    entity_w31_d_queue_step_handler(ctrl, Sentinel_MeleeStrike);
                 } else {
                     entity_w31_d_queue_step_handler(ctrl, model_w46_i_sentinel_beam);
                 }
