@@ -12,9 +12,9 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 286 |
-| 1 | subsystem clear, exact role guessed | 96 |
-| 0 | best guess | 1807 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 287 |
+| 1 | subsystem clear, exact role guessed | 98 |
+| 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -519,6 +519,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001B6610` | `func_001B6610` - -> `BrightBoltSpell_Init` 1 | Init table entry of the kind whose states (D_0034C850) launch, fly and burst it: offsets it forward, binds the target, starts state 0 |
 | 2026-12-10 | `001B6288` | `func_001B6288` - -> `HeldOrbSpell_Init` 1 | Init of the spell updated by HeldOrbSpell_Update: offsets it forward, binds the target, 200-frame timer, sets flag 0x10000 |
 | 2026-12-10 | `001B62E8` | `func_001B62E8` - -> `HeldOrbSpell_Update` 1 | Holds the orb in front of its owner (ui_w36_j_spell_align_to_target) scaled by the charge at work 0x4C; at full charge it flies and spawns kind 0x10 on impact (ui_w36_j_spell_spawn_impact); at zero it ends |
+| 2026-12-10 | `00186D70` | `func_00186D70` - -> `ArcBurstSpell_Init` 2 | Init of spell kind 0x1A (D_0034BB30), whose strike state is ArcBurstSpell_Strike; same body as WaveSpell_Init |
+| 2026-12-10 | `001835E0` | `func_001835E0` - -> `ChargeOrbSpell_Init` 1 | Init of spell kind 0xF (D_0034BB30): fall speed 25, gravity 1 and a charge of 0.1 that ChargeOrbSpell_Update grows the orb by |
+| 2026-12-10 | `00183618` | `func_00183618` - -> `ChargeOrbSpell_Update` 1 | Update of spell kind 0xF (D_0034BD68): while charging it sits between two bones of its caster scaled by the charge, at full charge it is thrown and falls, spawning kind 0x10 on impact |
 
 ## Functions
 
@@ -2010,6 +2013,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00182ED8` | effect_emit_d_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `00183150` | effect_emit_d_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `001833D0` | effect_emit_d_spell_c_init | 0 | inherited from the handover, not reviewed |
+| `001835E0` | ChargeOrbSpell_Init | 1 | Init of spell kind 0xF (D_0034BB30): fall speed 25, gravity 1 and a charge of 0.1 that ChargeOrbSpell_Update grows the orb by |
+| `00183618` | ChargeOrbSpell_Update | 1 | Update of spell kind 0xF (D_0034BD68): while charging it sits between two bones of its caster scaled by the charge, at full charge it is thrown and falls, spawning kind 0x10 on impact |
 | `00183930` | effect_emit_d_burst_init | 0 | inherited from the handover, not reviewed |
 | `00183D78` | effect_emit_d_beam_init | 0 | inherited from the handover, not reviewed |
 | `00183D88` | effect_emit_d_beam_update | 0 | inherited from the handover, not reviewed |
@@ -2025,6 +2030,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001866B8` | effect_w35_c_beam_noop_a | 0 | inherited from the handover, not reviewed |
 | `001866C0` | effect_w35_c_beam_noop_b | 0 | inherited from the handover, not reviewed |
 | `001866C8` | effect_w45_a_drop_spell_c | 0 | inherited from the handover, not reviewed |
+| `00186D70` | ArcBurstSpell_Init | 2 | Init of spell kind 0x1A (D_0034BB30), whose strike state is ArcBurstSpell_Strike; same body as WaveSpell_Init |
 | `00186DD8` | effect_w33_e_update | 0 | inherited from the handover, not reviewed |
 | `00186E10` | effect_w33_e_state_0 | 0 | inherited from the handover, not reviewed |
 | `00187640` | ArcBurstSpell_Strike | 2 | kind 0x1A state 3 (D_0034C150[3]); same body as WaveSpell_Strike (target damage at timer 0x3C, flashes, spark burst at 0x2D, sparks pulled in from a sphere) with palettes 4/8 |

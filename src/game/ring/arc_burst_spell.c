@@ -13,6 +13,8 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 
+INCLUDE_ASM(func_00186E28);
+
 INCLUDE_ASM(func_00187150);
 
 void ArcBurstSpell_Strike(Spell *spell) {
