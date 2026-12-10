@@ -4,24 +4,4 @@
 
 #include "common.h"
 
-typedef struct {
-    s8 item_count; /* 0x000 */
-    s8 open_frames; /* 0x001 */
-    s16 width; /* 0x002 */
-    s16 start_x; /* 0x004 */
-    s16 start_y; /* 0x006 */
-    s16 target_x; /* 0x008 */
-    s16 target_y; /* 0x00A */
-    s32 flags; /* 0x00C */
-    s8 labels[8][0x50]; /* 0x010 */
-    s32 state; /* 0x290 */
-    s16 cur_x[8]; /* 0x294 */
-    s16 cur_y[8]; /* 0x2A4 */
-    s32 timer; /* 0x2B4 */
-    s32 selected; /* 0x2B8 */
-    s32 close_req; /* 0x2BC */
-    s8 sfx_ids[8]; /* 0x2C0 */
-} EffectEmitAConfigMenu;
-
-extern EffectEmitAConfigMenu effect_config_menus[];
 #endif

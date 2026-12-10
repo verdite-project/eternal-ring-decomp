@@ -2,6 +2,7 @@
 #include "common.h"
 #include "item/item_act_a.h"
 #include "game/item.h"
+#include "game/ui.h"
 
 void item_act_a_set_cursor_target(s32 target_x, s32 target_y, s32 duration) {
     item_cursor_interp.start_x = D_0035C504;
@@ -13,7 +14,7 @@ void item_act_a_set_cursor_target(s32 target_x, s32 target_y, s32 duration) {
 }
 
 void item_act_a_move_cursor_to_slot(s32 slot_idx, s32 row_idx, s32 duration) {
-    ItemActAMenuSlot *slot;
+    ListMenu *slot;
 
     item_cursor_interp.start_x = D_0035C504;
     slot = &effect_config_menus[slot_idx];

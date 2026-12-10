@@ -4,12 +4,4 @@
 
 #include "common.h"
 
-typedef struct {
-    u8 pad_00[0x08];
-    s16 pos_x;
-    s16 pos_y;
-    u8 pad_0C[0x2BC];
-} ItemActAMenuSlot;
-
-extern ItemActAMenuSlot effect_config_menus[];
 #endif

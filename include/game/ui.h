@@ -20,6 +20,28 @@ typedef struct {
     u8 data[0];
 } UiImageBlock;
 
+/* A list menu window (effect_config_menus[n]): up to eight labelled entries, the window's
+   position, the per-entry cursor positions and the selected entry. */
+typedef struct {
+    s8 item_count;
+    s8 open_frames;
+    s16 width;
+    s16 start_x;
+    s16 start_y;
+    s16 pos_x;
+    s16 pos_y;
+    s32 flags;
+    s8 labels[8][0x50];
+    s32 state;
+    s16 cur_x[8];
+    s16 cur_y[8];
+    s32 timer;
+    s32 selected;
+    s32 close_req;
+    s8 sfx_ids[8];
+} ListMenu;
+
+extern ListMenu effect_config_menus[];
 extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
 
@@ -83,6 +105,7 @@ s32 func_0016B6F0(s32 mode, s32 param1);
 void func_00177858(s32 pos_x, s32 pos_y, s8 *text);
 void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 s32 func_001B86C0(void);
+void ListMenu_Open(s32 menu_id, s32 selected);
 void UiPanel_DrawBackground(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 alpha);
 s32 func_00166A60(s32 ring_id);
 void func_00175DD8(s32 x, s32 y, s32 color, s32 width, s32 style, s32 alpha);

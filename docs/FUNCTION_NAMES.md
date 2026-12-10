@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 164 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 165 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1818 |
 
@@ -287,6 +287,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00165420` | `func_00165420` - -> `RingMenu_Init` 2 | Sets ring_menu_work to the start state of the given mode, resets the menu cursor, sums the learned magic levels, clears the equip slots and the ring menu buffer it is given and points ring_menu_list_entries into it |
 | 2026-12-10 | `00166900` | `func_00166900` - -> `UiPanel_DrawBackground` 1 | Draws UI image 3 stretched over the given rectangle with the given grey level; called by the menu screens before their contents |
 | 2026-12-10 | `00165580` | `func_00165580` - -> `RingMenu_Update` 2 | Calls the ring_menu_state_handlers entry for ring_menu_work.state each frame, draws the menu prompts and counts frames while the result is not negative, returns ring_menu_work.result |
+| 2026-12-10 | `0016B5E8` | `func_0016B5E8` - -> `ListMenu_Open` 2 | Sets the list menu state to 1 with the given selection, resets every entry to the start position and sends the cursor to the selected entry; effect_emit_a_close_menu beside it sets the state back to 0 |
 
 ## Functions
 
@@ -1606,6 +1607,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00169E80` | UiBorder_DrawVLine | 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
 | `0016B438` | effect_emit_a_draw_element_icon | 0 | inherited from the handover, not reviewed |
 | `0016B5D8` | effect_emit_a_noop | 0 | inherited from the handover, not reviewed |
+| `0016B5E8` | ListMenu_Open | 2 | Sets the list menu state to 1 with the given selection, resets every entry to the start position and sends the cursor to the selected entry; effect_emit_a_close_menu beside it sets the state back to 0 |
 | `0016B6C8` | effect_emit_a_close_menu | 0 | inherited from the handover, not reviewed |
 | `0016BFB0` | item_w28_i_draw_item_preview | 0 | inherited from the handover, not reviewed |
 | `0016CA38` | item_act_c_reset_list_menu | 0 | inherited from the handover, not reviewed |
