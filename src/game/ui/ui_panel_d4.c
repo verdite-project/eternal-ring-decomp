@@ -20,7 +20,7 @@ void ui_panel_d_update_core_orb(Spell *spell) {
     f32 vel[4];
     Vec4 scale;
     Vec4 color;
-    EffectSlot *orb;
+    Particle *orb;
     f32 pulse_scale;
 
     orb = SPELL_AS(spell, SpellEffectState)->effect;
@@ -36,7 +36,7 @@ void ui_panel_d_update_core_orb(Spell *spell) {
         spell->timer = 1;
     } else {
         spell->timer = 2;
-        orb->unk_0C = 2;
+        orb->timer = 2;
         ui_menu_effect_pulse_core_orb(spell);
         if ((game_frame_counter % 10U) == 0) {
             func_001B9AF8(spell);

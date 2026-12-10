@@ -11,7 +11,7 @@
 void player_w48_h_beam_charge_update(Spell *spell) {
     Vec4 scale;
     Vec4 color;
-    EffectSlot *effect_slot;
+    Particle *effect_slot;
 
     scale = D_00355F00;
     color = effect_color_128_vec4;

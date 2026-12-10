@@ -24,7 +24,7 @@ void effect_w31_h_beam_emitter_init(Spell *spell) {
 }
 
 void effect_w31_h_beam_emitter_update(Spell *spell) {
-    EffectSlot *particle = SPELL_AS(spell, SpellEffectState)->effect;
+    Particle *particle = SPELL_AS(spell, SpellEffectState)->effect;
 
     if (spell->max_timer != 0) {
         particle->active = 0;

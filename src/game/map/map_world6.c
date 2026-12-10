@@ -37,12 +37,12 @@ void map_spell_drop_hide_target(Spell *spell) {
 }
 
 void map_spell_drop_offset_target(Spell *spell, f32 offset_y) {
-    EffectSlot *slot;
+    Particle *slot;
     ModelInstance *actor;
 
     slot = SPELL_WORK(spell, SpellWorkMove)->active_slot;
     actor = slot->model;
-    slot->pos_y = spell->pos[1] - offset_y;
+    slot->pos[1] = spell->pos[1] - offset_y;
     if (actor->render_flags & 1) {
         func_001132B0((s32)actor);
     }

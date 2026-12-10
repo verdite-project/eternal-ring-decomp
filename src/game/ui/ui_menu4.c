@@ -40,7 +40,7 @@ void ui_menu_effect_spawn_core_orb(Spell *spell) {
 
 void ui_menu_effect_pulse_core_orb(Spell *spell) {
     f32 pulse;
-    EffectSlot *orb;
+    Particle *orb;
 
     orb = SPELL_AS(spell, SpellEffectState)->effect;
     pulse = (f32)(sinf(PI - (((f32)(spell->timer % 60U) / 60.0f) * TWO_PI)) * 0.2f + 1.0);

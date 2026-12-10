@@ -2,6 +2,7 @@
 #define ER_ACTOR_H
 
 #include "common.h"
+#include "particle.h"
 
 /* One node of a model's hierarchy. A model is an array of them; a model pointer points at
    its first bone. */
@@ -522,19 +523,6 @@ struct ActorData {
 
 /* the low byte of unk_1E4, as ui_menu_effect_check_target_flag80 loads it (lbu) */
 #define ACTOR_DATA_FLAGS_LO(data) (*(u8 *)&(data)->unk_1E4)
-/* A spawned effect instance, as func_00158AD8 returns it: whether it is live, the model it
-   draws or holds, and its height and scale. Spells keep one where they track their effect. */
-typedef struct EffectSlot {
-    u16 active;
-    u16 pad_02;
-    ModelInstance *model;
-    u8 pad_08[4];
-    s32 unk_0C;
-    u8 pad_10[4];
-    f32 pos_y;
-    u8 pad_18[0x18];
-    f32 scale[3];
-} EffectSlot;
 
 /* The parameters of a kind of spell (Spell.meta; spell_def_table holds them, 0x40 bytes each):
    its id, hit shapes (kind and radius/height of two volumes), range, speed, whether the owner
@@ -565,7 +553,7 @@ extern u8 *spell_def_table;
 
 typedef struct SpellWorkVel {
     u8 pad_00[0x24];
-    EffectSlot *active_slot;
+    Particle *active_slot;
     u8 pad_28[0x8];
     f32 vel[4];
     u8 pad_40[0x10];
@@ -609,7 +597,7 @@ typedef struct SpellWorkEmit {
 
 typedef struct SpellWorkMove {
     u8 pad_00[0x24];
-    EffectSlot *active_slot;
+    Particle *active_slot;
     void *effect;
     u8 pad_2C[0x4];
     f32 move_speed;
@@ -637,7 +625,7 @@ typedef struct SpellExtraWords {
 /* Kinds that keep the handle of an effect they spawned where the others keep `state`. */
 typedef struct SpellEffectState {
     u8 pad_00[0x18];
-    EffectSlot *effect;
+    Particle *effect;
 } SpellEffectState;
 
 /* Kinds whose target is another spell (a homing or absorbing spell). */

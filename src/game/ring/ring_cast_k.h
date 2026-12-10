@@ -17,7 +17,7 @@ typedef struct {
     s32 state; /* 0x18 */
     s32 phase_timer; /* 0x1C */
     ActorCtrl *target_actor; /* 0x20 */
-    EffectSlot *active_slot; /* 0x24 */
+    Particle *active_slot; /* 0x24 */
     u8 pad_28[0x28]; /* 0x28 */
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */

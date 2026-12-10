@@ -10,7 +10,7 @@
 
 typedef union {
     s32 life;
-    EffectSlot *particle;
+    Particle *particle;
 } EffectW31HSpellState;
 
 extern const Vec4 effect_scale_one_vec4;

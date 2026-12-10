@@ -10,7 +10,7 @@
 void ring_spell_beam_init(Spell *spell) {
     Vec4 unused_vec;
     Vec4 color;
-    EffectSlot *effect_slot;
+    Particle *effect_slot;
 
     spell->state = 0;
     spell->phase_timer = 0;

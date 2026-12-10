@@ -25,14 +25,17 @@ typedef struct {
     f32 color[3];
 } ParticleExtra;
 
-/* One particle of the particle pool: its kind (`type` indexes the kinds' init and update
-   callback tables), a frame timer, position, angles, scale and colour. The area `work` is laid
-   out per kind by the ParticleWork* records (reached with PARTICLE_WORK, as for ActorCtrl). */
-typedef struct {
-    s16 active_id;
+/* One particle of the particle pool (0x200 of them in memory_work_buf_primary), as
+   func_00158AD8 spawns and returns it: `active` is its pool index + 1 while in use, the model
+   it draws, its kind (`type` indexes the kinds' init and update callback tables), a frame
+   timer, position, angles, scale and colour. Spells keep one where they track their effect.
+   The area `work` is laid out per kind by the ParticleWork* records (reached with
+   PARTICLE_WORK, as for ActorCtrl). */
+typedef struct Particle {
+    s16 active;
     u8 sub_state;
     u8 flags;
-    u8 pad_04[4];
+    struct ModelInstance *model;
     s32 type;
     u32 timer;
     f32 pos[4];
