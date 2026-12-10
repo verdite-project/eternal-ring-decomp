@@ -169,8 +169,10 @@ void Texture_UploadStagePage(s32 unused, s32 page);
 u8 *Texture_UploadTableGuarded(s32 guard_flag, u8 *base, s32 upload);
 u8 *Texture_UploadTableMode1(s32 guard_flag, u8 *base, s32 upload);
 u8 *Texture_UploadTable(u8 *base, s32 upload);
+
 /* The texture table of the loaded model pack. */
 extern u8 *tex_table_base_ptr;
+
 void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
 void Vu1_UploadMicroprograms(void);

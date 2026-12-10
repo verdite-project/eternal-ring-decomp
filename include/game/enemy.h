@@ -214,6 +214,7 @@ void enemy_stalker_patrol(ActorCtrl *ctrl, ModelInstance *target);
 void enemy_stalker_wait(ActorCtrl *ctrl);
 void enemy_stalker_die_fade(ActorCtrl *ctrl, ModelInstance *target);
 void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target);
+
 /* A wyvern action: the sub-handler the wyvern's step handlers run each frame. */
 typedef void (*EnemyActionFn)(ActorCtrl *ctrl);
 

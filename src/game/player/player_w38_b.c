@@ -2,6 +2,7 @@
 #include "common.h"
 #include "player/player_w38_b.h"
 #include "game/player.h"
+#include "game/ring.h"
 #include "game/sound.h"
 #include "actor.h"
 #include "game/effect.h"
@@ -18,5 +19,5 @@ void player_w38_b_heal_init(Spell *spell) {
     spell->timer = 0x3C;
     spell->active_flag = 0;
     sound_ops_a_play_se_simple(0x204, 0x3C006C);
-    func_00197590();
+    HealWaveSpell_SpawnSprites();
 }

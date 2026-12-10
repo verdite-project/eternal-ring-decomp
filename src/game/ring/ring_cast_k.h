@@ -34,8 +34,6 @@ void ring_cast_k_update_bolt(RingCastKSpell *spell);
 void ring_cast_k_update_snare(RingCastKSpell *spell);
 void ring_cast_k_snare_flash(RingCastKSpell *spell);
 void ring_cast_k_snare_fade(RingCastKSpell *spell);
-void ring_cast_k_hide_target(RingCastKSpell *spell);
-void ring_cast_k_release_target(RingCastKSpell *spell);
 void ring_cast_k_update_wave(RingCastKSpell *spell);
 void ring_cast_k_wave_start(RingCastKSpell *spell);
 #endif

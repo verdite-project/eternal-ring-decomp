@@ -78,7 +78,6 @@ typedef struct Particle {
 /* A kind's init or update callback. */
 typedef void (*ParticleFn)(Particle *particle);
 
-
 /* Kinds that fly along an angle: speed and its change per frame, the spin added to rot[2] per
    frame, and the cosine and sine of rot[0] (pitch) and rot[1] (yaw). */
 typedef struct {

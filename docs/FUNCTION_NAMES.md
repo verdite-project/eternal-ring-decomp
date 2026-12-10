@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 227 |
-| 1 | subsystem clear, exact role guessed | 25 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 228 |
+| 1 | subsystem clear, exact role guessed | 31 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -386,6 +386,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00198580` | `func_00198580` - -> `MissileSpell_Launch` 1 | State 0 of the spell kind whose update is ring_spell_missile_update (state table D_0034C2A0): at timer 10 spawns spell 0xE at the spell, then plays a sound and enters the flight state. |
 | 2026-12-10 | `00198618` | `func_00198618` - -> `MissileSpell_Fly` 1 | State 1 of the same kind: moves the spell with the shared flight handler, tests it for hits (func_0017C738) and on a hit plays two sounds and ends; otherwise draws its trail. |
 | 2026-12-10 | `00199660` | `func_00199660` - -> `BoltSpell_Init` 1 | Init of the kind whose update is ring_cast_k_update_bolt (init table D_0034BB30): binds the target and starts the spell 32 units back along its direction. |
+| 2026-12-10 | `001973F8` | `func_001973F8` - -> `HealWaveSpell_Update` 2 | Update of the spell kind initialised by player_w38_b_heal_init (tables D_0034BB30/D_0034BD68): flashes the screen and at timer 60 adds HP computed by func_001BBC00 from the player's stats and the spell's element power. |
+| 2026-12-10 | `00197590` | `func_00197590` - -> `HealWaveSpell_SpawnSprites` 1 | Called by player_w38_b_heal_init: spawns 32 screen sprites (particle kind 0x35) in random places along the bottom of the screen in palette colour 4. |
+| 2026-12-10 | `00197028` | `func_00197028` - -> `SnareSpell_Strike` 1 | State 2 of the kind whose states are ring_spell_snare_charge/lock (state table D_0034C290): at timer 180 and 105 spawns the strike effects with sounds, flashes the screen and at 105 tests the spell for hits (func_0017C738). |
+| 2026-12-10 | `00196690` | `func_00196690` - -> `VortexSpell_Grow` 1 | State 1 of the kind updated by map_spell_vortex_update (state table D_0034C278): in its last 20 frames draws the ring (func_001A4A68) and grows its second size by 2.5 a frame. |
+| 2026-12-10 | `00196818` | `func_00196818` - -> `VortexSpell_Strike` 1 | State 2 of the same kind: draws the ring, at timer 145 spawns rings with a sound and tests the spell for hits (func_0017C738), then flashes the screen. |
+| 2026-12-10 | `00199E40` | `func_00199E40` - -> `TargetSnareSpell_Grow` 1 | State 0 of the kind updated by ring_cast_k_update_snare (state table D_0034C2C8): scales its effects up over 120 frames, then hides and releases the target. |
+| 2026-12-10 | `00199FC8` | `func_00199FC8` - -> `TargetSnareSpell_Strike` 1 | State 1 of the same kind: at timer 70 spawns the strike effects, tests the spell for hits (func_0017C738) and flashes the screen. |
 
 ## Functions
 
@@ -2011,6 +2018,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00196498` | player_w49_h_spell_g_init | 0 | inherited from the handover, not reviewed |
 | `00196538` | map_spell_vortex_update | 0 | inherited from the handover, not reviewed |
 | `00196570` | map_spell_vortex_charge | 0 | inherited from the handover, not reviewed |
+| `00196690` | VortexSpell_Grow | 1 | State 1 of the kind updated by map_spell_vortex_update (state table D_0034C278): in its last 20 frames draws the ring (func_001A4A68) and grows its second size by 2.5 a frame. |
+| `00196818` | VortexSpell_Strike | 1 | State 2 of the same kind: draws the ring, at timer 145 spawns rings with a sound and tests the spell for hits (func_0017C738), then flashes the screen. |
 | `00196C00` | map_spell_vortex_fade | 0 | inherited from the handover, not reviewed |
 | `00196CD0` | ring_spell_snare_hide_target | 0 | inherited from the handover, not reviewed |
 | `00196CE0` | ring_spell_snare_release_target | 0 | inherited from the handover, not reviewed |
@@ -2018,10 +2027,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00196E08` | ring_spell_snare_update | 0 | inherited from the handover, not reviewed |
 | `00196E40` | ring_spell_snare_charge | 0 | inherited from the handover, not reviewed |
 | `00196F40` | ring_spell_snare_lock | 0 | inherited from the handover, not reviewed |
+| `00197028` | SnareSpell_Strike | 1 | State 2 of the kind whose states are ring_spell_snare_charge/lock (state table D_0034C290): at timer 180 and 105 spawns the strike effects with sounds, flashes the screen and at 105 tests the spell for hits (func_0017C738). |
 | `00197288` | ring_spell_snare_fade | 0 | inherited from the handover, not reviewed |
 | `00197358` | ring_spell_snare_hide_actor | 0 | inherited from the handover, not reviewed |
 | `00197368` | ring_spell_snare_show_actor | 0 | inherited from the handover, not reviewed |
 | `00197390` | player_w38_b_heal_init | 0 | inherited from the handover, not reviewed |
+| `001973F8` | HealWaveSpell_Update | 2 | Update of the spell kind initialised by player_w38_b_heal_init (tables D_0034BB30/D_0034BD68): flashes the screen and at timer 60 adds HP computed by func_001BBC00 from the player's stats and the spell's element power. |
+| `00197590` | HealWaveSpell_SpawnSprites | 1 | Called by player_w38_b_heal_init: spawns 32 screen sprites (particle kind 0x35) in random places along the bottom of the screen in palette colour 4. |
 | `001977E8` | ring_spell_cure_init | 0 | inherited from the handover, not reviewed |
 | `00198158` | ring_spell_barrier_init | 0 | inherited from the handover, not reviewed |
 | `001984E8` | MissileSpell_Init | 1 | Init of the spell kind whose update is ring_spell_missile_update: offsets the spell 96 ahead of its caster and binds it to its target, then its states fly it at the target (func_00198618). |
@@ -2038,6 +2050,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00199718` | ring_cast_k_update_bolt | 0 | inherited from the handover, not reviewed |
 | `00199D48` | player_w39_c_spell_init | 0 | inherited from the handover, not reviewed |
 | `00199E08` | ring_cast_k_update_snare | 0 | inherited from the handover, not reviewed |
+| `00199E40` | TargetSnareSpell_Grow | 1 | State 0 of the kind updated by ring_cast_k_update_snare (state table D_0034C2C8): scales its effects up over 120 frames, then hides and releases the target. |
+| `00199FC8` | TargetSnareSpell_Strike | 1 | State 1 of the same kind: at timer 70 spawns the strike effects, tests the spell for hits (func_0017C738) and flashes the screen. |
 | `0019A288` | ring_cast_k_snare_flash | 0 | inherited from the handover, not reviewed |
 | `0019A300` | ring_cast_k_snare_fade | 0 | inherited from the handover, not reviewed |
 | `0019A3D0` | ring_cast_k_hide_target | 0 | inherited from the handover, not reviewed |

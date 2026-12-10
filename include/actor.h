@@ -743,6 +743,15 @@ typedef struct SpellWorkSky {
     u8 pad_40[0x10];
 } SpellWorkSky;
 
+/* The vortex spell: the two sizes of the ring it draws (func_001A4A68), grown and shrunk by its
+   states. */
+typedef struct SpellWorkVortex {
+    u8 pad_00[0x3C];
+    f32 unk_3C;
+    f32 unk_40;
+    u8 pad_44[0xC];
+} SpellWorkVortex;
+
 typedef struct SpellExtraHits {
     u8 pad_00[0x80];
     u8 hit_bits[32];
