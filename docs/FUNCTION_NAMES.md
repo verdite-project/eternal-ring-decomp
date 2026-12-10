@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 0 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 8 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 0 |
 | 1 | subsystem clear, exact role guessed | 0 |
-| 0 | best guess | 1931 |
+| 0 | best guess | 1923 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -36,6 +36,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 
 | date | address | change | evidence |
 | --- | --- | --- | --- |
+| 2026-12-10 | `001CA170` | `TextLog_LoadFont` 0 -> `TextLog_LoadFont` 3 | Uploads the unit's 256x128 4-bit font image and its 8x2 palette with sceGsExecLoadImage, then sends a GIF packet over DMA channel 2. |
+| 2026-12-10 | `001CA370` | `TextLog_SetWindow` 0 -> `TextLog_SetWindow` 3 | Stores left/top/width/height/depth of the text window from its arguments, resets the colour to white and empties the text buffer. |
+| 2026-12-10 | `001CA408` | `TextLog_PutChar` 0 -> `TextLog_PutChar` 3 | Writes one sprite (two corners with UV from the character code, colour and position) into the text packet and advances it. |
+| 2026-12-10 | `001CA4F0` | `TextLog_SendGsRegs` 0 -> `TextLog_SendGsRegs` 3 | Builds an A+D GIF packet of TEX0 (font and palette base), TEX1, PABE, ALPHA and other GS registers and sends it over DMA channel 2. |
+| 2026-12-10 | `001CA630` | `TextLog_AppendV` 0 -> `TextLog_AppendV` 3 | vsprintf into a local buffer, then memcpy onto the end of the 0x800-byte log text, clipped at its size. |
+| 2026-12-10 | `001CA6B0` | `TextLog_Printf` 0 -> `TextLog_Printf` 3 | Varargs wrapper: va_start and a call to TextLog_AppendV with the format. |
+| 2026-12-10 | `001CA6E8` | `TextLog_Flush` 0 -> `TextLog_Flush` 3 | Walks the log text, places each character with TextLog_PutChar (newline and wrap at the window), sends the sprite packet and empties the log. |
+| 2026-12-10 | `001CA8B0` | `TextLog_SetColor` 0 -> `TextLog_SetColor` 3 | Copies three ints from its argument into the log's red, green and blue. |
 
 ## Functions
 
@@ -1896,14 +1904,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001CA090` | Vector_WeightedSum4 | 0 | inherited from the handover, not reviewed (handover note: computes weighted xyz linear combination of four vectors on VU0) |
 | `001CA0C0` | Vector_Normalize | 0 | inherited from the handover, not reviewed (handover note: normalizes xyz vector to unit length on VU0) |
 | `001CA0F0` | Timer_Setup | 0 | inherited from the handover, not reviewed (handover note: configures EE timer registers and registers INTC handler) |
-| `001CA170` | TextLog_LoadFont | 0 | inherited from the handover, not reviewed (handover note: uploads debug 4-bit font texture and CLUT to GS and flushes texture cache) |
-| `001CA370` | TextLog_SetWindow | 0 | inherited from the handover, not reviewed (handover note: configures debug text log screen window, depth, and resets buffer) |
-| `001CA408` | TextLog_PutChar | 0 | inherited from the handover, not reviewed (handover note: queues one debug font glyph sprite into the text log GIF packet) |
-| `001CA4F0` | TextLog_SendGsRegs | 0 | inherited from the handover, not reviewed (handover note: sends GS texture and alpha state registers for debug text rendering) |
-| `001CA630` | TextLog_AppendV | 0 | inherited from the handover, not reviewed (handover note: formats and appends a varargs string into the debug text log buffer) |
-| `001CA6B0` | TextLog_Printf | 0 | inherited from the handover, not reviewed (handover note: printf wrapper forwarding varargs to TextLog_AppendV) |
-| `001CA6E8` | TextLog_Flush | 0 | inherited from the handover, not reviewed (handover note: builds glyph sprites from buffered log text and submits GIF DMA transfer) |
-| `001CA8B0` | TextLog_SetColor | 0 | inherited from the handover, not reviewed (handover note: sets RGB color used for subsequent debug text log glyphs) |
+| `001CA170` | TextLog_LoadFont | 3 | Uploads the unit's 256x128 4-bit font image and its 8x2 palette with sceGsExecLoadImage, then sends a GIF packet over DMA channel 2. |
+| `001CA370` | TextLog_SetWindow | 3 | Stores left/top/width/height/depth of the text window from its arguments, resets the colour to white and empties the text buffer. |
+| `001CA408` | TextLog_PutChar | 3 | Writes one sprite (two corners with UV from the character code, colour and position) into the text packet and advances it. |
+| `001CA4F0` | TextLog_SendGsRegs | 3 | Builds an A+D GIF packet of TEX0 (font and palette base), TEX1, PABE, ALPHA and other GS registers and sends it over DMA channel 2. |
+| `001CA630` | TextLog_AppendV | 3 | vsprintf into a local buffer, then memcpy onto the end of the 0x800-byte log text, clipped at its size. |
+| `001CA6B0` | TextLog_Printf | 3 | Varargs wrapper: va_start and a call to TextLog_AppendV with the format. |
+| `001CA6E8` | TextLog_Flush | 3 | Walks the log text, places each character with TextLog_PutChar (newline and wrap at the window), sends the sprite packet and empties the log. |
+| `001CA8B0` | TextLog_SetColor | 3 | Copies three ints from its argument into the log's red, green and blue. |
 | `001CA8D8` | Pad_Read | 0 | inherited from the handover, not reviewed (handover note: reads controller report via scePadRead and inverts held button bits) |
 | `001CA9A8` | Pad_StepRepeat | 0 | inherited from the handover, not reviewed (handover note: updates per-button auto-repeat countdown timers for a pad slot) |
 | `001CAA58` | Pad_Init | 0 | inherited from the handover, not reviewed (handover note: clears all pad slot state and initializes libpad) |

@@ -84,6 +84,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   frame; the unused `u8 reserved[0x80]` local reproduces it (without it, 1 of 2 instructions
   differs). Its `volatile` is not needed: the plain array matches too.
 
+- **A local declared through a typedef can compile differently from one declared with the
+  keyword type.** `TextLog_Flush` (`text_log.c`) matches with `int remaining` (or `signed`) and
+  differs in 51 of 113 instructions (register choice and the shape of the `remaining-- != 0`
+  loop test) with `s32 remaining`, although `s32` is `typedef int`. Renaming the local, moving
+  its declaration or `sptr` do not help. The other locals of the unit took `s32` without a
+  change. So a mechanical `int` -> `s32` retype must be checked per unit like any other edit; a
+  local that needs the keyword keeps it with a one-line reason.
 - **A float literal needs only its shortest exact decimal.** gcc writes the constant into a
   `li.s` and the assembler parses that decimal back without loss: for each of the 50 distinct
   `.lit4` values game C uses, the shortest decimal that rounds to the retail word gives that

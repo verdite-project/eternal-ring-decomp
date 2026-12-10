@@ -1,5 +1,4 @@
 /* Debug 4-bit font upload, GS state setup, and buffered text overlay (TextLog_LoadFont..TextLog_SetColor). */
-#include "debug/text_log.h"
 #include "gfx/gs.h"
 #include "sdk/eeregs.h"
 #include "sdk/libdma.h"
@@ -7,9 +6,10 @@
 #include "sdk/eekernel.h"
 #include "sdk/stdio.h"
 #include "sdk/string.h"
+#include "sdk/stdarg.h"
 #include "game/debug.h"
 
-char text_log_font_palette[0x40] = {
+static u8 text_log_font_palette[0x40] = {
     0x00,
     0x00,
     0x00,
@@ -76,7 +76,7 @@ char text_log_font_palette[0x40] = {
     0xFF,
 };
 
-char text_log_font[0x4000] = {
+static u8 text_log_font[0x4000] = {
     0x00,
     0x00,
     0x00,
@@ -16463,17 +16463,14 @@ char text_log_font[0x4000] = {
     0x00,
 };
 
+/* DMA sources: the DMAC reads quadwords */
 static u32 font_flush_packet[8] __attribute__((aligned(16)));
-static int gs_regs_packet[0x18] __attribute__((aligned(16)));
+static s32 gs_regs_packet[0x18] __attribute__((aligned(16))); /* DMA source */
 
 static TextLog text_log;
 static TextLogPacket text_log_packet;
 
-typedef char *va_list;
-
-#define va_start(ap, last) ((ap) = (char *)__builtin_next_arg(last) - 0x38)
-
-void TextLog_LoadFont(int font_base, int palette_base) {
+void TextLog_LoadFont(s32 font_base, s32 palette_base) {
     sceGsLoadImage image;
     u32 *packet;
 
@@ -16507,12 +16504,12 @@ void TextLog_LoadFont(int font_base, int palette_base) {
     }
 
     *D2_QWC = 2;
-    *D2_MADR = (int)font_flush_packet;
+    *D2_MADR = (s32)font_flush_packet;
     *D2_CHCR = D_CHCR_STR;
 }
 
-void TextLog_SetWindow(int window_x, int window_y, int width, int height, int offset_x,
-        int offset_y, int screen_width, int screen_height, int depth) {
+void TextLog_SetWindow(s32 window_x, s32 window_y, s32 width, s32 height, s32 offset_x,
+        s32 offset_y, s32 screen_width, s32 screen_height, s32 depth) {
     TextLog *log = &text_log;
 
     log->left = window_x + offset_x - screen_width / 2;
@@ -16531,12 +16528,12 @@ void TextLog_SetWindow(int window_x, int window_y, int width, int height, int of
 
 #define TEXT_LOG_UV_ONE_TEXEL 0x10
 
-void TextLog_PutChar(char character, int pos_x, int pos_y, int pos_z) {
+void TextLog_PutChar(char character, s32 pos_x, s32 pos_y, s32 pos_z) {
     TextLog *log = &text_log;
     TextLogGlyph *glyph = log->packet;
-    int code;
-    int tex_u;
-    int tex_v;
+    s32 code;
+    s32 tex_u;
+    s32 tex_v;
 
     code = character;
     if (code <= 0x20) {
@@ -16567,9 +16564,9 @@ void TextLog_PutChar(char character, int pos_x, int pos_y, int pos_z) {
 }
 
 void TextLog_SendGsRegs(void) {
-    int *packet;
+    s32 *packet;
 
-    packet = (int *)((u32)gs_regs_packet | EE_UNCACHED_ALIAS);
+    packet = (s32 *)((u32)gs_regs_packet | EE_UNCACHED_ALIAS);
     *packet++ = 0x8005;
     *packet++ = 0x10004000;
     *packet++ = 0xE;
@@ -16599,7 +16596,7 @@ void TextLog_SendGsRegs(void) {
     }
 
     *D2_QWC = 6;
-    *D2_MADR = (int)gs_regs_packet;
+    *D2_MADR = (s32)gs_regs_packet;
     *D2_CHCR = D_CHCR_STR;
 }
 
@@ -16607,8 +16604,8 @@ void TextLog_AppendV(char *format, char *args) {
     char line[0x400];
     TextLog *log;
     char *text;
-    int length;
-    int used;
+    s32 length;
+    s32 used;
 
     vsprintf(line, format, args);
     length = strlen(line);
@@ -16632,11 +16629,11 @@ void TextLog_Printf(char *format, ...) {
 
 void TextLog_Flush(void) {
     TextLogPacket *packet = &text_log_packet;
-    int vertex_count = 0;
-    int remaining = text_log.used;
+    s32 vertex_count = 0;
+    int remaining = text_log.used; /* s32 (the typedef) compiles this loop differently */
     char *text = text_log.text;
-    int pos_x;
-    int pos_y;
+    s32 pos_x;
+    s32 pos_y;
 
     text_log.packet = packet->glyphs;
     pos_x = text_log.left;
@@ -16672,7 +16669,7 @@ void TextLog_Flush(void) {
         while (*D2_CHCR & D_CHCR_STR) {
         }
 
-        *D2_QWC = ((int)text_log.packet - (int)&text_log_packet) >> 4;
+        *D2_QWC = ((s32)text_log.packet - (s32)&text_log_packet) >> 4;
         *D2_MADR = (u32)&text_log_packet & 0x7FFFFFFF;
         *D2_CHCR = D_CHCR_STR;
     }
@@ -16680,7 +16677,7 @@ void TextLog_Flush(void) {
     text_log.used = 0;
 }
 
-void TextLog_SetColor(int *color) {
+void TextLog_SetColor(s32 *color) {
     TextLog *log = &text_log;
 
     log->red = color[0];
