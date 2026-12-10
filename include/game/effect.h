@@ -5,14 +5,24 @@
 #include "actor.h"
 #include "particle.h"
 
+/* One of the six orbs of the orb-slot effect (kind 48): its position and the magic it stands for
+   (index into magic_info_table; 0: no orb). Orbs 0-2 gather on the left, 3-5 on the right. */
+typedef struct {
+    f32 pos[4];
+    u8 pad_10[0x24];
+    u8 magic_id;
+    u8 pad_35[0x4B];
+} EffectOrbSlot;
+
+extern EffectOrbSlot D_00210BB0[];
 extern s32 D_003306F8[4][4];
 extern f32 D_0034C310[4];
 extern const Vec4 D_00354DA0;
 extern const Vec4 D_00354DB0;
 extern const Vec4 D_00354DD0;
-extern const Vec4 D_00354DA0;
 
 s32 effect_behav_rand_slot(void);
+void func_00163368(f32 *from, f32 *to);
 void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible);
 void effect_behav_aim_wing_bones(ModelInstance *actor, f32 tilt);
 void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha);

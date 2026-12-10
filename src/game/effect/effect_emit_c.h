@@ -6,13 +6,6 @@
 #include "game/math.h"
 
 typedef struct {
-    f32 pos[4]; /* 0x00 */
-    u8 pad_10[0x24]; /* 0x10 */
-    u8 active; /* 0x34 */
-    u8 pad_35[0x4B]; /* 0x35 */
-} EffectEmitCSlot;
-
-typedef struct {
     u8 pad_00[2]; /* 0x00 */
     u8 active; /* 0x02 */
     u8 flags; /* 0x03 */
@@ -34,7 +27,6 @@ typedef struct {
 
 typedef void (*EffectEmitCHandler)(EffectEmitCEffect *effect);
 
-extern EffectEmitCSlot D_00210BB0[];
 extern EffectEmitCHandler D_00330938[];
 extern u32 game_frame_counter;
 

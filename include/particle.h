@@ -142,6 +142,13 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkSwell;
 
+/* The orb-slot kind (48): the orb (index into D_00210BB0) the particle drives. */
+typedef struct {
+    u8 pad_00[0x54];
+    s32 slot;
+    u8 pad_58[0x38];
+} ParticleWorkOrb;
+
 /* Kinds that fly along pitch_idx and yaw_idx at a speed that changes by accel, roll and grow
    on the axes axis_flags leaves free, and fade by colour_step. */
 typedef struct {
