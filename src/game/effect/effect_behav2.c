@@ -12,7 +12,6 @@
 extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 
@@ -89,7 +88,7 @@ void effect_behav_retract_step(ActorCtrl *ctrl, ModelInstance *actor) {
     case 0:
         entity_free_voice(ctrl, 0);
         ACTOR_WORK(ctrl, ActorWorkSpawn)->track_target = 0;
-        func_0012FA18(ctrl, 1, D_0035BF88);
+        Actor_PlaySfxRange(ctrl, 1, D_0035BF88);
         ctrl->step_state++;
     /* fallthrough */
     case 1:

@@ -7,11 +7,7 @@
 #include "game/effect.h"
 #include "game/map.h"
 
-extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, void *branch_a, void *branch_b,

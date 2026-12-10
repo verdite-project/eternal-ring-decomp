@@ -10,7 +10,6 @@
 // match: retail caller passes speed before flags and trailing f32 in $f12
 extern s32 entity_act_c_step_blend_and_play(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 flags);
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);

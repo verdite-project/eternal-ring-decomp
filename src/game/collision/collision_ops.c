@@ -7,7 +7,6 @@
 #include "game/map.h"
 
 extern s32 entity_motion_op_b6b0(void *ctrl, s32 anim_id, s32 blend, f32 speed);
-extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(

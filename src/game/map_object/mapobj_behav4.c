@@ -9,7 +9,6 @@
 #include "game/map.h"
 
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void mapobj_flyer_start_death(ActorCtrl *ctrl) {
@@ -62,7 +61,7 @@ void mapobj_drake_idle(ActorCtrl *ctrl, ModelInstance *actor) {
 
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x14, 0.3f, 0);
     if (actor->bones[3].frame_timer == 0x78) {
-        func_0012FA18(ctrl, 2, 100000.0f);
+        Actor_PlaySfxRange(ctrl, 2, 100000.0f);
     }
 
     if (entity_act_c_is_anim_finished(actor, 0, 0) != 0) {

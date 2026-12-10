@@ -6,11 +6,9 @@
 #include "game/effect.h"
 #include "game/map.h"
 
-extern s32 func_0012B540(ModelInstance *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void effect_behav_emerge_step(ActorCtrl *ctrl, ModelInstance *actor) {
@@ -65,7 +63,7 @@ void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkSpawn)->track_target = 0;
         if (entity_act_c_blend_channels(ctrl, 5, 0xC, ctrl->step_timer, 0x1E, 0, 0.2f) != 0) {
-            func_0012FA18(ctrl, 3, D_0035BF88);
+            Actor_PlaySfxRange(ctrl, 3, D_0035BF88);
             ctrl->step_timer = 0;
             ctrl->step_state++;
         }
@@ -73,7 +71,7 @@ void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 1:
         if (ctrl->step_timer == 0x3F) {
-            func_0012FA18(ctrl, 3, D_0035BF88);
+            Actor_PlaySfxRange(ctrl, 3, D_0035BF88);
         }
 
         if (entity_act_c_is_anim_finished(actor, 0, 0xC) != 0) {

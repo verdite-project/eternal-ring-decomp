@@ -6,7 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 

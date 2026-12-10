@@ -8,7 +8,6 @@
 #include "game/entity.h"
 #include "game/script.h"
 
-extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 start_frame);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 collision_w29_d_check_guard(ActorCtrl *ctrl, ModelInstance *actor, void *hit_span);
 

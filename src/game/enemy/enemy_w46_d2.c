@@ -13,7 +13,7 @@ void enemy_w46_d_wyvern_action_takeoff(ActorCtrl *ctrl) {
     timer = ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer;
     switch (phase) {
     case 0:
-        func_0012FA18(ctrl, 5, 10000.0f);
+        Actor_PlaySfxRange(ctrl, 5, 10000.0f);
         phase = 1;
         break;
     case 1:

@@ -5,7 +5,7 @@
 #include "actor.h"
 #include "game/enemy.h"
 
-void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, EnemyW41EActor *actor) {
+void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, ModelInstance *actor) {
     // match: preserves retail 0x10-byte stack frame slot at 0x0($sp) and epilogue layout
     f32 unused_pos[4];
     s32 attack_count;

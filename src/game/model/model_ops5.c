@@ -6,8 +6,6 @@
 #include "game/model.h"
 #include "game/entity.h"
 
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-
 void model_combat_arena_push(ActorCtrl *ctrl, s32 bone_idx, f32 *offset) {
     s32 inside = (Vec_DistanceXZ(arena_center_pos, ctrl->actor->pos) <= 1750.0f);
 

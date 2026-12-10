@@ -6,8 +6,6 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef void (*EntityW31DStepFn)(ActorCtrl *ctrl, void *actor);
-
 typedef struct {
     f32 pitch_min; /* 0x00 */
     f32 pitch_max; /* 0x04 */
@@ -17,11 +15,11 @@ typedef struct {
 
 void entity_w31_d_build_aim_basis(sceVu0FMATRIX out_basis, void *parent_bone, f32 *local_offset,
         f32 *target_pos, EntityW31DAimLimits *limits);
-s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, EntityW31DStepFn handler);
-s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, EntityW31DStepFn handler);
-EntityW31DStepFn entity_w31_d_pick_step_handler(
-        ActorCtrl *ctrl, s32 chance, EntityW31DStepFn handler_a, EntityW31DStepFn handler_b);
-EntityW31DStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl);
+s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, ActorStepFn handler);
+s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, ActorStepFn handler);
+ActorStepFn entity_w31_d_pick_step_handler(
+        ActorCtrl *ctrl, s32 chance, ActorStepFn handler_a, ActorStepFn handler_b);
+ActorStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 
 extern sceVu0FVECTOR D_0032F530;
 #endif

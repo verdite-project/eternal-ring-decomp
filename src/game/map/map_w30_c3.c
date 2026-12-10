@@ -2,8 +2,7 @@
 #include "common.h"
 #include "map/map_w30_c.h"
 #include "actor.h"
-
-extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
+#include "game/entity.h"
 
 void map_w30_c_flyer_idle_setup(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {

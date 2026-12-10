@@ -6,7 +6,7 @@
 #include "actor.h"
 
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
-extern s32 entity_set_step_handler(ActorCtrl *ctrl, EntityW31DStepFn handler, s32 call_now);
+extern s32 entity_set_step_handler(ActorCtrl *ctrl, ActorStepFn handler, s32 call_now);
 
 void entity_w31_d_build_aim_basis(sceVu0FMATRIX out_basis, void *parent_bone, f32 *local_offset,
         f32 *target_pos, EntityW31DAimLimits *limits) {
@@ -64,17 +64,17 @@ f32 entity_w31_d_wrap_and_clamp_angle(f32 *angle_ptr, f32 min_angle, f32 max_ang
     return angle;
 }
 
-s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, EntityW31DStepFn handler) {
+s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, ActorStepFn handler) {
     return entity_set_step_handler(ctrl, handler, 1);
 }
 
-s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, EntityW31DStepFn handler) {
+s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, ActorStepFn handler) {
     return entity_set_step_handler(ctrl, handler, 0);
 }
 
-EntityW31DStepFn entity_w31_d_pick_step_handler(
-        ActorCtrl *ctrl, s32 chance, EntityW31DStepFn handler_a, EntityW31DStepFn handler_b) {
-    EntityW31DStepFn selected;
+ActorStepFn entity_w31_d_pick_step_handler(
+        ActorCtrl *ctrl, s32 chance, ActorStepFn handler_a, ActorStepFn handler_b) {
+    ActorStepFn selected;
 
     selected = (entity_act_d_rand_percent() < chance) ? handler_a : handler_b;
     entity_set_step_handler(ctrl, selected, 0);
@@ -82,6 +82,6 @@ EntityW31DStepFn entity_w31_d_pick_step_handler(
     return selected;
 }
 
-EntityW31DStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl) {
+ActorStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl) {
     return ctrl->step_fn;
 }

@@ -40,9 +40,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `func_0012F9C0` is declared to return `s32`; declared `void`, 3 of its 116 instructions
   differ (2 of 123 in `entity_caster_attack_a`, `entity_ai4.c`). `sentry_scout_idle`
   (`collision_ops.c`) calls the same function declared `void` and matches.
-  The effect is per call site, so check every caller: with `func_0012F9C0` declared `s32`
-  everywhere (it returns the value of its last call, `sound_ops_a_play_se_3d`) only
-  `map_w37_d_colossus_beam_attack` (`map_w37_d.c`) differs, while `void` everywhere changes
+  The effect is per call site, so check every caller: `func_0012F9C0` returns the value of its
+  last call, `sound_ops_a_play_se_3d`; with its one prototype (`s32`, `ActorCtrl *`, in
+  `include/game/entity.h`) every caller matches, `map_w37_d_colossus_beam_attack`
+  (`map_w37_d.c`) included, which once seemed to need `void`; `void` everywhere changes
   18 units. Many functions change no caller at all: `void` against `s32` for
   `entity_w31_d_queue_step_handler` (137 declarations, no unit changes) and
   `sceDevVu0Reset`/`sceSifInitIopHeap` (`Boot_InitHardware`, `hw_init.c`); `void` against
@@ -91,6 +92,23 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   its declaration or `sptr` do not help. The other locals of the unit took `s32` without a
   change. So a mechanical `int` -> `s32` retype must be checked per unit like any other edit; a
   local that needs the keyword keeps it with a one-line reason.
+- **A call in tail position of a `void` function becomes a jump after the epilogue; a
+  returned call keeps `jal` and the epilogue after it.** `Stalker_MeleeAttack` (`stalker.c`)
+  ends in retail with `jal entity_w31_d_pick_step_handler` and then the epilogue: written as
+  `if (set_band(...) != NULL) { return; } pick(...);` it matches, as a nested
+  `if (set_band(...) == NULL) { pick(...); }` the call becomes `j` (17 of 75 instructions
+  differ). `func_00137428` (same unit) keeps `jal` + epilogue only as
+  `return entity_w41_b_set_band_step_handler(...)` from a non-void function, so it stays asm
+  (a non-void step handler cannot be passed as an `ActorStepFn` without a cast).
+- **Retail inlines some calls into a later function of the same unit,** which places the two
+  functions in one unit. `func_0012FC38` (`entity_ops5.c`) carries the body of
+  `entity_try_apply`, the function before it, with its two separate `return 0` paths: a call to
+  `entity_try_apply` or the body written out (with or without a result variable) leaves 8 of 24
+  instructions different; a `static inline entity_try_applyInline` that both use matches both.
+- **An argument expression read into a local first can change the register choice.**
+  `Actor_PlaySfxRange` (`actor_sfx.c`) matches only with the packed sound parameter computed
+  into `param` before the call; written inline as the argument, two pseudos swap registers
+  (4 of 20 instructions differ).
 - **A float literal needs only its shortest exact decimal.** gcc writes the constant into a
   `li.s` and the assembler parses that decimal back without loss: for each of the 50 distinct
   `.lit4` values game C uses, the shortest decimal that rounds to the retail word gives that

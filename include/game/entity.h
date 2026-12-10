@@ -248,4 +248,8 @@ void entity_w43_j_dispatch_event(ActorCtrl *ctrl, u16 event_flags);
 void *entity_w44_e_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx);
 void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors);
+s32 func_0012F9C0(ActorCtrl *ctrl, s32 index);
+s32 Actor_PlaySfxRange(ActorCtrl *ctrl, s32 index, f32 range);
+s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
+s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 #endif

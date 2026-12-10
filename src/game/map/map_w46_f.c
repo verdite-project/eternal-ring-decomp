@@ -10,7 +10,6 @@ extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern void func_001469B8(void *ctrl, void *actor);
 
 void map_w46_f_patrol_swoop(ActorCtrl *ctrl, ModelInstance *actor) {

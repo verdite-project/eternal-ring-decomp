@@ -7,8 +7,6 @@
 #include "game/map_object.h"
 
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern void mapobj_set_action(ActorCtrl *ctrl, MapW30BActionFn action_fn);
 
 void map_w30_b_nop(void) {}

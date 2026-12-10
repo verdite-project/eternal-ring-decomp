@@ -8,9 +8,6 @@
 
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 
 void map_w46_f_leap_approach(ActorCtrl *ctrl, ModelInstance *actor) {
     u16 bone_state;

@@ -14,7 +14,7 @@ extern void *entity_w41_b_set_band_step_handler(
 void model_behav_stalk_approach(ActorCtrl *ctrl) {
     func_001378D8(ctrl, ctrl->target_range.thresholds[3]);
     entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x5A, 1, 0.08f);
-    entity_w41_b_set_band_step_handler(ctrl, func_001374C8, NULL, model_behav_stalk_wait,
+    entity_w41_b_set_band_step_handler(ctrl, Stalker_MeleeAttack, NULL, model_behav_stalk_wait,
             model_behav_stalk_retreat, func_00137428);
 }
 
@@ -31,8 +31,8 @@ void model_behav_stalk_wait(ActorCtrl *ctrl) {
 
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x5A, 1, 0.08f);
     func_001378D8(ctrl, ctrl->target_range.thresholds[3] - 1.0f);
-    if (entity_w41_b_set_band_step_handler(ctrl, func_001374C8, model_behav_stalk_approach, NULL,
-                model_behav_stalk_retreat, func_00137428) == 0) {
+    if (entity_w41_b_set_band_step_handler(ctrl, Stalker_MeleeAttack, model_behav_stalk_approach,
+                NULL, model_behav_stalk_retreat, func_00137428) == 0) {
         if (ctrl->step_timer >= ctrl->wait_timer) {
             entity_w31_d_queue_step_handler(ctrl, model_behav_stalk_attack);
         }

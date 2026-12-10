@@ -8,7 +8,6 @@
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern s32 func_0012F9C0(void *ctrl, s32 channel);
 
 void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     Bone *model;

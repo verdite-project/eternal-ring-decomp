@@ -3,16 +3,8 @@
 #define ER_COLLISION_COLLISION_W42_D_H
 
 #include "common.h"
+#include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x149]; /* 0x000 */
-    u8 anim_channel; /* 0x149 */
-} CollisionW42DActor;
-
-typedef struct {
-    CollisionW42DActor *actor; /* 0x00 */
-} CollisionW42DCtrl;
-
-s32 collision_w42_d_play_channel_anim_a(CollisionW42DCtrl *ctrl);
-s32 collision_w42_d_play_channel_anim_b(CollisionW42DCtrl *ctrl);
+s32 collision_w42_d_play_channel_anim_a(ActorCtrl *ctrl);
+s32 collision_w42_d_play_channel_anim_b(ActorCtrl *ctrl);
 #endif

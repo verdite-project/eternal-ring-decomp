@@ -5,10 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-
 void map_w46_a_stalker_die_step(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:

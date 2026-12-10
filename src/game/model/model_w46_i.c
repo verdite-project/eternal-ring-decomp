@@ -7,8 +7,6 @@
 
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 
 void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target) {
     f32 beam_pos[4];

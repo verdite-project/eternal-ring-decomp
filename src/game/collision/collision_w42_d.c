@@ -1,11 +1,10 @@
 /* Collision channel animation selection helpers (0x0013D4D0 - 0x0013D5D0). */
 #include "common.h"
 #include "collision/collision_w42_d.h"
+#include "collision/collision_w31_f.h"
+#include "game/entity.h"
 
-extern u8 collision_w31_f_get_anim_channel(CollisionW42DCtrl *ctrl);
-extern s32 func_0012B540(CollisionW42DActor *actor, s32 channel, s32 anim_id, s32 start_frame);
-
-s32 collision_w42_d_play_channel_anim_a(CollisionW42DCtrl *ctrl) {
+s32 collision_w42_d_play_channel_anim_a(ActorCtrl *ctrl) {
     s32 next_anim;
 
     switch (collision_w31_f_get_anim_channel(ctrl)) {
@@ -36,7 +35,7 @@ s32 collision_w42_d_play_channel_anim_a(CollisionW42DCtrl *ctrl) {
     return next_anim;
 }
 
-s32 collision_w42_d_play_channel_anim_b(CollisionW42DCtrl *ctrl) {
+s32 collision_w42_d_play_channel_anim_b(ActorCtrl *ctrl) {
     s32 next_anim;
 
     switch (collision_w31_f_get_anim_channel(ctrl)) {

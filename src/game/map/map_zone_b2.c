@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-
 void map_zone_b_spawn_jump_fx_a(ActorCtrl *ctrl, ModelInstance *actor, s32 bone_state) {
     if (bone_state == 1) {
         func_0012F9C0(ctrl, 5);

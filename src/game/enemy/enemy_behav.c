@@ -5,7 +5,6 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 map_w39_g_idle_step(ActorCtrl *ctrl, void *actor);

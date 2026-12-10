@@ -11,8 +11,6 @@
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 func_0012C208(void *slot, s32 mode);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(void *ctrl, s32 channel);
 
 void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 unused[4];

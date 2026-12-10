@@ -9,7 +9,6 @@
 
 // match: caller passes 0 (NULL) as s32 for optional f32 * out-vector
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 

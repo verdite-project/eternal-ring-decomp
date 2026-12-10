@@ -6,6 +6,7 @@
 #include "sdk/libvu0.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 typedef struct EnemyW46DDebugMenu EnemyW46DDebugMenu;
 typedef s32 (*EnemyW46DDebugRunFn)(
@@ -22,7 +23,6 @@ extern void enemy_wyvern_set_action(ActorCtrl *ctrl, void *action_fn);
 extern s32 entity_act_c_blend_channels(ActorCtrl *ctrl, u32 channel_mask, s32 anim_id, s32 timer,
         s16 blend, s32 loop, f32 blend_speed);
 extern void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat, f32 angle);
-extern s32 func_0012FA18(ActorCtrl *ctrl, s32 mode, f32 scale);
 
 extern f32 D_0035C0E8;
 extern f32 D_0035C0EC;

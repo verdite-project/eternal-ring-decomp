@@ -13,23 +13,23 @@ void *model_w43_h_queue_band_step_handler(ModelW43HCtrl *ctrl, void *band0_handl
     band = model_w32_a_get_target_band_and_aim((ActorCtrl *)ctrl);
     switch (band) {
     case 0:
-        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (EntityW31DStepFn)band0_handler);
+        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (ActorStepFn)band0_handler);
 
         return band0_handler;
     case 1:
-        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (EntityW31DStepFn)band1_handler);
+        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (ActorStepFn)band1_handler);
 
         return band1_handler;
     case 2:
-        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (EntityW31DStepFn)band2_handler);
+        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (ActorStepFn)band2_handler);
 
         return band2_handler;
     case 3:
-        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (EntityW31DStepFn)band3_handler);
+        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (ActorStepFn)band3_handler);
 
         return band3_handler;
     case 4:
-        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (EntityW31DStepFn)band4_handler);
+        entity_w31_d_queue_step_handler((ActorCtrl *)ctrl, (ActorStepFn)band4_handler);
 
         return band4_handler;
     default:

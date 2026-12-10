@@ -38,6 +38,7 @@ void func_00134790(ActorCtrl *ctrl, ModelInstance *actor);
 void player_combat_pause(ActorCtrl *ctrl);
 void player_combat_check_reset(ActorCtrl *ctrl);
 void player_combat_on_event(ActorCtrl *ctrl);
+void func_00133FC0(ActorCtrl *ctrl);
 void player_idle_reset(ActorCtrl *ctrl);
 void player_check_reset(ActorCtrl *ctrl);
 void player_check_idle_state(ActorCtrl *ctrl);

@@ -4,7 +4,7 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 entity_set_step_handler(ActorCtrl *ctrl, EntityW41BStepFn handler, s32 call_now);
+extern s32 entity_set_step_handler(ActorCtrl *ctrl, ActorStepFn handler, s32 call_now);
 
 s32 entity_w41_b_pick_band_value(
         ActorCtrl *ctrl, s32 val0, s32 val1, s32 val2, s32 val3, s32 val4) {
@@ -24,9 +24,9 @@ s32 entity_w41_b_pick_band_value(
     }
 }
 
-EntityW41BStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
-        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
-    EntityW41BStepFn selected;
+ActorStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4) {
+    ActorStepFn selected;
 
     selected = fn4;
     switch (func_0012D138(ctrl, &ctrl->target_range)) {
@@ -54,9 +54,9 @@ EntityW41BStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, EntityW41BS
     return selected;
 }
 
-EntityW41BStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
-        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
-    EntityW41BStepFn selected;
+ActorStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4) {
+    ActorStepFn selected;
 
     selected = fn4;
     switch (func_0012D138(ctrl, &ctrl->target_range)) {
@@ -80,15 +80,17 @@ EntityW41BStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, EntityW41BStepF
     }
 
     if (selected != NULL) {
-        selected(ctrl, ctrl->actor);
+        void (*handler)(ActorCtrl *ctrl, ModelInstance *actor) = selected;
+
+        handler(ctrl, ctrl->actor);
     }
 
     return selected;
 }
 
-EntityW41BStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
-        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
-    EntityW41BStepFn selected;
+ActorStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4) {
+    ActorStepFn selected;
 
     selected = fn4;
     switch (func_0012D138(ctrl, &ctrl->target_range)) {

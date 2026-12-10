@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: retail caller passes an extra f32 arg ignored by entity_alloc_voice
@@ -19,7 +18,7 @@ void effect_beam_start_attack(ActorCtrl *ctrl) {
 }
 
 void effect_beam_set_mode(ActorCtrl *ctrl, s32 mode) {
-    func_0012FA18(ctrl, mode, D_0035BF20);
+    Actor_PlaySfxRange(ctrl, mode, D_0035BF20);
 }
 
 void effect_beam_play_voice(ActorCtrl *ctrl, s32 index, s32 param_a) {

@@ -5,7 +5,6 @@
 #include "actor.h"
 #include "game/enemy.h"
 
-extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 void enemy_wyvern_action_hover(ActorCtrl *ctrl) {

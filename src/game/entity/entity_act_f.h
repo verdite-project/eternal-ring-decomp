@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/entity.h"
 
 typedef struct {
     f32 offset[4]; /* 0x00 */
@@ -28,8 +29,6 @@ extern s32 entity_motion_op_b6b0(ActorCtrl *ctrl, s32 anim_id, s32 blend, f32 sp
 // match: caller passes target pos and volume ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         ActorCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);

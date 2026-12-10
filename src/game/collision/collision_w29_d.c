@@ -14,8 +14,6 @@ typedef void (*CollisionW29DStateFn)(ActorCtrl *ctrl);
 extern s32 entity_act_c_step_blend_and_play(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 blend_speed);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void *entity_w41_b_set_band_step_handler(

@@ -11,7 +11,6 @@
 
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);

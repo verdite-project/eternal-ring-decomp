@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 68 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 43 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 69 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 47 |
 | 1 | subsystem clear, exact role guessed | 1 |
 | 0 | best guess | 1819 |
 
@@ -148,6 +148,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001CE038` | `SoundDriver_GetFileSize` 0 -> `SoundDriver_GetFileSize` 3 | body (SDK calls and driver command ids): Opens the file (retrying until it works), takes its size, and rounds it up to a multiple of 64. |
 | 2026-12-10 | `001CE0D8` | `SoundDriver_LoadIopFile` 0 -> `SoundDriver_LoadIopFile` 3 | body (SDK calls and driver command ids): Loads a file into IOP memory at addr (sceSifLoadIopHeap, retried until it works) and remembers the |
 | 2026-12-10 | `001CBE90` | `SoundDriver_LoadVoiceFiles` 0 -> `SoundDriver_LoadVoiceFiles` 2 | body (SDK calls and driver command ids): Loads a voice from files: the header file to its two IOP blocks and, if one is named, the sample file. |
+| 2026-12-10 | `0012FA18` | `func_0012FA18` - -> `Actor_PlaySfxRange` 3 | plays the actor sound sfx_ids[16 + index] with its packed parameter pair sfx_params[index] at the actor position through sound_ops_a_play_se_3d, with the range the caller gives |
+| 2026-12-10 | `001373E0` | `func_001373E0` - -> `Stalker_Init` 2 | sets the stalker update and damage callbacks (model_behav_stalk_update, model_behav_stalk_on_damage), push scale 0.2 and queues the stalker idle step |
+| 2026-12-10 | `001374C8` | `func_001374C8` - -> `Stalker_MeleeAttack` 2 | plays attack animation 9 once, its swing sound at frame 35 and applies one hit between frames 30 and 85 (hit_flag), then hands over to the distance-band step handlers |
+| 2026-12-10 | `001379A0` | `func_001379A0` - -> `Sentinel_Init` 2 | installs the sentinel callbacks (model_behav_sentinel_update, _clear_beam, _on_damage, _on_death, model_w46_i_sentinel_on_alert), clears its beam and work state and queues model_behav_sentinel_idle |
+| 2026-12-10 | `001359C0` | `func_001359C0` - -> `ModelCombat_Init` 2 | installs the model_combat callbacks (pause, update_a/b, on_hit, evade_check), sight range 5000 squared and push scale 0.4, sets bone channel mask 2 on bones 3-15 and queues model_combat_idle |
 
 ## Functions
 
@@ -421,6 +426,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012F958` | entity_motion_op_bae0 | 0 | inherited from the handover, not reviewed |
 | `0012F978` | entity_set_part_flag | 0 | inherited from the handover, not reviewed |
 | `0012F990` | entity_play_sfx | 0 | inherited from the handover, not reviewed |
+| `0012FA18` | Actor_PlaySfxRange | 3 | plays the actor sound sfx_ids[16 + index] with its packed parameter pair sfx_params[index] at the actor position through sound_ops_a_play_se_3d, with the range the caller gives |
 | `0012FA68` | entity_play_sfx_1c4 | 0 | inherited from the handover, not reviewed |
 | `0012FAA8` | entity_play_sfx_1c6 | 0 | inherited from the handover, not reviewed |
 | `0012FAE8` | entity_alloc_voice | 0 | inherited from the handover, not reviewed |
@@ -556,6 +562,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00135810` | model_combat_can_attack | 0 | inherited from the handover, not reviewed |
 | `00135900` | model_combat_apply_push | 0 | inherited from the handover, not reviewed |
 | `00135958` | model_combat_step_push | 0 | inherited from the handover, not reviewed |
+| `001359C0` | ModelCombat_Init | 2 | installs the model_combat callbacks (pause, update_a/b, on_hit, evade_check), sight range 5000 squared and push scale 0.4, sets bone channel mask 2 on bones 3-15 and queues model_combat_idle |
 | `00135A50` | model_combat_idle | 0 | inherited from the handover, not reviewed |
 | `00135AA8` | model_combat_turn_to_attack | 0 | inherited from the handover, not reviewed |
 | `00135AF0` | model_combat_wait_attack | 0 | inherited from the handover, not reviewed |
@@ -581,12 +588,15 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00136F50` | model_w48_d_can_dodge_or_turn | 0 | inherited from the handover, not reviewed |
 | `001371C0` | model_behav_try_dodge | 0 | inherited from the handover, not reviewed |
 | `001372E8` | model_behav_can_dodge_dir | 0 | inherited from the handover, not reviewed |
+| `001373E0` | Stalker_Init | 2 | sets the stalker update and damage callbacks (model_behav_stalk_update, model_behav_stalk_on_damage), push scale 0.2 and queues the stalker idle step |
+| `001374C8` | Stalker_MeleeAttack | 2 | plays attack animation 9 once, its swing sound at frame 35 and applies one hit between frames 30 and 85 (hit_flag), then hands over to the distance-band step handlers |
 | `001375E8` | model_behav_stalk_approach | 0 | inherited from the handover, not reviewed |
 | `00137658` | model_behav_stalk_wait | 0 | inherited from the handover, not reviewed |
 | `00137750` | model_behav_stalk_retreat | 0 | inherited from the handover, not reviewed |
 | `001377C8` | model_behav_stalk_attack | 0 | inherited from the handover, not reviewed |
 | `00137878` | model_behav_stalk_on_damage | 0 | inherited from the handover, not reviewed |
 | `001378D0` | model_behav_stalk_update | 0 | inherited from the handover, not reviewed |
+| `001379A0` | Sentinel_Init | 2 | installs the sentinel callbacks (model_behav_sentinel_update, _clear_beam, _on_damage, _on_death, model_w46_i_sentinel_on_alert), clears its beam and work state and queues model_behav_sentinel_idle |
 | `00137A10` | model_behav_sentinel_idle | 0 | inherited from the handover, not reviewed |
 | `00138370` | model_w46_i_sentinel_beam | 0 | inherited from the handover, not reviewed |
 | `00138540` | model_behav_sentinel_update | 0 | inherited from the handover, not reviewed |

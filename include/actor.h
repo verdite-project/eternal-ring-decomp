@@ -346,7 +346,8 @@ typedef struct ActorWorkBeam {
     s32 idle_frames;
     u8 pad_18[0x10];
     s32 dash_count;
-    u8 pad_2C[0x1C];
+    s32 unk_2C;
+    u8 pad_30[0x18];
     union {
         struct ModelBehavBeam *beam;
         s32 raw;
@@ -354,6 +355,15 @@ typedef struct ActorWorkBeam {
     f32 target_yaw;
     u8 pad_50[0x8];
 } ActorWorkBeam;
+
+typedef struct ActorWorkStalker {
+    u8 pad_00[0x8];
+    s8 hit_flag;
+    u8 pad_09[0x3F];
+    f32 move_speed;
+    s32 unk_4C;
+    u8 pad_50[0x8];
+} ActorWorkStalker;
 
 typedef struct ActorWorkEffect {
     u8 pad_00[0x14];

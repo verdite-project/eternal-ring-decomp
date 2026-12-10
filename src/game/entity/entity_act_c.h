@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/entity.h"
 
 typedef struct {
     u16 frame_time; /* 0x00 */
@@ -19,7 +20,6 @@ typedef struct {
     u8 pad_70[0x10]; /* 0x70 */
 } EntityActCKeyframe; /* 0x80 */
 
-extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 s32 entity_act_c_seek_anim(
         ModelInstance *actor, s32 channel, s32 anim_id, u32 target_time, s32 loop);
 s32 entity_act_c_try_play_anim(

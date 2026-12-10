@@ -7,9 +7,6 @@
 #include "game/player.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(void *ctrl, s32 channel);
-extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void func_00142118(void *ctrl, void *target);
 
 void map_w48_b_stalker_leap_attack(ActorCtrl *ctrl, ModelInstance *actor) {

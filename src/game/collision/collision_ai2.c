@@ -9,7 +9,6 @@
 
 // match: entity_ops.h omits trailing f32 volume parameter passed implicitly in $f12
 extern u8 entity_alloc_voice(void *slot, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void func_00144520(ActorCtrl *ctrl, ModelInstance *actor);

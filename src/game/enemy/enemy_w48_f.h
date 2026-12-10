@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/entity.h"
 
 typedef void (*EnemyW48FStepFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
@@ -13,9 +14,6 @@ extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, EnemyW48FStepFn fn0,
         EnemyW48FStepFn fn1, EnemyW48FStepFn fn2, EnemyW48FStepFn fn3, EnemyW48FStepFn fn4);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 
 extern f32 D_0035C078;
 extern f32 D_0035C07C;

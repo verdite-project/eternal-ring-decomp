@@ -6,8 +6,6 @@
 #include "game/enemy.h"
 #include "game/map.h"
 
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 // match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
 extern void entity_set_step_state(ActorCtrl *ctrl, void *handler, s32 wait_limit);

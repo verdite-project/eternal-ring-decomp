@@ -14,8 +14,6 @@ extern void guardian_entity_step(ActorCtrl *ctrl);
 extern s32 map_zone_b_dispatch_enter_a(ActorCtrl *ctrl);
 // match: map_zone_b.h omits unused 2nd actor parameter
 extern s32 map_zone_b_play_idle_motion(ActorCtrl *ctrl, ModelInstance *actor);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void map_w30_f_idle_nop(void) {}

@@ -3,8 +3,7 @@
 #include "model/model_w32_a.h"
 #include "actor.h"
 #include "game/model.h"
-
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+#include "game/entity.h"
 
 void model_w32_a_play_step_sfx_on_frames(ActorCtrl *ctrl, s32 frame_a, s32 frame_b) {
     u16 state = ctrl->actor->bones[3].frame_timer;

@@ -5,12 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef void (*EntityW41BStepFn)(ActorCtrl *ctrl, ModelInstance *actor);
-
-EntityW41BStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
-        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4);
-EntityW41BStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
-        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4);
-EntityW41BStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
-        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4);
+ActorStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
+ActorStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
+ActorStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
 #endif

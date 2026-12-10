@@ -168,4 +168,5 @@ boundary and is recorded here.
 | unit | merged | result |
 | --- | --- | --- |
 | core/memory.c 0x101160-0x101370 | Memory_InitArenas + memory.c + INCLUDE_ASM Memory_ResetArenas, Memory_ConfigureArenas | accepted |
+| entity/entity_ops5.c 0x12FBE8-0x12FCA0 | entity_try_apply + func_0012FC38 (inlines entity_try_apply, so one unit) | accepted |
 | save/save_ops.c 0x1C4240-0x1C46C4 | INCLUDE_ASM func_001C4240, func_001C4390 + the five McSave_Show functions (.rodata 0x356788, 0xC2 bytes) | accepted |

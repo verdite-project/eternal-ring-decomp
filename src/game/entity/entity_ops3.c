@@ -4,7 +4,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 extern s32 entity_act_c_seek_anim(
         ModelInstance *actor, s32 channel, s32 anim_id, u32 blend, s32 loop);
 extern s32 entity_act_c_try_play_anim(

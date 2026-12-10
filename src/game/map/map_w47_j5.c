@@ -7,7 +7,6 @@
 #include "game/map.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern s32 func_0012F9C0(void *ctrl, s32 channel);
 
 void map_w47_j_sentry_action_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {

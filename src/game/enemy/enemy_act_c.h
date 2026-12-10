@@ -4,13 +4,11 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s32 blend, s32 loop, f32 speed);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
-// match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 extern void *entity_w41_b_set_band_step_handler(

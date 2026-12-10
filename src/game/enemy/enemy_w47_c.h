@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/entity.h"
 
 typedef struct EnemyW47CDebugMenu EnemyW47CDebugMenu;
 typedef void (*EnemyW47CDebugMenuFn)(EnemyW47CDebugMenu *menu);
@@ -17,7 +18,6 @@ struct EnemyW47CDebugMenu {
 };
 
 extern void enemy_debug_menu_set_state(EnemyW47CDebugMenu *menu, EnemyW47CDebugMenuFn handler);
-extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern void func_00157B60(EnemyW47CDebugMenu *menu);
 
 extern s32 pad_debug_buttons_held;
