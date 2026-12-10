@@ -192,6 +192,7 @@ class Piece:
     def __init__(self, sec, addr, kind, size, align, owner):
         self.sec, self.addr, self.kind, self.size, self.align = sec, addr, kind, size, align
         self.owner = owner
+        self.pointed = False    # data elsewhere holds its address
 
     @property
     def end(self):
@@ -233,6 +234,7 @@ def analyse(funcs, n2a, retail):
         return lst[i] if i < len(lst) else SEC_RANGE[sec][1]
 
     pieces, lit4 = {}, {}
+    pointed = []        # strings data words also point at: (owner, Piece)
     for tgt in sorted(refs):
         users = refs[tgt]
         sec = sec_of(tgt)
@@ -250,10 +252,14 @@ def analyse(funcs, n2a, retail):
                 continue
             lit4.setdefault(owner.name, []).append((users[0][5], bits, tgt))
             continue
-        if tgt in data_ref or any(u[3] for u in users):
-            continue        # a data object: file scope, not a piece
         vbase, data = retail[sec]
         off = tgt - vbase
+        if tgt in data_ref or any(u[3] for u in users):
+            sl = str_len(data, off)
+            if (not any(u[3] for u in users) and all(u[1] in ADDRESS_OPS for u in users)
+                    and sl is not None and tgt + sl <= next_start(sec, tgt) and tgt % 8 == 0):
+                pointed.append(Piece(sec, tgt, "string", sl, 8, owner))
+            continue        # a data object: file scope, not a piece (but see below)
         loads = {u[1] for u in users if u[1] in LOAD_WIDTH}
         nxt = next_start(sec, tgt)
         if all(u[0] is owner for u in users) and sec == ".rodata" and any(
@@ -273,6 +279,17 @@ def analyse(funcs, n2a, retail):
             pieces.setdefault(owner.name, []).append(Piece(sec, tgt, "string", sl, 8, owner))
             continue
         # anything else is an object: file scope
+    # A string that data also points at (a local initialiser of a later
+    # function holding its address) but that lies between two pieces of the
+    # one function whose code takes its address is that function's literal:
+    # gcc emitted it there and pooled the later use (func_001C3118's
+    # "ETERNAL.ICO", also in func_001C4B40's initialiser). The data that
+    # points at it still names it: build/funcs_syms.ld provides the address.
+    for p in pointed:
+        own = [q for q in pieces.get(p.owner.name, []) if q.sec == p.sec]
+        if any(q.end <= p.addr for q in own) and any(q.addr >= p.end for q in own):
+            p.pointed = True
+            pieces[p.owner.name].append(p)
     # A string piece followed by unreferenced non-zero bytes up to the next
     # piece of the same function is the start of a local initialiser block
     # (func_001694A0 copies 0x80 bytes of element names from it): the
@@ -437,13 +454,21 @@ def function_file(f, pieces, lit4, retail, n2a):
     out = [f"# {f.name}: retail asm (tools/disasm.py; do not edit)",
            ".set noreorder", ".set noat"]
     out += [f".extern {e}, 4" for e in sorted(externs - defined - lit_names)]
-    cur = None
+    cur, prev = None, None
     for p in ps:
         if p.sec != cur:
             out.append(".rdata" if p.sec == ".rodata" else ".sdata")
-            cur = p.sec
+            cur, prev = p.sec, None
         vbase, data = retail[p.sec]
         label = f"jtbl_{p.addr:08X}" if p.kind == "jtbl" else f"D_{p.addr:08X}"
+        if prev is not None:
+            # zero bytes beyond the alignment between two pieces of the
+            # function: something it emitted that nothing references (a dead
+            # literal: func_001C2448's 16 bytes before its jump table)
+            aligned = (prev.end + p.align - 1) // p.align * p.align
+            if aligned < p.addr and not any(data[prev.end - vbase:p.addr - vbase]):
+                out.append(f"    .space {p.addr - prev.end}")
+        prev = p
         out += [f"    .align {p.align.bit_length() - 1}", f"{label}:"]
         if p.kind == "jtbl":
             for k in range(p.size // 4):
@@ -463,6 +488,9 @@ def function_file(f, pieces, lit4, retail, n2a):
         if a is None:
             raise SystemExit(f"{f.name}: no address for {name}")
         refs[name] = a
+    for p in ps:
+        if p.pointed:
+            refs[f"D_{p.addr:08X}"] = p.addr
     return "\n".join(out), refs
 
 
@@ -538,7 +566,16 @@ def verify():
 
     def one(f):
         src = vdir / f"{f.name}.s"
-        src.write_text(f'\t.text\n\t.include "funcs/{f.name}.s"\n')
+        # start each data section at the retail address modulo 16, so that
+        # a jump table's .align 4 lands where it does in a unit
+        ps = pieces.get(f.name, [])
+        lead, pad = "", {}
+        for sec, directive in ((".rodata", ".rdata"), (".sdata", ".sdata")):
+            mine = [p.addr for p in ps if p.sec == sec]
+            if mine and min(mine) % 16:
+                pad[sec] = min(mine) % 16
+                lead += f"\t{directive}\n\t.space {pad[sec]}\n"
+        src.write_text(f'{lead}\t.text\n\t.include "funcs/{f.name}.s"\n')
         obj = vdir / f"{f.name}.o"
         r = subprocess.run([str(ROOT / "tools/period_env.sh"), str(as_game), "-EL", "-mcpu=5900",
                             "-mabi=eabi", "-G", "8", f"-I{ROOT / 'asm'}", "-o", str(obj), str(src)],
@@ -547,11 +584,10 @@ def verify():
             return f"{f.name}: assembler failed: {r.stderr.strip()[:300]}"
         o = Obj(str(obj), f.name)
         want = {".text": f.start}
-        ps = pieces.get(f.name, [])
         for sec in (".rodata", ".sdata"):
             mine = [p.addr for p in ps if p.sec == sec]
             if mine:
-                want[sec] = min(mine)
+                want[sec] = min(mine) - pad.get(sec, 0)
         if lit4.get(f.name):
             want[".lit4"] = min(t for _, _, t in lit4[f.name])
         if set(o.secs) - set(want) - {".data", ".sbss", ".bss"} or set(want) - set(o.secs):
@@ -560,7 +596,7 @@ def verify():
             _, size, _, data = o.secs[sec]
             vbase, rdata = retail[sec]
             mask = o.mask(sec)
-            for k in range(size // 4):
+            for k in range(pad.get(sec, 0) // 4, size // 4):
                 a = struct.unpack_from("<I", data, 4 * k)[0]
                 b = struct.unpack_from("<I", rdata, addr - vbase + 4 * k)[0]
                 if (a ^ b) & mask[k]:

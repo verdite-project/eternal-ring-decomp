@@ -80,7 +80,13 @@ reads as a NUL-terminated string at an 8-aligned address; a jump table is
 a run of words pointing into the function that references it. Everything
 else (variables, tables, data that data points at) is file scope and stays
 where it is: in a gap data unit, referenced by name, until the unit defines
-it in C.
+it in C. Two exceptions keep a function's pieces in their retail places: a
+string that data also points at but that lies between two pieces of the
+function taking its address is that function's literal (`func_001C3118`'s
+`"ETERNAL.ICO"`, which `func_001C4B40`'s initialiser also points at), and
+zero bytes beyond the alignment between two pieces of one function are
+written out as `.space` (a dead literal: the 16 bytes before
+`func_001C2448`'s jump table).
 
 The function is a global symbol. objdiff must not count it as matched:
 for a unit with INCLUDE_ASM lines, `gen_ninja.py` builds the objdiff base
