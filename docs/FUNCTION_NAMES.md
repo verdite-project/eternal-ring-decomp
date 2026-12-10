@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 134 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 136 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 342 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
@@ -635,6 +635,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017B810` | `func_0017B810` - -> `HudMessage_Update` 2 | Draws the first active hud_messages entry centred at y 0xC0 with its fade and colour, fades it in over 16 frames and out under 0x33 frames left, frees it when the timer runs out, then moves active entries to the front |
 | 2026-12-10 | `001C2B10` | `func_001C2B10` - -> `McSave_PickSlot` 2 | State 2 of McSave_UpdateScreen: polls the slot menu, stores choice - 1 as active_slot and in load mode refuses a slot whose slot_to_dir is -1 (empty) |
 | 2026-12-10 | `001C2BB8` | `func_001C2BB8` - -> `McSave_ConfirmSlot` 3 | Draws the Save?/Load?/Overwrite? box with a Yes/No cursor; Yes returns state 4 (the save or load), No or cancel return state 2 (the slot list) |
+| 2026-12-10 | `001C3CF0` | `func_001C3CF0` - -> `McSave_AskFormat` 3 | Shows MEMORY CARD(PS2) is not formatted. Do you wish to format? with a Yes/No cursor; Yes returns state 200 (the format), No or cancel state 300 |
+| 2026-12-10 | `001C3EE8` | `func_001C3EE8` - -> `McSave_AskCheckAgain` 3 | Shows MEMORY CARD(PS2) must be formatted to save. Check MEMORY CARD(PS2) again? with a Yes/No cursor; Yes returns state 0 (the card check), No or cancel -1 (leave) |
 
 ## Functions
 
@@ -2810,6 +2812,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C3090` | McSave_WriteFile | 0 | inherited from the handover, not reviewed |
 | `001C30C0` | McSave_ReadFile | 0 | inherited from the handover, not reviewed |
 | `001C30F0` | McSave_CloseFile | 0 | inherited from the handover, not reviewed |
+| `001C3CF0` | McSave_AskFormat | 3 | Shows MEMORY CARD(PS2) is not formatted. Do you wish to format? with a Yes/No cursor; Yes returns state 200 (the format), No or cancel state 300 |
+| `001C3EE8` | McSave_AskCheckAgain | 3 | Shows MEMORY CARD(PS2) must be formatted to save. Check MEMORY CARD(PS2) again? with a Yes/No cursor; Yes returns state 0 (the card check), No or cancel -1 (leave) |
 | `001C40F0` | McSave_FormatCard | 0 | inherited from the handover, not reviewed |
 | `001C4240` | McSave_ShowCardSwitched | 3 | draws the MEMORY CARD(PS2) switched prompt (with Load failed, Validity of data not guaranteed or Check again) and returns the button result; state 1000 of McSave_UpdateScreen |
 | `001C4390` | McSave_ShowCardRemoved | 2 | draws Please insert MEMORY CARD(PS2), No MEMORY CARD(PS2) detected or MEMORY CARD(PS2) removed by session state; states 2000 and 10000 of McSave_UpdateScreen |

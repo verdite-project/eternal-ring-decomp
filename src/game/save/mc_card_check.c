@@ -45,7 +45,7 @@ s32 McSave_CheckCard(void) {
                 return 20000;
             }
 
-            mc_save_work.format_status = 1;
+            mc_save_work.choice = 1;
             result = 100;
             break;
         case -3:
@@ -106,7 +106,7 @@ s32 McSave_PollCardInfo(void) {
                     return 0;
                 }
 
-                mc_save_work.format_status = 1;
+                mc_save_work.choice = 1;
 
                 return 100;
             }

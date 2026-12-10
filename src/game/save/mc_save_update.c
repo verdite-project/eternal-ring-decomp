@@ -46,14 +46,14 @@ s32 McSave_UpdateScreen(void) {
         if (mc_save_work.mode != 0) {
             result = (McSave_ShowNoSavedData() == -1) ? -1 : 0;
         } else {
-            next = func_001C3CF0();
+            next = McSave_AskFormat();
         }
         break;
     case 200:
         next = func_001C4118();
         break;
     case 300:
-        next = func_001C3EE8();
+        next = McSave_AskCheckAgain();
         break;
     case 1000: {
         s32 answer = McSave_ShowCardSwitched();

@@ -34,14 +34,14 @@ s32 McSave_PickSlot(void) {
             if (mc_save_work.slot_to_dir[choice - 1] != -1) {
                 mc_save_work.active_slot = choice - 1;
                 result = 3;
-                mc_save_work.format_status = 0;
+                mc_save_work.choice = 0;
                 mc_save_work.info_checked = 0;
             }
         } else if (choice == -1) {
             result = -1;
         }
     } else if (choice > 0) {
-        mc_save_work.format_status = 0;
+        mc_save_work.choice = 0;
         mc_save_work.active_slot = choice - 1;
         result = 3;
         mc_save_work.info_checked = 0;
@@ -68,7 +68,7 @@ s32 McSave_ConfirmSlot(void) {
             mc_save_work.slot_to_dir[mc_save_work.active_slot] != -1) {
         mc_save_work.info_checked = 1;
         if (mc_save_work.mode == 0) {
-            mc_save_work.format_status = 1;
+            mc_save_work.choice = 1;
         }
     }
 
@@ -82,8 +82,8 @@ s32 McSave_ConfirmSlot(void) {
         }
 
         CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
-                248, mc_save_work.format_status * 16 + 144, 152, 12, 0x202080, alpha);
-        if (mc_save_work.format_status == 0) {
+                248, mc_save_work.choice * 16 + 144, 152, 12, 0x202080, alpha);
+        if (mc_save_work.choice == 0) {
             item_act_h_draw_text_fmt_a(276, 144, " Yes ");
             item_act_h_draw_text_fmt_a(276, 160, "_444 No ");
         } else {
@@ -92,15 +92,15 @@ s32 McSave_ConfirmSlot(void) {
         }
 
         if ((pad_buttons_held & 0x10) != 0 && (pad_buttons_pressed & 0x10) != 0) {
-            mc_save_work.format_status = mc_save_work.format_status == 0;
+            mc_save_work.choice = mc_save_work.choice == 0;
         }
 
         if ((pad_buttons_held & 0x40) != 0 && (pad_buttons_pressed & 0x40) != 0) {
-            mc_save_work.format_status = mc_save_work.format_status == 0;
+            mc_save_work.choice = mc_save_work.choice == 0;
         }
 
         if ((pad_buttons_held & 0x4000) != 0 && (pad_buttons_pressed & 0x4000) != 0) {
-            if (mc_save_work.format_status == 0) {
+            if (mc_save_work.choice == 0) {
                 mc_save_work.info_checked = 0;
                 result = 4;
                 mc_save_work.sub_step = 0;
@@ -126,8 +126,8 @@ s32 McSave_ConfirmSlot(void) {
         }
 
         CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
-                248, mc_save_work.format_status * 16 + 144, 152, 12, 0x202080, alpha);
-        if (mc_save_work.format_status == 0) {
+                248, mc_save_work.choice * 16 + 144, 152, 12, 0x202080, alpha);
+        if (mc_save_work.choice == 0) {
             item_act_h_draw_text_fmt_a(276, 144, " Yes ");
             item_act_h_draw_text_fmt_a(276, 160, "_444 No ");
         } else {
@@ -136,15 +136,15 @@ s32 McSave_ConfirmSlot(void) {
         }
 
         if ((pad_buttons_held & 0x10) != 0 && (pad_buttons_pressed & 0x10) != 0) {
-            mc_save_work.format_status = mc_save_work.format_status == 0;
+            mc_save_work.choice = mc_save_work.choice == 0;
         }
 
         if ((pad_buttons_held & 0x40) != 0 && (pad_buttons_pressed & 0x40) != 0) {
-            mc_save_work.format_status = mc_save_work.format_status == 0;
+            mc_save_work.choice = mc_save_work.choice == 0;
         }
 
         if ((pad_buttons_held & 0x4000) != 0 && (pad_buttons_pressed & 0x4000) != 0) {
-            if (mc_save_work.format_status == 0) {
+            if (mc_save_work.choice == 0) {
                 mc_save_work.info_checked = 0;
                 result = 4;
                 mc_save_work.sub_step = 0;
@@ -189,8 +189,115 @@ s32 McSave_CloseFile(void) {
 
 INCLUDE_ASM(func_001C3118);
 INCLUDE_ASM(func_001C3980);
-INCLUDE_ASM(func_001C3CF0);
-INCLUDE_ASM(func_001C3EE8);
+
+s32 McSave_AskFormat(void) {
+    s32 result;
+    s32 alpha;
+
+    alpha = mc_save_work.frame_counter % 64;
+    if (alpha > 32) {
+        alpha = 64 - alpha;
+    }
+
+    alpha *= 4;
+    item_w44_h_draw_footer_icons(0);
+    item_w44_h_draw_panel_default(50, 100, 480, 36, 255);
+    item_act_h_draw_text_fmt_a(104, 105, "MEMORY CARD(PS2) is not formatted.");
+    item_act_h_draw_text_fmt_a(172, 117, "Do you wish to format?");
+    CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
+            240, mc_save_work.choice * 14 + 134, 152, 12, 0x202080, alpha);
+    if (mc_save_work.choice == 0) {
+        item_act_h_draw_text_fmt_a(272, 134, " Yes ");
+        item_act_h_draw_text_fmt_a(272, 148, "_444 No ");
+    } else {
+        item_act_h_draw_text_fmt_a(272, 134, "_444 Yes ");
+        item_act_h_draw_text_fmt_a(272, 148, " No ");
+    }
+
+    result = 100;
+    if ((pad_buttons_held & 0x10) != 0 && (pad_buttons_pressed & 0x10) != 0) {
+        mc_save_work.choice = mc_save_work.choice == 0;
+    }
+
+    if ((pad_buttons_held & 0x40) != 0 && (pad_buttons_pressed & 0x40) != 0) {
+        mc_save_work.choice = mc_save_work.choice == 0;
+    }
+
+    if ((pad_buttons_held & 0x4000) != 0 && (pad_buttons_pressed & 0x4000) != 0) {
+        if (mc_save_work.choice == 0) {
+            mc_save_work.sub_step = 0;
+            result = 200;
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+        } else {
+            mc_save_work.mc_state = 0;
+            result = 300;
+            mc_save_work.sync_done = 0;
+        }
+    }
+
+    if ((pad_buttons_held & 0x2000) != 0 && (pad_buttons_pressed & 0x2000) != 0) {
+        result = 300;
+        mc_save_work.mc_state = 0;
+        mc_save_work.sync_done = 0;
+    }
+
+    return result;
+}
+
+s32 McSave_AskCheckAgain(void) {
+    s32 result = 300;
+    s32 alpha;
+
+    alpha = mc_save_work.frame_counter % 64;
+    if (alpha > 32) {
+        alpha = 64 - alpha;
+    }
+
+    alpha *= 4;
+    item_w44_h_draw_footer_icons(0);
+    item_w44_h_draw_panel_default(24, 100, 520, 36, 255);
+    item_act_h_draw_text_fmt_a(56, 105, "MEMORY CARD(PS2) must be formatted to save.");
+    item_act_h_draw_text_fmt_a(120, 117, "Check MEMORY CARD(PS2) again?");
+    CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
+            240, mc_save_work.choice * 14 + 134, 152, 12, 0x202080, alpha);
+    if (mc_save_work.choice == 0) {
+        item_act_h_draw_text_fmt_a(272, 134, " Yes ");
+        item_act_h_draw_text_fmt_a(272, 148, "_444 No ");
+    } else {
+        item_act_h_draw_text_fmt_a(272, 134, "_444 Yes ");
+        item_act_h_draw_text_fmt_a(272, 148, " No ");
+    }
+
+    if ((pad_buttons_held & 0x10) != 0 && (pad_buttons_pressed & 0x10) != 0) {
+        mc_save_work.choice = mc_save_work.choice == 0;
+    }
+
+    if ((pad_buttons_held & 0x40) != 0 && (pad_buttons_pressed & 0x40) != 0) {
+        mc_save_work.choice = mc_save_work.choice == 0;
+    }
+
+    if ((pad_buttons_held & 0x4000) != 0 && (pad_buttons_pressed & 0x4000) != 0) {
+        if (mc_save_work.choice == 0) {
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+            result = 0;
+            mc_save_work.info_checked = 0;
+        } else {
+            mc_save_work.mc_state = 0;
+            result = -1;
+            mc_save_work.sync_done = 0;
+        }
+    }
+
+    if ((pad_buttons_held & 0x2000) != 0 && (pad_buttons_pressed & 0x2000) != 0) {
+        result = -1;
+        mc_save_work.mc_state = 0;
+        mc_save_work.sync_done = 0;
+    }
+
+    return result;
+}
 
 s32 McSave_FormatCard(void) {
     return sceMcFormat(mc_save_work.port, mc_save_work.slot);
