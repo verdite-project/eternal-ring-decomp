@@ -10,7 +10,7 @@ s32 McSave_ShowLoadFailed(void);
 s32 McSave_ShowNoSavedData(void);
 s32 McSave_ShowInsertCard(void);
 s32 McSave_ShowNoCard(void);
-void McSave_DrawPromptBox(const s8 *text, s32 text_y, s32 char_count);
+void McSave_DrawPromptBox(const char *text, s32 text_y, s32 char_count);
 void McSave_DrawColoredPromptBox(const s8 *text, s32 text_y, s32 char_count);
 s32 SaveData_UnpackBuffer(void);
 void McSave_CallbackStubA(void);

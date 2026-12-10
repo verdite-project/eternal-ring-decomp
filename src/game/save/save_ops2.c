@@ -8,7 +8,7 @@
 /* retail calls it with three arguments and without a prototype */
 extern void item_act_h_draw_text_fmt_a();
 
-void McSave_DrawPromptBox(const s8 *text, s32 text_y, s32 char_count) {
+void McSave_DrawPromptBox(const char *text, s32 text_y, s32 char_count) {
     s32 box_x = (0x1E - char_count) * 8;
 
     item_w44_h_draw_panel_default(box_x, text_y, (char_count + 1) * 0x14 + 0xA, 0, 0xFF);
