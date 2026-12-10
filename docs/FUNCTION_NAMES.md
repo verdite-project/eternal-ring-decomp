@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 107 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 108 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -225,6 +225,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001604C8` | `func_001604C8` - -> `Particle_InitBolt` 2 | Init callback of particle kind 50: keeps the starting pitch, negates rot[0], counts the segment, wraps the follow-up kind row to 0..2 and sets the timer to duration + 30 (the update spawns the next segment at timer - 30) |
 | 2026-12-10 | `00160AE8` | `func_00160AE8` - -> `Particle_SteerBoltToTarget` 2 | Called by the kind 50 update: turns rot toward the target by up to PI (func_00162A40), adds a random jitter that grows with the distance, and returns 1 (clearing the spawn bits of mode) once the target is within 50 * scale[2] or max_segments is passed |
 | 2026-12-10 | `00160CE0` | `func_00160CE0` - -> `Particle_PickBoltBranchTarget` 2 | Called by the kind 50 update before a branch segment: puts the spawn target in effect_particle_extra at 0.75 of the distance to the target, at a random yaw and a pitch redrawn until it lies between -135 and -45 degrees |
+| 2026-12-10 | `0015DB38` | `func_0015DB38` - -> `Particle_UpdateSpiralRise` 2 | Update callback of particle kind 42 (init mapobj_act_b_spiral_rise_init_b): turns around a centre or the camera at a radius that grows, rises, fades the colour over the timer and steps the scale (in thousandths) before or after scale_delay |
 
 ## Functions
 
@@ -1389,6 +1390,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015D7C0` | mapobj_act_b_spiral_rise_init_a | 0 | inherited from the handover, not reviewed |
 | `0015D858` | mapobj_act_b_spiral_rise_update_a | 0 | inherited from the handover, not reviewed |
 | `0015DA68` | mapobj_act_b_spiral_rise_init_b | 0 | inherited from the handover, not reviewed |
+| `0015DB38` | Particle_UpdateSpiralRise | 2 | Update callback of particle kind 42 (init mapobj_act_b_spiral_rise_init_b): turns around a centre or the camera at a radius that grows, rises, fades the colour over the timer and steps the scale (in thousandths) before or after scale_delay |
 | `0015DDB8` | mapobj_act_b_bounce_init | 0 | inherited from the handover, not reviewed |
 | `0015E118` | mapobj_act_a_spawn_burst | 0 | inherited from the handover, not reviewed |
 | `0015E2C0` | mapobj_act_a_steer_toward | 0 | inherited from the handover, not reviewed |

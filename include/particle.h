@@ -272,6 +272,29 @@ typedef struct {
     u8 pad_84[0xC];
 } ParticleWorkBolt;
 
+/* Kinds that spiral up around a centre (or around the camera): the frame from which the radius
+   stops speeding up, the frame that starts or ends the scale change, the scale in thousandths and
+   its change per frame, the mode (low nibble: scale while before (0) or after (1) scale_delay; high
+   nibble: circle the camera), the radius, the centre on x and z, the turn per frame, the rise per
+   frame and its change, and the radius change per frame and its change. */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 radius_delay;
+    s32 scale_delay;
+    s32 scale_milli;
+    s32 scale_step;
+    u8 pad_68[7];
+    u8 mode;
+    f32 radius;
+    f32 center_x;
+    f32 center_z;
+    f32 yaw_vel;
+    f32 rise;
+    f32 rise_accel;
+    f32 radius_vel;
+    f32 radius_accel;
+} ParticleWorkSpiral;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
