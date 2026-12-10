@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 185 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 186 |
 | 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
@@ -318,6 +318,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013DF90` | `func_0013DF90` - -> `PatrolFlyer_Engage` 1 | PatrolFlyer step queued by its hover step when it engages: strafes around the target (PatrolFlyer_PickStrafeSpeed), queues collision_w47_h_flyer_attack when close in height, returns to the hover step after a random 120-240 frames in range |
 | 2026-12-10 | `0013E2F0` | `func_0013E2F0` - -> `PatrolFlyer_PickStrafeSpeed` 2 | returns the given speed signed toward the side of the target; within 15 degrees of it the sign follows the nearest peer velocity or the own velocity instead |
 | 2026-12-10 | `0013DCF0` | `func_0013DCF0` - -> `PatrolFlyer_Hover` 2 | PatrolFlyer step: drifts randomly around its anchor (effect_set_origin at the start), keeping off the nearest peer; when collision_w36_b_should_engage_target fires it waits 1-120 frames and queues PatrolFlyer_Engage |
+| 2026-12-10 | `00141EE8` | `func_00141EE8` - -> `OrbStalker_TurnToTarget` 2 | turns the orb stalker toward its target: picks turn anim 12/13/14 from entity_ctrl_yaw_diff_to_target (beyond 100 deg), then hands back to the spit attack/idle step band |
 
 ## Functions
 
@@ -961,6 +962,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00141748` | player_stalker_idle | 0 | inherited from the handover, not reviewed |
 | `001417E8` | OrbStalker_Alert | 1 | OrbStalker step: plays sound 3 and animation 15 once, then hands over to the chase step func_001418B8 or the idle step by target band |
 | `00141E20` | player_stalker_hover_pause | 0 | inherited from the handover, not reviewed |
+| `00141EE8` | OrbStalker_TurnToTarget | 2 | turns the orb stalker toward its target: picks turn anim 12/13/14 from entity_ctrl_yaw_diff_to_target (beyond 100 deg), then hands back to the spit attack/idle step band |
 | `00142058` | map_w48_b_stalker_spit_attack | 0 | inherited from the handover, not reviewed |
 | `001423E0` | map_w48_b_stalker_leap_attack | 0 | inherited from the handover, not reviewed |
 | `00142570` | player_stalker_calc_leap_vel | 0 | inherited from the handover, not reviewed |

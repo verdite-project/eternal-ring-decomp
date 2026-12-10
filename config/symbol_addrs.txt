@@ -1315,6 +1315,7 @@ OrbStalker_Init = 0x001416B8; // type:func
 player_stalker_idle = 0x00141748; // type:func
 OrbStalker_Alert = 0x001417E8; // type:func
 player_stalker_hover_pause = 0x00141E20; // type:func
+OrbStalker_TurnToTarget = 0x00141EE8; // type:func
 map_w48_b_stalker_spit_attack = 0x00142058; // type:func
 map_w48_b_stalker_leap_attack = 0x001423E0; // type:func
 player_stalker_calc_leap_vel = 0x00142570; // type:func

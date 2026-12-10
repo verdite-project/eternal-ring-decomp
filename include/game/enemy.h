@@ -96,6 +96,7 @@ void PartBoss_Init(ActorCtrl *ctrl);
 void func_0013FCF8(ActorCtrl *ctrl, ModelInstance *actor);
 void OrbStalker_Init(ActorCtrl *ctrl);
 void func_001418B8(ActorCtrl *ctrl, ModelInstance *actor);
+void OrbStalker_TurnToTarget(ActorCtrl *ctrl);
 void BossPart_SyncSpellMarks(ActorCtrl *ctrl_a, ActorCtrl *ctrl_b);
 void PerchFlyer_TakeOff(ActorCtrl *ctrl, ModelInstance *target);
 void BossPart_KillParent(ActorCtrl *ctrl);
