@@ -808,6 +808,9 @@ typedef struct Spell {
     /* 8-aligned: whole-record copies are ld/sd pairs (player_w31_e_screen_flash_init) */
 } __attribute__((aligned(8))) Spell;
 
+/* A spell's per-kind init, update or state function. */
+typedef void (*SpellStateFunc)(Spell *spell);
+
 /* The hit report a spell's hit callbacks get with the spell (a scratchpad record built by
    func_0017C738): where the spell hit. */
 typedef struct SpellHitInfo {

@@ -1,11 +1,14 @@
 /* Player spell beam hit particle emitter (0x001A26E8 - 0x001A281F). */
 #include "common.h"
-#include "player/player_w40_d.h"
+#include "actor.h"
+#include "particle.h"
+#include "game/effect.h"
 #include "game/math.h"
 #include "game/enemy.h"
 #include "game/item.h"
+#include "game/ring.h"
 
-void player_w40_d_emit_beam_hit(PlayerW40DSpell *spell, f32 *pos, f32 *target_pos) {
+void player_w40_d_emit_beam_hit(Spell *spell, f32 *pos, f32 *target_pos) {
     Vec4 scale;
     Vec4 color;
     f32 dist;
@@ -25,7 +28,7 @@ void player_w40_d_emit_beam_hit(PlayerW40DSpell *spell, f32 *pos, f32 *target_po
         effect_particle_params.unk_14 = 0x5F;
         effect_particle_params.unk_18 = 0;
         effect_particle_params.ctrl = 0;
-        ((volatile PlayerW40DParticleCtrlBytes *)&effect_particle_params)->flags_hi = 0;
+        PARTICLE_CTRL_BYTE(&effect_particle_params, 3) = 0;
         scale.vec[1] = 0.5f;
         scale.vec[0] = 0.5f;
         scale.vec[2] = 0.375f;

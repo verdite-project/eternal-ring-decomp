@@ -10,7 +10,6 @@
 
 typedef void (*EffectEmitFStateFunc)(Spell *spell);
 
-extern EffectEmitFStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 extern EffectEmitFStateFunc D_0034C100[];
 extern EffectEmitFStateFunc D_0034C110[];

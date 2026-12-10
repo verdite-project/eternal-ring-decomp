@@ -5,10 +5,7 @@
 #include "common.h"
 #include "actor.h"
 
-typedef void (*UiW36JStateFunc)(Spell *spell);
-
 extern f32 sin_cos_table[];
-extern UiW36JStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 
 extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);

@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 220 |
-| 1 | subsystem clear, exact role guessed | 18 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 225 |
+| 1 | subsystem clear, exact role guessed | 21 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -372,6 +372,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00193658` | `func_00193658` - -> `BurstSpell_Update` 2 | update of spell kind 0x42 (D_0034BD68[0x42]): camera flash in palette colour 5 rising over frames 16-32 and falling over 0-16, plus a kind 0x22 particle scaled by the same alpha |
 | 2026-12-10 | `00193828` | `func_00193828` - -> `BurstSpell_SpawnSprites` 1 | called once by player_spell_burst_init (init of spell kind 0x42): spawns 16 screen sprites (kind 0x69/0x35, GS TEX0 in the spawn parameters) at random screen positions, random scale 0.25-2, in palette colour 5 |
 | 2026-12-10 | `00191AF8` | `func_00191AF8` - -> `HealOrbSpell_Sparkle` 1 | state 2 of spell kind 0x3A (D_0034C208[2], dispatched by map_zone_a_orb_update): plays sound 0x207 when func_0017C738 reports a hit, and every 4 frames spawns a kind 0x0C particle near the spell in a random palette colour (D_0034BFB0) |
+| 2026-12-10 | `001925D8` | `func_001925D8` - -> `HealSpell_SpawnSprites` 1 | called once by map_zone_a_heal_init_b (init of spell kind 0x3E): spawns 8 then 32 screen sprites (kinds 0x69 and 0x59, GS TEX0 in the spawn parameters) at random points on screen, in palette colour 4 |
+| 2026-12-10 | `00194520` | `func_00194520` - -> `TargetSpell_SpawnBolts` 1 | state 0 of spell kind 0x46 (D_0034C228[0]): snaps to the target (timer 1 when lost), aura rising over 90 frames and fading after 330, and every 10 frames from 91 to 330 spawns a kind 0x47 spell at a random point 1500-2250 units round it |
+| 2026-12-10 | `00194B38` | `func_00194B38` - -> `TargetBoltSpell_Fly` 1 | state 1 of spell kind 0x47 (D_0034C230[1]), the bolts TargetSpell_SpawnBolts spawns: runs effect_spell_state_funcs[0] and func_0017C738; on a hit (1, 0x200) two hit effects and sound 5, on 0x100 func_001A12C0 and timer 1, else a trail particle (kind 0x74) or the scatter spark at its last frame |
+| 2026-12-10 | `00194F58` | `func_00194F58` - -> `SkySpell_Fall` 2 | state 1 of the sky spell (D_0034C238[1]): moves with effect_spell_state_funcs[0], trail particle and column (func_001A2528); when below the ground point it spawns ripple and shockwave rings, plays 0x20D, keeps its target in struck_target and goes to state 2 for 90 frames |
+| 2026-12-10 | `00195138` | `func_00195138` - -> `SkySpell_Strike` 2 | state 2 of the sky spell (D_0034C238[2]): beam hits between its position and 550 below at frames 60 and 30, column shrinking with the timer; at frame 1 stops its loop sound and goes to state 3 |
+| 2026-12-10 | `00195798` | `func_00195798` - -> `PillarSpell_Rise` 2 | state 0 of the pillar spell (D_0034C250[0]): sound at 180, func_001A3490 and aura pulses while the timer runs down from 180, then func_001A3608, hides and syncs the target and goes to state 1 |
+| 2026-12-10 | `00195BE0` | `func_00195BE0` - -> `PillarSpell_Strike` 2 | state 3 of the pillar spell (D_0034C250[3]): syncs the target above 64, camera flash and aura pulses fading, hit check (func_0017C738) with sound 0x1F5 at frame 64 |
+| 2026-12-10 | `001960A8` | `func_001960A8` - -> `DropSpell_Lift` 2 | state 1 of the drop spell (D_0034C268[1]): loop sound from 316 to 16, lifts the target on a sine curve (map_spell_drop_offset_target) with a glow, camera flash under 32, func_001A3A40/func_001A37C0 under 16, hit check at 16, then state 2 |
 
 ## Functions
 
@@ -1938,6 +1946,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001922C0` | CureSpell_Flash | 2 | called by CureSpell_Update below frame 80: a camera flash of colour (0, 24, 16) that rises over 16 frames and falls over 64 |
 | `001923D0` | map_zone_a_heal_init_b | 0 | inherited from the handover, not reviewed |
 | `00192438` | HealSpell_Update | 2 | update of spell kind 0x3E (init map_zone_a_heal_init_b): camera flash rising then falling, and at frame 60 player_add_hp with the element power of the spell (func_001BBC00) times 3.2 |
+| `001925D8` | HealSpell_SpawnSprites | 1 | called once by map_zone_a_heal_init_b (init of spell kind 0x3E): spawns 8 then 32 screen sprites (kinds 0x69 and 0x59, GS TEX0 in the spawn parameters) at random points on screen, in palette colour 4 |
 | `001929F0` | player_w31_e_screen_flash_init | 0 | inherited from the handover, not reviewed |
 | `00192AB0` | ScreenFlashSpell_Update | 2 | update of spell kind 0x3F (init player_w31_e_screen_flash_init): camera flash faded over player_render_work.aura_timer_b, a sprite every 32 frames (ScreenFlashSpell_SpawnSprite), ends with the timer |
 | `00192BB0` | ScreenFlashSpell_SpawnSprite | 1 | called every 32 frames by ScreenFlashSpell_Update: spawns one screen sprite (kind 0x69/0x35) at the screen centre in palette colour 4 |
@@ -1962,24 +1971,31 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001942C8` | BarrierSpell_Update | 2 | update of spell kind 0x45 (D_0034BD68), whose init is BarrierSpell_Init: keeps the spell at the camera and draws the aura particle, faded in and out over the aura timer |
 | `00194440` | player_w38_f_target_spell_init | 0 | inherited from the handover, not reviewed |
 | `001944E8` | player_spell_barrage_update | 0 | inherited from the handover, not reviewed |
+| `00194520` | TargetSpell_SpawnBolts | 1 | state 0 of spell kind 0x46 (D_0034C228[0]): snaps to the target (timer 1 when lost), aura rising over 90 frames and fading after 330, and every 10 frames from 91 to 330 spawns a kind 0x47 spell at a random point 1500-2250 units round it |
 | `00194858` | player_spell_fade_color_b | 0 | inherited from the handover, not reviewed |
 | `00194928` | player_w49_h_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `00194978` | player_spell_homing_update | 0 | inherited from the handover, not reviewed |
 | `001949B0` | player_w37_f_burst_update | 0 | inherited from the handover, not reviewed |
+| `00194B38` | TargetBoltSpell_Fly | 1 | state 1 of spell kind 0x47 (D_0034C230[1]), the bolts TargetSpell_SpawnBolts spawns: runs effect_spell_state_funcs[0] and func_0017C738; on a hit (1, 0x200) two hit effects and sound 5, on 0x100 func_001A12C0 and timer 1, else a trail particle (kind 0x74) or the scatter spark at its last frame |
 | `00194D08` | player_w37_f_calc_target_dir | 0 | inherited from the handover, not reviewed |
 | `00194DF8` | map_spell_sky_update | 0 | inherited from the handover, not reviewed |
 | `00194E40` | player_w37_i_sky_charge | 0 | inherited from the handover, not reviewed |
+| `00194F58` | SkySpell_Fall | 2 | state 1 of the sky spell (D_0034C238[1]): moves with effect_spell_state_funcs[0], trail particle and column (func_001A2528); when below the ground point it spawns ripple and shockwave rings, plays 0x20D, keeps its target in struck_target and goes to state 2 for 90 frames |
+| `00195138` | SkySpell_Strike | 2 | state 2 of the sky spell (D_0034C238[2]): beam hits between its position and 550 below at frames 60 and 30, column shrinking with the timer; at frame 1 stops its loop sound and goes to state 3 |
 | `001955D0` | map_spell_sky_fade | 0 | inherited from the handover, not reviewed |
 | `001956A0` | player_w49_h_spell_c_init | 0 | inherited from the handover, not reviewed |
 | `00195760` | map_spell_pillar_update | 0 | inherited from the handover, not reviewed |
+| `00195798` | PillarSpell_Rise | 2 | state 0 of the pillar spell (D_0034C250[0]): sound at 180, func_001A3490 and aura pulses while the timer runs down from 180, then func_001A3608, hides and syncs the target and goes to state 1 |
 | `001959D8` | PillarSpell_Swirl | 2 | state 1 of the pillar spell (D_0034C250[1], dispatched by map_spell_pillar_update): pillar burst at its start, swirl particles widening over 65 frames, sound at frame 60, then state 2 |
 | `00195AD8` | PillarSpell_Burst | 2 | state 2 of the pillar spell (D_0034C250[2]): func_001A2BE0 pairs every 4 frames, func_001A2820 and two sounds at frame 4, then state 3 |
+| `00195BE0` | PillarSpell_Strike | 2 | state 3 of the pillar spell (D_0034C250[3]): syncs the target above 64, camera flash and aura pulses fading, hit check (func_0017C738) with sound 0x1F5 at frame 64 |
 | `00195DA8` | map_spell_pillar_fade | 0 | inherited from the handover, not reviewed |
 | `00195E78` | map_spell_pillar_hide_target | 0 | inherited from the handover, not reviewed |
 | `00195E88` | map_spell_pillar_sync_target | 0 | inherited from the handover, not reviewed |
 | `00195EB0` | player_w49_h_spell_e_init | 0 | inherited from the handover, not reviewed |
 | `00195F70` | map_spell_drop_update | 0 | inherited from the handover, not reviewed |
 | `00195FA8` | map_spell_drop_emerge | 0 | inherited from the handover, not reviewed |
+| `001960A8` | DropSpell_Lift | 2 | state 1 of the drop spell (D_0034C268[1]): loop sound from 316 to 16, lifts the target on a sine curve (map_spell_drop_offset_target) with a glow, camera flash under 32, func_001A3A40/func_001A37C0 under 16, hit check at 16, then state 2 |
 | `001962F8` | map_spell_drop_flash | 0 | inherited from the handover, not reviewed |
 | `00196388` | map_spell_drop_fade | 0 | inherited from the handover, not reviewed |
 | `00196458` | map_spell_drop_hide_target | 0 | inherited from the handover, not reviewed |

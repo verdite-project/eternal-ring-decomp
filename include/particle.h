@@ -15,6 +15,14 @@ typedef struct {
     u32 ctrl;
 } ParticleParams;
 
+/* ParticleParams.ctrl by byte. */
+typedef struct {
+    u8 byte[4];
+} ParticleCtrlBytes;
+
+/* One byte of ParticleParams.ctrl, as the spawners that clear or set one flag reach it. */
+#define PARTICLE_CTRL_BYTE(params, index) (((ParticleCtrlBytes *)&(params)->ctrl)->byte[index])
+
 /* The spawn parameters as the screen sprite kind (0x35) reads them: the GS TEX0 register of the
    sprite where the others keep life and fade (reached with PARTICLE_PARAMS_AS). */
 typedef struct {

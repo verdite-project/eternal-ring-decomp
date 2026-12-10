@@ -9,5 +9,4 @@
 #include "actor.h"
 
 extern const Vec4 effect_color_128_vec4;
-extern const Vec4 D_00355DE0;
 #endif

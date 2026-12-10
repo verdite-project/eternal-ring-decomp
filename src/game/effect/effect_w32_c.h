@@ -9,7 +9,6 @@
 
 typedef void (*EffectW32CStateFunc)(Spell *spell);
 
-extern EffectW32CStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 extern EffectW32CStateFunc D_0034C1B8[];
 extern u32 game_frame_counter;
