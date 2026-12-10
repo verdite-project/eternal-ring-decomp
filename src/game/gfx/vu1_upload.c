@@ -1,7 +1,7 @@
 /* VU1 microprogram VIF1 DMA uploader. */
 #include "common.h"
-#include "eeregs.h"
-#include <libdma.h>
+#include "sdk/eeregs.h"
+#include "sdk/libdma.h"
 #include "gfx/vu1_upload.h"
 
 #define SEND_VU1_PROGRAM(program_addr)        \

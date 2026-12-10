@@ -1,7 +1,7 @@
 /* Map zone C guardian bone-aiming update (0x00150658 - 0x001507B3). */
 #include "common.h"
 #include "map/map_w47_a.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern void entity_w31_a_update_actor_matrices(MapW47AActor *actor);

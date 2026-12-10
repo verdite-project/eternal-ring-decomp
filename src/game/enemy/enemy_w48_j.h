@@ -3,7 +3,7 @@
 #define ER_ENEMY_ENEMY_W48_J_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     sceVu0FVECTOR vec;

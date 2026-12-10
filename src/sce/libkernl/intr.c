@@ -1,5 +1,5 @@
 /* libkernl.a(intr.o): hex print helper and interrupt-safe kernel wrappers (0x001D08E0..0x001D0BC8). */
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 
 extern void _print(const char *s);
 extern int _ReleaseAlarm(int id);

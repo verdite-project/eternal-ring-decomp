@@ -1,7 +1,7 @@
 /* Effect-driven creature flap wave and orb entry helpers (part 4: 0x001528E0 - 0x00152980). */
 #include "common.h"
 #include "effect/effect_behav.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern s32 entity_act_c_get_anim_duration(EffectBehavActor *actor, s32 param);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);

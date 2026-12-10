@@ -2,7 +2,7 @@
 #include "common.h"
 #include "entity/entity_util.h"
 #include "math/vec_math.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 EntityUtilCtrl *entity_find_nearest_peer_node(
         EntityUtilCtrl *ctrl, EntityUtilCtrl *node, f32 *best_dist) {

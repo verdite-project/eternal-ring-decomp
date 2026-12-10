@@ -1,8 +1,8 @@
 /* Ring spell floor ripple particle emitter (0x001A8DC8 - 0x001A8F57). */
 #include "common.h"
 #include "ring/ring_w37_g.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void ring_w37_g_spawn_floor_ripple(RingW37GSpell *spell) {
     f32 pos[4];

@@ -1,6 +1,6 @@
 /* libmc.a member libmc.o: sceMcRead (0x001E3150..0x001E3228). */
-#include <sifrpc.h>
-#include <libmc.h>
+#include "sdk/sifrpc.h"
+#include "sdk/libmc.h"
 
 typedef struct {
     int fd;

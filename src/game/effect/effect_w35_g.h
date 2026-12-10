@@ -3,7 +3,7 @@
 #define ER_EFFECT_EFFECT_W35_G_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     sceVu0FVECTOR vec;

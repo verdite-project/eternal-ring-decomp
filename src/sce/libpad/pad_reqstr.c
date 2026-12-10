@@ -1,6 +1,6 @@
 /* libpad.a: scePadReqIntToStr (0x001D69D8..0x001D6A18). */
-#include <string.h>
-#include <libpad.h>
+#include "sdk/string.h"
+#include "sdk/libpad.h"
 
 extern char *D_00351378[];
 extern const char D_003573F0[];

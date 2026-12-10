@@ -2,7 +2,7 @@
 #include "common.h"
 #include "entity/entity_w31_d.h"
 #include "math/vu0.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern f32 entity_ctrl_add_local_velocity(EntityW31DCtrl *ctrl, f32 *local_delta, f32 max_speed);
 extern f32 entity_ctrl_add_forward_xz_vel(EntityW31DCtrl *ctrl, f32 speed, f32 max_speed);

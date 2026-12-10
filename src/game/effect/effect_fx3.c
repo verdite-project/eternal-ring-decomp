@@ -1,7 +1,7 @@
 /* Effect velocity-to-rotation orientation helper (0x00161E00 - 0x00161EA3). */
 #include "common.h"
 #include "effect/effect_fx.h"
-#include <math.h>
+#include "sdk/math.h"
 
 void effect_fx_orient_from_vel(EffectFx *effect) {
     f32 xz_speed;

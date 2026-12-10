@@ -1,5 +1,5 @@
 /* libgraph.a member graph010.o */
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 int sceGsSwapDBuff(void *db, int id) {
     int s0 = id & 1;

@@ -1,6 +1,6 @@
 /* libc.a member stdio.o */
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 #include <reent.h>
 #include <libc_internal.h>
 

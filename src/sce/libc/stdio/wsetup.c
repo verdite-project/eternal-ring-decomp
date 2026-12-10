@@ -1,6 +1,6 @@
 /* libc.a member wsetup.o */
 #include <reent.h>
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 #include <libc_internal.h>
 
 int __swsetup(Fil *fp) {

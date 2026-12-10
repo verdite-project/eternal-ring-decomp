@@ -3,7 +3,7 @@
 #define ER_COLLISION_COLLISION_ACT_C_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     f32 mat[4][4]; /* 0x00 */

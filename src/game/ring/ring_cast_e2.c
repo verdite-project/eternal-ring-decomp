@@ -1,7 +1,7 @@
 /* Ring core glow emitter and orbit follow helper A. */
 #include "common.h"
 #include "ring/ring_cast_e.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_cast_e_emit_core_glow(RingCastESpell *spell) {
     RingCastEVec4 scale;

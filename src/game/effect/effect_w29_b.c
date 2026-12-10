@@ -1,7 +1,7 @@
 /* Spell target tracking, damage-target setup, and ballistic pitch helpers. */
 #include "common.h"
 #include "effect/effect_w29_b.h"
-#include <string.h>
+#include "sdk/string.h"
 
 s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
     EffectW29BActorSlot *target = spell->target;

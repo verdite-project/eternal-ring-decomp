@@ -1,8 +1,8 @@
 /* libc.a member fvwrite.o */
-#include <string.h>
+#include "sdk/string.h"
 #include <reent.h>
 #include <libc_internal.h>
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 struct __siov {
     const char *iov_base; /* 0x0 */

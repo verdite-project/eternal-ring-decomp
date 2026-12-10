@@ -1,7 +1,7 @@
 /* Ring cast target and position floor-snapping helpers (0x001A65F0 - 0x001A66D4). */
 #include "common.h"
 #include "ring/ring_cast_c.h"
-#include <string.h>
+#include "sdk/string.h"
 
 s32 ring_cast_c_snap_target_floor(RingCastCSpell *spell, f32 dist) {
     ActiveActorSlot *target_actor;

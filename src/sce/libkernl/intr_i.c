@@ -1,5 +1,5 @@
 /* libkernl.a(intr.o): interrupt-context kernel wrappers (0x001D0BC8..0x001D0C88). */
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 #include <libkernl_internal.h>
 
 #define SYNC() __asm__ __volatile__("sync" : : : "memory")

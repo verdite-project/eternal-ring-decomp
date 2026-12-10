@@ -1,7 +1,7 @@
 /* libc.a member freer.o */
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 #include <libc_internal.h>
-#include <string.h>
+#include "sdk/string.h"
 #include <reent.h>
 
 #define SIZE_SZ (sizeof(INTERNAL_SIZE_T))

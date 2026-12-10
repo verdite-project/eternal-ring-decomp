@@ -1,5 +1,5 @@
 /* libm.a member wf_sqrt.o (KFIV; not linked by ICO) */
-#include <math.h>
+#include "sdk/math.h"
 #include <errno.h>
 #include <math_private.h>
 

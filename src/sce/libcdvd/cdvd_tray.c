@@ -1,7 +1,7 @@
 /* libcdvd.a: sceCdTrayReq (0x001DA508..0x001DA5F0). */
-#include <eekernel.h>
-#include <sifrpc.h>
-#include <libcdvd.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 extern int scmd_prechk(int cmd);

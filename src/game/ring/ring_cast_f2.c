@@ -1,8 +1,8 @@
 /* Ring cast target placement, ground snap, and rear offset helpers (part 2: 0x0019E1D0 - 0x0019E590). */
 #include "common.h"
 #include "ring/ring_cast_f.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void ring_cast_f_place_target_a(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
     ActiveActorSlot *target_slot;

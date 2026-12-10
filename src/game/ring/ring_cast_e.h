@@ -3,7 +3,7 @@
 #define ER_RING_RING_CAST_E_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 #include "math/vu0.h"
 
 typedef struct {

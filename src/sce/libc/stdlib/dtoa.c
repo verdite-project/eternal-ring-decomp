@@ -1,7 +1,7 @@
 /* libc.a member dtoa.o */
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 #include <reent.h>
-#include <string.h>
+#include "sdk/string.h"
 #include <libc_internal.h>
 
 static int quorem(_Bigint *b, _Bigint *S) {

@@ -1,7 +1,7 @@
 /* Drake head/neck bone-aiming update (0x0014FA18 - 0x0014FBA0). */
 #include "common.h"
 #include "map/map_w38_j.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern void entity_act_c_step_ctrl_masked(MapW38JCtrl *ctrl, s32 channel_mask);
 extern void entity_aim_bone_clamped_deg(MapW38JActor *actor, s32 bone_idx, s32 parent_idx,

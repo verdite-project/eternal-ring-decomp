@@ -1,8 +1,8 @@
 /* Mist trail particle spawner and wave spell initialization (0x00184338 - 0x001845B3). */
 #include "common.h"
 #include "effect/effect_w34_c.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void effect_w34_c_spawn_mist_trail(EffectW34CSpell *spell) {
     f32 spawn_pos[4];

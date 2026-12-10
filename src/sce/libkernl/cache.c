@@ -1,6 +1,6 @@
 /* libkernl.a member cache.o */
 #include <libkernl_internal.h>
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 
 __asm__(".section .text\n"
         "    .set noat\n"

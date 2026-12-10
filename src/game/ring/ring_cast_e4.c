@@ -1,7 +1,7 @@
 /* Ring wave emitter helper. */
 #include "common.h"
 #include "ring/ring_cast_e.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_cast_e_emit_ring_wave(RingCastESpell *spell, s32 angle) {
     f32 unused_pos[4];

@@ -1,5 +1,5 @@
 /*
- * sce/libdma/libdma.h
+ * sdk/libdma.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (libdma.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBDMA_LIBDMA_H
-#define SCE_LIBDMA_LIBDMA_H
+#ifndef SDK_LIBDMA_H
+#define SDK_LIBDMA_H
 
 /* The channel-environment record sceDmaPutEnv writes to D_CTRL, D_PCR,
    D_SQWC, D_RBOR and D_RBSR: the first three bytes select the D_CTRL MFD,
@@ -44,4 +44,4 @@ int sceDmaReset(int mode); /* definition in sce/ */
 int sceDmaPutEnv(DmaEnv *env); /* definition in sce/ */
 void sceDmaSend(DmaChan *ch, unsigned int addr); /* definition in sce/ */
 int sceDmaSync(DmaChan *ch, int mode, int n); /* definition in sce/ */
-#endif /* SCE_LIBDMA_LIBDMA_H */
+#endif /* SDK_LIBDMA_H */

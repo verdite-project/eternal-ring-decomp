@@ -1,5 +1,5 @@
 /*
- * sce/libcdvd/libcdvd.h
+ * sdk/libcdvd.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (libcdvd.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBCDVD_LIBCDVD_H
-#define SCE_LIBCDVD_LIBCDVD_H
+#ifndef SDK_LIBCDVD_H
+#define SDK_LIBCDVD_H
 
 /* The read mode sceCdRead and sceCdStream take. */
 typedef struct {
@@ -48,4 +48,4 @@ int sceCdStream(
 int sceCdSync(int mode); /* definition in sce/ */
 int sceCdSyncS(int mode); /* definition in sce/ */
 int sceFsReset(void); /* definition in sce/ */
-#endif /* SCE_LIBCDVD_LIBCDVD_H */
+#endif /* SDK_LIBCDVD_H */

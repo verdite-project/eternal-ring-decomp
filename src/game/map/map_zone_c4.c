@@ -2,7 +2,7 @@
 #include "common.h"
 #include "map/map_zone_c.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern s32 effect_sfx_and_step_motion(MapZoneCCtrl *ctrl, s32 anim_base, s32 part_mask);
 extern s32 entity_act_c_blend_or_play(

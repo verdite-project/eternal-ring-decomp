@@ -1,9 +1,9 @@
 /* libmpeg.a(init.o): extension error stubs. */
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
-#include <eeregs.h>
-#include <eekernel.h>
-#include <stdio.h>
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
+#include "sdk/stdio.h"
 #include <libipu.h>
 
 void _sequenceScalableExtension(void) {

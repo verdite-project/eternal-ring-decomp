@@ -1,5 +1,5 @@
 /* libmc.a: mceStorePwd (0x001E36D8..0x001E3760). */
-#include <string.h>
+#include "sdk/string.h"
 
 extern char sceMcPwd[0x1000];
 

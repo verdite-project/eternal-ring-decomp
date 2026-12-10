@@ -1,7 +1,7 @@
 /* Spell B initializer (0x001B5568 - 0x001B55E8). */
 #include "common.h"
 #include "ui/ui_w32_f.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ui_w32_f_spell_b_init(UiW32FSpell *spell) {
     f32 work_vec[4];

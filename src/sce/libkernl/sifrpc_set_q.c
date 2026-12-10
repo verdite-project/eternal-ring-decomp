@@ -1,5 +1,5 @@
 /* libkernl.a(sifrpc.o): sceSifSetRpcQueue (0x001D25A0..0x001D2618). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 #define DI()                                                                  \
     do {                                                                      \

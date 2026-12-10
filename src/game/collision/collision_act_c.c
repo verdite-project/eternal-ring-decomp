@@ -2,7 +2,7 @@
 #include "common.h"
 #include "collision/collision_act_c.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void ModelXform_BuildPartMatrix(void *unused, void *part, sceVu0FMATRIX out_mat);

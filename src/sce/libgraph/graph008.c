@@ -1,7 +1,7 @@
 /* libgraph.a member graph008.o */
-#include <stdio.h>
-#include <libgraph.h>
-#include <eeregs.h>
+#include "sdk/stdio.h"
+#include "sdk/libgraph.h"
+#include "sdk/eeregs.h"
 
 int sceGsPutDrawEnv(void *pkt) {
     unsigned int count;

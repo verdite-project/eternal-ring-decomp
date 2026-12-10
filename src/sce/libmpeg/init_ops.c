@@ -1,8 +1,8 @@
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
-#include <eeregs.h>
-#include <eekernel.h>
-#include <stdio.h>
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
+#include "sdk/stdio.h"
 #include <libipu.h>
 
 extern sceMpeg *_theSceMpeg;

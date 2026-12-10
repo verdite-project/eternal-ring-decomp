@@ -1,6 +1,6 @@
 /* libgraph.a member graph003.o */
-#include <stdio.h>
-#include <libgraph.h>
+#include "sdk/stdio.h"
+#include "sdk/libgraph.h"
 
 typedef long long s_long128;
 

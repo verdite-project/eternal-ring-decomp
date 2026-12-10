@@ -4,8 +4,8 @@
 
 #include "common.h"
 #include "core/memory.h"
-#include "libcdvd.h"
-#include "libmc.h"
+#include "sdk/libcdvd.h"
+#include "sdk/libmc.h"
 
 typedef struct {
     u32 offset; /* 0x00 */

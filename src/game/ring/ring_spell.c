@@ -1,7 +1,7 @@
 /* Ring snare spell initialization, dispatch, charge, and lock handlers. */
 #include "common.h"
 #include "ring/ring_spell.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_spell_snare_hide_target(RingSpell *spell) {
     tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);

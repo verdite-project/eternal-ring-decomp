@@ -1,7 +1,7 @@
 /* Player dual burst particle emitter (0x0019D620 - 0x0019D7A3). */
 #include "common.h"
 #include "player/player_w50_d.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void player_w50_d_emit_dual_burst(PlayerW50DSpell *spell) {
     f32 work_rot[4];

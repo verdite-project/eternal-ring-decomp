@@ -1,5 +1,5 @@
 /*
- * sce/libmpeg/libmpeg.h
+ * sdk/libmpeg.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (libmpeg.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBMPEG_LIBMPEG_H
-#define SCE_LIBMPEG_LIBMPEG_H
+#ifndef SDK_LIBMPEG_H
+#define SDK_LIBMPEG_H
 
 /* the decoder handle sceMpegCreate registers: the picture size and count,
  * the two fields' time stamps and flags, and its internal record */
@@ -40,4 +40,4 @@ void sceMpegReset(sceMpeg *mp); /* definition in sce/ */
 void sceMpegSetDecodeMode(sceMpeg *mp, int ni, int np, int nb); /* definition in sce/ */
 /* The library's internal symbols are in libmpeg_internal.h. */
 
-#endif /* SCE_LIBMPEG_LIBMPEG_H */
+#endif /* SDK_LIBMPEG_H */

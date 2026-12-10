@@ -2,7 +2,7 @@
 #include "common.h"
 #include "entity/entity_util.h"
 #include "math/vu0.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);

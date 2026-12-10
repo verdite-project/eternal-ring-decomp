@@ -3,7 +3,7 @@
 #define ER_GFX_GFX_OPS_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     f32 vec[4];

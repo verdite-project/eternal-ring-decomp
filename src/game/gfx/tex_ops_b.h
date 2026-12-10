@@ -3,7 +3,7 @@
 #define ER_GFX_TEX_OPS_B_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     u8 pad_00[0x10]; /* 0x000 */

@@ -1,5 +1,5 @@
 /*
- * sce/libpad/libpad.h
+ * sdk/libpad.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (libpad.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBPAD_LIBPAD_H
-#define SCE_LIBPAD_LIBPAD_H
+#ifndef SDK_LIBPAD_H
+#define SDK_LIBPAD_H
 
 int scePadEnterPressMode(int port, int slot); /* definition in sce/ */
 int scePadExitPressMode(int port, int slot); /* definition in sce/ */
@@ -27,4 +27,4 @@ int scePadRead(int port, int slot, void *data); /* definition in sce/ */
 int scePadSetActAlign(int port, int slot, char *act); /* definition in sce/ */
 int scePadSetActDirect(int port, int slot, unsigned char *act); /* definition in sce/ */
 int scePadSetMainMode(int port, int slot, int mode, int option); /* definition in sce/ */
-#endif /* SCE_LIBPAD_LIBPAD_H */
+#endif /* SDK_LIBPAD_H */

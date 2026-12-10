@@ -1,6 +1,6 @@
 /* libpad.a: scePadGetButtonMask (0x001D6F10..0x001D6F80). */
-#include <sifrpc.h>
-#include <libpad.h>
+#include "sdk/sifrpc.h"
+#include "sdk/libpad.h"
 
 extern sceSifRpcClientData scePadClient[2];
 extern int scePadRpcBuf[32];

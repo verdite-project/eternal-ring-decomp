@@ -3,7 +3,7 @@
 #define ER_PLAYER_PLAYER_W50_D_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 #include "math/vu0.h"
 
 typedef struct {

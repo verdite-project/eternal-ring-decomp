@@ -3,7 +3,7 @@
 #define ER_ENTITY_ENTITY_ACT_A_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     sceVu0FMATRIX mat; /* 0x00 */

@@ -1,7 +1,7 @@
 /* libcdvd.a: sceCdSyncS (0x001D9870..0x001D98D8). */
-#include <stdio.h>
-#include <sifrpc.h>
-#include <libcdvd.h>
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 extern const char D_003575D0[];

@@ -1,5 +1,5 @@
 /* libkernl.a(iopreset.o): sceSifSetIopAddr (0x001D39B8..0x001D3A98). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 extern int _lf_bind(void);
 

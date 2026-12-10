@@ -3,7 +3,7 @@
 #define ER_ENTITY_ENTITY_W31_D_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct EntityW31DCtrl EntityW31DCtrl;
 typedef void (*EntityW31DStepFn)(EntityW31DCtrl *ctrl, void *actor);

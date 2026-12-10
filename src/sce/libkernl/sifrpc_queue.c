@@ -1,6 +1,6 @@
 /* libkernl.a(sifrpc.o): sceSifRemoveRpc (0x001D26A8..0x001D2728). */
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
 #include <libkernl_internal.h>
 

@@ -3,7 +3,7 @@
 #include "enemy/enemy_ai.h"
 #include "math/vec_math.h"
 #include "math/vu0.h"
-#include "libvu0.h"
+#include "sdk/libvu0.h"
 
 extern f32 entity_act_d_sin_quarter_turn(s32 elapsed, s32 duration);
 extern f32 entity_act_d_sin_half_turn(s32 elapsed, s32 duration);

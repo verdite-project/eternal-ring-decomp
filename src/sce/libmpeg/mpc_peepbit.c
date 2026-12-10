@@ -1,6 +1,6 @@
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
-#include <eeregs.h>
+#include "sdk/eeregs.h"
 
 extern int mpcTop32Dirty[10];
 

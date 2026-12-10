@@ -1,7 +1,7 @@
 /* Player spell floor snap and camera distance attenuation helpers (part 1: 0x001A06E0 - 0x001A095F). */
 #include "common.h"
 #include "player/player_w33_d.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void player_w33_d_emit_ring_burst(f32 *pos) {
     f32 work_vec[4];

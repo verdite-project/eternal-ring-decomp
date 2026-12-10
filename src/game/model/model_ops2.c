@@ -1,7 +1,7 @@
 /* Model combat idle, decision, approach, dodge, and lunge states. */
 #include "common.h"
 #include "model/model_ops.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 // match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(

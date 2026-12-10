@@ -1,6 +1,6 @@
 #include "item/item_ops.h"
-#include <eekernel.h>
-#include <libgraph.h>
+#include "sdk/eekernel.h"
+#include "sdk/libgraph.h"
 
 void Sound_InitAudioSystem(void) {
     SoundDriver_Init();

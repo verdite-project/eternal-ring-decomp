@@ -2,7 +2,7 @@
 #include "common.h"
 #include "script/script_behav.h"
 #include "math/vu0.h"
-#include <math.h>
+#include "sdk/math.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(

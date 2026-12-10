@@ -3,7 +3,7 @@
 #include "map_object/mapobj_behav.h"
 #include "effect/effect_ops.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern f32 cosf(f32 x);
 extern f32 sinf(f32 x);

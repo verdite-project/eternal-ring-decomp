@@ -3,7 +3,7 @@
 #define ER_PLAYER_PLAYER_W39_C_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     sceVu0FVECTOR vec;

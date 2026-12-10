@@ -1,6 +1,6 @@
 /* libmc.a: sceMcInit (0x001E2D00..0x001E2E58). */
-#include <stdio.h>
-#include <sifrpc.h>
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
 
 extern sceSifRpcClientData sceMcClient;
 extern int sceMcCmd[12];

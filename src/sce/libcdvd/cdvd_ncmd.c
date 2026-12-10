@@ -1,7 +1,7 @@
 /* libcdvd.a: sceCdSync (0x001D97C8..0x001D9870). */
-#include <stdio.h>
-#include <sifrpc.h>
-#include <libcdvd.h>
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 extern volatile int D_003513EC;

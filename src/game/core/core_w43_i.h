@@ -3,7 +3,7 @@
 #define ER_CORE_CORE_W43_I_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     sceVu0FVECTOR pos; /* 0x00 */

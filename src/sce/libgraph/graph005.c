@@ -1,5 +1,5 @@
 /* libgraph.a member graph005.o */
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 /* libgraph.h's sceGsGParam as this member reads it: the modes unsigned
    (lhu), and the INTC pair as one doubleword, whose 8-byte alignment the

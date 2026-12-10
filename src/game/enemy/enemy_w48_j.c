@@ -2,7 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_w48_j.h"
 #include "math/vu0.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 void enemy_w48_j_scatter_init(EnemyW48JParticle *particle) {
     EnemyW48JColorVec default_color = D_00354D70;

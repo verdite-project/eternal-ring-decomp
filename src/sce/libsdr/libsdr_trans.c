@@ -1,6 +1,6 @@
 /* libsdr.a: sceSdTransToIOP and sceSdRemoteSetEndFunc (0x001E2850..0x001E28D0). */
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 
 extern sceSifDmaData sceSdrDma[20];
 extern void *sceSdrEndFunc;

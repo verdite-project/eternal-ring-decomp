@@ -1,7 +1,7 @@
 /* Map sky-barrage spell charge state handler (0x00194E40 - 0x00194F57). */
 #include "common.h"
 #include "player/player_w37_i.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void player_w37_i_sky_charge(PlayerW37ISpell *spell) {
     f32 work_vec[4];

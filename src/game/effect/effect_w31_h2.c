@@ -1,7 +1,7 @@
 /* Beam emitter and floor spell lifecycle helpers (0x0018C938 - 0x0018CACF). */
 #include "common.h"
 #include "effect/effect_w31_h.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void effect_w31_h_beam_emitter_init(EffectW31HSpell *spell) {
     EffectW31HVec4 scale;

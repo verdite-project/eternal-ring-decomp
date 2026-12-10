@@ -1,12 +1,12 @@
 /* Debug 4-bit font upload, GS state setup, and buffered text overlay (TextLog_LoadFont..TextLog_SetColor). */
 #include "debug/text_log.h"
 #include "gfx/gs.h"
-#include <eeregs.h>
-#include <libdma.h>
-#include <libgraph.h>
-#include <eekernel.h>
-#include <stdio.h>
-#include <string.h>
+#include "sdk/eeregs.h"
+#include "sdk/libdma.h"
+#include "sdk/libgraph.h"
+#include "sdk/eekernel.h"
+#include "sdk/stdio.h"
+#include "sdk/string.h"
 
 char text_log_font_palette[0x40] = {
     0x00,

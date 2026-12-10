@@ -1,7 +1,7 @@
 /* Particle effect orbit steering and timer handlers (0x0015B638 - 0x0015B7F7). */
 #include "common.h"
 #include "enemy/enemy_w39_a.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void enemy_w39_a_activate_timer_a(EnemyW39AEffect *effect) {
     effect->active = 1;

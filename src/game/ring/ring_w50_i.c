@@ -1,7 +1,7 @@
 /* Ring spell cast flash spawner (0x001A64E8 - 0x001A65F0). */
 #include "common.h"
 #include "ring/ring_w50_i.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_w50_i_spawn_cast_flash(RingW50ISpell *spell) {
     f32 vel[4];

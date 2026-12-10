@@ -1,6 +1,6 @@
 /* Sphere-cylinder collision query against upright cylindrical bounds. */
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 #include "core/game_loop_b.h"
 #include "math/vu0.h"
 

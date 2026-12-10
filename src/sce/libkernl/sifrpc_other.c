@@ -1,6 +1,6 @@
 /* libkernl.a(sifrpc.o): sceSifGetOtherData (0x001D1FC0..0x001D21F8). */
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
 
 typedef struct {

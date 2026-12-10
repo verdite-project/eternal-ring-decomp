@@ -1,6 +1,6 @@
 /* Quick-item icon drawing helper (0x0017A898 - 0x0017AA5B). */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "effect/effect_w28_e.h"
 
 void effect_w28_e_draw_item_icon(

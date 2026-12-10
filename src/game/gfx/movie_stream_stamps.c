@@ -1,6 +1,6 @@
 /* Video elementary-stream PTS/DTS timestamp queue insertion (viBufModifyPts..viBufPutTs). */
 #include "gfx/movie.h"
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 
 int MovieStream_TrimStamps(MovieStreamBuffer *stream, MovieTimeStamp *new_stamp) {
     MovieTimeStamp *stamp;

@@ -3,8 +3,8 @@
 #define ER_CORE_GAME_SYS_H
 
 #include "common.h"
-#include <libvu0.h>
-#include <libgraph.h>
+#include "sdk/libvu0.h"
+#include "sdk/libgraph.h"
 
 #define STAGE_SPR_BASE 0x70000000
 

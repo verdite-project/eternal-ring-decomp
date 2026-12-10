@@ -1,7 +1,7 @@
 /* Model creature turning, head/jaw bone aiming, and target-band aim helpers (0x001397D0 - 0x00139B38). */
 #include "common.h"
 #include "model/model_w32_a.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890

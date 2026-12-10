@@ -1,7 +1,7 @@
 /* Element icon drawing and no-op stub (0x0016B438 - 0x0016B5E3). */
 #include "common.h"
 #include "effect/effect_emit_a.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 
 void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha) {
     s32 coords[2][4];

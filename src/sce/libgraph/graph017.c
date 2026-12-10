@@ -1,6 +1,6 @@
 /* libgraph.a member graph017.o */
-#include <stdio.h>
-#include <eeregs.h>
+#include "sdk/stdio.h"
+#include "sdk/eeregs.h"
 
 int sceGsExecLoadImage(void *pkt, void *img) {
     unsigned int i = 0;

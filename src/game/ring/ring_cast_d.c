@@ -1,7 +1,7 @@
 /* Ring cast ripple and shockwave ring particle helpers. */
 #include "common.h"
 #include "ring/ring_cast_d.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_cast_d_spawn_ripple_rings(f32 *pos) {
     f32 spawn_pos[4];

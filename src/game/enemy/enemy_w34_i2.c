@@ -1,7 +1,7 @@
 /* Particle spray init and noop callback (0x00159748 - 0x001597CF). */
 #include "common.h"
 #include "enemy/enemy_w34_i.h"
-#include <math.h>
+#include "sdk/math.h"
 
 void enemy_w34_i_spray_init_b(EnemyW34IParticle *particle) {
     f32 target_scale;

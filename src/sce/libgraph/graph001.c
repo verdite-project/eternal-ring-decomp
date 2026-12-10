@@ -1,7 +1,7 @@
 /* libgraph.a member graph001.o: sceGsResetGraph and sceGsGetGParam (0x001CE130..0x001CE280). */
-#include <eekernel.h>
-#include <eeregs.h>
-#include <libgraph.h>
+#include "sdk/eekernel.h"
+#include "sdk/eeregs.h"
+#include "sdk/libgraph.h"
 
 extern sceGsGParam D_00351220;
 

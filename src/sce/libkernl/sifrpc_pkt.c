@@ -1,5 +1,5 @@
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
 #include <libkernl_internal.h>
 

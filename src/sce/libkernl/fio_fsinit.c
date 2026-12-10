@@ -1,5 +1,5 @@
 /* libkernl.a(filestub.o): sceFsInit (0x001D2AB8..0x001D2BA0). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
 
 typedef struct {

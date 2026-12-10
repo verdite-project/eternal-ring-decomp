@@ -1,7 +1,7 @@
 /* Effect camera flash and spell target search helpers (0x0017D108 - 0x0017D327). */
 #include "common.h"
 #include "effect/effect_w33_c.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha) {
     f32 pos[4];

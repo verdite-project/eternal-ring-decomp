@@ -1,6 +1,6 @@
 /* libmc.a: sceMcWrite, sceMcSync (0x001E3228..0x001E3450). */
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
 
 typedef struct {

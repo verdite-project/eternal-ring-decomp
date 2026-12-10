@@ -1,7 +1,7 @@
 /* Stage particle emitter setup helper. */
 #include "common.h"
 #include "gfx/gfx_ops.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void gfx_spawn_stage_particles_c(void) {
     f32 pos[4];

@@ -1,6 +1,6 @@
 /* Item menu category icon and item icon drawing helpers. */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "item/item_act_a.h"
 
 void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y) {

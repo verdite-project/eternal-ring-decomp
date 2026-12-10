@@ -1,7 +1,7 @@
 /* Spell flare end and camera flash effect helpers (0x0018C390 - 0x0018C54F). */
 #include "common.h"
 #include "effect/effect_w35_g.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void effect_w35_g_flare_end(EffectW35GSpell *spell) {
     spell->active_flag = 0;

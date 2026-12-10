@@ -1,5 +1,5 @@
 /*
- * sce/libc/stdlib.h
+ * sdk/stdlib.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (stdlib.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBC_STDLIB_H
-#define SCE_LIBC_STDLIB_H
+#ifndef SDK_STDLIB_H
+#define SDK_STDLIB_H
 
 struct _reent;
 
@@ -45,4 +45,4 @@ void *_calloc_r(
 int _mbtowc_r(struct Reent *r, int *pwc, const char *s, int n, int *state); /* definition in sce/ */
 unsigned long _strtoul_r(
         struct _reent *rptr, const char *nptr, char **endptr, int base); /* definition in sce/ */
-#endif /* SCE_LIBC_STDLIB_H */
+#endif /* SDK_STDLIB_H */

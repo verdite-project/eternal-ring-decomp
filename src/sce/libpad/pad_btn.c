@@ -1,6 +1,6 @@
 /* libpad.a: scePadSetButtonInfo (0x001D6F80..0x001D7030). */
-#include <sifrpc.h>
-#include <libpad.h>
+#include "sdk/sifrpc.h"
+#include "sdk/libpad.h"
 
 extern int scePadSetReqState(int port, int slot, int state);
 

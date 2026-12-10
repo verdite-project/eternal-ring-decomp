@@ -1,9 +1,9 @@
 /* MPEG video decoder wrapper and libmpeg callbacks (videoDecCreate..videoDecTimeStamp). */
 #include "gfx/movie.h"
 #include "input/pad.h"
-#include <eeregs.h>
+#include "sdk/eeregs.h"
 #include <libkernl_internal.h>
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 int MovieVideo_Init(MovieVideoDecoder *decoder, u8 *work_area, int work_area_size, u8 *data,
         MovieDmaTag *tags, int block_count, MovieTimeStamp *stamps, int stamp_capacity) {

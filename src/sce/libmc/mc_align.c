@@ -1,10 +1,10 @@
 /* libmc.a member libmc.o */
-#include <stdio.h>
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/stdio.h"
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
-#include <libmc.h>
-#include <string.h>
+#include "sdk/libmc.h"
+#include "sdk/string.h"
 
 /* R5900 opcodes with no C spelling.  Defined in this member. */
 #define SYNC() __asm__ __volatile__("sync" : : : "memory")

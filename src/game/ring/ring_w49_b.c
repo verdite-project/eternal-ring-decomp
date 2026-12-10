@@ -1,8 +1,8 @@
 /* Ring burst spell particle updater (0x001AF320 - 0x001AF653). */
 #include "common.h"
 #include "ring/ring_w49_b.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void ring_w49_b_burst_spell_update(RingW49BSpell *spell) {
     f32 rot_vec[4];

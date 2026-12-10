@@ -1,7 +1,7 @@
 /* Ring spell cast target position sync and ground snap helpers. */
 #include "common.h"
 #include "ring/ring_cast_b.h"
-#include <string.h>
+#include "sdk/string.h"
 
 s32 ring_cast_b_sync_target_pos(RingCastBSpell *spell) {
     ActiveActorSlot *target_actor;

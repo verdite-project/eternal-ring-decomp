@@ -1,7 +1,7 @@
 /* Synchronous EE-to-IOP SIF DMA transfer for movie PCM audio (sendToIOP). */
 #include "gfx/movie.h"
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 
 int Movie_SendToIop(void *dest, void *src, int size) {
     sceSifDmaData dma;

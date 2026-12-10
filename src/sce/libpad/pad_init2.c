@@ -1,6 +1,6 @@
 /* libpad.a: scePadInit2 (0x001D6418..0x001D64B0). */
-#include <sifrpc.h>
-#include <libpad.h>
+#include "sdk/sifrpc.h"
+#include "sdk/libpad.h"
 
 typedef struct {
     int stat;

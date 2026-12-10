@@ -2,7 +2,7 @@
 #include "common.h"
 #include "map/map_w46_a.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);

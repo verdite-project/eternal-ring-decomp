@@ -1,5 +1,5 @@
 /*
- * sce/libc/string.h
+ * sdk/string.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (string.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBC_STRING_H
-#define SCE_LIBC_STRING_H
+#ifndef SDK_STRING_H
+#define SDK_STRING_H
 
 void *memcpy(void *dst, const void *src,
         unsigned int
@@ -29,4 +29,4 @@ char *strchr(const char *s, int c); /* definition in sce/ */
 char *index(const char *s, int c); /* definition in sce/ */
 void *memchr(const void *s, int c, int n);
 int strtok_r(int str, int sep, int lastp); /* definition in sce/ */
-#endif /* SCE_LIBC_STRING_H */
+#endif /* SDK_STRING_H */

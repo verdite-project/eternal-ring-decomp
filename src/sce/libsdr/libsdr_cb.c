@@ -1,7 +1,7 @@
 /* libsdr.a: sceSdRemoteCallbackInit.._sdrCB (0x001E2AE0..0x001E2D00). */
-#include <stdio.h>
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/stdio.h"
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 
 void sceSifRegisterRpc(sceSifServeData *sd, unsigned int sid, sceSifRpcFunc func, void *buff,
         sceSifRpcFunc cfunc, void *cbuff, sceSifQueueData *queue);

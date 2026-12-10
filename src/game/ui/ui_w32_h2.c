@@ -1,7 +1,7 @@
 /* Spell emitter flight and particle spawner (0x001B4ED0 - 0x001B500B). */
 #include "common.h"
 #include "ui/ui_w32_h.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ui_w32_h_spell_fly(UiW32HSpell *spell) {
     f32 work_vec[4];

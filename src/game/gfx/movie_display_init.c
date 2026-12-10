@@ -1,8 +1,8 @@
 /* GS dual-field movie display environment setup and teardown (movieDispCreate..Delete). */
 #include "gfx/movie.h"
 #include "gfx/gs.h"
-#include <eeregs.h>
-#include <libgraph.h>
+#include "sdk/eeregs.h"
+#include "sdk/libgraph.h"
 
 static u32 movie_init_display_packet[0x50];
 s32 movie_idle_vblanks = 0;

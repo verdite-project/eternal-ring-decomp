@@ -1,7 +1,7 @@
 /* Angle conversion and unit random value opcode handlers. */
 #include "common.h"
 #include "save/save_ui_a.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 f32 save_ui_a_deg_to_rad(f32 deg) {
     if (deg > 180.0f) {

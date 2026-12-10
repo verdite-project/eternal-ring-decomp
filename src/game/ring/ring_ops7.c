@@ -1,9 +1,9 @@
 /* Ring VRAM texture upload and description loading helpers. */
 #include "ring/ring_ops.h"
 #include "gfx/texture.h"
-#include <eeregs.h>
-#include <libgraph.h>
-#include <eekernel.h>
+#include "sdk/eeregs.h"
+#include "sdk/libgraph.h"
+#include "sdk/eekernel.h"
 
 void ring_upload_64x64_texture(s32 tex_vram, void *tex_data) {
     sceGsLoadImage load_img;

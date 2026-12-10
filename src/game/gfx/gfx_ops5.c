@@ -2,7 +2,7 @@
 #include "common.h"
 #include "gfx/gfx_ops.h"
 #include "core/game.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 void gfx_update_ambient_lightning(void) {
     GfxModelSlot *slot;

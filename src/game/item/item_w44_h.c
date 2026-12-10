@@ -1,8 +1,8 @@
 /* Item menu prompt polling, label text formatting, and default panel wrapper. */
 #include "common.h"
 #include "item/item_w44_h.h"
-#include <stdio.h>
-#include <string.h>
+#include "sdk/stdio.h"
+#include "sdk/string.h"
 
 s32 item_w44_h_poll_menu_choice(s32 mode) {
     s32 choice;

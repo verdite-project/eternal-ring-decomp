@@ -1,7 +1,7 @@
 /* libgraph.a member graph011.o */
-#include <libgraph.h>
-#include <eeregs.h>
-#include <eekernel.h>
+#include "sdk/libgraph.h"
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
 
 int sceGsSyncV(int mode) {
     sceGsGParam *gp = sceGsGetGParam();

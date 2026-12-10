@@ -1,9 +1,9 @@
 /* Ring target steering and timeout check helpers. */
 #include "common.h"
 #include "ring/ring_act.h"
-#include <math.h>
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/math.h"
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point) {
     f32 target_pos[4];

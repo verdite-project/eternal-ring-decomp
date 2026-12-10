@@ -1,5 +1,5 @@
 /* libpad.a: scePadInfoAct..scePadInfoMode (0x001D6A18..0x001D6CF8). */
-#include <libpad.h>
+#include "sdk/libpad.h"
 
 typedef struct {
     unsigned char pad00[0x30];

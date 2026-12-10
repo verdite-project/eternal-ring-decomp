@@ -1,7 +1,7 @@
 /* EE timer initialization wrapper. */
 #include "core/timer.h"
-#include "eeregs.h"
-#include <eekernel.h>
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
 
 int Timer_Setup(u32 timer, int mode, int compare, void *handler) {
     if (timer >= 4) {

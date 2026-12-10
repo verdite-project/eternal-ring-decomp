@@ -3,7 +3,7 @@
 #define ER_CORE_DISPLAY_H
 
 #include "common.h"
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 typedef struct {
     u32 pad00; /* 0x00 */

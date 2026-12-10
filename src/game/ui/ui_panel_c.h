@@ -3,7 +3,7 @@
 #define ER_UI_UI_PANEL_C_H
 
 #include "common.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 typedef struct {
     u16 active; /* 0x00 */

@@ -2,8 +2,8 @@
 #include "gfx/texture.h"
 #include "gfx/gs.h"
 #include "core/guard_stubs.h"
-#include "eeregs.h"
-#include <eekernel.h>
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
 
 #define TEXFLUSH_TAG_QWC 2
 

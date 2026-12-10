@@ -1,5 +1,5 @@
 /* libcdvd.a: sceCdCallback (0x001D8050..0x001D8090). */
-#include <libcdvd.h>
+#include "sdk/libcdvd.h"
 
 typedef void (*sceCdCBFunc)(int);
 

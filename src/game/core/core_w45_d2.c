@@ -1,6 +1,6 @@
 /* Upright cylinder-cylinder and point-cylinder collision tests (0x00123C28 - 0x00123DF4). */
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 #include "core/core_w45_d.h"
 #include "math/vu0.h"
 

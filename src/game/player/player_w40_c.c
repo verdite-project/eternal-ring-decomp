@@ -1,7 +1,7 @@
 /* Player spell target hit-check helper (0x001A0148 - 0x001A0203). */
 #include "common.h"
 #include "player/player_w40_c.h"
-#include <string.h>
+#include "sdk/string.h"
 
 s32 player_w40_c_check_target_hit(PlayerW40CSpell *spell) {
     f32 work_vec[4];

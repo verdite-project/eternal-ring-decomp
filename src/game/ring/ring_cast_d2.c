@@ -1,7 +1,7 @@
 /* Ring cast target ground position initialization and ground snap helpers. */
 #include "common.h"
 #include "ring/ring_cast_d.h"
-#include <string.h>
+#include "sdk/string.h"
 
 s32 ring_cast_d_init_target_ground_pos(RingCastDSpell *spell) {
     f32 *spell_pos;

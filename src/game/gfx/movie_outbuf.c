@@ -1,6 +1,6 @@
 /* Movie decoded-picture output ring buffer (voBufCreate..voBufDecCount). */
 #include "gfx/movie.h"
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 
 void MovieOut_Init(MovieOutBuffer *buffer, MovieOutPicture *data, MovieOutTag *tag, s32 size) {
     buffer->data = data;

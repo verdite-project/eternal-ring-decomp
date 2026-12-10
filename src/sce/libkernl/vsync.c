@@ -1,6 +1,6 @@
 /* libkernl.a(glue.o): VSync, VSync2 (0x001D05D0..0x001D0660). */
-#include <eekernel.h>
-#include <eeregs.h>
+#include "sdk/eekernel.h"
+#include "sdk/eeregs.h"
 
 void VSync(void) {
     volatile int *stat = INTC_STAT;

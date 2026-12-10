@@ -1,8 +1,8 @@
 /* Pillar spell effect active state (0x0018C030 - 0x0018C1F7). */
 #include "common.h"
 #include "effect/effect_w32_b.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void effect_w32_b_pillar_active(EffectW32BSpell *spell) {
     f32 work_vec[4];

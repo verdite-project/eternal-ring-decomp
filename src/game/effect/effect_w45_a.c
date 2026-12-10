@@ -1,7 +1,7 @@
 /* Spell directional offset and camera-relative placement helpers (0x0017CF10 - 0x0017D0B7). */
 #include "common.h"
 #include "effect/effect_w45_a.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 void effect_w45_a_offset_pos_by_rot(EffectW45ASpell *spell, f32 distance) {
     s32 yaw_idx;

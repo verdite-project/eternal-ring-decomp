@@ -1,5 +1,5 @@
 /*
- * sce/libgraph/libgraph.h
+ * sdk/libgraph.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (libgraph.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBGRAPH_LIBGRAPH_H
-#define SCE_LIBGRAPH_LIBGRAPH_H
+#ifndef SDK_LIBGRAPH_H
+#define SDK_LIBGRAPH_H
 
 /* The record sceGsGetGParam hands back (graph001.o's .data), laid out from
    the offsets sceGsResetGraph writes; graph003, graph004, graph005, graph009
@@ -162,4 +162,4 @@ void sceGsSetDefDBuffDc(void *db, short psm, short w, short h, short ztst, short
 int sceGsSyncPath(int mode, unsigned short timeout); /* definition in sce/ */
 int sceGsSyncV(int mode); /* definition in sce/ */
 short sceGszbufaddr(short psm, short width, short height); /* definition in sce/ */
-#endif /* SCE_LIBGRAPH_LIBGRAPH_H */
+#endif /* SDK_LIBGRAPH_H */

@@ -1,6 +1,6 @@
 /* libm.a member sf_fabs.o */
 #include <math_private.h>
-#include <math.h>
+#include "sdk/math.h"
 
 /* Float<->word access, the public-domain fdlibm idiom (netlib's fdlibm,
    math_private.h), defined in this member. */

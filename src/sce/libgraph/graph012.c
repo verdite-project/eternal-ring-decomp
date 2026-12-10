@@ -1,6 +1,6 @@
 /* libgraph.a member graph012.o */
-#include <stdio.h>
-#include <eeregs.h>
+#include "sdk/stdio.h"
+#include "sdk/eeregs.h"
 
 #define GS_SYNCPATH_DUMP()                    \
     printf("\t<D1_CHCR=%08x:", *D1_CHCR);     \

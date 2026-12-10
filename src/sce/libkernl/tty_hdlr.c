@@ -1,5 +1,5 @@
 /* libkernl.a(tty.o): sceTtyHandler (0x001D0D30..0x001D0EB0). */
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 #include <libkernl_internal.h>
 
 typedef struct {

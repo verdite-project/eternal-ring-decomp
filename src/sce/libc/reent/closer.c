@@ -1,6 +1,6 @@
 /* libc.a member closer.o */
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 #include <reent.h>
 #include <errno.h>
 #include <unistd.h>

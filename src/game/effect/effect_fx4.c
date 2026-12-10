@@ -2,8 +2,8 @@
 #include "common.h"
 #include "effect/effect_fx.h"
 #include "math/vu0.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void effect_fx_arc_update(EffectFx *effect) {
     f32 pos[4];

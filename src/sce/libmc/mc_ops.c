@@ -1,10 +1,10 @@
 /* libmc.a member libmc.o: sceMcGetDir (0x001E35F0..0x001E36D8). */
-#include <stdio.h>
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/stdio.h"
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
-#include <libmc.h>
-#include <string.h>
+#include "sdk/libmc.h"
+#include "sdk/string.h"
 
 typedef struct {
     int port;

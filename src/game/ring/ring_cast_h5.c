@@ -1,7 +1,7 @@
 /* Ring cast orb effect spawner (part 5: 0x001A4710 - 0x001A47B0). */
 #include "common.h"
 #include "ring/ring_cast_h.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_cast_h_spawn_orb_a(RingCastHSpell *spell, f32 *color) {
     f32 vel[4];

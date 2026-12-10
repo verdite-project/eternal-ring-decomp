@@ -3,7 +3,7 @@
 #define ER_RING_RING_W33_A_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 #include "core/game.h"
 #include "math/vu0.h"
 

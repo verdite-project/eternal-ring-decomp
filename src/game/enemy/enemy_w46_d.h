@@ -3,7 +3,7 @@
 #define ER_ENEMY_ENEMY_W46_D_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 #include "math/vu0.h"
 
 typedef struct {

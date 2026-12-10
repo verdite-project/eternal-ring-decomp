@@ -3,7 +3,7 @@
 #include "map_object/mapobj_ops.h"
 #include "effect/effect_ops.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern void entity_act_c_step_ctrl_masked(MapObjCtrl *ctrl, s32 slot_mask);
 extern s32 entity_act_c_blend_or_play(

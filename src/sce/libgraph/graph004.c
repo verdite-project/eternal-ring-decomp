@@ -1,6 +1,6 @@
 /* libgraph.a member graph004.o */
-#include <libgraph.h>
-#include <eeregs.h>
+#include "sdk/libgraph.h"
+#include "sdk/eeregs.h"
 
 void sceGsPutDispEnv(void *disp) {
     long *s = (long *)disp;

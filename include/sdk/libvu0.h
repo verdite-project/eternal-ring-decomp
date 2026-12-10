@@ -1,5 +1,5 @@
 /*
- * sce/libvu0/libvu0.h
+ * sdk/libvu0.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (libvu0.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBVU0_LIBVU0_H
-#define SCE_LIBVU0_LIBVU0_H
+#ifndef SDK_LIBVU0_H
+#define SDK_LIBVU0_H
 
 /* The 16-byte aligned float quadword and 4x4 matrix the VU0 entry points
  * work on, under the names the public PS2 SDK documentation gives libvu0's
@@ -50,4 +50,4 @@ void sceVu0TransMatrix(void *dst, void *src, void *tv); /* definition in sce/ */
 void sceVu0ViewScreenMatrix(float *m, float scrz, float ax, float ay, float cx, float cy,
         float zmin, float zmax, float nearz, float farz); /* definition in sce/ */
 void sceVu0UnitMatrix(void *m); /* definition in sce/ */
-#endif /* SCE_LIBVU0_LIBVU0_H */
+#endif /* SDK_LIBVU0_H */

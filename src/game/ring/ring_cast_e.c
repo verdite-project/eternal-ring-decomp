@@ -1,7 +1,7 @@
 /* Ring ground height snapping and target scale helpers. */
 #include "common.h"
 #include "ring/ring_cast_e.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_cast_e_snap_ground_pos(RingCastESpell *spell, f32 *pos) {
     f32 hit_y;

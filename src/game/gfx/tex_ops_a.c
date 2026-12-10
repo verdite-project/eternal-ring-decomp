@@ -1,6 +1,6 @@
 /* GS VRAM texture page load and store transfers. */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "gfx/tex_ops_a.h"
 
 void tex_ops_a_load_vram_pair(s32 use_alt) {

@@ -1,5 +1,5 @@
 /* libkernl.a(iopheap.o): sceSifLoadIopHeap (0x001D33F0..0x001D34D0). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 typedef struct {
     int addr;

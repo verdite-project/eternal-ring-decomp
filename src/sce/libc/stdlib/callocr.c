@@ -1,7 +1,7 @@
 /* libc.a member callocr.o */
-#include <string.h>
+#include "sdk/string.h"
 #include <reent.h>
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 #include <libc_internal.h>
 
 #define SIZE_SZ (sizeof(INTERNAL_SIZE_T))

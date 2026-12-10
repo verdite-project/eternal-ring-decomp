@@ -1,5 +1,5 @@
 /* libkernl.a(eeloadfile.o): _lf_bind (0x001D34D0..0x001D3578). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 extern int D_0035128C;
 extern sceSifRpcClientData sceLfCd;

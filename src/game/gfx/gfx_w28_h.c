@@ -1,6 +1,6 @@
 /* VIF1 DMA part submission helper. */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "gfx/gfx_w28_h.h"
 
 void gfx_w28_h_send_vif1_part(GfxW28HPartDraw *part) {

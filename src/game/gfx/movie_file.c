@@ -1,9 +1,9 @@
 /* Movie IOP module loading and host/CD file size helpers. */
 #include "gfx/movie.h"
-#include <eekernel.h>
-#include <sifdev.h>
-#include <sifrpc.h>
-#include <stdio.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifdev.h"
+#include "sdk/sifrpc.h"
+#include "sdk/stdio.h"
 
 void Movie_LoadModule(const char *path) {
     if (sceSifLoadModule(path, 0, movie_empty_arg) < 0) {

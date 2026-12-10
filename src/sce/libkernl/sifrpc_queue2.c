@@ -1,6 +1,6 @@
 /* libkernl.a(sifrpc.o): sceSifGetNextRequest (0x001D27B0..0x001D2800). */
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
 #include <libkernl_internal.h>
 

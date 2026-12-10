@@ -1,10 +1,10 @@
 /* libmc.a member libmc.o: sceMcClose and sceMcSeek (0x001E2FA0..0x001E30C0). */
-#include <stdio.h>
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/stdio.h"
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
-#include <libmc.h>
-#include <string.h>
+#include "sdk/libmc.h"
+#include "sdk/string.h"
 
 extern int sceMcFunc;
 extern sceSifRpcClientData sceMcClient;

@@ -1,9 +1,9 @@
 /* libc.a member findfp.o */
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 #include <reent.h>
 #include <libc_internal.h>
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 void std(Fil *fp, int flags, int file, Reent *data) {
     fp->p = 0;

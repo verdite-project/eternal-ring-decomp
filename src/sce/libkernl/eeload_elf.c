@@ -1,5 +1,5 @@
 /* libkernl.a(eeloadfile.o): sceSifLoadElfPart..sceSifGetIopAddr (0x001D3880..0x001D39B8). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 extern int _lf_bind(void);
 extern int _sceSifLoadElfPart(void *name, int sec, int out, int rpcno);

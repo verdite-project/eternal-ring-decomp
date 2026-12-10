@@ -1,8 +1,8 @@
 /* Ring cast random spark and charge orb effect spawners (0x001A5BA0 - 0x001A5EFC). */
 #include "common.h"
 #include "ring/ring_cast_c.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void ring_cast_c_spawn_random_spark(f32 *pos) {
     s32 kind_idx = rand() % 2;

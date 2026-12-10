@@ -1,7 +1,7 @@
 /* Ring target detonation and orbit follow helper B. */
 #include "common.h"
 #include "ring/ring_cast_e.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_cast_e_detonate_target(RingCastESpell *spell) {
     f32 rot[4];

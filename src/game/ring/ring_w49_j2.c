@@ -1,7 +1,7 @@
 /* Ring spell triple ring emitter (0x001AD750 - 0x001AD8F0). */
 #include "common.h"
 #include "ring/ring_w49_j.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_w49_j_emit_triple_ring(RingW49JSpell *spell) {
     f32 work_vec[4];

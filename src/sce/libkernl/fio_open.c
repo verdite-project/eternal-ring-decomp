@@ -1,5 +1,5 @@
 /* libkernl.a(filestub.o): sceOpen (0x001D2BB0..0x001D2D08). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 typedef struct {
     int fd;

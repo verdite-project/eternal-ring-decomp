@@ -1,5 +1,5 @@
 /* libpad.a: scePadGetFrameCount (0x001D6760..0x001D6780). */
-#include <libpad.h>
+#include "sdk/libpad.h"
 
 extern int scePadGetDmaStr(int port, int slot);
 

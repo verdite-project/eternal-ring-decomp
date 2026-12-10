@@ -1,6 +1,6 @@
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
-#include <eeregs.h>
+#include "sdk/eeregs.h"
 
 void _doCSC(int addr, int n) {
     int msg[8];

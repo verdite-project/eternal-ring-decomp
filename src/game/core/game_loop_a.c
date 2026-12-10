@@ -1,6 +1,6 @@
 /* SPR GIF tag setup and VIF1 DMA packet submission helpers. */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "core/game_loop_a.h"
 
 void game_loop_a_set_spr_gif_tag(void) {

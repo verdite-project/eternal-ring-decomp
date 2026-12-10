@@ -3,7 +3,7 @@
 #define ER_MAP_MAP_WORLD_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     sceVu0FVECTOR vec;

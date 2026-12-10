@@ -1,8 +1,8 @@
 /* GS movie field display switch, framebuffer clear, and shared movie playback state flags. */
 #include "gfx/movie.h"
 #include "gfx/gs.h"
-#include <eeregs.h>
-#include <libgraph.h>
+#include "sdk/eeregs.h"
+#include "sdk/libgraph.h"
 
 volatile s32 movie_pictures_enabled = 0;
 volatile s32 movie_picture_vblanks = 0;

@@ -1,8 +1,8 @@
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
-#include <libpad.h>
-#include <eekernel.h>
-#include <string.h>
+#include "sdk/libpad.h"
+#include "sdk/eekernel.h"
+#include "sdk/string.h"
 
 typedef struct {
     int pad00[3];

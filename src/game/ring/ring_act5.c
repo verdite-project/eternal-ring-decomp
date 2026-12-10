@@ -1,7 +1,7 @@
 /* Ring seal hold/fade state handlers and XY velocity helper. */
 #include "common.h"
 #include "ring/ring_act.h"
-#include <math.h>
+#include "sdk/math.h"
 
 // match: ring_act_set_xy_velocity passes RingActSpell* implicitly in $a0
 extern f32 effect_w29_b_calc_launch_pitch();

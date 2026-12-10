@@ -1,6 +1,6 @@
 /* libc.a member s_isinf.o */
 /* newlib's libm/math source, built into libc.a. */
-#include <math.h>
+#include "sdk/math.h"
 
 int isinf(long long x) {
     int lx, hx;

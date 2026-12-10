@@ -1,7 +1,7 @@
 /* Entity parent ID queries, angle math utilities, and mode/animation helpers (0x00131448 - 0x001316A4). */
 #include "common.h"
 #include "entity/entity_act_d.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b);
 extern f32 entity_act_h_ease_angle_toward(

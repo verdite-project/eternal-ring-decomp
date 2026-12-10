@@ -3,7 +3,7 @@
 #define ER_CORE_GAME_LOOP_D_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     sceVu0FVECTOR pos; /* 0x00 */

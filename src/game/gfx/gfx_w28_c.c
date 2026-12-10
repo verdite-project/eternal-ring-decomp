@@ -1,7 +1,7 @@
 /* Screen center flash quad submission helper. */
 #include "common.h"
 #include "gfx/gfx_w28_c.h"
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 void gfx_w28_c_draw_center_flash_quad(void) {
     s32 color[4];

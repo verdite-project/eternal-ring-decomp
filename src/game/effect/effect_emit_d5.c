@@ -3,7 +3,7 @@
 #include "effect/effect_emit_d.h"
 #include "math/vec_math.h"
 #include "math/vu0.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void effect_emit_d_beam_init(EffectEmitDSpell *spell) {
     spell->active_flag = 0;

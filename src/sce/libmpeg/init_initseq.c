@@ -1,4 +1,4 @@
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
 
 void func_001DC800(sceMpeg *mp) {

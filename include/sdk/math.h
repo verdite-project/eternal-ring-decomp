@@ -1,5 +1,5 @@
 /*
- * sce/libm/math.h
+ * sdk/math.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (math.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBM_MATH_H
-#define SCE_LIBM_MATH_H
+#ifndef SDK_MATH_H
+#define SDK_MATH_H
 
 /* newlib's library-version switch (its math.h names): s_lib_ver.c defines
    the one word, the float wrappers test it. */
@@ -63,4 +63,4 @@ int matherr(struct exception *x); /* definition in sce/ */
 float scalbnf(float x, int n); /* definition in sce/ */
 int isinf(long long x); /* definition in sce/ */
 int isnan(long long x); /* definition in sce/ */
-#endif /* SCE_LIBM_MATH_H */
+#endif /* SDK_MATH_H */

@@ -1,6 +1,6 @@
 /* Saves and restores the two scratch GS VRAM texture pages (0x2640 and 0x3C40) to EE RAM. */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "gfx/vram_backup.h"
 
 #define VRAM_WAIT_TRANSFER_IDLE()                                                       \

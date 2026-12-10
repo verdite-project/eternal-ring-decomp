@@ -1,8 +1,8 @@
 /* Ring cast A random bolt spawn helper (0x001A8A00). */
 #include "common.h"
 #include "ring/ring_cast_a.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void ring_cast_a_spawn_random_bolt(RingCastASpell *spell, f32 radius) {
     f32 dst_pos[4];

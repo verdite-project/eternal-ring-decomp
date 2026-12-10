@@ -3,7 +3,7 @@
 #define ER_GFX_MODEL_MATRIX_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 #define MODEL_PI 3.1415927f
 #define MODEL_TWO_PI 6.2831855f

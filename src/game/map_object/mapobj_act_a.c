@@ -3,9 +3,9 @@
 #include "map_object/mapobj_act_a.h"
 #include "math/vec_math.h"
 #include "math/vu0.h"
-#include <math.h>
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/math.h"
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void mapobj_act_a_spawn_burst(MapObjActAEffect *effect) {
     f32 pos[4];

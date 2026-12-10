@@ -1,9 +1,9 @@
 /* libcdvd.a: sceCdBreak (0x001D9EF0, SDK 1.6). */
-#include <eekernel.h>
-#include <stdio.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
 #include <libcdvd_internal.h>
-#include <libcdvd.h>
+#include "sdk/libcdvd.h"
 
 extern int scmd_prechk(int cmd);
 

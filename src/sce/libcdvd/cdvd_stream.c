@@ -1,8 +1,8 @@
 /* libcdvd.a: sceCdStream (0x001DA928..0x001DAA88). */
-#include <eekernel.h>
-#include <stdio.h>
-#include <sifrpc.h>
-#include <libcdvd.h>
+#include "sdk/eekernel.h"
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 typedef struct {

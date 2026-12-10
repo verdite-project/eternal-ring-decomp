@@ -3,7 +3,7 @@
 #define ER_ENEMY_ENEMY_AI_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 #include "core/game.h"
 #include "enemy/enemy_ops.h"
 #include "entity/entity_ops.h"

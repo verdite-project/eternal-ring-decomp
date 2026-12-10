@@ -1,6 +1,6 @@
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
-#include <eeregs.h>
+#include "sdk/eeregs.h"
 
 extern volatile int D_00351EF8;
 extern volatile int D_00351F00[4];

@@ -1,7 +1,7 @@
 /* Ring cast target offset and ground-snap helpers (part 3: 0x001A3EC0 - 0x001A3FC4). */
 #include "common.h"
 #include "ring/ring_cast_h.h"
-#include <string.h>
+#include "sdk/string.h"
 
 s32 ring_cast_h_init_target_pos_b(RingCastHSpell *spell) {
     RingCastHTargetSlot *target;

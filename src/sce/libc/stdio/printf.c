@@ -1,7 +1,7 @@
 /* libc.a member printf.o */
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/stdio.h"
+#include "sdk/string.h"
 #include <reent.h>
 #include <libc_internal.h>
 

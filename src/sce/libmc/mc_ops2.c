@@ -1,10 +1,10 @@
 /* libmc.a member libmc.o: sceMcChdir..sceMcGetEntSpace (0x001E3760..0x001E3DE0). */
-#include <stdio.h>
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/stdio.h"
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
-#include <libmc.h>
-#include <string.h>
+#include "sdk/libmc.h"
+#include "sdk/string.h"
 
 typedef union {
     sceMcTblGetDir info;

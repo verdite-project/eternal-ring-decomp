@@ -1,6 +1,6 @@
 /* libpad.a: scePadSetMainMode, scePadSetActDirect, scePadSetActAlign (0x001D6CF8..0x001D6F10). */
-#include <sifrpc.h>
-#include <libpad.h>
+#include "sdk/sifrpc.h"
+#include "sdk/libpad.h"
 
 extern int scePadSetReqState(int port, int slot, int state);
 

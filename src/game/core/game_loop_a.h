@@ -3,7 +3,7 @@
 #define ER_CORE_GAME_LOOP_A_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 #define GAME_LOOP_A_SPR_BASE 0x70000000
 #define GAME_LOOP_A_SPR ((GameLoopASpr *)GAME_LOOP_A_SPR_BASE)

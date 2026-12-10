@@ -1,7 +1,7 @@
 /* libcdvd.a: PowerOffCB (0x001D85A0..0x001D8700). */
-#include <stdio.h>
-#include <sifrpc.h>
-#include <libcdvd.h>
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 extern int D_003513F4;

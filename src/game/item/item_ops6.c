@@ -1,7 +1,7 @@
 #include "item/item_ops.h"
-#include <eekernel.h>
-#include <libgraph.h>
-#include <libsdr.h>
+#include "sdk/eekernel.h"
+#include "sdk/libgraph.h"
+#include "sdk/libsdr.h"
 
 void Sound_ResetSpuAndReinit(void) {
     sceSdRemote(1, 0x8010, 0x800, 0xFCC);

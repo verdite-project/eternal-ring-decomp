@@ -3,7 +3,7 @@
 #define ER_MAP_OBJECT_MAPOBJ_OPS_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     f32 mat[4][4]; /* 0x00 (row 3 at 0x30 is world pos) */

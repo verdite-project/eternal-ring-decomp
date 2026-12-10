@@ -2,7 +2,7 @@
 #include "common.h"
 #include "map_object/mapobj_behav.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern f32 entity_ctrl_add_local_velocity(MapObjBehavCtrl *ctrl, f32 *local_delta, f32 max_speed);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);

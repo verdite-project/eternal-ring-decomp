@@ -1,5 +1,5 @@
 /* libipu.a: sceIpuSync (0x001E2510). */
-#include <eeregs.h>
+#include "sdk/eeregs.h"
 
 int sceIpuSync(int mode, unsigned short timeout) {
     int r = 0;

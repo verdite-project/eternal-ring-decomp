@@ -1,7 +1,7 @@
 /* Player target HP ratio, aura emitter, scale, and center snap helpers (part 2: 0x001A0C08 - 0x001A0E63). */
 #include "common.h"
 #include "player/player_w33_d.h"
-#include <string.h>
+#include "sdk/string.h"
 
 f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell) {
     PlayerW33DTarget *target;

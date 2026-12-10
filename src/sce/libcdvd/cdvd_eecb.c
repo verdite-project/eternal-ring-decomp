@@ -1,5 +1,5 @@
 /* libcdvd.a(cdvd000): sceCdInitEeCB (0x001D8220). */
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 
 extern int sceCdCbThreadId;
 extern int sceCdAppThreadId;

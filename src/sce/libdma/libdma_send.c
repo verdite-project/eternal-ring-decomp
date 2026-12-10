@@ -1,6 +1,6 @@
 /* libdma.a: sceDmaSend, sceDmaSendN, sceDmaSendI, sceDmaRecv, sceDmaRecvN, sceDmaRecvI. */
-#include <stdio.h>
-#include <libdma.h>
+#include "sdk/stdio.h"
+#include "sdk/libdma.h"
 
 extern const char D_00357230[];
 

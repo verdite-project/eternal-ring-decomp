@@ -1,7 +1,7 @@
 /* Enemy/particle action callbacks: velocity orientation (0x0015CDB8 - 0x0015CE5B). */
 #include "common.h"
 #include "enemy/enemy_act_a.h"
-#include <math.h>
+#include "sdk/math.h"
 
 void enemy_act_a_orient_from_vel(EnemyActAEffect *effect) {
     f32 xz_speed;

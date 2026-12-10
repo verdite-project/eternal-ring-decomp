@@ -2,7 +2,7 @@
 #include "common.h"
 #include "entity/entity_util.h"
 #include "math/vu0.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern f64 fabs(f64 value);
 extern void entity_w31_a_bone_offset_to_local(

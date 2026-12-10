@@ -1,8 +1,8 @@
 /* Main-screen GS draw environment switching. */
 #include "gfx/draw_env.h"
 #include "gfx/packet.h"
-#include <eekernel.h>
-#include <libgraph.h>
+#include "sdk/eekernel.h"
+#include "sdk/libgraph.h"
 
 void DrawEnv_PutScreen(void) {
     GsDrawPacket packet;

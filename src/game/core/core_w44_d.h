@@ -4,7 +4,7 @@
 
 #include "common.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     sceVu0FVECTOR pos; /* 0x00 */

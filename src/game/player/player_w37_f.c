@@ -1,7 +1,7 @@
 /* Player target-tracking spell burst update (0x001949B0 - 0x00194B33). */
 #include "common.h"
 #include "player/player_w37_f.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void player_w37_f_burst_update(PlayerW37FSpell *spell) {
     f32 work_pos[4];

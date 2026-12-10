@@ -3,7 +3,7 @@
 #define ER_CORE_CORE_W44_B_H
 
 #include "common.h"
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 #define CORE_W44_B_MEMORY_POOL_CLEAR_WORDS 0x540000
 #define CORE_W44_B_MEMORY_ARENA_SUB_OFFSET 0x30000

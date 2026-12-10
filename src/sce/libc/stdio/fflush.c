@@ -1,7 +1,7 @@
 /* libc.a member fflush.o */
 #include <reent.h>
 #include <libc_internal.h>
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 #define __SLBF 0x0001
 #define __SNBF 0x0002

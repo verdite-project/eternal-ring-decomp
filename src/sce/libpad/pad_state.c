@@ -1,6 +1,6 @@
 /* libpad.a: scePadGetState (0x001D6810..0x001D68CC). */
 #include <sifcmd.h>
-#include <libpad.h>
+#include "sdk/libpad.h"
 
 typedef struct {
     int stat;

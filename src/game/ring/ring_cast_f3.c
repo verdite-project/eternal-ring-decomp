@@ -1,7 +1,7 @@
 /* Ring cast secondary target placement helper (part 3: 0x0019E870 - 0x0019EA50). */
 #include "common.h"
 #include "ring/ring_cast_f.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 void ring_cast_f_place_target_b(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
     ActiveActorSlot *target_slot;

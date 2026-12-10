@@ -1,5 +1,5 @@
 /* libpad.a: scePadPortClose (0x001D6688..0x001D6700). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 extern sceSifRpcClientData scePadClient[2];
 extern int scePadRpcBuf[32];

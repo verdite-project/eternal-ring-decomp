@@ -1,7 +1,7 @@
 /* Ring cast expanding ring burst helper (part 4: 0x001A40A0 - 0x001A4270). */
 #include "common.h"
 #include "ring/ring_cast_h.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_cast_h_spawn_rings_a(RingCastHSpell *spell) {
     f32 probe[4];

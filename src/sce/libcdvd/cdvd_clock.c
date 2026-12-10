@@ -1,9 +1,9 @@
 /* libcdvd.a: sceCdReadClock (0x001DA410). */
-#include <eekernel.h>
-#include <stdio.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
 #include <libcdvd_internal.h>
-#include <libcdvd.h>
+#include "sdk/libcdvd.h"
 
 extern int scmd_prechk(int cmd);
 

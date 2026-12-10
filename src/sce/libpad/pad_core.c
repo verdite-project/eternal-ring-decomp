@@ -1,8 +1,8 @@
 /* libpad.a: scePadPortOpen (0x001D6530..0x001D6688). */
-#include <stdio.h>
-#include <string.h>
-#include <sifrpc.h>
-#include <libpad.h>
+#include "sdk/stdio.h"
+#include "sdk/string.h"
+#include "sdk/sifrpc.h"
+#include "sdk/libpad.h"
 
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 

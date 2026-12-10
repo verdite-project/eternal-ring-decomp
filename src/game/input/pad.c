@@ -1,6 +1,6 @@
 /* DualShock/digital controller polling, setup state machine, auto-repeat, and actuator helpers. */
 #include "input/pad.h"
-#include <libpad.h>
+#include "sdk/libpad.h"
 
 #define PAD_STATE_DISCONNECTED 0
 #define PAD_STATE_FINDCTP1 2

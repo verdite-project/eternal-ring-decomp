@@ -1,7 +1,7 @@
 /* Ring burst spell emitter and end helper (0x0017F3C0 - 0x0017F57F). */
 #include "common.h"
 #include "effect/effect_w34_e.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void effect_w34_e_ring_burst_emit(EffectW34ESpell *spell) {
     f32 work_pos[4];

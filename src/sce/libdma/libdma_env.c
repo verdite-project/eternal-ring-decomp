@@ -1,8 +1,8 @@
 /* libdma.a.  The archive's member boundaries in this build are not known,
  * so this file is the archive's whole run. */
-#include <stdio.h>
-#include <eeregs.h>
-#include <libdma.h>
+#include "sdk/stdio.h"
+#include "sdk/eeregs.h"
+#include "sdk/libdma.h"
 #include <libvu0_internal.h>
 
 /* The member's .data in link order (0xAC): the globals dch and

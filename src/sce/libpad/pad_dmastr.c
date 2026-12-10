@@ -1,6 +1,6 @@
 /* libpad.a: scePadGetDmaStr (0x001D6700..0x001D6760). */
-#include <eekernel.h>
-#include <libpad.h>
+#include "sdk/eekernel.h"
+#include "sdk/libpad.h"
 
 typedef struct {
     int stat;

@@ -3,11 +3,11 @@
    samples, the samples sent on to sound memory), sequences, notes queued into a command list that is sent
    once a frame, streams, and reverb settings. */
 #include "sound/sound.h"
-#include <eeregs.h>
-#include <eekernel.h>
-#include <sifrpc.h>
-#include <sifdev.h>
-#include <string.h>
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
+#include "sdk/sifdev.h"
+#include "sdk/string.h"
 
 /* SoundDriver_SetNoteControl's kind: the note control change it queues */
 #define SOUND_NOTE_CONTROL_VOLUME 0

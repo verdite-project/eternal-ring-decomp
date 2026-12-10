@@ -3,7 +3,7 @@
 #define ER_COLLISION_COLLISION_OPS_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     u8 pad00[0x90]; /* 0x00 */

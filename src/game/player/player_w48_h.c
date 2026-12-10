@@ -1,8 +1,8 @@
 /* Player spell burst trail update (0x00198728 - 0x001989A3). */
 #include "common.h"
 #include "player/player_w48_h.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void player_w48_h_burst_trail_update(PlayerW48HSpell *spell) {
     f32 spawn_pos[4];

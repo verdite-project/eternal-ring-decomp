@@ -1,6 +1,6 @@
 /* libdma.a: sceDmaSync, sceDmaWatch. */
-#include <stdio.h>
-#include <libdma.h>
+#include "sdk/stdio.h"
+#include "sdk/libdma.h"
 
 extern const char D_00357230[];
 

@@ -1,7 +1,7 @@
 /* Movie vblank / GIF DMA handlers and display enable toggles. */
 #include "gfx/movie.h"
-#include <eeregs.h>
-#include <libgraph.h>
+#include "sdk/eeregs.h"
+#include "sdk/libgraph.h"
 
 void Movie_SendGifChain(u32 chain) {
     *D2_TADR = chain & EE_PHYSICAL_ADDRESS_MASK;

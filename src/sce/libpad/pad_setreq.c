@@ -1,6 +1,6 @@
 /* libpad.a: scePadSetReqState (0x001D6900..0x001D6978). */
 #include <sifcmd.h>
-#include <libpad.h>
+#include "sdk/libpad.h"
 
 typedef struct {
     int stat;

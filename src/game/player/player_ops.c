@@ -1,6 +1,6 @@
 /* Player/unit idle motion blend and wait state callbacks. */
 #include "player/player_ops.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(

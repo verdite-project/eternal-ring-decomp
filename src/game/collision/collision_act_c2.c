@@ -1,7 +1,7 @@
 /* Serpent bone Euler clamping helper (part 2: 0x00140698 - 0x001407EF). */
 #include "common.h"
 #include "collision/collision_act_c.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern f32 sqrtf(f32 value);
 extern f32 atan2f(f32 y, f32 x);

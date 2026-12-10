@@ -1,6 +1,6 @@
 /* libcdvd.a: sceCdNcmdDiskReady..sceCdGetReadPos (0x001D8B70..0x001D8C38). */
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <libcdvd_internal.h>
 
 extern int ncmd_prechk(int cmd);

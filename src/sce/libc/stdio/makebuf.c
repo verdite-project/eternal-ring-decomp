@@ -2,7 +2,7 @@
 #include <reent.h>
 #include <sys/stat.h>
 #include <libc_internal.h>
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 #include <unistd.h>
 
 /* Only st_mode is reached here, at 0x04; the record is 0x70 bytes, the size

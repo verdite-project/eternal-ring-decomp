@@ -2,7 +2,7 @@
 #include "common.h"
 #include "core/core_w43_i.h"
 #include "math/vu0.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void core_w43_i_reset_camera_vectors(void) {
     sceVu0FVECTOR unit_pos;

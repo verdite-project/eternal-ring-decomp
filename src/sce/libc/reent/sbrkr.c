@@ -1,6 +1,6 @@
 /* libc.a member sbrkr.o */
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 #include <reent.h>
 #include <unistd.h>
 

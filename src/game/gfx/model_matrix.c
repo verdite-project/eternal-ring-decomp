@@ -1,10 +1,10 @@
 /* Model world/view matrix builders, Euler matrix construction, and 3x3 VU0 multiply. */
 #include "gfx/model_matrix.h"
 #include "core/game.h"
-#include "../eeregs.h"
+#include "sdk/eeregs.h"
 #include "math/vu0.h"
-#include <math.h>
-#include <string.h>
+#include "sdk/math.h"
+#include "sdk/string.h"
 
 void ModelXform_BuildPlanarMatrix(ModelInstance *inst) {
     sceVu0FMATRIX mat;

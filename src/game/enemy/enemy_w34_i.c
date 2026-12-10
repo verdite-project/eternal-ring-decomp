@@ -2,8 +2,8 @@
 #include "common.h"
 #include "enemy/enemy_w34_i.h"
 #include "math/vu0.h"
-#include <math.h>
-#include <stdlib.h>
+#include "sdk/math.h"
+#include "sdk/stdlib.h"
 
 void enemy_w34_i_burst_init_b(EnemyW34IParticle *particle) {
     EnemyW34IColorVec default_color = D_00354D70;

@@ -1,6 +1,6 @@
 /* Framebuffer GS textured-sprite copy and VRAM tile backup/restore helpers. */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "gfx/gs.h"
 #include "gfx/gfx_w32_g.h"
 

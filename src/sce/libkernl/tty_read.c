@@ -1,5 +1,5 @@
 /* libkernl.a(tty.o): sceTtyRead (0x001D1000..0x001D10D8). */
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 #include <libkernl_internal.h>
 
 typedef struct {

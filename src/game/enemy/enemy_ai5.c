@@ -3,7 +3,7 @@
 #include "core/memory.h"
 #include "enemy/enemy_ai.h"
 #include "math/vu0.h"
-#include "libvu0.h"
+#include "sdk/libvu0.h"
 
 const ParticleColorVec D_00354D70 = { { 128.0f, 128.0f, 128.0f, 128.0f } };
 

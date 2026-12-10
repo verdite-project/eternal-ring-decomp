@@ -1,5 +1,5 @@
 /* libkernl.a(eeloadfile.o): _sceSifLoadModule (0x001D3590..0x001D376C). */
-#include <string.h>
+#include "sdk/string.h"
 
 typedef struct {
     char v[0xFC];

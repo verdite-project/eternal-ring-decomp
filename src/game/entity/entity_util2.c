@@ -2,7 +2,7 @@
 #include "common.h"
 #include "entity/entity_util.h"
 #include "math/vu0.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern void entity_w31_a_build_actor_view_matrix(EntityUtilActor *actor);
 

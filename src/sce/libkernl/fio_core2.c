@@ -1,5 +1,5 @@
 /* libkernl.a(fio.o): sceIoctl (0x001D31E0..0x001D3278). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 #include <libkernl_internal.h>
 
 struct iob {

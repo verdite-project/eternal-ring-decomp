@@ -3,7 +3,7 @@
 #define ER_ENTITY_ENTITY_ACT_C_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     u16 frame_time; /* 0x00 */

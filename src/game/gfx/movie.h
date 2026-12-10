@@ -3,7 +3,7 @@
 #define ER_GFX_MOVIE_H
 
 #include "common.h"
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 
 typedef struct {
     int state;

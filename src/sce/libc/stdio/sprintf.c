@@ -1,7 +1,7 @@
 /* libc.a member sprintf.o */
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/stdio.h"
+#include "sdk/string.h"
 #include <reent.h>
 
 int _sprintf_r(void *ptr, int str, int fmt, ...) {

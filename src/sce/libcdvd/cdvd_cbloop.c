@@ -1,7 +1,7 @@
 /* libcdvd.a: cd_callback, _Cdvd_cbLoop (0x001D8090..0x001D8220). */
-#include <eekernel.h>
-#include <stdio.h>
-#include <libcdvd.h>
+#include "sdk/eekernel.h"
+#include "sdk/stdio.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 extern volatile int D_003513E0;

@@ -1,7 +1,7 @@
 /* Model part node arena allocation, transform reset, and OMD file loader entry. */
 #include "gfx/model_load.h"
 #include "core/guard_stubs.h"
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model) {
     sceVu0FVECTOR default_color = { 128.0f, 128.0f, 128.0f, 255.0f };

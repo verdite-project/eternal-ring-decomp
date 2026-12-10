@@ -1,8 +1,8 @@
 /* Spell no-op callbacks and ring B emitter (0x001B7B10 - 0x001B7D57). */
 #include "common.h"
 #include "ui/ui_w35_e.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void ui_w35_e_noop_a(void) {}
 

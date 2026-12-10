@@ -1,5 +1,5 @@
 /* libmpeg.a(pack.o): _pack_header and _system_header. */
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
 
 typedef struct {

@@ -5,8 +5,8 @@
 #include "math/vu0.h"
 
 #ifndef __mips__
-#include <math.h>
-#include <string.h>
+#include "sdk/math.h"
+#include "sdk/string.h"
 
 static f32 s_vu0_vf[32][4] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },

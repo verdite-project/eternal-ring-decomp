@@ -1,7 +1,7 @@
 /* Video elementary-stream DMA halt and state save (viBufStopDMA). */
 #include "gfx/movie.h"
-#include <eekernel.h>
-#include <eeregs.h>
+#include "sdk/eekernel.h"
+#include "sdk/eeregs.h"
 
 int MovieStream_StopDma(MovieStreamBuffer *stream) {
     WaitSema(stream->sema);

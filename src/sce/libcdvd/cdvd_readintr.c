@@ -1,6 +1,6 @@
 /* libcdvd.a: cd_read_intr, cmd_sem_init, cdvd_exit (0x001D82F8..0x001D8478). */
-#include <eekernel.h>
-#include <libcdvd.h>
+#include "sdk/eekernel.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 typedef struct {

@@ -1,5 +1,5 @@
 /* libipu.a: sceIpuInit (0x001E2578..0x001E2788). */
-#include <eeregs.h>
+#include "sdk/eeregs.h"
 #include <libipu.h>
 
 typedef unsigned int u128_ipu __attribute__((mode(TI)));

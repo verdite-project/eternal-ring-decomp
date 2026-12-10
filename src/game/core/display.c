@@ -1,7 +1,7 @@
 /* Display double-buffer swap routines and GIF channel-2 DMA helpers. */
 #include "core/display.h"
-#include "eeregs.h"
-#include <eekernel.h>
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
 
 #define DMA_SPR_BANK_BIT 0x80000000U
 #define DMA_PHYSICAL_ADDR_MASK 0x7FFFFFFFU

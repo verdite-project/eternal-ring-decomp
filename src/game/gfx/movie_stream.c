@@ -1,7 +1,7 @@
 /* Video elementary-stream DMA ring buffer and PTS/DTS timestamp queue (viBufCreate..viBufGetTs). */
 #include "gfx/movie.h"
-#include <eekernel.h>
-#include <eeregs.h>
+#include "sdk/eekernel.h"
+#include "sdk/eeregs.h"
 
 #define IS_IN_REGION(index, start, count, size) \
     (((index) + (size) - (start)) % (size) >= 0 && ((index) + (size) - (start)) % (size) < (count))

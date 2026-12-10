@@ -1,8 +1,8 @@
 /* Player spell floor ring particle emitter (0x0019D1F0 - 0x0019D37F). */
 #include "common.h"
 #include "player/player_w37_h.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void player_w37_h_emit_floor_ring(PlayerW37HSpell *spell) {
     f32 ring_pos[4];

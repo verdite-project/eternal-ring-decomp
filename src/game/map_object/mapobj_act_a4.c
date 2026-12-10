@@ -1,8 +1,8 @@
 /* Map object / spell vortex hover state (0x0015F1A0 - 0x0015F2AF). */
 #include "common.h"
 #include "map_object/mapobj_act_a.h"
-#include <math.h>
-#include <stdlib.h>
+#include "sdk/math.h"
+#include "sdk/stdlib.h"
 
 void mapobj_act_a_vortex_hover(MapObjActAEffect *effect) {
     f32 amp;

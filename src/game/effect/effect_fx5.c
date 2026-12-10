@@ -1,7 +1,7 @@
 /* Floating ember effect initialization (0x00162698 - 0x0016279F). */
 #include "common.h"
 #include "effect/effect_fx.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 void effect_fx_float_ember_init(EffectFx *effect) {
     s32 roll;

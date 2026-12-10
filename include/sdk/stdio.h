@@ -1,5 +1,5 @@
 /*
- * sce/libc/stdio.h
+ * sdk/stdio.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (stdio.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBC_STDIO_H
-#define SCE_LIBC_STDIO_H
+#ifndef SDK_STDIO_H
+#define SDK_STDIO_H
 
 struct Fil; /* sce/libc/reent.h's stream record */
 
@@ -24,4 +24,4 @@ int fiprintf(void *fp, void *fmt, ...); /* definition in sce/ */
 int vfiprintf(char *fp, char *fmt0, void *ap); /* definition in sce/ */
 int fread(char *dst, int size, int count, struct Fil *s); /* definition in sce/ */
 int ungetc(int c, struct Fil *fp); /* definition in sce/ */
-#endif /* SCE_LIBC_STDIO_H */
+#endif /* SDK_STDIO_H */

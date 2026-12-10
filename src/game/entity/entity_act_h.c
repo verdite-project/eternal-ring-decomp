@@ -1,8 +1,8 @@
 /* Entity math, angle wrapping/easing, and matrix helpers (0x0012E6B8 - 0x0012EBAC). */
 #include "common.h"
 #include "entity/entity_act_h.h"
-#include <libvu0.h>
-#include <stdlib.h>
+#include "sdk/libvu0.h"
+#include "sdk/stdlib.h"
 
 f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val) {
     f32 value;

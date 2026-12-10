@@ -3,7 +3,7 @@
 #define ER_PLAYER_PLAYER_W49_H_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 #include "core/game.h"
 
 typedef struct {

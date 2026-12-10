@@ -3,7 +3,7 @@
 #define ER_ENTITY_ENTITY_ACT_H_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern sceVu0FMATRIX identity_matrix;
 

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "map/map_w48_e.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern void entity_actor_world_to_local_delta(f32 *out_delta, void *actor, f32 *local_delta);
 extern f32 entity_ctrl_add_strafe_xz_vel();

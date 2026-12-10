@@ -1,8 +1,8 @@
 /* SPU2 IOP audio ring buffer and PCM DMA streaming (audioDec*). */
 #include "gfx/movie.h"
-#include <eekernel.h>
-#include <libsdr.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/libsdr.h"
+#include "sdk/sifrpc.h"
 
 int MovieAudio_Init(MovieAudio *audio, u8 *data, int size, int iop_buffer_size) {
     int iop_block;

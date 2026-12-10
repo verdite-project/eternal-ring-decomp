@@ -1,6 +1,6 @@
 #include "common.h"
 #include "sound/sound_w41_i.h"
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 s32 sound_w41_i_step_load_bgm_pack(void) {
     SoundW41IBgmTag unused_tag = D_0035C1C0[0];

@@ -1,6 +1,6 @@
 /* libc.a member mbtowc_r.o */
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 #include <reent.h>
 
 int _mbtowc_r(struct Reent *r, int *pwc, const char *s, int n, int *state) {

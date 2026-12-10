@@ -1,5 +1,5 @@
 /* libkernl.a(iopreset.o): iWakeupThread (0x001D3D30..0x001D3DD0). */
-#include <eekernel.h>
+#include "sdk/eekernel.h"
 
 __asm__(".section .text\n"
         "    .set noat\n"

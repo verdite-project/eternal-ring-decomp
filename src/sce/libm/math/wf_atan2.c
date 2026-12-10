@@ -1,5 +1,5 @@
 /* libm.a member wf_atan2.o */
-#include <math.h>
+#include "sdk/math.h"
 #include <errno.h>
 #include <math_private.h>
 

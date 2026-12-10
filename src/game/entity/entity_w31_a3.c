@@ -1,7 +1,7 @@
 /* Bone aim yaw and target yaw diff helpers (0x0012CD08 - 0x0012CE88). */
 #include "common.h"
 #include "entity/entity_w31_a.h"
-#include <math.h>
+#include "sdk/math.h"
 
 f32 entity_w31_a_calc_bone_aim_yaw_wrapped(EntityW31AActor *actor, s32 bone_idx, f32 *target_pos) {
     sceVu0FMATRIX bone_mat;

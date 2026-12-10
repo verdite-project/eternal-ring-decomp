@@ -3,7 +3,7 @@
 #include "entity/entity_ctrl.h"
 #include "math/vec_math.h"
 #include "math/vu0.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern f64 fabs(f64 value);
 extern f32 entity_w31_a_calc_target_yaw_diff(EntityCtrl *ctrl, f32 *pos);

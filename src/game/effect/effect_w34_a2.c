@@ -1,7 +1,7 @@
 /* Projectile spell vector setup noop (0x00189360 - 0x001893DB). */
 #include "common.h"
 #include "effect/effect_w34_a.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void effect_w34_a_spell_noop(EffectW34ASpell *spell) {
     f32 work_vec[4];

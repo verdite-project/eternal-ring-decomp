@@ -1,7 +1,7 @@
 /* libcdvd.a: sceCdSeek..sceCdPause (0x001D9498..0x001D97C8). */
-#include <eekernel.h>
-#include <sifrpc.h>
-#include <libcdvd.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 extern int ncmd_prechk(int cmd);

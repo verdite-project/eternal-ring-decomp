@@ -1,7 +1,7 @@
 /* libc.a member vfprintf.o */
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/stdio.h"
+#include "sdk/string.h"
 #include <reent.h>
 #include <unistd.h>
 #include <libc_internal.h>

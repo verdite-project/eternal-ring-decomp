@@ -1,5 +1,5 @@
 /* libkernl.a(iopheap.o): sceSifInitIopHeap (0x001D3278..0x001D3308). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 extern int sceHeapBind;
 extern sceSifRpcClientData sceHeapClient;

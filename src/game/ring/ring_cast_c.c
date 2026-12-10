@@ -1,7 +1,7 @@
 /* Ring cast target and position ground-snapping helpers (0x001A4DC0 - 0x001A4EA0). */
 #include "common.h"
 #include "ring/ring_cast_c.h"
-#include <string.h>
+#include "sdk/string.h"
 
 s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell) {
     ActiveActorSlot *target_actor;

@@ -1,6 +1,6 @@
 /* Element icon drawing helper. */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "item/item_act_g.h"
 
 void item_act_g_draw_element_icon(

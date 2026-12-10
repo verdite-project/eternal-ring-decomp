@@ -1,6 +1,6 @@
 /* libpad.a: scePadSetVrefParam (0x001D70A0..0x001D7168). */
-#include <sifrpc.h>
-#include <libpad.h>
+#include "sdk/sifrpc.h"
+#include "sdk/libpad.h"
 
 extern int scePadSetReqState(int port, int slot, int state);
 

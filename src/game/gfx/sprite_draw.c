@@ -1,6 +1,6 @@
 /* Fullscreen GS sprite overlay draw wrappers. */
 #include "gfx/sprite_draw.h"
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 extern void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
 

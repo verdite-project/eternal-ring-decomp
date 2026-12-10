@@ -4,8 +4,8 @@
  * f_code[2][2].  Every object is initialised, zero included, which keeps it in
  * .data under ee-gcc 2.9.  The default intra matrix is 64-byte aligned for
  * its DMA to the IPU. */
-#include <eeregs.h>
-#include <libmpeg.h>
+#include "sdk/eeregs.h"
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
 
 int *_forwFrame = _refFrame0;

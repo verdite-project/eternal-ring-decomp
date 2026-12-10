@@ -1,5 +1,5 @@
 /* libm.a member ef_asin.o */
-#include <math.h>
+#include "sdk/math.h"
 #include <math_private.h>
 
 /* Float<->word access, the public-domain fdlibm idiom (netlib's fdlibm,

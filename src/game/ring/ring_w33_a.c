@@ -1,7 +1,7 @@
 /* Ring spell launch velocity helper (0x001AEF18 - 0x001AEF8C). */
 #include "common.h"
 #include "ring/ring_w33_a.h"
-#include <math.h>
+#include "sdk/math.h"
 
 void ring_w33_a_set_launch_vel(RingW33ASpell *spell) {
     f32 pitch;

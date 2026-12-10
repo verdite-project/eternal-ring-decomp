@@ -4,7 +4,7 @@
 
 #include "common.h"
 #include "gfx/packet.h"
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 void DrawEnv_PutScreen(void);
 

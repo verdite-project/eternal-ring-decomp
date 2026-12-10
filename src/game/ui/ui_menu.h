@@ -3,8 +3,8 @@
 #define ER_UI_UI_MENU_H
 
 #include "common.h"
-#include <libvu0.h>
-#include <math.h>
+#include "sdk/libvu0.h"
+#include "sdk/math.h"
 #include "core/game.h"
 #include "math/vu0.h"
 #include "ring/ring_spell.h"

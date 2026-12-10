@@ -1,6 +1,6 @@
 /* libpad.a: scePadInit (0x001D6308..0x001D6418). */
-#include <stdio.h>
-#include <sifrpc.h>
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
 
 extern int scePadInited;
 extern sceSifRpcClientData scePadClient[2];

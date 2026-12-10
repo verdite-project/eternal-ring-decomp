@@ -1,4 +1,4 @@
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
 
 int _decodeOrSkipFrame(sceMpeg *mp, int count, int limit) {

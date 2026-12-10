@@ -1,7 +1,7 @@
 /* Beam effect initialization (0x001602A0 - 0x00160343). */
 #include "common.h"
 #include "effect/effect_emit_c.h"
-#include <math.h>
+#include "sdk/math.h"
 
 void effect_emit_c_beam_init(EffectEmitCEffect *effect) {
     effect->timer = effect->duration;

@@ -1,7 +1,7 @@
 /* Ring cast target and position ground-snapping helpers (part 1: 0x001A36E0 - 0x001A37C0). */
 #include "common.h"
 #include "ring/ring_cast_h.h"
-#include <string.h>
+#include "sdk/string.h"
 
 s32 ring_cast_h_init_target_pos_a(RingCastHSpell *spell) {
     RingCastHTargetSlot *target;

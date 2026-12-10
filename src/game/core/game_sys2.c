@@ -1,7 +1,7 @@
 /* GS VRAM strip shift helpers using scratchpad RAM. */
 #include "common.h"
 #include "core/game_sys.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 
 void gs_vram_shift_down(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_y) {
     sceGsLoadImage load_img;

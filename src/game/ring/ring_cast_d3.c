@@ -1,8 +1,8 @@
 /* Ring cast swirl particle, pillar burst, and aura pulse helpers. */
 #include "common.h"
 #include "ring/ring_cast_d.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius) {
     f32 spawn_pos[4];

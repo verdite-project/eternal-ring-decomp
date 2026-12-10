@@ -1,7 +1,7 @@
 /* Map object effect no-op callback B and drift fade initialization (0x0015D3E0 - 0x0015D47F). */
 #include "common.h"
 #include "map_object/mapobj_act_b.h"
-#include <math.h>
+#include "sdk/math.h"
 
 void mapobj_act_b_noop_b(void) {}
 

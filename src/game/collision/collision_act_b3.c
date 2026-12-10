@@ -1,7 +1,7 @@
 /* Serpent boss collision-action behaviors (part 3: 0x0013F580 - 0x0013FCF7). */
 #include "common.h"
 #include "collision/collision_act_b.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern f64 fabs(f64 value);
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);

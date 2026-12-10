@@ -1,5 +1,5 @@
 /* libm.a member kf_rem_pio2.o */
-#include <math.h>
+#include "sdk/math.h"
 #include <math_private.h>
 
 /* The member's own static tables, fdlibm's init_jk (three ints), PIo2 (eleven

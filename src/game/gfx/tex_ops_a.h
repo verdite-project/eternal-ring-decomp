@@ -3,7 +3,7 @@
 #define ER_GFX_TEX_OPS_A_H
 
 #include "common.h"
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 #define TEX_OPS_A_GIF_MODE ((volatile s32 *)0x10003010)
 

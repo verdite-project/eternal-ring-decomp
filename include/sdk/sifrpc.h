@@ -1,5 +1,5 @@
 /*
- * sce/libkernl/sifrpc.h
+ * sdk/sifrpc.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (sifrpc.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBKERNL_SIFRPC_H
-#define SCE_LIBKERNL_SIFRPC_H
+#ifndef SDK_SIFRPC_H
+#define SDK_SIFRPC_H
 
 /* one SIF DMA transfer: the EE source, the IOP destination, the byte count
    and the DMAC attribute bits.  src and dest are the bus addresses the DMAC
@@ -126,4 +126,4 @@ void sceSifWriteBackDCache(void *addr, int len);
 void sceSifExitRpc(void); /* definition in sce/ */
 void sceSifStopDma(void); /* the spelling at 1 site */
 int sceSifResetIop(char *arg, int mode); /* definition in sce/ */
-#endif /* SCE_LIBKERNL_SIFRPC_H */
+#endif /* SDK_SIFRPC_H */

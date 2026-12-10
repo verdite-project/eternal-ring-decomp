@@ -1,5 +1,5 @@
 /* libdma.a: debug stubs func_001D5160 and func_001D5188 (0x001D5160..0x001D5198). */
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 extern const char D_00357270[];
 extern const char D_00357298[];

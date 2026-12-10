@@ -1,5 +1,5 @@
 /* libmc.a member libmc.o: _lmcGetClientPtr (0x001E2E58..0x001E2E7C). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 
 extern int sceMcFunc;
 extern sceSifRpcClientData sceMcClient;

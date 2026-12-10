@@ -1,7 +1,7 @@
 /* Model combat damage reaction, sight check, and push helpers. */
 #include "common.h"
 #include "model/model_ops.h"
-#include <math.h>
+#include "sdk/math.h"
 
 extern void Vector_Add(void *out, void *vec_a, void *vec_b);
 extern void Vector_Subtract(void *out, void *vec_a, void *vec_b);

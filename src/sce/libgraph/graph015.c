@@ -1,5 +1,5 @@
 /* libgraph.a member graph015.o */
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 /* R5900 opcodes with no C spelling.  Defined in this member. */
 #define SYNC() __asm__ __volatile__("sync" : : : "memory")

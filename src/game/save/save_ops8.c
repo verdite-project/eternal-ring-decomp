@@ -2,9 +2,9 @@
 #include "common.h"
 #include "gfx/movie.h"
 #include "save/save_ops.h"
-#include <eekernel.h>
-#include <sifdev.h>
-#include <stdio.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifdev.h"
+#include "sdk/stdio.h"
 
 void Movie_StopPlayback(void) {
     MovieDisplay_Delete(&movie_display);

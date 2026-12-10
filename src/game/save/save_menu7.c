@@ -1,7 +1,7 @@
 /* Scripted effect spawn event opcode handler. */
 #include "common.h"
 #include "save/save_menu.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void script_op_spawn_effect(ScriptMenuCmd *cmd) {
     f32 pos[4];

@@ -3,10 +3,10 @@
 #define ER_UI_UI_PANEL_D_H
 
 #include "common.h"
-#include <libvu0.h>
-#include <math.h>
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/libvu0.h"
+#include "sdk/math.h"
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 typedef struct {
     sceVu0FVECTOR vec;

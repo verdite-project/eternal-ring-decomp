@@ -1,5 +1,5 @@
 /* libmc.a: sceMcGetInfo (0x001E34A8..0x001E35F0). */
-#include <sifrpc.h>
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
 
 typedef struct {

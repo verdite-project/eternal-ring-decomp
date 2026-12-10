@@ -1,6 +1,6 @@
 /* libkernl.a(sifrpc.o): sceSifBindRpc (0x001D21F8..0x001D23A8). */
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 #include <sifcmd.h>
 
 typedef struct {

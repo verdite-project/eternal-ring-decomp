@@ -1,7 +1,7 @@
 /* libvu0.a.  The archive's member boundaries in this build are not known,
  * so this file is the archive's whole run. */
-#include <eeregs.h>
-#include <libvu0.h>
+#include "sdk/eeregs.h"
+#include "sdk/libvu0.h"
 #include <libvu0_internal.h>
 
 /* VU0 / COP2 macro-mode opcodes, one instruction per __asm__ block, defined

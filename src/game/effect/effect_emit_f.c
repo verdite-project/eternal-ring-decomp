@@ -1,7 +1,7 @@
 /* Orb A emitter dispatcher, flight, and burst (0x001812C8 - 0x00181577). */
 #include "common.h"
 #include "effect/effect_emit_f.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void effect_emit_f_orb_a_update(EffectEmitFSpell *spell) {
     effect_w33_c_find_spell_target();

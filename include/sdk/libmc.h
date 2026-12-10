@@ -1,5 +1,5 @@
 /*
- * sce/libmc/libmc.h
+ * sdk/libmc.h
  *
  * Declarations of the entry points this tree calls, under the public name
  * of the PS2 SDK and newlib header for them (libmc.h).  Each one is
@@ -8,8 +8,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBMC_LIBMC_H
-#define SCE_LIBMC_LIBMC_H
+#ifndef SDK_LIBMC_H
+#define SDK_LIBMC_H
 
 /* a file's date and time as the card stores it */
 typedef struct sceMcStDateTime {
@@ -51,4 +51,4 @@ int sceMcSeek(int fd, int offset, int origin); /* definition in sce/ */
 int sceMcSync(int mode, int *cmd, int *result); /* definition in sce/ */
 int sceMcUnformat(int port, int slot); /* definition in sce/ */
 int sceMcWrite(int fd, void *buf, int len);
-#endif /* SCE_LIBMC_LIBMC_H */
+#endif /* SDK_LIBMC_H */

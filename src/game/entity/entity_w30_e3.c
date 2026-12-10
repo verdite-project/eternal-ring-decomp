@@ -1,7 +1,7 @@
 /* Entity directional spell spawn helpers (0x0012C3E8 - 0x0012C574). */
 #include "common.h"
 #include "entity/entity_w30_e.h"
-#include <math.h>
+#include "sdk/math.h"
 
 void *entity_w30_e_spawn_aimed_spell_at_offset(EntityW30ECtrl *ctrl, u16 effect_id, s32 attack_idx,
         f32 *spawn_pos, f32 offset_y, f32 offset_xz) {

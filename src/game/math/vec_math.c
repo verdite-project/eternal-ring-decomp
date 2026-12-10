@@ -1,7 +1,7 @@
 /* Vector distance, angle computation, step smoothing, and actor scoring helpers. */
 #include "math/vec_math.h"
 #include "math/vu0.h"
-#include <math.h>
+#include "sdk/math.h"
 
 f32 Vec_Distance3D(f32 *pos_a, f32 *pos_b) {
     f32 diff[4];

@@ -3,7 +3,7 @@
 #define ER_GFX_GFX_W29_H_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern void Vu0_ProjectToScreen(void *screen, void *point);
 extern void Vu0_ProjectToScreen3(

@@ -1,7 +1,7 @@
 /* Map object sphere orbit and spiral rise effects (0x0015D600 - 0x0015DB37). */
 #include "common.h"
 #include "map_object/mapobj_act_b.h"
-#include <math.h>
+#include "sdk/math.h"
 
 void mapobj_act_b_sphere_orbit_init(MapObjActBEffect *effect) {
     effect->pos[0] =

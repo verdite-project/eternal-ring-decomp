@@ -1,7 +1,7 @@
 /* libcdvd.a: sceCdStRead (0x001DA6C0..0x001DA838). */
-#include <stdio.h>
-#include <sifrpc.h>
-#include <libcdvd.h>
+#include "sdk/stdio.h"
+#include "sdk/sifrpc.h"
+#include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
 extern int sceCdStStarted;

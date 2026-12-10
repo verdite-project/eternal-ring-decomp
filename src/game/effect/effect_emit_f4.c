@@ -1,7 +1,7 @@
 /* Orb D emitter initializer, dispatcher, and setup (0x001822C0 - 0x001823EF). */
 #include "common.h"
 #include "effect/effect_emit_f.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void effect_emit_f_orb_d_init(EffectEmitFSpell *spell) {
     s32 active;

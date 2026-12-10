@@ -3,7 +3,7 @@
 #include "map_object/mapobj_behav.h"
 #include "entity/entity_ctrl.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern void entity_actor_move_strafe(MapObjBehavActor *actor, f32 strafe_speed, f32 forward_speed);
 extern s32 entity_motion_op_b890(MapObjBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend,

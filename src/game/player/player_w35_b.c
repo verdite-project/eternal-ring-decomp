@@ -1,8 +1,8 @@
 /* Player scatter spark particle burst helper (0x001A10E0 - 0x001A12BF). */
 #include "common.h"
 #include "player/player_w35_b.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 void player_w35_b_emit_scatter_spark(PlayerW35BSpell *spell) {
     f32 spawn_pos[4];

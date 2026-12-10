@@ -1,5 +1,5 @@
 /*
- * sce/libkernl/eeregs.h
+ * sdk/eeregs.h
  *
  * The EE's memory-mapped I/O registers, each defined once as the volatile
  * pointer the tree's accesses use, so `*D4_CHCR = 0x101;` is the same store
@@ -18,11 +18,13 @@
  * setD3_CHCR and setD4_CHCR.  Every other name is the public EE hardware
  * map's name for that address, marked per block.
  *
- * It lives in libkernl because the SDK archives are its heaviest users and
- * this directory is on every TU's include path, game and SDK alike.
+ * Game code and the SDK libraries both include it as "sdk/eeregs.h".
  */
-#ifndef SCE_LIBKERNL_EEREGS_H
-#define SCE_LIBKERNL_EEREGS_H
+#ifndef SDK_EEREGS_H
+#define SDK_EEREGS_H
+
+/* Scratchpad RAM: 16 KB at this address. */ /* derived name */
+#define EE_SPR_BASE 0x70000000
 
 /* Timers. */ /* derived name */
 #define T0_COUNT ((volatile int *)0x10000000)
@@ -162,4 +164,4 @@
 #define GS_CSR_FIELD 0x2000 /* bit13: FIELD, the field the GS is on */
 #define GS_CSR_FIELD_SHIFT 13
 
-#endif /* SCE_LIBKERNL_EEREGS_H */
+#endif /* SDK_EEREGS_H */

@@ -1,5 +1,5 @@
-#include <eekernel.h>
-#include <libmpeg.h>
+#include "sdk/eekernel.h"
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
 
 typedef struct {

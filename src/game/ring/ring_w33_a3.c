@@ -1,7 +1,7 @@
 /* Ring beam spell init, dispatcher, charge, and fire updates (0x001AF658 - 0x001AF86C). */
 #include "common.h"
 #include "ring/ring_w33_a.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_w33_a_init_beam_spell(RingW33ASpell *spell) {
     spell->state = 0;

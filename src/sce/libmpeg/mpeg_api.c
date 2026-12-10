@@ -1,8 +1,8 @@
 /* libmpeg.a(mpeg.o): sceMpegInit.._alalcRest (0x001DB848..0x001DBEF8). */
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
-#include <eeregs.h>
-#include <eekernel.h>
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
 #include <libipu.h>
 
 void sceMpegInit(void) {

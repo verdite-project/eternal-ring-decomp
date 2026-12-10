@@ -1,6 +1,6 @@
 /* libkernl.a(glue.o): POSIX stubs, sbrk, and glue .data (0x001D0660..0x001D08E0). */
-#include <eeregs.h>
-#include <eekernel.h>
+#include "sdk/eeregs.h"
+#include "sdk/eekernel.h"
 #include <errno.h>
 #include <signal.h>
 #include <sys/stat.h>

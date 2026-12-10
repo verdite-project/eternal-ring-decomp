@@ -1,7 +1,7 @@
 /* VMD vertex morph loader/parser and HMD loader entry. */
 #include "gfx/model_load.h"
 #include "core/guard_stubs.h"
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 u8 *Model_LoadVmdFile(char *filename, u8 *buf, ModelInstance *model) {
     if (System_GuardCheckStubA((s32)filename, (char *)buf) != 0) {

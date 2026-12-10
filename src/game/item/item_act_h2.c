@@ -1,8 +1,8 @@
 /* Font state reset, data loading, and GS glyph texture upload helpers. */
 #include "common.h"
-#include "eeregs.h"
+#include "sdk/eeregs.h"
 #include "item/item_act_h.h"
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 void item_act_h_reset_font_state(void) {
     D_0035C544 = 0;

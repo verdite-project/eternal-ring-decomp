@@ -1,6 +1,6 @@
 /* libm.a member s_matherr.o */
 
-#include <math.h>
+#include "sdk/math.h"
 
 int matherr(struct exception *x) {
     int n = 0;

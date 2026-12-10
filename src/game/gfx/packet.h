@@ -3,7 +3,7 @@
 #define ER_GFX_PACKET_H
 
 #include "common.h"
-#include <libgraph.h>
+#include "sdk/libgraph.h"
 
 typedef struct {
     u32 tag[4];

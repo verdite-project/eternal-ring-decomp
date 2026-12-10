@@ -1,7 +1,7 @@
 /* libsdr.a: sceSdRemoteInit (0x001E2788..0x001E284C). */
-#include <stdio.h>
-#include <eekernel.h>
-#include <sifrpc.h>
+#include "sdk/stdio.h"
+#include "sdk/eekernel.h"
+#include "sdk/sifrpc.h"
 
 extern sceSifRpcClientData D_00351FA8;
 extern const char D_00357CD0[];

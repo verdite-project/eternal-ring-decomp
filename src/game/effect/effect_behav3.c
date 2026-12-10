@@ -2,7 +2,7 @@
 #include "common.h"
 #include "effect/effect_behav.h"
 #include "math/vu0.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void entity_aim_bone_clamped_deg(

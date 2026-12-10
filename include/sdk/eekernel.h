@@ -1,5 +1,5 @@
 /*
- * sce/libkernl/eekernel.h
+ * sdk/eekernel.h
  *
  * Declarations of the EE kernel calls this tree makes, under the public name
  * of the PS2 SDK header for them (eekernel.h).  Each declaration is the
@@ -10,8 +10,8 @@
  *
  * Only what this tree uses is declared.
  */
-#ifndef SCE_LIBKERNL_EEKERNEL_H
-#define SCE_LIBKERNL_EEKERNEL_H
+#ifndef SDK_EEKERNEL_H
+#define SDK_EEKERNEL_H
 
 /* The kernel's parameter records, laid out as the public EE kernel ABI has
    them (ps2sdk ee/kernel/include/kernel.h: ee_sema_t, ee_thread_t and
@@ -108,4 +108,4 @@ void SetVCommonHandler(int cause, void *handler);
 void VSync(void); /* the spelling at 1 site */
 long long VSync2(void); /* definition in sce/ */
 void scePrintf(char *fmt, ...); /* definition in sce/ */
-#endif /* SCE_LIBKERNL_EEKERNEL_H */
+#endif /* SDK_EEKERNEL_H */

@@ -1,5 +1,5 @@
 /* libm.a member wf_acos.o (0x001E3FB8..0x001E40B4). */
-#include <math.h>
+#include "sdk/math.h"
 #include <errno.h>
 #include <math_private.h>
 

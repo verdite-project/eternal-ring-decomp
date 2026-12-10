@@ -1,5 +1,5 @@
 /* libmpeg.a(mpc.o): _copyrightExtension. */
-#include <libmpeg.h>
+#include "sdk/libmpeg.h"
 #include <libmpeg_internal.h>
 
 void _copyrightExtension(void) {

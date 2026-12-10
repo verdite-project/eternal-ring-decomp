@@ -1,5 +1,5 @@
 /* libipu.a: sceIpuStopDMA, sceIpuRestartDMA. */
-#include <eeregs.h>
+#include "sdk/eeregs.h"
 #include <libipu.h>
 
 void sceIpuStopDMA(sceIpuDmaEnv *env) {

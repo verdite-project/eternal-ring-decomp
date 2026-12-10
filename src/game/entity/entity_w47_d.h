@@ -3,7 +3,7 @@
 #define ER_ENTITY_ENTITY_W47_D_H
 
 #include "common.h"
-#include <libvu0.h>
+#include "sdk/libvu0.h"
 
 typedef struct {
     u8 pad_00[0x120]; /* 0x000 */

@@ -1,7 +1,7 @@
 /* OMD hierarchy slot binding helpers and OP2 file loader entry. */
 #include "gfx/model_load.h"
 #include "core/guard_stubs.h"
-#include <stdio.h>
+#include "sdk/stdio.h"
 
 u8 *Model_BindSubOmd(u8 *data, ModelInstance *model) {
     ModelOmdHeader *header = (ModelOmdHeader *)data;

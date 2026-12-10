@@ -1,7 +1,7 @@
 /* Ring floor-snapped spell init helper (0x001AFB30 - 0x001AFBDC). */
 #include "common.h"
 #include "ring/ring_w33_a.h"
-#include <string.h>
+#include "sdk/string.h"
 
 void ring_w33_a_init_floor_spell(RingW33ASpell *spell) {
     f32 probe_pos[4];

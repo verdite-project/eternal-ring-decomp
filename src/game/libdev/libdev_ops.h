@@ -5,7 +5,7 @@
 #include "common.h"
 #include "core/game.h"
 #include "math/vu0.h"
-#include <stdlib.h>
+#include "sdk/stdlib.h"
 
 typedef struct {
     u8 pad_00[0x02]; /* 0x000 */

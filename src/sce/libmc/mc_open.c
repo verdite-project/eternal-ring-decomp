@@ -1,7 +1,7 @@
 /* libmc.a member libmc.o: sceMcOpen (0x001E2E80..0x001E2F68). */
-#include <sifrpc.h>
-#include <libmc.h>
-#include <string.h>
+#include "sdk/sifrpc.h"
+#include "sdk/libmc.h"
+#include "sdk/string.h"
 
 typedef struct {
     int port;

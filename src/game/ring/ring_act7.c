@@ -1,8 +1,8 @@
 /* Ring random arc effect spawn helper. */
 #include "common.h"
 #include "ring/ring_act.h"
-#include <stdlib.h>
-#include <string.h>
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
 
 extern void func_0019D090(RingActSpell *spell, f32 *pos, f32 *dst_pos, f32 radius);
 

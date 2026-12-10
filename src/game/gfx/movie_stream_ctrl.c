@@ -1,7 +1,7 @@
 /* Video elementary-stream DMA ring buffer control (viBufDelete..viBufFlush). */
 #include "gfx/movie.h"
-#include <eekernel.h>
-#include <eeregs.h>
+#include "sdk/eekernel.h"
+#include "sdk/eeregs.h"
 
 int MovieStream_Delete(MovieStreamBuffer *stream) {
     Movie_SetD4Chcr(D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN);
