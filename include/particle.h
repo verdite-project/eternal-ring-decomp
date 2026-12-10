@@ -243,6 +243,17 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkGlowRise;
 
+/* Kinds that fly in along rot[0] for duration frames, hold for hold frames and fly back out: the
+   hold, the speed and the velocity it gives per frame. */
+typedef struct {
+    u8 pad_00[0x54];
+    s32 hold;
+    u8 pad_58[0x18];
+    f32 speed;
+    f32 vel[3];
+    u8 pad_80[0x10];
+} ParticleWorkInOut;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
