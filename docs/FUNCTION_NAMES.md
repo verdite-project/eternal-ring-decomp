@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 82 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 83 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -198,6 +198,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00149EE8` | `func_00149EE8` - -> `Lurker_TurnToTarget` 2 | fourth band handler of map_lurker_action_step; keeps turning toward the target at 10 degrees a frame while it is within 10 degrees, else plays turn anim 0xE and lerps the yaw toward the target over 20 frames; leaves for map_lurker_action_attack / func_0014A500 when the band changes |
 | 2026-12-10 | `0014A500` | `func_0014A500` - -> `Lurker_AimSpit` 2 | third band handler of map_lurker_action_step (also the strafe band of Lurker_TurnToTarget); faces the target (50 degrees a frame within 5 degrees, else turn anim 0xE and a 20-frame yaw lerp) and queues map_w49_d_lurker_spit after 120 frames |
 | 2026-12-10 | `00142A68` | `func_00142A68` - -> `SentryScout_StrafeFire` 2 | first two band handlers of the sentry scout (map_w31_j_sentry_action, sentry_scout_*); drifts sideways against the target's facing (vel_x, clamped) and backward, fires shot 0x8B, after a burst of 3-4 shots sets sentry_scout_set_cooldown, and after 60 frames re-picks the band |
+| 2026-12-10 | `0014F7F8` | `func_0014F7F8` - -> `Drake_BreathAttack` 2 | queued by mapobj_drake_idle; plays anim 2, raises the aim, allocates voice 4 at bone 8, emits breath through mapobj_drake_emit_breath until step_timer reaches 128, then returns to mapobj_drake_idle |
 
 ## Functions
 
@@ -1111,6 +1112,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014F680` | mapobj_drake_enter_init | 0 | inherited from the handover, not reviewed |
 | `0014F690` | mapobj_drake_init | 0 | inherited from the handover, not reviewed |
 | `0014F728` | mapobj_drake_idle | 0 | inherited from the handover, not reviewed |
+| `0014F7F8` | Drake_BreathAttack | 2 | queued by mapobj_drake_idle; plays anim 2, raises the aim, allocates voice 4 at bone 8, emits breath through mapobj_drake_emit_breath until step_timer reaches 128, then returns to mapobj_drake_idle |
 | `0014FA18` | map_w38_j_drake_update | 0 | inherited from the handover, not reviewed |
 | `0014FBA0` | mapobj_drake_set_aim_target | 0 | inherited from the handover, not reviewed |
 | `0014FBD0` | mapobj_drake_emit_breath | 0 | inherited from the handover, not reviewed |

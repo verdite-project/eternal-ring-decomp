@@ -1585,6 +1585,7 @@ mapobj_flyer_get_variant_idx = 0x0014F618; // type:func
 mapobj_drake_enter_init = 0x0014F680; // type:func
 mapobj_drake_init = 0x0014F690; // type:func
 mapobj_drake_idle = 0x0014F728; // type:func
+Drake_BreathAttack = 0x0014F7F8; // type:func
 map_w38_j_drake_update = 0x0014FA18; // type:func
 mapobj_drake_set_aim_target = 0x0014FBA0; // type:func
 mapobj_drake_emit_breath = 0x0014FBD0; // type:func

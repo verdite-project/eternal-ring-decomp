@@ -65,6 +65,6 @@ void mapobj_drake_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 
     if (entity_act_c_is_anim_finished(actor, 0, 0) != 0) {
-        entity_w31_d_queue_step_handler(ctrl, func_0014F7F8);
+        entity_w31_d_queue_step_handler(ctrl, Drake_BreathAttack);
     }
 }
