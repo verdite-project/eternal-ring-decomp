@@ -5,9 +5,10 @@
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "game/item.h"
+#include "game/ring.h"
 #include "game/math.h"
 
-void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius) {
+void ring_cast_d_spawn_swirl_particle(Spell *spell, f32 radius) {
     f32 spawn_pos[4];
     f32 vel[4];
     Vec4 scale;
@@ -42,7 +43,7 @@ void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius) {
     Particle_Spawn(0x56, 0x14, spawn_pos, vel, scale.vec, color.vec);
 }
 
-void ring_cast_d_spawn_pillar_burst(RingCastDSpell *spell) {
+void ring_cast_d_spawn_pillar_burst(Spell *spell) {
     f32 spawn_pos[4];
     f32 vel[4];
     Vec4 scale;
@@ -83,7 +84,7 @@ void ring_cast_d_spawn_pillar_burst(RingCastDSpell *spell) {
     Particle_Spawn(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
 }
 
-void ring_cast_d_spawn_aura_pulse(RingCastDSpell *spell, f32 scale_factor) {
+void ring_cast_d_spawn_aura_pulse(Spell *spell, f32 scale_factor) {
     f32 vel[4];
     Vec4 scale;
     Vec4 color;

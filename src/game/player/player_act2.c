@@ -32,7 +32,7 @@ void player_spell_orb_init(Spell *spell) {
     spell->active_flag = 0;
     spell->timer = 0x30C;
     spell->max_timer = 0x30C;
-    SPELL_AS(spell, SpellTargetSpell)->target_spell = func_001934E0(spell, 2);
+    SPELL_AS(spell, SpellTargetSpell)->target_spell = OrbSpell_FindNearestSpell(spell, 2);
 }
 
 void player_spell_orb_update(Spell *spell) {
@@ -52,7 +52,7 @@ void player_spell_orb_update(Spell *spell) {
     switch (team) {
     case 1:
         next_team = 2;
-        SPELL_AS(spell, SpellTargetSpell)->target_spell = func_001934E0(spell, next_team);
+        SPELL_AS(spell, SpellTargetSpell)->target_spell = OrbSpell_FindNearestSpell(spell, next_team);
         break;
     case 2:
         owner = spell->owner;
@@ -62,7 +62,7 @@ void player_spell_orb_update(Spell *spell) {
             spell->active = 0;
         } else {
             next_team = 1;
-            SPELL_AS(spell, SpellTargetSpell)->target_spell = func_001934E0(spell, next_team);
+            SPELL_AS(spell, SpellTargetSpell)->target_spell = OrbSpell_FindNearestSpell(spell, next_team);
         }
 
         break;

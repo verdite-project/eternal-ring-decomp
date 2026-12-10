@@ -6,6 +6,7 @@
 #include "game/effect.h"
 #include "game/item.h"
 #include "game/player.h"
+#include "game/ring.h"
 
 void player_w31_e_homing_spell_init(Spell *spell) {
     Spell *preset;
@@ -28,5 +29,5 @@ void player_w31_e_homing_spell_init(Spell *spell) {
     SPELL_WORK(spell, SpellWorkMove)->radius = 1024.0f;
     spell->timer = 0x30C;
     spell->max_timer = 0x30C;
-    SPELL_AS(spell, SpellTargetSpell)->target_spell = func_00193020(spell, 2);
+    SPELL_AS(spell, SpellTargetSpell)->target_spell = TrackSpell_FindNearestSpell(spell, 2);
 }

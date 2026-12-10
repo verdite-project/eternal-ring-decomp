@@ -734,6 +734,15 @@ typedef struct SpellWorkSlot {
     u8 pad_28[0x28];
 } SpellWorkSlot;
 
+/* The sky strike spell: the target it struck last and the height it started from. */
+typedef struct SpellWorkSky {
+    u8 pad_00[0x24];
+    ActorCtrl *struck_target;
+    u8 pad_28[0x14];
+    f32 origin_y;
+    u8 pad_40[0x10];
+} SpellWorkSky;
+
 typedef struct SpellExtraHits {
     u8 pad_00[0x80];
     u8 hit_bits[32];

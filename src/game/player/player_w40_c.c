@@ -2,16 +2,17 @@
 #include "common.h"
 #include "player/player_w40_c.h"
 #include "sdk/string.h"
+#include "game/item.h"
 #include "game/math.h"
 
-s32 player_w40_c_check_target_hit(PlayerW40CSpell *spell) {
+s32 player_w40_c_check_target_hit(Spell *spell) {
     f32 work_vec[4];
     f32 dist;
-    PlayerW40CTarget *target;
+    Spell *target;
 
     memset(work_vec, 0, sizeof(work_vec));
     work_vec[3] = 1.0f;
-    target = spell->target;
+    target = SPELL_AS(spell, SpellTargetSpell)->target_spell;
     if (spell->timer < 0x3D || spell->timer >= 0x2D0) {
         return 1;
     }
@@ -21,19 +22,19 @@ s32 player_w40_c_check_target_hit(PlayerW40CSpell *spell) {
     }
 
     if (target->active == 0) {
-        spell->target = NULL;
+        SPELL_AS(spell, SpellTargetSpell)->target_spell = NULL;
 
         return 1;
     }
 
     if (func_0017D408(target, &dist) != 0) {
-        spell->target = NULL;
+        SPELL_AS(spell, SpellTargetSpell)->target_spell = NULL;
 
         return 1;
     }
 
     dist = Vec_Distance3D(spell->pos, target->pos);
-    if (dist <= spell->meta->radius + target->meta->radius) {
+    if (dist <= spell->meta->radius_a + target->meta->radius_a) {
         return 2;
     }
 

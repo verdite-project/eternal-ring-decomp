@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 95 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 208 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 210 |
 | 1 | subsystem clear, exact role guessed | 13 |
 | 0 | best guess | 1815 |
 
@@ -354,6 +354,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00157B60` | `func_00157B60` - -> `EnemyDebugMenu_RunMainPage` 2 | enemy_debug_menu_init opens it as the first page and the other pages return to it on button 0x4000; moves the cursor over the nine lines of enemy_debug_menu_pages and opens the selected page on button 0x2000 |
 | 2026-12-10 | `00158AD8` | `func_00158AD8` - -> `Particle_Spawn` 3 | takes the first free slot of the 0x200-particle pool, zeroes it, sets kind/model/pos/rot/scale/colour, copies effect_particle_params and calls the kind init callback; returns the particle or NULL |
 | 2026-12-10 | `00156178` | `func_00156178` - -> `Wyvern_FlyToGoalAndLand` 1 | step handler: turns toward the target or swims to the goal at 0x30/0x34/0x54, plays the land animation (anim 9) with a landing hit, folds the wings (anim 8), then queues enemy_w41_e_wyvern_combo_step |
+| 2026-12-10 | `00193020` | `func_00193020` - -> `TrackSpell_FindNearestSpell` 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_track_update stores it as its target spell |
+| 2026-12-10 | `001934E0` | `func_001934E0` - -> `OrbSpell_FindNearestSpell` 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_orb_init/update store it as the target spell |
 
 ## Functions
 
@@ -1919,9 +1921,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00192E18` | player_spell_track_update | 0 | inherited from the handover, not reviewed |
 | `00192EE8` | player_spell_rotate_dir_a | 0 | inherited from the handover, not reviewed |
 | `00192F88` | player_w48_g_reflect_target_spell | 0 | inherited from the handover, not reviewed |
+| `00193020` | TrackSpell_FindNearestSpell | 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_track_update stores it as its target spell |
 | `00193148` | player_spell_orb_init | 0 | inherited from the handover, not reviewed |
 | `00193230` | player_spell_orb_update | 0 | inherited from the handover, not reviewed |
 | `00193440` | player_spell_rotate_dir_b | 0 | inherited from the handover, not reviewed |
+| `001934E0` | OrbSpell_FindNearestSpell | 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_orb_init/update store it as the target spell |
 | `00193608` | player_spell_burst_init | 0 | inherited from the handover, not reviewed |
 | `00193AA0` | player_spell_storm_init | 0 | inherited from the handover, not reviewed |
 | `00193B30` | player_spell_storm_update | 0 | inherited from the handover, not reviewed |

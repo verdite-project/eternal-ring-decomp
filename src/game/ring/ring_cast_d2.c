@@ -5,15 +5,15 @@
 #include "game/ring.h"
 #include "game/math.h"
 
-s32 ring_cast_d_init_target_ground_pos(RingCastDSpell *spell) {
+s32 ring_cast_d_init_target_ground_pos(Spell *spell) {
     f32 *spell_pos;
 
-    if (spell->target_actor == NULL) {
+    if (spell->target == NULL) {
         return -1;
     }
 
     spell_pos = spell->pos;
-    Vector_Copy(spell_pos, spell->target_actor->actor->pos);
+    Vector_Copy(spell_pos, spell->target->actor->pos);
     ring_cast_d_snap_pos_to_ground(spell_pos);
     spell->pos[1] -= 5120.0f;
 

@@ -86,6 +86,7 @@ extern RingInfo *ring_info_table;
 extern char D_00344A60[];
 /* the level of each magic spell learned, 0 = not learned */
 extern s8 magic_level_table[64];
+extern f32 D_0035A9C0;
 extern s32 D_0035C4D0;
 extern s32 D_0035C4D4;
 
@@ -128,6 +129,8 @@ void func_001A3FC8(Spell *spell);
 void func_001A47B0(Spell *spell);
 void func_0019F440(Spell *spell);
 void func_0019FD10(Spell *spell);
+Spell *TrackSpell_FindNearestSpell(Spell *self, s32 team);
+Spell *OrbSpell_FindNearestSpell(Spell *self, s32 team);
 void ring_act_aura_init(Spell *spell);
 void func_001AB1C8(Spell *spell, u32 timer);
 void func_0019D090(Spell *spell, f32 *pos, f32 *dst_pos, f32 radius);
@@ -152,6 +155,10 @@ s32 ring_cast_a_snap_to_target_center(Spell *spell);
 void ring_cast_c_calc_front_pos(Spell *spell, f32 *out_pos);
 void ring_cast_c_spawn_charge_orb(Spell *spell, f32 scale);
 s32 ring_cast_c_snap_target_floor(Spell *spell, f32 dist);
+s32 ring_cast_d_init_target_ground_pos(Spell *spell);
+void ring_cast_d_spawn_swirl_particle(Spell *spell, f32 radius);
+void ring_cast_d_spawn_pillar_burst(Spell *spell);
+void ring_cast_d_spawn_aura_pulse(Spell *spell, f32 scale_factor);
 void ring_cast_e_snap_ground_pos(Spell *spell, f32 *pos);
 s32 ring_cast_e_check_ground_hit(Spell *spell);
 f32 ring_cast_e_get_target_scale(Spell *spell);

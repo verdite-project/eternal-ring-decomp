@@ -10,14 +10,6 @@
 #include "actor.h"
 #include "game/player.h"
 
-typedef struct {
-    u8 pad_00[0x20]; /* 0x00 */
-    ActorCtrl *target_actor; /* 0x20 */
-    u8 pad_24[0x2C]; /* 0x24 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-} __attribute__((aligned(8))) RingCastDSpell;
-
 extern f32 sin_cos_table[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
@@ -27,8 +19,4 @@ extern const Vec4 D_00355E20;
 extern const Vec4 D_00355E30;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
-s32 ring_cast_d_init_target_ground_pos(RingCastDSpell *spell);
-void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius);
-void ring_cast_d_spawn_pillar_burst(RingCastDSpell *spell);
-void ring_cast_d_spawn_aura_pulse(RingCastDSpell *spell, f32 scale_factor);
 #endif

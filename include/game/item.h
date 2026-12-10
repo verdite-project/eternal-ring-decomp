@@ -133,6 +133,7 @@ s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power
 s32 menu_spell_apply_player_damage(Spell *spell, s32 kind, f32 power_scale);
 void menu_spell_clear_extra(Spell *spell);
 Spell *menu_spell_find_matching_slot(Spell *spell);
+s32 func_0017D408(Spell *spell, f32 *out_dist);
 void menu_spell_bind_owner(Spell *spell);
 void *func_0017CD20(Spell *spell, f32 *pos, s32 mode, f32 *out_dist);
 void func_00178700(s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
