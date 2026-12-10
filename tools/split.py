@@ -114,7 +114,9 @@ def fix_file(path: Path) -> bool:
 def main() -> None:
     configs = [Path(a) for a in sys.argv[1:]] or [ROOT / "build" / "er.us.yaml"]
     split.main(configs, modes=["all"], verbose=False, use_cache=False)
-    units = sorted((ROOT / "asm").rglob("*.s"))
+    # asm/funcs/ is tools/disasm.py's, already written for ee-as 2.9
+    units = sorted(p for p in (ROOT / "asm").rglob("*.s")
+                   if p.relative_to(ROOT / "asm").parts[0] != "funcs")
     fixed = sum(fix_file(p) for p in units)
     for p in units:
         align_unit(p)
@@ -122,6 +124,8 @@ def main() -> None:
     if vudata.exists():
         unsymbolize(vudata)
     print(f"tools/split.py: adapted {fixed} asm files for ee-as 2.9")
+    # build.sh splits again when this is gone (tools/carve.py removes it)
+    (ROOT / "asm/.split.stamp").write_text("")
 
 
 if __name__ == "__main__":

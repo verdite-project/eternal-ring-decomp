@@ -41,6 +41,7 @@ The game's own asm units keep their names: text, data, rodata, ...
 """
 import bisect
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -64,6 +65,7 @@ LINK_ORDER_HEAD = """\
 # here must agree with every section it has bytes in. splat's asm units hold a
 # single section each; a C unit holds several."""
 OBJDIR = "build/carve"
+AUTO_NAME = re.compile(r"(?:func|D|jtbl)_[0-9A-F]+$")
 ROM_BASE = 0x00100000
 
 # Splat sections of the main segment: (section, splat type, C-owned type, base
@@ -220,6 +222,13 @@ def unit_symbols(placed):
                     # an addend can be negative (a loop that counts from the table's end)
                     add(sname, (((hrw & 0xFFFF) << 16) + sext16(rw) - addend) & 0xFFFFFFFF, False,
                         f"referenced from {unit}")
+    # INCLUDE_ASM code names what config/symbol_addrs.txt does not name by its
+    # address (func_XXXXXXXX); where a unit defines another name there, splat
+    # gets that one
+    named = {a for n, (a, *_) in out.items() if not AUTO_NAME.match(n)}
+    named |= {a for _, a, *_ in statics}
+    for n in [n for n, (a, *_) in out.items() if AUTO_NAME.match(n) and a in named]:
+        del out[n]
     return out, statics, clash
 
 
@@ -398,6 +407,16 @@ def main():
         def gap(upto):
             nonlocal n_gaps
             g = start if cursor == start else align_up(cursor, gap_align)
+            if g > cursor and sec not in (".sbss", ".bss"):
+                # the bytes the gap unit's alignment would skip: ld fills them
+                # with zeros, so they must be zero, or the unit starts earlier
+                vbase, data = RETAIL[sec]
+                if any(data[cursor - vbase:min(g, upto) - vbase]):
+                    if cursor % 4:
+                        problems.append(f"{sec}: non-zero bytes at {cursor:#010x} that no unit "
+                                        "claims, at an address no gap unit can start at")
+                        return
+                    g = cursor
             name = base if not any(n in game for n in seq) and g < upto else None
             if g >= upto:
                 return
@@ -427,6 +446,9 @@ def main():
             gap(end)
         yaml_lines += segs + FIXED.get(sec, [])
         seqs.append(seq)
+    if problems:
+        print("\n".join(problems), file=sys.stderr)
+        sys.exit(1)
     for u, v in placed.items():
         first_addr[u] = min(a for a, _, _ in v.values())
 
@@ -514,8 +536,11 @@ def main():
                write_if_changed(YAML, text[:a] + "\n".join(yaml_lines) + "\n" + text[b:]),
                write_if_changed(LINK_ORDER, LINK_ORDER_HEAD + "\n" + "\n".join(link) + "\n")]
     if any(changed) and (ROOT / "asm").exists():
-        print("  units changed: removed asm/ (stale)")
-        shutil.rmtree(ROOT / "asm")
+        # tools/split.py's output; asm/funcs/ (tools/disasm.py) does not depend on the units
+        print("  units changed: removed tools/split.py's asm/ (stale)")
+        for p in (ROOT / "asm").iterdir():
+            if p.name != "funcs":
+                shutil.rmtree(p) if p.is_dir() else p.unlink()
 
 
 def write_if_changed(path, text):
