@@ -2324,6 +2324,7 @@ ring_spell_beam_init = 0x001989A8; // type:func
 ring_spell_beam_update = 0x00198A70; // type:func
 player_w48_h_beam_charge_update = 0x00198AA8; // type:func
 ring_spell_beam_sustain = 0x00198BB0; // type:func
+BeamSpell_Fade = 0x00198C98; // type:func
 player_w35_h_spell_init = 0x00198EA8; // type:func
 BoltSpell_Init = 0x00199660; // type:func
 ring_cast_k_update_bolt = 0x00199718; // type:func

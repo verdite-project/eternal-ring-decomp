@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 228 |
-| 1 | subsystem clear, exact role guessed | 31 |
+| 1 | subsystem clear, exact role guessed | 32 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -393,6 +393,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00196818` | `func_00196818` - -> `VortexSpell_Strike` 1 | State 2 of the same kind: draws the ring, at timer 145 spawns rings with a sound and tests the spell for hits (func_0017C738), then flashes the screen. |
 | 2026-12-10 | `00199E40` | `func_00199E40` - -> `TargetSnareSpell_Grow` 1 | State 0 of the kind updated by ring_cast_k_update_snare (state table D_0034C2C8): scales its effects up over 120 frames, then hides and releases the target. |
 | 2026-12-10 | `00199FC8` | `func_00199FC8` - -> `TargetSnareSpell_Strike` 1 | State 1 of the same kind: at timer 70 spawns the strike effects, tests the spell for hits (func_0017C738) and flashes the screen. |
+| 2026-12-10 | `00198C98` | `func_00198C98` - -> `BeamSpell_Fade` 1 | State 2 of the kind whose states are player_w48_h_beam_charge_update and ring_spell_beam_sustain (state table D_0034C2B0): the beam glow fades with the timer over 60 frames, with a screen flash, and at timer 60 the spell releases its marks. |
 
 ## Functions
 
@@ -2045,6 +2046,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00198A70` | ring_spell_beam_update | 0 | inherited from the handover, not reviewed |
 | `00198AA8` | player_w48_h_beam_charge_update | 0 | inherited from the handover, not reviewed |
 | `00198BB0` | ring_spell_beam_sustain | 0 | inherited from the handover, not reviewed |
+| `00198C98` | BeamSpell_Fade | 1 | State 2 of the kind whose states are player_w48_h_beam_charge_update and ring_spell_beam_sustain (state table D_0034C2B0): the beam glow fades with the timer over 60 frames, with a screen flash, and at timer 60 the spell releases its marks. |
 | `00198EA8` | player_w35_h_spell_init | 0 | inherited from the handover, not reviewed |
 | `00199660` | BoltSpell_Init | 1 | Init of the kind whose update is ring_cast_k_update_bolt (init table D_0034BB30): binds the target and starts the spell 32 units back along its direction. |
 | `00199718` | ring_cast_k_update_bolt | 0 | inherited from the handover, not reviewed |

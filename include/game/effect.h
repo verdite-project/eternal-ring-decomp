@@ -30,6 +30,8 @@ extern const Vec4 D_00355DD0;
 extern const Vec4 D_00355DE0;
 extern const Vec4 D_00355E00;
 extern const Vec4 D_00355EC0;
+extern const Vec4 D_00355F00;
+extern const Vec4 D_00355F80;
 extern f32 effect_last_spawn_pos[];
 /* [0] is the step most travelling spells run each frame before their own (move, hit checks) */
 extern SpellStateFunc effect_spell_state_funcs[];

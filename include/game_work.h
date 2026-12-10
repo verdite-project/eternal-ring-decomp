@@ -58,8 +58,8 @@ typedef struct {
     u8 pad_26D;
     s16 active_item; /* the selected item id; cleared when its count drops to zero */
     u8 pad_270[2];
-    s16 unk_272[4];
-    u8 pad_27A[0xA];
+    s16 unk_272[8];
+    u8 pad_282[2];
     s8 dialog_trigger;
     u8 pad_285[3];
     u32 mode_flags;
