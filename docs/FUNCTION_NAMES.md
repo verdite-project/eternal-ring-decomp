@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 269 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 271 |
 | 1 | subsystem clear, exact role guessed | 66 |
 | 0 | best guess | 1815 |
 
@@ -472,6 +472,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001AA0F8` | `func_001AA0F8` - -> `RingBind_EmitSparks` 1 | RingBind_Strike calls it every frame of its last phase: kind-1 sparks thrown to a random point 32..128 out on a sphere while the timer is under 13, three 0x29 flashes at timer 12 |
 | 2026-12-10 | `001A9948` | `func_001A9948` - -> `RingBind_EmitFlankingSparks` 1 | func_0019BA90 calls it every frame while the timer is 0x1F or more: a kind-1 spark and a kind-3 streak at 384 units to each side of the spell (yaw +/- HALF_PI) |
 | 2026-12-10 | `001AD0E8` | `func_001AD0E8` - -> `BoundSpell_Hold` 1 | state 2 of the bound spell (D_0034C750), entered from the flight state on a hit with timer 0x3D: starts a looping se at timer 0x3C with 16 sparks, holds 60 frames with a glow, at timer 1 stops the loop, plays se 0x1F8 and throws 6 floor sparks |
+| 2026-12-10 | `001A6140` | `func_001A6140` - -> `SnareSpell_SpawnLockBurst` 2 | ring_spell_snare_lock calls it once at timer 0x20 with the lock sounds; spawns 16 particles (kind 0x97) fanned round the point in front of the caster, each with a SnareSpell_SpawnLockSparks cluster |
+| 2026-12-10 | `001A5F00` | `func_001A5F00` - -> `SnareSpell_SpawnLockSparks` 2 | called only by SnareSpell_SpawnLockBurst, once per burst particle: four small rising particles (kind 0xC) at the given point |
 
 ## Functions
 
@@ -2251,6 +2253,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A5360` | ring_cast_c_calc_front_pos | 0 | inherited from the handover, not reviewed |
 | `001A5BA0` | ring_cast_c_spawn_random_spark | 0 | inherited from the handover, not reviewed |
 | `001A5DE0` | ring_cast_c_spawn_charge_orb | 0 | inherited from the handover, not reviewed |
+| `001A5F00` | SnareSpell_SpawnLockSparks | 2 | called only by SnareSpell_SpawnLockBurst, once per burst particle: four small rising particles (kind 0xC) at the given point |
+| `001A6140` | SnareSpell_SpawnLockBurst | 2 | ring_spell_snare_lock calls it once at timer 0x20 with the lock sounds; spawns 16 particles (kind 0x97) fanned round the point in front of the caster, each with a SnareSpell_SpawnLockSparks cluster |
 | `001A64E8` | ring_w50_i_spawn_cast_flash | 0 | inherited from the handover, not reviewed |
 | `001A65F0` | ring_cast_c_snap_target_floor | 0 | inherited from the handover, not reviewed |
 | `001A6640` | ring_cast_c_snap_pos_floor | 0 | inherited from the handover, not reviewed |

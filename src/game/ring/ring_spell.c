@@ -90,7 +90,7 @@ void ring_spell_snare_lock(Spell *spell) {
     pos[3] = 1.0f;
     ring_cast_c_spawn_charge_orb(spell, 1.0f);
     if (spell->timer == 0x20) {
-        func_001A6140(spell);
+        SnareSpell_SpawnLockBurst(spell);
         sound_ops_a_play_se_3d(0x20D, 0x30007F, spell->pos, 2560.0f);
         sound_ops_a_play_se_3d(0x20D, 0x440070, spell->pos, 2560.0f);
     }
