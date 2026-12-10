@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 272 |
-| 1 | subsystem clear, exact role guessed | 68 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 273 |
+| 1 | subsystem clear, exact role guessed | 71 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -477,6 +477,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A2820` | `func_001A2820` - -> `PillarSpell_SpawnBurst` 1 | PillarSpell_Burst calls it once at timer 4 with the burst sounds; four expanding particles (kinds 0x8B, 0x1E) at the spell position and four random sparks (0x29) |
 | 2026-12-10 | `00188020` | `func_00188020` - -> `SpinSpell_Charge` 2 | kind 0x1B state 0 (D_0034C168): at timer 10 spawns the cast effect, below 2 plays the launch sound and enters state 1 for 45 frames, as the other spell charges |
 | 2026-12-10 | `001880B8` | `func_001880B8` - -> `SpinSpell_Fly` 1 | kind 0x1B state 1: moves the spell, emits a dual burst on a hit and spawns a sprite each frame whose model yaw turns with the timer (a spinning spell) |
+| 2026-12-10 | `00187F78` | `func_00187F78` - -> `SpinSpell_Init` 2 | kind 0x1B init (D_0034BB30): places the spell 96 ahead, binds its target and starts state 0 with a 10-frame timer, as the other spell inits; the kind of SpinSpell_Charge/Fly |
+| 2026-12-10 | `00188350` | `func_00188350` - -> `MarkSpell_Charge` 1 | kind 0x1C state 0 (D_0034C170): the shared spell charge shape, starting a looping flight sound; its fly state marks the actor it hits (effect_w29_b_max_actor_mark) |
+| 2026-12-10 | `00189990` | `func_00189990` - -> `HoverOrbSpell_Charge` 1 | kind 0x1E state 0 (D_0034C190): the shared charge shape with a 361-frame timer for the hovering orb state that follows |
+| 2026-12-10 | `0018A3B0` | `func_0018A3B0` - -> `HoverOrbSpell_Land` 1 | kind 0x1E state 2: at timer 45 snaps the spell to the floor with a sound, then hits round it while the timer is 31 or more and runs three emitters |
 
 ## Functions
 
@@ -1985,16 +1989,20 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001866C8` | effect_w45_a_drop_spell_c | 0 | inherited from the handover, not reviewed |
 | `00186DD8` | effect_w33_e_update | 0 | inherited from the handover, not reviewed |
 | `00186E10` | effect_w33_e_state_0 | 0 | inherited from the handover, not reviewed |
+| `00187F78` | SpinSpell_Init | 2 | kind 0x1B init (D_0034BB30): places the spell 96 ahead, binds its target and starts state 0 with a 10-frame timer, as the other spell inits; the kind of SpinSpell_Charge/Fly |
 | `00187FD8` | effect_w31_g_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `00188020` | SpinSpell_Charge | 2 | kind 0x1B state 0 (D_0034C168): at timer 10 spawns the cast effect, below 2 plays the launch sound and enters state 1 for 45 frames, as the other spell charges |
 | `001880B8` | SpinSpell_Fly | 1 | kind 0x1B state 1: moves the spell, emits a dual burst on a hit and spawns a sprite each frame whose model yaw turns with the timer (a spinning spell) |
 | `001882B8` | effect_w38_i_spell_init | 0 | inherited from the handover, not reviewed |
 | `00188308` | effect_w31_g_spell_b_update | 0 | inherited from the handover, not reviewed |
+| `00188350` | MarkSpell_Charge | 1 | kind 0x1C state 0 (D_0034C170): the shared spell charge shape, starting a looping flight sound; its fly state marks the actor it hits (effect_w29_b_max_actor_mark) |
 | `00189198` | effect_w34_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `001891C8` | effect_w34_a_spell_update | 0 | inherited from the handover, not reviewed |
 | `00189360` | effect_w34_a_spell_noop | 0 | inherited from the handover, not reviewed |
 | `001898F0` | effect_w49_g_pillar_init | 0 | inherited from the handover, not reviewed |
 | `00189948` | effect_w36_c_spell_update | 0 | inherited from the handover, not reviewed |
+| `00189990` | HoverOrbSpell_Charge | 1 | kind 0x1E state 0 (D_0034C190): the shared charge shape with a 361-frame timer for the hovering orb state that follows |
+| `0018A3B0` | HoverOrbSpell_Land | 1 | kind 0x1E state 2: at timer 45 snaps the spell to the floor with a sound, then hits round it while the timer is 31 or more and runs three emitters |
 | `0018A468` | effect_emit_e_orb_cleanup_a | 0 | inherited from the handover, not reviewed |
 | `0018A470` | effect_emit_e_orb_noop_a | 0 | inherited from the handover, not reviewed |
 | `0018A478` | effect_emit_e_orb_cleanup_b | 0 | inherited from the handover, not reviewed |
