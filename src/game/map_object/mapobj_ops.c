@@ -7,9 +7,6 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-// match: caller passes s32 args and ignores return value to match original codegen
-extern void *entity_w30_e_spawn_aimed_spell_at_offset(
-        ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(
         ActorCtrl *ctrl, void *fn_a, void *fn_b, void *fn_c, void *fn_d, void *fn_e);

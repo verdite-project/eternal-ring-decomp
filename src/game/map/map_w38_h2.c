@@ -7,9 +7,6 @@
 
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-// match: caller declares s32 return matching retail callsite; model_behav3.c uses void
-extern void *entity_w44_e_spawn_aimed_bone_spell(
-        void *ctrl, s32 effect_id, s32 param_a, s32 param_b);
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern void map_w43_a_flyer_hover(ActorCtrl *ctrl, ModelInstance *target);
 

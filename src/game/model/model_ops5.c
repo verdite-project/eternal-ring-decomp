@@ -4,10 +4,8 @@
 #include "actor.h"
 #include "game/math.h"
 #include "game/model.h"
+#include "game/entity.h"
 
-// match: caller declares s32 effect_id to match callsite argument promotion
-extern void entity_w31_a_spawn_bone_spell_simple(
-        s32 effect_id, ModelInstance *actor, s32 bone_idx, f32 *offset);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 
 void model_combat_arena_push(ActorCtrl *ctrl, s32 bone_idx, f32 *offset) {

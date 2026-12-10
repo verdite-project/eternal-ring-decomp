@@ -7,10 +7,6 @@
 
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *user_data);
-// match: caller passes s32 args and ignores s32 return matching retail callsite
-extern s32 map_w35_i_set_anim_mode(ActorCtrl *ctrl, s32 param_a, s32 param_b, f32 scale);
-// match: caller passes s32 arg and ignores s32 return matching retail callsite
-extern s32 map_w35_i_set_track_mode(ActorCtrl *ctrl, s32 param);
 
 void effect_guardian_spawn(ActorCtrl *ctrl) {
     f32 speed = 0.15f;

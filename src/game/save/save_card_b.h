@@ -39,5 +39,4 @@ void save_card_b_eval_sin(SaveCardBCmd *cmd);
 void save_card_b_eval_cos(SaveCardBCmd *cmd);
 s32 save_card_b_cd_search_file(const s8 *archive_path);
 void save_card_b_cd_seek_last(void);
-s32 save_card_b_cd_read_header(s32 start_sector, void *header_buf);
 #endif

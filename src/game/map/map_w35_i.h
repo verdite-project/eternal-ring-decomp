@@ -5,7 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-s32 map_w35_i_set_anim_mode(ActorCtrl *ctrl, s8 anim_mode, s32 blend, f32 blend_speed);
-s32 map_w35_i_set_track_mode(ActorCtrl *ctrl, s8 track_mode);
-void map_w35_i_fire_beam(ActorCtrl *ctrl, s32 anim_id, u16 effect_id, s32 attack_idx);
 #endif

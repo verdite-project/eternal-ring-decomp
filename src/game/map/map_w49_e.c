@@ -9,8 +9,6 @@ extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w44_e_spawn_aimed_bone_spell(
-        ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx);
 
 void map_w49_e_guardian_cast(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, 20.0f);

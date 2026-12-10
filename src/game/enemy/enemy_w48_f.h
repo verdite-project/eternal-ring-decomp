@@ -13,8 +13,6 @@ extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, EnemyW48FStepFn fn0,
         EnemyW48FStepFn fn1, EnemyW48FStepFn fn2, EnemyW48FStepFn fn3, EnemyW48FStepFn fn4);
-extern void *entity_w44_e_spawn_aimed_bone_spell(
-        ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);

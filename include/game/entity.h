@@ -238,4 +238,14 @@ void entity_w48_i_player_alert_push(ActorCtrl *ctrl, ModelInstance *target);
 ActorCtrl *entity_w49_c_find_nearest_peer(ActorCtrl *ctrl, f32 max_dist);
 void func_001318D8(ActorCtrl *parent, ActorCtrl *child);
 Spell *entity_w46_h_spawn_spell_params(f32 *pos, s32 max_timer, s32 sub_timer, f32 move_speed);
+void *entity_w30_e_spawn_aimed_spell_at_offset(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx,
+        f32 *spawn_pos, f32 offset_y, f32 offset_xz);
+void *entity_w30_e_spawn_spell_dir(
+        ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir);
+void entity_w31_a_spawn_bone_spell_simple(
+        s8 effect_id, ModelInstance *actor, s32 bone_idx, f32 *local_offset);
+void entity_w43_j_dispatch_event(ActorCtrl *ctrl, u16 event_flags);
+void *entity_w44_e_spawn_aimed_bone_spell(
+        ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx);
+void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors);
 #endif

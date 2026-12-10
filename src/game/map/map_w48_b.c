@@ -6,8 +6,6 @@
 #include "game/map.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w44_e_spawn_aimed_bone_spell(
-        void *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx);
 extern void func_001418B8(void *ctrl, void *target);
 
 void map_w48_b_stalker_spit_attack(ActorCtrl *ctrl, ModelInstance *actor) {

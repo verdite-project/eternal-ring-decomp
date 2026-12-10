@@ -4,9 +4,8 @@
 #include "game/libdev.h"
 #include "actor.h"
 #include "game/item.h"
+#include "game/entity.h"
 
-// match: caller passes s32 amount while definition takes u16
-extern void entity_w43_j_dispatch_event(ActorCtrl *actor_slot, s32 amount);
 // match: caller passes s32 spell kind in $a0 while definition reads f32 *pos
 extern void effect_w29_b_init_actor_target(s32 kind, void *buf, ActorCtrl *actor_slot);
 // match: caller passes s32 spell kind in $a0 while definition reads f32 *pos

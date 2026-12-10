@@ -30,7 +30,5 @@ extern u32 D_01ADE2E0[];
 
 /* retail callers here treat it as returning int (no prototype in scope); it returns nothing */
 extern s32 Memory_ZeroWords(void *dst, s32 word_count);
-extern void entity_w49_c_init_controllers(
-        u16 active_slots, void *actor_slots, ModelInstance *model_slots);
 extern void *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
 #endif

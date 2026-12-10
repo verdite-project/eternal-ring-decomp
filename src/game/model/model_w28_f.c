@@ -10,9 +10,6 @@
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern s32 entity_act_c_try_play_anim(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
-// match: caller passes s32 args and ignores return value to match original codegen
-extern void *entity_w30_e_spawn_aimed_spell_at_offset(
-        ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);

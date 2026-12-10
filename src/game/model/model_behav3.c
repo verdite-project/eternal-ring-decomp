@@ -6,9 +6,6 @@
 #include "game/effect.h"
 #include "game/model.h"
 
-// match: map_w38_h2.c declares s32 return matching callsite schedule
-extern void *entity_w44_e_spawn_aimed_bone_spell(
-        ActorCtrl *ctrl, s32 effect_id, s32 param_a, s32 param_b);
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(

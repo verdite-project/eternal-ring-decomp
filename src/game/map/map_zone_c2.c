@@ -8,9 +8,6 @@
 
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-// match: caller passes s32 args and ignores return value to match original codegen
-extern void *entity_w30_e_spawn_aimed_spell_at_offset(
-        ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk4, f32 unk5);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void map_zone_c_beam_attack(ActorCtrl *ctrl, ModelInstance *actor) {

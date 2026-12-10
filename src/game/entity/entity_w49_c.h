@@ -13,5 +13,4 @@ extern s32 current_stage_id;
 extern s32 D_0035BF1C;
 
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, EntityW49CStepFn handler);
-void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors);
 #endif

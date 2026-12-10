@@ -4,10 +4,7 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/map.h"
-
-// match: retail caller masks effect_id to u16 before passing in $a1
-extern void *entity_w44_e_spawn_aimed_bone_spell(
-        void *ctrl, s32 effect_id, s32 attack_idx, s32 bone_idx);
+#include "game/entity.h"
 
 s32 map_w48_b_sentry_fire_shot(
         ActorCtrl *ctrl, s32 effect_id, s32 attack_idx, s32 min_cd, s32 max_cd) {

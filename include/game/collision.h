@@ -118,4 +118,5 @@ void func_0013CE28(ActorCtrl *ctrl, ModelInstance *actor);
 s32 func_0013D838(ActorCtrl *ctrl);
 void collision_w47_i_part_idle(ActorCtrl *ctrl);
 s32 func_00120DA0(ActorCtrl *slot, s32 mode);
+void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s32 sub_mode);
 #endif

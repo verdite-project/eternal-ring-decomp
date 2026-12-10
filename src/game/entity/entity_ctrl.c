@@ -8,9 +8,6 @@
 // match: caller passes f32 *local_pos in $a1 instead of s32 bone_idx matching retail callsite
 extern void func_00113C30(ModelInstance *actor, f32 *in_pos, f32 *out_pos);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-// match: caller declares s32 effect_id to match callsite argument promotion
-extern void *entity_w30_e_spawn_spell_dir(
-        ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *dir);
 // match: caller omits trailing s32 arg to match callsite register allocation
 extern void entity_w31_a_get_bone_pos_and_angles(f32 *out_pos, f32 *out_rot, ModelInstance *actor);
 // match: caller passes s32 args while definition takes s16/u32

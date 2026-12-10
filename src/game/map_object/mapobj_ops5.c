@@ -10,9 +10,6 @@
 #include "game/entity.h"
 #include "game/effect.h"
 
-// match: caller passes s32 args and ignores return value to match original codegen
-extern void *entity_w30_e_spawn_aimed_spell_at_offset(
-        ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);

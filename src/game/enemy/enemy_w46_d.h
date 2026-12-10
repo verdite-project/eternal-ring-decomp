@@ -22,8 +22,6 @@ extern void enemy_wyvern_set_action(ActorCtrl *ctrl, void *action_fn);
 extern s32 entity_act_c_blend_channels(ActorCtrl *ctrl, u32 channel_mask, s32 anim_id, s32 timer,
         s16 blend, s32 loop, f32 blend_speed);
 extern void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat, f32 angle);
-extern void *entity_w30_e_spawn_spell_dir(
-        ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir);
 extern s32 func_0012FA18(ActorCtrl *ctrl, s32 mode, f32 scale);
 
 extern f32 D_0035C0E8;
