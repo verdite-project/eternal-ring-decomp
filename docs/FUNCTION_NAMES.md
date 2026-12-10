@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 83 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 177 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1815 |
@@ -303,6 +303,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00168CD8` | `item_act_b_draw_element_badge` 0 -> `StatusPanel_DrawStatBadge` 2 | Draws the 16x8 badge image 11 + stat index (indices 1 and 3 swapped) at (x, y); func_001694A0 calls it for the seven stat rows of the status panel |
 | 2026-12-10 | `00169480` | `item_act_b_get_stat_color` 0 -> `StatusPanel_PickStatColor` 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; func_001694A0 colours each stat value with it |
 | 2026-12-10 | `00165B48` | `func_00165B48` - -> `RingMenu_BuildCategoryList` 2 | Fills ring_menu_list_entries with the owned rings whose RingDef.unk_06 equals the given category, the count reduced by the copies in game_work_state.equipped_rings when asked; same list layout as ring_build_owned_list |
+| 2026-12-10 | `00166260` | `func_00166260` - -> `RingMenu_FormatEquippedLabels` 3 | fills the labels of list menus 2 and 3 with the names of the ten equipped rings (game_work_state.equipped_rings, spell_entry_table names), empty when the slot is free |
 
 ## Functions
 
@@ -1609,6 +1610,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00165EA8` | sound_w49_a_build_ring_list | 0 | inherited from the handover, not reviewed |
 | `00165F68` | ring_build_shop_list | 0 | inherited from the handover, not reviewed |
 | `00166130` | ring_build_magic_menu_entries | 0 | inherited from the handover, not reviewed |
+| `00166260` | RingMenu_FormatEquippedLabels | 3 | fills the labels of list menus 2 and 3 with the names of the ten equipped rings (game_work_state.equipped_rings, spell_entry_table names), empty when the slot is free |
 | `00166370` | ring_format_accessory_name | 0 | inherited from the handover, not reviewed |
 | `001663D0` | ring_clear_menu_selection | 0 | inherited from the handover, not reviewed |
 | `001665C0` | Texture_UploadStagePage | 2 | uploads 256x256 8-bit page number page of the stage asset buffer (0x10000 bytes each after 0x800) to VRAM 0x2640 and its 16x16 palette (0x400 bytes each at the start) to 0x3C40, waiting for each transfer |

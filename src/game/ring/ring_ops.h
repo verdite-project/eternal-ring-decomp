@@ -35,7 +35,6 @@ typedef struct {
 extern RingPromptSlot se_voice_slots[64];
 extern u32 ring_icon_flags[];
 extern u32 item_icon_flags[];
-extern s8 D_00344A60[];
 extern RingShopSlot shop_inventory_slots[][64];
 extern u8 D_00348140[];
 extern const s8 D_0035C1D8[];
@@ -44,5 +43,4 @@ extern const s8 D_0035C1E8[];
 extern u8 *stage_asset_buf_a;
 extern u8 *item_info_table;
 extern u8 *magic_info_table;
-extern u8 *ring_info_table;
 #endif

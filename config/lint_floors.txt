@@ -5,13 +5,13 @@ extern_in_c                99   # `extern` declarations in a .c file (a kept one
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
 game_headers_in_src       279   # header files under src/game (they belong in include/game/<subsystem>.h)
-legacy_include            846   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
+legacy_include            845   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
 label_types               106   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
 label_funcs               966   # game function names in symbol_addrs.txt with a work-batch or file label
-label_files               681   # game .c file names with a work-batch label, fragment letter or fragment number
-d_refs                   1333   # references to D_XXXXXXXX placeholders
-raw_offset                 58   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
-ptr_casts                 275   # pointer casts (rough)
+label_files               680   # game .c file names with a work-batch label, fragment letter or fragment number
+d_refs                   1328   # references to D_XXXXXXXX placeholders
+raw_offset                 54   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
+ptr_casts                 271   # pointer casts (rough)
 fn_casts                    9   # casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)
 volatile                   37   # `volatile` without a comment on the same or the previous line
 aligned                    18   # `__attribute__((aligned` without a comment on the same or the previous line
@@ -42,4 +42,4 @@ forbidden_files             0   # generated or disc-derived files committed
 format                      0   # files tools/format.py --check (with uncrustify) would change
 period_warnings             0   # warnings from the period compiler on game units
 clang_errors                1   # modern clang errors (-fsyntax-only, 32-bit MIPS), each distinct one once
-clang_warnings            135   # modern clang warnings (-Wall -Wextra), each distinct one once
+clang_warnings            134   # modern clang warnings (-Wall -Wextra), each distinct one once

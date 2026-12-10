@@ -87,9 +87,9 @@ void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_
         break;
     case 3:
         item_act_h_draw_text_fmt_c(
-                pos_x + 0x50, pos_y + 6, (s32)(ring_info_table + (item_id << 8) + 0x3C), 0x774);
+                pos_x + 0x50, pos_y + 6, (s32)ring_info_table[item_id].name, 0x774);
         item_act_h_draw_text_fmt_c(
-                pos_x + 0x50, pos_y + 0x12, (s32)(ring_info_table + (item_id << 8) + 0x50), 0x555);
+                pos_x + 0x50, pos_y + 0x12, (s32)ring_info_table[item_id].desc, 0x555);
         break;
     }
 }

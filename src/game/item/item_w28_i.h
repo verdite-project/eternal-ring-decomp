@@ -6,5 +6,4 @@
 
 extern u8 *item_info_table;
 extern u8 *magic_info_table;
-extern u8 *ring_info_table;
 #endif

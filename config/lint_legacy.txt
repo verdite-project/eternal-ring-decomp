@@ -921,7 +921,6 @@ src/game/ring/ring_ops2.c
 src/game/ring/ring_ops3.c
 src/game/ring/ring_ops4.c
 src/game/ring/ring_ops5.c
-src/game/ring/ring_ops6.c
 src/game/ring/ring_ops7.c
 src/game/ring/ring_spell.c
 src/game/ring/ring_spell.h

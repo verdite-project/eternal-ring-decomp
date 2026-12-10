@@ -64,6 +64,13 @@ typedef struct {
     char desc[0xA8];
 } RingDef;
 
+/* One accessory ring of ring_info_table (common archive entry 5): its name and description. */
+typedef struct {
+    u8 pad_00[0x3C];
+    char name[0x14];
+    char desc[0xB0];
+} RingInfo;
+
 /* A ring menu step, called once a frame for the current ring_menu_work.state. */
 typedef void (*RingMenuStateFn)(void);
 
@@ -74,6 +81,9 @@ extern RingMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
 extern RingDef *spell_entry_table;
 extern s8 ring_owned_counts[128];
+extern RingInfo *ring_info_table;
+/* the equipped accessory's name, formatted for the status screen */
+extern char D_00344A60[];
 /* the level of each magic spell learned, 0 = not learned */
 extern s8 magic_level_table[64];
 extern s32 D_0035C4D0;
@@ -101,6 +111,7 @@ void ring_build_owned_list(void);
 void ring_build_magic_list(void);
 void ring_build_shop_list(s32 shop_idx);
 void ring_build_magic_menu_entries(void);
+void RingMenu_FormatEquippedLabels(void);
 void ring_format_accessory_name(void);
 void ring_clear_menu_selection(void);
 void ring_upload_64x64_texture(s32 tex_vram, void *tex_data);

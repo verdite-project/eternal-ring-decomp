@@ -25,8 +25,7 @@ void ring_build_shop_list(s32 shop_idx) {
                 ring_menu_buffer->categories[entry_count] = D_00348140[item_id * 4];
             } else if (slot->kind == 1) {
                 item_id = slot->item_id;
-                strcpy((void *)ring_menu_buffer->names[entry_count],
-                        (const void *)(ring_info_table + item_id * 0x100 + 0x3C));
+                strcpy((void *)ring_menu_buffer->names[entry_count], ring_info_table[item_id].name);
                 ring_menu_buffer->icon_ids[entry_count] = *((u8 *)ring_icon_flags + item_id);
                 ring_menu_buffer->flags[entry_count] = 0;
                 ring_menu_buffer->item_kinds[entry_count] = slot->count;

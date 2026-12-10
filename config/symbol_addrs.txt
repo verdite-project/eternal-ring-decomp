@@ -1978,6 +1978,7 @@ ring_build_magic_list = 0x00165E08; // type:func
 sound_w49_a_build_ring_list = 0x00165EA8; // type:func
 ring_build_shop_list = 0x00165F68; // type:func
 ring_build_magic_menu_entries = 0x00166130; // type:func
+RingMenu_FormatEquippedLabels = 0x00166260; // type:func
 ring_format_accessory_name = 0x00166370; // type:func
 ring_clear_menu_selection = 0x001663D0; // type:func
 Texture_UploadStagePage = 0x001665C0; // type:func

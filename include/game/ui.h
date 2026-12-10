@@ -31,7 +31,7 @@ typedef struct {
     s16 pos_x;
     s16 pos_y;
     s32 flags;
-    s8 labels[8][0x50];
+    char labels[8][0x50];
     s32 state;
     s16 cur_x[8];
     s16 cur_y[8];
