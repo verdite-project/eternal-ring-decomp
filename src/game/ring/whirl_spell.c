@@ -5,6 +5,11 @@
 #include "game/effect.h"
 #include "game/ring.h"
 #include "game/sound.h"
+#include "game/enemy.h"
+#include "sdk/string.h"
+#include "game/item.h"
+#include "game/math.h"
+
 
 void WhirlSpell_Charge(Spell *spell) {
     if (spell->timer == 0xA) {
@@ -22,5 +27,51 @@ void WhirlSpell_Charge(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_001902C8);
+void WhirlSpell_Fly(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    s32 hit;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = D_00355CF0;
+    color = effect_color_128_vec4;
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    effect_spell_state_funcs[0](spell);
+    hit = func_0017C738(spell, 2, 0.8f);
+    if (hit != 0) {
+        switch (hit) {
+        case 1:
+        case 0x100:
+        case 0x200:
+            sound_ops_a_play_se_3d(0x1F5, 0x3C006C, spell->pos, 2560.0f);
+            spell->active_flag = 0;
+            spell->timer = 2;
+            spell->state = 2;
+            break;
+        }
+    } else {
+        effect_particle_params.ctrl = 0;
+        effect_particle_params.life = 1;
+        effect_particle_params.fade = 0;
+        PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 0x10;
+        Particle_Spawn(0x5E, 0xA, spell->pos, spell->rot, &scale, &color);
+        if ((spell->timer & 7) == 0) {
+            effect_particle_params.life = 0x10;
+            effect_particle_params.fade = 4;
+            effect_particle_params.ctrl = 0;
+            effect_particle_extra.unk_04 = effect_particle_extra.unk_08 =
+                    effect_particle_extra.unk_0C = 0.0f;
+            menu_spell_get_palette_color(effect_particle_extra.color, 4, 1.0f);
+            menu_spell_get_palette_color(color.vec, 4, 0.0f);
+            scale.vec[0] = 2.0f;
+            Particle_Spawn(0x5F, 0x12, spell->pos, spell->rot, &scale, &color);
+        }
+    }
+}
+
 INCLUDE_ASM(func_001904F8);

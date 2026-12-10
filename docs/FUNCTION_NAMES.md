@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 252 |
-| 1 | subsystem clear, exact role guessed | 50 |
+| 1 | subsystem clear, exact role guessed | 51 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -439,6 +439,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018F200` | `func_0018F200` - -> `LatchSpell_Charge` 1 | State 0 of spell kind 0x36 (D_0034C1D8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 follows the struck target (effect_w33_c_follow_target_center). |
 | 2026-12-10 | `00190238` | `func_00190238` - -> `WhirlSpell_Charge` 1 | State 0 of spell kind 0x38 (D_0034C1E8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 spins the spell where it struck. |
 | 2026-12-10 | `00190720` | `func_00190720` - -> `GroundRushSpell_Charge` 1 | State 0 of spell kind 0x39 (D_0034C1F8): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x1F7 and enters state 1, which runs the ground move step. |
+| 2026-12-10 | `001902C8` | `func_001902C8` - -> `WhirlSpell_Fly` 1 | State 1 of spell kind 0x38 (D_0034C1E8): runs the move step and spawns its trail; on a func_0017C738 hit plays SE 0x1F5 and enters state 2. |
 
 ## Functions
 
@@ -1996,6 +1997,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001901A0` | player_w50_h_burst_spell_init | 0 | inherited from the handover, not reviewed |
 | `001901F0` | player_w30_g_spell_update | 0 | inherited from the handover, not reviewed |
 | `00190238` | WhirlSpell_Charge | 1 | State 0 of spell kind 0x38 (D_0034C1E8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 spins the spell where it struck. |
+| `001902C8` | WhirlSpell_Fly | 1 | State 1 of spell kind 0x38 (D_0034C1E8): runs the move step and spawns its trail; on a func_0017C738 hit plays SE 0x1F5 and enters state 2. |
 | `00190688` | player_w34_b_spell_init | 0 | inherited from the handover, not reviewed |
 | `001906D8` | player_w34_b_spell_update | 0 | inherited from the handover, not reviewed |
 | `00190720` | GroundRushSpell_Charge | 1 | State 0 of spell kind 0x39 (D_0034C1F8): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x1F7 and enters state 1, which runs the ground move step. |
