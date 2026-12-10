@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 123 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 127 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -242,6 +242,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015A4F0` | `func_0015A4F0` - -> `Particle_UpdateGrowRoll` 2 | kind 16 update (D_00330830[16]); grows scale per axis_flags, snaps behind the player on bit 4, rolls rot[2] with the wrap and fades the colour |
 | 2026-12-10 | `00161FC8` | `func_00161FC8` - -> `Particle_InitFlyDrop` 2 | Init callback of a particle kind in the kind init table (D_00330738): sets the launch velocity from speed, pitch and yaw, and a timer of flight + hold + fall; the update (func_00162108) flies, hangs, then drops it to the floor. |
 | 2026-12-10 | `001621A8` | `func_001621A8` - -> `Particle_InitArcBolt` 2 | Init callback paired in the kind tables with effect_fx_arc_update: keeps the spawn pitch for the bolt the update emits and turns rot[0] around. |
+| 2026-12-10 | `00161EA8` | `func_00161EA8` - -> `Particle_FadeColorInOut` 2 | Raises colour by color_step toward 255 while the timer is above fade_start, then sets color_step to colour / fade_start and lowers colour toward 0; called by the toss kind update. |
+| 2026-12-10 | `00162108` | `func_00162108` - -> `Particle_UpdateFlyDrop` 2 | Update callback of the Particle_InitFlyDrop kind (D_00330830): flies while the timer is above duration + fade_start, hangs, then slows the velocity to a third and falls via Particle_FlyDropFall. |
+| 2026-12-10 | `001634A0` | `func_001634A0` - -> `Particle_FlyDropMove` 2 | Moves the particle by minus its velocity; the fly phase of Particle_UpdateFlyDrop. |
+| 2026-12-10 | `001634D8` | `func_001634D8` - -> `Particle_FlyDropFall` 2 | Moves by the velocity, adds gravity to vel[1], damps the spin, bounces at floor_y (halves vel x/z, -1/4 vel y) and fades the colour to 0; the fall phase of Particle_UpdateFlyDrop. |
 
 ## Functions
 
@@ -1447,7 +1451,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00161968` | Particle_UpdateToss | 2 | Update callback of kind 55: moves by the velocity, adds gravity (thousandths of 0.294) to it, shrinks the scale to zero, fades the colour in until fade_start and out after |
 | `00161BC0` | Particle_InitOrientedToss | 2 | Init callback of particle kind 56: launch velocity as Particle_InitToss, then a quarter turn on rot[0] unless flags bit 8 and rot[0] negated; the kind 56 update falls like Particle_UpdateToss and turns the particle along its velocity (effect_fx_orient_from_vel) |
 | `00161E00` | effect_fx_orient_from_vel | 0 | inherited from the handover, not reviewed |
+| `00161EA8` | Particle_FadeColorInOut | 2 | Raises colour by color_step toward 255 while the timer is above fade_start, then sets color_step to colour / fade_start and lowers colour toward 0; called by the toss kind update. |
 | `00161FC8` | Particle_InitFlyDrop | 2 | Init callback of a particle kind in the kind init table (D_00330738): sets the launch velocity from speed, pitch and yaw, and a timer of flight + hold + fall; the update (func_00162108) flies, hangs, then drops it to the floor. |
+| `00162108` | Particle_UpdateFlyDrop | 2 | Update callback of the Particle_InitFlyDrop kind (D_00330830): flies while the timer is above duration + fade_start, hangs, then slows the velocity to a third and falls via Particle_FlyDropFall. |
 | `001621A8` | Particle_InitArcBolt | 2 | Init callback paired in the kind tables with effect_fx_arc_update: keeps the spawn pitch for the bolt the update emits and turns rot[0] around. |
 | `001621E0` | effect_fx_arc_update | 0 | inherited from the handover, not reviewed |
 | `00162698` | effect_fx_float_ember_init | 0 | inherited from the handover, not reviewed |
@@ -1459,6 +1465,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00162CB8` | item_w44_c_copy_block64 | 0 | inherited from the handover, not reviewed |
 | `00162D40` | item_w44_c_find_active_part | 0 | inherited from the handover, not reviewed |
 | `00163300` | item_w44_c_aim_effect_xz | 0 | inherited from the handover, not reviewed |
+| `001634A0` | Particle_FlyDropMove | 2 | Moves the particle by minus its velocity; the fly phase of Particle_UpdateFlyDrop. |
+| `001634D8` | Particle_FlyDropFall | 2 | Moves by the velocity, adds gravity to vel[1], damps the spin, bounces at floor_y (halves vel x/z, -1/4 vel y) and fades the colour to 0; the fall phase of Particle_UpdateFlyDrop. |
 | `001635E0` | item_w29_c_load_stage_data | 0 | inherited from the handover, not reviewed |
 | `001635F8` | item_w29_c_init_stage_model | 0 | inherited from the handover, not reviewed |
 | `001636A0` | item_w29_c_load_se_voice_bank | 0 | inherited from the handover, not reviewed |

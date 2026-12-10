@@ -4,7 +4,56 @@
 #include "game/effect.h"
 #include "game/math.h"
 
-INCLUDE_ASM(func_00161EA8);
+void Particle_FadeColorInOut(Particle *particle) {
+    f32 red;
+    f32 green;
+    f32 blue;
+    f32 inv;
+
+    if (particle->timer > (u32)particle->fade_start) {
+        particle->color[0] =
+                (particle->color[0] + PARTICLE_WORK(particle, ParticleWorkFade)->color_step[0] <
+                        255.0f)
+                        ? particle->color[0] +
+                                  PARTICLE_WORK(particle, ParticleWorkFade)->color_step[0]
+                        : 255.0f;
+        particle->color[1] =
+                (particle->color[1] + PARTICLE_WORK(particle, ParticleWorkFade)->color_step[1] <
+                        255.0f)
+                        ? particle->color[1] +
+                                  PARTICLE_WORK(particle, ParticleWorkFade)->color_step[1]
+                        : 255.0f;
+        particle->color[2] =
+                (particle->color[2] + PARTICLE_WORK(particle, ParticleWorkFade)->color_step[2] <
+                        255.0f)
+                        ? particle->color[2] +
+                                  PARTICLE_WORK(particle, ParticleWorkFade)->color_step[2]
+                        : 255.0f;
+    } else {
+        red = particle->color[0];
+        green = particle->color[1];
+        blue = particle->color[2];
+        if (particle->timer == (u32)particle->fade_start) {
+            inv = 1.0f / (f32)particle->fade_start;
+            PARTICLE_WORK(particle, ParticleWorkFade)->color_step[0] = red * inv;
+            PARTICLE_WORK(particle, ParticleWorkFade)->color_step[1] = green * inv;
+            PARTICLE_WORK(particle, ParticleWorkFade)->color_step[2] = blue * inv;
+        }
+
+        particle->color[0] =
+                (red - PARTICLE_WORK(particle, ParticleWorkFade)->color_step[0] > 0.0f)
+                        ? red - PARTICLE_WORK(particle, ParticleWorkFade)->color_step[0]
+                        : 0.0f;
+        particle->color[1] =
+                (green - PARTICLE_WORK(particle, ParticleWorkFade)->color_step[1] > 0.0f)
+                        ? green - PARTICLE_WORK(particle, ParticleWorkFade)->color_step[1]
+                        : 0.0f;
+        particle->color[2] =
+                (blue - PARTICLE_WORK(particle, ParticleWorkFade)->color_step[2] > 0.0f)
+                        ? blue - PARTICLE_WORK(particle, ParticleWorkFade)->color_step[2]
+                        : 0.0f;
+    }
+}
 
 void Particle_InitFlyDrop(Particle *particle) {
     s32 pitch_idx;
@@ -38,7 +87,7 @@ void Particle_InitFlyDrop(Particle *particle) {
     particle->sub_state = 0;
 }
 
-INCLUDE_ASM(func_00162108);
+INCLUDE_ASM(Particle_UpdateFlyDrop);
 
 void Particle_InitArcBolt(Particle *particle) {
     PARTICLE_WORK(particle, ParticleWorkArcBolt)->base_pitch = particle->rot[0];
