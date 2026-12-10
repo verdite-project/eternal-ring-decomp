@@ -422,6 +422,17 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkArch;
 
+/* Kinds that grow on x and z by grow per frame while scale[1] grows by rise, which falls by
+   rise_decay per frame (from rise_start to -rise_start over the duration). */
+typedef struct {
+    u8 pad_00[0x70];
+    f32 rise_start;
+    f32 grow;
+    f32 rise;
+    f32 rise_decay;
+    u8 pad_80[0x10];
+} ParticleWorkGrowRise;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */

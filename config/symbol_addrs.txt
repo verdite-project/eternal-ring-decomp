@@ -1837,6 +1837,7 @@ Particle_InitDrop = 0x0015C020; // type:func
 enemy_act_a_init_fall_fade = 0x0015C510; // type:func
 enemy_act_a_update_fall_fade = 0x0015C5E0; // type:func
 enemy_act_a_init_scale_pulse = 0x0015C6C0; // type:func
+Particle_UpdateGrowRise = 0x0015C700; // type:func
 enemy_act_a_init_bounce_fade = 0x0015C740; // type:func
 Particle_UpdateBounceFade = 0x0015C818; // type:func
 Particle_InitBounce = 0x0015CB00; // type:func

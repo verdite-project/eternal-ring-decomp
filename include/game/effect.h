@@ -177,6 +177,7 @@ void Particle_InitScatter(Particle *particle);
 void Particle_UpdateBounceFade(Particle *particle);
 void Particle_InitBounce(Particle *particle);
 void Particle_UpdateBounce(Particle *particle);
+void Particle_UpdateGrowRise(Particle *particle);
 void enemy_act_a_orient_from_vel(Particle *particle);
 void Particle_StepColorFade(Particle *particle);
 void Particle_InitArc(Particle *particle);
