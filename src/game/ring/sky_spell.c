@@ -97,4 +97,53 @@ void SkySpell_Strike(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_00195318);
+void SkySpell_Dissipate(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 fraction;
+    f32 drop;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = D_00355E00;
+    color = effect_color_128_vec4;
+    fraction = (f32)spell->timer / 92.0f;
+    drop = (1.0f - fraction) * 600.0f;
+    /* retail called this void wrapper as an int function, with no prototype in scope */
+    CALL_UNPROTOTYPED(s32, menu_spell_clear_extra, (Spell *))(spell);
+    if (!(spell->timer & 3)) {
+        Vector_Copy(pos, spell->pos);
+        effect_particle_params.life = 12;
+        pos[1] -= drop;
+        effect_particle_params.fade = 6;
+        effect_particle_params.ctrl = 0;
+        effect_particle_extra.unk_04 = effect_particle_extra.unk_08 = effect_particle_extra.unk_0C =
+                0.0f;
+        menu_spell_get_palette_color(color.vec, 2, 0.5f);
+        menu_spell_get_palette_color(effect_particle_extra.color, 2, 1.0f);
+        scale.vec[1] = 12.0f;
+        rot[0] = PI / 2;
+        scale.vec[0] = 0.0f;
+        Particle_Spawn(0x2A, 0x12, pos, rot, &scale, &color);
+        menu_spell_get_palette_color(color.vec, 4, 0.5f);
+        menu_spell_get_palette_color(effect_particle_extra.color, 4, 1.0f);
+        scale.vec[1] = 8.0f;
+        scale.vec[0] = 0.0f;
+        rot[0] = 0.0f;
+        Particle_Spawn(0x29, 0x12, pos, rot, &scale, &color);
+    }
+
+    effect_particle_params.life = 1;
+    effect_particle_params.fade = 0;
+    effect_particle_params.ctrl = 0;
+    menu_spell_get_palette_color(color.vec, 4, 1.25f);
+    Vector_Scale(color.vec, color.vec, fraction);
+    scale.vec[2] = 2.75f;
+    scale.vec[1] = 2.75f;
+    scale.vec[0] = 2.75f;
+    Particle_Spawn(0x75, 0xA, spell->pos, spell->rot, &scale, &color);
+}

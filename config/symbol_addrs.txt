@@ -2275,6 +2275,7 @@ map_spell_sky_update = 0x00194DF8; // type:func
 player_w37_i_sky_charge = 0x00194E40; // type:func
 SkySpell_Fall = 0x00194F58; // type:func
 SkySpell_Strike = 0x00195138; // type:func
+SkySpell_Dissipate = 0x00195318; // type:func
 map_spell_sky_fade = 0x001955D0; // type:func
 player_w49_h_spell_c_init = 0x001956A0; // type:func
 map_spell_pillar_update = 0x00195760; // type:func

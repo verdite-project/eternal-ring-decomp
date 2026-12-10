@@ -160,6 +160,7 @@ void TargetBoltSpell_Fly(Spell *spell);
 void SkySpell_Init(Spell *spell);
 void SkySpell_Fall(Spell *spell);
 void SkySpell_Strike(Spell *spell);
+void SkySpell_Dissipate(Spell *spell);
 void PillarSpell_Rise(Spell *spell);
 void PillarSpell_Strike(Spell *spell);
 void DropSpell_Lift(Spell *spell);
