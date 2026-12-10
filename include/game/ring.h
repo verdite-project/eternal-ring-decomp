@@ -52,6 +52,16 @@ typedef struct {
     u8 desc_buf[0x8000];
 } RingMenuBuffer;
 
+/* The ring menu explain window: its state (0 closed, 1 opening or open, 2 closing) and its
+   open timer (0-8). The game also tests both halves at once through the word. */
+typedef union {
+    struct {
+        s16 state;
+        s16 timer;
+    } half;
+    s32 both;
+} RingMenuExplain;
+
 /* The ring menu state (ring_menu_work). */
 typedef struct {
     s32 state;
@@ -65,7 +75,9 @@ typedef struct {
     u8 pad_018[0x78];
     s16 equip_slots[64];
     s16 pending_slot;
-    u8 pad_112[0x26];
+    s16 explain_fade; /* the explain prompt fades in while a slot is pending */
+    RingMenuExplain explain;
+    u8 pad_118[0x20];
 } RingMenuWork;
 
 /* A ring's definition (spell_entry_table holds one 0x100-byte record per ring id, loaded from the

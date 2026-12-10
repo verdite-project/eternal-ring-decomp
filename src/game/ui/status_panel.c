@@ -345,7 +345,85 @@ void effect_emit_a_close_menu(s32 menu_id) {
 }
 
 INCLUDE_ASM(func_0016B6F0);
-INCLUDE_ASM(func_0016BC38);
+
+void func_0016BC38(void) {
+    s32 pos[2][4];
+    s32 rgba[4];
+    f32 tex_uv[4];
+    const char *text;
+
+    if (ring_menu_work.pending_slot != -1) {
+        ring_menu_work.explain_fade = (ring_menu_work.explain_fade < 16) ? ring_menu_work.explain_fade + 1 : 16;
+    }
+
+    if (ring_menu_work.pending_slot == -1) {
+        ring_menu_work.explain_fade = (ring_menu_work.explain_fade > 0) ? ring_menu_work.explain_fade - 1 : 0;
+    }
+
+    if (ring_menu_work.explain_fade != 0) {
+        pos[0][3] = 0;
+        pos[0][2] = 0;
+        pos[1][3] = 0;
+        pos[1][2] = 0;
+        func_00110748(0, 1, 0, 1, 0, 1);
+        rgba[3] = ring_menu_work.explain_fade * 8;
+        rgba[2] = 0x60;
+        rgba[1] = 0x60;
+        rgba[0] = 0x60;
+        func_00166410(23, 0, 0);
+        tex_uv[0] = 0.001f;
+        tex_uv[1] = 0.001f;
+        tex_uv[2] = 0.999f;
+        tex_uv[3] = 0.999f;
+        pos[0][0] = (448 + GS_SCREEN_ORIGIN_X) * 16;
+        pos[0][1] = (204 + GS_SCREEN_ORIGIN_Y) * 16;
+        pos[1][0] = (512 + GS_SCREEN_ORIGIN_X) * 16;
+        pos[1][1] = (212 + GS_SCREEN_ORIGIN_Y) * 16;
+        func_00178700(rgba, pos, 0x400788051930A640ULL, tex_uv, 0x302B4000, 1);
+        GS_WAIT_TRANSFER_IDLE();
+    }
+
+    if (ring_menu_work.pending_slot != -1 && ring_menu_work.explain.half.state == 0) {
+        if ((pad_buttons_held & 0x1000) && (pad_buttons_pressed & 0x1000)) {
+            ring_menu_work.explain.half.timer = 0;
+            ring_menu_work.explain.half.state = 1;
+        }
+    }
+
+    if (ring_menu_work.explain.half.state != 0) {
+        UiPanel_DrawBackground(0, 0, 640, 224, ring_menu_work.explain.half.timer * 6);
+        func_00167B20(80, 40, 416, 112, ring_menu_work.explain.half.timer * 16 + 1000);
+        if (ring_menu_work.explain.half.timer == 8) {
+            func_00177858(96, 46, "_485\301\340\272\356\300\342\314\300");
+            func_00177858(96, 64, "_774\241\312\245\271\245\306\241\274\245\277\245\271\241\313");
+            text = "\300\342\314\300\244\267\244\336\244\271\300\342\314\300\244\267\244\336\244\271\300\342\314\300\244\267\244\336\244\271\244\263\244\263\244\307";
+            func_00177858(96, 88, text);
+            func_00177858(96, 100, text);
+            func_00177858(96, 112, text);
+            func_00177858(96, 124, text);
+            func_00177858(96, 136, text);
+        }
+
+        /* state 1 with the timer at 8: fully open */
+        if (ring_menu_work.explain.both == 0x80001 && (pad_buttons_held & 0x1000)
+            && (pad_buttons_pressed & 0x1000)) {
+            ring_menu_work.explain.half.state = 2;
+        }
+
+        if (ring_menu_work.explain.half.state == 1) {
+            ring_menu_work.explain.half.timer = (ring_menu_work.explain.half.timer < 8) ? ring_menu_work.explain.half.timer + 1 : 8;
+        }
+
+        if (ring_menu_work.explain.half.state == 2) {
+            ring_menu_work.explain.half.timer = (ring_menu_work.explain.half.timer > 0) ? ring_menu_work.explain.half.timer - 1 : 0;
+        }
+
+        /* state 2 with the timer back at 0: closed */
+        if (ring_menu_work.explain.both == 2) {
+            ring_menu_work.explain.half.state = 0;
+        }
+    }
+}
 
 void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y) {
     s32 coords[2][4];
