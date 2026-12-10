@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 166 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 81 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 168 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1818 |
 
@@ -289,6 +289,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00165580` | `func_00165580` - -> `RingMenu_Update` 2 | Calls the ring_menu_state_handlers entry for ring_menu_work.state each frame, draws the menu prompts and counts frames while the result is not negative, returns ring_menu_work.result |
 | 2026-12-10 | `0016B5E8` | `func_0016B5E8` - -> `ListMenu_Open` 2 | Sets the list menu state to 1 with the given selection, resets every entry to the start position and sends the cursor to the selected entry; effect_emit_a_close_menu beside it sets the state back to 0 |
 | 2026-12-10 | `001680F0` | `func_001680F0` - -> `MenuCursor_Draw` 2 | Steps item_cursor_interp into menu_cursor_x/y while it runs, draws the eight-by-eight frame animation of UI image 7 at the cursor and records the drawn position |
+| 2026-12-10 | `00157718` | `func_00157718` - -> `WindZone_Init` 2 | Sets wind_zone_think as the update callback and queues wind_zone_setup as the first step of a wind zone controller. |
+| 2026-12-10 | `001578D8` | `func_001578D8` - -> `WindZone_CalcPush` 3 | Scales the zone facing by strength times the linear falloff over depth and half width of the camera position in the zone; 0 when the camera is outside. |
+| 2026-12-10 | `001577C0` | `func_001577C0` - -> `WindZone_PushCamera` 2 | Step of a wind zone: adds the push from WindZone_CalcPush to game_camera.pos x/z, damps the drift; the debug button queues wind_zone_setup again. |
 
 ## Functions
 
@@ -1373,7 +1376,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001576C8` | enemy_wyvern_nop | 0 | inherited from the handover, not reviewed |
 | `001576D8` | enemy_wyvern_check_dead | 0 | inherited from the handover, not reviewed |
 | `00157708` | enemy_wyvern_set_action | 0 | inherited from the handover, not reviewed |
+| `00157718` | WindZone_Init | 2 | Sets wind_zone_think as the update callback and queues wind_zone_setup as the first step of a wind zone controller. |
 | `00157760` | wind_zone_setup | 0 | inherited from the handover, not reviewed |
+| `001577C0` | WindZone_PushCamera | 2 | Step of a wind zone: adds the push from WindZone_CalcPush to game_camera.pos x/z, damps the drift; the debug button queues wind_zone_setup again. |
+| `001578D8` | WindZone_CalcPush | 3 | Scales the zone facing by strength times the linear falloff over depth and half width of the camera position in the zone; 0 when the camera is outside. |
 | `00157A50` | wind_zone_think | 0 | inherited from the handover, not reviewed |
 | `00157AF0` | enemy_debug_menu_init | 0 | inherited from the handover, not reviewed |
 | `00157B08` | enemy_w46_d_debug_menu_run | 0 | inherited from the handover, not reviewed |

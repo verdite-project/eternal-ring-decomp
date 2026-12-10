@@ -435,6 +435,22 @@ typedef struct ActorWorkDebugPlace {
     u8 pad_40[0x18];
 } ActorWorkDebugPlace;
 
+/* The wind zone (wind_zone_*): the push strength at its source, the half width of the zone
+   and its depth along the zone's facing (the push falls off linearly across both), and the
+   drift it has given the camera, slowed every frame. */
+typedef struct ActorWorkWind {
+    u8 pad_00[0x2C];
+    s32 unk_2C;
+    u8 pad_30[0x8];
+    f32 strength;
+    f32 half_width;
+    f32 unk_40;
+    f32 depth;
+    f32 drift_x;
+    f32 drift_z;
+    u8 pad_50[0x8];
+} ActorWorkWind;
+
 typedef struct ActorAuxSfx {
     u8 pad_00[0x150];
     u8 sfx_params[11][2];

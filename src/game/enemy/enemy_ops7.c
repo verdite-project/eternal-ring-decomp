@@ -14,7 +14,7 @@ void wind_zone_think(ActorCtrl *wind, ModelInstance *actor) {
     }
 
     if ((pad_debug_buttons_held & pad_debug_buttons_pressed) & 0x1000) {
-        entity_w31_d_queue_step_handler(wind, func_001577C0);
+        entity_w31_d_queue_step_handler(wind, WindZone_PushCamera);
     }
 }
 
