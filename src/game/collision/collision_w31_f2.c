@@ -5,8 +5,7 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/effect.h"
-
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
+#include "game/entity.h"
 
 void collision_w31_f_init_ctrl(ActorCtrl *ctrl) {
     f32 clip_dist;

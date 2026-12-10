@@ -6,21 +6,19 @@
 #include "actor.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void map_w39_g_init_behav(ActorCtrl *ctrl, void *on_damage) {
     ctrl->on_damage = on_damage;
     ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
     ctrl->on_hit_a = enemy_behav_recover_push;
     ctrl->on_hit_b = enemy_behav_recover_push;
     ctrl->on_update = enemy_behav_step_sub;
-    entity_w31_d_queue_step_handler(ctrl, map_w39_g_idle_step);
+    entity_w31_d_queue_step_handler(ctrl, ACTOR_VALUE_STEP(map_w39_g_idle_step));
 }
 
 s32 map_w39_g_idle_step(ActorCtrl *ctrl, MapW39GActor *actor) {
     if (ctrl->entity_id == 0x1F) {
-        if (entity_w41_b_set_band_step_handler(
-                    ctrl, NULL, Ambusher_OrbitTarget, Ambusher_OrbitTarget, Ambusher_OrbitTarget, Ambusher_OrbitTarget) == 0) {
+        if (entity_w41_b_set_band_step_handler(ctrl, NULL, Ambusher_OrbitTarget,
+                    Ambusher_OrbitTarget, Ambusher_OrbitTarget, Ambusher_OrbitTarget) == 0) {
             if (entity_w47_d_project_check_bounds(actor->pos, 0x50, 0x96) != 0) {
                 return entity_w31_d_queue_step_handler(ctrl, enemy_leap_slam);
             } else {

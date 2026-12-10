@@ -8,7 +8,6 @@
 
 extern ScriptBehavEffect *func_0012C360(
         ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void script_behav_guard_turn_wait(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {

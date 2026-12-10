@@ -6,11 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void entity_aim_bone_euler(
-        ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_w46_a_beholder_hover_step(ActorCtrl *ctrl, ModelInstance *actor) {
     // match: preserves retail 0x20-byte stack frame slot at 0x0($sp) and jal epilogue
     f32 unused_vecs[2][4];

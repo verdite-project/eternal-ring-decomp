@@ -211,4 +211,5 @@ void enemy_w39_a_step_scatter(Particle *particle);
 void Particle_ScatterBurst(Particle *particle);
 void Particle_ScatterFall(Particle *particle);
 s32 Particle_SteerArcBolt(Particle *particle, f32 *target_pos, f32 *rot);
+s32 effect_orb_check_child_hit(ActorCtrl *ctrl, Spell *hit);
 #endif

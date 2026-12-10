@@ -9,7 +9,6 @@
 #include "game/effect.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 func_0012C208(void *slot, s32 mode);
 
 void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {

@@ -9,9 +9,6 @@
 #include "game/math.h"
 #include "game/model.h"
 
-extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void model_combat_pause(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 2);
     entity_act_c_step_ctrl_masked(ctrl, 1);
@@ -75,7 +72,7 @@ void model_combat_on_hit(ActorCtrl *ctrl, ModelInstance *target) {
     }
 }
 
-void model_combat_evade_check(ActorCtrl *ctrl, ModelHitPayload *hit) {
+void model_combat_evade_check(ActorCtrl *ctrl, Spell *hit) {
     f32 local_pos[4];
     void *handler;
     f64 abs_x;
@@ -88,7 +85,7 @@ void model_combat_evade_check(ActorCtrl *ctrl, ModelHitPayload *hit) {
         return;
     }
 
-    func_0012CB70(local_pos, ctrl->actor, hit->hit_pos);
+    func_0012CB70(local_pos, ctrl->actor, hit->pos);
     Vector_Scale(local_pos, local_pos, 1.0f / ctrl->actor->scale[0]);
     abs_x = local_pos[0];
     if (abs_x < 0.0) {

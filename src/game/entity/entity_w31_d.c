@@ -6,8 +6,6 @@
 #include "game/math.h"
 #include "game/entity.h"
 
-// match: caller reads return value in $f0; entity_util4.c defines return type as void
-extern f32 entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate);
 extern f64 fabs(f64 value);
 
 f32 entity_w31_d_move_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed) {

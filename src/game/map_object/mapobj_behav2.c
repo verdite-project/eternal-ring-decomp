@@ -5,8 +5,7 @@
 #include "game/map.h"
 #include "game/map_object.h"
 #include "game/math.h"
-
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+#include "game/entity.h"
 
 s32 mapobj_flyer_check_aggro(ActorCtrl *ctrl) {
     if (mapobj_flyer_is_idle_state(ctrl) != 0) {

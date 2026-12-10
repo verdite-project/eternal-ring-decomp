@@ -6,11 +6,6 @@
 #include "game/enemy.h"
 #include "game/map.h"
 
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern void *entity_w31_d_pick_step_handler(
-        ActorCtrl *ctrl, s32 chance, void *handler_a, void *handler_b);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_w43_f_ambush_wait(ActorCtrl *ctrl) {
     if ((ctrl->step_state == 0) &&
             (entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x3C, 1, 0.1f) != 0)) {

@@ -6,8 +6,6 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void entity_caster_on_hit(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 0;

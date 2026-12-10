@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_w46_a_beholder_init(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = 0.0f;
     ACTOR_WORK(ctrl, ActorWorkAim)->move_speed = 0.0f;

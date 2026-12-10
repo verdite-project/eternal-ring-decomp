@@ -7,7 +7,6 @@
 #include "game/collision.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_0012EBB0(f32 *out, f32 *mat);
 
 void collision_w46_c_flyer_turn_back(ActorCtrl *ctrl, ModelInstance *actor) {

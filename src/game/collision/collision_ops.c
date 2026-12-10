@@ -7,17 +7,12 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_motion_op_b6b0(void *ctrl, s32 anim_id, s32 blend, f32 speed);
-extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_pick_step_handler(
-        void *ctrl, s32 weight, void *handler_a, void *handler_b);
-
 void sentry_scout_idle(ActorCtrl *ctrl) {
     entity_motion_op_b6b0(ctrl, 8, 1, 0.05f);
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
-    if ((entity_w41_b_set_band_step_handler(ctrl, SentryScout_StrafeFire, SentryScout_StrafeFire, NULL,
-                 ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend, map_w31_j_sentry_action) == 0) &&
+    if ((entity_w41_b_set_band_step_handler(ctrl, SentryScout_StrafeFire, SentryScout_StrafeFire,
+                 NULL, ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend,
+                 map_w31_j_sentry_action) == 0) &&
             (sentry_scout_cooldown_ready(ctrl) != 0)) {
         entity_w31_d_pick_step_handler(
                 ctrl, (s32)D_0035BC2C, sentry_scout_attack_a, sentry_scout_attack_b);

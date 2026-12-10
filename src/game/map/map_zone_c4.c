@@ -9,11 +9,8 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 
-// match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
-extern void entity_set_step_state(ActorCtrl *ctrl, void *handler, s32 wait_limit);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out_euler, sceVu0FMATRIX mat);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void map_zone_c_guardian_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 target_band;

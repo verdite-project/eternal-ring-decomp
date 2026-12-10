@@ -3,6 +3,7 @@
 #include "entity/entity_w31_d.h"
 #include "game/collision.h"
 #include "game/enemy.h"
+#include "game/entity.h"
 
 void Colossus_Init(ActorCtrl *ctrl) {
     ctrl->on_update = colossus_update;

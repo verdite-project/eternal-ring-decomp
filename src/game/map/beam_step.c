@@ -3,6 +3,7 @@
 #include "entity/entity_act_c.h"
 #include "game/effect.h"
 #include "game/map.h"
+#include "game/entity.h"
 
 void func_00150350(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0 && ctrl->step_timer >= 0x79) {

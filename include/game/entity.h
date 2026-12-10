@@ -5,6 +5,17 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
+/* Pitch and yaw limits of a bone aim, in radians (entity_calc_aim_euler,
+   entity_w31_d_build_aim_basis). */
+typedef struct AimLimits {
+    f32 pitch_min;
+    f32 pitch_max;
+    f32 yaw_min;
+    f32 yaw_max;
+} AimLimits;
+
+extern sceVu0FVECTOR D_0032F530;
+
 void entity_act_a_set_boss_flag(void);
 void entity_act_a_scroll_tex_and_shift_vram(void);
 void entity_act_a_shift_vram_large(void);
@@ -258,5 +269,44 @@ s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 s32 Actor_PlayHitReaction(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, ActorStepFn handler);
 ActorStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl);
-ActorStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1, ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
+ActorStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
+s32 entity_act_c_seek_anim(
+        ModelInstance *actor, s32 channel, s32 anim_id, u32 target_time, s32 loop);
+s32 entity_act_c_try_play_anim(
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, f32 blend_speed, s32 loop);
+s32 entity_act_c_blend_channels(ActorCtrl *ctrl, u32 channel_mask, s32 anim_id, s32 timer,
+        s16 blend, s32 loop, f32 blend_speed);
+s32 entity_act_c_step_blend_and_play(
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
+s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
+s32 entity_act_c_blend_pose(ModelInstance *actor, s32 channel, s32 anim_id, f32 blend_speed);
+void func_00133458(ActorCtrl *ctrl, ModelInstance *actor);
+Spell *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
+Spell *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, s32 bone_idx);
+void entity_actor_world_to_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);
+f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
+s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
+s32 entity_motion_op_b6b0(ActorCtrl *slot, s32 anim_id, s32 blend, f32 blend_speed);
+s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, ActorTargetRange *range);
+f32 entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate);
+void entity_aim_bone_euler(
+        ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *rates);
+void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
+        f32 *target_pos, f32 *limits_deg, f32 rate);
+void entity_calc_aim_euler(
+        f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos, AimLimits *limits);
+void entity_set_step_state(ActorCtrl *ctrl, ActorStepFn handler, s32 wait_limit);
+s32 entity_set_step_handler(
+        ActorCtrl *ctrl, void (*handler)(ActorCtrl *ctrl, ModelInstance *actor), s32 call_now);
+void entity_w31_d_build_aim_basis(sceVu0FMATRIX out_basis, void *parent_bone, f32 *local_offset,
+        f32 *target_pos, AimLimits *limits);
+s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, ActorStepFn handler);
+ActorStepFn entity_w31_d_pick_step_handler(
+        ActorCtrl *ctrl, s32 chance, ActorStepFn handler_a, ActorStepFn handler_b);
+ActorStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
+ActorStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
+        ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
+void entity_w42_h_select_band_action(ActorCtrl *ctrl);
 #endif

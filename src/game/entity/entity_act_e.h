@@ -40,6 +40,5 @@ extern f32 D_0035C494;
 extern f32 D_0035C498;
 
 extern void debug_tune_f32_default(EntityActETuneField *entries, s32 count);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, EntityActEHitInfo *hit);
 #endif

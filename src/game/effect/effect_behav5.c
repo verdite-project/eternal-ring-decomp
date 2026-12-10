@@ -7,9 +7,6 @@
 #include "game/enemy.h"
 #include "game/map.h"
 
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void effect_orb_idle_wait(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         ctrl->wait_timer = entity_rand_range(0x78, 0x12C);

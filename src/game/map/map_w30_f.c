@@ -7,14 +7,10 @@
 #include "game/math.h"
 #include "game/enemy.h"
 
-extern s32 entity_act_c_blend_channels(
-        ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern void guardian_entity_step(ActorCtrl *ctrl);
-extern s32 map_zone_b_dispatch_enter_a(ActorCtrl *ctrl);
+extern ActorStepFn map_zone_b_dispatch_enter_a(ActorCtrl *ctrl);
 // match: map_zone_b.h omits unused 2nd actor parameter
 extern s32 map_zone_b_play_idle_motion(ActorCtrl *ctrl, ModelInstance *actor);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void map_w30_f_idle_nop(void) {}
 

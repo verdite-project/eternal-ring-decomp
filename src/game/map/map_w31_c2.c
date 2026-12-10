@@ -6,9 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *entity_w31_d_pick_step_handler(
-        void *ctrl, s32 weight, void *handler_a, void *handler_b);
-
 void map_w31_c_state_ambush(ActorCtrl *ctrl) {
     switch (ctrl->step_state) {
     case 0:

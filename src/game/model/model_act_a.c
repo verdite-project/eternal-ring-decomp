@@ -5,9 +5,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-extern s32 entity_motion_op_b6b0(ActorCtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void model_act_a_init_handlers(ActorCtrl *ctrl) {
     ctrl->on_hit_a = model_act_a_on_damage;
     ctrl->on_hit_b = model_act_a_on_damage;

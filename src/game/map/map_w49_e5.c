@@ -6,9 +6,6 @@
 #include "game/map.h"
 #include "game/map_object.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, void *action_fn);
 
 void map_w49_e_winged_hover(ActorCtrl *ctrl, ModelInstance *actor) {

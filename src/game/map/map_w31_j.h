@@ -6,18 +6,6 @@
 #include "particle.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x10]; /* 0x00 */
-    f32 pos[4]; /* 0x10 */
-} MapW31JOrbSub;
-
-typedef struct MapW31JOrbEffect {
-    u8 pad_00[0x10]; /* 0x00 */
-    s32 stop_flag; /* 0x10 */
-    u8 pad_14[0x04]; /* 0x14 */
-    MapW31JOrbSub *sub; /* 0x18 */
-} MapW31JOrbEffect;
-
 typedef void (*MapW31JSentryFn)(ActorCtrl *ctrl);
 typedef void (*MapW31JSentryActorFn)(ActorCtrl *ctrl, void *target);
 

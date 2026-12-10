@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void player_motion_idle_blend(ActorCtrl *ctrl) {
     entity_motion_op_b930(ctrl, 0, ctrl->step_timer, 0x1E, 1, 0.1f);
 }

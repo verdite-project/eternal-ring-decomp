@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void colossus_hover_track(ActorCtrl *ctrl) {
     if ((entity_motion_op_b890(ctrl, 0xC, ctrl->step_timer, 0xA, 1, 0.3f) != 0) &&
             (ctrl->step_timer >= 0x3D)) {

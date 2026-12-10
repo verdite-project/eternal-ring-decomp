@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void effect_beam_start_attack(ActorCtrl *ctrl) {
     if (entity_w31_d_get_step_handler(ctrl) == func_00150350) {
         entity_free_voice(ctrl, 0);

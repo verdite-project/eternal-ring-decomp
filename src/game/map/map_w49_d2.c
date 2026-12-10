@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void map_w49_d_stalker_init(ActorCtrl *ctrl) {
     map_stalker_set_phase(ctrl, 0);
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;

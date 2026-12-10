@@ -7,8 +7,6 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 f32 effect_behav_calc_flap_wave(ActorCtrl *ctrl) {
     ModelInstance *actor = ctrl->actor;
     Bone *model = actor->bones;

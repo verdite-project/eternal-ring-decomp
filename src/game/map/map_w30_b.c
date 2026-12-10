@@ -6,7 +6,6 @@
 #include "game/map.h"
 #include "game/map_object.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern void mapobj_set_action(ActorCtrl *ctrl, MapW30BActionFn action_fn);
 
 void map_w30_b_nop(void) {}

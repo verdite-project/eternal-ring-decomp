@@ -45,7 +45,7 @@ s32 entity_act_c_seek_anim(
 }
 
 s32 entity_act_c_try_play_anim(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed) {
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, f32 blend_speed, s32 loop) {
     ModelInstance *actor;
     s32 channel_bit;
 
@@ -114,7 +114,7 @@ s32 entity_act_c_blend_or_play(ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 ti
 }
 
 s32 entity_act_c_step_blend_and_play(ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
-        s16 blend, s32 loop, f32 blend_speed) {
+        s16 blend, f32 blend_speed, s32 loop) {
     ModelInstance *actor;
     s32 channel_bit;
 
@@ -123,7 +123,7 @@ s32 entity_act_c_step_blend_and_play(ActorCtrl *ctrl, s32 channel, s32 anim_id, 
     }
 
     if (timer < blend) {
-        if (entity_act_c_try_play_anim(ctrl, channel, anim_id, loop, blend_speed) != 0) {
+        if (entity_act_c_try_play_anim(ctrl, channel, anim_id, blend_speed, loop) != 0) {
             timer = blend;
         }
     }

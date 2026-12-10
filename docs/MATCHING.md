@@ -260,6 +260,21 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   result moves to `$f2`; with a variable of its own per channel (`sum_r`, `sum_g`, `sum_b`,
   `dif_r`, ...) it matches. Only the last channel, whose clamp tail is shared by both
   branches, keeps a common variable (`value`); 19 of 149 instructions differ otherwise.
+- **Step handlers are `void`; the few that return their last call's value only look that way.**
+  The two callers of `ActorCtrl.step_fn` (`entity_set_step_handler`, passing the controller and
+  its model instance, and `entity_w43_j_run_step_and_check_changed`, passing the controller)
+  never read `$v0` after the `jalr`. A `void` function ends with a jump to its last callee;
+  `map_w39_g_idle_step` and `func_00137428` keep the `jal`, the move of `$v0` and the epilogue,
+  so they are written returning that call's value (`s32` and `ActorStepFn`) and passed through
+  `ACTOR_VALUE_STEP` (`actor.h`). Written `void`, `map_w39_g_idle_step` differs in 41 of 63.
+- **A prototype order every caller agrees with is the real one.** `entity_act_c_try_play_anim`
+  and `entity_act_c_step_blend_and_play` take the `f32` blend speed before the `s32` loop flag:
+  with that order all callers match, while with the old int-first order four units
+  (`entity_w37_e.c`, `entity_w46_b5.c`, `entity_w46_b6.c`, `model_ops2.c`) were two
+  instructions off. Callers that seemed to need the other order were calling with the
+  arguments swapped. Likewise `entity_turn_toward_pos` returns the `f32` of
+  `entity_act_h_ease_angle_toward` (its callers read `$f0`), and `entity_set_step_state` takes an
+  `s32` wait limit (no caller changes).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 

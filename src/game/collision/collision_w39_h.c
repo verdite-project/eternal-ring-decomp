@@ -5,7 +5,6 @@
 #include "game/collision.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, void *actor);
 

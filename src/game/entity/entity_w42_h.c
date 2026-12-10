@@ -4,7 +4,7 @@
 #include "sdk/stdlib.h"
 #include "game/entity.h"
 
-void entity_w42_h_select_band_action(EntityW42HCtrl *ctrl) {
+void entity_w42_h_select_band_action(ActorCtrl *ctrl) {
     s32 roll;
     s32 band;
 

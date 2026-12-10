@@ -7,7 +7,6 @@
 #include "game/map.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller passes 2 args ignored by map_w31_j_stalker_get_chase_fn
 extern void *map_w31_j_stalker_get_chase_fn(ActorCtrl *ctrl, void *target);
 

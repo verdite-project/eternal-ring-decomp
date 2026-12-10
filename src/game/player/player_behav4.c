@@ -6,9 +6,7 @@
 #include "game/collision.h"
 #include "game/player.h"
 
-extern void entity_turn_toward_pos(void *ctrl, f32 *target_pos, f32 turn_rate);
 extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void player_flyer_return_anchor(ActorCtrl *ctrl, ModelInstance *target) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 1;

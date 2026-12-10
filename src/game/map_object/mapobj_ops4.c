@@ -5,8 +5,6 @@
 #include "game/map.h"
 #include "game/map_object.h"
 
-extern s32 entity_act_c_blend_channels(
-        ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 unused, f32 speed);
 extern void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, void *handler);
 
 void mapobj_winged_retreat(ActorCtrl *ctrl) {

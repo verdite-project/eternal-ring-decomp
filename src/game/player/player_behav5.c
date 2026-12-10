@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void player_flyer_on_hit(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
     ctrl->velocity[1] += 0.03f;

@@ -2,8 +2,8 @@
 #include "enemy/enemy_ops.h"
 #include "actor.h"
 #include "game/enemy.h"
+#include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, void *actor);
 
 void enemy_wyvern_nop(void) {

@@ -6,9 +6,6 @@
 #include "game/collision.h"
 #include "game/map.h"
 
-extern void *entity_w31_d_pick_step_handler(
-        void *ctrl, s32 weight, void *handler_a, void *handler_b);
-
 void colossus_patrol_step(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 next_timer;
 

@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void player_combat_pause(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 2);
     entity_act_c_step_ctrl_masked(ctrl, 1);

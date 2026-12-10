@@ -6,8 +6,6 @@
 #include "game/collision.h"
 #include "game/effect.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void sentry_scout_on_death(ActorCtrl *ctrl, void *target) {
     ActorCtrl *master;
 

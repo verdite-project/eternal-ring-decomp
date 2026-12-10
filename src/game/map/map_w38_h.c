@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void map_w43_a_flyer_hover(ActorCtrl *ctrl, ModelInstance *target);
 
 void map_w38_h_flyer_takeoff(ActorCtrl *ctrl, ModelInstance *target) {

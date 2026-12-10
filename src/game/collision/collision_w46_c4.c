@@ -6,8 +6,6 @@
 #include "game/collision.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void collision_w46_c_flyer_chase(ActorCtrl *ctrl, ModelInstance *actor) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 1;
     entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.1f);

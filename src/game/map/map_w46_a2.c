@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_w46_a_flyer_init(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
     ctrl->on_hit_b = ctrl->on_hit_a = enemy_flyer_on_hit;

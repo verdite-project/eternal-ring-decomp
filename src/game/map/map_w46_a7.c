@@ -3,8 +3,7 @@
 #include "map/map_w46_a.h"
 #include "actor.h"
 #include "game/map.h"
-
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+#include "game/entity.h"
 
 void map_w46_a_sentry_init(ActorCtrl *ctrl) {
     ctrl->on_update = map_sentry_cleanup;

@@ -5,8 +5,6 @@
 #include "game/collision.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void collision_w37_a_fall_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel_y;
 

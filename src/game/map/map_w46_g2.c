@@ -5,7 +5,6 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void guardian_entity_step(void *ctrl);
 extern void map_w35_j_check_target_in_sight(void *ctrl, void *hit);
 

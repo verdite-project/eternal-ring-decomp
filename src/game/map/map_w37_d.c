@@ -8,10 +8,6 @@
 #include "game/map.h"
 
 extern f64 fabs(f64 value);
-extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_pick_step_handler(
-        void *ctrl, s32 weight, void *handler_a, void *handler_b);
 extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 
 void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor) {

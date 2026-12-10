@@ -7,13 +7,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void entity_aim_bone_clamped_deg(
-        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-// match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
-extern s32 entity_w41_b_change_band_step_handler(
-        ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-
 void map_zone_b_aim_head_bones(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
     entity_aim_bone_clamped_deg(actor, 9, 2, ctrl->target_pos, D_0032FF20, D_0035BC94);
@@ -22,7 +15,7 @@ void map_zone_b_aim_head_bones(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
 }
 
-s32 map_zone_b_dispatch_enter_a(ActorCtrl *ctrl) {
+ActorStepFn map_zone_b_dispatch_enter_a(ActorCtrl *ctrl) {
     return entity_w41_b_change_band_step_handler(ctrl, guardian_entity_enter_a,
             map_w30_f_patrol_step, map_w30_f_patrol_step, map_w30_f_patrol_step,
             map_w30_f_patrol_step);

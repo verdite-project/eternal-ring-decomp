@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/collision.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-
 void collision_w31_f_init_parts(ActorCtrl *ctrl) {
     entity_set_part_flag(ctrl->actor, 2, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x25, 0x2A, 2);

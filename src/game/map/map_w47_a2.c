@@ -6,8 +6,6 @@
 #include "game/effect.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_w47_a_guardian_init(ActorCtrl *ctrl) {
     map_w35_i_set_eye_visible(ctrl, 0);
     ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;

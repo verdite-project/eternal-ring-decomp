@@ -3,8 +3,7 @@
 #include "actor.h"
 #include "game/math.h"
 #include "game/enemy.h"
-
-extern void entity_actor_world_to_local_delta(f32 *out_vec, ModelInstance *actor, f32 *origin);
+#include "game/entity.h"
 
 void wind_zone_setup(ActorCtrl *wind, ModelInstance *actor) {
     f32 local_vec[4];

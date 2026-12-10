@@ -5,11 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-// match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
-extern s32 entity_w41_b_change_band_step_handler(
-        ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-
 void map_w31_b_idle_step(ActorCtrl *ctrl) {
     if (ACTOR_WORK(ctrl, ActorWorkAction)->aim_enabled == 0) {
         entity_w31_d_turn_toward_target(ctrl, D_0035BE7C);
@@ -81,7 +76,7 @@ void map_w31_b_descend_step(ActorCtrl *ctrl, ModelInstance *actor) {
     ACTOR_WORK(ctrl, ActorWorkAction)->phase_timer = phase_timer;
 }
 
-s32 map_w31_b_select_action(ActorCtrl *ctrl) {
+ActorStepFn map_w31_b_select_action(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAction)->track_target = 1;
 
     return entity_w41_b_change_band_step_handler(ctrl, map_w49_e_winged_hover,

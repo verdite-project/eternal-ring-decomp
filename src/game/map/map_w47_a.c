@@ -7,10 +7,8 @@
 #include "game/math.h"
 #include "game/map.h"
 
-extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
-        f32 *target_pos, MapW47AAimLimits *limits, f32 rate);
 extern void func_0012DF90(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
-        MapW47AAimLimits *limits, f32 rate, f32 pitch_offset);
+        f32 *limits, f32 rate, f32 pitch_offset);
 
 void map_w47_a_guardian_aim_update(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 aim_pos[4];
@@ -25,11 +23,11 @@ void map_w47_a_guardian_aim_update(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_a_update_actor_matrices(actor);
         for (i = 0; i < 5; i++, bone_idx++, parent_idx++) {
             entity_aim_bone_clamped_deg(
-                    actor, bone_idx, parent_idx, aim_pos, &D_00330190[i], D_003301F0[i]);
+                    actor, bone_idx, parent_idx, aim_pos, D_00330190[i], D_003301F0[i]);
             entity_w31_a_build_bone_matrix(&actor->bones[bone_idx], actor->bones[parent_idx].mat);
         }
 
-        func_0012DF90(actor, bone_idx, parent_idx, aim_pos, &D_00330190[i], D_003301F0[i],
+        func_0012DF90(actor, bone_idx, parent_idx, aim_pos, D_00330190[i], D_003301F0[i],
                 -D_0035BF28 * ACTOR_WORK(ctrl, ActorWorkAim)->move_speed);
     } else {
         entity_act_c_step_ctrl_masked(ctrl, 2);

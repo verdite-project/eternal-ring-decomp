@@ -5,8 +5,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_w30_c_nop_init(void) {}
 
 void map_w30_c_cleanup_voice(ActorCtrl *ctrl) {

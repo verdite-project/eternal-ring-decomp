@@ -5,8 +5,7 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 #include "game/script.h"
-
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+#include "game/entity.h"
 
 void script_behav_hit_return_a(ActorCtrl *ctrl) {
     if (effect_push_step_primary(ctrl, 3) != 0) {

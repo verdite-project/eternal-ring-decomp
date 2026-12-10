@@ -6,8 +6,6 @@
 #include "game/effect.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void collision_act_a_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 *actor_pos;
 

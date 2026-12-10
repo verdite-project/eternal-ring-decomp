@@ -14,7 +14,6 @@ typedef struct {
 } TunerF32Field;
 
 void debug_tune_f32_default(TunerF32Field *entries, s32 count);
-s32 entity_motion_op_b6b0(ActorCtrl *slot, s32 anim_id, s32 blend, f32 blend_speed);
 void func_0012EEB0(f32 *out);
 void func_0012F418(TunerF32Field *entries, s32 count, void *unused, s32 wrap);
 s32 func_0012C208(ActorCtrl *slot, s32 mode);

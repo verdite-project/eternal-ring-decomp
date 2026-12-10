@@ -48,7 +48,7 @@ void enemy_w30_a_wyvern_chase(ActorCtrl *ctrl) {
 
         break;
     case 2:
-        if (enemy_wyvern_step_swim(ctrl, (s32)ctrl->target_pos, 1) != 0) {
+        if (enemy_wyvern_step_swim(ctrl, ctrl->target_pos, 1) != 0) {
             ctrl->step_state = 1;
             ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[1]++;
         }

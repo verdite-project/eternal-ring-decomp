@@ -22,8 +22,7 @@ void enemy_w48_f_caster_decide(ActorCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (entity_w41_b_set_band_step_handler(ctrl, entity_caster_attack_a,
-                    enemy_w48_f_caster_attack_b, NULL, NULL,
-                    (EnemyW48FStepFn)entity_caster_idle) != NULL) {
+                    enemy_w48_f_caster_attack_b, NULL, NULL, entity_caster_idle) != NULL) {
             return;
         }
 

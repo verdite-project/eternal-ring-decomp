@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_zone_b_action_swoop_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;
 

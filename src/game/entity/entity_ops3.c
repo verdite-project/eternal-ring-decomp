@@ -4,15 +4,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 entity_act_c_seek_anim(
-        ModelInstance *actor, s32 channel, s32 anim_id, u32 blend, s32 loop);
-extern s32 entity_act_c_try_play_anim(
-        ActorCtrl *slot, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
-extern s32 entity_act_c_step_blend_and_play(
-        ActorCtrl *slot, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 blend_speed);
-extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32 entity_act_c_blend_pose(ModelInstance *actor, s32 channel, s32 anim_id, f32 blend_speed);
-
 s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags) {
     return func_0012B540(actor, 0, anim_id, flags);
 }
@@ -31,7 +22,7 @@ s32 entity_motion_primary_b5f8(ModelInstance *actor, s32 blend) {
 }
 
 s32 entity_motion_op_b6b0(ActorCtrl *slot, s32 anim_id, s32 blend, f32 blend_speed) {
-    return entity_act_c_try_play_anim(slot, 0, anim_id, blend, blend_speed);
+    return entity_act_c_try_play_anim(slot, 0, anim_id, blend_speed, blend);
 }
 
 s32 entity_motion_op_b890(
@@ -41,7 +32,7 @@ s32 entity_motion_op_b890(
 
 s32 entity_motion_op_b930(
         ActorCtrl *slot, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 blend_speed) {
-    return entity_act_c_step_blend_and_play(slot, 0, anim_id, timer, blend, flags, blend_speed);
+    return entity_act_c_step_blend_and_play(slot, 0, anim_id, timer, blend, blend_speed, flags);
 }
 
 s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id) {

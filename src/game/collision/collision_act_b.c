@@ -5,8 +5,6 @@
 #include "game/collision.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void collision_act_b_idle_nop(ActorCtrl *ctrl) {}
 
 void collision_act_b_on_die(ActorCtrl *ctrl) {

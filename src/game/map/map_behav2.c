@@ -6,8 +6,6 @@
 #include "game/effect.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_beholder_on_hit(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] +=

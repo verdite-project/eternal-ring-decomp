@@ -6,10 +6,6 @@
 #include "game/enemy.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-// match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
-extern void entity_set_step_state(ActorCtrl *ctrl, void *handler, s32 wait_limit);
-
 void map_w47_a_guardian_attack_a(ActorCtrl *ctrl, ModelInstance *actor) {
     func_00151330(ctrl, ctrl->step_state != 0);
     switch (ctrl->step_state) {

@@ -7,7 +7,6 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 map_w39_g_idle_step(ActorCtrl *ctrl, void *actor);
 
 void enemy_behav_step_sub(ActorCtrl *ctrl, ModelInstance *target) {
@@ -17,7 +16,7 @@ void enemy_behav_step_sub(ActorCtrl *ctrl, ModelInstance *target) {
 void enemy_behav_recover_push(ActorCtrl *ctrl) {
     ctrl->flags &= ~8;
     if (effect_push_step_primary(ctrl, 3) != 0) {
-        entity_w31_d_queue_step_handler(ctrl, map_w39_g_idle_step);
+        entity_w31_d_queue_step_handler(ctrl, ACTOR_VALUE_STEP(map_w39_g_idle_step));
     }
 }
 

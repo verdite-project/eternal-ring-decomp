@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/enemy.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void entity_patrol_init(ActorCtrl *ctrl) {
     ModelInstance *actor;
 

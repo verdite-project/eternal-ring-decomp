@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-void map_w30_c_flyer_idle_setup(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

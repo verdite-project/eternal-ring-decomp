@@ -6,8 +6,6 @@
 #include "game/effect.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 s8 map_zone_c_get_parent_track_target(ActorCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x11) == 0) {
         return 0;

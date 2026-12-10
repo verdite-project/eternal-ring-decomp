@@ -5,6 +5,7 @@
 #include "entity/entity_w31_d.h"
 #include "actor.h"
 #include "game/model.h"
+#include "game/entity.h"
 
 void *model_w43_h_queue_band_step_handler(ModelW43HCtrl *ctrl, void *band0_handler,
         void *band1_handler, void *band2_handler, void *band3_handler, void *band4_handler) {

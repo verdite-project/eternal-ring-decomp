@@ -5,20 +5,11 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    f32 pitch_min; /* 0x00 */
-    f32 pitch_max; /* 0x04 */
-    f32 yaw_min; /* 0x08 */
-    f32 yaw_max; /* 0x0C */
-} EnemyW40GAimLimits;
-
-extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
-        f32 *target_pos, EnemyW40GAimLimits *limits, f32 rate);
 extern void func_0012DF90(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
-        EnemyW40GAimLimits *limits, f32 rate, f32 pitch_offset);
+        f32 *limits, f32 rate, f32 pitch_offset);
 
-extern EnemyW40GAimLimits D_00330340;
-extern EnemyW40GAimLimits D_00330350;
+extern f32 D_00330340[4];
+extern f32 D_00330350[4];
 extern f32 D_0035C0E8;
 extern f32 D_0035C100;
 extern f32 D_0035C104;

@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-
 s32 map_w49_e_mapobj_attack_step(ActorCtrl *ctrl, s32 anim_id, s32 timer) {
     // match: preserves retail 0x10-byte stack frame slot at 0x0($sp)
     f32 unused_pos[4];

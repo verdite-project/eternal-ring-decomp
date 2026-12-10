@@ -11,17 +11,10 @@ typedef struct {
     s16 sfx_ids[32];
 } EffectBehavActorData;
 
-typedef struct {
-    u8 pad_00[8];
-    ActorCtrl *owner;
-} EffectBehavHitInfo;
-
 typedef void (*EffectBehavUpdateFn)(ActorCtrl *ctrl, ModelInstance *actor);
 typedef void (*EffectBehavHitFn)(ActorCtrl *ctrl);
 typedef void (*EffectBehavDamageFn)(ActorCtrl *ctrl, ModelInstance *actor);
-typedef s32 (*EffectBehavHitCheckFn)(ActorCtrl *ctrl, EffectBehavHitInfo *hit);
-
-s32 effect_orb_check_child_hit(ActorCtrl *ctrl, EffectBehavHitInfo *hit);
+typedef s32 (*EffectBehavHitCheckFn)(ActorCtrl *ctrl, Spell *hit);
 
 extern f32 D_0035BF64;
 extern f32 D_0035BF88;
@@ -44,9 +37,9 @@ extern f32 D_0035BFBC;
 extern f32 D_0035BFCC;
 extern f32 D_0035BFD0;
 extern sceVu0FMATRIX identity_matrix;
-extern u8 D_00330208[];
-extern u8 D_00330218[];
-extern u8 D_00330228[];
+extern f32 D_00330208[4];
+extern f32 D_00330218[4];
+extern f32 D_00330228[4];
 extern f32 D_00330240[][4];
 extern f32 D_0035BFC0;
 extern f32 D_0035BFC4;

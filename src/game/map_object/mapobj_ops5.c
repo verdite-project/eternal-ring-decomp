@@ -10,8 +10,6 @@
 #include "game/entity.h"
 #include "game/effect.h"
 
-extern void entity_aim_bone_clamped_deg(
-        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
 extern void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, void *handler);

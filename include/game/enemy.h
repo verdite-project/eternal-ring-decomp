@@ -114,7 +114,7 @@ void enemy_wyvern_action_descend(ActorCtrl *ctrl);
 void enemy_wyvern_action_recoil(ActorCtrl *ctrl);
 void enemy_wyvern_aim_wing(ActorCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scale);
 void enemy_wyvern_reset_swim(ActorCtrl *ctrl);
-s32 enemy_wyvern_step_swim(ActorCtrl *ctrl, s32 unused, s32 sync_sub);
+s32 enemy_wyvern_step_swim(ActorCtrl *ctrl, f32 *target_pos, s32 sync_sub);
 s32 enemy_wyvern_check_dead(ActorCtrl *ctrl);
 void wind_zone_setup(ActorCtrl *wind, ModelInstance *actor);
 void wind_zone_think(ActorCtrl *wind, ModelInstance *actor);

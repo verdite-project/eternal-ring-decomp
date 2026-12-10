@@ -6,11 +6,6 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-// match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
-extern s32 entity_w41_b_change_band_step_handler(
-        void *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-
 void effect_orb_update(ActorCtrl *ctrl, ModelInstance *actor) {
     if (entity_w31_d_get_step_handler(ctrl) != effect_orb_idle_wait) {
         ACTOR_WORK(ctrl, ActorWorkLinkedFx)->offset_x *= D_0035C038;
@@ -27,7 +22,7 @@ void effect_orb_update(ActorCtrl *ctrl, ModelInstance *actor) {
     effect_orb_update_child_rings(ctrl);
 }
 
-s32 effect_orb_check_child_hit(ActorCtrl *ctrl, EffectBehavHitInfo *hit) {
+s32 effect_orb_check_child_hit(ActorCtrl *ctrl, Spell *hit) {
     ActorCtrl *node = ctrl->child;
 
     while (node != NULL) {

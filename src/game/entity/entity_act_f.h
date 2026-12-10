@@ -24,13 +24,6 @@ extern EntityActFAttackParam D_0032FCF0;
 extern f32 D_0032FD08[];
 extern u8 player_combat_flag[];
 
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_motion_op_b6b0(ActorCtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w31_d_pick_step_handler(
-        ActorCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);
-extern void entity_w42_h_select_band_action(ActorCtrl *ctrl, ModelInstance *actor);
-extern void func_00133458(ActorCtrl *ctrl, ModelInstance *actor);
 s32 entity_act_f_jump_arc(ActorCtrl *ctrl, ModelInstance *actor, EntityActFAttackParam *param);
 #endif

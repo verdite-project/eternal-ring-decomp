@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void map_w46_g_beacon_alert_step(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         if ((sentinel_beacon_linked_active(ctrl) != 0) &&

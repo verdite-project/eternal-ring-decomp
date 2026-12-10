@@ -6,11 +6,6 @@
 #include "game/collision.h"
 #include "game/enemy.h"
 
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern void *entity_w31_d_pick_step_handler(
-        ActorCtrl *ctrl, s32 chance, void *handler_a, void *handler_b);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, CollisionW41FActor *actor) {
     if (ctrl->step_state == 0) {
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = entity_rand_range(0x78, 0x12C);

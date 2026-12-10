@@ -8,12 +8,9 @@
 #include "game/collision.h"
 #include "game/map.h"
 
-extern void *entity_actor_spawn_local_effect(void *actor, s8 effect_id, s32 bone_idx);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void map_w31_j_stalker_update_orb(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 world_offset[4];
-    MapW31JOrbEffect *orb;
+    Spell *orb;
 
     if (ACTOR_WORK(ctrl, ActorWorkOrb)->orb_fx == NULL) {
         effect_particle_params.fade = 0x1B;
@@ -23,7 +20,7 @@ void map_w31_j_stalker_update_orb(ActorCtrl *ctrl, ModelInstance *actor) {
         }
 
         ACTOR_WORK(ctrl, ActorWorkOrb)->orb_fx = orb;
-        ACTOR_WORK(ctrl, ActorWorkOrb)->orb_pos = orb->sub->pos;
+        ACTOR_WORK(ctrl, ActorWorkOrb)->orb_pos = SPELL_AS(orb, SpellEffectState)->effect->pos;
     }
 
     entity_w31_a_update_actor_matrices(actor);
@@ -32,12 +29,12 @@ void map_w31_j_stalker_update_orb(ActorCtrl *ctrl, ModelInstance *actor) {
 }
 
 void map_w31_j_stalker_clear_orb(ActorCtrl *ctrl) {
-    MapW31JOrbEffect *orb;
+    Spell *orb;
 
     orb = ACTOR_WORK(ctrl, ActorWorkOrb)->orb_fx;
     if (orb != NULL) {
         ACTOR_WORK(ctrl, ActorWorkOrb)->orb_fx = NULL;
-        orb->stop_flag = 1;
+        SPELL_AS(orb, SpellEffectState)->remove_flag = 1;
         ACTOR_WORK(ctrl, ActorWorkOrb)->orb_pos = NULL;
     }
 }

@@ -6,9 +6,6 @@
 #include "game/entity.h"
 #include "game/script.h"
 
-extern s32 entity_act_c_step_blend_and_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-
 void script_behav_boss_idle(ActorCtrl *ctrl) {
     if (entity_w41_b_set_band_step_handler(ctrl, collision_w42_i_boss_strike,
                 collision_w42_i_boss_strike, script_behav_boss_alert, script_behav_boss_alert,
@@ -22,6 +19,6 @@ void script_behav_boss_alert(ActorCtrl *ctrl) {
     collision_w31_f_set_track_flag(ctrl, 2);
     if (entity_w41_b_set_band_step_handler(ctrl, collision_w42_i_boss_strike,
                 collision_w42_i_boss_strike, NULL, NULL, collision_w29_d_boss_patrol) == 0) {
-        entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x5A, 1, 0.1f);
+        entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x5A, 0.1f, 1);
     }
 }

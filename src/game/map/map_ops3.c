@@ -4,10 +4,6 @@
 #include "actor.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_blend_channels(
-        ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void map_guardian_action_idle(ActorCtrl *ctrl) {
     entity_act_c_blend_channels(ctrl, 7, 0, ctrl->step_timer, 0x14, 1, 0.2f);
     entity_w41_b_set_band_step_handler(ctrl, map_guardian_branch_lunge,

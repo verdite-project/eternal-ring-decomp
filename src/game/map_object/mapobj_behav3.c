@@ -13,9 +13,6 @@
 
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-// match: callback signature in mapobj_behav3.c
-extern void map_w30_c_flyer_idle_setup(void);
 
 void mapobj_flyer_on_hit(ActorCtrl *ctrl) {
     ctrl->velocity[1] += D_0035BECC;

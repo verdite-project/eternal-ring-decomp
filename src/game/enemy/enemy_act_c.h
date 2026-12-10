@@ -6,13 +6,7 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 entity_act_c_blend_channels(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s32 blend, s32 loop, f32 speed);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-/* retail calls it without a prototype */
-extern void entity_set_step_state();
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 enemy_w30_a_dispatch_by_band(ActorCtrl *ctrl, void *handler, s32 mode);
 
 extern u8 D_00330330[];

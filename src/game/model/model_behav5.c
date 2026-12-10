@@ -6,11 +6,6 @@
 #include "game/effect.h"
 #include "game/model.h"
 
-extern void entity_aim_bone_clamped_deg(
-        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void model_behav_sentinel_update(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->entity_id == 0x3C) {
         ACTOR_WORK(ctrl, ActorWorkBeam)->sub_phase = 1;

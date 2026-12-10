@@ -5,38 +5,6 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/entity.h"
 
-typedef void (*EntityUtilStepFn)(ActorCtrl *ctrl, ModelInstance *actor);
-
-typedef struct {
-    f32 max_y; /* 0x00 */
-    f32 max_angle; /* 0x04 */
-    f32 thresholds[4]; /* 0x08 */
-} EntityTargetRange;
-
-typedef struct {
-    f32 pitch_min; /* 0x00 */
-    f32 pitch_max; /* 0x04 */
-    f32 yaw_min; /* 0x08 */
-    f32 yaw_max; /* 0x0C */
-} EntityAimLimits;
-
-typedef struct {
-    f32 rate_x; /* 0x00 */
-    f32 rate_y; /* 0x04 */
-    f32 rate_z; /* 0x08 */
-} EntityTurnRates;
-
-s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTargetRange *range);
-void entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate);
-void entity_aim_bone_euler(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
-        EntityTurnRates *rates);
-void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
-        f32 *target_pos, f32 *limits_deg, f32 rate);
-void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos,
-        EntityAimLimits *limits);
-void entity_set_step_state(ActorCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit);
-s32 entity_set_step_handler(ActorCtrl *ctrl, EntityUtilStepFn handler, s32 call_now);
-
-extern sceVu0FVECTOR D_0032F530;
 #endif

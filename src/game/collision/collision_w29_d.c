@@ -11,11 +11,6 @@
 
 typedef void (*CollisionW29DStateFn)(ActorCtrl *ctrl);
 
-extern s32 entity_act_c_step_blend_and_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 blend_speed);
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void collision_w29_d_boss_patrol(ActorCtrl *ctrl) {
     s32 elapsed;
 
@@ -31,7 +26,7 @@ void collision_w29_d_boss_patrol(ActorCtrl *ctrl) {
         return;
     }
 
-    entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x78, 1, 0.1f);
+    entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x78, 0.1f, 1);
     elapsed = ACTOR_WORK(ctrl, ActorWorkAim)->action_timer + 1;
     ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = elapsed;
     if (elapsed >= 0x259) {

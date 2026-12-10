@@ -3,6 +3,7 @@
 #include "map/map_w30_c.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
 void map_w30_c_flyer_idle_setup(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {

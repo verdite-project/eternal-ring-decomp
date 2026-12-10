@@ -6,10 +6,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
-        f32 *target_pos, f32 *limits_deg, f32 rate);
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-
 void model_w32_a_reset_turn(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkWalk)->walk_state = 0;
     ACTOR_WORK(ctrl, ActorWorkWalk)->walk_timer = 0;

@@ -5,8 +5,6 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void map_w48_b_sentry_on_hit(ActorCtrl *ctrl) {
     ActorCtrl *master;
 

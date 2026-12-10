@@ -6,9 +6,6 @@
 #include "game/enemy.h"
 #include "game/map.h"
 
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_w46_f_leap_approach(ActorCtrl *ctrl, ModelInstance *actor) {
     u16 bone_state;
 

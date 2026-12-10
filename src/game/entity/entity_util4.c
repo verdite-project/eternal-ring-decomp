@@ -28,13 +28,14 @@ s32 entity_lerp_actor_yaw(ActorCtrl *ctrl, f32 base_yaw, f32 delta_yaw, s32 elap
     return finished;
 }
 
-void entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate) {
+f32 entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate) {
     f32 delta[4];
     f32 angle;
 
     Vector_Subtract(delta, target_pos, ctrl->actor->pos);
     angle = atan2f(delta[0], delta[2]) + TWO_PI;
-    entity_act_h_ease_angle_toward(
+
+    return entity_act_h_ease_angle_toward(
             &ctrl->actor->rot[1], (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, turn_rate);
 }
 
@@ -54,8 +55,8 @@ void entity_build_xz_basis(f32 (*out_mat)[4], f32 *from_pos, f32 *to_pos) {
     Vector_Cross(out_mat[0], out_mat[1], forward);
 }
 
-void entity_aim_bone_euler(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
-        EntityTurnRates *rates) {
+void entity_aim_bone_euler(
+        ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *rates) {
     sceVu0FMATRIX basis;
     sceVu0FMATRIX parent_inv;
     f32 delta[4];
@@ -75,7 +76,7 @@ void entity_aim_bone_euler(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f
     entity_act_h_transpose_matrix(parent_inv, &actor->bones[parent_idx]);
     Matrix_Multiply(basis, parent_inv, basis);
     func_0012EEB0(euler, basis);
-    entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[0], euler[0], rates->rate_x);
-    entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[1], euler[1], rates->rate_y);
-    entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[2], euler[2], rates->rate_z);
+    entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[0], euler[0], rates[0]);
+    entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[1], euler[1], rates[1]);
+    entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[2], euler[2], rates[2]);
 }

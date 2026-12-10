@@ -7,8 +7,6 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void map_w31_c_recover_push(ActorCtrl *ctrl) {
     ctrl->flags &= ~8;
     if (effect_push_step_primary(ctrl, 3) != 0) {

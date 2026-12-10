@@ -8,8 +8,8 @@
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 
-void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos,
-        EntityAimLimits *limits) {
+void entity_calc_aim_euler(
+        f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos, AimLimits *limits) {
     sceVu0FMATRIX parent_inv;
     sceVu0FMATRIX basis;
     f32 world_pos[4];
@@ -75,13 +75,14 @@ f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_de
     return ((f32)cur_angle * PI) / 180.0f;
 }
 
-void entity_set_step_state(ActorCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit) {
+void entity_set_step_state(ActorCtrl *ctrl, ActorStepFn handler, s32 wait_limit) {
     ctrl->step_fn = handler;
     ctrl->wait_timer = wait_limit;
     entity_act_d_set_mode(ctrl, 1);
 }
 
-s32 entity_set_step_handler(ActorCtrl *ctrl, EntityUtilStepFn handler, s32 call_now) {
+s32 entity_set_step_handler(
+        ActorCtrl *ctrl, void (*handler)(ActorCtrl *ctrl, ModelInstance *actor), s32 call_now) {
     s32 applied;
 
     applied = 0;

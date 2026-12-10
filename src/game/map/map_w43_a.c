@@ -6,11 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern void *entity_w31_d_pick_step_handler(
-        void *ctrl, s32 chance, void *handler_a, void *handler_b);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void map_w43_a_flyer_hover(ActorCtrl *ctrl, MapW43AFlyerActor *target) {
     target->pos[1] +=
             ((ACTOR_WORK(ctrl, ActorWorkAim)->max_height - 100.0f) - target->pos[1]) / 10.0f;

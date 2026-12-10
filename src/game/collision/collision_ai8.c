@@ -6,7 +6,7 @@
 #include "game/entity.h"
 
 extern s32 map_zone_b_play_idle_motion(GuardianEntityCtrl *ctrl);
-extern s32 map_zone_b_dispatch_enter_a(GuardianEntityCtrl *ctrl);
+extern ActorStepFn map_zone_b_dispatch_enter_a(GuardianEntityCtrl *ctrl);
 
 void guardian_entity_step(GuardianEntityCtrl *ctrl) {
     ctrl->mode_flag = 0;

@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void collision_act_c_part_idle(void) {}
 
 void collision_act_c_part_update(ActorCtrl *ctrl, ModelInstance *actor) {

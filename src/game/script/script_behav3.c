@@ -7,11 +7,6 @@
 #include "game/math.h"
 #include "game/script.h"
 
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w31_d_pick_step_handler(
-        ActorCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);
-
 ActorCtrl *script_behav_find_front_peer(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist) {
     ActorCtrl *best_node;
     f32 diff[4];

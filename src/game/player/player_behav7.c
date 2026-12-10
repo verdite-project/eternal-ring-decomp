@@ -5,9 +5,6 @@
 #include "actor.h"
 #include "game/player.h"
 
-extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void player_stalker_idle(ActorCtrl *ctrl) {
     s32 next_timer;
 

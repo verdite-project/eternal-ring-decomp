@@ -5,8 +5,6 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 map_w39_g_idle_step(ActorCtrl *ctrl, void *actor);
 
 void enemy_leap_slam(ActorCtrl *ctrl) {
@@ -32,7 +30,7 @@ void enemy_leap_slam(ActorCtrl *ctrl) {
     case 2:
         if (entity_motion_op_b890(ctrl, 0x12, ctrl->step_timer, 0x1E, 0, 0.2f) != 0) {
             ctrl->flags &= ~8;
-            entity_w31_d_queue_step_handler(ctrl, map_w39_g_idle_step);
+            entity_w31_d_queue_step_handler(ctrl, ACTOR_VALUE_STEP(map_w39_g_idle_step));
         }
 
         break;

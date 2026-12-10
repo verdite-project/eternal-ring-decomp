@@ -6,8 +6,6 @@
 #include "game/effect.h"
 #include "game/model.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void model_behav_stalk_approach(ActorCtrl *ctrl) {
     Stalker_KeepDistance(ctrl, ctrl->target_range.thresholds[3]);
     entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x5A, 1, 0.08f);

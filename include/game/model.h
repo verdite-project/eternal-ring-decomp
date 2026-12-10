@@ -119,4 +119,5 @@ void model_w46_i_sentinel_on_alert(ActorCtrl *ctrl);
 s32 model_w46_i_sentinel_set_beam_alpha(ActorCtrl *ctrl, f32 alpha);
 void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target);
 s32 model_w48_d_can_dodge_or_turn(ActorCtrl *ctrl, ModelInstance *target, s32 should_turn);
+void model_combat_evade_check(ActorCtrl *ctrl, Spell *hit);
 #endif

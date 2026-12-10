@@ -148,9 +148,14 @@ typedef struct ActorTargetRange {
     f32 thresholds[4];
 } ActorTargetRange;
 
-/* A controller's step handler: the controller and its model instance (some take only the
-   controller), unprototyped because the handlers differ in what they take. */
+/* A controller's step handler (ActorCtrl.step_fn). Unprototyped: entity_set_step_handler calls it
+   with the controller and its model instance, entity_w43_j_run_step_and_check_changed with the
+   controller only, and handlers take one or both. Neither reads a result, so handlers are void;
+   a few return their last call's value (retail keeps the call and the epilogue after it, where a
+   void function jumps to its last callee) and are passed through ACTOR_VALUE_STEP. */
 typedef void (*ActorStepFn)();
+
+#define ACTOR_VALUE_STEP(fn) ((ActorStepFn)(void (*)(void))(fn))
 
 typedef struct ActorWorkCombat {
     u8 pad_00[0xF];
@@ -643,7 +648,9 @@ typedef struct SpellExtraWords {
 
 /* Kinds that keep the handle of an effect they spawned where the others keep `state`. */
 typedef struct SpellEffectState {
-    u8 pad_00[0x18];
+    u8 pad_00[0x10];
+    s32 remove_flag;
+    u8 pad_14[0x4];
     Particle *effect;
 } SpellEffectState;
 
@@ -686,6 +693,13 @@ typedef struct Spell {
     u8 extra[0x20];
     /* 8-aligned: whole-record copies are ld/sd pairs (player_w31_e_screen_flash_init) */
 } __attribute__((aligned(8))) Spell;
+
+/* The hit report a spell's hit callbacks get with the spell (a scratchpad record built by
+   func_0017C738): where the spell hit. */
+typedef struct SpellHitInfo {
+    u8 pad_00[0x10];
+    f32 pos[4];
+} SpellHitInfo;
 
 #define SPELL_WORK(spell, type) ((type *)(spell))
 #define SPELL_EXTRA(spell, type) ((type *)(spell))

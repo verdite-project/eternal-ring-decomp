@@ -7,14 +7,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-// match: retail caller passes speed before flags and trailing f32 in $f12
-extern s32 entity_act_c_step_blend_and_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 flags);
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_pick_step_handler(
-        ActorCtrl *ctrl, s32 chance, void *handler, void *alt_handler);
-
 void model_combat_idle(ActorCtrl *ctrl) {
     model_combat_play_idle(ctrl, 0x14);
     entity_w41_b_set_band_step_handler(ctrl, model_combat_turn_to_attack, model_combat_wait_attack,

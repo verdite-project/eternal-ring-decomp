@@ -4,6 +4,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 f32 enemy_w30_a_linked_dist_xz(ActorCtrl *ctrl) {
     ActorCtrl *linked = ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl;

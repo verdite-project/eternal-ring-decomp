@@ -3,6 +3,7 @@
 #include "entity/entity_ctrl.h"
 #include "game/enemy.h"
 #include "game/math.h"
+#include "game/entity.h"
 
 void HoverEntity_UpdateTrailFx(ActorCtrl *ctrl, ModelInstance *actor) {
     Spell *trail = ACTOR_WORK(ctrl, ActorWorkAnchor)->anchor_pos;

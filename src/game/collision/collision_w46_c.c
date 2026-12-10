@@ -6,7 +6,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 player_behav_check_owner_hit(void *ctrl, void *hit);
 
 void collision_w46_c_init_boss_part(ActorCtrl *ctrl) {

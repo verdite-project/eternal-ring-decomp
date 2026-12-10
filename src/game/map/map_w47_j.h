@@ -6,18 +6,8 @@
 #include "particle.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x10]; /* 0x00 */
-    f32 pos[4]; /* 0x10 */
-} MapW47JFxPos;
-
-typedef struct {
-    u8 pad_00[0x18]; /* 0x00 */
-    MapW47JFxPos *pos_ref; /* 0x18 */
-} MapW47JFxHandle;
-
 void map_w47_j_colossus_update_bone_fx(
-        ModelInstance *actor, MapW47JFxHandle **fx_slot, s32 bone_index, f32 *offset);
+        ModelInstance *actor, Spell **fx_slot, s32 bone_index, f32 *offset);
 
 extern f32 D_0035BC54;
 extern f32 D_0035BC58;

@@ -54,7 +54,7 @@ void mapobj_drake_emit_breath(ActorCtrl *ctrl, ModelInstance *actor);
 void mapobj_step_idle_motion(ActorCtrl *ctrl);
 void mapobj_step_chase_motion(ActorCtrl *ctrl, ModelInstance *actor);
 void mapobj_update_primary(ActorCtrl *ctrl, ModelInstance *actor);
-s32 mapobj_register_callbacks(ActorCtrl *ctrl);
+ActorStepFn mapobj_register_callbacks(ActorCtrl *ctrl);
 void mapobj_trigger_death_fx(ActorCtrl *ctrl);
 void mapobj_spawn_bone17_fx(ActorCtrl *ctrl);
 s32 mapobj_blend_idle_anim(ActorCtrl *ctrl, s32 timer);

@@ -7,10 +7,6 @@
 #include "game/effect.h"
 #include "game/model.h"
 
-extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32 entity_act_c_try_play_anim(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *model_w43_h_queue_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
@@ -172,7 +168,7 @@ void model_w28_f_sub_watch_target(ActorCtrl *ctrl, ModelInstance *target) {
     f32 raw_angle;
     f64 abs_yaw;
 
-    entity_act_c_try_play_anim(ctrl, 1, 0, 0, 0.2f);
+    entity_act_c_try_play_anim(ctrl, 1, 0, 0.2f, 0);
     ACTOR_WORK(ctrl, ActorWorkWalk)->aim_sub_flag = 1;
     if (ACTOR_WORK(ctrl, ActorWorkWalk)->sub_state == 0) {
         ACTOR_WORK(ctrl, ActorWorkWalk)->sub_cooldown = entity_rand_range(0x3C, 0xB4);
@@ -250,7 +246,7 @@ void model_w28_f_sub_damage_idle(ActorCtrl *ctrl, ModelInstance *target) {
         ctrl->flags &= 0xF7;
     }
 
-    entity_act_c_try_play_anim(ctrl, 1, 3, 0, 0.3f);
+    entity_act_c_try_play_anim(ctrl, 1, 3, 0.3f, 0);
 }
 
 void model_w28_f_on_update(ActorCtrl *ctrl, ModelInstance *target) {

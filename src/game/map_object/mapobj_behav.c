@@ -8,12 +8,8 @@
 #include "game/map.h"
 #include "game/map_object.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern ActorCtrl *entity_w31_a_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, u16 effect_id, s32 param1, s32 param2, void *cfg);
-extern void entity_actor_world_to_local_delta(f32 *out_vec, ModelInstance *actor, f32 *origin);
-extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void mapobj_flyer_land_or_recover(ActorCtrl *ctrl) {
     mapobj_flyer_play_anim_a(ctrl, 0xB, 0xF, 0, 0.1f);

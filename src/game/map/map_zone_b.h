@@ -6,10 +6,10 @@
 #include "actor.h"
 
 s32 map_zone_b_play_idle_motion(ActorCtrl *ctrl);
-s32 map_zone_b_dispatch_enter_a(ActorCtrl *ctrl);
+ActorStepFn map_zone_b_dispatch_enter_a(ActorCtrl *ctrl);
 
-extern u8 D_0032FF20[];
-extern u8 D_0032FF30[];
+extern f32 D_0032FF20[4];
+extern f32 D_0032FF30[4];
 extern f32 D_0035BC94;
 extern f32 D_0035BCD4;
 extern f32 D_0035BD10;

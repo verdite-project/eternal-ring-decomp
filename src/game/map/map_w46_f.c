@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void Swooper_Lunge(void *ctrl, void *actor);
 
 void map_w46_f_patrol_swoop(ActorCtrl *ctrl, ModelInstance *actor) {

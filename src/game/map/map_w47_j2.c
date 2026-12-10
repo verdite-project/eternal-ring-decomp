@@ -3,14 +3,13 @@
 #include "map/map_w47_j.h"
 #include "actor.h"
 #include "game/math.h"
-
-extern void *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
+#include "game/entity.h"
 
 void map_w47_j_colossus_update_bone_fx(
-        ModelInstance *actor, MapW47JFxHandle **fx_slot, s32 bone_index, f32 *offset) {
+        ModelInstance *actor, Spell **fx_slot, s32 bone_index, f32 *offset) {
     f32 local_pos[4];
-    MapW47JFxHandle *fx_handle;
-    MapW47JFxPos *pos_ref;
+    Spell *fx_handle;
+    Particle *effect;
 
     fx_handle = *fx_slot;
     if (fx_handle == NULL) {
@@ -23,7 +22,7 @@ void map_w47_j_colossus_update_bone_fx(
         *fx_slot = fx_handle;
     }
 
-    pos_ref = fx_handle->pos_ref;
+    effect = SPELL_AS(fx_handle, SpellEffectState)->effect;
     Vector_ApplyMatrix(local_pos, actor->bones[bone_index].mat, offset);
-    Vector_Add(pos_ref->pos, local_pos, actor->bones[bone_index].mat[3]);
+    Vector_Add(effect->pos, local_pos, actor->bones[bone_index].mat[3]);
 }

@@ -7,9 +7,6 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-// match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
-extern s32 entity_w41_b_change_band_step_handler(
-        ActorCtrl *ctrl, void *fn_a, void *fn_b, void *fn_c, void *fn_d, void *fn_e);
 // match: callback signature in mapobj_ops.c
 extern void map_w30_b_special_action(void);
 // match: callback signature in mapobj_ops.c
@@ -50,7 +47,7 @@ void mapobj_update_primary(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl_masked(ctrl, 1);
 }
 
-s32 mapobj_register_callbacks(ActorCtrl *ctrl) {
+ActorStepFn mapobj_register_callbacks(ActorCtrl *ctrl) {
     return entity_w41_b_change_band_step_handler(ctrl, map_w30_b_special_action,
             map_w30_b_special_action, func_0014C110, map_w30_b_attack_action,
             map_w30_b_attack_action);

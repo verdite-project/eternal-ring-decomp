@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-extern s32 entity_motion_op_b6b0(ActorCtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
-
 void model_act_a_flyer_move(ActorCtrl *ctrl) {
     ModelInstance *actor = ctrl->actor;
     s8 phase = ACTOR_WORK(ctrl, ActorWorkAnchor)->sub_phase;

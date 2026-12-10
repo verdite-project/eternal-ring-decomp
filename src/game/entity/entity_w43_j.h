@@ -7,6 +7,4 @@
 
 typedef void (*EntityW43JStepFn)(ActorCtrl *ctrl);
 typedef void (*EntityW43JEventFn)(ActorCtrl *ctrl, u16 event_flags);
-
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, EntityW43JStepFn handler);
 #endif

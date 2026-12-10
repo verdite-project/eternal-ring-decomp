@@ -8,9 +8,6 @@
 #include "game/model.h"
 #include "game/script.h"
 
-extern void *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, s32 bone_idx);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void model_act_a_attack_step(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         ctrl->wait_timer = 0;

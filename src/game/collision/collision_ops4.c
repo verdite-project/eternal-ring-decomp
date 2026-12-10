@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_motion_op_b6b0(void *ctrl, s32 anim_id, s32 blend, f32 speed);
-
 void colossus_idle_sleep(ActorCtrl *ctrl) {
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 2, 1, 0.1f);
     entity_w41_b_set_band_step_handler(ctrl, colossus_select_attack, colossus_patrol_step,

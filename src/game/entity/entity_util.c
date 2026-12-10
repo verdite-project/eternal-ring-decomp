@@ -8,7 +8,7 @@
 
 extern f64 fabs(f64 value);
 
-s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTargetRange *range) {
+s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, ActorTargetRange *range) {
     f32 delta[4];
     f32 local_pos[4];
     f32 dist;

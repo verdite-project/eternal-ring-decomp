@@ -47,7 +47,7 @@ void enemy_w48_f_caster_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
         if (ctrl->step_timer > ctrl->wait_timer) {
             entity_w41_b_set_band_step_handler(ctrl, entity_caster_attack_a,
                     enemy_w48_f_caster_attack_b, enemy_w48_f_caster_spell,
-                    enemy_w48_f_caster_decide, (EnemyW48FStepFn)entity_caster_idle);
+                    enemy_w48_f_caster_decide, entity_caster_idle);
         }
 
         break;
@@ -72,7 +72,7 @@ void enemy_w48_f_caster_spell(ActorCtrl *ctrl, ModelInstance *actor) {
         if (ctrl->step_timer >= 0x1F) {
             entity_w41_b_set_band_step_handler(ctrl, entity_caster_attack_a,
                     enemy_w48_f_caster_attack_b, enemy_w48_f_caster_decide,
-                    enemy_w48_f_caster_decide, (EnemyW48FStepFn)entity_caster_idle);
+                    enemy_w48_f_caster_decide, entity_caster_idle);
         }
 
         break;

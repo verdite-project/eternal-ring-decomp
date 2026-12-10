@@ -6,9 +6,6 @@
 #include "actor.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void map_w31_b_set_action_if_changed(void *ctrl, void *action_fn);
 
 void map_w48_e_wing_strafe_shoot(ActorCtrl *ctrl) {

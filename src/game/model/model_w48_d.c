@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-extern void *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 func_0012C208(ActorCtrl *ctrl, s32 mode);
 
 void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target) {

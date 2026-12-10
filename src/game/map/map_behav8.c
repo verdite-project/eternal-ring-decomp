@@ -5,9 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-
 void map_lurker_action_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 speed;
 

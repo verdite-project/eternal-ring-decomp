@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void collision_w46_c_flyer_init(ActorCtrl *ctrl) {
     ModelInstance *actor;
     f32 speed;

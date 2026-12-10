@@ -6,8 +6,6 @@
 #include "game/math.h"
 #include "game/model.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 s32 model_behav_try_dodge(ActorCtrl *ctrl) {
     f32 angle = entity_w31_a_calc_target_yaw_diff(ctrl, ctrl->actor->pos);
     f64 abs_angle = angle;

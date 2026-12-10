@@ -5,14 +5,7 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    f32 pitch_min; /* 0x00 */
-    f32 pitch_max; /* 0x04 */
-    f32 yaw_min; /* 0x08 */
-    f32 yaw_max; /* 0x0C */
-} MapW38JAimLimits;
-
-extern MapW38JAimLimits D_00330000[];
+extern f32 D_00330000[][4];
 extern f32 D_00330050[];
 extern f32 D_00330068[];
 extern f32 D_0035BF0C;

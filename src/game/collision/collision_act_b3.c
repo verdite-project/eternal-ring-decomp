@@ -10,10 +10,7 @@
 #include "game/effect.h"
 
 extern f64 fabs(f64 value);
-extern void entity_aim_bone_euler(
-        ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 target_pos[4];

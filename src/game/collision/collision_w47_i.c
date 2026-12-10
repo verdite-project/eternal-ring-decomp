@@ -8,7 +8,6 @@
 #include "game/entity.h"
 #include "game/script.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 collision_w29_d_check_guard(ActorCtrl *ctrl, ModelInstance *actor, void *hit_span);
 
 void collision_w47_i_boss_init(ActorCtrl *ctrl) {

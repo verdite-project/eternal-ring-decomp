@@ -4,12 +4,6 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern void entity_aim_bone_clamped_deg(
-        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-// match: retail caller passes only ($a0, $f12), leaving $a1 from caller context
-extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 dist);
-
 void enemy_wyvern_aim_wing(ActorCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scale) {
     f32 pos[4];
     void *cfg;
@@ -35,7 +29,7 @@ void enemy_wyvern_reset_swim(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkWalk)->sub_cooldown = 0;
 }
 
-s32 enemy_wyvern_step_swim(ActorCtrl *ctrl, s32 unused, s32 sync_sub) {
+s32 enemy_wyvern_step_swim(ActorCtrl *ctrl, f32 *target_pos, s32 sync_sub) {
     ModelInstance *actor = ctrl->actor;
     s8 step = ACTOR_WORK(ctrl, ActorWorkWalk)->aim_head_flag;
     s32 timer = ACTOR_WORK(ctrl, ActorWorkWalk)->sub_cooldown + 1;
@@ -47,7 +41,7 @@ s32 enemy_wyvern_step_swim(ActorCtrl *ctrl, s32 unused, s32 sync_sub) {
 
     if (step == 0) {
         anim = 0x12;
-        if (entity_actor_yaw_turn_step(actor, 1.0f) > 0.0f) {
+        if (entity_actor_yaw_turn_step(actor, target_pos, 1.0f) > 0.0f) {
             anim = 0xE;
         }
 

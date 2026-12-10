@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 
 void map_w49_d_lurker_spit(ActorCtrl *ctrl, ModelInstance *actor) {

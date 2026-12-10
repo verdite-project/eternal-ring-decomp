@@ -6,19 +6,12 @@
 #include "game/model.h"
 #include "game/player.h"
 
-extern s32 entity_act_c_try_play_anim(
-        void *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
-// match: retail caller passes speed before flags and trailing f32 in $f12
-extern s32 entity_act_c_step_blend_and_play(
-        void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 void entity_w37_e_combat_advance(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;
 
     switch (ctrl->step_state) {
     case 0:
-        entity_act_c_try_play_anim(ctrl, 0, 0xC, 1, 0.5f);
+        entity_act_c_try_play_anim(ctrl, 0, 0xC, 0.5f, 1);
         entity_act_c_step_blend_and_play(ctrl, 1, 0, ctrl->step_timer, 0xF, 0.1f, 1);
         if (entity_w31_d_abs_turn_toward_target(ctrl, 5.0f) <= 0.08726647f) {
             ACTOR_WORK(ctrl, ActorWorkAim)->phase = 1;

@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 
 void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target) {

@@ -4,7 +4,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_001418B8(void *ctrl, void *target);
 
 void map_w48_b_stalker_spit_attack(ActorCtrl *ctrl, ModelInstance *actor) {

@@ -8,8 +8,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-
 // match: s32 return matches retail register allocation for ctrl->step_state += 1
 
 void map_w38_g_hover_guard_drop_step(ActorCtrl *ctrl, ModelInstance *actor) {
