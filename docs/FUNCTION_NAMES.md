@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 269 |
-| 1 | subsystem clear, exact role guessed | 65 |
+| 1 | subsystem clear, exact role guessed | 66 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -471,6 +471,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001AAE40` | `func_001AAE40` - -> `RingSeal_EmitRestrikeGlows` 2 | RingSeal_Restrike calls it each frame with the timer: the two side glows (kind 0x76) at a distance that grows with the timer, holds at 384, then swings back on the sine table |
 | 2026-12-10 | `001AA0F8` | `func_001AA0F8` - -> `RingBind_EmitSparks` 1 | RingBind_Strike calls it every frame of its last phase: kind-1 sparks thrown to a random point 32..128 out on a sphere while the timer is under 13, three 0x29 flashes at timer 12 |
 | 2026-12-10 | `001A9948` | `func_001A9948` - -> `RingBind_EmitFlankingSparks` 1 | func_0019BA90 calls it every frame while the timer is 0x1F or more: a kind-1 spark and a kind-3 streak at 384 units to each side of the spell (yaw +/- HALF_PI) |
+| 2026-12-10 | `001AD0E8` | `func_001AD0E8` - -> `BoundSpell_Hold` 1 | state 2 of the bound spell (D_0034C750), entered from the flight state on a hit with timer 0x3D: starts a looping se at timer 0x3C with 16 sparks, holds 60 frames with a glow, at timer 1 stops the loop, plays se 0x1F8 and throws 6 floor sparks |
 
 ## Functions
 
@@ -2295,6 +2296,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001AC938` | ring_w49_j_init_bound_spell | 0 | inherited from the handover, not reviewed |
 | `001AC988` | ring_w34_g_update_spell | 0 | inherited from the handover, not reviewed |
 | `001AC9D0` | BoundSpell_Launch | 1 | State 0 of the spell that ring_w49_j_init_bound_spell inits (state table D_0034C750): spawns cast effect 0xE at timer 10, then the 141-frame flight state with sound 0x1FB (as MissileSpell_Launch). |
+| `001AD0E8` | BoundSpell_Hold | 1 | state 2 of the bound spell (D_0034C750), entered from the flight state on a hit with timer 0x3D: starts a looping se at timer 0x3C with 16 sparks, holds 60 frames with a glow, at timer 1 stops the loop, plays se 0x1F8 and throws 6 floor sparks |
 | `001AD750` | ring_w49_j_emit_triple_ring | 0 | inherited from the handover, not reviewed |
 | `001AD8F0` | ring_cast_g_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `001AD948` | ring_cast_g_spell_a_update | 0 | inherited from the handover, not reviewed |

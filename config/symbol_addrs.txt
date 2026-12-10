@@ -2496,6 +2496,7 @@ FactionPillarSpell_RingTarget = 0x001AC4C8; // type:func
 ring_w49_j_init_bound_spell = 0x001AC938; // type:func
 ring_w34_g_update_spell = 0x001AC988; // type:func
 BoundSpell_Launch = 0x001AC9D0; // type:func
+BoundSpell_Hold = 0x001AD0E8; // type:func
 ring_w49_j_emit_triple_ring = 0x001AD750; // type:func
 ring_cast_g_spell_a_init = 0x001AD8F0; // type:func
 ring_cast_g_spell_a_update = 0x001AD948; // type:func
