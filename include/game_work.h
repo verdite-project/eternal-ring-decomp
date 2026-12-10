@@ -188,7 +188,8 @@ typedef struct StageControl {
     StageFog fog;
     u8 pad_DC[6];
     u8 profile_display;
-    u8 pad_E3[0x3E];
+    u8 pad_E3[0x3D];
+    u8 time_of_day_light; /* nonzero: the sky, lights and fog follow the game clock */
     u8 unk_121;
     u8 pad_122[4];
     s8 unk_126;

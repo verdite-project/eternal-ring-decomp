@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 143 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 144 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 365 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
@@ -668,6 +668,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00123BA8` | `func_00123BA8` - -> `Model_IsBeyondRangeXZ` 3 | returns 1 when the point lies outside the square or the circle of the given radius around the model position in x/z, else 0 |
 | 2026-12-10 | `001126A0` | `func_001126A0` - -> `ModelAnim_BindClip` 3 | Stores an animation clip in the next slot of the model anim bank, relocates its track keyframe offsets and links the bones from the track child/sibling offsets |
 | 2026-12-10 | `001129B0` | `func_001129B0` - -> `ModelAnim_BindClipToNewBank` 3 | Allocates and zeroes an AnimBank from the arena cursor, then binds the clip as ModelAnim_BindClip does (keyframes always relocated) |
+| 2026-12-10 | `00110CB0` | `func_00110CB0` - -> `TimeOfDay_UpdateLight` 3 | splits the clock frames into hour, minute, second and day, then (stage flag 0x120) blends the hourly sky colour table into the entity colour matrix, the sun direction into the light matrix (D_001F5880), the fog near distance and fog/clear colours |
 
 ## Functions
 
@@ -750,6 +751,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00110948` | GsState_SetTexA | 0 | inherited from the handover, not reviewed (handover note: submits GS TEXA alpha expansion register packet) |
 | `001109C8` | GsState_SetFogColor | 0 | inherited from the handover, not reviewed (handover note: submits GS FOGCOL RGB register packet) |
 | `00110BB0` | TimeOfDay_Tick | 0 | inherited from the handover, not reviewed (handover note: advances in-game time-of-day frame counter when unpaused) |
+| `00110CB0` | TimeOfDay_UpdateLight | 3 | splits the clock frames into hour, minute, second and day, then (stage flag 0x120) blends the hourly sky colour table into the entity colour matrix, the sun direction into the light matrix (D_001F5880), the fog near distance and fog/clear colours |
 | `00111348` | Actor_FindNearestInRange | 2 | Scans the stage active actor slots for a live actor (health > 0, model flag 4 clear) whose squared distance to pos is under range squared and smallest; writes sqrtf of it to out_dist and returns the slot, NULL when none |
 | `00111480` | Vec_Distance3D | 3 | sqrtf of the squared x, y and z of the difference of its two vectors. |
 | `001114E8` | Vec_DistanceXZ | 3 | sqrtf of the squared x and z of the difference of its two vectors. |

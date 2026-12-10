@@ -59,9 +59,13 @@ typedef struct MemoryArena {
 typedef struct GameClock {
     u8 pad_00[3];
     u8 hour; /* 0 to 23 */
-    u32 unk_04;
-    u32 frames; /* counted up by TimeOfDay_Tick */
-    u32 unk_0C[3];
+    u8 minute;
+    u8 second;
+    u8 pad_06[2];
+    u32 frames; /* game seconds since noon of day 0; counted up by TimeOfDay_Tick */
+    u16 day;
+    u8 pad_0E[2];
+    u32 unk_10[2];
 } GameClock;
 
 /* Where a stage prop or actor was placed (ActorInfo.placement_index picks the entry; saved with
@@ -118,6 +122,7 @@ void GifDma_SendSprChain(u32 addr, u32 qwc);
 void GifDma_SendNormal(u32 addr, u32 qwc);
 void GifDma_SendChainWithTag(u32 addr, u32 qwc);
 void TimeOfDay_Tick(void);
+void TimeOfDay_UpdateLight(void);
 void game_loop_a_set_spr_gif_tag(void);
 void game_loop_a_send_vif1_light_packet(
         void *call_addr, sceVu0FMATRIX *view_mat, sceVu0FMATRIX light_mat, sceVu0FMATRIX color_mat);

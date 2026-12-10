@@ -32,6 +32,15 @@ typedef union {
 } ColorMatrix;
 
 extern ColorMatrix entity_color_matrix;
+/* The stage file's base light matrix and light colour matrix, kept for the time-of-day blend
+   (it adds the sun direction to the first and tints the second with the sky colour). */
+extern sceVu0FMATRIX D_001FF280;
+extern sceVu0FMATRIX D_001FF2C0;
+/* The stage file's fog near distance ([0]), scaled by the time-of-day blend. Declared without
+   a size: retail addresses it absolutely, not as small data. */
+extern f32 D_001FF318[];
+/* The sky colour of each hour (0-23) that the time-of-day blend interpolates. */
+extern sceVu0FVECTOR D_0032EAF0[24];
 
 /* The RGBAQ data word of each GS double buffer's clear packets: [0] is clear0.rgbaq and
    [DBUFF_CLEAR1_RGBAQ] is clear1.rgbaq (sceGsDBuff in sdk/libgraph.h). */

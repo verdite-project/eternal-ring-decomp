@@ -18,6 +18,8 @@
  */
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
+/* The integer quadword of the same SDK header, aligned the same way. */
+typedef int sceVu0IVECTOR[4] __attribute__((aligned(16)));
 
 void sceVpu0Reset(void); /* definition in sce/ */
 void sceVu0AddVector(void *dst, void *a, void *b); /* definition in sce/ */

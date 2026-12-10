@@ -754,6 +754,7 @@ tex_ops_b_check_depth_cull = 0x0010FEB0; // type:func
 GsState_SetTexA = 0x00110948; // type:func (submits GS TEXA alpha expansion register packet)
 GsState_SetFogColor = 0x001109C8; // type:func (submits GS FOGCOL RGB register packet)
 TimeOfDay_Tick = 0x00110BB0; // type:func (advances in-game time-of-day frame counter when unpaused)
+TimeOfDay_UpdateLight = 0x00110CB0; // type:func
 Actor_FindNearestInRange = 0x00111348; // type:func
 Vec_Distance3D = 0x00111480; // type:func (computes 3D Euclidean distance between two vectors)
 Vec_DistanceXZ = 0x001114E8; // type:func (computes 2D XZ planar distance between two vectors)
