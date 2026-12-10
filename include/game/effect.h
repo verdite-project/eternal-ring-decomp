@@ -149,4 +149,8 @@ void effect_w49_g_pillar_init(Spell *spell);
 void Particle_StepTowardGoal(Particle *particle);
 void Particle_InitMotion(Particle *particle);
 void Particle_UpdateMotion(Particle *particle);
+void Particle_InitMotionKeepColor(Particle *particle);
+void func_00159600(Particle *particle);
+void func_001597D0(Particle *particle);
+void Particle_InitColorFade(Particle *particle);
 #endif

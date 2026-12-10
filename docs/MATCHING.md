@@ -165,6 +165,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `ui_menu_effect_check_target_flag80` (`ui_menu3.c`) loads 0x1E4 of the actor data with `lbu`
   where others read the halfword; reading the `u16` member gives `lhu`
   (`ACTOR_DATA_FLAGS_LO` in `actor.h` reads the low byte).
+  The reverse does not hold: when only the low byte of a word member is used, gcc narrows the
+  load itself. `func_001597D0` (`particle_flags.c`) does `flags &= fade_start | ~1` with a `u8`
+  `flags` and an `s32` `fade_start`; it compiles to retail's `lbu` of the word, `or` with -2 and
+  `and`. A `(u8)` cast on the word instead folds the mask to `ori 0xFE` (8 of 10 differ).
 - **A narrower parameter type in a prototype changes nothing when every argument already fits.**
   `map_w35_i_set_track_mode` takes an `s8`; its caller in `effect_ops6.c` had it as `s32` and
   compiles the same with the `s8` prototype (eleven such functions, e.g.

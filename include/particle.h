@@ -25,31 +25,9 @@ typedef struct {
     f32 color[3];
 } ParticleExtra;
 
-/* Particle.work of the kinds that fly along an angle: speed and its change per frame, the spin
-   added to rot[2] per frame, and the cosine and sine of rot[0] (pitch) and rot[1] (yaw). */
-typedef struct {
-    f32 speed;
-    f32 accel;
-    f32 spin;
-    f32 cos_pitch;
-    f32 sin_pitch;
-    f32 cos_yaw;
-    f32 sin_yaw;
-    f32 unk_1C;
-} ParticleMotion;
-
-/* Particle.work of the kinds that fade: a velocity and the colour change per frame (set up
-   from the target colour over the frames from duration to fade_start). */
-typedef struct {
-    f32 base_scale;
-    f32 peak_scale;
-    f32 vel[3];
-    f32 color_step[3];
-} ParticleFade;
-
 /* One particle of the particle pool: its kind (`type` indexes the kinds' init and update
-   callback tables), a frame timer, position, angles, scale and colour; `work` is laid out per
-   kind. */
+   callback tables), a frame timer, position, angles, scale and colour. The area `work` is laid
+   out per kind by the ParticleWork* records (reached with PARTICLE_WORK, as for ActorCtrl). */
 typedef struct {
     s16 active_id;
     u8 sub_state;
@@ -64,12 +42,38 @@ typedef struct {
     s32 duration;
     s32 fade_start;
     u8 pad_58[0x18];
-    union {
-        ParticleMotion motion;
-        ParticleFade fade;
-        f32 goal[3];
-    } work;
+    u8 work[0x20];
 } Particle;
+
+/* Kinds that fly along an angle: speed and its change per frame, the spin added to rot[2] per
+   frame, and the cosine and sine of rot[0] (pitch) and rot[1] (yaw). */
+typedef struct {
+    u8 pad_00[0x70];
+    f32 speed;
+    f32 accel;
+    f32 spin;
+    f32 cos_pitch;
+    f32 sin_pitch;
+    f32 cos_yaw;
+    f32 sin_yaw;
+    u8 pad_8C[4];
+} ParticleWorkMotion;
+
+/* Kinds that fade: the colour change per frame, set up from the target colour over the frames
+   from duration to fade_start. */
+typedef struct {
+    u8 pad_00[0x84];
+    f32 color_step[3];
+} ParticleWorkFade;
+
+/* Kinds that drift toward a goal position. */
+typedef struct {
+    u8 pad_00[0x70];
+    f32 goal[3];
+    u8 pad_7C[0x14];
+} ParticleWorkGoal;
+
+#define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
 extern ParticleParams effect_particle_params;

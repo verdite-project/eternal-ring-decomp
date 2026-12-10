@@ -9,9 +9,12 @@
 void Particle_StepTowardGoal(Particle *particle) {
     f32 angle;
 
-    particle->pos[0] += (particle->work.goal[0] - particle->pos[0]) / 30.0f;
-    particle->pos[1] += (particle->work.goal[1] - particle->pos[1]) / 30.0f;
-    particle->pos[2] += (particle->work.goal[2] - particle->pos[2]) / 30.0f;
+    particle->pos[0] +=
+            (PARTICLE_WORK(particle, ParticleWorkGoal)->goal[0] - particle->pos[0]) / 30.0f;
+    particle->pos[1] +=
+            (PARTICLE_WORK(particle, ParticleWorkGoal)->goal[1] - particle->pos[1]) / 30.0f;
+    particle->pos[2] +=
+            (PARTICLE_WORK(particle, ParticleWorkGoal)->goal[2] - particle->pos[2]) / 30.0f;
     angle = particle->rot[2] + 0.1f;
     particle->rot[2] = angle;
     angle -= (angle > PI) ? TWO_PI : ((angle < -PI) ? -TWO_PI : 0.0f);
@@ -24,13 +27,13 @@ void Particle_InitMotion(Particle *particle) {
 
     particle->timer = 0x3C;
     Vector_Copy(particle->color, default_color.vec);
-    particle->work.motion.speed = particle->scale[0];
-    particle->work.motion.accel = particle->scale[1];
-    particle->work.motion.spin = particle->rot[2];
-    particle->work.motion.cos_pitch = cosf(particle->rot[0]);
-    particle->work.motion.sin_pitch = sinf(particle->rot[0]);
-    particle->work.motion.cos_yaw = cosf(particle->rot[1]);
-    particle->work.motion.sin_yaw = sinf(particle->rot[1]);
+    PARTICLE_WORK(particle, ParticleWorkMotion)->speed = particle->scale[0];
+    PARTICLE_WORK(particle, ParticleWorkMotion)->accel = particle->scale[1];
+    PARTICLE_WORK(particle, ParticleWorkMotion)->spin = particle->rot[2];
+    PARTICLE_WORK(particle, ParticleWorkMotion)->cos_pitch = cosf(particle->rot[0]);
+    PARTICLE_WORK(particle, ParticleWorkMotion)->sin_pitch = sinf(particle->rot[0]);
+    PARTICLE_WORK(particle, ParticleWorkMotion)->cos_yaw = cosf(particle->rot[1]);
+    PARTICLE_WORK(particle, ParticleWorkMotion)->sin_yaw = sinf(particle->rot[1]);
     target_scale = particle->scale[2];
     particle->scale[1] = target_scale;
     particle->scale[0] = target_scale;

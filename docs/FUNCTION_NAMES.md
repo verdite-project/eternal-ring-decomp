@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 70 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 50 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 52 |
 | 1 | subsystem clear, exact role guessed | 1 |
 | 0 | best guess | 1819 |
 
@@ -157,6 +157,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00158F18` | `func_00158F18` - -> `Particle_StepTowardGoal` 3 | Moves pos a thirtieth of the way to the goal in its work area each call and spins rot[2] by 0.1, wrapped to -PI..PI. |
 | 2026-12-10 | `00158FC8` | `func_00158FC8` - -> `Particle_InitMotion` 2 | Sets a 60-frame timer, resets the colour to 128 grey and fills the motion area (speed, accel and spin from scale/rot[2], cos/sin of rot[0] and rot[1]) that Particle_UpdateMotion reads. |
 | 2026-12-10 | `00159070` | `func_00159070` - -> `Particle_UpdateMotion` 2 | Moves pos along the pitch/yaw direction by speed, adds accel to speed and spin to rot[2], grows scale with age and darkens the colour after frame 30 of 60. |
+| 2026-12-10 | `00159578` | `func_00159578` - -> `Particle_InitMotionKeepColor` 2 | Particle_InitMotion without the colour reset: 60-frame timer and the motion area (speed, accel, spin, cos/sin of pitch and yaw) from scale and rot. |
+| 2026-12-10 | `00159830` | `func_00159830` - -> `Particle_InitColorFade` 2 | Sets the timer to duration and turns the target colour in the work area into a per-frame step over the frames from duration to fade_start. |
 
 ## Functions
 
@@ -1233,11 +1235,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00159290` | enemy_w34_i_rise_update | 0 | inherited from the handover, not reviewed |
 | `001592E0` | enemy_w34_i_orbit_init | 0 | inherited from the handover, not reviewed |
 | `00159450` | enemy_w34_i_orbit_update | 0 | inherited from the handover, not reviewed |
+| `00159578` | Particle_InitMotionKeepColor | 2 | Particle_InitMotion without the colour reset: 60-frame timer and the motion area (speed, accel, spin, cos/sin of pitch and yaw) from scale and rot. |
 | `00159748` | enemy_w34_i_spray_init_b | 0 | inherited from the handover, not reviewed |
 | `001597C8` | enemy_w34_i_noop_b | 0 | inherited from the handover, not reviewed |
 | `00159800` | enemy_w34_i_noop_c | 0 | inherited from the handover, not reviewed |
 | `00159808` | enemy_w34_i_neg_rot_init | 0 | inherited from the handover, not reviewed |
 | `00159828` | enemy_w34_i_noop_d | 0 | inherited from the handover, not reviewed |
+| `00159830` | Particle_InitColorFade | 2 | Sets the timer to duration and turns the target colour in the work area into a per-frame step over the frames from duration to fade_start. |
 | `00159B20` | enemy_w34_i_matrix_fade_init | 0 | inherited from the handover, not reviewed |
 | `0015A0F8` | enemy_act_b_part_track_init | 0 | inherited from the handover, not reviewed |
 | `0015A228` | enemy_act_b_spin_init | 0 | inherited from the handover, not reviewed |
