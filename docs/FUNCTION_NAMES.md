@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 117 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 311 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 314 |
 | 1 | subsystem clear, exact role guessed | 110 |
 | 0 | best guess | 1815 |
 
@@ -576,6 +576,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C05E8` | `func_001C05E8` - -> `ScriptOp_AimCameraAtEntity` 3 | Starts a camera aim at the script target entity position (minus a height operand) with ScriptCameraAim_Start, then steps it with ScriptCameraAim_Step. |
 | 2026-12-10 | `001BF418` | `func_001BF418` - -> `ScriptOp_RestoreStageColors` 2 | Copies stage_fog_color back into stage_control and rebuilds the four GS clear RGBAQ words from stage_clear_color, both filled at stage load by func_00118FF8. |
 | 2026-12-10 | `001C16C0` | `func_001C16C0` - -> `CdArchive_ReadEntry` 3 | sets the busy count and active entry, calls sceCdRead at the archive base LSN plus entry offset for the entry sector count into the buffer, optionally sceCdSync then clears the busy state |
+| 2026-12-10 | `001C1928` | `func_001C1928` - -> `McSave_UpdateScreen` 2 | called each frame by the save and load menus; clears the busy icon, runs the handler for mc_save_work.current_op, draws the Load/Save Data failed prompt, pumps sceMcSync and returns -1 on cancel, 1 when finished |
+| 2026-12-10 | `001C1CA8` | `func_001C1CA8` - -> `McSave_CheckDirectory` 2 | returns 10000 for no card, 20000 for a card of the wrong type, else requests the card directory with McSave_RequestDir and maps the libmc result to the next screen state, storing the file count |
+| 2026-12-10 | `001C1E38` | `func_001C1E38` - -> `McSave_WatchPorts` 2 | called from main and the main loop; alternates between the two card ports, requests card info, records whether a formatted card is present and its free space, bumps op_seq after each port |
 
 ## Functions
 
@@ -2693,6 +2696,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C17F0` | CdArchive_UpdateRead | 0 | inherited from the handover, not reviewed |
 | `001C1880` | CdArchive_WaitAll | 0 | inherited from the handover, not reviewed |
 | `001C18C8` | McSave_InitWork | 0 | inherited from the handover, not reviewed |
+| `001C1928` | McSave_UpdateScreen | 2 | called each frame by the save and load menus; clears the busy icon, runs the handler for mc_save_work.current_op, draws the Load/Save Data failed prompt, pumps sceMcSync and returns -1 on cancel, 1 when finished |
+| `001C1CA8` | McSave_CheckDirectory | 2 | returns 10000 for no card, 20000 for a card of the wrong type, else requests the card directory with McSave_RequestDir and maps the libmc result to the next screen state, storing the file count |
+| `001C1E38` | McSave_WatchPorts | 2 | called from main and the main loop; alternates between the two card ports, requests card info, records whether a formatted card is present and its free space, bumps op_seq after each port |
 | `001C20B0` | McSave_RequestCardInfo | 0 | inherited from the handover, not reviewed |
 | `001C2400` | McSave_RequestDir | 0 | inherited from the handover, not reviewed |
 | `001C2440` | McSave_Noop | 0 | inherited from the handover, not reviewed |

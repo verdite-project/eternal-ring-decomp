@@ -1,0 +1,179 @@
+/* The memory card session driver: one frame of the save or load screen, the card directory
+   check and the background watch over both card ports. */
+#include "common.h"
+#include "game/save.h"
+#include "game/ui.h"
+#include "game/item.h"
+#include "game/input.h"
+#include "sdk/libmc.h"
+#include "include_asm.h"
+
+s32 McSave_UpdateScreen(void) {
+    s32 result = 0;
+    s32 next;
+
+    item_w44_h_clear_icon_flag();
+    next = mc_save_work.current_op;
+    switch (next) {
+    case -1:
+        break;
+    case 0:
+        next = func_001C20E8();
+        mc_save_work.pending_op = mc_save_work.current_op;
+        break;
+    case 1:
+        next = func_001C2448();
+        mc_save_work.pending_op = mc_save_work.current_op;
+        break;
+    case 2:
+        item_w44_h_set_icon_flag();
+        next = func_001C2B10();
+        mc_save_work.pending_op = mc_save_work.current_op;
+        break;
+    case 3:
+        next = func_001C2BB8();
+        mc_save_work.pending_op = mc_save_work.current_op;
+        break;
+    case 4:
+        if (mc_save_work.mode != 0) {
+            next = func_001C3980();
+        } else {
+            next = func_001C3118();
+        }
+        mc_save_work.pending_op = mc_save_work.current_op;
+        break;
+    case 100:
+        if (mc_save_work.mode != 0) {
+            result = (McSave_ShowNoSavedData() == -1) ? -1 : 0;
+        } else {
+            next = func_001C3CF0();
+        }
+        break;
+    case 200:
+        next = func_001C4118();
+        break;
+    case 300:
+        next = func_001C3EE8();
+        break;
+    case 1000: {
+        s32 answer = func_001C4240();
+
+        if (answer == -1) {
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+            next = 0;
+            mc_save_work.info_checked = 0;
+        } else {
+            result = (answer == -2) ? -1 : 0;
+        }
+        break;
+    }
+    case 2000:
+        result = (func_001C4390() == -1) ? -1 : 0;
+        break;
+    case 3000:
+        result = (McSave_ShowFormatFailed() == -1) ? -1 : 0;
+        break;
+    case 4000:
+        result = (McSave_ShowLoadFailed() == -1) ? -1 : 0;
+        break;
+    case 10000:
+        result = (func_001C4390() == -1) ? -1 : 0;
+        break;
+    case 20000:
+        result = (McSave_ShowInsertCard() == -1) ? -1 : 0;
+        break;
+    case 21000:
+        result = (McSave_ShowNoCard() == -1) ? -1 : 0;
+        break;
+    case 30000:
+        result = (func_001C46C8() == -1) ? -1 : 0;
+        break;
+    case 40000:
+        if (mc_save_work.mode != 0) {
+            McSave_DrawPromptBox(" Load Data failed.", 100, 15);
+        } else {
+            McSave_DrawPromptBox(" Save Data failed.", 100, 15);
+        }
+        if (pad_buttons_held & 0x2000) {
+            result = (pad_buttons_pressed & 0x2000) ? -1 : 0;
+        }
+        break;
+    }
+    mc_save_work.current_op = next;
+    if (mc_save_work.mc_state != 0 &&
+            sceMcSync(1, &mc_save_work.sync_cmd, &mc_save_work.sync_result) == 1) {
+        mc_save_work.sync_done = mc_save_work.sync_cmd;
+    }
+    if (mc_save_work.current_op == -1) {
+        return -1;
+    }
+    if (mc_save_work.current_op == -2) {
+        return 1;
+    }
+    mc_save_work.frame_counter++;
+    return result;
+}
+
+s32 McSave_CheckDirectory(void) {
+    u8 unused[0x80]; /* retail reserves a 0x80-byte frame it never reads */
+    s32 result = 1;
+
+    (void)unused;
+    switch (mc_save_work.card_type) {
+    case 0:
+        return 10000;
+    case 1:
+    case 3:
+        return 20000;
+    }
+    if (mc_save_work.info_checked == 0) {
+        if (mc_save_work.mc_state == 0 && McSave_RequestDir() == 0) {
+            mc_save_work.info_checked = 0;
+            mc_save_work.sync_done = 0;
+            mc_save_work.file_count = 0;
+            mc_save_work.mc_state = 13;
+        }
+        if (mc_save_work.mc_state == 13 && mc_save_work.sync_done != 0) {
+            s32 status = mc_save_work.sync_result;
+
+            if (status >= 0) {
+                mc_save_work.file_count = status;
+                mc_save_work.info_checked = 1;
+                result = 2;
+                mc_save_work.active_slot = 0;
+                mc_save_work.sync_done = 0;
+                mc_save_work.mc_state = 0;
+                mc_save_work.sub_step = 0;
+                mc_save_work.loaded_count = 0;
+                mc_save_work.total_to_load = 0;
+            } else {
+                switch (status) {
+                case -1:
+                    result = 1000;
+                    break;
+                case -2:
+                    if (mc_save_work.card_type == 2) {
+                        result = 3;
+                        mc_save_work.slot_has_data[mc_save_work.port] = 1;
+                    } else {
+                        result = 2000;
+                        mc_save_work.slot_has_data[mc_save_work.port] = 0;
+                    }
+                    break;
+                case -3:
+                    result = 2000;
+                    break;
+                default:
+                    if (status <= -11) {
+                        result = 2000;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    return result;
+}
+
+INCLUDE_ASM(McSave_WatchPorts);
