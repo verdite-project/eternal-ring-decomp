@@ -1,0 +1,161 @@
+# Build
+
+`make` (or `./build.sh`) goes from a checkout with the disc image at
+`baserom/er_us.iso` to `build/er.rom` and checks its SHA-1 against
+`config/sha1sums.txt`. `make clean` removes everything the build writes;
+`make progress` builds and prints the objdiff progress report.
+
+## Pipeline
+
+Each step runs only when its inputs changed (`build.sh` decides).
+
+| Step | Input | Output |
+| --- | --- | --- |
+| `tools/setup.sh` | `tools/requirements.txt` | `.venv`, `tools/cc/` (period compilers, ld 2.10, objdiff-cli) |
+| `tools/extract_elf.py` | the disc image | `baserom/us/SLUS_200.15`, `baserom/us/er.rom` |
+| `tools/disasm.py` | baserom, `config/er.us.yaml`, `config/symbol_addrs.txt` | `asm/funcs/<name>.s` (one per retail function), `asm/funcs/index.txt`, `build/funcs_syms.ld` |
+| `tools/carve.py` | every unit under `src/`, `include/`, `config/`, `asm/funcs/` | `build/er.us.yaml`, `build/link_order.us.txt`, `build/symbol_addrs.carve.txt` |
+| `tools/split.py` | `build/er.us.yaml` | the rest of `asm/`: gap units `asm/text_*.s`, `asm/data/*.s`, `asm/matchings/<unit>/` |
+| `tools/gen_ninja.py` | link order | `build.ninja`, `build/er.ld`, `objdiff.json` |
+| ninja | | `build/src/**.o`, `build/er.elf`, `build/er.rom`, `build/er.ok` |
+
+- **disasm** runs splat over the whole retail `.text` as one C segment and
+  rewrites each function file for inclusion into compiler output (below). It
+  reads nothing the units produce, so a unit can include retail asm before
+  carve compiles it. `tools/disasm.py --verify` assembles every file alone
+  and compares it with retail; `--report` lists the section-piece analysis.
+- **carve** compiles every unit (`tools/compile_c.sh`) and places it in the
+  retail image by masked byte search of `.text` and by the relocations into
+  its data sections. Every unit must be placed whole with every byte equal,
+  or the build stops: each unit is proven byte-identical on its own. Unclaimed
+  stretches become splat "gap" units. A non-zero stretch that the 8-byte
+  alignment of a `.text` gap unit would skip starts the gap unit itself; one
+  at an address no unit can start at fails the build, naming the address
+  (ld would otherwise fill it with zeros and only the SHA-1 would notice).
+- **link**: ld 2.10 with `build/er.ld` (the retail section addresses, inputs
+  in link order) and three implicit scripts: splat's
+  `config/undefined_{syms,funcs}_auto.txt` and `build/funcs_syms.ld`, which
+  PROVIDEs the retail address of every symbol `asm/funcs/` references.
+
+Per-unit compiler flags: `config/game_cflags.txt`, one line `<path> <flags>`
+with a comment saying why; the flags replace the game default `-G 8`.
+
+## INCLUDE_ASM
+
+A `.c` file is one retail translation unit. Functions not matched yet are
+`INCLUDE_ASM(name);` lines at file scope, in address order between the C
+functions (`include/include_asm.h`):
+
+    #define INCLUDE_ASM(NAME) __asm__(".include \"funcs/" #NAME ".s\"")
+
+gcc 2.9 writes a top-level asm statement in source order among the
+functions, so the included code lands at its retail place; the game
+assembler gets `-I asm`. `asm/funcs/<name>.s` holds:
+
+- `.set noreorder` / `.set noat` around the code and `.set at` /
+  `.set reorder` after it (gcc's output is in reorder mode; the patched
+  ee-as 2.9 fills delay slots there, and must leave retail code alone);
+- labels written out (`.globl`, `.type`, `.size`, local `.L` labels) instead
+  of macro.inc, which the compiler output does not include;
+- gp-relative operands in the form ee-as 2.9 takes: `lw $2, sym` with
+  `.extern sym, 4` (it has no `%gp_rel`);
+- **the section pieces the function owns**, so the unit's sections stay
+  contiguous and in order with the function in asm:
+  - each `.lit4` load is written as the `li.s $fN, <value>` gcc writes
+    (value in gcc's `%.20e` form); the assembler then allocates the literal
+    itself at that point of the unit, as it does for C;
+  - its strings (`.rdata`, `.align 3`; strings of 8 bytes or less go to
+    `.sdata`) and jump tables (`.rdata`, `.align 4`, entries are the local
+    `.L` labels) are written ahead of the code under local labels with the
+    names the code uses (`D_XXXXXXXX`, `jtbl_XXXXXXXX`).
+
+A piece belongs to the lowest-address function that references it, if
+only functions reference it, only by address (`lui`/`addiu`, `la`), and it
+reads as a NUL-terminated string at an 8-aligned address; a jump table is
+a run of words pointing into the function that references it. Everything
+else (variables, tables, data that data points at) is file scope and stays
+where it is: in a gap data unit, referenced by name, until the unit defines
+it in C.
+
+The function is a global symbol. objdiff must not count it as matched:
+for a unit with INCLUDE_ASM lines, `gen_ninja.py` builds the objdiff base
+object `build/base/src/<path>.c.o` as a copy of the compiled unit with
+those function symbols renamed (`~` replaces their first letter), and the
+unit is not `complete`. Progress therefore counts only C functions.
+
+Names: the files use `config/symbol_addrs.txt` names, otherwise
+`func_`/`D_`/`jtbl_` + address. A name a unit gives a function that
+`symbol_addrs.txt` does not list is fine: the asm calls `func_XXXXXXXX`,
+which `build/funcs_syms.ld` resolves to the same address.
+
+## ee-gcc 2.9 section layout (verified)
+
+Verified by building with ee-gcc 2.9-ee-991111-01 `-O2 -G 8` and the
+patched ee-as 2.9, and over the whole retail image by `tools/disasm.py`:
+
+- Functions are `.p2align 3`. `.extern` lines come at the end of the
+  output file, so the assembler decides gp-relative access at the end of
+  the file (relaxation), from the `.extern` sizes and definitions it saw.
+- Float constants are `li.s`; the assembler puts the word in `.lit4` with
+  one word per load site, no pooling, unless the value has a zero half
+  (then `lui`/`mtc1`, no literal). Retail agrees: all 2817 `.lit4` words
+  have exactly one `lwc1` site, each function's literals are consecutive in
+  load-site order, and they rise with function address across the game.
+  An initialized `static f32` goes to `.sdata`, an array initializer to
+  `.rdata` (test unit compiled by hand). The `.sdata` floats game code reads
+  are variables, not constant pools: their order does not follow function
+  order (e.g. 0x0035BA08..0x0035BA2C).
+- String literals go to `.rdata` with `.align 3` (`.sdata`, `.align 3`, up
+  to 8 bytes), emitted while the function that first uses them is compiled
+  (`movie_slots.c`, `iop_boot.c`); a string used again later in the unit is
+  not emitted again. Jump tables go to `.rdata` with `.align 4`, emitted in
+  the middle of their function (`ring_ops2.c`). Retail string and table
+  pieces rise with function address everywhere except the places listed in
+  the header of `asm/funcs/index.txt` (file-scope string tables between
+  them, and libc).
+- Swapping C for INCLUDE_ASM keeps every section byte-identical:
+  `map_w35_j_leap_attack` (2 literals), `save_w41_a_step_vm` (jump table)
+  and `Movie_PlayEndingStaff` (2 strings) were replaced by their INCLUDE_ASM
+  lines and the ROM still matched. The pilot units `map_w35_j`, `item_act_b`
+  (a `.rodata` string and nine `.sdata` strings), `save_w41_a` (C and asm
+  jump tables) and `core_w43_i` were merged from fragments with asm between.
+
+## Working with units
+
+    tools/unit.py funcs 1459A8 145E08          # retail functions + pieces in a range
+    tools/unit.py merge src/game/map/x.c src/game/map/x.c src/game/map/x2.c
+    tools/unit.py new src/game/core/y.c 100F70 101160
+    tools/unit.py check src/game/map/x.c       # per-function + per-section verdict
+    tools/match.py diff src/game/map/x.c       # side-by-side of differing functions
+    tools/match.py asm func_001459A8           # splat's asm, for m2c / decomp.me
+    make                                       # full build + ROM SHA-1
+
+`merge` needs a built tree (unit positions come from `build/er.us.yaml`).
+It joins the fragments in address order, writes INCLUDE_ASM lines for the
+functions between them, merges the `#include` lines and deletes the other
+fragments; fold repeated declarations by hand (a repeated typedef does not
+compile). It refuses if another unit lies between two fragments: such
+fragments are either one unit with that one too, or different units.
+
+To match a function: replace its `INCLUDE_ASM(f);` line with the C
+function (plus its declaration in the subsystem header) and rebuild.
+
+Traps:
+
+- An INCLUDE_ASM function must not be declared `static` (gcc warns that it
+  is never defined). Make it static when it is matched.
+- Put INCLUDE_ASM lines between functions, not between two data
+  definitions of one section: the included file ends in `.text`, and gcc,
+  which does not see the switch, would put the next definition there.
+- A string shared by two functions belongs to the first. If the first is
+  still asm and a later one is C, the C emits a second copy: match the
+  first one first.
+- A unit whose functions own pieces with file-scope data between them (see
+  the index header) builds only once that data is defined in C at its
+  place.
+- A file-scope variable the asm references by `D_XXXXXXXX` should be
+  named in C under that name or another; if C defines it `static` under
+  the same `D_` name, the asm's `.extern` makes it global.
+- Units are placed by masked byte search: a unit consisting of very short
+  INCLUDE_ASM functions only may match in several places; INCLUDE_ASM
+  names (`func_XXXXXXXX` or `symbol_addrs.txt`) pick the right one.
