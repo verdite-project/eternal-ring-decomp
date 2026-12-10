@@ -3,17 +3,17 @@
 #include "collision/collision_ops.h"
 #include "actor.h"
 #include "game/collision.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void func_00142A68(ActorCtrl *ctrl, void *target);
 
 void sentry_scout_update(ActorCtrl *ctrl, void *target) {
     ModelInstance *actor;
     s32 next_cooldown;
 
-    if ((entity_w31_d_get_step_handler(ctrl) != func_00142A68) &&
+    if ((entity_w31_d_get_step_handler(ctrl) != SentryScout_StrafeFire) &&
             (entity_w31_d_get_step_handler(ctrl) != map_w48_b_sentry_track)) {
         ACTOR_WORK(ctrl, ActorWorkCombat)->vel_x *= D_0035BC28;
         ACTOR_WORK(ctrl, ActorWorkCombat)->vel_z *= D_0035BC28;

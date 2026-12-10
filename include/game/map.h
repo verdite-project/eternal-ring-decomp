@@ -4,6 +4,13 @@
 #include "common.h"
 #include "actor.h"
 
+extern f32 D_0035BC18;
+extern f32 D_0035BC1C;
+extern f32 D_0035BC20;
+extern f32 D_0035BC24;
+extern f32 D_0035BC38;
+extern f32 D_0035BC3C;
+extern f32 D_0035BC40;
 extern f32 D_0035BDD0;
 extern f32 D_0035BDD4;
 

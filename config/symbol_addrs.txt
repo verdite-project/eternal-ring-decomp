@@ -1298,6 +1298,7 @@ map_w31_j_stalker_update_orb = 0x00142860; // type:func
 map_w31_j_stalker_clear_orb = 0x00142900; // type:func
 map_w31_j_sentry_init = 0x00142920; // type:func
 map_w31_j_sentry_action = 0x001429F0; // type:func
+SentryScout_StrafeFire = 0x00142A68; // type:func
 sentry_scout_idle = 0x00142C38; // type:func
 sentry_scout_attack_a = 0x00142CE0; // type:func
 sentry_scout_attack_b = 0x00142DF0; // type:func

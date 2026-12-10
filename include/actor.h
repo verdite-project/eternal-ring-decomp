@@ -155,7 +155,9 @@ typedef void (*ActorStepFn)();
 typedef struct ActorWorkCombat {
     u8 pad_00[0xF];
     s8 track_target;
-    u8 pad_10[0x1C];
+    s32 action_timer;
+    s32 burst_shots;
+    u8 pad_18[0x14];
     s32 cooldown;
     u8 pad_30[0x10];
     void *on_attack;

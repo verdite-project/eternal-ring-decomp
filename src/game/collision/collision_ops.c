@@ -3,6 +3,7 @@
 #include "collision/collision_ops.h"
 #include "actor.h"
 #include "game/collision.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
@@ -13,12 +14,11 @@ extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00142A68(ActorCtrl *ctrl, void *target);
 
 void sentry_scout_idle(ActorCtrl *ctrl) {
     entity_motion_op_b6b0(ctrl, 8, 1, 0.05f);
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
-    if ((entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68, NULL,
+    if ((entity_w41_b_set_band_step_handler(ctrl, SentryScout_StrafeFire, SentryScout_StrafeFire, NULL,
                  ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend, map_w31_j_sentry_action) == 0) &&
             (sentry_scout_cooldown_ready(ctrl) != 0)) {
         entity_w31_d_pick_step_handler(
@@ -43,7 +43,7 @@ void sentry_scout_attack_a(ActorCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 2:
-        entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68,
+        entity_w41_b_set_band_step_handler(ctrl, SentryScout_StrafeFire, SentryScout_StrafeFire,
                 ACTOR_WORK(ctrl, ActorWorkCombat)->on_attack,
                 ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend, map_w31_j_sentry_action);
         break;
@@ -65,13 +65,13 @@ void sentry_scout_attack_b(ActorCtrl *ctrl) {
         }
 
         if (entity_ctrl_get_target_band(ctrl) < 2) {
-            entity_w31_d_queue_step_handler(ctrl, func_00142A68);
+            entity_w31_d_queue_step_handler(ctrl, SentryScout_StrafeFire);
         }
 
         break;
     case 2:
         if (ctrl->step_timer >= 0x1F) {
-            entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68,
+            entity_w41_b_set_band_step_handler(ctrl, SentryScout_StrafeFire, SentryScout_StrafeFire,
                     ACTOR_WORK(ctrl, ActorWorkCombat)->on_attack,
                     ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend, map_w31_j_sentry_action);
         }
@@ -83,6 +83,6 @@ void sentry_scout_attack_b(ActorCtrl *ctrl) {
 void sentry_scout_wait(ActorCtrl *ctrl) {
     entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x1E, 1, 0.1f);
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
-    entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68,
+    entity_w41_b_set_band_step_handler(ctrl, SentryScout_StrafeFire, SentryScout_StrafeFire,
             ACTOR_WORK(ctrl, ActorWorkCombat)->on_attack, NULL, map_w31_j_sentry_action);
 }

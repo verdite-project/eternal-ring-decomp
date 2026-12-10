@@ -1,13 +1,12 @@
 /* Sentry scout master-tracking strafe state (0x00142F88). */
 #include "common.h"
-#include "map/map_w48_b.h"
 #include "actor.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00142A68(void *ctrl, void *target);
 
 void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 local_pos[4];
@@ -37,5 +36,5 @@ void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor) {
     ACTOR_WORK(ctrl, ActorWorkCombat)->vel_z = next_z;
     ACTOR_WORK(ctrl, ActorWorkCombat)->vel_z =
             (next_z < -D_0035BC3C) ? -D_0035BC3C : ((next_z > D_0035BC3C) ? D_0035BC3C : next_z);
-    entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68, NULL, NULL, NULL);
+    entity_w41_b_set_band_step_handler(ctrl, SentryScout_StrafeFire, SentryScout_StrafeFire, NULL, NULL, NULL);
 }

@@ -1,6 +1,5 @@
 /* Stalker spit attack state (0x00142058). */
 #include "common.h"
-#include "map/map_w48_b.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/map.h"

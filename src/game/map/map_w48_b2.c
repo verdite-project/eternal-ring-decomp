@@ -1,6 +1,5 @@
 /* Stalker leap attack state (0x001423E0). */
 #include "common.h"
-#include "map/map_w48_b.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/map.h"

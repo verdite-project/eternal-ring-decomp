@@ -122,6 +122,7 @@ void enemy_w48_f_caster_decide(ActorCtrl *ctrl, ModelInstance *actor);
 void enemy_w48_f_caster_attack_b(ActorCtrl *ctrl, ModelInstance *actor);
 void enemy_w48_f_caster_spell(ActorCtrl *ctrl, ModelInstance *actor);
 s32 enemy_w48_f_caster_move(ActorCtrl *ctrl, ModelInstance *actor, s32 play_intro);
+void SentryScout_StrafeFire(ActorCtrl *ctrl, ModelInstance *actor);
 s32 func_00145FE8(ActorCtrl *ctrl, ModelInstance *actor);
 s32 func_00151330(ActorCtrl *ctrl, s32 aim_flag);
 void func_0013A490(ActorCtrl *ctrl);

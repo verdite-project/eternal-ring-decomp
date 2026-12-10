@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 81 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 82 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -197,6 +197,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00145D08` | `func_00145D08` - -> `GuardianLeaper_Update` 2 | on_update installed by map_w46_g_guardian_init; aims the head bones while active, steps anim channels 2 and 1, wraps bone 2 pitch to -PI..PI while map_w30_f_attack_step runs and clears track_target each frame |
 | 2026-12-10 | `00149EE8` | `func_00149EE8` - -> `Lurker_TurnToTarget` 2 | fourth band handler of map_lurker_action_step; keeps turning toward the target at 10 degrees a frame while it is within 10 degrees, else plays turn anim 0xE and lerps the yaw toward the target over 20 frames; leaves for map_lurker_action_attack / func_0014A500 when the band changes |
 | 2026-12-10 | `0014A500` | `func_0014A500` - -> `Lurker_AimSpit` 2 | third band handler of map_lurker_action_step (also the strafe band of Lurker_TurnToTarget); faces the target (50 degrees a frame within 5 degrees, else turn anim 0xE and a 20-frame yaw lerp) and queues map_w49_d_lurker_spit after 120 frames |
+| 2026-12-10 | `00142A68` | `func_00142A68` - -> `SentryScout_StrafeFire` 2 | first two band handlers of the sentry scout (map_w31_j_sentry_action, sentry_scout_*); drifts sideways against the target's facing (vel_x, clamped) and backward, fires shot 0x8B, after a burst of 3-4 shots sets sentry_scout_set_cooldown, and after 60 frames re-picks the band |
 
 ## Functions
 
@@ -823,6 +824,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00142900` | map_w31_j_stalker_clear_orb | 0 | inherited from the handover, not reviewed |
 | `00142920` | map_w31_j_sentry_init | 0 | inherited from the handover, not reviewed |
 | `001429F0` | map_w31_j_sentry_action | 0 | inherited from the handover, not reviewed |
+| `00142A68` | SentryScout_StrafeFire | 2 | first two band handlers of the sentry scout (map_w31_j_sentry_action, sentry_scout_*); drifts sideways against the target's facing (vel_x, clamped) and backward, fires shot 0x8B, after a burst of 3-4 shots sets sentry_scout_set_cooldown, and after 60 frames re-picks the band |
 | `00142C38` | sentry_scout_idle | 0 | inherited from the handover, not reviewed |
 | `00142CE0` | sentry_scout_attack_a | 0 | inherited from the handover, not reviewed |
 | `00142DF0` | sentry_scout_attack_b | 0 | inherited from the handover, not reviewed |
@@ -966,7 +968,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00149C80` | map_lurker_init | 0 | inherited from the handover, not reviewed |
 | `00149D50` | map_lurker_action_idle | 0 | inherited from the handover, not reviewed |
 | `00149DD8` | map_lurker_action_alert | 0 | inherited from the handover, not reviewed |
-| `00149EE8` | Lurker_TurnToTarget | 2 | fourth band handler of map_lurker_action_step; keeps turning toward the target at 10 degrees a frame while it is within 10 degrees, else plays turn anim 0xE and lerps the yaw toward the target over 20 frames; leaves for map_lurker_action_attack / func_0014A500 when the band changes |
+| `00149EE8` | Lurker_TurnToTarget | 2 | fourth band handler of map_lurker_action_step; keeps turning toward the target at 10 degrees a frame while it is within 10 degrees, else plays turn anim 0xE and lerps the yaw toward the target over 20 frames; leaves for map_lurker_action_attack / Lurker_AimSpit when the band changes |
 | `0014A0B8` | map_lurker_action_step | 0 | inherited from the handover, not reviewed |
 | `0014A238` | Lurker_Strafe | 2 | second band handler of map_lurker_action_step; turns toward the target and moves the lurker sideways (side from entity_w36_h_anchor_side_sign inside its area, else func_0012CE88) while anim 0xB plays, then re-picks the band handler |
 | `0014A3B0` | map_lurker_action_attack | 0 | inherited from the handover, not reviewed |

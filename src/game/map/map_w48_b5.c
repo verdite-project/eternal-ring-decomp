@@ -1,6 +1,5 @@
 /* Sentry scout shot helper (0x001432E8). */
 #include "common.h"
-#include "map/map_w48_b.h"
 #include "actor.h"
 #include "game/collision.h"
 #include "game/map.h"

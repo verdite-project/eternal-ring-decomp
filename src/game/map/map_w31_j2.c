@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_w31_j.h"
 #include "actor.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/math.h"
 #include "game/collision.h"
@@ -12,7 +13,6 @@ extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00142A68(void *ctrl, void *target);
 
 void map_w31_j_stalker_update_orb(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 world_offset[4];
@@ -79,7 +79,7 @@ void map_w31_j_sentry_action(ActorCtrl *ctrl) {
     }
 
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.1f);
-    entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68,
+    entity_w41_b_set_band_step_handler(ctrl, SentryScout_StrafeFire, SentryScout_StrafeFire,
             ACTOR_WORK(ctrl, ActorWorkCombat)->on_attack,
             ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend, NULL);
 }

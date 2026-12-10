@@ -1,6 +1,5 @@
 /* Sentry scout hit reaction callback (0x001431A0). */
 #include "common.h"
-#include "map/map_w48_b.h"
 #include "actor.h"
 #include "game/effect.h"
 #include "game/map.h"
