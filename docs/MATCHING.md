@@ -720,6 +720,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   saved register; reusing `kind` for them closes 4 instructions, separate locals do not (the
   function is still 28 off).
 
+- **A flag cleared with `addiu -0x11` (not `lui`/`ori` 0xFFFFFFEF) is a signed member.**
+  `ItemsMenu_Update` (`ui/status_panel.c`) clears bit 0x10 of the list window flags; with
+  `RingMenuList.flags` as `u32` the mask is built with `lui`/`ori` whatever the spelling (`~0x10`,
+  `~0x10U`, `0xFFFFFFEF`), as `s32` it is retail's `addiu` (34 of 240 off -> 4). No other unit moved.
+- **One local reused for unrelated values gives retail's single saved register.**
+  `RingMenu_UpdateEquipList` keeps the menu choice and, in the other arm, the panel x in one
+  register (`$16`): a `value` variable for both matches, separate `choice`/`pos_x` locals are 5 off.
+  `ItemsMenu_Update` reads the quick-use item, the list result and the sub-menu choice through one
+  variable (separate locals 46 off; with one, the rest closed by the case order and a store order).
+
 - **A word split into two halves is loaded whole only when neither half is narrowed.**
   `MessageWindow_Update` (`ui/hud_messages.c`) reads a command word of `message_window.entries`
   and splits it into kind (top half) and value; with an `s16 value = cmd & 0xFFFF;` gcc replaces

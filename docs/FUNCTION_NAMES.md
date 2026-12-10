@@ -654,6 +654,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001727D0` | `func_001727D0` - -> `StatusMenu_ShowDetail` 2 | draws the Status Detail title bar and slides the detail page (func_001694A0) in and out until cancel |
 | 2026-12-10 | `00171880` | `func_00171880` - -> `RingMenu_UpdateMainList` 2 | opens list menu 0 and turns its five choices into the sub-menu states (lists 5, 1, 4), choice 9 closes |
 | 2026-12-10 | `001734F8` | `func_001734F8` - -> `MagGemMenu_Update` 2 | draws the Mag Gems title, builds the list with ring_build_magic_list and shows the picked gem description |
+| 2026-12-10 | `00172E30` | `func_00172E30` - -> `ItemsMenu_Update` 2 | draws the Items title, builds the list with sound_w47_e_build_item_list, sets the quick-use item and posts item_use_request |
+| 2026-12-10 | `001731F0` | `func_001731F0` - -> `RingsMenu_Update` 2 | draws the Rings title, lists ring_build_owned_list entries by spell_entry_table name and shows the element panel |
+| 2026-12-10 | `00173738` | `func_00173738` - -> `WeaponsMenu_Update` 2 | draws the Weapons title, lists sound_w49_a_build_ring_list(0) entries by ring_info_table name and shows the element panel |
+| 2026-12-10 | `00171AA8` | `func_00171AA8` - -> `RingMenu_UpdateEquipList` 2 | runs list menu 1 and leaves for the equipped-ring labels (RingMenu_FormatEquippedLabels) or the accessory name screen |
 
 ## Functions
 
@@ -2055,10 +2059,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0016E408` | item_act_d_draw_page_tabs | 0 | inherited from the handover, not reviewed |
 | `001717A8` | item_act_d_close_ring_menu | 0 | inherited from the handover, not reviewed |
 | `00171880` | RingMenu_UpdateMainList | 2 | opens list menu 0 and turns its five choices into the sub-menu states (lists 5, 1, 4), choice 9 closes |
+| `00171AA8` | RingMenu_UpdateEquipList | 2 | runs list menu 1 and leaves for the equipped-ring labels (RingMenu_FormatEquippedLabels) or the accessory name screen |
 | `001727D0` | StatusMenu_ShowDetail | 2 | draws the Status Detail title bar and slides the detail page (func_001694A0) in and out until cancel |
 | `001729E0` | item_act_e_menu_top | 0 | inherited from the handover, not reviewed |
 | `00172C20` | item_act_e_menu_sub | 0 | inherited from the handover, not reviewed |
+| `00172E30` | ItemsMenu_Update | 2 | draws the Items title, builds the list with sound_w47_e_build_item_list, sets the quick-use item and posts item_use_request |
+| `001731F0` | RingsMenu_Update | 2 | draws the Rings title, lists ring_build_owned_list entries by spell_entry_table name and shows the element panel |
 | `001734F8` | MagGemMenu_Update | 2 | draws the Mag Gems title, builds the list with ring_build_magic_list and shows the picked gem description |
+| `00173738` | WeaponsMenu_Update | 2 | draws the Weapons title, lists sound_w49_a_build_ring_list(0) entries by ring_info_table name and shows the element panel |
 | `001748E0` | LoadMenu_PickCard | 2 | draws the Load Data title, opens list menu 6 and stores the chosen memory card port before switching to the load screen |
 | `00174AD0` | LoadMenu_Run | 2 | draws Load Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 1) / McSave_UpdateScreen |
 | `00174C30` | SaveMenu_PickCard | 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |

@@ -8,6 +8,7 @@
 #include "sdk/stdio.h"
 #include "game/effect.h"
 #include "game/ring.h"
+#include "game/sound.h"
 #include "game/libdev.h"
 #include "game/input.h"
 #include "game_work.h"
@@ -966,7 +967,7 @@ void RingMenu_UpdateMainList(void) {
             ring_clear_menu_selection();
             ring_menu_work.page_index = 1;
             ring_menu_work.state = 3;
-            ListMenu_Open(1, ring_menu_work.unk_12);
+            ListMenu_Open(1, ring_menu_work.equip_menu_sel);
 
             return;
         case 2:
@@ -994,7 +995,80 @@ void RingMenu_UpdateMainList(void) {
     ring_menu_work.step++;
 }
 
-INCLUDE_ASM(func_00171AA8);
+void RingMenu_UpdateEquipList(void) {
+    /* retail reserves this frame space and never uses it */
+    s8 unused[0x50];
+    s32 step;
+    s32 slide;
+    /* the menu choice, then the panel x: one variable in retail */
+    s32 value;
+    s32 height;
+
+    (void)unused;
+    step = ring_menu_work.step;
+    if (ring_menu_work.equip_slots[0] == 0) {
+        func_00166CD0();
+        StatusPanel_DrawStats(0x1C, 0x10);
+        func_00169FC8(0x190, 0x14);
+        func_0016A808(0x1A0, 0x6C, 0x90, 0);
+        func_0016B6F0(0, -1);
+        value = func_0016B6F0(1, 0);
+        switch (value) {
+        case 8:
+            item_act_a_set_cursor_target(0x2C, ring_menu_work.page_index * 0x10 + 0x70, 0xC);
+            break;
+        case 0:
+            ring_clear_menu_selection();
+            ring_menu_work.state = 1;
+            ring_menu_work.step = 0x10;
+            break;
+        default:
+            if (value & 0x100) {
+                ring_menu_work.equip_menu_sel = value & 0xFF;
+                ring_menu_work.equip_slots[0] = 1;
+                effect_emit_a_close_menu(0);
+                effect_emit_a_close_menu(1);
+            }
+
+            break;
+        }
+    } else {
+        func_00166CD0();
+        slide = 0x10 - step;
+        StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
+        value = 0x288 - (slide * 0xF8) / 16;
+        func_00169FC8(value, 0x14);
+        (void)&height;
+        if (ring_menu_work.equip_menu_sel == 0) {
+            value = 0x1A0 - (step * 0x38) / 16;
+            height = step * 3 + 0x90;
+        }
+
+        if (ring_menu_work.equip_menu_sel == 1) {
+            value = 0x1A0 - (step * 0x178) / 16;
+            height = step * 3 + 0x90;
+        }
+
+        if (ring_menu_work.equip_menu_sel == 2) {
+            value = 0x1A0 - (step * 0x38) / 16;
+            height = step * 3 + 0x90;
+        }
+
+        func_0016A808(value, 0x6C - (step * 0x52) / 16, height, 0);
+        ring_menu_work.step++;
+        if (ring_menu_work.step >= 0x11) {
+            ring_clear_menu_selection();
+            if (ring_menu_work.equip_menu_sel < 2) {
+                ring_menu_work.state = 4;
+                RingMenu_FormatEquippedLabels();
+            } else {
+                ring_menu_work.state = 0xF;
+                ring_format_accessory_name();
+            }
+        }
+    }
+}
+
 INCLUDE_ASM(func_00171D38);
 INCLUDE_ASM(func_00172390);
 
@@ -1166,8 +1240,185 @@ void item_act_e_menu_sub(void) {
     }
 }
 
-INCLUDE_ASM(func_00172E30);
-INCLUDE_ASM(func_001731F0);
+void ItemsMenu_Update(void) {
+    s32 i;
+    s32 value;
+    s32 open;
+
+    func_00166CD0();
+    func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x122, 0xA, "Items");
+    if (ring_menu_work.step == 0) {
+        sound_w47_e_build_item_list();
+        ring_menu_buffer->name_list.flags = 0x8C;
+        ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
+        ring_menu_buffer->name_list.prev_selected = 999;
+        ring_menu_buffer->name_list.pos_x = 0x10;
+        ring_menu_buffer->name_list.pos_y = 0x1C;
+        ring_menu_buffer->name_list.width = 0x120;
+        ring_menu_buffer->name_list.height = 0x88;
+        ring_menu_buffer->name_list.page_rows = 11;
+        ring_menu_buffer->name_list.selected = 0;
+        ring_menu_buffer->name_list.icon_id = 0;
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            strcpy(ring_menu_buffer->names[i],
+                    item_info_table[(s8)ring_menu_list_entries[i].slot_id].name);
+        }
+
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            ring_menu_buffer->icon_ids[i] = ring_menu_list_entries[i].quantity;
+        }
+
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            ring_menu_buffer->magic_ids[i] = ring_menu_list_entries[i].category;
+        }
+
+        item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
+    }
+
+    func_00167B20(0x170, 0x6C, 0xC0, 0, 0x60);
+    item_act_a_draw_item_icon(7, 6, 0x180, 0x70);
+    value = game_work_state.active_item;
+    if (value != 0) {
+        item_act_h_draw_text_fmt_a(0x188, 0x7C, item_info_table[value].name);
+    }
+
+    func_0016C2D8(0, ring_menu_work.equip_slots[7], 0x170, 0x1C, 1);
+    value = func_0016CAC0(&ring_menu_buffer->name_list);
+    if (value == 1) {
+        ring_load_category_desc(0,
+                ring_menu_work.equip_slots[7] =
+                        (s8)ring_menu_list_entries[ring_menu_buffer->name_list.selected].slot_id);
+    }
+
+    if (value == 4) {
+        ring_menu_work.equip_slots[7] =
+                (s8)ring_menu_list_entries[ring_menu_buffer->name_list.selected].slot_id;
+        ring_menu_buffer->name_list.flags |= 0x10;
+        ListMenu_Open(9, 0);
+        D_00344A49[0] = 2;
+        ring_menu_work.equip_slots[0] = 1;
+    }
+
+    if (value == 6) {
+        CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(1);
+        if (game_work_state.active_item == ring_menu_work.equip_slots[7]) {
+            game_work_state.active_item = 0;
+        } else {
+            game_work_state.active_item = ring_menu_work.equip_slots[7];
+        }
+    }
+
+    if (value == 9) {
+        ring_clear_menu_selection();
+        ring_menu_work.state = 1;
+
+        return;
+    }
+
+    open = ring_menu_work.equip_slots[0];
+    if (open == 1) {
+        value = func_0016B6F0(9, 0);
+        switch (value) {
+        case 8:
+            ring_menu_buffer->name_list.prev_selected = 999;
+            break;
+        case 0:
+            ring_menu_work.equip_slots[0] = 0;
+            ring_menu_buffer->name_list.flags &= ~0x10;
+            break;
+        default:
+            if (value & 0x100) {
+                if ((value & 0xFF) == 0) {
+                    ring_menu_work.result = -1;
+                    item_use_request.pending = open;
+                    item_use_request.item_id = ring_menu_work.equip_slots[7];
+
+                    return;
+                }
+
+                D_00344A44[0] = open;
+            }
+
+            break;
+        }
+    }
+
+    ring_menu_work.step++;
+}
+
+void RingsMenu_Update(void) {
+    s32 result;
+    s32 i;
+    s32 row;
+    s32 pos_y;
+
+    func_00166CD0();
+    func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x122, 0xA, "Rings");
+    if (ring_menu_work.step == 0) {
+        ring_build_owned_list();
+        ring_menu_buffer->name_list.flags = 0x4C;
+        ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
+        ring_menu_buffer->name_list.prev_selected = 999;
+        ring_menu_buffer->name_list.pos_x = 0x10;
+        ring_menu_buffer->name_list.pos_y = 0x1C;
+        ring_menu_buffer->name_list.width = 0x120;
+        ring_menu_buffer->name_list.height = 0x88;
+        ring_menu_buffer->name_list.page_rows = 11;
+        ring_menu_buffer->name_list.selected = 0;
+        ring_menu_buffer->name_list.icon_id = 1;
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            strcpy(ring_menu_buffer->names[i],
+                    spell_entry_table[(s8)ring_menu_list_entries[i].slot_id].name);
+        }
+
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            ring_menu_buffer->icon_ids[i] = ring_menu_list_entries[i].quantity;
+        }
+
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            ring_menu_buffer->magic_ids[i] = ring_menu_list_entries[i].category;
+        }
+
+        item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
+    }
+
+    func_0016C2D8(1, ring_menu_work.equip_slots[7], 0x170, 0x1C, 1);
+    result = func_0016CAC0(&ring_menu_buffer->name_list);
+    ring_menu_work.step++;
+    if (ring_menu_work.equip_slots[0] == 0) {
+        if (result == 1) {
+            ring_load_category_desc(
+                    1, ring_menu_work.equip_slots[7] =
+                               (s8)ring_menu_list_entries[ring_menu_buffer->name_list.selected]
+                                       .slot_id);
+        }
+
+        if (result == 9) {
+            ring_menu_work.equip_slots[1] = 0;
+            ring_clear_menu_selection();
+            ring_menu_work.state = 1;
+        }
+
+        if (result == 5) {
+            CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(1);
+            ring_menu_work.equip_slots[1] = ring_menu_work.equip_slots[1] == 0;
+        }
+    }
+
+    if (ring_menu_work.equip_slots[1] == 1) {
+        row = (ring_menu_buffer->name_list.selected - ring_menu_buffer->name_list.scroll) * 14;
+        pos_y = row + 0x30;
+        if (pos_y >= 0xAA) {
+            pos_y = row + 4;
+        }
+
+        UiPanel_DrawBackground(0x40, pos_y, 0x1A0, 0x20, 0xC0);
+        func_00167B20(0x40, pos_y, 0x160, 0, 0x90);
+        func_0016DFF8(0x40, pos_y, spell_entry_table[ring_menu_work.equip_slots[7]].elem_power);
+    }
+}
 
 void MagGemMenu_Update(void) {
     s32 result;
@@ -1220,7 +1471,77 @@ void MagGemMenu_Update(void) {
     }
 }
 
-INCLUDE_ASM(func_00173738);
+void WeaponsMenu_Update(void) {
+    s32 result;
+    s32 i;
+    s32 row;
+    s32 pos_y;
+
+    func_00166CD0();
+    func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x116, 0xA, "Weapons");
+    if (ring_menu_work.step == 0) {
+        sound_w49_a_build_ring_list(0);
+        ring_menu_buffer->name_list.flags = 0x4C;
+        ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
+        ring_menu_buffer->name_list.prev_selected = 999;
+        ring_menu_buffer->name_list.pos_x = 0x10;
+        ring_menu_buffer->name_list.pos_y = 0x1C;
+        ring_menu_buffer->name_list.width = 0x120;
+        ring_menu_buffer->name_list.height = 0x88;
+        ring_menu_buffer->name_list.page_rows = 11;
+        ring_menu_buffer->name_list.selected = 0;
+        ring_menu_buffer->name_list.icon_id = 3;
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            strcpy(ring_menu_buffer->names[i],
+                    ring_info_table[(s8)ring_menu_list_entries[i].slot_id].name);
+        }
+
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            ring_menu_buffer->icon_ids[i] = ring_menu_list_entries[i].quantity;
+        }
+
+        for (i = 0; i < ring_menu_entry_count; i++) {
+            ring_menu_buffer->magic_ids[i] = ring_menu_list_entries[i].category;
+        }
+
+        item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
+    }
+
+    ring_menu_work.step++;
+    func_0016C2D8(3, ring_menu_work.equip_slots[7], 0x170, 0x1C, 1);
+    result = func_0016CAC0(&ring_menu_buffer->name_list);
+    if (result == 1) {
+        ring_load_category_desc(3,
+                ring_menu_work.equip_slots[7] =
+                        (s8)ring_menu_list_entries[ring_menu_buffer->name_list.selected].slot_id);
+    }
+
+    if (result == 9) {
+        ring_clear_menu_selection();
+        ring_menu_work.state = 1;
+
+        return;
+    }
+
+    if (result == 5) {
+        CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(1);
+        ring_menu_work.equip_slots[1] = ring_menu_work.equip_slots[1] == 0;
+    }
+
+    if (ring_menu_work.equip_slots[1] == 1) {
+        row = (ring_menu_buffer->name_list.selected - ring_menu_buffer->name_list.scroll) * 14;
+        pos_y = row + 0x30;
+        if (pos_y >= 0xAA) {
+            pos_y = row + 4;
+        }
+
+        UiPanel_DrawBackground(0x40, pos_y, 0x1A0, 0x20, 0xC0);
+        func_00167B20(0x40, pos_y, 0x160, 0, 0x90);
+        func_0016DFF8(0x40, pos_y, ring_info_table[ring_menu_work.equip_slots[7]].elem_power);
+    }
+}
+
 INCLUDE_ASM(func_00173A20);
 INCLUDE_ASM(func_001741C8);
 INCLUDE_ASM(func_001746C0);

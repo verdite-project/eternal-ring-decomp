@@ -33,7 +33,7 @@ void System_ClearWorkBuffers(void) {
     Memory_ZeroWords(menu_spell_slots, 0x5000);
     Memory_ZeroWords(&game_clock_state, 6);
     Player_InitStats();
-    Memory_ZeroWords(D_00210370, 0x10);
+    Memory_ZeroWords(&item_use_request, 0x10);
     D_0035B8E4 = 0;
     for (i = 0; i < 0x100; i++) {
         func_00103F68(&entity_model_slots[i]);

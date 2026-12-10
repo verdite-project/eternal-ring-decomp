@@ -15,7 +15,7 @@ typedef struct {
 /* A scrolling list window of the ring/item menu (two of them in ring_menu_buffer): its step and
    state, position and size, rows per page, entry count, selection and scroll. */
 typedef struct {
-    u32 flags;
+    s32 flags;
     s16 step;
     s16 state;
     s16 pos_x;
@@ -69,7 +69,7 @@ typedef struct {
     s32 frame_count;
     s32 result;
     s16 page_index;
-    s16 unk_12;
+    s16 equip_menu_sel; /* the choice of list menu 1 (the equipment sub-menu) */
     s16 sub_menu_a;
     s16 sub_menu_b;
     s16 card_port_sel; /* the memory card port picked in the load/save menu, the list row to reopen */

@@ -78,8 +78,20 @@ typedef struct {
     u8 pad_38[0x7C8];
 } ItemTexState;
 
+/* An item use the menu hands to the main loop (item_use_request, 0x40 bytes): the loop uses
+   item_id through func_0012AA70 on its next pass and clears the request. */
+typedef struct {
+    s16 pending;
+    s16 item_id;
+    u8 pad_04[0x3C];
+} ItemUseRequest;
+
 extern ItemTexState *item_tex_state;
 extern ItemTexState D_002103B0;
+extern ItemUseRequest item_use_request;
+/* reached by absolute address in retail (no small-data access), so declared as arrays */
+extern s32 D_00344A44[];
+extern u8 D_00344A49[];
 
 /* An item dropped by a killed enemy: its model (a copy of the stage item model with the same
    id), frames alive, slot number + 1 while in use (0: free) and kind (1: falls to the floor,
