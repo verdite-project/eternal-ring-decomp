@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 228 |
-| 1 | subsystem clear, exact role guessed | 36 |
+| 1 | subsystem clear, exact role guessed | 37 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -398,6 +398,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00197B28` | `func_00197B28` - -> `CureWaveSpell_SpawnCastSprites` 1 | screen sprite bursts (kind 0x35, two loops of 8 and 32) spawned once by ring_spell_cure_init when the cure spell is cast |
 | 2026-12-10 | `0019A408` | `func_0019A408` - -> `WaveSpell_Init` 1 | init entry of spell kind 0x56 in the init table D_0034BB30; its state table D_0034C2D8 runs the wave states (spin emitters func_001A8888) |
 | 2026-12-10 | `0019ACD8` | `func_0019ACD8` - -> `WaveSpell_Strike` 1 | state 3 of the wave spell (state table D_0034C2D8): at timer 0x3C it adds the target health as hit damage and bursts particles, at 0x2D a second burst |
+| 2026-12-10 | `001969F8` | `func_001969F8` - -> `VortexSpell_Shrink` 1 | state 2 of the vortex spell (state table D_0034C278): its ring sizes shrink each frame (unk_3C -= 32, unk_40 *= 0.95) while the orb fades |
 
 ## Functions
 
@@ -2025,6 +2026,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00196570` | map_spell_vortex_charge | 0 | inherited from the handover, not reviewed |
 | `00196690` | VortexSpell_Grow | 1 | State 1 of the kind updated by map_spell_vortex_update (state table D_0034C278): in its last 20 frames draws the ring (func_001A4A68) and grows its second size by 2.5 a frame. |
 | `00196818` | VortexSpell_Strike | 1 | State 2 of the same kind: draws the ring, at timer 145 spawns rings with a sound and tests the spell for hits (func_0017C738), then flashes the screen. |
+| `001969F8` | VortexSpell_Shrink | 1 | state 2 of the vortex spell (state table D_0034C278): its ring sizes shrink each frame (unk_3C -= 32, unk_40 *= 0.95) while the orb fades |
 | `00196C00` | map_spell_vortex_fade | 0 | inherited from the handover, not reviewed |
 | `00196CD0` | ring_spell_snare_hide_target | 0 | inherited from the handover, not reviewed |
 | `00196CE0` | ring_spell_snare_release_target | 0 | inherited from the handover, not reviewed |

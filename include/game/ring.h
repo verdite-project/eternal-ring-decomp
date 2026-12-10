@@ -250,7 +250,7 @@ void ring_cast_i_spell_b_update(Spell *spell);
 void ring_cast_i_spell_c_update(Spell *spell);
 void VortexSpell_Grow(Spell *spell);
 void VortexSpell_Strike(Spell *spell);
-void func_001969F8(Spell *spell);
+void VortexSpell_Shrink(Spell *spell);
 void ring_spell_snare_hide_target(Spell *spell);
 void ring_spell_snare_release_target(Spell *spell);
 void ring_spell_snare_init(Spell *spell);

@@ -75,4 +75,32 @@ void VortexSpell_Strike(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_001969F8);
+void VortexSpell_Shrink(Spell *spell) {
+    Vec4 orb_color;
+    Vec4 color;
+    f32 alpha;
+
+    orb_color = D_00355D90;
+    color = effect_color_128_vec4;
+    if (spell->timer < 0x40U) {
+        orb_color.vec[0] = orb_color.vec[1] = orb_color.vec[2] = (f32)spell->timer * 4.0f;
+    } else {
+        orb_color.vec[0] = orb_color.vec[1] = orb_color.vec[2] = 255.0f;
+    }
+
+    ring_cast_h_spawn_orb_a(spell, orb_color.vec);
+    if (spell->timer >= 0x40U) {
+        alpha = (f32)(spell->timer - 0x40) * 0.015625f;
+        color.vec[0] = color.vec[1] = color.vec[2] = 128.0f;
+        effect_w33_c_spawn_camera_flash(color.vec, alpha);
+        func_001A4BC8(spell);
+    }
+
+    color.vec[0] = color.vec[1] = (f32)spell->timer * 223.0f * 0.0078125f + 32.0f;
+    color.vec[2] = (f32)spell->timer * 127.0f * 0.0078125f + 128.0f;
+    func_001A4A68(spell, SPELL_WORK(spell, SpellWorkVortex)->unk_3C,
+            SPELL_WORK(spell, SpellWorkVortex)->unk_40, 0.4f);
+    SPELL_WORK(spell, SpellWorkVortex)->unk_3C -= 32.0f;
+    SPELL_WORK(spell, SpellWorkVortex)->unk_40 *= 0.95f;
+    func_001A4BC8(spell);
+}

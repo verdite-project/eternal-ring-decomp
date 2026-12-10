@@ -2299,6 +2299,7 @@ map_spell_vortex_update = 0x00196538; // type:func
 map_spell_vortex_charge = 0x00196570; // type:func
 VortexSpell_Grow = 0x00196690; // type:func
 VortexSpell_Strike = 0x00196818; // type:func
+VortexSpell_Shrink = 0x001969F8; // type:func
 map_spell_vortex_fade = 0x00196C00; // type:func
 ring_spell_snare_hide_target = 0x00196CD0; // type:func
 ring_spell_snare_release_target = 0x00196CE0; // type:func
