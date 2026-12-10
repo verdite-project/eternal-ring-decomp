@@ -25,7 +25,7 @@ void Script_InitVms(u32 *code) {
         Script_FillWords(script_vm_contexts[i].cmds, sizeof(ScriptCmd) / sizeof(s32), 0);
         script_vm_contexts[i].script_id = 0;
     }
-    func_001BE770();
+    Script_BindModelTables();
 }
 
 INCLUDE_ASM(func_001BCE20);
@@ -243,7 +243,8 @@ void Script_ReadOperand(ScriptVm *vm, u32 *operand, ScriptArg *out) {
 
 void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
-    u8 *addr = script_var_tables[packed & 0xFF] + offset;
+    u8 *table = script_var_tables[packed & 0xFF];
+    u8 *addr = table + offset;
 
     switch (type) {
     case 0:
@@ -327,7 +328,8 @@ void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32
 
 void save_w41_a_write_table_var(ScriptArg *src, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
-    u8 *addr = script_var_tables[packed & 0xFF] + offset;
+    u8 *table = script_var_tables[packed & 0xFF];
+    u8 *addr = table + offset;
 
     switch (type) {
     case 0:

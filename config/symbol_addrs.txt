@@ -2744,6 +2744,7 @@ Script_LoadStageBgmPack = 0x001BE5A0; // type:func
 Script_PlayStream = 0x001BE678; // type:func
 script_op_stop_effect = 0x001BE6D8; // type:func
 script_get_target_entity = 0x001BE700; // type:func
+Script_BindModelTables = 0x001BE770; // type:func
 script_op_stop = 0x001BE7A0; // type:func
 script_op_set_entity_state = 0x001BE7A8; // type:func
 script_op_wait_entity_done = 0x001BE830; // type:func

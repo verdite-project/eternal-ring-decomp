@@ -13,5 +13,4 @@
 extern f32 sin_cos_table[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_003560D0;
-extern ModelInstance *stage_actor_model_slots;
 #endif

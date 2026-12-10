@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 121 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 326 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 327 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -606,6 +606,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BE4D8` | `func_001BE4D8` - -> `Script_LoadBgmPack` 2 | frees the stage BGM, reads CD entry 0x708 + args[0] into the arena, waits for the read, queues it as the BGM pack and waits for the load |
 | 2026-12-10 | `001BE5A0` | `func_001BE5A0` - -> `Script_LoadStageBgmPack` 2 | the Script_LoadBgmPack steps for the BGM pack the stage header names (bgm_kind) |
 | 2026-12-10 | `001BE678` | `func_001BE678` - -> `Script_PlayStream` 2 | starts stream slot args[0]/args[1] once, then waits for the stream command and resumes the stream |
+| 2026-12-10 | `001BE770` | `func_001BE770` - -> `Script_BindModelTables` 2 | points script variable tables 1-4 at the stage, prop, actor and item model arrays; Script_InitVms calls it |
 
 ## Functions
 
@@ -2678,6 +2679,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BE678` | Script_PlayStream | 2 | starts stream slot args[0]/args[1] once, then waits for the stream command and resumes the stream |
 | `001BE6D8` | script_op_stop_effect | 0 | inherited from the handover, not reviewed |
 | `001BE700` | script_get_target_entity | 0 | inherited from the handover, not reviewed |
+| `001BE770` | Script_BindModelTables | 2 | points script variable tables 1-4 at the stage, prop, actor and item model arrays; Script_InitVms calls it |
 | `001BE7A0` | script_op_stop | 0 | inherited from the handover, not reviewed |
 | `001BE7A8` | script_op_set_entity_state | 0 | inherited from the handover, not reviewed |
 | `001BE830` | script_op_wait_entity_done | 0 | inherited from the handover, not reviewed |

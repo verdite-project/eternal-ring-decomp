@@ -46,9 +46,9 @@ typedef struct {
     u8 pad_210[3];
     s8 clock_pause_a;
     s8 clock_pause_b;
-    s8 fade_mode; /* the running screen fade's kind, 0 when none */
-    s16 fade_level; /* the fade's progress, counted up by fade_speed to 0xFF */
-    s8 fade_speed;
+    s8 fade_mode; /* 0 none; 1, 2, 3: the full-screen fade func_00117FC0 draws */
+    s16 fade_level; /* 0 to 0xFF, the fade quad colour (2: 0xFF minus it) */
+    s8 fade_speed; /* added to fade_level each frame */
     u8 pad_219;
     u8 cam_anchor_flag_a;
     u8 cam_anchor_flag_b;

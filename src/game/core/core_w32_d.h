@@ -12,7 +12,6 @@ typedef void (*CoreW32DStageInitFunc)(void);
 extern CoreW32DStageInitFunc stage_init_table[];
 extern s32 current_stage_id;
 extern ModelInstance *stage_model_slots;
-extern ModelInstance *stage_actor_model_slots;
 extern u32 D_01ADE260[];
 extern u32 D_01ADE2E0[];
 

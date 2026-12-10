@@ -141,7 +141,7 @@ extern s8 D_001FF994[];
 extern s8 D_001FF99A[];
 extern s8 D_001FF99B[];
 extern ScriptOpFn D_0034CA10[];
-extern u8 *script_var_tables[];
+extern void *script_var_tables[];
 extern ScriptOpFn D_0034CCA0[];
 extern ScriptOpFn D_0034CE30[];
 extern ScriptVm *script_vm_current;
@@ -153,7 +153,7 @@ extern ScriptExternalState D_0034B6E0;
 extern f32 D_0035BAC0;
 
 void Script_InitVms(u32 *code);
-void func_001BE770(void);
+void Script_BindModelTables(void);
 void func_001BE250(ScriptCmd *cmd);
 s32 script_vm_is_active(s32 slot_idx);
 u32 *script_vm_skip_op(u32 *code);

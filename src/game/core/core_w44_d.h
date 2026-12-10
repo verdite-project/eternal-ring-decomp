@@ -9,5 +9,4 @@
 #include "game_work.h"
 
 extern ModelInstance *stage_prop_model_slots;
-extern ModelInstance *stage_actor_model_slots;
 #endif

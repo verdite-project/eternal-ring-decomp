@@ -624,6 +624,8 @@ extern ModelInstance entity_model_slots[0x100];
 /* The stage environment models (StageControl.slot_count of them). */
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
+/* The stage actor models. */
+extern ModelInstance *stage_actor_model_slots;
 /* The stage's item models (StageControl.item_count of them): hidden once taken, and the
    templates item drops are copied from. */
 extern ModelInstance *stage_item_model_slots;
