@@ -13,7 +13,65 @@
 #include "game/sound.h"
 #include "include_asm.h"
 
-INCLUDE_ASM(func_001B1248);
+void func_001B1248(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 wobble;
+    s32 hit;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = D_00356020;
+    color = D_00356030;
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    effect_spell_state_funcs[0](spell);
+    hit = func_0017C738(spell, 2, 1.0f);
+    if (hit != 0) {
+        switch (hit) {
+        case 1:
+        case 0x100:
+        case 0x200:
+            sound_ops_a_play_se_3d(0x1F5, 0x3C006C, spell->pos, 2560.0f);
+            spell->timer = 0x1F;
+            spell->state = 1;
+            spell->active_flag = 0;
+            break;
+        }
+    } else {
+        effect_particle_params.life = 1;
+        effect_particle_params.fade = 0;
+        effect_particle_params.ctrl = 0;
+        color.vec[0] = 0.0f;
+        color.vec[1] = color.vec[2] = 192.0f;
+        scale.vec[0] = scale.vec[1] = scale.vec[2] = 3.0f;
+        Particle_Spawn(0x22, 0x14, spell->pos, spell->rot, scale.vec, color.vec);
+        effect_particle_params.life = 0xF;
+        effect_particle_params.fade = 4;
+        effect_particle_extra.unk_00 = 0.12f;
+        effect_particle_params.ctrl = 0;
+        effect_particle_extra.unk_04 = 0.02f;
+        effect_particle_extra.unk_08 = (f32)(game_frame_counter & 0x3F) * 0.015625f * TWO_PI + -PI;
+        wobble = D_001F5380[game_frame_counter & 0xFF] * 0.7f;
+        rot[2] = 0.1f;
+        rot[3] = 1.0f;
+        scale.vec[0] = 1.5f;
+        rot[0] = -spell->rot[0] + 0.35f - wobble;
+        rot[1] = spell->rot[1] + PI + 0.35f - wobble;
+        scale.vec[1] = 0.2f;
+        effect_particle_extra.color[0] = 16.0f;
+        effect_particle_extra.color[1] = 48.0f;
+        effect_particle_extra.color[2] = 192.0f;
+        color.vec[0] = 32.0f;
+        color.vec[1] = 64.0f;
+        color.vec[2] = 224.0f;
+        color.vec[3] = 128.0f;
+        Particle_Spawn(4, 0x14, spell->pos, rot, scale.vec, color.vec);
+    }
+}
 
 void func_001B1578(Spell *spell) {
     f32 pos[4];
