@@ -74,7 +74,7 @@ void mapobj_winged_update_wings(ModelInstance *actor, f32 tilt) {
     Matrix_Multiply(basis, basis, rot_mat);
     entity_act_h_transpose_matrix(bone_mat, actor->bones[5].mat);
     Matrix_Multiply(basis, bone_mat, basis);
-    func_0012EEB0(euler, basis);
+    Matrix_ToEulerYZX(euler, basis);
     for (i = 0; i < 4; i++) {
         entity_act_h_ease_angle_toward(&actor->bones[25].rot[i], euler[i], 1.0f);
         entity_act_h_ease_angle_toward(&actor->bones[20].rot[i], euler[i], 1.0f);

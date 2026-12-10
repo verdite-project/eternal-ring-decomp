@@ -115,7 +115,7 @@ void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad) {
     Matrix_Multiply(basis_mat, basis_mat, rot_mat);
     entity_act_h_transpose_matrix(bone_mat, actor->bones[4].mat);
     Matrix_Multiply(basis_mat, bone_mat, basis_mat);
-    func_0012EEB0(euler, basis_mat);
+    Matrix_ToEulerYZX(euler, basis_mat);
     for (i = 0; i < 4; i++) {
         entity_act_h_ease_angle_toward(&actor->bones[7].rot[i], euler[i], 1.0f);
         entity_act_h_ease_angle_toward(&actor->bones[11].rot[i], euler[i], 1.0f);

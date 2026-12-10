@@ -68,7 +68,8 @@ f32 entity_actor_yaw_turn_sign(ModelInstance *actor, f32 *target_pos);
 void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos);
 void entity_dir_xz_from_player(f32 *out_dir, f32 *from_pos);
 void entity_get_target_vec(f32 *out, sceVu0FMATRIX mat);
-void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
+void Matrix_ToEulerZYX(f32 *out, sceVu0FMATRIX mat);
+void Matrix_ToEulerYZX(f32 *out, sceVu0FMATRIX mat);
 void Bone_EaseRotTowardMatrix(f32 *angles, sceVu0FMATRIX mat, f32 rate);
 s32 debug_adjust_f32(u16 buttons, u16 inc_mask, u16 dec_mask, f32 *target, f32 step, s32 wrap,
         f32 min_val, f32 max_val);

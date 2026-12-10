@@ -73,7 +73,7 @@ void entity_aim_bone_euler(
     Vector_Cross(basis[0], basis[1], basis[2]);
     entity_act_h_transpose_matrix(parent_inv, actor->bones[parent_idx].mat);
     Matrix_Multiply(basis, parent_inv, basis);
-    func_0012EEB0(euler, basis);
+    Matrix_ToEulerYZX(euler, basis);
     entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[0], euler[0], rates[0]);
     entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[1], euler[1], rates[1]);
     entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[2], euler[2], rates[2]);

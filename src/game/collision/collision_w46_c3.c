@@ -7,23 +7,18 @@
 #include "game/collision.h"
 #include "game/player.h"
 
-extern void func_0012EBB0(f32 *out, f32 *mat);
-
 void collision_w46_c_flyer_turn_back(ActorCtrl *ctrl, ModelInstance *actor) {
-    f32 cross_vec[4];
-    f32 up_vec[4];
-    f32 dir_vec[4];
-    f32 unused_vec[4];
+    sceVu0FMATRIX basis;
     f32 angles[4];
 
     if (ctrl->step_state == 0) {
-        Vector_Copy(dir_vec, ctrl->fly_dir);
-        up_vec[0] = 0.0f;
-        up_vec[1] = 1.0f;
-        up_vec[2] = 0.0f;
-        up_vec[3] = 0.0f;
-        Vector_Cross(cross_vec, up_vec, dir_vec);
-        func_0012EBB0(angles, cross_vec);
+        Vector_Copy(basis[2], ctrl->fly_dir);
+        basis[1][0] = 0.0f;
+        basis[1][1] = 1.0f;
+        basis[1][2] = 0.0f;
+        basis[1][3] = 0.0f;
+        Vector_Cross(basis[0], basis[1], basis[2]);
+        Matrix_ToEulerZYX(angles, basis);
         ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = actor->rot[1];
         ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1] = angles[1];
         actor->rot[1] = angles[1];

@@ -8,7 +8,6 @@
 
 extern void entity_w31_a_bone_offset_to_world_neg(
         f32 *out, ModelInstance *actor, s32 bone_idx, u8 *offset);
-extern void func_0012EBB0(f32 *out, f32 mat[4][4]);
 
 void map_beholder_spawn_beam(ActorCtrl *ctrl, ModelInstance *actor, s32 play_sfx) {
     f32 offset[4];
@@ -16,7 +15,7 @@ void map_beholder_spawn_beam(ActorCtrl *ctrl, ModelInstance *actor, s32 play_sfx
 
     entity_w31_a_bone_offset_to_world_neg(offset, actor, 2, D_0032FF80);
     Vector_Add(offset, offset, actor->bones[2].mat[3]);
-    func_0012EBB0(rot, actor->bones[2].mat);
+    Matrix_ToEulerZYX(rot, actor->bones[2].mat);
     if ((func_0012C360(ctrl, 0x93, 0, offset, rot) != NULL) && (play_sfx != 0)) {
         Actor_PlaySfx(ctrl, 2);
     }

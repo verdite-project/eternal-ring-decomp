@@ -8,7 +8,6 @@
 #include "game/gfx.h"
 #include "game/collision.h"
 
-extern void func_0012EBB0(f32 *out, sceVu0FMATRIX mat);
 
 s32 collision_act_c_ease_tail_pitch_zero(ActorCtrl *ctrl, ModelInstance *actor, f32 rate) {
     f32 angles[4];
@@ -18,7 +17,7 @@ s32 collision_act_c_ease_tail_pitch_zero(ActorCtrl *ctrl, ModelInstance *actor, 
 
     for (bone_idx = 0x11; bone_idx < 0x17; bone_idx++) {
         ModelXform_BuildPartMatrix(actor, &actor->bones[bone_idx], bone_mat);
-        func_0012EBB0(angles, bone_mat);
+        Matrix_ToEulerZYX(angles, bone_mat);
         if (angles[0] != 0.0f) {
             if (entity_act_h_step_angle_toward(&angles[0], 0.0f, rate) == 0.0f) {
                 angles[0] = 0.0f;
@@ -26,7 +25,7 @@ s32 collision_act_c_ease_tail_pitch_zero(ActorCtrl *ctrl, ModelInstance *actor, 
 
             sceVu0RotMatrixX(bone_mat, identity_matrix, angles[0]);
             sceVu0RotMatrixY(bone_mat, bone_mat, angles[1]);
-            func_0012EEB0(actor->bones[bone_idx].rot, bone_mat);
+            Matrix_ToEulerYZX(actor->bones[bone_idx].rot, bone_mat);
             if (angles[0] != 0.0f) {
                 return 0;
             }

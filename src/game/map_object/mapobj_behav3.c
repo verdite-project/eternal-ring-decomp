@@ -92,7 +92,7 @@ void mapobj_flyer_tilt_wings(ModelInstance *actor, f32 pitch_angle) {
     Matrix_Multiply(basis, basis, rot_mat);
     entity_act_h_transpose_matrix(bone_mat, actor->bones[9].mat);
     Matrix_Multiply(basis, bone_mat, basis);
-    func_0012EEB0(euler, basis);
+    Matrix_ToEulerYZX(euler, basis);
     for (i = 0; i < 4; i++) {
         entity_act_h_ease_angle_toward(&actor->bones[26].rot[i], euler[i], 1.0f);
         entity_act_h_ease_angle_toward(&actor->bones[10].rot[i], euler[i], 1.0f);

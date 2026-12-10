@@ -58,7 +58,7 @@ void colossus_aim_core_bone(ModelInstance *actor, f32 yaw) {
     Vector_Copy(rot_mat[3], actor->bones[13].mat[3]);
     entity_act_h_transpose_matrix(bone_mat, actor->bones[4].mat);
     Matrix_Multiply(rot_mat, bone_mat, rot_mat);
-    func_0012EEB0(actor->bones[13].rot, rot_mat);
+    Matrix_ToEulerYZX(actor->bones[13].rot, rot_mat);
 }
 
 void colossus_update_bone_fx(ActorCtrl *ctrl, ModelInstance *actor) {

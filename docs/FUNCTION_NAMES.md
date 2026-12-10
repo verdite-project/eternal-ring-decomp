@@ -342,6 +342,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012F160` | `func_0012F160` - -> `Bone_EaseRotTowardMatrix` 2 | Converts a matrix to three angles (entity_get_target_vec -> func_0012EEB0) and eases each of the given angles toward them (entity_act_h_ease_angle_toward); func_0012DDA0/func_0012DF90 pass bones[i].rot. |
 | 2026-12-10 | `0012DDA0` | `func_0012DDA0` - -> `Bone_AimAtPoint` 2 | Builds an aim basis from the bone (in its parent frame) toward a world point, clamped by AimLimits, and eases the bone rotation toward it (Bone_EaseRotTowardMatrix); entity_aim_bone_clamped_deg wraps it with limits in degrees. |
 | 2026-12-10 | `0012DF90` | `func_0012DF90` - -> `Bone_AimAtPointDeg` 2 | As Bone_AimAtPoint with the limits given in degrees and a pitch offset in degrees applied to the basis (entity_act_h_rot_matrix_x) before easing. |
+| 2026-12-10 | `0012EEB0` | `func_0012EEB0` - -> `Matrix_ToEulerYZX` 2 | Copies a matrix without its translation, takes the Y angle from the rotated X axis (atan2f), the Z angle from its height, undoes both (sceVu0RotMatrixY/Z) and takes the X angle from the Z axis; all three wrapped to -PI..PI. |
+| 2026-12-10 | `0012EBB0` | `func_0012EBB0` - -> `Matrix_ToEulerZYX` 2 | As Matrix_ToEulerYZX with the Z angle taken first (atan2f of the X axis in the XY plane) and the Y angle second; when the X axis points backwards the angles are flipped by PI. |
 
 ## Functions
 
@@ -606,6 +608,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012EAB8` | entity_act_h_add_clamped_f32 | 0 | inherited from the handover, not reviewed |
 | `0012EAF8` | entity_act_h_transpose_matrix | 0 | inherited from the handover, not reviewed |
 | `0012EB60` | entity_act_h_rot_matrix_x | 0 | inherited from the handover, not reviewed |
+| `0012EBB0` | Matrix_ToEulerZYX | 2 | As Matrix_ToEulerYZX with the Z angle taken first (atan2f of the X axis in the XY plane) and the Y angle second; when the X axis points backwards the angles are flipped by PI. |
+| `0012EEB0` | Matrix_ToEulerYZX | 2 | Copies a matrix without its translation, takes the Y angle from the rotated X axis (atan2f), the Z angle from its height, undoes both (sceVu0RotMatrixY/Z) and takes the X angle from the Z axis; all three wrapped to -PI..PI. |
 | `0012F158` | entity_get_target_vec | 0 | inherited from the handover, not reviewed |
 | `0012F160` | Bone_EaseRotTowardMatrix | 2 | Converts a matrix to three angles (entity_get_target_vec -> func_0012EEB0) and eases each of the given angles toward them (entity_act_h_ease_angle_toward); func_0012DDA0/func_0012DF90 pass bones[i].rot. |
 | `0012F1D8` | DebugTune_EditS16 | 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with entity_w46_h_step_s16_range. |

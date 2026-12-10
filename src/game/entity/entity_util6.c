@@ -36,7 +36,7 @@ void entity_calc_aim_euler(
     Vector_Normalize(basis[2], basis[2]);
     Vector_Scale(basis[2], basis[2], -1.0f);
     Vector_Cross(basis[0], basis[1], basis[2]);
-    func_0012EEB0(out_euler, basis);
+    Matrix_ToEulerYZX(out_euler, basis);
 }
 
 f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg) {
