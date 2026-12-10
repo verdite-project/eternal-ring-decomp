@@ -18,17 +18,6 @@ typedef struct {
 } ItemActGCdArchive;
 
 typedef struct {
-    s32 start_x; /* 0x00 */
-    s32 start_y; /* 0x04 */
-    s32 end_x; /* 0x08 */
-    s32 end_y; /* 0x0C */
-    s32 cur_x; /* 0x10 */
-    s32 cur_y; /* 0x14 */
-    s32 step; /* 0x18 */
-    s32 duration; /* 0x1C */
-} ItemActGInterp;
-
-typedef struct {
     f32 x; /* 0x00 */
     f32 y; /* 0x04 */
     f32 z; /* 0x08 */
@@ -59,7 +48,6 @@ extern ItemActGCdReq item_cd_req;
 
 extern s32 func_001C16C0(s32 entry_index, s8 *dst_buf, s32 sector_count, s32 sync_wait);
 extern s32 printf(const s8 *fmt, ...);
-void item_act_g_interp_point(ItemActGInterp *interp);
 void item_act_g_spawn_particles(
         s32 count, s32 type, ItemActGVec4 *pos, s32 extra_0, s32 extra_1, s32 extra_2, s32 extra_3);
 void item_act_g_init_particle_vel(ItemActGParticle *particle);

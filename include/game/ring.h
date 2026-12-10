@@ -63,8 +63,6 @@ extern s32 ring_menu_entry_count;
 extern s8 magic_level_table[64];
 extern s32 D_0035C4D0;
 extern s32 D_0035C4D4;
-extern s32 D_0035C50C;
-extern s32 D_0035C510;
 
 void ring_act_aura_noop(void);
 void ring_act_bind_hold(void);

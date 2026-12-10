@@ -45,10 +45,10 @@ void RingMenu_Init(s32 mode, void *buffer) {
         ring_menu_work.result = 0;
     }
 
-    D_0035C50C = -0x80;
-    D_0035C510 = ring_menu_work.page_index * 16 + 0x70;
-    D_0035C504 = -0x80;
-    D_0035C508 = ring_menu_work.page_index * 16 + 0x70;
+    menu_cursor_drawn_x = -0x80;
+    menu_cursor_drawn_y = ring_menu_work.page_index * 16 + 0x70;
+    menu_cursor_x = -0x80;
+    menu_cursor_y = ring_menu_work.page_index * 16 + 0x70;
     item_cursor_interp.duration = 0;
     D_0035C4D4 = 0;
     for (i = 0; i < 64; i++) {
@@ -80,7 +80,7 @@ s32 RingMenu_Update(void) {
     ring_menu_state_handlers[ring_menu_work.state]();
     if (ring_menu_work.result >= 0) {
         if (D_0035C4E8 != 0) {
-            func_001680F0();
+            MenuCursor_Draw();
         }
 
         ring_draw_menu_prompts();

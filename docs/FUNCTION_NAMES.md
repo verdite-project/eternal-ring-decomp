@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 165 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 166 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1818 |
 
@@ -288,6 +288,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00166900` | `func_00166900` - -> `UiPanel_DrawBackground` 1 | Draws UI image 3 stretched over the given rectangle with the given grey level; called by the menu screens before their contents |
 | 2026-12-10 | `00165580` | `func_00165580` - -> `RingMenu_Update` 2 | Calls the ring_menu_state_handlers entry for ring_menu_work.state each frame, draws the menu prompts and counts frames while the result is not negative, returns ring_menu_work.result |
 | 2026-12-10 | `0016B5E8` | `func_0016B5E8` - -> `ListMenu_Open` 2 | Sets the list menu state to 1 with the given selection, resets every entry to the start position and sends the cursor to the selected entry; effect_emit_a_close_menu beside it sets the state back to 0 |
+| 2026-12-10 | `001680F0` | `func_001680F0` - -> `MenuCursor_Draw` 2 | Steps item_cursor_interp into menu_cursor_x/y while it runs, draws the eight-by-eight frame animation of UI image 7 at the cursor and records the drawn position |
 
 ## Functions
 
@@ -1599,6 +1600,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001676C0` | item_act_a_draw_all_category_icons | 0 | inherited from the handover, not reviewed |
 | `00167858` | item_act_a_draw_category_icon | 0 | inherited from the handover, not reviewed |
 | `00167998` | item_act_a_draw_item_icon | 0 | inherited from the handover, not reviewed |
+| `001680F0` | MenuCursor_Draw | 2 | Steps item_cursor_interp into menu_cursor_x/y while it runs, draws the eight-by-eight frame animation of UI image 7 at the cursor and records the drawn position |
 | `00168328` | item_act_a_set_cursor_target | 0 | inherited from the handover, not reviewed |
 | `00168358` | item_act_a_move_cursor_to_slot | 0 | inherited from the handover, not reviewed |
 | `00168CD8` | item_act_b_draw_element_badge | 0 | inherited from the handover, not reviewed |

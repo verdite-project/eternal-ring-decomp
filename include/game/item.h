@@ -18,8 +18,10 @@ typedef struct {
 } ItemCursorInterp;
 
 extern ItemCursorInterp item_cursor_interp;
-extern s32 D_0035C504;
-extern s32 D_0035C508;
+extern s32 menu_cursor_x;
+extern s32 menu_cursor_y;
+extern s32 menu_cursor_drawn_x;
+extern s32 menu_cursor_drawn_y;
 extern s32 D_0035C4E8;
 
 /* One entry of the icon image table loaded with the font data: a 32x32 8-bit image and its
@@ -59,7 +61,8 @@ void item_act_g_request_cd_read(s32 entry_id, void *dst_buf);
 s32 item_act_g_poll_cd_read(void);
 void item_act_g_noop_a(void);
 void item_act_g_noop_b(void);
-void func_001680F0(void);
+void item_act_g_interp_point(ItemCursorInterp *interp);
+void MenuCursor_Draw(void);
 void item_act_h_reset_font_state(void);
 void item_act_h_upload_glyph_tex(void *glyph_data, void *clut_data, s32 flags);
 void item_act_h_upload_small_glyph(s32 glyph_idx, s32 load_clut);

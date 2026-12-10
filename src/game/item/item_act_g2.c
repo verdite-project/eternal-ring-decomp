@@ -60,7 +60,7 @@ void item_act_g_noop_a(void) {}
 
 void item_act_g_noop_b(void) {}
 
-void item_act_g_interp_point(ItemActGInterp *interp) {
+void item_act_g_interp_point(ItemCursorInterp *interp) {
     f32 step_weight;
     f32 delta_x;
     f32 delta_y;
@@ -68,16 +68,16 @@ void item_act_g_interp_point(ItemActGInterp *interp) {
     f32 start_y;
 
     if (interp->duration <= interp->step) {
-        interp->cur_x = interp->end_x;
-        interp->cur_y = interp->end_y;
+        interp->cur_x = interp->target_x;
+        interp->cur_y = interp->target_y;
 
         return;
     }
 
     start_x = (f32)interp->start_x;
     start_y = (f32)interp->start_y;
-    delta_x = (f32)interp->end_x - start_x;
-    delta_y = (f32)interp->end_y - start_y;
+    delta_x = (f32)interp->target_x - start_x;
+    delta_y = (f32)interp->target_y - start_y;
     step_weight = sinf(((f32)interp->step * 1.5707963f) / (f32)interp->duration);
     interp->cur_x = (s32)(start_x + (delta_x * step_weight));
     interp->cur_y = (s32)(start_y + (delta_y * step_weight));
