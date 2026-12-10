@@ -366,6 +366,26 @@ typedef struct {
     f32 dist;
     f32 dist_step;
 } ParticleWorkVortex;
+/* Kinds that fly out along pitch_idx and yaw_idx, hang for a while, then drop under gravity and
+   bounce on a floor while they fade: the frames they hang, the floor height, the launch speed and
+   the velocity it gives, and the colour change per frame. */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 hold;
+    s32 floor_y;
+    u8 pad_60[0x10];
+    f32 speed;
+    f32 vel[3];
+    u8 pad_80[4];
+    f32 color_step[3];
+} ParticleWorkFlyDrop;
+
+/* Arc bolt kinds: the pitch the bolt was spawned with, before init turns rot[0] around. */
+typedef struct {
+    u8 pad_00[0x80];
+    f32 base_pitch;
+    u8 pad_84[0xC];
+} ParticleWorkArcBolt;
 
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
