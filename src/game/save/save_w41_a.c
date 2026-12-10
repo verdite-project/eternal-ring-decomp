@@ -1,19 +1,18 @@
 /* Script VM slot dispatch and bytecode step loop. */
 #include "common.h"
-#include "save/save_w41_a.h"
 #include "include_asm.h"
 #include "game/script.h"
 
-s32 save_w41_a_update_slots(SaveW41AScriptVm *script) {
-    SaveW41ACmdSlot *slot;
+s32 save_w41_a_update_slots(ScriptVm *script) {
+    ScriptCmd *slot;
     s32 *active_ptr;
     s32 i;
     s32 mask;
 
-    slot = script->slots;
+    slot = script->cmds;
     mask = 0x7FFFF;
     D_0035C54C = 0;
-    active_ptr = &slot->active;
+    active_ptr = &slot->opcode;
     i = 15;
     do {
         s32 opcode = *active_ptr;
@@ -36,13 +35,13 @@ s32 save_w41_a_update_slots(SaveW41AScriptVm *script) {
 
         slot++;
         i--;
-        active_ptr += sizeof(SaveW41ACmdSlot) / sizeof(s32);
+        active_ptr += sizeof(ScriptCmd) / sizeof(s32);
     } while (i >= 0);
 
     return D_0035C54C;
 }
 
-s32 save_w41_a_step_vm(SaveW41AScriptVm *script) {
+s32 save_w41_a_step_vm(ScriptVm *script) {
     s32 result = 0;
     s32 cont = 0;
     s32 running = 1;
@@ -57,7 +56,7 @@ s32 save_w41_a_step_vm(SaveW41AScriptVm *script) {
         switch (word >> 16) {
         case 0x191:
             running = 0;
-            script->active = 0;
+            script->script_id = 0;
             break;
         case 0x194:
             cont = 1;
@@ -90,7 +89,7 @@ s32 save_w41_a_step_vm(SaveW41AScriptVm *script) {
             running = cont;
             result = 1;
             code = func_001BDFA0(code, arg);
-            script->slots[func_001BCF68(script)].active = 4;
+            script->cmds[func_001BCF68(script)].opcode = 4;
             break;
         default:
             running = cont;
@@ -109,9 +108,9 @@ INCLUDE_ASM(func_001BD4C0);
 INCLUDE_ASM(func_001BD790);
 INCLUDE_ASM(func_001BDAC0);
 
-void save_w41_a_read_table_var(SaveW41AValuePair *out, u32 packed, s32 offset) {
+void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
-    u8 *addr = D_0034CBA0[packed & 0xFF] + offset;
+    u8 *addr = script_var_tables[packed & 0xFF] + offset;
 
     switch (type) {
     case 0:
@@ -136,7 +135,7 @@ void save_w41_a_read_table_var(SaveW41AValuePair *out, u32 packed, s32 offset) {
     out->type = type;
 }
 
-void save_w41_a_read_global_var(SaveW41AValuePair *out, u32 packed, s32 offset) {
+void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
     u8 *addr = &D_01B1EEB0[offset];
 
@@ -167,8 +166,7 @@ void save_w41_a_read_global_var(SaveW41AValuePair *out, u32 packed, s32 offset) 
     out->type = type;
 }
 
-void save_w41_a_read_local_var(
-        SaveW41AValuePair *out, SaveW41AScriptVm *script, u32 packed, s32 offset) {
+void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
     u8 *addr = &script->local_vars[offset];
 
@@ -199,9 +197,9 @@ void save_w41_a_read_local_var(
     out->type = type;
 }
 
-void save_w41_a_write_table_var(SaveW41AValuePair *src, u32 packed, s32 offset) {
+void save_w41_a_write_table_var(ScriptArg *src, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
-    u8 *addr = D_0034CBA0[packed & 0xFF] + offset;
+    u8 *addr = script_var_tables[packed & 0xFF] + offset;
 
     switch (type) {
     case 0:
@@ -220,7 +218,7 @@ void save_w41_a_write_table_var(SaveW41AValuePair *src, u32 packed, s32 offset) 
     }
 }
 
-void save_w41_a_write_global_var(SaveW41AValuePair *src, u32 packed, s32 offset) {
+void save_w41_a_write_global_var(ScriptArg *src, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
     u8 *addr = &D_01B1EEB0[offset];
 
@@ -245,8 +243,8 @@ void save_w41_a_write_global_var(SaveW41AValuePair *src, u32 packed, s32 offset)
     }
 }
 
-void save_w41_a_write_cur_local_var(SaveW41AValuePair *src, u32 packed, s32 offset) {
-    u8 *addr = &D_0035C380->local_vars[offset];
+void save_w41_a_write_cur_local_var(ScriptArg *src, u32 packed, s32 offset) {
+    u8 *addr = &script_vm_current->local_vars[offset];
     u32 type = (packed >> 8) & 0xFFFF;
 
     if (offset >= 0x1FD) {
@@ -270,8 +268,7 @@ void save_w41_a_write_cur_local_var(SaveW41AValuePair *src, u32 packed, s32 offs
     }
 }
 
-void save_w41_a_write_local_var(
-        SaveW41AValuePair *src, SaveW41AScriptVm *script, u32 packed, s32 offset) {
+void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
     u8 *addr = &script->local_vars[offset];
 

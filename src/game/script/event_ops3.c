@@ -2,9 +2,9 @@
 #include "game/item.h"
 #include "game/script.h"
 
-void script_op_stop_effect(ScriptOpContext *cmd) {
+void script_op_stop_effect(ScriptCmd *cmd) {
     Sound_StopStream();
-    cmd->active = 0;
+    cmd->opcode = 0;
 }
 
 ModelInstance *script_get_target_entity(s32 kind, s32 index) {
@@ -18,6 +18,6 @@ ModelInstance *script_get_target_entity(s32 kind, s32 index) {
     case 3:
         return &stage_item_model_slots[index];
     case -1:
-        return (ModelInstance *)D_0035C380->target;
+        return (ModelInstance *)script_vm_current->target;
     }
 }

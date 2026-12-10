@@ -8,11 +8,6 @@
 #include "sdk/stdlib.h"
 #include "actor.h"
 #include "game/libdev.h"
+#include "game/script.h"
 
-typedef struct {
-    u16 script_id; /* 0x000 */
-    u8 pad_002[0xC4A]; /* 0x002 */
-} ScriptVmContext;
-
-extern ScriptVmContext script_vm_contexts[24];
 #endif

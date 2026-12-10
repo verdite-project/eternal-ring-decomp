@@ -34,8 +34,6 @@ s32 craft_roll_variant(s32 mode, s32 tier);
 void player_add_hp(s32 amount);
 s32 func_001BBC00(s16 *stats, s16 *elem_power);
 void player_add_mp(s32 amount);
-s32 script_vm_is_active(s32 slot_idx);
-u32 *script_vm_skip_op(u32 *code_ptr);
 void Player_InitStats(void);
 void func_001BB030(void);
 void Ring_GetElemBonus(s32 ring_id, s16 *bonus);

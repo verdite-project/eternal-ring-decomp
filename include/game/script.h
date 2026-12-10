@@ -106,10 +106,55 @@ typedef struct ScriptWorkSpinEntity {
     s32 frames_left;
 } ScriptWorkSpinEntity;
 
+typedef void (*ScriptOpFn)(ScriptCmd *cmd);
+
+/* One script VM: the script it runs, its code pointer, the entity it acts for, its running
+   commands and its local variables. */
+typedef struct ScriptVm {
+    u16 script_id;
+    u8 pad_02[2];
+    u32 *code;
+    s32 target;
+    ScriptCmd cmds[16];
+    u8 local_vars[0x200];
+} ScriptVm;
+
 #define SCRIPT_CMD_WORK(cmd, type) ((type *)(cmd))
 
+extern s8 D_001FF990;
+extern s8 D_001FF991;
+extern s8 D_001FF992;
+extern s8 D_001FF993[];
+extern s8 D_001FF994[];
+extern s8 D_001FF99A[];
+extern s8 D_001FF99B[];
+extern ScriptOpFn D_0034CA10[];
+extern u8 *script_var_tables[];
+extern ScriptOpFn D_0034CCA0[];
+extern ScriptOpFn D_0034CE30[];
+extern ScriptVm *script_vm_current;
+extern s32 D_0035C54C;
+extern u8 D_01B1EEB0[];
+extern ScriptVm script_vm_contexts[24];
 extern f32 D_0035BAC0;
 
+s32 script_vm_is_active(s32 slot_idx);
+u32 *script_vm_skip_op(u32 *code_ptr);
+s32 func_001BCF68(ScriptVm *script);
+s32 save_w41_a_update_slots(ScriptVm *script);
+s32 save_w41_a_step_vm(ScriptVm *script);
+s32 func_001BD4C0(ScriptVm *script, u32 *code);
+u32 *func_001BD790(ScriptVm *script, u32 *code);
+void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset);
+void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset);
+void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32 offset);
+void save_w41_a_write_table_var(ScriptArg *src, u32 packed, s32 offset);
+void save_w41_a_write_global_var(ScriptArg *src, u32 packed, s32 offset);
+void save_w41_a_write_cur_local_var(ScriptArg *src, u32 packed, s32 offset);
+void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s32 offset);
+u32 *func_001BDEE8(ScriptVm *script, u32 *code);
+void save_w32_j_write_target_s32(ScriptArg *target, s32 value);
+void save_w32_j_write_target_f32(ScriptArg *target, f32 value);
 ModelInstance *script_get_target_entity(s32 kind, s32 index);
 s32 func_001BCE20(s32 param0, s32 param1);
 u32 *func_001BDFA0(u32 *code, s32 param);

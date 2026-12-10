@@ -2,10 +2,6 @@
 #include "game/script.h"
 #include "game/core.h"
 
-/* Retail calls the writer without its prototype in scope: the f32 result goes over as a
-   double. */
-extern void save_w32_j_write_target_f32(ScriptArg *target, f64 value);
-
 void func_001BF5E8(ScriptCmd *cmd) {
     if (cmd->step == 0) {
         game_work_state.fade_mode = 4;

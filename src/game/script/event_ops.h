@@ -5,31 +5,7 @@
 #include "common.h"
 #include "core/game.h"
 #include "actor.h"
-
-typedef union {
-    s32 as_s32;
-    f32 as_f32;
-    u8 as_u8;
-} ScriptOpValue;
-
-typedef struct {
-    ScriptOpValue value; /* 0x00 */
-    s32 target; /* 0x04 */
-} ScriptOpSlot;
-
-typedef struct {
-    s32 active; /* 0x00 */
-    s32 pad_04; /* 0x04 */
-    ScriptOpSlot slots[7]; /* 0x08 */
-    u8 pad_40[0x44]; /* 0x40 */
-    s32 step; /* 0x84 */
-    s32 handle; /* 0x88 */
-} ScriptOpContext;
-
-typedef struct {
-    u8 pad_00[0x08]; /* 0x00 */
-    s32 target; /* 0x08 */
-} ScriptTargetRef;
+#include "game/script.h"
 
 typedef struct {
     s32 state; /* 0x00 */
@@ -42,31 +18,29 @@ extern ScriptExternalState D_0034B6E0;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
-extern ScriptTargetRef *D_0035C380;
 
-extern void save_w32_j_write_target_s32(s32 *target, s32 value);
-void script_op_nop(ScriptOpContext *cmd);
-void script_op_wait(ScriptOpContext *cmd);
-void script_op_run_async_task(ScriptOpContext *cmd);
-void script_op_reset_state(ScriptOpContext *cmd);
-void script_op_set_pair(ScriptOpContext *cmd);
-void script_op_set_packed_pair(ScriptOpContext *cmd);
-void script_op_get_packed_pair(ScriptOpContext *cmd);
-void script_op_query_range_a(ScriptOpContext *cmd);
-void script_op_query_range_b(ScriptOpContext *cmd);
-void script_op_clear_flags(ScriptOpContext *cmd);
-void script_op_set_range_params(ScriptOpContext *cmd);
-void script_op_trigger_action_a(ScriptOpContext *cmd);
-void script_op_trigger_action_b(ScriptOpContext *cmd);
-void script_op_stop_effect(ScriptOpContext *cmd);
-void script_op_stop(ScriptOpContext *cmd);
-void script_op_set_entity_state(ScriptOpContext *cmd);
-void script_op_wait_entity_done(ScriptOpContext *cmd);
-void script_op_enable_flag(ScriptOpContext *cmd);
-void script_op_disable_flag(ScriptOpContext *cmd);
-void script_op_fade_color_lerp(ScriptOpContext *cmd);
-void script_op_set_camera_params(ScriptOpContext *cmd);
-void script_op_wait_input_mask(ScriptOpContext *cmd);
-void script_op_set_entity_sub_flag(ScriptOpContext *cmd);
-void script_op_move_entity_to(ScriptOpContext *cmd);
+void script_op_nop(ScriptCmd *cmd);
+void script_op_wait(ScriptCmd *cmd);
+void script_op_run_async_task(ScriptCmd *cmd);
+void script_op_reset_state(ScriptCmd *cmd);
+void script_op_set_pair(ScriptCmd *cmd);
+void script_op_set_packed_pair(ScriptCmd *cmd);
+void script_op_get_packed_pair(ScriptCmd *cmd);
+void script_op_query_range_a(ScriptCmd *cmd);
+void script_op_query_range_b(ScriptCmd *cmd);
+void script_op_clear_flags(ScriptCmd *cmd);
+void script_op_set_range_params(ScriptCmd *cmd);
+void script_op_trigger_action_a(ScriptCmd *cmd);
+void script_op_trigger_action_b(ScriptCmd *cmd);
+void script_op_stop_effect(ScriptCmd *cmd);
+void script_op_stop(ScriptCmd *cmd);
+void script_op_set_entity_state(ScriptCmd *cmd);
+void script_op_wait_entity_done(ScriptCmd *cmd);
+void script_op_enable_flag(ScriptCmd *cmd);
+void script_op_disable_flag(ScriptCmd *cmd);
+void script_op_fade_color_lerp(ScriptCmd *cmd);
+void script_op_set_camera_params(ScriptCmd *cmd);
+void script_op_wait_input_mask(ScriptCmd *cmd);
+void script_op_set_entity_sub_flag(ScriptCmd *cmd);
+void script_op_move_entity_to(ScriptCmd *cmd);
 #endif
