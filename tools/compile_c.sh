@@ -5,16 +5,18 @@
 #   tools/compile_c.sh src/<path>.s build/src/<path>.s.o   (hand-written asm:
 #                                                          assembler step only)
 #
-# ee-gcc 2.9-ee-991111-01; the flags and the assembler follow where the code
-# came from (the same split ICO's build proves):
-#   src/sce/libc|libm|libgcc   compiler-install archives: -O2 -G 0 -fno-builtin, ee-as 2.9
-#   src/sce/*                  Sony SDK archives:         -O2 -G 0, SCE ee-as 2.10
-#   everything else (the game)                            -O2 -G 8, ee-as 2.9 (filling)
+# The compiler, flags and assembler follow where the code came from:
+#   src/sce/libc|libm|libgcc   ee-gcc 2.9-991111-01: -O2 -G 0 -fno-builtin, ee-as 2.9
+#   src/sce/libvu0, sifrpc_ops ee-gcc 2.9-991111-01: -O2 -G 0, SCE ee-as 2.10
+#   src/sce/*                  ee-gcc 2.9-990721:    -O2 -G 0, ee-as 2.9 (filling)
+#   everything else (the game) ee-gcc 2.9-991111-01: -O2 -G 8, ee-as 2.9 (filling)
+# A game unit listed in config/game_cflags.txt gets the flags given there
+# instead of -G 8; GAME_CFLAGS (environment) overrides both. The game
+# assembler also searches asm/, where INCLUDE_ASM finds asm/funcs/<name>.s.
 # The game is -O2 like the SDK: loops with calls (func_00102558, func_00123158,
 # func_0019CCB0) match only at -O2. -g changes no game bytes, under either
 # assembler below (its line labels only keep ee-as from filling a delay slot
-# with an inline-asm instruction), so it is left off; GAME_CFLAGS overrides
-# the default.
+# with an inline-asm instruction), so it is left off.
 #
 # The bundled ee-as 2.9 never fills a branch or jump delay slot: append_insn
 # only fills when the previous instruction has no pinfo flags, which never
@@ -25,10 +27,6 @@
 # offset 0x20e0f becomes jmp), built into build/ below. It keeps 2.9's hazard
 # rules and fills slots normally, and emulates that unknown assembler.
 # libc/libm/libgcc stay on the stock 2.9 (five of them change under the patch).
-# Compile one C source to an object with the period toolchain:
-#   src/sce/libc|libm|libgcc   ee-gcc 2.9-991111-01: -O2 -G 0 -fno-builtin, ee-as 2.9
-#   src/sce/*                  ee-gcc 2.9-990721:    -O2 -G 0, ee-as 2.9 (filling)
-#   everything else (the game) ee-gcc 2.9-991111-01: -O2 -G 8, ee-as 2.9 (filling)
 set -eu
 [ $# -eq 2 ] || { echo "usage: $0 <src.c> <out.o>" >&2; exit 2; }
 SRC="$1"; OUT="$2"
@@ -65,6 +63,7 @@ game_as() {
 }
 
 OPT="-O2"
+AS_INCS=""
 CC_BIN="${CC_DIR}/ee-gcc"
 CC_LIB="${CC_DIR}/gcc-lib/ee/2.9-ee-991111-01/"
 case "${SRC}" in
@@ -78,7 +77,12 @@ case "${SRC}" in
         CC_LIB="${SDK_CC_DIR}/gcc-lib/ee/2.9-ee-990721/"
         FLAGS="-G 0"; GNUM=0; game_as; AS="${AS_GAME}" ;;
     *)
-        FLAGS="${GAME_CFLAGS:--G 8}"; GNUM=8; game_as; AS="${AS_GAME}" ;;
+        # config/game_cflags.txt: `<path> <flags...>` replaces the game flags for one unit
+        UNIT_FLAGS="$(awk -v p="${SRC}" '{sub(/#.*/, "")} $1 == p {$1 = ""; print; exit}' \
+                      "${ROOT}/config/game_cflags.txt" 2>/dev/null || true)"
+        FLAGS="${GAME_CFLAGS:-${UNIT_FLAGS:--G 8}}"; GNUM=8; game_as; AS="${AS_GAME}"
+        # INCLUDE_ASM (include/include_asm.h) includes asm/funcs/<name>.s
+        AS_INCS="-I${ROOT}/asm" ;;
 esac
 
 INCS="-I${ROOT}/include"
@@ -97,4 +101,4 @@ SRC_DIR="$(cd "$(dirname "${SRC}")" && pwd)"
 ( cd "${SRC_DIR}" && "${ROOT}/tools/period_env.sh" "${CC_BIN}" \
     -B "${CC_LIB}" -S ${OPT} -mips3 -EL -nostdinc \
     ${FLAGS} ${INCS} -o "${ROOT}/${S}" "$(basename "${SRC}")" )
-"${ROOT}/tools/period_env.sh" "${AS}" -EL -mcpu=5900 -mabi=eabi -G "${GNUM}" -o "${OUT}" "${S}"
+"${ROOT}/tools/period_env.sh" "${AS}" -EL -mcpu=5900 -mabi=eabi -G "${GNUM}" ${AS_INCS} -o "${OUT}" "${S}"

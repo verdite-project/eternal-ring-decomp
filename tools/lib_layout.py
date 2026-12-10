@@ -166,7 +166,13 @@ def calls_agree(obj, base, rtext, rbase, syms):
         elif sname:
             if sname in n2a and n2a[sname] != target:
                 return False
-            if a2n.get(target, sname) != sname:
+            # INCLUDE_ASM code calls what config/symbol_addrs.txt does not
+            # name by its address, whatever a unit calls it
+            auto = re.fullmatch(r"func_([0-9A-F]{8})", sname)
+            if auto:
+                if int(auto.group(1), 16) != target:
+                    return False
+            elif a2n.get(target, sname) != sname:
                 return False
     return True
 

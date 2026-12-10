@@ -1,0 +1,9 @@
+# Per-unit compiler flags for game units, read by tools/compile_c.sh.
+#
+# One unit per line: `<path from the repository root> <flags...>`, with a
+# comment saying why. The flags replace the game default (-G 8; -O2 -mips3
+# -EL are always given). A unit that needs its own flags is evidence of a
+# separate retail translation unit (RULES 24).
+#
+# Example:
+#   src/game/core/example.c -G 0   # reads its small globals with lui/addiu

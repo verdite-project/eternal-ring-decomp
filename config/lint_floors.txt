@@ -7,7 +7,7 @@ typedef_record_in_c         0   # `typedef struct|union` in a .c file
 game_headers_in_src       287   # header files under src/game (they belong in include/game/<subsystem>.h)
 label_types               579   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
 label_funcs               969   # game function names in symbol_addrs.txt with a work-batch or file label
-label_files               689   # game .c file names with a work-batch label, fragment letter or fragment number
+label_files               685   # game .c file names with a work-batch label, fragment letter or fragment number
 d_refs                   1830   # references to D_XXXXXXXX placeholders
 raw_offset                 75   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
 ptr_casts                 395   # pointer casts (rough)
@@ -19,7 +19,7 @@ asm_in_c                    5   # game .c files with inline asm (asm belongs in 
 asm_in_h                    0   # header asm outside the policy (a #define'd asm("..." : ...) with a VU0 instruction)
 preproc_if                 32   # #if/#ifdef/#ifndef/#elif in game code (include guards excepted)
 nonmatching                 0   # NONMATCHING anywhere
-comment_addr              528   # comments with an address (0x00XXXXXX)
+comment_addr              524   # comments with an address (0x00XXXXXX)
 comment_m2c                 0   # comments mentioning m2c
 comment_match_word          9   # comments saying match/matches/matching/matched (other than `// match:`)
 comment_match_colon       268   # old-style `// match:` comments

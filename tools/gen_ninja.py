@@ -50,6 +50,44 @@ TARGET_HEAD = ('.include "macro.inc"\n\n.set noat\n.set noreorder\n\n'
                '.section .text, "ax"\n.align 3\n\n')
 
 
+INCLUDE_ASM = re.compile(r"^\s*INCLUDE_ASM\(\s*(\w+)\s*\)\s*;", re.M)
+
+
+def included_asm(src: str) -> list[str]:
+    """The functions a C unit includes as retail asm (INCLUDE_ASM lines)."""
+    if not src.endswith(".c"):
+        return []
+    return INCLUDE_ASM.findall((ROOT / src).read_text(encoding="utf-8", errors="replace"))
+
+
+def base_object(obj: str, out: str, names: list[str]) -> None:
+    """Copy a compiled unit with the symbols of its INCLUDE_ASM functions renamed.
+
+    objdiff pairs functions by name; a function the unit only includes as
+    retail asm must not count as matched, so its copy in the base object gets
+    a name the target object does not have (same length: the string table is
+    patched in place, nothing else in the object moves)."""
+    from elftools.elf.elffile import ELFFile
+    data = bytearray((ROOT / obj).read_bytes())
+    want = set(names)
+    with open(ROOT / obj, "rb") as f:
+        e = ELFFile(f)
+        symtab = e.get_section_by_name(".symtab")
+        strtab = e.get_section(symtab["sh_link"])
+        done = set()
+        for s in symtab.iter_symbols():
+            if s.name in want and s["st_info"]["type"] == "STT_FUNC":
+                off = strtab["sh_offset"] + s["st_name"]
+                data[off] = ord("~")
+                done.add(s.name)
+    missing = want - done
+    if missing:
+        raise SystemExit(f"{obj}: no function symbol for {', '.join(sorted(missing))}")
+    path = ROOT / out
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(bytes(data))
+
+
 def link_order() -> list[str]:
     lines = (ROOT / f"build/link_order.{VER}.txt").read_text().splitlines()
     return [l.strip() for l in lines if l.strip() and not l.lstrip().startswith("#")]
@@ -57,6 +95,11 @@ def link_order() -> list[str]:
 
 def obj_for(src: str) -> str:
     return f"build/{src}.o"
+
+
+def base_for(src: str) -> str:
+    """objdiff's base object for a unit with INCLUDE_ASM lines."""
+    return f"build/base/{src}.o"
 
 
 def stem(src: str) -> str:
@@ -345,11 +388,14 @@ def objdiff_config(srcs: list[str]) -> dict:
             unit["target_path"] = obj_for(s)
         elif s.startswith("src/") and s.endswith(".c"):
             unit["target_path"] = f"build/target/{stem(s)}.o"
-            unit["base_path"] = obj_for(s)
+            mixed = bool(included_asm(s))
+            # a unit with INCLUDE_ASM lines: its base object names those
+            # functions so that objdiff does not pair them (base_object)
+            unit["base_path"] = base_for(s) if mixed else obj_for(s)
             unit["metadata"]["source_path"] = s
-            # linked into the matching ROM: carve stops on a unit that
-            # does not match as a whole
-            unit["metadata"]["complete"] = True
+            # linked into the matching ROM: carve stops on a unit that does
+            # not match as a whole; complete once no function is asm
+            unit["metadata"]["complete"] = not mixed
         else:
             # hand-written asm: the same object is both target and base
             unit["target_path"] = unit["base_path"] = obj_for(s)
@@ -376,6 +422,11 @@ def main() -> None:
         # a content change
         out = sys.argv[2]
         write_if_changed(ROOT / out, target_text(target_src(out)))
+        return
+    if sys.argv[1:2] == ["--base"]:
+        # the base rule: build/base/src/<path>.c.o from build/src/<path>.c.o
+        obj, out = sys.argv[2], sys.argv[3]
+        base_object(obj, out, included_asm(obj[len("build/"):-len(".o")]))
         return
     srcs = link_order()
     objs = [obj_for(s) for s in srcs]
@@ -411,11 +462,21 @@ def main() -> None:
              f"  command = {PY} tools/gen_ninja.py --target $out\n"
              "  restat = 1\n"
              "  description = TARGET $out\n")
+    n.append("rule base\n"
+             f"  command = {PY} tools/gen_ninja.py --base $in $out\n"
+             "  description = BASE $out\n")
     for s, o in zip(srcs, objs):
         # src/ holds C and hand-written asm (assembled per origin by
         # compile_c.sh); asm/ is splat's output
         rule = "cc" if s.startswith("src/") else "as"
-        n.append(f"build {o}: {rule} {s}" + (" | include/macro.inc" if rule == "as" else ""))
+        if rule == "as":
+            n.append(f"build {o}: as {s} | include/macro.inc")
+            continue
+        # the retail asm a unit includes, and the per-unit flags
+        deps = [f"asm/funcs/{f}.s" for f in included_asm(s)] + ["config/game_cflags.txt"]
+        n.append(f"build {o}: cc {s} | {' '.join(deps)}")
+        if included_asm(s):
+            n.append(f"build {base_for(s)}: base {o} | tools/gen_ninja.py")
     for s in c_units:
         # the .s is rewritten only when its content changes (restat), so the
         # object is not rebuilt needlessly
@@ -425,9 +486,11 @@ def main() -> None:
         deps = " ".join(["tools/gen_ninja.py", obj_for(s)] + [str(p.relative_to(ROOT)) for p in funcs + datas])
         n.append(f"build {t}: target_src | {deps}")
         n.append(f"build build/target/{stem(s)}.o: as {t} | include/macro.inc")
-    # splat's lists of addresses referenced but not defined yet, given to ld
-    # as implicit linker scripts
-    syms = "config/undefined_syms_auto.txt config/undefined_funcs_auto.txt"
+    # splat's lists of addresses referenced but not defined yet, and the
+    # retail address of every symbol asm/funcs/ references (PROVIDE: for the
+    # names no object defines), given to ld as implicit linker scripts
+    syms = ("config/undefined_syms_auto.txt config/undefined_funcs_auto.txt "
+            "build/funcs_syms.ld")
     n.append(f"build build/er.elf: ld {' '.join(objs)} | build/er.ld {syms}\n"
              f"  syms = {syms}")
     n.append("build build/er.rom: rom build/er.elf")
@@ -441,6 +504,7 @@ def main() -> None:
     n.append(f"build build.ninja build/er.ld objdiff.json: regen | {' '.join(regen_in)}")
     # objdiff's progress report over every object of the link
     all_objs = objs + [f"build/target/{stem(s)}.o" for s in c_units]
+    all_objs += [base_for(s) for s in c_units if included_asm(s)]
     n.append("rule report\n"
              f"  command = {OBJDIFF} report generate -o $out\n"
              "  description = REPORT $out\n")

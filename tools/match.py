@@ -67,11 +67,23 @@ def diff(src):
     n2a, _ = load_symbols()
     with open(os.path.join(ROOT, out), "rb") as f:
         sizes = {s.name: s["st_size"] for s in ELFFile(f).get_section_by_name(".symtab").iter_symbols()}
-    bad = 0
-    for off, name in obj.funcs:
+    def known(name):
         addr = n2a.get(name)
         if addr is None and re.fullmatch(r"func_[0-9A-F]{8}", name):
             addr = int(name[5:], 16)
+        return addr
+    # a function no table names sits where its neighbours put it (the object's
+    # .text is contiguous in retail): the most common address - offset
+    votes = {}
+    for off, name in obj.funcs:
+        if known(name) is not None:
+            votes[known(name) - off] = votes.get(known(name) - off, 0) + 1
+    base = max(votes, key=votes.get) if votes else None
+    bad = 0
+    for off, name in obj.funcs:
+        addr = known(name)
+        if addr is None and base is not None:
+            addr = base + off
         if addr is None:
             print(f"{name}: no address (name it func_XXXXXXXX or add it to config/symbol_addrs.txt)")
             bad += 1
