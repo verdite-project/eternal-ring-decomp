@@ -3,14 +3,14 @@
 #include "player/player_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/map.h"
+#include "game/player.h"
 
-extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-extern s32 effect_burst_run(void *ctrl, void *target);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller passes 2 args ignored by map_w31_j_stalker_get_chase_fn
 extern void *map_w31_j_stalker_get_chase_fn(ActorCtrl *ctrl, void *target);
-extern void map_w31_j_stalker_clear_orb(ActorCtrl *ctrl);
 
 void player_stalker_calc_leap_vel(ActorCtrl *ctrl) {
     f32 init_vel_y;

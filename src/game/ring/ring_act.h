@@ -66,9 +66,7 @@ extern s16 D_001FF8B8[];
 extern RingActStateFunc D_0034C2F0[];
 extern RingActStateFunc D_0034C300[];
 
-extern ActorCtrl *func_0017C500(f32 *out_dist);
 extern RingActSpell *menu_spell_find_matching_slot(RingActSpell *spell);
-extern void effect_w29_b_max_actor_mark(ActorCtrl *target, s32 sfx_id);
 void ring_act_aura_init(RingActSpell *spell);
 void ring_act_aura_hold(RingActSpell *spell);
 void ring_act_bind_update(RingActSpell *spell);

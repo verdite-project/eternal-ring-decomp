@@ -3,6 +3,7 @@
 #include "player/player_w39_c.h"
 #include "game/effect.h"
 #include "actor.h"
+#include "game/item.h"
 
 void player_w39_c_spell_init(PlayerW39CSpell *spell) {
     Vec4 unused_scale;

@@ -5,9 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-void map_w38_g_hover_guard_drop_step(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w38_g_hover_guard_idle_step(ActorCtrl *ctrl);
-
 extern s32 pad_buttons_pressed;
 extern f32 D_0035BC88;
 extern f32 D_0035BC8C;

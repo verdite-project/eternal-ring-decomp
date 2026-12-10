@@ -4,6 +4,8 @@
 #include "sdk/libvu0.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/map.h"
+#include "game/map_object.h"
 
 extern void entity_actor_world_to_local_delta(f32 *out_delta, void *actor, f32 *local_delta);
 /* retail calls it without a prototype (with the prototype the call compiles differently) */
@@ -12,10 +14,6 @@ extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_0012CB70(f32 *out, void *actor, f32 *pos);
-extern void map_w41_h_flyer_hover(void *ctrl);
-extern void mapobj_flyer_land_or_recover(void *ctrl);
-extern s32 mapobj_flyer_play_anim_a(void *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed);
-extern void mapobj_flyer_set_goal_pos(void *ctrl, f32 pos_x, f32 pos_y, f32 pos_z);
 
 void map_w48_e_flyer_evade_check(
         ActorCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info) {

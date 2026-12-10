@@ -3,13 +3,10 @@
 #include "map/map_w47_a.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern void map_w35_i_set_eye_visible(ActorCtrl *ctrl, s32 visible);
-extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_zone_c_guardian_update(ActorCtrl *ctrl, ModelInstance *actor);
-extern void map_zone_c_guardian_on_hit(ActorCtrl *ctrl);
-extern void effect_guardian_spawn(ActorCtrl *ctrl);
 
 void map_w47_a_guardian_init(ActorCtrl *ctrl) {
     map_w35_i_set_eye_visible(ctrl, 0);

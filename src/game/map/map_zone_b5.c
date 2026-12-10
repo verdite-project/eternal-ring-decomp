@@ -2,18 +2,14 @@
 #include "common.h"
 #include "map/map_zone_b.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y);
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-extern f32 entity_w31_d_scale_velocity_and_move(ActorCtrl *ctrl, f32 scale);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void func_001469B8(ActorCtrl *ctrl, ModelInstance *actor);
-extern void map_w46_f_calc_swoop_arc(ActorCtrl *ctrl);
 
 void map_zone_b_action_swoop_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;

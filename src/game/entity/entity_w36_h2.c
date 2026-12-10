@@ -3,6 +3,7 @@
 #include "entity/entity_w36_h.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 f32 entity_w36_h_anchor_side_sign(ActorCtrl *ctrl) {
     f32 delta[4];

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_w40_g.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 void enemy_w40_g_update_wing_aim(ActorCtrl *ctrl) {
     s32 phase = ACTOR_WORK(ctrl, ActorWorkAim)->phase;

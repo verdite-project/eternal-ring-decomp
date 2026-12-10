@@ -4,14 +4,10 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/entity.h"
+#include "game/map.h"
 
 extern f64 fabs(f64 value);
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern f32 entity_ctrl_yaw_diff_to_target(void *ctrl);
-extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
@@ -21,12 +17,6 @@ extern void func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void colossus_idle_sleep(ActorCtrl *ctrl);
-extern void colossus_patrol_step(ActorCtrl *ctrl, ModelInstance *actor);
-extern void colossus_select_attack(ActorCtrl *ctrl, ModelInstance *actor);
-extern void colossus_hover_track(ActorCtrl *ctrl);
-extern void func_00143480(ActorCtrl *ctrl, ModelInstance *actor);
-extern void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s16 step_state;

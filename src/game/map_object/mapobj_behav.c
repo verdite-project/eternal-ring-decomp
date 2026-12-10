@@ -5,8 +5,9 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/map.h"
+#include "game/map_object.h"
 
-extern f32 entity_ctrl_add_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern ActorCtrl *entity_w31_a_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, u16 effect_id, s32 param1, s32 param2, void *cfg);
@@ -14,11 +15,7 @@ extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_actor_world_to_local_delta(f32 *out_vec, ModelInstance *actor, f32 *origin);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern f32 entity_w31_d_move_strafe_xz_velocity(ActorCtrl *ctrl, f32 dir_x, f32 dir_z, f32 speed);
-extern f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 dist);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_w41_h_flyer_hover(void *ctrl);
 
 void mapobj_flyer_land_or_recover(ActorCtrl *ctrl) {
     mapobj_flyer_play_anim_a(ctrl, 0xB, 0xF, 0, 0.1f);

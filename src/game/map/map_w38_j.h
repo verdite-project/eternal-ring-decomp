@@ -12,8 +12,6 @@ typedef struct {
     f32 yaw_max; /* 0x0C */
 } MapW38JAimLimits;
 
-void map_w38_j_drake_update(ActorCtrl *ctrl, ModelInstance *actor);
-
 extern MapW38JAimLimits D_00330000[];
 extern f32 D_00330050[];
 extern f32 D_00330068[];

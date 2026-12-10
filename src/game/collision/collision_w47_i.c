@@ -4,18 +4,13 @@
 #include "actor.h"
 #include "game/effect.h"
 #include "game/map_object.h"
+#include "game/collision.h"
+#include "game/entity.h"
+#include "game/script.h"
 
-extern s32 entity_act_d_has_parent_id(ActorCtrl *ctrl, s32 target_id);
-extern void collision_w31_f_init_parts(ActorCtrl *ctrl);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 start_frame);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void collision_w29_d_update(ActorCtrl *ctrl, ModelInstance *actor);
-extern void collision_w29_d_on_hit(ActorCtrl *ctrl, ModelInstance *actor);
-extern void collision_w29_d_on_damage(ActorCtrl *ctrl);
-extern s32 collision_w29_d_on_sight(ActorCtrl *ctrl);
-extern void collision_w29_d_on_alert(ActorCtrl *ctrl);
 extern s32 collision_w29_d_check_guard(ActorCtrl *ctrl, ModelInstance *actor, void *hit_span);
-extern void script_behav_boss_idle(ActorCtrl *ctrl);
 
 void collision_w47_i_boss_init(ActorCtrl *ctrl) {
     ModelInstance *actor;

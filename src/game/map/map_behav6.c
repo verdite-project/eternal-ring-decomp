@@ -3,22 +3,15 @@
 #include "map/map_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
-extern s32 effect_burst_run(ActorCtrl *ctrl, void *target);
-extern s32 effect_sfx_motion_primary(ActorCtrl *ctrl, s32 mode);
-extern void entity_act_c_step_ctrl(ActorCtrl *ctrl, ModelInstance *actor);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00149EE8(ActorCtrl *ctrl, ModelInstance *actor);
-extern void func_0014A238(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_sentry_cleanup(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w30_e.h"
 #include "actor.h"
+#include "game/entity.h"
 
 s32 entity_w30_e_has_bone_state_in_range(
         ModelInstance *actor, u32 tag_kind, s32 min_state, s32 max_state) {

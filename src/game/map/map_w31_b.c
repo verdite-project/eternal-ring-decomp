@@ -5,17 +5,11 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(
         ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-extern void map_w49_e_winged_hover(ActorCtrl *ctrl, ModelInstance *actor);
-extern void map_w48_e_wing_strafe_shoot(ActorCtrl *ctrl);
-extern void map_w44_a_wing_strafe_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w31_b_idle_step(ActorCtrl *ctrl) {
     if (ACTOR_WORK(ctrl, ActorWorkAction)->aim_enabled == 0) {

@@ -3,17 +3,15 @@
 #include "map/map_w47_a.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/enemy.h"
+#include "game/map.h"
 
-extern s32 func_00151330(ActorCtrl *ctrl, s32 aim_flag);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern void map_w35_i_fire_beam(ActorCtrl *ctrl, s32 anim_id, u16 effect_id, s32 attack_idx);
 // match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
 extern void entity_set_step_state(ActorCtrl *ctrl, void *handler, s32 wait_limit);
-extern void map_zone_c_guardian_idle(ActorCtrl *ctrl);
 
 void map_w47_a_guardian_attack_a(ActorCtrl *ctrl, ModelInstance *actor) {
     func_00151330(ctrl, ctrl->step_state != 0);

@@ -3,6 +3,7 @@
 #include "entity/entity_w30_e.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 s32 entity_w30_e_is_point_in_front(ModelInstance *actor, f32 *point) {
     f32 delta[4];

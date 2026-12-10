@@ -18,8 +18,6 @@ typedef struct {
     f32 pos[4]; /* 0x10 */
 } MapW48EHitInfo;
 
-void map_w48_e_wing_strafe_shoot(ActorCtrl *ctrl);
-s32 map_w48_e_winged_fire_spell(ActorCtrl *ctrl, s32 anim_id, s32 step_timer);
 void map_w48_e_flyer_evade_check(
         ActorCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info);
 

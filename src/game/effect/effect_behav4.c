@@ -4,6 +4,7 @@
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 

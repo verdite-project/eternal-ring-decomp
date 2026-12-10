@@ -3,9 +3,9 @@
 #include "map/map_w45_c.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
 extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
-extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, ActorCtrl *ctrl, f32 *pos);
 
 void map_w45_c_flyer_yaw_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 min_turn;

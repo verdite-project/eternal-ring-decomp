@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_w29_d.h"
 #include "actor.h"
+#include "game/collision.h"
 
 // match: caller passes s8 sub_mode to preserve callsite argument widening
 extern void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s8 track_flag);

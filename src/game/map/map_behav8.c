@@ -2,15 +2,13 @@
 #include "common.h"
 #include "map/map_behav.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void func_0014A238(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_lurker_action_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 speed;

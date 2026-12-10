@@ -5,17 +5,10 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern void model_behav_sentinel_idle(ActorCtrl *ctrl, ModelInstance *target);
-extern f32 model_behav_get_beam_alpha(ActorCtrl *ctrl);
 
 void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target) {
     f32 beam_pos[4];

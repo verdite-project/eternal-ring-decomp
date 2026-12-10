@@ -6,21 +6,15 @@
 #include "game/entity.h"
 #include "game/math.h"
 #include "game/enemy.h"
+#include "game/collision.h"
+#include "game/effect.h"
 
 extern f64 fabs(f64 value);
 extern void entity_aim_bone_euler(
         ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
-extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);
-extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 slot);
 extern s32 func_0012B540(ModelInstance *actor, s32 param_a, s32 param_b, s32 param_c);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
-extern void entity_act_e_init_targets(void *ctrl);
-extern void collision_act_c_calc_head_target(f32 *out_pos, ActorCtrl *ctrl, ModelInstance *actor);
-extern void func_001407F0(ActorCtrl *ctrl_a, ActorCtrl *ctrl_b);
 
 void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 target_pos[4];

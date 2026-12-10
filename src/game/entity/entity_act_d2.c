@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_act_d.h"
 #include "actor.h"
+#include "game/entity.h"
 
 ActorCtrl *entity_act_d_find_first_child(ActorCtrl *parent, ActorCtrl *ctrls, s32 count) {
     s32 i;

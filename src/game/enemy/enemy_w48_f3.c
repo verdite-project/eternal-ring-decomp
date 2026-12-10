@@ -2,6 +2,8 @@
 #include "common.h"
 #include "enemy/enemy_w48_f.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
 void enemy_w48_f_caster_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {

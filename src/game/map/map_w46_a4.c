@@ -2,16 +2,12 @@
 #include "common.h"
 #include "map/map_w46_a.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern void effect_free_voice_cb(ActorCtrl *ctrl);
-extern void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
-extern void map_beholder_on_extra(ActorCtrl *ctrl);
-extern void map_beholder_on_hit(ActorCtrl *ctrl);
-extern void map_beholder_set_hover_params(
-        ActorCtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
-extern void map_beholder_update_eye(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w46_a_beholder_init(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = 0.0f;

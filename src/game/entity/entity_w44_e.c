@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w44_e.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void *entity_w44_e_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx) {

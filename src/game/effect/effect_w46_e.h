@@ -39,7 +39,6 @@ typedef struct {
 } EffectW46ELifeSource;
 
 extern s32 core_w33_i_check_spell_actor_hit(ActorCtrl *slot, EffectW46ESpell *spell, s32 mode);
-extern ActorCtrl *func_0017C500(f32 *out_dist);
 s32 effect_w46_e_check_actor_hit_a(EffectW46ESpell *spell, ActorCtrl *actor_slot);
 s32 effect_w46_e_check_actor_hit_b(EffectW46ESpell *spell, ActorCtrl *actor_slot);
 void effect_w46_e_scale_vectors_by_life(

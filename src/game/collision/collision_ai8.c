@@ -5,7 +5,6 @@
 #include "game/map.h"
 
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
-extern void map_w35_j_leap_attack(void *ctrl, void *actor);
 extern s32 map_zone_b_play_idle_motion(GuardianEntityCtrl *ctrl);
 extern s32 map_zone_b_dispatch_enter_a(GuardianEntityCtrl *ctrl);
 

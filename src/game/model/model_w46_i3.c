@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_w46_i.h"
 #include "actor.h"
+#include "game/model.h"
 
 s32 model_w46_i_sentinel_set_beam_alpha(ActorCtrl *ctrl, f32 alpha) {
     ModelW46IBeam *beam = ACTOR_WORK(ctrl, ActorWorkOrb)->orb_fx;

@@ -7,11 +7,7 @@
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void guardian_entity_step(void *ctrl);
-extern s32 map_w35_j_can_react_a(void *ctrl);
-extern s32 map_w35_j_can_react_b(void *ctrl);
 extern void map_w35_j_check_target_in_sight(void *ctrl, void *hit);
-extern void map_zone_b_on_die(void *ctrl, void *target);
-extern void map_zone_b_on_hit(void *ctrl);
 
 void map_w46_g_guardian_init(ActorCtrl *ctrl) {
     ModelInstance *actor;

@@ -4,10 +4,11 @@
 #include "actor.h"
 #include "game/math.h"
 #include "game/entity.h"
+#include "game/collision.h"
+#include "game/player.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_0012EBB0(f32 *out, f32 *mat);
-extern void player_flyer_perch_wait(void *ctrl, void *target);
 
 void collision_w46_c_flyer_turn_back(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 cross_vec[4];

@@ -5,10 +5,6 @@
 #include "game/effect.h"
 #include "game/entity.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
-
 s32 effect_get_burst_count(void) {
     return 2;
 }

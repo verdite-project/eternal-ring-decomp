@@ -3,20 +3,12 @@
 #include "map/map_w49_d.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_w30_e_is_target_visible(ActorCtrl *ctrl);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 speed, f32 max_speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
-extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern void map_guardian_action_idle(ActorCtrl *ctrl);
-extern void map_guardian_cleanup(ActorCtrl *ctrl);
-extern void map_guardian_on_hit(ActorCtrl *ctrl);
 
 s32 map_w49_d_stalker_swim_step(ActorCtrl *ctrl, ModelInstance *actor, s32 sync_sub) {
     s32 done;

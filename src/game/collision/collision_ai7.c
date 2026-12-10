@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_ai.h"
 #include "actor.h"
+#include "game/collision.h"
 
 s32 sentinel_beacon_linked_active(ActorCtrl *ctrl) {
     ActorCtrl *linked;

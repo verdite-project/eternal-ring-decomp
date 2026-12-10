@@ -77,9 +77,6 @@ s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 void effect_w29_b_init_actor_target(
         f32 *pos, EffectW29BDamageTarget *target, ActorCtrl *actor_slot);
 void effect_w29_b_init_player_target(f32 *pos, EffectW29BDamageTarget *target);
-void effect_w29_b_max_actor_mark(ActorCtrl *actor_slot, s32 value);
-void effect_w29_b_max_actor_rank(ActorCtrl *actor_slot, s32 value);
-f32 effect_w29_b_get_actor_resist(ActorCtrl *actor_slot, s32 index);
 s32 effect_w29_b_get_target_bounds(
         EffectW29BSpell *spell, f32 *out_radius, f32 *out_half_height, f32 scale);
 f32 effect_w29_b_calc_launch_pitch(EffectW29BSpell *spell);

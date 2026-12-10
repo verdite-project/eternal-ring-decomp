@@ -2,6 +2,7 @@
 #define ER_GAME_ITEM_H
 
 #include "common.h"
+#include "actor.h"
 
 s32 item_act_a_get_item_tier(s32 item_id);
 void item_act_a_draw_window_title(s32 pos_x, s32 pos_y);
@@ -66,4 +67,5 @@ void item_w44_h_draw_footer_icons(s32 mode);
 void item_w44_h_update_particles(void);
 void func_00169020(s32 x, s32 y);
 void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
+ActorCtrl *func_0017C500(f32 *out_dist);
 #endif

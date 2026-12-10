@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w42_h.h"
 #include "sdk/stdlib.h"
+#include "game/entity.h"
 
 void entity_w42_h_select_band_action(EntityW42HCtrl *ctrl) {
     s32 roll;

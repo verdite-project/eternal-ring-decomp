@@ -3,9 +3,8 @@
 #include "script/script_behav.h"
 #include "actor.h"
 #include "game/math.h"
-
-extern void collision_w39_h_flyer_update(ActorCtrl *ctrl, ModelInstance *actor);
-extern void collision_w47_g_flyer_fall_step(ActorCtrl *ctrl, ModelInstance *actor);
+#include "game/collision.h"
+#include "game/script.h"
 
 void script_behav_set_handlers_a(ActorCtrl *ctrl) {
     ctrl->on_update = collision_w39_h_flyer_update;

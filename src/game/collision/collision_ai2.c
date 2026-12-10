@@ -2,14 +2,13 @@
 #include "common.h"
 #include "collision/collision_ai.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/effect.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern s32 effect_burst_run(void *ctrl, void *target);
-extern s32 effect_motion_mask_primary(void *ctrl, s32 anim_base);
-extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);
 // match: entity_ops.h omits trailing f32 volume parameter passed implicitly in $f12
 extern u8 entity_alloc_voice(void *slot, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern void entity_free_voice(void *slot, s32 stop_flag);
-extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);

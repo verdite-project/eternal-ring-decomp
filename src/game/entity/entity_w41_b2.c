@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w41_b.h"
 #include "actor.h"
+#include "game/entity.h"
 
 s32 entity_w41_b_is_at_or_above_max_height(ActorCtrl *ctrl) {
     return ACTOR_WORK(ctrl, ActorWorkAim)->max_height <= ctrl->actor->pos[1];

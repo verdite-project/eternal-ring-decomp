@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_act_e.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void entity_act_e_sync_entity_id(ActorCtrl *ctrl, ModelInstance *actor) {
     ctrl->entity_id = actor->data->entity_id;

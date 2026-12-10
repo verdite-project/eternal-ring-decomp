@@ -3,12 +3,11 @@
 #include "map/map_w39_e.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/map.h"
 
-extern void effect_orb_choose_mode(ActorCtrl *ctrl);
-extern void effect_orb_set_linked_param(ActorCtrl *ctrl, f32 value);
-extern void effect_orb_steer_hover(ActorCtrl *ctrl, ModelInstance *actor);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
-extern s32 enemy_w48_f_set_linked_progress(ActorCtrl *ctrl, f32 scale);
 
 void map_w39_e_orb_sweep_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     effect_orb_steer_hover(ctrl, actor);

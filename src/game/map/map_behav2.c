@@ -3,11 +3,10 @@
 #include "map/map_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern s32 entity_play_sfx_1c4(ActorCtrl *ctrl);
-extern s32 effect_push_step_primary(ActorCtrl *ctrl, s32 anim_base);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_w46_a_beholder_hover_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_beholder_on_hit(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {

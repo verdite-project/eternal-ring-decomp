@@ -20,7 +20,6 @@ typedef struct {
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 player_spell_scale_vec4;
 
-extern ActorCtrl *func_0017C500(f32 *out_dist);
 extern PlayerW39CSpell *menu_spell_find_matching_slot(PlayerW39CSpell *spell);
 extern s32 ring_cast_b_sync_target_pos(PlayerW39CSpell *spell);
 void player_w39_c_spell_init(PlayerW39CSpell *spell);

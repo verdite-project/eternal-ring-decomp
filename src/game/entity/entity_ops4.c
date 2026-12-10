@@ -3,6 +3,7 @@
 #include "game/item.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/entity.h"
 
 /* retail calls it without a prototype */
 extern s32 sound_ops_a_play_se_3d_loop();

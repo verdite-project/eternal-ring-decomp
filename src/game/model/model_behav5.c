@@ -3,15 +3,13 @@
 #include "model/model_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/model.h"
 
 extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern s32 model_w46_i_sentinel_set_beam_alpha(ActorCtrl *ctrl, f32 alpha);
-extern void model_w41_d_sentinel_start_dash(ActorCtrl *ctrl, s32 band);
 
 void model_behav_sentinel_update(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->entity_id == 0x3C) {

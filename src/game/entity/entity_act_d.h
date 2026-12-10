@@ -5,9 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-u16 entity_act_d_get_parent_id(ActorCtrl *ctrl);
-s32 entity_act_d_has_parent_id(ActorCtrl *ctrl, s32 target_id);
-void entity_act_d_set_mode(ActorCtrl *ctrl, u8 mode);
-s32 entity_act_d_is_past_anim_end(ActorCtrl *ctrl, s16 frame);
-ActorCtrl *entity_act_d_find_first_child(ActorCtrl *parent, ActorCtrl *ctrls, s32 count);
 #endif

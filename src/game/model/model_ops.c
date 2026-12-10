@@ -4,16 +4,14 @@
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/entity.h"
+#include "game/model.h"
 
 // match: caller passes 0 (NULL) as s32 for optional f32 * out-vector
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern f32 entity_ctrl_abs_target_angle(ActorCtrl *ctrl, f32 *pos);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_abs_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void entity_w48_i_player_alert_push(ActorCtrl *ctrl, ModelInstance *target);
 
 s32 model_combat_on_damage(ActorCtrl *ctrl, ModelDamageInfo *damage) {
     f32 push_dir[4];

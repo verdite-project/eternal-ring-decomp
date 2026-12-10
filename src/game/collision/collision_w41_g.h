@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-void collision_w41_g_ease_bone_aim(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

@@ -3,8 +3,9 @@
 #include "collision/collision_ops.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/effect.h"
 
-extern s32 effect_burst_run(void *ctrl, void *target);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void sentry_scout_on_death(ActorCtrl *ctrl, void *target) {

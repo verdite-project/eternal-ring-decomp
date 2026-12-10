@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

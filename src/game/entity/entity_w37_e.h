@@ -5,6 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-void entity_w37_e_combat_advance(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_w37_e_recover_push(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

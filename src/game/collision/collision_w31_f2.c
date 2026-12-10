@@ -3,10 +3,10 @@
 #include "collision/collision_w31_f.h"
 #include "game/map_object.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/effect.h"
 
-extern void effect_free_voice_cb(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void collision_w47_i_part_idle(ActorCtrl *ctrl);
 
 void collision_w31_f_init_ctrl(ActorCtrl *ctrl) {
     f32 clip_dist;

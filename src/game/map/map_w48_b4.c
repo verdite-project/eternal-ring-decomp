@@ -2,8 +2,9 @@
 #include "common.h"
 #include "map/map_w48_b.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 

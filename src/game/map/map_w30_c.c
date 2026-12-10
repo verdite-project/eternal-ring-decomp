@@ -3,10 +3,8 @@
 #include "map/map_w30_c.h"
 #include "game/map.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
-extern s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y);
-extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void map_w31_i_set_cb_b(ActorCtrl *ctrl, void *callback);
 extern void map_w31_i_set_cb_a(ActorCtrl *ctrl, void *callback);

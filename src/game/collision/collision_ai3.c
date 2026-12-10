@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_ai.h"
 #include "actor.h"
+#include "game/collision.h"
 
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 

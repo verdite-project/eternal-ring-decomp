@@ -6,17 +6,13 @@
 #include "game/collision.h"
 #include "game/math.h"
 #include "game/entity.h"
+#include "game/effect.h"
 
-extern s32 effect_burst_run(void *ctrl, void *target);
-extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-extern s32 entity_play_sfx_1c4(void *ctrl);
-extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 // match: retail func_0012EEB0 takes 2 args
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void func_00143480(ActorCtrl *ctrl, ModelInstance *actor);
 extern void map_w47_j_colossus_update_bone_fx(void *actor, s32 *timer, s32 bone_idx, f32 *offset);
 // match: caller forwards implicit $a0 ctrl into bone_fx_release_all
 extern void bone_fx_release_all(void);

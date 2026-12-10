@@ -3,12 +3,11 @@
 #include "collision/collision_w46_c.h"
 #include "actor.h"
 #include "game/enemy.h"
+#include "game/collision.h"
+#include "game/entity.h"
+#include "game/player.h"
 
-extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void player_flyer_on_hit(void *ctrl);
-extern void player_flyer_on_die(void *ctrl);
-extern void player_flyer_perch_wait(void *ctrl, void *target);
 
 void collision_w46_c_flyer_init(ActorCtrl *ctrl) {
     ModelInstance *actor;

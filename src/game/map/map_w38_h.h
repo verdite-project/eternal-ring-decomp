@@ -5,9 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-void map_w38_h_flyer_takeoff(ActorCtrl *ctrl, ModelInstance *target);
-void map_w38_h_flyer_spit_attack(ActorCtrl *ctrl, ModelInstance *target);
-
 extern f32 D_0035BD7C;
 extern f32 D_0035BD80;
 #endif

@@ -3,6 +3,7 @@
 #include "enemy/enemy_act_c.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 void enemy_act_c_hover_wait(ActorCtrl *ctrl) {
     s32 band;

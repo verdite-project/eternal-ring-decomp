@@ -3,14 +3,10 @@
 #include "map/map_zone_c.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern s32 entity_act_d_has_parent_id(ActorCtrl *ctrl, s32 target_id);
-extern s32 effect_beam_on_trigger_a(ActorCtrl *ctrl);
-extern s32 effect_beam_on_trigger_b(ActorCtrl *ctrl);
-extern void effect_free_voice_cb(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void func_00150350(ActorCtrl *ctrl);
-extern void map_w47_a_guardian_aim_update(ActorCtrl *ctrl, ModelInstance *actor);
 
 s8 map_zone_c_get_parent_track_target(ActorCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x11) == 0) {

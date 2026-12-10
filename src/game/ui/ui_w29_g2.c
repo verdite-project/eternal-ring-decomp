@@ -2,6 +2,9 @@
 #include "common.h"
 #include "ui/ui_w29_g.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/libdev.h"
+#include "game/ui.h"
 
 void ui_w29_g_reset_actor_and_update_range(ActorCtrl *slot, ModelInstance *actor) {
     actor->flags &= 0xFFFB;

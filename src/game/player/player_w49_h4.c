@@ -3,6 +3,7 @@
 #include "player/player_w49_h.h"
 #include "game/effect.h"
 #include "actor.h"
+#include "game/item.h"
 
 void player_w49_h_spell_g_init(PlayerW49HSpell *spell) {
     f32 dist;

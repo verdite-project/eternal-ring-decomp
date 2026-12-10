@@ -2,6 +2,7 @@
 #include "map/map_ops.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/map.h"
 
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);

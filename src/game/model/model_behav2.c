@@ -4,12 +4,9 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/model.h"
 
-extern f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *pos);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void model_combat_dodge_back(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_combat_dodge_left(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_combat_dodge_right(ActorCtrl *ctrl, ModelInstance *target);
 
 s32 model_behav_try_dodge(ActorCtrl *ctrl) {
     f32 angle = entity_w31_a_calc_target_yaw_diff(ctrl, ctrl->actor->pos);

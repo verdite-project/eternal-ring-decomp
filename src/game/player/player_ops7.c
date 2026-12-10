@@ -4,9 +4,9 @@
 #include "model/model_ops.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/player.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void entity_w46_b_combat_wander(ActorCtrl *ctrl, ModelInstance *actor);
 
 void player_init_combat(ActorCtrl *ctrl) {
     ModelInstance *actor;

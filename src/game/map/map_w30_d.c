@@ -4,20 +4,13 @@
 #include "actor.h"
 #include "game/effect.h"
 #include "game/entity.h"
+#include "game/map.h"
 
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern void *entity_ctrl_spawn_bone_back_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void effect_behav_init_slot(ActorCtrl *ctrl, ModelInstance *actor, s32 slot_idx);
-extern void effect_behav_emerge_step(ActorCtrl *ctrl, ModelInstance *actor);
-extern void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor);
-extern void effect_behav_primary_update(ActorCtrl *ctrl, ModelInstance *actor);
-extern void effect_behav_retract_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w30_d_enter(ActorCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, map_w30_d_init);

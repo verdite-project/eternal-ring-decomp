@@ -2,15 +2,12 @@
 #include "common.h"
 #include "enemy/enemy_behav.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w46_a_beholder_hover_step(ActorCtrl *ctrl, ModelInstance *target);
-extern void map_w46_a_beholder_beam_step(ActorCtrl *ctrl, ModelInstance *target);
-extern void map_beholder_spawn_beam(ActorCtrl *ctrl, ModelInstance *target, s32 mode);
 
 void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(ctrl, map_w46_a_beholder_beam_step,

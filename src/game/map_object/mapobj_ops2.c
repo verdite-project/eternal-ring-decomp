@@ -4,9 +4,6 @@
 #include "game/map_object.h"
 #include "game/entity.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
-
 s32 mapobj_toggle_attack_anim(s32 anim_id) {
     return (anim_id != 9) ? 9 : 8;
 }

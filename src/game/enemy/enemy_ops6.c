@@ -2,6 +2,7 @@
 #include "enemy/enemy_ops.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/enemy.h"
 
 extern void entity_actor_world_to_local_delta(f32 *out_vec, ModelInstance *actor, f32 *origin);
 

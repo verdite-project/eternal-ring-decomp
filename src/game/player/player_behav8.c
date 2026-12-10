@@ -3,9 +3,8 @@
 #include "player/player_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/player.h"
 
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void func_001418B8(ActorCtrl *ctrl, ModelInstance *target);

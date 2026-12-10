@@ -3,12 +3,10 @@
 #include "collision/collision_w47_i.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/collision.h"
 
 // match: caller passes anchor_buf and volume ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
-extern void collision_w31_f_reset_motion_timers(ActorCtrl *ctrl);
 
 void collision_w47_i_part_idle(ActorCtrl *ctrl) {
     s32 timer;

@@ -13,9 +13,4 @@ typedef struct {
     u8 pad_A0[0x80]; /* 0x0A0 */
     f32 roam_bounds[4]; /* 0x120 */
 } EntityW36HActor;
-
-s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
-s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
-f32 entity_w36_h_clamp_y(ActorCtrl *ctrl, f32 target_y);
-f32 entity_w36_h_anchor_side_sign(ActorCtrl *ctrl);
 #endif

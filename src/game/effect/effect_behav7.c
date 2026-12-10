@@ -3,9 +3,9 @@
 #include "effect/effect_behav.h"
 #include "actor.h"
 #include "game/ring.h"
-
-extern s32 entity_w41_b_has_entity_id(ActorCtrl *ctrl, s32 entity_id);
-extern s32 enemy_w44_i_count_active_spawns(ActorCtrl *ctrl);
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
 void effect_orb_set_linked_param(ActorCtrl *ctrl, f32 value) {
     BoneFxHandle *linked = ACTOR_WORK(ctrl, ActorWorkSpawn)->sub.linked;

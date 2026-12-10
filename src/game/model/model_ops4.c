@@ -7,19 +7,14 @@
 #include "game/effect.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/model.h"
 
-extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
-extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
-extern s32 effect_push_step_primary(ActorCtrl *ctrl, s32 anim_base);
 
 void model_combat_pause(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 2);

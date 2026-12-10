@@ -1,10 +1,12 @@
 /* Player/unit parent alert notification and hit handler callbacks. */
 #include "player/player_ops.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
+#include "game/player.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void entity_w46_b_on_hit_reset_hp(ActorCtrl *ctrl, ModelInstance *actor);
 
 void player_alert_parent(ActorCtrl *ctrl, ModelInstance *target) {
     ActorCtrl *parent = ctrl->parent;

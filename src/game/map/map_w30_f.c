@@ -5,24 +5,18 @@
 #include "game/entity.h"
 #include "game/map.h"
 #include "game/math.h"
+#include "game/enemy.h"
 
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern void guardian_entity_step(ActorCtrl *ctrl);
 extern s32 map_zone_b_dispatch_enter_a(ActorCtrl *ctrl);
 // match: map_zone_b.h omits unused 2nd actor parameter
 extern s32 map_zone_b_play_idle_motion(ActorCtrl *ctrl, ModelInstance *actor);
-extern void map_zone_b_set_jump_params(ActorCtrl *ctrl, f32 speed, f32 min_dist, s32 use_alt);
-extern f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *pos);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, ActorCtrl *ctrl, f32 *pos);
-extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
-extern f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 dist);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_w35_j_leap_attack(void *ctrl, void *actor);
 
 void map_w30_f_idle_nop(void) {}
 

@@ -7,7 +7,6 @@
 
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
-extern void entity_act_d_set_mode(ActorCtrl *ctrl, u8 flag);
 
 void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos,
         EntityAimLimits *limits) {

@@ -2,8 +2,8 @@
 #include "common.h"
 #include "collision/collision_act_b.h"
 #include "actor.h"
-
-extern s32 entity_act_d_has_parent_id(void *ctrl, s32 entity_id);
+#include "game/collision.h"
+#include "game/entity.h"
 
 void collision_act_b_sync_parent_flag(ActorCtrl *ctrl) {
     ActorCtrl *parent;

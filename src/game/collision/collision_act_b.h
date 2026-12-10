@@ -5,17 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-void collision_act_b_idle_nop(ActorCtrl *ctrl);
-void collision_act_b_on_die(ActorCtrl *ctrl);
-void collision_act_b_on_hit(ActorCtrl *ctrl);
-void collision_act_b_sync_parent_flag(ActorCtrl *ctrl);
-void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_act_b_boss_attack(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_act_b_boss_release(ActorCtrl *ctrl);
-void collision_act_b_boss_sync_parts(ActorCtrl *ctrl, u16 flags);
-void collision_act_b_sync_part_hp(ActorCtrl *dst, ActorCtrl *src, s32 idx);
-void collision_act_b_boss_on_die(ActorCtrl *ctrl, ModelInstance *actor);
-
 extern f32 D_0032FEA0[];
 extern f32 D_0032FEB0[];
 extern f32 D_0035BB40;

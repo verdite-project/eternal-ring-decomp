@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_w35_i.h"
 #include "actor.h"
+#include "game/map.h"
 
 void map_w35_i_set_eye_visible(ActorCtrl *ctrl, s32 visible) {
     ctrl->actor->bones[19].hidden = (visible == 0);

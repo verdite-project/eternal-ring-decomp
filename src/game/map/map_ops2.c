@@ -4,23 +4,18 @@
 #include "effect/effect_ops.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 slot);
 extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, void *branch_a, void *branch_b,
         void *branch_c, void *branch_d, void *branch_e);
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
-extern s32 map_w49_d_stalker_swim_step(ActorCtrl *ctrl, ModelInstance *actor, s32 sync_sub);
 
 void map_stalker_action_init(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {

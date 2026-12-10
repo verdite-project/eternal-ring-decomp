@@ -3,10 +3,9 @@
 #include "entity/entity_ops.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 void enemy_wyvern_action_hover(ActorCtrl *ctrl) {

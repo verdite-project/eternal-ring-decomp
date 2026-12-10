@@ -41,19 +41,5 @@ extern f32 D_0035C498;
 
 extern void debug_tune_f32_default(EntityActETuneField *entries, s32 count);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_00131930(ActorCtrl *ctrl, ModelInstance *actor, u16 entity_id);
-extern void func_00132278(ActorCtrl *ctrl);
-extern void func_001325E8(ActorCtrl *ctrl, ModelInstance *actor);
-extern s32 func_00132938(ActorCtrl *ctrl);
-extern void func_00132A08(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_act_e_init_targets(ActorCtrl *ctrl);
-void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl);
-void entity_act_e_deactivate(ActorCtrl *ctrl);
-void entity_act_e_init_health(ActorCtrl *ctrl);
-void entity_act_e_debug_motion_stub(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_act_e_debug_sound_test(ActorCtrl *ctrl);
-void entity_act_e_debug_transform_tuner(ActorCtrl *ctrl, ModelInstance *actor);
-s32 entity_act_e_debug_enter_cam(ActorCtrl *ctrl);
 s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, EntityActEHitInfo *hit);
-void entity_act_e_sync_entity_id(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

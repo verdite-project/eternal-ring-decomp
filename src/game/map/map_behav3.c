@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_behav.h"
 #include "actor.h"
+#include "game/map.h"
 
 void map_beholder_set_hover_params(
         ActorCtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit) {

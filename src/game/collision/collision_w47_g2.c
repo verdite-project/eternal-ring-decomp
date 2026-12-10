@@ -3,8 +3,8 @@
 #include "collision/collision_w47_g.h"
 #include "actor.h"
 #include "game/entity.h"
-
-extern ActorCtrl *script_behav_find_front_peer(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist);
+#include "game/collision.h"
+#include "game/script.h"
 
 s32 collision_w47_g_steer_from_front_peer(ActorCtrl *ctrl, ModelInstance *actor) {
     ActorCtrl *peer_root;

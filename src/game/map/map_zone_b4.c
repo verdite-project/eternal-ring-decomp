@@ -3,13 +3,10 @@
 #include "map/map_zone_b.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void map_zone_b_action_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {

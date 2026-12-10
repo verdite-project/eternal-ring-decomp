@@ -5,11 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-void map_w46_f_patrol_swoop(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w46_f_calc_swoop_arc(ActorCtrl *ctrl);
-void map_w46_f_leap_approach(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w46_f_calc_leap_vel(ActorCtrl *ctrl);
-
 extern f32 D_0035BCF8;
 extern f32 D_0035BD20;
 extern f32 D_0035BD24;

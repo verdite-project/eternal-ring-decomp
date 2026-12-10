@@ -2,6 +2,9 @@
 #include "common.h"
 #include "entity/entity_w48_i.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/model.h"
+#include "game/player.h"
 
 void entity_w48_i_player_alert_blend(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {

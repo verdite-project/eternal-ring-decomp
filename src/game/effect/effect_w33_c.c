@@ -6,6 +6,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/core.h"
 
 void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha) {
     f32 pos[4];

@@ -3,11 +3,7 @@
 #include "collision/collision_w47_b.h"
 #include "actor.h"
 #include "game/entity.h"
-
-extern void collision_act_b_sync_parent_flag(void *ctrl);
-extern void entity_act_e_deactivate(void *ctrl);
-extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
-extern s32 entity_play_sfx_1c6(void *slot);
+#include "game/collision.h"
 
 void collision_w47_b_serpent_fall_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel_y;

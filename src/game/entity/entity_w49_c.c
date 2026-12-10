@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w49_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
 static inline ActorCtrl *entity_w49_c_find_root(ActorCtrl *ctrl) {
     // match: volatile prevents CSE from caching root->parent in $v1 across the loop

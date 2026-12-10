@@ -39,7 +39,6 @@ extern f32 player_eye_height_offset[];
 extern f32 effect_camera_spawn_pos[4];
 extern const Vec4 D_00355A50;
 
-extern ActorCtrl *func_00111348(f32 *pos, f32 *out_pos, f32 range);
 void effect_w33_c_find_spell_target(EffectW33CSpell *spell);
 s32 effect_w33_c_is_actor_hit(EffectW33CSpell *spell, ActorCtrl *actor_slot);
 void effect_w33_c_mark_actor_hit(EffectW33CSpell *spell, ActorCtrl *actor_slot);

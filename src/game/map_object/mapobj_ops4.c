@@ -2,13 +2,11 @@
 #include "map_object/mapobj_ops.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/map.h"
+#include "game/map_object.h"
 
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 unused, f32 speed);
-extern void map_w44_a_wing_strafe_step(void *ctrl, void *actor);
-extern void map_w31_b_idle_step(void *ctrl);
-extern void map_w31_b_descend_step(void *ctrl, void *actor);
-extern s32 map_w31_b_select_action(ActorCtrl *ctrl);
 extern void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, void *handler);
 
 void mapobj_winged_retreat(ActorCtrl *ctrl) {

@@ -4,6 +4,7 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "sdk/math.h"
+#include "game/map.h"
 
 void map_w46_f_calc_swoop_arc(ActorCtrl *ctrl) {
     f32 goal[4];

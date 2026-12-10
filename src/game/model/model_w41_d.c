@@ -3,27 +3,11 @@
 #include "model/model_w41_d.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/model.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void func_00137CE0(ActorCtrl *ctrl, ModelInstance *target);
 extern void *model_w43_h_queue_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void model_w28_f_walk_approach(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_w28_f_turn_to_target(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_w28_f_melee_attack(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_w28_f_on_damage(ActorCtrl *ctrl);
-extern void model_w28_f_on_alert(ActorCtrl *ctrl);
-extern void model_w28_f_on_death(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_w28_f_sub_watch_target(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_w28_f_on_update(ActorCtrl *ctrl, ModelInstance *target);
-extern s32 model_w28_f_step_idle_anim(ActorCtrl *ctrl, s32 timer);
-extern void model_w28_f_reset_walk(ActorCtrl *ctrl);
-extern s32 model_w28_f_step_walk_cycle(ActorCtrl *ctrl, ModelInstance *target);
-extern s32 model_w32_a_get_target_band_and_aim(ActorCtrl *ctrl);
-extern void model_w32_a_set_sub_handler(ActorCtrl *ctrl, void *sub_handler);
 
 void model_w41_d_sentinel_start_dash(ActorCtrl *ctrl, s32 band) {
     f32 raw_angle = entity_calc_xz_yaw(ctrl->actor->pos, ctrl->target_pos) + TWO_PI;

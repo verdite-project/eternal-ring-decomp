@@ -2,12 +2,10 @@
 #include "common.h"
 #include "map/map_w46_a.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern void enemy_flyer_idle(ActorCtrl *ctrl);
-extern void enemy_flyer_on_hit(ActorCtrl *ctrl);
-extern void enemy_flyer_on_wake(ActorCtrl *ctrl);
-extern void enemy_flyer_pause(ActorCtrl *ctrl);
-extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
 void map_w46_a_flyer_init(ActorCtrl *ctrl) {

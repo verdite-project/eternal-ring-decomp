@@ -2,6 +2,8 @@
 #include "common.h"
 #include "enemy/enemy_w48_f.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
 s32 enemy_w48_f_caster_move(ActorCtrl *ctrl, ModelInstance *actor, s32 play_intro) {
     s32 finished = 0;

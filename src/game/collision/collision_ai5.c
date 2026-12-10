@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_ai.h"
 #include "actor.h"
+#include "game/collision.h"
 
 void hover_entity_release_trail_fx(ActorCtrl *ctrl) {
     BoneFxHandle *trail;

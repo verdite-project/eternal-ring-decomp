@@ -21,26 +21,7 @@ typedef void (*EffectBehavHitFn)(ActorCtrl *ctrl);
 typedef void (*EffectBehavDamageFn)(ActorCtrl *ctrl, ModelInstance *actor);
 typedef s32 (*EffectBehavHitCheckFn)(ActorCtrl *ctrl, EffectBehavHitInfo *hit);
 
-void effect_behav_emerge_step(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_behav_hover_cycle(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_behav_dive_finish(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_behav_primary_update(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_behav_retract_step(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_behav_init_slot(ActorCtrl *ctrl, ModelInstance *actor, s32 slot_idx);
-void effect_behav_copy_spawn_pos(f32 *out_pos, ActorCtrl *ctrl, s32 slot_idx);
-void effect_behav_aim_neck_bones(ActorCtrl *ctrl, ModelInstance *actor);
-f32 effect_behav_calc_flap_wave(ActorCtrl *ctrl);
-void effect_orb_enter(ActorCtrl *ctrl);
-void effect_orb_idle_wait(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_orb_update(ActorCtrl *ctrl, ModelInstance *actor);
 s32 effect_orb_check_child_hit(ActorCtrl *ctrl, EffectBehavHitInfo *hit);
-void effect_orb_on_hit(ActorCtrl *ctrl);
-void effect_orb_on_damage(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_orb_steer_hover(ActorCtrl *ctrl, ModelInstance *actor);
-void effect_orb_choose_mode(ActorCtrl *ctrl);
-void effect_orb_set_linked_param(ActorCtrl *ctrl, f32 value);
-void effect_orb_update_child_rings(ActorCtrl *ctrl);
 
 extern f32 D_0035BF64;
 extern f32 D_0035BF88;
@@ -84,9 +65,4 @@ extern f32 D_0035C034;
 extern f32 D_0035C038;
 extern f32 D_003302C0[];
 extern f32 D_0035BFE0;
-
-void func_001527B0(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00152980(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00152B88(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00152D58(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

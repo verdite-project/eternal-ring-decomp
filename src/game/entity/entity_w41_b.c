@@ -2,8 +2,8 @@
 #include "common.h"
 #include "entity/entity_w41_b.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern s32 func_0012D138(ActorCtrl *ctrl, ActorTargetRange *range);
 extern s32 entity_set_step_handler(ActorCtrl *ctrl, EntityW41BStepFn handler, s32 call_now);
 
 s32 entity_w41_b_pick_band_value(

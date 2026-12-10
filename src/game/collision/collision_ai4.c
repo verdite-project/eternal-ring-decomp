@@ -3,8 +3,8 @@
 #include "collision/collision_ai.h"
 #include "actor.h"
 #include "game/math.h"
-
-extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
+#include "game/collision.h"
+#include "game/entity.h"
 
 f32 hover_entity_apply_velocity(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 speed;

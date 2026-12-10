@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_act_f.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void entity_act_f_setup_callbacks(ActorCtrl *ctrl) {
     ctrl->on_hit_a = entity_act_f_on_hit_bc;

@@ -28,12 +28,6 @@ typedef struct {
 } EntityTurnRates;
 
 s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTargetRange *range);
-f32 entity_set_velocity_toward(ActorCtrl *ctrl, f32 *target_pos, f32 speed);
-f32 entity_ctrl_add_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed);
-f32 entity_ctrl_add_forward_xz_vel(ActorCtrl *ctrl, f32 speed, f32 max_speed);
-f32 entity_ctrl_add_strafe_xz_vel(
-        ActorCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
-s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y);
 s32 entity_lerp_actor_yaw(ActorCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 void entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate);
 void entity_aim_bone_euler(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
@@ -44,7 +38,6 @@ void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset,
         EntityAimLimits *limits);
 void entity_set_step_state(ActorCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit);
 s32 entity_set_step_handler(ActorCtrl *ctrl, EntityUtilStepFn handler, s32 call_now);
-ActorCtrl *entity_find_nearest_peer_node(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist);
 
 extern sceVu0FVECTOR D_0032F530;
 #endif

@@ -4,11 +4,10 @@
 #include "actor.h"
 #include "game/model.h"
 #include "game/math.h"
+#include "game/effect.h"
 
-extern s32 effect_burst_run(void *ctrl, void *target);
 // match: arg1 is s32 bone index (0x1D, 0x1A) in retail call sites
 extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
-extern s32 model_w46_i_sentinel_set_beam_alpha(ActorCtrl *ctrl, f32 alpha);
 
 void model_behav_sentinel_on_death(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {

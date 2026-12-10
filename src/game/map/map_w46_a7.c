@@ -2,12 +2,9 @@
 #include "common.h"
 #include "map/map_w46_a.h"
 #include "actor.h"
+#include "game/map.h"
 
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_sentry_action_idle(ActorCtrl *ctrl);
-extern void map_sentry_cleanup(ActorCtrl *ctrl, ModelInstance *actor);
-extern void map_sentry_on_die(ActorCtrl *ctrl, void *target);
-extern void map_sentry_on_hit(ActorCtrl *ctrl);
 
 void map_w46_a_sentry_init(ActorCtrl *ctrl) {
     ctrl->on_update = map_sentry_cleanup;

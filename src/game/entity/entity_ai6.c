@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_ai.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern EntityAiSummon *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 

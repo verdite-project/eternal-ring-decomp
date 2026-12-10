@@ -8,20 +8,15 @@
 #include "game/math.h"
 #include "game/entity.h"
 #include "sdk/math.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
-extern s32 entity_w46_h_clamp_and_check_pos(
-        f32 *out, ActorCtrl *ctrl, f32 *pos); // match: out is f32 *vec
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
 // match: callback signature in mapobj_behav3.c
 extern void map_w30_c_flyer_idle_setup(void);
-extern void map_w41_h_flyer_takeoff(void *ctrl, void *actor);
-extern void map_w41_h_flyer_hover(void *ctrl);
 
 void mapobj_flyer_on_hit(ActorCtrl *ctrl) {
     ctrl->velocity[1] += D_0035BECC;

@@ -7,13 +7,7 @@
 
 typedef void (*MapW44AFlyerCb)(void *ctrl);
 
-void map_w44_a_reset_action(ActorCtrl *ctrl);
-void map_w44_a_reset_timers(ActorCtrl *ctrl);
 s32 map_w44_a_guardian_chase_step(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w44_a_wing_play_idle(ActorCtrl *ctrl);
-void map_w44_a_wing_strafe_step(ActorCtrl *ctrl, ModelInstance *actor);
-f32 map_w44_a_wing_calc_strafe_sign(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w44_a_flyer_pitch_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BDF0;
 extern f32 D_0035BDF4;

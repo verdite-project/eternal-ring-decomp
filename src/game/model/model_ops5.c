@@ -3,6 +3,7 @@
 #include "model/model_ops.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/model.h"
 
 // match: caller declares s32 effect_id to match callsite argument promotion
 extern void entity_w31_a_spawn_bone_spell_simple(

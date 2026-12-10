@@ -3,17 +3,11 @@
 #include "core/game.h"
 #include "enemy/enemy_behav.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-extern s32 entity_play_sfx(void *ctrl, s32 sfx_id, s32 param_lo, s32 param_hi, f32 volume);
-extern s32 entity_play_sfx_1c6(void *ctrl);
-extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-extern s32 effect_burst_run(void *ctrl, void *target);
-extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void entity_act_e_deactivate(void *ctrl);
 extern s32 map_w39_g_idle_step(ActorCtrl *ctrl, void *actor);
 
 void enemy_behav_step_sub(ActorCtrl *ctrl, ModelInstance *target) {

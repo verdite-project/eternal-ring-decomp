@@ -2,15 +2,13 @@
 #include "common.h"
 #include "map/map_w47_j.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
-extern void func_00143480(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     Bone *model;

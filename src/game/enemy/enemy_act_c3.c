@@ -4,6 +4,8 @@
 #include "actor.h"
 #include "game/math.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/enemy.h"
 
 void enemy_act_c_lunge(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {

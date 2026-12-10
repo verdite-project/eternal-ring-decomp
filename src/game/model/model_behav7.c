@@ -2,9 +2,8 @@
 #include "common.h"
 #include "model/model_behav.h"
 #include "actor.h"
-
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+#include "game/entity.h"
+#include "game/model.h"
 
 s32 model_behav_step_wing_flap(ActorCtrl *ctrl) {
     s32 done =

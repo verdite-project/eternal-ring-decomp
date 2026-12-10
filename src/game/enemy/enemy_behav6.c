@@ -2,8 +2,8 @@
 #include "common.h"
 #include "enemy/enemy_behav.h"
 #include "actor.h"
-
-extern void entity_act_e_deactivate(void *ctrl);
+#include "game/enemy.h"
+#include "game/entity.h"
 
 void enemy_stalker_die_fade(ActorCtrl *ctrl, ModelInstance *target) {
     switch (ctrl->step_state) {

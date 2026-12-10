@@ -3,18 +3,14 @@
 #include "player/player_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/collision.h"
+#include "game/player.h"
 
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void entity_turn_toward_pos(void *ctrl, f32 *target_pos, f32 turn_rate);
 extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
-extern f32 entity_w31_d_move_forward_xz_velocity(void *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void collision_w46_c_flyer_chase(ActorCtrl *ctrl, ModelInstance *target);
 
 void player_flyer_return_anchor(ActorCtrl *ctrl, ModelInstance *target) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 1;

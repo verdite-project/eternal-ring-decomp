@@ -21,12 +21,7 @@ typedef struct MapW31JOrbEffect {
 typedef void (*MapW31JSentryFn)(ActorCtrl *ctrl);
 typedef void (*MapW31JSentryActorFn)(ActorCtrl *ctrl, void *target);
 
-void map_w31_j_stalker_update(ActorCtrl *ctrl, ModelInstance *actor);
 void *map_w31_j_stalker_get_chase_fn(void);
-void map_w31_j_stalker_update_orb(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w31_j_stalker_clear_orb(ActorCtrl *ctrl);
-void map_w31_j_sentry_init(ActorCtrl *ctrl);
-void map_w31_j_sentry_action(ActorCtrl *ctrl);
 
 extern f32 D_0032FEC0[4];
 #endif

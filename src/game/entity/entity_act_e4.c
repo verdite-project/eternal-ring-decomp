@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_act_e.h"
 #include "actor.h"
+#include "game/entity.h"
 
 s32 entity_act_e_debug_enter_cam(ActorCtrl *ctrl) {
     if (!func_00132938(ctrl)) {

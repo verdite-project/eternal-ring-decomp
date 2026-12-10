@@ -4,8 +4,7 @@
 #include "actor.h"
 #include "sdk/math.h"
 #include "game/entity.h"
-
-extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
+#include "game/map.h"
 
 void map_w47_j_hover_ease_pitch(ActorCtrl *ctrl, f32 target_y, f32 rate) {
     ModelInstance *actor;

@@ -3,9 +3,10 @@
 #include "collision/collision_w41_g.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/collision.h"
+#include "game/script.h"
 
 extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
-extern void script_behav_boss_idle(ActorCtrl *ctrl);
 
 void collision_w41_g_ease_bone_aim(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 unused_vec[4];

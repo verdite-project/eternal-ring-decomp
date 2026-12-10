@@ -2,9 +2,8 @@
 #include "common.h"
 #include "model/model_w48_d.h"
 #include "actor.h"
-
-extern f32 entity_w31_d_abs_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 speed, f32 max_speed);
+#include "game/entity.h"
+#include "game/model.h"
 
 s32 model_w48_d_can_dodge_or_turn(ActorCtrl *ctrl, ModelInstance *target, s32 should_turn) {
     f32 delta[4];

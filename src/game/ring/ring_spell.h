@@ -57,7 +57,6 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 player_spell_scale_vec4;
 extern const Vec4 D_00355F00;
 
-extern ActorCtrl *func_0017C500(f32 *out_dist);
 extern RingSpell *menu_spell_find_matching_slot(RingSpell *spell);
 extern void effect_w33_c_find_spell_target(void);
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);

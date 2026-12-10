@@ -4,11 +4,8 @@
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/entity.h"
 
-extern f32 entity_ctrl_add_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed);
-extern f32 entity_ctrl_add_forward_xz_vel(ActorCtrl *ctrl, f32 speed, f32 max_speed);
-extern f32 entity_ctrl_add_strafe_xz_vel(
-        ActorCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
 // match: caller reads return value in $f0; entity_util4.c defines return type as void
 extern f32 entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate);
 extern f64 fabs(f64 value);

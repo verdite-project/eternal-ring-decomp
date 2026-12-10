@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w46_b.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void entity_w46_b_on_hit_reset_hp(ActorCtrl *ctrl, ModelInstance *actor) {
     ctrl->flags = 0;

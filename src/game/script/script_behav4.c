@@ -3,16 +3,11 @@
 #include "script/script_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/script.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(

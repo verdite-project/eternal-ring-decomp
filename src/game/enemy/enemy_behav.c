@@ -2,17 +2,11 @@
 #include "common.h"
 #include "enemy/enemy_behav.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
-extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
-extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 param);
-extern f32 entity_w31_d_scale_xz_velocity_and_move(void *ctrl, f32 dist);
-extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 map_w39_g_idle_step(ActorCtrl *ctrl, void *actor);
 

@@ -10,9 +10,5 @@ typedef struct MapW30CEffect {
     s32 stop_flag; /* 0x10 */
 } MapW30CEffect;
 
-void map_w30_c_cleanup_voice(ActorCtrl *ctrl);
-void map_w30_c_enter_state_a(ActorCtrl *ctrl);
-void map_w30_c_fall_and_deactivate(ActorCtrl *ctrl);
-void map_w30_c_clear_effect(ActorCtrl *ctrl);
 void map_w30_c_flyer_idle_setup(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

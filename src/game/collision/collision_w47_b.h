@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-void collision_w47_b_serpent_fall_step(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

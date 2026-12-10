@@ -2,22 +2,16 @@
 #include "common.h"
 #include "map/map_w46_a.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target);
 extern void entity_aim_bone_euler(
         ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern f32 entity_w31_d_scale_velocity_and_move(ActorCtrl *ctrl, f32 scale);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_beholder_set_hover_params(
-        ActorCtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
-extern void map_beholder_set_voice(ActorCtrl *ctrl, s32 slot, f32 volume);
-extern void map_beholder_spawn_beam(ActorCtrl *ctrl, ModelInstance *actor, s32 play_sfx);
 
 void map_w46_a_beholder_hover_step(ActorCtrl *ctrl, ModelInstance *actor) {
     // match: preserves retail 0x20-byte stack frame slot at 0x0($sp) and jal epilogue

@@ -2,8 +2,8 @@
 #include "common.h"
 #include "collision/collision_w47_h.h"
 #include "actor.h"
-
-extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
+#include "game/collision.h"
+#include "game/entity.h"
 
 s32 collision_w47_h_all_parts_clear(ActorCtrl *ctrl) {
     ActorCtrl *node;

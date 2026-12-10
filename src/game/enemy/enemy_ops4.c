@@ -1,16 +1,15 @@
 /* Wyvern wing aim and swim movement helpers. */
 #include "enemy/enemy_ops.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 // match: retail caller passes only ($a0, $f12), leaving $a1 from caller context
 extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 dist);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 
 void enemy_wyvern_aim_wing(ActorCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scale) {
     f32 pos[4];

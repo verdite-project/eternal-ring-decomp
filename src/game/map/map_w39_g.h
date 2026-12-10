@@ -10,6 +10,5 @@ typedef struct {
     f32 pos[4]; /* 0x90 */
 } MapW39GActor;
 
-void map_w39_g_init_behav(ActorCtrl *ctrl, void *on_damage);
 s32 map_w39_g_idle_step(ActorCtrl *ctrl, MapW39GActor *actor);
 #endif

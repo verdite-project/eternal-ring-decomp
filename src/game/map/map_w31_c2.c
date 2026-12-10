@@ -2,19 +2,14 @@
 #include "common.h"
 #include "map/map_w31_c.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_w30_e_is_target_visible(void *ctrl);
-extern void enemy_set_orbit_dir(void *ctrl, f32 dir);
-extern void enemy_leap_slam(void *ctrl);
-extern void enemy_leap_pursue(void *ctrl, void *target);
-extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w43_f_ambush_wait(void *ctrl);
-extern void map_w46_f_leap_approach(void *ctrl, void *target);
-extern f32 map_w46_a_strafe_orbit_step(void *ctrl, f32 param);
 
 void map_w31_c_state_ambush(ActorCtrl *ctrl) {
     switch (ctrl->step_state) {

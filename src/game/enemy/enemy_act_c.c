@@ -3,6 +3,7 @@
 #include "enemy/enemy_act_c.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/enemy.h"
 
 void enemy_act_c_init(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 0;

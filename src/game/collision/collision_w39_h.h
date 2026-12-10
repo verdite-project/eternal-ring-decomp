@@ -5,9 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-void collision_w39_h_wing_attack(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w39_h_flyer_update(ActorCtrl *ctrl, ModelInstance *actor);
-
 extern f32 D_0035BA7C;
 extern f32 D_0035BA8C;
 #endif

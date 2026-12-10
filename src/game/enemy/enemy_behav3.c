@@ -4,10 +4,7 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "sdk/math.h"
-
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);
+#include "game/enemy.h"
 
 s32 enemy_update_strafe_approach(ActorCtrl *ctrl) {
     ModelInstance *actor;

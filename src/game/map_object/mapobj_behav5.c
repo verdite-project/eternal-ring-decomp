@@ -8,8 +8,6 @@
 #include "game/map_object.h"
 #include "game/math.h"
 
-extern s32 entity_motion_op_b890(ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags,
-        f32 speed); // match: retail caller passes 6 args
 extern void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, Bone *bone, f32 angle);
 
 void mapobj_drake_set_aim_target(ActorCtrl *ctrl, f32 y_offset) {

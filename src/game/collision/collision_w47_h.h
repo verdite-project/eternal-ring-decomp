@@ -22,10 +22,6 @@ typedef struct {
     f32 eye_height; /* 0x0EC */
 } CollisionW47HRenderWork;
 
-void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w47_h_fall_and_deactivate(ActorCtrl *ctrl, ModelInstance *actor);
-s32 collision_w47_h_all_parts_clear(ActorCtrl *ctrl);
-
 extern CollisionW47HRenderWork player_render_work;
 extern f32 D_0035BB24;
 extern f32 D_0035BB28;

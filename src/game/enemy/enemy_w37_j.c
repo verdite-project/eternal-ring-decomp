@@ -3,6 +3,7 @@
 #include "enemy/enemy_w37_j.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/enemy.h"
 
 void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 i;

@@ -3,6 +3,7 @@
 #include "map/map_w47_a.h"
 #include "actor.h"
 #include "game/enemy.h"
+#include "game/map.h"
 
 void map_w47_a_spawn_splash_fx(ActorCtrl *ctrl, ModelInstance *actor) {
     // match: preserves retail 0x10-byte stack frame slot at 0x0($sp) and jal epilogue

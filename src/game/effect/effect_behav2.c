@@ -6,18 +6,15 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/map.h"
 
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
-extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
-extern void map_w30_d_dive_reset(ActorCtrl *ctrl, ModelInstance *actor);
 
 void effect_behav_dive_finish(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 pos[4];

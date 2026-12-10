@@ -2,11 +2,12 @@
 #include "common.h"
 #include "map/map_w48_b.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/map.h"
 
 // match: retail caller masks effect_id to u16 before passing in $a1
 extern void *entity_w44_e_spawn_aimed_bone_spell(
         void *ctrl, s32 effect_id, s32 attack_idx, s32 bone_idx);
-extern void sentry_scout_set_cooldown(void *ctrl, s32 min_val, s32 max_val);
 
 s32 map_w48_b_sentry_fire_shot(
         ActorCtrl *ctrl, s32 effect_id, s32 attack_idx, s32 min_cd, s32 max_cd) {

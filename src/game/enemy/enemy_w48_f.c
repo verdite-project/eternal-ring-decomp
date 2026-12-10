@@ -2,6 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_w48_f.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 s32 enemy_w48_f_set_linked_progress(ActorCtrl *ctrl, f32 value) {
     BoneFxHandle *link = ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action;

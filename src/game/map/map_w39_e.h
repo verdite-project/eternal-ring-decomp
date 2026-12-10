@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-void map_w39_e_orb_sweep_attack(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

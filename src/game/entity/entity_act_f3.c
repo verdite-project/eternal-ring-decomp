@@ -5,6 +5,7 @@
 #include "game/entity.h"
 #include "game/math.h"
 #include "sdk/stdlib.h"
+#include "game/effect.h"
 
 void entity_act_f_launch_jump(ActorCtrl *ctrl) {
     f32 gravity;

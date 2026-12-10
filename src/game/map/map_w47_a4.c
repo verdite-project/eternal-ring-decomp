@@ -3,6 +3,7 @@
 #include "map/map_w47_a.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
 s32 map_w47_a_is_target_in_aim_cone(ActorCtrl *ctrl) {
     f32 angles[4];

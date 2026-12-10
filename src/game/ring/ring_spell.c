@@ -7,6 +7,7 @@
 #include "game/ring.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/item.h"
 
 void ring_spell_snare_hide_target(RingSpell *spell) {
     tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);

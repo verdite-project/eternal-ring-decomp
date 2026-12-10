@@ -3,6 +3,7 @@
 #include "map/map_w44_a.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
 extern void map_w31_i_ease_move_speed(void *ctrl);
 extern void map_w31_i_set_cb_c_if_changed(void *ctrl, MapW44AFlyerCb callback);

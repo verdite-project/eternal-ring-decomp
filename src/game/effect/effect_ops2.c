@@ -4,6 +4,7 @@
 #include "game/effect.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void effect_free_voice_cb(ActorCtrl *ctrl) {
     entity_free_voice(ctrl, 0);

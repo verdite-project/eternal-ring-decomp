@@ -5,12 +5,12 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/map.h"
 
 extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, MapW47AAimLimits *limits, f32 rate);
 extern void func_0012DF90(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         MapW47AAimLimits *limits, f32 rate, f32 pitch_offset);
-extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask);
 
 void map_w47_a_guardian_aim_update(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 aim_pos[4];

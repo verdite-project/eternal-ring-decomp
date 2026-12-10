@@ -3,10 +3,12 @@
 #include "effect/effect_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/map.h"
 
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void map_w39_e_orb_sweep_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
 void effect_orb_idle_wait(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {

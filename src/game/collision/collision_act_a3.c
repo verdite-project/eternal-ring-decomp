@@ -5,8 +5,7 @@
 #include "game/entity.h"
 #include "game/math.h"
 #include "sdk/math.h"
-
-extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
+#include "game/collision.h"
 
 void collision_act_a_sync_spawn_pos(ActorCtrl *ctrl) {
     ActorCtrl *parent;

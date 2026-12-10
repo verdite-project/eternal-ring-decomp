@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w49_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors) {
     s32 i;

@@ -4,13 +4,10 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/entity.h"
+#include "game/map.h"
 
-extern void entity_act_e_deactivate(void *ctrl);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void hover_entity_on_alert_rise(void *ctrl, void *actor);
-extern void map_w38_g_hover_guard_drop_step(void *ctrl, void *actor);
-extern s32 sentinel_beacon_linked_active(void *ctrl);
 
 void map_w46_g_beacon_alert_step(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {

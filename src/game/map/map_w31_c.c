@@ -2,16 +2,13 @@
 #include "common.h"
 #include "map/map_w31_c.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/map.h"
 
-extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-extern void enemy_behav_burst_die(void *ctrl, void *target);
-extern void enemy_behav_hit_react(void *ctrl, void *target);
-extern void map_zone_b_action_idle_b(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void map_w46_f_patrol_swoop(void *ctrl, void *actor);
 extern void func_001469B8(void *ctrl, void *actor);
-extern void map_w39_g_init_behav(void *ctrl, void *on_damage);
 
 void map_w31_c_recover_push(ActorCtrl *ctrl) {
     ctrl->flags &= ~8;

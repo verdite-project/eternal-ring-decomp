@@ -2,6 +2,7 @@
 #define ER_GAME_LIBDEV_H
 
 #include "common.h"
+#include "actor.h"
 
 void libdev_noop(void);
 void craft_clear_preview(void);
@@ -16,4 +17,6 @@ void func_001BBD78(s32 sound_id);
 void func_001BB2C8(void);
 void func_001BB750(void);
 void func_001BBF40(s32 exp_gain, s32 play_se);
+s32 actor_update_range_flag(ActorCtrl *slot);
+void player_award_enemy_exp(ActorData *data);
 #endif

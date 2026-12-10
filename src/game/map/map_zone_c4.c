@@ -6,19 +6,15 @@
 #include "game/entity.h"
 #include "game/map.h"
 #include "game/math.h"
+#include "game/effect.h"
+#include "game/enemy.h"
 
-extern s32 effect_sfx_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
-extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask);
 // match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
 extern void entity_set_step_state(ActorCtrl *ctrl, void *handler, s32 wait_limit);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out_euler, sceVu0FMATRIX mat);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern s32 func_00151330(ActorCtrl *ctrl, s32 flag);
-extern s32 map_w47_a_is_target_in_aim_cone(ActorCtrl *ctrl);
 // match: caller passes s32 param_b without u16 narrowing matching retail callsite
 extern void map_w35_i_fire_beam(ActorCtrl *ctrl, s32 param_a, s32 param_b, s32 param_c);
 

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_w32_a.h"
 #include "actor.h"
+#include "game/model.h"
 
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 

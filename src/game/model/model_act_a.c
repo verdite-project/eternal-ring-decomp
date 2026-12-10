@@ -3,19 +3,14 @@
 #include "model/model_act_a.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/model.h"
 
 extern s32 entity_motion_op_b6b0(ActorCtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_b930(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_lerp_actor_yaw(
         ActorCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
-extern f32 entity_w31_d_abs_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void model_w43_e_approach_step(ActorCtrl *ctrl, ModelInstance *target);
 
 void model_act_a_init_handlers(ActorCtrl *ctrl) {
     ctrl->on_hit_a = model_act_a_on_damage;

@@ -7,8 +7,6 @@
 #include "game/math.h"
 
 extern f64 fabs(f64 value);
-extern f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *pos);
-extern s32 func_0012D138(ActorCtrl *ctrl, ActorTargetRange *range);
 
 f32 entity_ctrl_abs_target_angle(ActorCtrl *ctrl, f32 *pos) {
     return (f32)fabs((f64)entity_w31_a_calc_target_yaw_diff(ctrl, pos));

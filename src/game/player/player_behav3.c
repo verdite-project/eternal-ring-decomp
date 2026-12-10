@@ -2,10 +2,11 @@
 #include "common.h"
 #include "player/player_behav.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/player.h"
 
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void collision_w46_c_flyer_chase(ActorCtrl *ctrl, ModelInstance *target);
 
 void player_flyer_dispatch(ActorCtrl *ctrl) {
     entity_w41_b_set_band_step_handler(ctrl, player_flyer_hover_attack, collision_w46_c_flyer_chase,

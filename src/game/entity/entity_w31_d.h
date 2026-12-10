@@ -15,15 +15,6 @@ typedef struct {
     f32 yaw_max; /* 0x0C */
 } EntityW31DAimLimits;
 
-f32 entity_w31_d_move_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed);
-f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 speed, f32 max_speed);
-f32 entity_w31_d_move_strafe_xz_velocity(
-        ActorCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
-f32 entity_w31_d_scale_velocity_and_move(ActorCtrl *ctrl, f32 scale);
-f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 scale);
-f32 entity_w31_d_abs_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate);
-f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate);
-f32 entity_w31_d_abs_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate);
 void entity_w31_d_build_aim_basis(sceVu0FMATRIX out_basis, void *parent_bone, f32 *local_offset,
         f32 *target_pos, EntityW31DAimLimits *limits);
 s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, EntityW31DStepFn handler);

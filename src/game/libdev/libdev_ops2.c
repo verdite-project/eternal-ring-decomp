@@ -2,6 +2,7 @@
 #include "libdev/libdev_ops.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/libdev.h"
 
 s32 actor_update_range_flag(ActorCtrl *slot) {
     f32 diff[4];

@@ -4,6 +4,7 @@
 #include "entity/entity_ctrl.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/model.h"
 
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 

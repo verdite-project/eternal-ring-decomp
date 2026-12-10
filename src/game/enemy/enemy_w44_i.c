@@ -2,6 +2,8 @@
 #include "common.h"
 #include "enemy/enemy_w44_i.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
 s32 enemy_w44_i_count_active_spawns(ActorCtrl *ctrl) {
     ActorCtrl *child;

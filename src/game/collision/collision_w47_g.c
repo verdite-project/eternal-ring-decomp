@@ -3,13 +3,7 @@
 #include "collision/collision_w47_g.h"
 #include "actor.h"
 #include "game/entity.h"
-
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
-extern s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y);
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_play_sfx_1c6(ActorCtrl *ctrl);
-extern f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 scale);
+#include "game/collision.h"
 
 void collision_w47_g_flyer_fall_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel_y;

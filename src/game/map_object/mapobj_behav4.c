@@ -5,13 +5,12 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/map_object.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_w38_j_drake_update(ActorCtrl *ctrl, ModelInstance *actor);
 
 void mapobj_flyer_start_death(ActorCtrl *ctrl) {
     ctrl->flags |= 0x40;

@@ -2,14 +2,10 @@
 #include "player/player_ops.h"
 #include "sdk/stdlib.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/player.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_b930(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern f32 entity_w46_b_turn_bone_aim(ActorCtrl *ctrl, f32 limit);
-extern void entity_w46_b_idle_effect_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 void player_motion_idle_blend(ActorCtrl *ctrl) {
     entity_motion_op_b930(ctrl, 0, ctrl->step_timer, 0x1E, 1, 0.1f);

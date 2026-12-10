@@ -4,21 +4,14 @@
 #include "actor.h"
 #include "game/effect.h"
 #include "game/enemy.h"
+#include "game/entity.h"
+#include "game/model.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 // match: entity_ops.h omits trailing f32 volume parameter passed implicitly in $f12
 extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern f32 entity_ctrl_abs_yaw_diff_to_target(ActorCtrl *ctrl);
-extern f32 entity_ctrl_dist_xz_to_target(ActorCtrl *ctrl);
-extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 extern void *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 speed, f32 max_speed);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern f32 entity_w31_d_scale_velocity_and_move(ActorCtrl *ctrl, f32 scale);
-extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
 extern s32 func_0012C208(ActorCtrl *ctrl, s32 mode);
-extern void model_combat_idle(ActorCtrl *ctrl);
 
 void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target) {
     f32 *effect_pos;

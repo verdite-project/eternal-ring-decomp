@@ -2,12 +2,12 @@
 #include "common.h"
 #include "collision/collision_ops.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern void entity_act_c_step_ctrl(void *ctrl, void *target);
-extern void entity_w44_e_set_strafe_velocity(void *ctrl, f32 vel_x, f32 vel_z);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void func_00142A68(ActorCtrl *ctrl, void *target);
-extern void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor);
 
 void sentry_scout_update(ActorCtrl *ctrl, void *target) {
     ModelInstance *actor;

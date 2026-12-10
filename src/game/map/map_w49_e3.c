@@ -3,9 +3,8 @@
 #include "map/map_w49_e.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern void *entity_w30_e_spawn_aimed_spell_at_offset(ActorCtrl *ctrl, u16 effect_id,
         s32 attack_idx, f32 *spawn_pos, f32 offset_y, f32 offset_xz);

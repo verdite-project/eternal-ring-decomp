@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w46_h.h"
 #include "actor.h"
+#include "game/entity.h"
 
 s32 entity_w46_h_clamp_and_check_pos(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos) {
     f32 clamped_pos[4];

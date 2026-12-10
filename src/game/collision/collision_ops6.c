@@ -2,14 +2,13 @@
 #include "common.h"
 #include "collision/collision_ops.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w37_d_colossus_hover_wait(ActorCtrl *ctrl);
-extern void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
 void colossus_hover_track(ActorCtrl *ctrl) {
     if ((entity_motion_op_b890(ctrl, 0xC, ctrl->step_timer, 0xA, 1, 0.3f) != 0) &&

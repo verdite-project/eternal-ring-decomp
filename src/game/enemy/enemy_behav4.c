@@ -2,12 +2,12 @@
 #include "common.h"
 #include "enemy/enemy_behav.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern s32 entity_act_c_blend_or_play(
-        void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w38_h_flyer_takeoff(ActorCtrl *ctrl, ModelInstance *target);
 
 void enemy_flyer_idle(ActorCtrl *ctrl) {
     f32 speed = 0.15f;

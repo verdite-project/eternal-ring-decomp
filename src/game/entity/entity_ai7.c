@@ -3,14 +3,9 @@
 #include "entity/entity_ai.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/enemy.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern s32 entity_w41_b_has_entity_id(ActorCtrl *ctrl, s32 entity_id);
-extern s32 entity_act_d_has_parent_id(ActorCtrl *ctrl, s32 entity_id);
-extern void enemy_act_c_init(ActorCtrl *ctrl);
-extern void enemy_act_c_on_hit(ActorCtrl *ctrl);
-extern void enemy_act_c_on_state_change(ActorCtrl *ctrl);
-extern void enemy_act_c_update_linked(ActorCtrl *ctrl, ModelInstance *actor);
 
 void entity_patrol_init(ActorCtrl *ctrl) {
     ModelInstance *actor;

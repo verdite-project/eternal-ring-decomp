@@ -2,6 +2,8 @@
 #include "common.h"
 #include "player/player_w38_f.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
 
 void player_w38_f_target_spell_init(PlayerW38FSpell *spell) {
     f32 dist;

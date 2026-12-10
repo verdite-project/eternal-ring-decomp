@@ -4,43 +4,21 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/effect.h"
+#include "game/model.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 extern s32 entity_act_c_try_play_anim(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
-extern f32 entity_ctrl_abs_yaw_diff_to_target(ActorCtrl *ctrl);
-extern s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y);
-extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-extern f32 entity_set_velocity_toward(ActorCtrl *ctrl, f32 *target_pos, f32 speed);
-extern s32 effect_burst_run(ActorCtrl *ctrl, void *target);
-extern s32 effect_push_step_primary(ActorCtrl *ctrl, s32 anim_base);
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void *entity_w30_e_spawn_aimed_spell_at_offset(
         ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 param);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 dist);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void model_w41_d_idle_or_approach(ActorCtrl *ctrl);
-extern void model_w41_d_patrol(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_w32_a_reset_turn(ActorCtrl *ctrl);
-extern s32 model_w32_a_step_turn_cycle(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_w32_a_aim_head(ActorCtrl *ctrl, ModelInstance *target);
-extern void model_w32_a_aim_jaw(ActorCtrl *ctrl, ModelInstance *target);
 extern void *model_w43_h_queue_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void model_w32_a_play_step_sfx_on_frames(ActorCtrl *ctrl, s32 frame_a, s32 frame_b);
-extern void model_w32_a_set_sub_handler(ActorCtrl *ctrl, void *sub_handler);
 
 void model_w28_f_walk_approach(ActorCtrl *ctrl, ModelInstance *target) {
     ACTOR_WORK(ctrl, ActorWorkWalk)->active_flag = 1;

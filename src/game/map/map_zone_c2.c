@@ -3,15 +3,11 @@
 #include "map/map_zone_c.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern void effect_beam_set_mode(ActorCtrl *ctrl, s32 mode);
-extern void effect_beam_play_voice(ActorCtrl *ctrl, s32 index, s32 param_a);
-extern void effect_beam_recover(ActorCtrl *ctrl);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void *entity_w30_e_spawn_aimed_spell_at_offset(
         ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk4, f32 unk5);

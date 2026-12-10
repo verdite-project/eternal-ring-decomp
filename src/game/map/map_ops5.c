@@ -1,23 +1,20 @@
 /* Map guardian lunge attack, cleanup, hit reaction, and transition helpers. */
 #include "map/map_ops.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/entity.h"
+#include "game/map.h"
 
-extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 dist);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, void *branch_a, void *branch_b,
         void *branch_c, void *branch_d, void *branch_e);
-extern void map_w49_e_guardian_cast(ActorCtrl *ctrl, ModelInstance *actor);
-extern s32 effect_push_and_step_motion(ActorCtrl *ctrl, s32 param_a, s32 param_b);
 
 void map_guardian_action_lunge(ActorCtrl *ctrl, ModelInstance *actor) {
     s16 state;

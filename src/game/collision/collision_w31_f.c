@@ -3,8 +3,8 @@
 #include "collision/collision_w31_f.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/collision.h"
 
-extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 
 void collision_w31_f_init_parts(ActorCtrl *ctrl) {

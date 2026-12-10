@@ -4,18 +4,13 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/map_object.h"
+#include "game/effect.h"
+#include "game/map.h"
 
-extern s32 effect_sfx_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 extern s32 entity_act_c_blend_channels(ActorCtrl *ctrl, u32 channel_mask, s32 anim_id, s32 timer,
         s16 blend, s32 loop, f32 blend_speed);
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
-extern s32 entity_play_sfx_1c6(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern s32 map_w49_e_mapobj_attack_step(ActorCtrl *ctrl, s32 anim_id, s32 timer);
-extern s32 mapobj_blend_idle_anim(ActorCtrl *ctrl, s32 timer);
-extern s32 mapobj_register_callbacks(ActorCtrl *ctrl);
 extern void mapobj_set_action(ActorCtrl *ctrl, MapW30BActionFn action_fn);
-extern void mapobj_step_chase_motion(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w30_b_attack_action(ActorCtrl *ctrl) {
     s16 timer;

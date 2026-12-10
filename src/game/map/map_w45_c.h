@@ -5,8 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-void map_w45_c_flyer_yaw_step(ActorCtrl *ctrl, ModelInstance *actor);
-
 extern f32 D_0035BE90;
 extern f32 D_0035BE9C;
 extern f32 D_0035BEA0;

@@ -3,8 +3,8 @@
 #include "map/map_w31_j.h"
 #include "actor.h"
 #include "game/map.h"
+#include "game/entity.h"
 
-extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void func_00142118(ActorCtrl *ctrl, ModelInstance *actor);
 

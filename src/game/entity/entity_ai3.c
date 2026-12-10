@@ -4,16 +4,13 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/enemy.h"
 
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-extern s32 entity_w41_b_has_entity_id(ActorCtrl *ctrl, s32 entity_id);
-extern void entity_act_e_deactivate(ActorCtrl *ctrl);
-extern void enemy_w48_f_caster_decide(ActorCtrl *ctrl, ModelInstance *actor);
 
 s32 entity_sentinel_check_owner_hit(ActorCtrl *ctrl, EntityAiHitInfo *hit) {
     ActorCtrl *cur;

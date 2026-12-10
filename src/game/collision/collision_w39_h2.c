@@ -3,8 +3,7 @@
 #include "collision/collision_w39_h.h"
 #include "actor.h"
 #include "game/entity.h"
-
-extern void entity_act_c_step_ctrl(ActorCtrl *ctrl, ModelInstance *actor);
+#include "game/collision.h"
 
 void collision_w39_h_flyer_update(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ACTOR_WORK(ctrl, ActorWorkAim)->action_timer_24 != 0) {

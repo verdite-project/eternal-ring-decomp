@@ -2,12 +2,11 @@
 #include "common.h"
 #include "script/script_behav.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/script.h"
 
-extern s32 effect_push_step_primary(ActorCtrl *ctrl, s32 anim_base);
-extern s32 effect_burst_run(ActorCtrl *ctrl, ModelInstance *actor);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void func_0013A490(ActorCtrl *ctrl);
-extern void func_0013AFC8(ActorCtrl *ctrl);
 
 void script_behav_hit_return_a(ActorCtrl *ctrl) {
     if (effect_push_step_primary(ctrl, 3) != 0) {

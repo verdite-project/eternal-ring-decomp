@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_w30_c.h"
 #include "actor.h"
+#include "game/map.h"
 
 void map_w30_c_clear_effect(ActorCtrl *ctrl) {
     MapW30CEffect *effect = ACTOR_WORK(ctrl, ActorWorkEffect)->effect;

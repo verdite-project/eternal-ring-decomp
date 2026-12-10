@@ -10,11 +10,7 @@ extern void *entity_w30_e_spawn_aimed_spell_at_offset(
         ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 // match: caller passes target pos and volume ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
-extern s32 entity_act_d_has_parent_id(ActorCtrl *ctrl, s32 entity_id);
 
 void entity_sentinel_spawn_wait(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_act_d_has_parent_id(ctrl, 0x2E) == 0 || ctrl->parent->active != 0) {

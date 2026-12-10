@@ -2,18 +2,16 @@
 #include "common.h"
 #include "collision/collision_w42_i.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/entity.h"
+#include "game/script.h"
 
-extern void collision_w29_d_boss_patrol(ActorCtrl *ctrl);
-extern void collision_w31_f_set_track_flag(ActorCtrl *ctrl, s32 track_flag);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-extern void script_behav_boss_alert(ActorCtrl *ctrl);
 
 void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {

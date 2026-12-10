@@ -3,9 +3,7 @@
 #include "collision/collision_act_a.h"
 #include "actor.h"
 #include "game/entity.h"
-
-extern void entity_free_voice(void *slot, s32 stop_flag);
-extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
+#include "game/collision.h"
 
 void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_a;

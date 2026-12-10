@@ -2,23 +2,18 @@
 #include "common.h"
 #include "model/model_act_a.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/entity.h"
+#include "game/model.h"
+#include "game/script.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
 extern void *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, f32 *local_pos);
-extern s32 entity_play_sfx_1c4(ActorCtrl *ctrl);
-extern s32 effect_push_step_primary(ActorCtrl *ctrl, s32 anim_base);
-extern s32 effect_burst_run(ActorCtrl *ctrl, ModelInstance *actor);
-extern void script_behav_set_handlers_b(ActorCtrl *ctrl);
-extern void entity_act_c_step_ctrl(ActorCtrl *ctrl, ModelInstance *actor);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
-extern void func_0013A490(ActorCtrl *ctrl);
 
 void model_act_a_attack_step(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {

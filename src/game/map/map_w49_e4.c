@@ -3,14 +3,10 @@
 #include "map/map_w49_e.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
+#include "game/map_object.h"
 
-extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
-extern s32 map_w31_b_select_action(ActorCtrl *ctrl);
 extern void map_w31_b_set_action(ActorCtrl *ctrl, void *action_fn);
-extern void map_w31_b_move_forward_step(ActorCtrl *ctrl, ModelInstance *actor);
-extern void mapobj_winged_on_damage(ActorCtrl *ctrl, s32 param);
-extern void mapobj_winged_on_hit(ActorCtrl *ctrl);
-extern void mapobj_winged_update(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w49_e_winged_init(ActorCtrl *ctrl) {
     ModelInstance *actor;

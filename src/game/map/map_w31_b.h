@@ -7,15 +7,8 @@
 
 typedef void (*MapW31BActionFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
-void map_w31_b_idle_step(ActorCtrl *ctrl);
-void map_w31_b_move_forward_step(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w31_b_rise_step(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w31_b_descend_step(ActorCtrl *ctrl, ModelInstance *actor);
-s32 map_w31_b_select_action(ActorCtrl *ctrl);
 void map_w31_b_set_action(ActorCtrl *ctrl, MapW31BActionFn action_fn);
 void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, MapW31BActionFn action_fn);
-f32 map_w31_b_get_target_height_diff(ActorCtrl *ctrl);
-void map_w31_b_approach_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BE4C;
 extern f32 D_0035BE50;

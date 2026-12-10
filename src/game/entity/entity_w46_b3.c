@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w46_b.h"
 #include "actor.h"
+#include "game/entity.h"
 
 s32 entity_w46_b_is_parent_alert_type(ActorCtrl *ctrl) {
     if (ctrl->parent == NULL) {

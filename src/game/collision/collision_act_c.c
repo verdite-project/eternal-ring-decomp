@@ -6,6 +6,7 @@
 #include "game/entity.h"
 #include "game/math.h"
 #include "game/gfx.h"
+#include "game/collision.h"
 
 extern void func_0012EBB0(f32 *out, sceVu0FMATRIX mat);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);

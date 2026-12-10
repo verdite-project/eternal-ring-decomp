@@ -6,16 +6,10 @@
 #include "game/collision.h"
 #include "game/core.h"
 #include "sdk/math.h"
+#include "game/effect.h"
+#include "game/entity.h"
 
-extern void collision_act_a_steer_approach(void *ctrl, void *actor);
-extern void effect_set_origin(void *ctrl, f32 *pos);
-extern f32 entity_ctrl_add_forward_xz_vel(void *ctrl, f32 speed, f32 max_speed);
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);
-extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 turn_rate);
-extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 extern s32 func_0012C208(void *slot, s32 mode);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(void *ctrl, s32 channel);

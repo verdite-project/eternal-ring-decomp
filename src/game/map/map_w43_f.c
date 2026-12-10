@@ -3,18 +3,13 @@
 #include "map/map_w43_f.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/map.h"
 
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_w30_e_is_target_visible(ActorCtrl *ctrl);
 extern void *entity_w31_d_pick_step_handler(
         ActorCtrl *ctrl, s32 chance, void *handler_a, void *handler_b);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate);
-extern void enemy_leap_pursue(void *ctrl, void *target);
-extern void enemy_leap_slam(void *ctrl);
-extern void map_w31_c_state_ambush(void *ctrl);
 
 void map_w43_f_ambush_wait(ActorCtrl *ctrl) {
     if ((ctrl->step_state == 0) &&

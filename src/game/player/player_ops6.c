@@ -1,8 +1,9 @@
 /* Player/unit debug movement mode entry callback. */
 #include "player/player_ops.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/player.h"
 
-extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void player_enter_debug_move(ActorCtrl *ctrl) {

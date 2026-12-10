@@ -3,6 +3,7 @@
 #include "enemy/enemy_w41_e.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, EnemyW41EActor *actor) {
     // match: preserves retail 0x10-byte stack frame slot at 0x0($sp) and epilogue layout

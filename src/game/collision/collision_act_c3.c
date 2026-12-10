@@ -3,12 +3,10 @@
 #include "collision/collision_act_c.h"
 #include "actor.h"
 #include "game/collision.h"
+#include "game/entity.h"
+#include "game/player.h"
 
-extern s32 entity_act_d_is_past_anim_end(void *ctrl, s16 frame);
-extern void entity_act_e_deactivate(void *ctrl);
-extern void player_behav_copy_parent_bone(void *ctrl, void *target);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_001407F0(ActorCtrl *ctrl_a, ActorCtrl *ctrl_b);
 
 void collision_act_c_part_idle(void) {}
 

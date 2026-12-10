@@ -3,15 +3,12 @@
 #include "map/map_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
 extern s32 entity_lerp_actor_yaw(
         ActorCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00149EE8(ActorCtrl *ctrl, ModelInstance *actor);
-extern void func_0014A238(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_lurker_action_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 speed;

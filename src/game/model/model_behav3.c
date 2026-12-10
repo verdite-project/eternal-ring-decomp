@@ -3,12 +3,9 @@
 #include "model/model_behav.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
+#include "game/model.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 // match: map_w38_h2.c declares s32 return matching callsite schedule
 extern void *entity_w44_e_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, s32 effect_id, s32 param_a, s32 param_b);

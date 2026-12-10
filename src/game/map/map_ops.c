@@ -1,6 +1,7 @@
 /* Map stalker voice allocation helper. */
 #include "map/map_ops.h"
 #include "actor.h"
+#include "game/map.h"
 
 // match: caller passes bone pos and unused float to entity_alloc_voice
 extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *bone_pos, f32 volume);

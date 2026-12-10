@@ -1,6 +1,7 @@
 /* Wyvern boss collision callback and idle action handler. */
 #include "enemy/enemy_ops.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w48_i.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void entity_w48_i_init_debug_mode(ActorCtrl *ctrl) {
     ctrl->on_update = func_00132CA0;

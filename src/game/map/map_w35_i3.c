@@ -3,6 +3,7 @@
 #include "map/map_w35_i.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);

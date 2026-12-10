@@ -3,6 +3,7 @@
 #include "enemy/enemy_w30_a.h"
 #include "game/entity.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 void enemy_w30_a_wyvern_alert(ActorCtrl *ctrl) {
     s32 band;

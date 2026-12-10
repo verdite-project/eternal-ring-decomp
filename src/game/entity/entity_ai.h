@@ -29,27 +29,8 @@ typedef void (*EntityAiHitFn)(ActorCtrl *ctrl);
 typedef void (*EntityAiDamageFn)(ActorCtrl *ctrl, ModelInstance *actor);
 typedef s32 (*EntityAiHitCheckFn)(ActorCtrl *ctrl, EntityAiHitInfo *hit);
 
-void entity_sentinel_spawn_wait(ActorCtrl *ctrl, ModelInstance *target);
-void entity_sentinel_idle_or_attack(ActorCtrl *ctrl, ModelInstance *target);
-void entity_sentinel_pursue_action(ActorCtrl *ctrl, ModelInstance *target);
-void entity_sentinel_stop_move(ActorCtrl *ctrl);
-void entity_sentinel_update(ActorCtrl *ctrl, ModelInstance *actor);
 s32 entity_sentinel_check_owner_hit(ActorCtrl *ctrl, EntityAiHitInfo *hit);
-void entity_sentinel_on_hit(ActorCtrl *ctrl);
-void entity_sentinel_on_die(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_ai_set_sub_action(ActorCtrl *ctrl, EntityAiSubActionFn action_fn);
-void entity_sentinel_advance_offset(ActorCtrl *ctrl);
-void entity_ai_aim_at_target(ActorCtrl *ctrl, ModelInstance *actor, f32 turn_rate);
-void entity_caster_init(ActorCtrl *ctrl);
-void entity_caster_idle(ActorCtrl *ctrl);
-void entity_caster_attack_a(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_caster_on_hit(ActorCtrl *ctrl);
-void entity_caster_on_die(ActorCtrl *ctrl, void *target);
-void entity_caster_update(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_caster_aim_bones(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_caster_ensure_summon(ActorCtrl *ctrl);
-void entity_ai_reset_sub_timers(ActorCtrl *ctrl);
-void entity_patrol_init(ActorCtrl *ctrl);
 
 extern s32 current_stage_id;
 extern f32 D_003302E0[];

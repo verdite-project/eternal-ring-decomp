@@ -2,13 +2,11 @@
 #include "common.h"
 #include "map/map_w48_b.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/map.h"
+#include "game/player.h"
 
-extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
-extern s32 entity_motion_op_b890(
-        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
-extern void player_stalker_calc_leap_vel(void *ctrl);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);

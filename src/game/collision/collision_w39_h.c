@@ -2,12 +2,10 @@
 #include "common.h"
 #include "collision/collision_w39_h.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/entity.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, void *actor);
 

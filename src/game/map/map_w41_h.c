@@ -5,22 +5,15 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/map.h"
+#include "game/map_object.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
-extern s32 mapobj_flyer_get_variant_idx(ActorCtrl *ctrl);
-extern s32 mapobj_flyer_play_anim_a(ActorCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed);
 // match: speed precedes flags in retail argument evaluation order
 extern s32 mapobj_flyer_play_anim_b(ActorCtrl *ctrl, s8 anim_id, s32 blend, f32 speed, s32 flags);
-extern void mapobj_flyer_roost_attack(ActorCtrl *ctrl, ModelInstance *actor);
-extern void mapobj_flyer_set_goal_pos(ActorCtrl *ctrl, f32 pos_x, f32 pos_y, f32 pos_z);
-extern void mapobj_flyer_set_orbit_goal(ActorCtrl *ctrl, f32 angle, f32 height, f32 radius);
-extern s32 mapobj_flyer_steer_to_goal(ActorCtrl *ctrl, s32 check_anim);
-extern void mapobj_flyer_swoop_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w41_h_flyer_takeoff(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;

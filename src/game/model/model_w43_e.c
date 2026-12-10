@@ -2,15 +2,11 @@
 #include "common.h"
 #include "model/model_w43_e.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/model.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
-extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void model_act_a_attack_step(ActorCtrl *ctrl, ModelInstance *target);
 
 void model_w43_e_approach_step(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(

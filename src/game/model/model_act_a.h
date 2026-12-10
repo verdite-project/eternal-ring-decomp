@@ -5,19 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-void model_act_a_init_handlers(ActorCtrl *ctrl);
-void model_act_a_idle_anim(ActorCtrl *ctrl);
-void model_act_a_patrol_turn(ActorCtrl *ctrl, ModelInstance *target);
-void model_act_a_check_alert(ActorCtrl *ctrl);
-void model_act_a_attack_step(ActorCtrl *ctrl, ModelInstance *target);
-void model_act_a_on_update(ActorCtrl *ctrl, ModelInstance *target);
-void model_act_a_on_damage(ActorCtrl *ctrl);
-void model_act_a_on_alert(ActorCtrl *ctrl);
-void model_act_a_on_death(ActorCtrl *ctrl, ModelInstance *target);
-s32 model_act_a_step_turn_anim(ActorCtrl *ctrl);
-void model_act_a_init_flyer(ActorCtrl *ctrl);
-void model_act_a_flyer_move(ActorCtrl *ctrl);
-
 extern f32 D_0035BA68;
 extern f32 D_0035BA6C;
 extern f32 D_0035BA70;

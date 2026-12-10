@@ -3,6 +3,7 @@
 #include "player/player_behav.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/player.h"
 
 s32 player_behav_check_owner_hit(ActorCtrl *ctrl, PlayerBehavHitInfo *hit) {
     return hit->owner != ctrl->parent;

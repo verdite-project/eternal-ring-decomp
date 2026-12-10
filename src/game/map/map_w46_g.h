@@ -5,9 +5,5 @@
 #include "common.h"
 #include "actor.h"
 
-void map_w46_g_beacon_alert_step(ActorCtrl *ctrl);
-void map_w46_g_beacon_shrink_step(ActorCtrl *ctrl, ModelInstance *actor);
-void map_w46_g_guardian_init(ActorCtrl *ctrl);
-
 extern f32 D_0035BCD8;
 #endif

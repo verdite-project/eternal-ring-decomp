@@ -3,28 +3,23 @@
 #include "collision/collision_w29_d.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/collision.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/entity.h"
+#include "game/script.h"
 
 typedef void (*CollisionW29DStateFn)(ActorCtrl *ctrl);
 
-extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_step_blend_and_play(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 blend_speed);
-extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_play_sfx_1c4(ActorCtrl *ctrl);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void collision_w42_i_boss_strike(void *ctrl, void *actor);
-extern void collision_w41_g_ease_bone_aim(ActorCtrl *ctrl, ModelInstance *actor);
-extern void collision_w31_f_set_track_flag(ActorCtrl *ctrl, s32 mode);
-extern void script_behav_boss_alert(ActorCtrl *ctrl);
-extern void script_behav_boss_idle(ActorCtrl *ctrl);
 
 void collision_w29_d_boss_patrol(ActorCtrl *ctrl) {
     s32 elapsed;

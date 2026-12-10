@@ -2,8 +2,9 @@
 #include "common.h"
 #include "collision/collision_act_b.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/entity.h"
 
-extern s32 entity_play_sfx_1c4(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void collision_act_b_idle_nop(ActorCtrl *ctrl) {}

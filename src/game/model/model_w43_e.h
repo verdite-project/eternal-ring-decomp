@@ -5,11 +5,7 @@
 #include "common.h"
 #include "actor.h"
 
-void model_w43_e_approach_step(ActorCtrl *ctrl, ModelInstance *target);
-
 extern f32 D_0035BA5C;
 extern f32 D_0035BA60;
 extern f32 D_0035BA64;
-
-void func_0013A050(ActorCtrl *ctrl, ModelInstance *target);
 #endif

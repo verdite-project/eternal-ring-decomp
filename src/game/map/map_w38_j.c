@@ -4,8 +4,8 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map.h"
 
-extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask);
 extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, MapW38JAimLimits *limits, f32 rate);
 extern void func_0012DF90(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,

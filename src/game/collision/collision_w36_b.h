@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-s32 collision_w36_b_should_engage_target(ActorCtrl *ctrl);
 #endif

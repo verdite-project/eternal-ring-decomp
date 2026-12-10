@@ -4,13 +4,8 @@
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/model.h"
 
-extern s32 entity_motion_op_b890(
-        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern f32 entity_w31_d_scale_velocity_and_move(ActorCtrl *ctrl, f32 scale);
-extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate);
-extern f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *from_pos);
-extern f32 entity_ctrl_yaw_diff_to_target(ActorCtrl *ctrl);
 extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);

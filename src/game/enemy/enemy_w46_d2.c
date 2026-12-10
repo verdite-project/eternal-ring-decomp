@@ -2,6 +2,8 @@
 #include "common.h"
 #include "enemy/enemy_w46_d.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
 void enemy_w46_d_wyvern_action_takeoff(ActorCtrl *ctrl) {
     s8 phase;

@@ -19,8 +19,6 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) PlayerW38FSpell;
 
-extern ActorCtrl *func_0017C500(f32 *out_dist);
-extern void effect_w29_b_max_actor_mark(ActorCtrl *actor_slot, s32 value);
 extern PlayerW38FSpell *menu_spell_find_matching_slot(PlayerW38FSpell *spell);
 extern s32 player_w33_d_snap_to_target_center(PlayerW38FSpell *spell);
 void player_w38_f_target_spell_init(PlayerW38FSpell *spell);

@@ -21,7 +21,4 @@ typedef struct {
 
 extern CraftPreviewResult craft_preview_result;
 extern ScriptVmContext script_vm_contexts[24];
-
-s32 actor_update_range_flag(ActorCtrl *slot);
-void player_award_enemy_exp(ActorData *data);
 #endif

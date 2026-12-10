@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-void map_w43_f_ambush_wait(ActorCtrl *ctrl);
 #endif

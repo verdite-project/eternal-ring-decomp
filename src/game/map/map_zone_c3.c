@@ -3,15 +3,11 @@
 #include "map/map_zone_c.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/enemy.h"
+#include "game/map.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_w47_a_guardian_attack_a(ActorCtrl *ctrl, ModelInstance *actor);
-extern s32 func_00151330(ActorCtrl *ctrl, s32 flag);
-extern void map_w35_i_set_eye_visible(ActorCtrl *ctrl, s32 state);
-extern s32 map_w35_i_is_eye_visible(ActorCtrl *ctrl);
 
 void map_zone_c_guardian_wake(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;

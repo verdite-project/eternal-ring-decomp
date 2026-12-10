@@ -1,12 +1,10 @@
 /* Map guardian approach action helper. */
 #include "map/map_ops.h"
 #include "actor.h"
+#include "game/map.h"
 
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void map_w49_e_guardian_combo(ActorCtrl *ctrl, ModelInstance *actor);
-extern void map_w44_a_reset_action(ActorCtrl *ctrl);
-extern void map_w44_a_reset_timers(ActorCtrl *ctrl);
 // match: caller passes unused s32 arg 1 preserved in retail callsite
 extern s32 map_w44_a_guardian_chase_step(ActorCtrl *ctrl, ModelInstance *actor, s32 param);
 

@@ -6,13 +6,7 @@
 #include "game/map.h"
 #include "game/math.h"
 
-extern s32 entity_act_c_blend_or_play(
-        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
-extern f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *pos);
-extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
-extern f32 func_0012CE88(ActorCtrl *ctrl, s32 param);
-extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, ActorCtrl *ctrl, f32 *pos);
 
 void map_w44_a_wing_play_idle(ActorCtrl *ctrl) {
     entity_act_c_blend_or_play(

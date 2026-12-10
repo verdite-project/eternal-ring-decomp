@@ -2,10 +2,11 @@
 #include "common.h"
 #include "map_object/mapobj_behav.h"
 #include "actor.h"
+#include "game/map.h"
+#include "game/map_object.h"
+#include "game/math.h"
 
-extern s32 Actor_SelectBestSlot(ModelInstance *actor);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void map_w41_h_flyer_takeoff(void *ctrl, void *actor);
 
 s32 mapobj_flyer_check_aggro(ActorCtrl *ctrl) {
     if (mapobj_flyer_is_idle_state(ctrl) != 0) {

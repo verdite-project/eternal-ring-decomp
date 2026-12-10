@@ -3,6 +3,7 @@
 #include "entity/entity_w46_b.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/player.h"
 
 void entity_w46_b_combat_wander(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;

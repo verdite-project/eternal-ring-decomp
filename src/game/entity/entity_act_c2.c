@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_act_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
 s32 entity_act_c_seek_anim(
         ModelInstance *actor, s32 channel, s32 anim_id, u32 target_time, s32 loop) {

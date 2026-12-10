@@ -2,6 +2,7 @@
 #define ER_GAME_UI_H
 
 #include "common.h"
+#include "actor.h"
 
 void ui_menu_effect_noop_a(void);
 void ui_menu_effect_noop_b(void);
@@ -67,4 +68,6 @@ void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 s32 func_001B86C0(void);
 s32 func_00166A60(s32 ring_id);
 void func_00175DD8(s32 x, s32 y, s32 color, s32 width, s32 style, s32 alpha);
+s32 ui_w29_g_sync_actor_model_flag(ActorCtrl *slot);
+void ui_w29_g_reset_actor_and_update_range(ActorCtrl *slot, ModelInstance *actor);
 #endif

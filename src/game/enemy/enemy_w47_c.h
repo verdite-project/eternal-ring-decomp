@@ -17,7 +17,6 @@ struct EnemyW47CDebugMenu {
 };
 
 extern void enemy_debug_menu_set_state(EnemyW47CDebugMenu *menu, EnemyW47CDebugMenuFn handler);
-extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern void func_00157B60(EnemyW47CDebugMenu *menu);
 

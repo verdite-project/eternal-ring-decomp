@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern f32 entity_ctrl_dist_xz_to_target(ActorCtrl *ctrl);
-extern void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl);
 extern void func_00157B60(EnemyDebugMenu *menu);
 
 void enemy_debug_menu_edit_scale(

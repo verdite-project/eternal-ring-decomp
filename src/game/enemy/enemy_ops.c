@@ -2,11 +2,10 @@
 #include "enemy/enemy_ops.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/enemy.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern s32 effect_sfx_and_step_motion(ActorCtrl *ctrl, s32 unused_a, s32 unused_b);
-extern void enemy_w30_a_wyvern_alert(void *ctrl);
-extern void enemy_w46_d_wyvern_action_takeoff(ActorCtrl *ctrl);
 
 s32 enemy_wyvern_check_hit_range(ActorCtrl *ctrl, f32 *target_pos) {
     if (Vec_Distance3D(ctrl->actor->bones[23].mat[3], target_pos) <= D_0035C134 ||
