@@ -442,6 +442,24 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   the pointer into `$3` and jumps through it; retail uses `$2` (3 differ). Declared as
   `SpellMoveFn` (`s32 (*)(Spell *)`, the move steps' result) it matches, and no other unit
   moved (gate).
+- **A byte self-store survives only through a bit-field.** `func_0019DD48` re-stores the top
+  byte of a particle's `ctrl` (`lbu` + `sb` of the same value); `p[3] = p[3]`, `|= 0` and
+  `&= 0xFF` on a `u8` are all folded away. Through `PARTICLE_CTRL_BITS(params)->top` (an 8-bit
+  bit-field over `ctrl`, `include/particle.h`) the load and store stay. Clearing that byte
+  through the bit-field also schedules differently from a plain byte store; the bit-field form
+  matched `Spell_EmitScaledBeam` (`beam_hit.c`).
+- **A unit's local-initialiser rodata can break the link order.** `func_0019F440` builds an
+  `s32[4]` local from a table in `.rodata` that retail places before an earlier unit's strings;
+  as an initialiser in `target_hit.c` the carve fails with "units are in different orders in
+  different sections". An `extern` of a 4-aligned record (`EffectIntQuad kinds = D_00355D60;`)
+  gives the same `ldl`/`ldr` copy without owning the rodata; otherwise leave the function in the
+  asm gap.
+- **A quotient computed into a local after other stores keeps retail's order.**
+  `Spell_EmitWaveSpark` (`ring_wave_burst.c`) divides the elapsed time by 6 for `life`; written
+  inline in the store it is scheduled before the position updates, as `life = elapsed / 6;`
+  after them it matches.
+- **A chained float zero stays in an FPU register.** `rot[0] = rot[1] = 0.0f;` stores
+  `swc1 $fN` of an `mtc1 $0` register; separate statements store `sw $0`.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
