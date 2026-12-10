@@ -120,7 +120,7 @@ void enemy_w39_a_noop_d(void);
 void enemy_w44_i_noop(void);
 void func_00140250(ModelInstance *actor, f32 *pos);
 void PerchFlyer_EvadeSpell(ActorCtrl *ctrl, Spell *collider, SpellHitInfo *hit_info);
-void func_001414A0(void);
+void PerchFlyer_Update(ActorCtrl *ctrl, ModelInstance *actor);
 u8 *func_001589C0(u8 *pool_ptr);
 void *Shockwave_Spawn(s32 type, f32 *pos, f32 *dir, s32 duration, f32 strength, f32 radius);
 void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);

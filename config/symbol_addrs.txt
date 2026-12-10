@@ -1313,6 +1313,7 @@ player_flyer_hover_attack = 0x00140FB8; // type:func
 PerchFlyer_EvadeSpell = 0x001411E8; // type:func
 player_flyer_on_hit = 0x001413B0; // type:func
 player_flyer_on_die = 0x00141410; // type:func
+PerchFlyer_Update = 0x001414A0; // type:func
 player_flyer_noop_a = 0x001416A8; // type:func
 player_flyer_noop_b = 0x001416B0; // type:func
 OrbStalker_Init = 0x001416B8; // type:func

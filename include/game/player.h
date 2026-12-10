@@ -8,6 +8,13 @@
 extern u8 player_combat_flag[];
 extern f32 D_0035BB8C;
 extern f32 D_0035BB90;
+extern f32 D_0035BB94;
+extern f32 D_0035BB98;
+extern f32 D_0035BB9C;
+extern f32 D_0035BBA0;
+extern f32 D_0035BBA4;
+extern f32 D_0035BBAC;
+extern f32 D_0035BBB0;
 /* Height of the player's eye above its position (inside player_render_work). */
 extern f32 player_eye_height_offset[];
 

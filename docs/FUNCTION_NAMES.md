@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 190 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 191 |
 | 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
@@ -323,6 +323,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013D9D0` | `func_0013D9D0` - -> `PartSpin_PlaceOnCircle` 2 | wraps the spin phase by its period, places the actor on a circle of the work radius around anchor_pos with cosf/sinf, sets its yaw and the yaw of stage prop 46 |
 | 2026-12-10 | `0013AFC8` | `func_0013AFC8` - -> `Flyer_DiveDrop` 2 | plays dive anim 0xE then 0xF, drops the flyer 124 units with a falling speed that grows each frame while it moves forward at a capped speed, then queues the flyer hover step func_0013A490 |
 | 2026-12-10 | `001411E8` | `func_001411E8` - -> `PerchFlyer_EvadeSpell` 2 | on_alert of the perch flyer (set in collision_w46_c_flyer_init): while perched or chasing, if a spell passes within 200 across, 100 up/down and 800 ahead (and the target is over 400 away), drops the flyer and banks it away from the spell |
+| 2026-12-10 | `001414A0` | `func_001414A0` - -> `PerchFlyer_Update` 2 | on_update of the perch flyer (collision_w46_c_flyer_init): advances the flap anim, on each wingbeat sets the flap rate and lifts or drops it toward its goal height, eases bank angle back to 0, and turns back when flying away from its anchor |
 
 ## Functions
 
@@ -964,6 +965,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001411E8` | PerchFlyer_EvadeSpell | 2 | on_alert of the perch flyer (set in collision_w46_c_flyer_init): while perched or chasing, if a spell passes within 200 across, 100 up/down and 800 ahead (and the target is over 400 away), drops the flyer and banks it away from the spell |
 | `001413B0` | player_flyer_on_hit | 0 | inherited from the handover, not reviewed |
 | `00141410` | player_flyer_on_die | 0 | inherited from the handover, not reviewed |
+| `001414A0` | PerchFlyer_Update | 2 | on_update of the perch flyer (collision_w46_c_flyer_init): advances the flap anim, on each wingbeat sets the flap rate and lifts or drops it toward its goal height, eases bank angle back to 0, and turns back when flying away from its anchor |
 | `001416A8` | player_flyer_noop_a | 0 | inherited from the handover, not reviewed |
 | `001416B0` | player_flyer_noop_b | 0 | inherited from the handover, not reviewed |
 | `001416B8` | OrbStalker_Init | 2 | AI kind 21 init (kind init table): clears the orb handle, spawns the orb (map_w31_j_stalker_update_orb) and installs the player_stalker callbacks and idle step |

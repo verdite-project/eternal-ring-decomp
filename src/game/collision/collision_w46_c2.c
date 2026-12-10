@@ -24,7 +24,7 @@ void collision_w46_c_flyer_init(ActorCtrl *ctrl) {
     ctrl->on_hit_b = ctrl->on_hit_a = player_flyer_on_hit;
     ctrl->on_damage = player_flyer_on_die;
     ctrl->on_alert = PerchFlyer_EvadeSpell;
-    ctrl->on_update = func_001414A0;
+    ctrl->on_update = PerchFlyer_Update;
     if (actor->clip_dist == speed) {
         actor->clip_dist = 200000.0f;
     }
