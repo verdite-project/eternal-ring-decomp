@@ -50,7 +50,7 @@ void StormSpell_Strike(Spell *spell) {
     Spell_EmitWaveSpark(spell, 0xB4);
     effect = SPELL_WORK(spell, SpellWorkMove)->effect;
     if (effect != NULL && (effect->model->render_flags & 1)) {
-        func_001132B0(effect->model);
+        ModelAnim_StepActiveClip(effect->model);
     }
 
     if (spell->timer == 1) {

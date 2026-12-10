@@ -18,7 +18,7 @@ void ring_spell_snare_release_target(Spell *spell) {
 
     actor = SPELL_WORK(spell, SpellWorkMove)->active_slot->model;
     if (actor->render_flags & 1) {
-        func_001132B0(actor);
+        ModelAnim_StepActiveClip(actor);
     }
 }
 

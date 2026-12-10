@@ -19,44 +19,6 @@ typedef struct {
     sceVu0FVECTOR color; /* 0x10 */
 } ModelPointLight;
 
-typedef struct {
-    u64 tbp0 : 14;
-    u64 tbw : 6;
-    u64 psm : 6;
-    u64 tw : 4;
-    u64 th : 4;
-    u64 tcc : 1;
-    u64 tfx : 2;
-    u64 cbp : 14;
-    u64 cpsm : 4;
-    u64 csm : 1;
-    u64 csa : 5;
-    u64 cld : 3;
-} GsTex0Bits;
-
-typedef struct {
-    u16 tri_count; /* 0x00 */
-    u16 pad02[3]; /* 0x02 */
-    GsTex0Bits tex0; /* 0x08 */
-    u8 pad10[0x10]; /* 0x10 */
-} ModelStripHeader; /* 0x20 */
-
-typedef struct {
-    Uint128 pos; /* 0x00 */
-    Uint128 rot; /* 0x10 */
-    Uint128 scale; /* 0x20 */
-    u16 strip_count; /* 0x30 */
-    u16 pad32; /* 0x32 */
-    ModelStripHeader *strips; /* 0x34 */
-    u16 vert_count; /* 0x38 */
-    u16 pad3A; /* 0x3A */
-    void *verts; /* 0x3C */
-    u16 norm_count; /* 0x40 */
-    u16 pad42; /* 0x42 */
-    void *norms; /* 0x44 */
-    u32 pad48[2]; /* 0x48 */
-} ModelPartDef; /* 0x50 */
-
 extern sceVu0FMATRIX D_001F57C0;
 extern sceVu0FMATRIX D_001FF100;
 extern sceVu0FMATRIX D_001FF140;

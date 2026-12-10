@@ -26,7 +26,7 @@ void ScriptOp_MoveEntityBy(ScriptCmd *cmd) {
         entity->pos[1] += floats->args[3].value;
         entity->pos[2] += floats->args[4].value;
         if (ints->args[6].value & 0xF) {
-            func_001132B0(entity);
+            ModelAnim_StepActiveClip(entity);
         }
         ints->args[5].value--;
         if (ints->args[5].value != 0) {
@@ -90,7 +90,7 @@ void ScriptOp_WalkEntityToPoint(ScriptCmd *cmd) {
     }
     work->timer++;
     if (ints->args[7].value & 0xF) {
-        func_001132B0(entity);
+        ModelAnim_StepActiveClip(entity);
     }
     delta = work->remaining_yaw;
     if (!(delta > 0.0f)) {

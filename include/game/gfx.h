@@ -45,6 +45,75 @@ extern const Vec4 D_003543A0;
 
 void Light_SetBrightnessMode(s32 mode);
 
+/* The GS TEX0 register as bit fields. */
+typedef struct {
+    u64 tbp0 : 14;
+    u64 tbw : 6;
+    u64 psm : 6;
+    u64 tw : 4;
+    u64 th : 4;
+    u64 tcc : 1;
+    u64 tfx : 2;
+    u64 cbp : 14;
+    u64 cpsm : 4;
+    u64 csm : 1;
+    u64 csa : 5;
+    u64 cld : 3;
+} GsTex0Bits;
+
+/* One strip of a model part as the OMD file stores it. */
+typedef struct {
+    u16 tri_count;
+    u16 pad_02[3];
+    GsTex0Bits tex0;
+    u8 pad_10[0x10];
+} ModelStripHeader;
+
+/* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
+   strips, and its vertices and normals as quadwords. */
+typedef struct ModelPartDef {
+    Uint128 pos;
+    Uint128 rot;
+    Uint128 scale;
+    u16 strip_count;
+    u16 pad_32;
+    ModelStripHeader *strips;
+    u16 vert_count;
+    u16 pad_3A;
+    sceVu0FVECTOR *verts;
+    u16 norm_count;
+    u16 pad_42;
+    Uint128 *norms;
+    u32 pad_48[2];
+} ModelPartDef;
+
+/* One TM2 texture chunk: its header, then the image and the CLUT. */
+typedef struct {
+    s32 data_offset;
+    s32 image_size;
+    u8 pad_08[4];
+    s32 second_clut_offset;
+    GsTex0Bits tex0;
+    u64 tex1;
+    u8 image[0];
+} TextureHeader;
+
+/* A table of texture chunks (a model pack's or a stage's), entry offsets from the table start. */
+typedef struct {
+    s32 offset;
+    s32 spare_word_a;
+    s32 spare_word_b;
+    s32 disabled;
+} TextureTableEntry;
+
+typedef struct {
+    s32 packet_size;
+    u32 entry_count;
+    s32 spare_word_a;
+    s32 spare_word_b;
+    TextureTableEntry entries[0];
+} TextureTableHeader;
+
 /* A model's draw packet. Each mesh starts with three quadwords; each of its strips with a
    ModelStripHead whose DMA tag gives the vertex count (its quadword count less five, over four),
    then the ModelVertex records and one closing quadword. */
@@ -225,6 +294,7 @@ void Texture_UploadStagePage(s32 unused, s32 page);
 u8 *Texture_UploadTableGuarded(s32 guard_flag, u8 *base, s32 upload);
 u8 *Texture_UploadTableMode1(s32 guard_flag, u8 *base, s32 upload);
 u8 *Texture_UploadTable(u8 *base, s32 upload);
+void Texture_LoadTm2(TextureHeader *header);
 
 /* The texture table of the loaded model pack. */
 extern u8 *tex_table_base_ptr;
@@ -248,13 +318,15 @@ s32 MovieAudio_SendTwoAreas(s32 first_dest, s32 first_dest_size, s32 second_dest
         s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
         s32 second_src_size);
 s32 func_00114450(s32 entity, s32 param);
-void func_001132B0(ModelInstance *model);
+void ModelAnim_StepActiveClip(ModelInstance *model);
 s32 tex_ops_c_is_anim_finished(ModelInstance *model);
 s32 func_00113460(s32 entity, u8 param, f32 amount);
 void LightMatrix_BuildScaled(
         ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
 u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);
+u8 *ModelAnim_CopyPartVerts(u8 *arena, ModelInstance *model);
+void func_00113AC8(ModelInstance *model, s32 part);
 void func_00103F68(ModelInstance *slot);
 void func_001152D8(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
 void func_00115408(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);

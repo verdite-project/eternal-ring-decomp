@@ -28,7 +28,7 @@ void player_w48_h_beam_charge_update(Spell *spell) {
     /* match: prevent CSE of timer across the < 0x29 check */
     if ((u32)((volatile Spell *)spell)->timer < 0x29U) {
         if ((effect_slot->model->render_flags & 1) != 0) {
-            func_001132B0(effect_slot->model);
+            ModelAnim_StepActiveClip(effect_slot->model);
         }
     }
 

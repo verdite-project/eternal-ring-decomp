@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 137 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 345 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 347 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -641,6 +641,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00115700` | `func_00115700` - -> `ModelPacket_SetColor` 2 | copies the given vector into the colour quadword of every vertex of every strip of the model packet; gfx_reset_all_model_colors passes its colour |
 | 2026-12-10 | `00115800` | `func_00115800` - -> `ModelPacket_SetMeshColor` 2 | ModelPacket_SetColor restricted to one mesh index, the other meshes only skipped |
 | 2026-12-10 | `00115968` | `func_00115968` - -> `ModelPacket_MirrorAxes` 2 | adds to every vertex position its product with 2*((0,0,0,1) - axis), negating the components whose axis entry is 1 |
+| 2026-12-10 | `001132B0` | `func_001132B0` - -> `ModelAnim_StepActiveClip` 2 | Finds each bone's key in the active slot's track by the bank frame timer, Hermite-blends the bone rotation and position between that key and the next, then advances the bank timer and wraps it past the clip duration |
+| 2026-12-10 | `00113920` | `func_00113920` - -> `ModelAnim_CopyPartVerts` 2 | Aligns the arena to 16, copies every part's vertex vectors (part_defs[i].verts, vert_count) into it and points bones[i].verts at the copy; returns the arena end |
 
 ## Functions
 
@@ -752,6 +754,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001131C0` | tex_ops_a_hermite_blend | 0 | inherited from the handover, not reviewed |
 | `00113238` | tex_ops_a_select_anim_slot | 0 | inherited from the handover, not reviewed |
 | `00113288` | tex_ops_c_is_anim_finished | 0 | inherited from the handover, not reviewed |
+| `001132B0` | ModelAnim_StepActiveClip | 2 | Finds each bone's key in the active slot's track by the bank frame timer, Hermite-blends the bone rotation and position between that key and the next, then advances the bank timer and wraps it past the clip duration |
+| `00113920` | ModelAnim_CopyPartVerts | 2 | Aligns the arena to 16, copies every part's vertex vectors (part_defs[i].verts, vert_count) into it and points bones[i].verts at the copy; returns the arena end |
 | `001144B8` | tex_ops_c_calc_part_angles | 0 | inherited from the handover, not reviewed |
 | `00114C90` | tex_ops_c_nop | 0 | inherited from the handover, not reviewed |
 | `00114C98` | tex_ops_c_run_active_callbacks | 0 | inherited from the handover, not reviewed |

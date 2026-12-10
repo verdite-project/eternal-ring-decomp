@@ -9,16 +9,16 @@ void ScriptOp_AdvanceEntityAnim(ScriptCmd *cmd) {
     ModelInstance *entity = script_get_target_entity(ints->args[0].value, ints->args[1].value);
     s32 frames;
 
-    func_001132B0(entity);
+    ModelAnim_StepActiveClip(entity);
     frames = ints->args[2].value;
     if (frames == -1) {
         while (tex_ops_c_is_anim_finished(entity) == 0) {
-            func_001132B0(entity);
+            ModelAnim_StepActiveClip(entity);
         }
     } else {
         ints->args[2].value = frames - 1;
         while (ints->args[2].value != 0) {
-            func_001132B0(entity);
+            ModelAnim_StepActiveClip(entity);
             frames = ints->args[2].value;
             frames--;
             ints->args[2].value = frames;

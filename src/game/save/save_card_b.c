@@ -43,7 +43,7 @@ void save_card_b_rotate_entity_yaw(ScriptCmd *cmd) {
         cmd->step |= 1;
     }
     if (cmd->args[5].value.as_s32 & 0xF) {
-        func_001132B0(entity);
+        ModelAnim_StepActiveClip(entity);
     }
     prev_rem = SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->remaining_yaw;
     if (SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->timer < cmd->args[3].value.as_s32) {

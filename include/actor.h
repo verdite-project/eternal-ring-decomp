@@ -18,7 +18,8 @@ typedef struct Bone {
     u8 unk_79;
     u8 pad_7A[2];
     s32 keyframe_idx;
-    u8 pad_80[8];
+    u8 pad_80[4];
+    void *verts;
     u8 skip_anim;
     u8 anim_id;
     u8 channel_mask;
@@ -48,7 +49,7 @@ typedef struct ModelInstance {
     u16 flags;
     u16 part_count;
     u16 mesh_count;
-    void *part_defs;
+    struct ModelPartDef *part_defs;
     ActorCtrl *ctrl;
     sceVu0FMATRIX view_mat;
     sceVu0FMATRIX world_mat;
