@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 158 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 159 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -279,6 +279,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015C818` | `func_0015C818` - -> `Particle_UpdateBounceFade` 2 | Update callback of particle kind 32 (update table D_00330830): moves by its velocity under gravity, shrinks, bounces at floor_y (halves vel x/z, -1/4 vel y) and restarts the fade on each bounce up to max_bounces, colour fade |
 | 2026-12-10 | `0015CBF8` | `func_0015CBF8` - -> `Particle_UpdateBounce` 2 | Update callback of particle kind 33 (update table D_00330830; init Particle_InitBounce): falls by its velocity under gravity, shrinks, bounces at floor_y up to max_bounces, turns to face its velocity (enemy_act_a_orient_from_vel) and steps the colour fade |
 | 2026-12-10 | `0015C700` | `func_0015C700` - -> `Particle_UpdateGrowRise` 2 | Update callback of particle kind 31 (update table D_00330830; init enemy_act_a_init_scale_pulse sets rise = rise_start and rise_decay = rise_start / (duration / 2)): grows scale x/z by grow and scale y by rise, then lowers rise by rise_decay |
+| 2026-12-10 | `0015A148` | `func_0015A148` - -> `Particle_CycleModelParts` 2 | Update callback of particle kinds 14 and 17 (update table D_00330830; kind 14 init enemy_act_b_part_track_init): every interval frames finds the active model part (item_w44_c_find_active_part, state 1) and renumbers the part states so the next part becomes active; ends the particle when none is |
 
 ## Functions
 
@@ -1415,6 +1416,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00159C70` | Particle_UpdateFlyDir | 2 | Update callback of particle kind 12 (update table D_00330830): moves pos back along the direction its init (enemy_w34_i_matrix_fade_init) set, at a speed changed by accel each frame, or with flag 0x10 snaps behind the player and offsets by the distance flown; colour fade |
 | `00159E88` | Particle_InitFlyFade | 2 | kind 13 init: sets the sin_cos_table pitch and yaw indexes, flips rot[0], sets timer and the colour step over the fade span |
 | `0015A0F8` | enemy_act_b_part_track_init | 0 | inherited from the handover, not reviewed |
+| `0015A148` | Particle_CycleModelParts | 2 | Update callback of particle kinds 14 and 17 (update table D_00330830; kind 14 init enemy_act_b_part_track_init): every interval frames finds the active model part (item_w44_c_find_active_part, state 1) and renumbers the part states so the next part becomes active; ends the particle when none is |
 | `0015A228` | enemy_act_b_spin_init | 0 | inherited from the handover, not reviewed |
 | `0015A2A8` | Particle_UpdateSwell | 2 | kind 15 update (D_00330830[15]); grows scale[1] below 64 by an accelerating step, rolls rot[2] with the wrap, and fades the colour |
 | `0015A440` | Particle_InitSpinGrow | 2 | kind 16 init: growth per frame from scale[0] to scale[1] over the duration, timer, colour step |

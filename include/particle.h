@@ -433,6 +433,16 @@ typedef struct {
     u8 pad_80[0x10];
 } ParticleWorkGrowRise;
 
+/* Kinds that show one part of their model at a time and cycle the parts: the part shown last and
+   the frames between two steps (0: every frame). */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 part;
+    u8 pad_5C[0x13];
+    u8 interval;
+    u8 pad_70[0x20];
+} ParticleWorkPartCycle;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
