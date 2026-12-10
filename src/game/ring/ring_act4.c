@@ -7,8 +7,6 @@
 #include "game/item.h"
 #include "actor.h"
 
-extern s32 ring_cast_i_sync_target_pos(Spell *spell);
-
 void ring_act_bind_hold(void) {}
 
 void ring_act_bind_fade(Spell *spell) {

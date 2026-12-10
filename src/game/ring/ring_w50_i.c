@@ -5,6 +5,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_w50_i_spawn_cast_flash(Spell *spell) {
     f32 vel[4];

@@ -46,6 +46,4 @@ extern u8 D_00330310[];
 extern u8 D_00330320[];
 extern f32 D_0035C070;
 extern f32 D_0035C074;
-
-s32 func_00154800(ActorCtrl *ctrl, Spell *summon);
 #endif

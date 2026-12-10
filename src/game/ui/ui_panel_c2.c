@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ui/ui_panel_c.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_panel_c_step_wind_blade(Spell *spell) {
     s32 pitch_idx;

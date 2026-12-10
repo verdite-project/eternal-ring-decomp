@@ -15,6 +15,4 @@ typedef struct {
 
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355D80;
-
-void ring_w50_i_spawn_cast_flash(Spell *spell);
 #endif

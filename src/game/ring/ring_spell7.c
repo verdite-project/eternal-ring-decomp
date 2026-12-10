@@ -5,6 +5,7 @@
 #include "game/enemy.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_spell_beam_sustain(Spell *spell) {
     Vec4 unused_vec;

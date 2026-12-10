@@ -5,6 +5,7 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_h_spawn_rings_a(Spell *spell) {
     f32 probe[4];

@@ -4,6 +4,7 @@
 #include "sdk/stdlib.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_f_place_target_b(Spell *spell, f32 *out_pos, f32 dist) {
     ActorCtrl *target_slot;

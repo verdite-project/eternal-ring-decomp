@@ -4,8 +4,7 @@
 #include "game/player.h"
 #include "game/sound.h"
 #include "actor.h"
-
-extern void effect_w29_b_set_spell_faction(Spell *spell, s32 param);
+#include "game/effect.h"
 
 void player_spell_burst_init(Spell *spell) {
     spell->active_flag = 0;

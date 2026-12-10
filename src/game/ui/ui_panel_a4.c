@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ui/ui_panel_a.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_panel_a_step_flame_orb(Spell *spell) {
     s32 pitch_idx;

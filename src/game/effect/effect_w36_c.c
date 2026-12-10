@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w36_c.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w36_c_spell_update(Spell *spell) {
     effect_w33_c_find_spell_target(spell);

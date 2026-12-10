@@ -10,8 +10,4 @@
 
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355DE0;
-
-extern void player_w35_b_emit_scatter_spark(Spell *spell);
-void player_w37_f_burst_update(Spell *spell);
-s32 player_w37_f_calc_target_dir(Spell *spell);
 #endif

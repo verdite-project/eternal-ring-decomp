@@ -4,6 +4,8 @@
 #include "game/gfx.h"
 #include "game/enemy.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ring.h"
 
 void ring_spell_beam_init(Spell *spell) {
     Vec4 unused_vec;

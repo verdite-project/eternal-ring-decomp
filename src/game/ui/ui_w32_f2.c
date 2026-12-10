@@ -4,6 +4,8 @@
 #include "sdk/string.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_w32_f_spell_b_init(Spell *spell) {
     f32 work_vec[4];

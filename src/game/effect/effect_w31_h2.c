@@ -5,6 +5,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w31_h_beam_emitter_init(Spell *spell) {
     Vec4 scale;

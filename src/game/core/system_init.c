@@ -3,6 +3,7 @@
 #include "core/game.h"
 #include "game/core.h"
 #include "game/libdev.h"
+#include "game/gfx.h"
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
 static void System_UnusedStub(void);

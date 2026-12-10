@@ -6,6 +6,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_w33_a_init_beam_spell(Spell *spell) {
     spell->state = 0;

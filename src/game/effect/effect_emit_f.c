@@ -6,6 +6,7 @@
 #include "game/item.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_f_orb_a_update(Spell *spell) {
     effect_w33_c_find_spell_target();

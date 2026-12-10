@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_emit_b.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_b_ring_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 192.0f);

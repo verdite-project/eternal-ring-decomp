@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_cast_g.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ring.h"
 
 void ring_cast_g_spell_a_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

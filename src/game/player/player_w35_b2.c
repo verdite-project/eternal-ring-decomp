@@ -3,6 +3,7 @@
 #include "player/player_w35_b.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/player.h"
 
 s32 player_w35_b_snap_to_target(Spell *spell) {
     ActorCtrl *target;

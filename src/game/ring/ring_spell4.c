@@ -4,6 +4,9 @@
 #include "game/sound.h"
 #include "actor.h"
 #include "game_work.h"
+#include "game/effect.h"
+#include "game/item.h"
+#include "game/ring.h"
 
 void ring_spell_barrier_init(Spell *spell) {
     Spell *preset;

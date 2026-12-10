@@ -5,7 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-extern void effect_w29_b_set_spell_faction(Spell *spell, s32 faction);
-extern Spell *menu_spell_find_matching_slot(Spell *spell);
-void player_w38_b_heal_init(Spell *spell);
 #endif

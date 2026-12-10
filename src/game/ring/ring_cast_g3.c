@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_cast_g.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ring.h"
 
 void ring_cast_g_spell_c_init(Spell *spell) {
     spell->timer = 0x78;

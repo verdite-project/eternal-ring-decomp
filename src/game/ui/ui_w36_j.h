@@ -13,6 +13,4 @@ extern f32 effect_last_spawn_pos[];
 
 extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);
 extern Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
-s32 ui_w36_j_spell_spawn_impact(Spell *spell);
-s32 ui_w36_j_spell_align_to_target(Spell *spell);
 #endif

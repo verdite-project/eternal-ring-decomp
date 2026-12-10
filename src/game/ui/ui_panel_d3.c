@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui/ui_panel_d.h"
 #include "actor.h"
+#include "game/ui.h"
 
 void ui_panel_d_init_pillar(Spell *spell) {
     spell->timer = 1;

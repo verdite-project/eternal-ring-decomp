@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_d_beam_init(Spell *spell) {
     spell->active_flag = 0;

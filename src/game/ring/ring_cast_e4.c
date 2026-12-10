@@ -6,6 +6,7 @@
 #include "game/item.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_e_emit_ring_wave(Spell *spell, s32 angle) {
     f32 unused_pos[4];

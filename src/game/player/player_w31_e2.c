@@ -3,6 +3,9 @@
 #include "player/player_w31_e.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
+#include "game/player.h"
 
 void player_w31_e_homing_spell_init(Spell *spell) {
     Spell *preset;

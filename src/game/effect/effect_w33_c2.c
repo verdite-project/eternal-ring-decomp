@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w33_c.h"
 #include "actor.h"
+#include "game/effect.h"
 
 s32 effect_w33_c_is_actor_hit(Spell *spell, ActorCtrl *actor_slot) {
     u8 bit_idx = actor_slot->bit_index;

@@ -4,6 +4,8 @@
 #include "game/map.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
 
 void map_zone_a_heal_init_a(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

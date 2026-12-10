@@ -3,6 +3,7 @@
 #include "item/item_menu.h"
 #include "game/libdev.h"
 #include "actor.h"
+#include "game/item.h"
 
 // match: caller passes s32 amount while definition takes u16
 extern void entity_w43_j_dispatch_event(ActorCtrl *actor_slot, s32 amount);

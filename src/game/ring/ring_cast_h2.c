@@ -5,6 +5,7 @@
 #include "game/item.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_h_spawn_glow_a(Spell *spell, f32 color_scale) {
     Vec4 rot_vec;

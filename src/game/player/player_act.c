@@ -6,10 +6,6 @@
 #include "game/math.h"
 #include "actor.h"
 
-extern void player_w48_g_reflect_target_spell(Spell *spell);
-extern Spell *func_00193020(Spell *self, s32 team);
-extern void ring_cast_e_orbit_follow_a(Spell *spell, s32 param);
-
 void player_spell_track_update(Spell *spell) {
     u32 team;
     s32 step_result;

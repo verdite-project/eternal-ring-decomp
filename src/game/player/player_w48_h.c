@@ -7,6 +7,8 @@
 #include "game/item.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/player.h"
 
 void player_w48_h_burst_trail_update(Spell *spell) {
     f32 spawn_pos[4];

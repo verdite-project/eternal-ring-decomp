@@ -8,6 +8,4 @@
 
 extern f32 sin_cos_table[];
 extern f32 game_camera_rot[];
-
-void ring_w50_g_update_orbit_pos(Spell *spell, s32 step);
 #endif

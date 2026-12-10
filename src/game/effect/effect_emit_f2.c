@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_emit_f.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_f_orb_b_init(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

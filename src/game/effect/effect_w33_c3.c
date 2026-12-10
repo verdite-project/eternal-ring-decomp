@@ -3,6 +3,7 @@
 #include "effect/effect_w33_c.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 s32 effect_w33_c_follow_target_center(Spell *spell) {
     ActorCtrl *target = spell->target;

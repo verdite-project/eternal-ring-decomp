@@ -4,8 +4,8 @@
 #include "game/effect.h"
 #include "actor.h"
 #include "game/item.h"
+#include "game/player.h"
 
-extern Spell *menu_spell_find_matching_slot(Spell *spell);
 // match: caller passes unused f32 dist arg matching retail callsite
 extern s32 player_w33_d_snap_target_to_floor(Spell *spell, f32 dist);
 extern void (*D_0034C218[])(Spell *spell);

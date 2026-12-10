@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui/ui_panel_d.h"
 #include "actor.h"
+#include "game/ui.h"
 
 void ui_panel_d_advance_pos(Spell *spell) {
     s32 pitch_idx;

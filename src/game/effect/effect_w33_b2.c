@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w33_b.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w33_b_spell_6_init(Spell *spell) {
     spell->timer = 0xB4;

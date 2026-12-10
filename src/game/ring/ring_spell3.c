@@ -4,6 +4,8 @@
 #include "game/ring.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
 
 void ring_spell_cure_init(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

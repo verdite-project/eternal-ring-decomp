@@ -4,6 +4,7 @@
 #include "game/effect.h"
 #include "game/item.h"
 #include "actor.h"
+#include "game/player.h"
 
 void player_spell_fade_color_a(Spell *spell) {
     f32 color_vec[4];

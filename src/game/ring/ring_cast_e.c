@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/ring.h"
 
 void ring_cast_e_snap_ground_pos(Spell *spell, f32 *pos) {
     f32 hit_y;

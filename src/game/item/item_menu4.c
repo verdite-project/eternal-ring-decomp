@@ -2,6 +2,7 @@
 #include "common.h"
 #include "item/item_menu.h"
 #include "actor.h"
+#include "game/item.h"
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
 

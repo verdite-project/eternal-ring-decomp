@@ -2,6 +2,9 @@
 #include "common.h"
 #include "map/map_zone_a.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
+#include "game/map.h"
 
 void map_zone_a_cure_init(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

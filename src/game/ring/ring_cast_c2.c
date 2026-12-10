@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_c.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_c_calc_front_pos(Spell *spell, f32 *out_pos) {
     s32 angle_idx;

@@ -3,6 +3,8 @@
 #include "ui/ui_panel_a.h"
 #include "sdk/stdlib.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_panel_a_init_flame_orb(Spell *spell) {
     f32 angle;

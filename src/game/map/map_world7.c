@@ -4,10 +4,8 @@
 #include "game/sound.h"
 #include "game/math.h"
 #include "actor.h"
-
-extern void ring_spell_snare_hide_target(Spell *spell);
-extern void ring_spell_snare_release_target(Spell *spell);
-extern void ring_cast_h_spawn_orb_a(Spell *spell, f32 *color);
+#include "game/map.h"
+#include "game/ring.h"
 
 void map_spell_vortex_update(Spell *spell) {
     D_0034C278[spell->state](spell);

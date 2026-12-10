@@ -3,6 +3,8 @@
 #include "ui/ui_panel_d.h"
 #include "sdk/stdlib.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_panel_d_init_meteor(Spell *spell) {
     f32 angle;

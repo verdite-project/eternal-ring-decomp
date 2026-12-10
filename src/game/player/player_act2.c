@@ -3,12 +3,11 @@
 #include "player/player_act.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
+#include "game/player.h"
+#include "game/ring.h"
 
-extern Spell *menu_spell_find_matching_slot(Spell *spell);
-extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 speed);
-extern void effect_w46_e_bind_spell_target(Spell *spell);
-extern void ring_cast_e_detonate_target(Spell *spell);
-extern void ring_cast_e_orbit_follow_b(Spell *spell, s32 param);
 // match: caller omits SpellProjectile * arg, passing spell implicitly in $a0
 extern s32 player_w40_c_check_target_hit(void);
 

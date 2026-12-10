@@ -4,6 +4,7 @@
 #include "game/ui.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 f32 ui_menu_effect_sin_acos_a(f32 value) {
     f32 angle;

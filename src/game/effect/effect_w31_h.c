@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w31_h.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w31_h_spark_emitter_init(Spell *spell) {
     spell->timer = 2;

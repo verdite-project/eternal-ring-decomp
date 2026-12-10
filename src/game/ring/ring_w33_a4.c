@@ -4,6 +4,8 @@
 #include "sdk/string.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ring.h"
 
 void ring_w33_a_init_floor_spell(Spell *spell) {
     f32 probe_pos[4];

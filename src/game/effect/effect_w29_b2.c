@@ -4,6 +4,7 @@
 #include "game/item.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags) {
     s32 slot_id;

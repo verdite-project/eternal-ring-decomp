@@ -6,6 +6,7 @@
 #include "game/ui.h"
 #include "game/enemy.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void ui_w35_e_noop_a(void) {}
 

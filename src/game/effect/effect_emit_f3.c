@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_emit_f.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_f_orb_c_init(Spell *spell) {
     s32 active;

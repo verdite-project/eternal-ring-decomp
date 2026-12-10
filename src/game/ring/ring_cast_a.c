@@ -4,6 +4,7 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_a_spawn_random_bolt(Spell *spell, f32 radius) {
     f32 dst_pos[4];

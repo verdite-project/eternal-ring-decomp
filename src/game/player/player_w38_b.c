@@ -4,6 +4,8 @@
 #include "game/player.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
 
 void player_w38_b_heal_init(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui/ui_panel_a.h"
 #include "actor.h"
+#include "game/ui.h"
 
 void ui_panel_a_update_shield_b(Spell *spell) {
     effect_w33_c_find_spell_target();

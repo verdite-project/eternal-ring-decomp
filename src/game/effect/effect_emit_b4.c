@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_emit_b.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_b_ground_init(Spell *spell) {
     f32 ground_y;

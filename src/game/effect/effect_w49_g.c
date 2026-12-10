@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w49_g.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w49_g_pillar_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

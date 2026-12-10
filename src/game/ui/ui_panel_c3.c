@@ -3,6 +3,8 @@
 #include "ui/ui_panel_c.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_panel_c_init_cyclone(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

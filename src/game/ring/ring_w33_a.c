@@ -3,6 +3,7 @@
 #include "ring/ring_w33_a.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_w33_a_set_launch_vel(Spell *spell) {
     f32 pitch;

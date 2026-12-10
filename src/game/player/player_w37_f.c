@@ -6,6 +6,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/player.h"
 
 void player_w37_f_burst_update(Spell *spell) {
     f32 work_pos[4];

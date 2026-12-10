@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_w33_a.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_w33_a_copy_particle_timer(Spell *spell) {
     item_w44_c_copy_block64(&effect_particle_params, &spell->max_timer);

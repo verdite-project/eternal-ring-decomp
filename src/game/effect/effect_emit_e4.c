@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_emit_e.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_e_target_orb_init(Spell *spell) {
     spell->active_flag = 0;

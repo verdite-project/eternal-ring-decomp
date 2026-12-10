@@ -2,6 +2,7 @@
 #include "common.h"
 #include "player/player_act.h"
 #include "actor.h"
+#include "game/player.h"
 
 extern void (*D_0034C228[])(Spell *spell);
 

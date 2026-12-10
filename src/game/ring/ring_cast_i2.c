@@ -4,6 +4,8 @@
 #include "game/sound.h"
 #include "game/ui.h"
 #include "actor.h"
+#include "game/item.h"
+#include "game/ring.h"
 
 void ring_cast_i_spell_a_update(Spell *spell) {
     D_0034C720[spell->state](spell);

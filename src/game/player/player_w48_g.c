@@ -3,6 +3,7 @@
 #include "player/player_w48_g.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/player.h"
 
 void player_w48_g_reflect_target_spell(Spell *spell) {
     Spell *target;

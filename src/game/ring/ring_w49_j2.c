@@ -5,6 +5,7 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_w49_j_emit_triple_ring(Spell *spell) {
     f32 work_vec[4];

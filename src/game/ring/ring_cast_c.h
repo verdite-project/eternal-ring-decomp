@@ -23,7 +23,4 @@ extern const Vec4 D_00355ED0;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 s32 ring_cast_c_snap_target_to_ground(Spell *spell);
-void ring_cast_c_calc_front_pos(Spell *spell, f32 *out_pos);
-void ring_cast_c_spawn_charge_orb(Spell *spell, f32 scale);
-s32 ring_cast_c_snap_target_floor(Spell *spell, f32 dist);
 #endif

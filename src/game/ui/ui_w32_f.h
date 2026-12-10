@@ -10,10 +10,5 @@ typedef void (*UiW32FStateFunc)(Spell *spell);
 
 extern UiW32FStateFunc D_0034C848[];
 
-extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 radius);
 extern void effect_w33_c_find_spell_target(void);
-extern void effect_w46_e_bind_spell_target(Spell *spell);
-void ui_w32_f_spell_a_init(Spell *spell);
-void ui_w32_f_spell_a_update(Spell *spell);
-void ui_w32_f_spell_b_init(Spell *spell);
 #endif

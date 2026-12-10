@@ -3,6 +3,7 @@
 #include "ring/ring_cast_i.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 s32 ring_cast_i_sync_target_pos(Spell *spell) {
     ActorCtrl *target;

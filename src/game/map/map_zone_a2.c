@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_zone_a.h"
 #include "actor.h"
+#include "game/map.h"
 
 void map_zone_a_orb_update(Spell *spell) {
     effect_w33_c_find_spell_target();

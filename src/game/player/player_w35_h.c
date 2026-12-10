@@ -2,6 +2,9 @@
 #include "common.h"
 #include "player/player_w35_h.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
+#include "game/player.h"
 
 void player_w35_h_spell_init(Spell *spell) {
     if (menu_spell_find_matching_slot(spell) != NULL) {

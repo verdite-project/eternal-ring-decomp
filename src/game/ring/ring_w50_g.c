@@ -3,6 +3,7 @@
 #include "ring/ring_w50_g.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_w50_g_update_orbit_pos(Spell *spell, s32 step) {
     f32 radius;

@@ -7,6 +7,7 @@
 #include "game/effect.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_e_detonate_target(Spell *spell) {
     f32 rot[4];

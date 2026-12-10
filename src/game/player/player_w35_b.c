@@ -7,6 +7,7 @@
 #include "game/item.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/player.h"
 
 void player_w35_b_emit_scatter_spark(Spell *spell) {
     f32 spawn_pos[4];

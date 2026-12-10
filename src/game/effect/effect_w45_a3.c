@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w45_a.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w45_a_reset_spell_ground(Spell *spell) {
     f32 zero = 0.0f;

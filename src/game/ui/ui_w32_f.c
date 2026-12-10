@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ui/ui_w32_f.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_w32_f_spell_a_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

@@ -4,6 +4,7 @@
 #include "game/effect.h"
 #include "actor.h"
 #include "game/item.h"
+#include "game/player.h"
 
 void player_w49_h_spell_g_init(Spell *spell) {
     f32 dist;

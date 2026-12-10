@@ -4,6 +4,7 @@
 #include "game/effect.h"
 #include "actor.h"
 #include "game/item.h"
+#include "game/player.h"
 
 void player_w39_c_spell_init(Spell *spell) {
     Vec4 unused_scale;

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ui/ui_panel_a.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_panel_a_release_effect(Spell *spell) {
     item_w44_c_copy_block64((s32 *)&effect_particle_params, &spell->max_timer);

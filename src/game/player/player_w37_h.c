@@ -7,6 +7,7 @@
 #include "game/item.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/player.h"
 
 void player_w37_h_emit_floor_ring(Spell *spell) {
     f32 ring_pos[4];

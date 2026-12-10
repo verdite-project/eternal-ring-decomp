@@ -35,12 +35,4 @@ extern u32 game_frame_counter;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 extern void *effect_w29_b_spawn_spell(s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
-void ring_cast_e_snap_ground_pos(Spell *spell, f32 *pos);
-s32 ring_cast_e_check_ground_hit(Spell *spell);
-f32 ring_cast_e_get_target_scale(Spell *spell);
-void ring_cast_e_emit_core_glow(Spell *spell);
-void ring_cast_e_orbit_follow_a(Spell *spell, s32 mode);
-void ring_cast_e_detonate_target(Spell *spell);
-void ring_cast_e_orbit_follow_b(Spell *spell, s32 mode);
-void ring_cast_e_emit_ring_wave(Spell *spell, s32 angle);
 #endif

@@ -4,6 +4,7 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_act_spawn_random_arc(Spell *spell, f32 radius) {
     f32 dst_pos[4];

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w33_b.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w33_b_spell_7_init(Spell *spell) {
     SPELL_WORK(spell, SpellWorkTimed)->move_speed = 1.0f;

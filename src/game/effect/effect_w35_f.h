@@ -5,6 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 radius);
-void effect_w35_f_burst_spell_init(Spell *spell);
 #endif

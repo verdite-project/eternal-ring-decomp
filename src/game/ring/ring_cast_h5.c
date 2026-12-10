@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_h_spawn_orb_a(Spell *spell, f32 *color) {
     f32 vel[4];

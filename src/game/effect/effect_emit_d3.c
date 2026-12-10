@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_emit_d.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_d_spell_c_init(Spell *spell) {
     spell->max_timer = effect_particle_params.life;

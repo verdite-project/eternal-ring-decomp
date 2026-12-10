@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w35_f.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w35_f_burst_spell_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

@@ -5,6 +5,8 @@
 #include "game/enemy.h"
 #include "game/gfx.h"
 #include "actor.h"
+#include "game/player.h"
+#include "game/ring.h"
 
 void player_w48_h_beam_charge_update(Spell *spell) {
     Vec4 scale;

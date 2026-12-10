@@ -11,6 +11,4 @@ extern u32 game_clock_state[];
 extern GameWork game_work_state;
 extern u32 game_frame_counter;
 extern char *tex_table_base_ptr;
-
-void func_00103F68(ModelInstance *slot);
 #endif

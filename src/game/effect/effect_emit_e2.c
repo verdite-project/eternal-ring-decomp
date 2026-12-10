@@ -3,6 +3,7 @@
 #include "effect/effect_emit_e.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_e_blast_init(Spell *spell) {
     spell->timer = 0xA;

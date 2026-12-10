@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_cast_a.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ring.h"
 
 s32 ring_cast_a_probe_max_height(Spell *spell, f32 *out_max) {
     f32 pair[2];

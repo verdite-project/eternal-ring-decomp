@@ -3,6 +3,7 @@
 #include "ui/ui_menu.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/ui.h"
 
 void ui_menu_effect_calc_pulse_scale(Spell *spell, f32 *out_scale) {
     f32 scale;

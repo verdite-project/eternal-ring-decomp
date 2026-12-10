@@ -5,6 +5,7 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w34_e_ring_burst_emit(Spell *spell) {
     f32 work_pos[4];

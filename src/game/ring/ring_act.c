@@ -4,8 +4,9 @@
 #include "game/sound.h"
 #include "actor.h"
 #include "game_work.h"
-
-extern void effect_w29_b_set_spell_faction(Spell *spell, s32 param);
+#include "game/effect.h"
+#include "game/item.h"
+#include "game/ring.h"
 
 void ring_act_aura_init(Spell *spell) {
     Spell *preset;

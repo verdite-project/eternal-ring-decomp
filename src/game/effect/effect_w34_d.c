@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w34_d.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w34_d_spell_b_init(Spell *spell) {
     s32 timer;

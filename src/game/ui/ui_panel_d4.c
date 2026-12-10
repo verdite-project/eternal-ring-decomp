@@ -4,6 +4,8 @@
 #include "sdk/math.h"
 #include "sdk/string.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_panel_d_init_core_orb(Spell *spell) {
     item_w44_c_copy_block64((s32 *)&effect_particle_params, &spell->max_timer);

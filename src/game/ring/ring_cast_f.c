@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_f.h"
 #include "game/ring.h"
+#include "game/effect.h"
 
 s32 ring_cast_f_probe_max_height(void *probe_pos, f32 *out_max) {
     f32 pair[2];

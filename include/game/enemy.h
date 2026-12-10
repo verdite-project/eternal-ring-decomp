@@ -109,4 +109,5 @@ s32 func_00145FE8(ActorCtrl *ctrl, ModelInstance *actor);
 s32 func_00151330(ActorCtrl *ctrl, s32 aim_flag);
 void func_0013A490(ActorCtrl *ctrl);
 void func_00136760(ActorCtrl *ctrl, ModelInstance *target);
+s32 func_00154800(ActorCtrl *ctrl, Spell *summon);
 #endif

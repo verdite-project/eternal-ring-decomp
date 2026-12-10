@@ -37,22 +37,11 @@ extern ActorCtrl *D_0034C320[];
 extern s32 D_0035C370;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
-extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 radius);
-extern Spell *func_0017D0B8(s32 *out_slot_id);
 extern void effect_w33_c_find_spell_target(void);
-extern void effect_w46_e_bind_spell_target(Spell *spell);
-extern void menu_spell_bind_owner(Spell *spell);
-s32 effect_w29_b_copy_target_pos(Spell *spell);
-s32 effect_w29_b_copy_target_xz(Spell *spell);
 s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 void effect_w29_b_init_actor_target(
         f32 *pos, EffectW29BDamageTarget *target, ActorCtrl *actor_slot);
 void effect_w29_b_init_player_target(f32 *pos, EffectW29BDamageTarget *target);
-s32 effect_w29_b_get_target_bounds(Spell *spell, f32 *out_radius, f32 *out_half_height, f32 scale);
 f32 effect_w29_b_calc_launch_pitch(Spell *spell);
-void effect_w29_b_set_spell_faction(Spell *spell, s32 faction);
 Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
-void effect_w29_b_dispatch_init(Spell *spell);
-void effect_w29_b_spell_0_init(Spell *spell);
-void effect_w29_b_spell_0_update(Spell *spell);
 #endif

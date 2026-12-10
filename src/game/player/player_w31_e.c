@@ -3,6 +3,9 @@
 #include "player/player_w31_e.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/item.h"
+#include "game/player.h"
 
 void player_w31_e_screen_flash_init(Spell *spell) {
     Spell *preset;

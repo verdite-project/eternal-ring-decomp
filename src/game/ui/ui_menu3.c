@@ -6,6 +6,7 @@
 #include "game/math.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 u64 ui_menu_effect_check_target_flag80(Spell *spell) {
     ActorCtrl *target;

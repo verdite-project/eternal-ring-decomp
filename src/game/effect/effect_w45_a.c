@@ -3,6 +3,7 @@
 #include "effect/effect_w45_a.h"
 #include "sdk/stdlib.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 distance) {
     s32 yaw_idx;

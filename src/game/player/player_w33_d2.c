@@ -6,6 +6,7 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "game/player.h"
 
 f32 player_w33_d_get_target_hp_ratio(Spell *spell) {
     ActorCtrl *target;

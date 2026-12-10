@@ -3,6 +3,7 @@
 #include "player/player_w37_f.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/player.h"
 
 s32 player_w37_f_calc_target_dir(Spell *spell) {
     ActorCtrl *target;

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ui/ui_panel_b.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ui.h"
 
 void ui_panel_b_bolt_a_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

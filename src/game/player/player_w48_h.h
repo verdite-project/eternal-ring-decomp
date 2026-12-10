@@ -21,9 +21,4 @@ extern const Vec4 D_00355F00;
 extern u32 game_frame_counter;
 
 extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);
-extern void effect_w29_b_set_spell_faction(Spell *spell, s32 faction);
-extern void ring_w50_g_update_orbit_pos(Spell *spell, s32 timer);
-extern void menu_spell_clear_extra(Spell *spell);
-void player_w48_h_burst_trail_update(Spell *spell);
-void player_w48_h_beam_charge_update(Spell *spell);
 #endif

@@ -3,6 +3,7 @@
 #include "effect/effect_w46_e.h"
 #include "game/item.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_w46_e_bind_spell_target(Spell *spell) {
     switch ((s32)((spell->flags & 0x300) >> 8)) {

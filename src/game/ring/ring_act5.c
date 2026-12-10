@@ -5,6 +5,7 @@
 #include "game/effect.h"
 #include "game/item.h"
 #include "actor.h"
+#include "game/ring.h"
 
 /* retail calls it without arguments and without a prototype */
 extern f32 effect_w29_b_calc_launch_pitch();

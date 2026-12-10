@@ -6,6 +6,7 @@
 #include "sdk/string.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/ring.h"
 
 void ring_act_steer_target(Spell *spell, RingActSteerPoint *point) {
     f32 target_pos[4];

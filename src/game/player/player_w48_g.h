@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-void player_w48_g_reflect_target_spell(Spell *spell);
 #endif

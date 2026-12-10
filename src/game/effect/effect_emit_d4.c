@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_emit_d.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void effect_emit_d_burst_init(Spell *spell) {
     spell->timer = 0x3C;

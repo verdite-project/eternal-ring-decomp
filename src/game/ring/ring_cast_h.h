@@ -19,8 +19,5 @@ extern const Vec4 D_00355EB0;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 s32 ring_cast_h_init_target_pos_a(Spell *spell);
-void ring_cast_h_spawn_glow_a(Spell *spell, f32 color_scale);
 s32 ring_cast_h_init_target_pos_b(Spell *spell);
-void ring_cast_h_spawn_rings_a(Spell *spell);
-void ring_cast_h_spawn_orb_a(Spell *spell, f32 *color);
 #endif

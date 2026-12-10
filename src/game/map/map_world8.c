@@ -4,6 +4,7 @@
 #include "game/effect.h"
 #include "game/item.h"
 #include "actor.h"
+#include "game/map.h"
 
 void map_spell_vortex_fade(Spell *spell) {
     sceVu0FVECTOR color;

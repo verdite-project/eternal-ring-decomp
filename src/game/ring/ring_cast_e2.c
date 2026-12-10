@@ -6,6 +6,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/ring.h"
 
 void ring_cast_e_emit_core_glow(Spell *spell) {
     Vec4 scale;

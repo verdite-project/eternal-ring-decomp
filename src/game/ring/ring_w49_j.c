@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_w49_j.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/ring.h"
 
 void ring_w49_j_init_bound_spell(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
