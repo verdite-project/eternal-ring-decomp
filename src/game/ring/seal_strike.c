@@ -9,7 +9,7 @@
 void RingSeal_Strike(Spell *spell) {
     s32 result;
 
-    func_001AA8E0(spell, spell->timer);
+    RingSeal_EmitStrikeGlows(spell, spell->timer);
     if (spell->timer >= 2) {
         return;
     }
@@ -36,7 +36,7 @@ void RingSeal_Strike(Spell *spell) {
 void RingSeal_Restrike(Spell *spell) {
     s32 result;
 
-    func_001AAE40(spell, spell->timer);
+    RingSeal_EmitRestrikeGlows(spell, spell->timer);
     if (spell->timer >= 2) {
         return;
     }

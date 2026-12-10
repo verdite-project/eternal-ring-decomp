@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 267 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 269 |
 | 1 | subsystem clear, exact role guessed | 63 |
 | 0 | best guess | 1815 |
 
@@ -467,6 +467,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A9248` | `func_001A9248` - -> `RingBind_EmitStarBurst` 2 | RingBind_Strike calls it at each hit (timers 0x38/0x62/0x94); body is the Spell_EmitStarBurst shape: 24 rays, 12 sparks, flash, se 0x216 |
 | 2026-12-10 | `001A95C8` | `func_001A95C8` - -> `RingBind_EmitFinalStarBurst` 2 | RingBind_Strike calls it at timer 0xC before the power-4 hit; longer-lived star burst (life 0x14, 32 sparks) of the same shape |
 | 2026-12-10 | `001AA548` | `func_001AA548` - -> `RingSeal_EmitStarBurst` 2 | RingSeal_Strike/Restrike call it when the seal lands; 40-ray star burst, 24 sparks, flash, se 0x216 |
+| 2026-12-10 | `001AA8E0` | `func_001AA8E0` - -> `RingSeal_EmitStrikeGlows` 2 | RingSeal_Strike calls it each frame with the timer: the two side glows (kind 0x76) of RingSeal_EmitSideGlows spinning and moving out by timer*50, a 0x29 flash every 4th frame |
+| 2026-12-10 | `001AAE40` | `func_001AAE40` - -> `RingSeal_EmitRestrikeGlows` 2 | RingSeal_Restrike calls it each frame with the timer: the two side glows (kind 0x76) at a distance that grows with the timer, holds at 384, then swings back on the sine table |
 
 ## Functions
 
@@ -2267,6 +2269,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A95C8` | RingBind_EmitFinalStarBurst | 2 | RingBind_Strike calls it at timer 0xC before the power-4 hit; longer-lived star burst (life 0x14, 32 sparks) of the same shape |
 | `001AA4D8` | ring_cast_a_snap_to_target_center | 0 | inherited from the handover, not reviewed |
 | `001AA548` | RingSeal_EmitStarBurst | 2 | RingSeal_Strike/Restrike call it when the seal lands; 40-ray star burst, 24 sparks, flash, se 0x216 |
+| `001AA8E0` | RingSeal_EmitStrikeGlows | 2 | RingSeal_Strike calls it each frame with the timer: the two side glows (kind 0x76) of RingSeal_EmitSideGlows spinning and moving out by timer*50, a 0x29 flash every 4th frame |
+| `001AAE40` | RingSeal_EmitRestrikeGlows | 2 | RingSeal_Restrike calls it each frame with the timer: the two side glows (kind 0x76) at a distance that grows with the timer, holds at 384, then swings back on the sine table |
 | `001AB1C8` | RingSeal_EmitSideGlows | 1 | Called by ring_act_seal_hold with the timer: spawns two particles (kind 0x76) 32 above the spell, turned 90 degrees either side of its yaw, faded in over the first 60 frames. |
 | `001AB410` | ring_cast_i_sync_target_pos | 0 | inherited from the handover, not reviewed |
 | `001AB480` | SeekSpell_Init | 2 | Init table entry of the seek spell (its update and states are ring_cast_i_spell_a_update/_seek): offsets and binds the spell, 600-frame timer, random pitch and yaw. |
