@@ -24,6 +24,5 @@ extern EntityActFAttackParam D_0032FCF0;
 extern f32 D_0032FD08[];
 extern u8 player_combat_flag[];
 
-extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 s32 entity_act_f_jump_arc(ActorCtrl *ctrl, ModelInstance *actor, EntityActFAttackParam *param);
 #endif

@@ -6,7 +6,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 extern s32 enemy_w30_a_dispatch_by_band(ActorCtrl *ctrl, void *handler, s32 mode);
 
 extern u8 D_00330330[];

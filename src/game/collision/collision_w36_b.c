@@ -7,9 +7,6 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-// match: caller passes 0 (NULL) as s32 for optional f32 * out-vector
-extern s32 entity_w47_d_clamp_pos_radius(s32 flags, void *ctrl, f32 *pos);
-
 s32 collision_w36_b_should_engage_target(ActorCtrl *ctrl) {
     if (entity_w47_d_clamp_pos_radius(0, ctrl, ctrl->target_pos) != 0) {
         return 0;

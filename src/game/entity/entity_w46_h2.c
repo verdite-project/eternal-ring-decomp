@@ -10,5 +10,5 @@ s32 entity_w46_h_clamp_and_check_pos(f32 *out_pos, ActorCtrl *ctrl, f32 *target_
 
     clamped = entity_w36_h_clamp_pos_xz_box(clamped_pos, ctrl, target_pos);
 
-    return clamped | entity_w47_d_clamp_pos_radius((s32)out_pos, ctrl, clamped_pos);
+    return clamped | entity_w47_d_clamp_pos_radius(out_pos, ctrl, clamped_pos);
 }

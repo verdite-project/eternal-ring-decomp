@@ -316,4 +316,5 @@ ActorStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, ActorStepFn fn0, Act
 ActorStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1,
         ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
 void entity_w42_h_select_band_action(ActorCtrl *ctrl);
+s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
 #endif
