@@ -83,6 +83,20 @@ typedef struct {
     u32 entries[0x100];
 } MessageWindow;
 
+/* One particle of the menu particle pool (0x800 entries): position, colour with the alpha
+   last, the pool slot + 1 while active, its kind (index into the init and step tables), the
+   frames left, and its velocity or target point. */
+typedef struct {
+    f32 pos[4];
+    s32 color[4];
+    s32 active_id;
+    s32 type;
+    s32 timer;
+    u8 pad_2C[0x24];
+    f32 vel[4];
+    u8 pad_60[0x30];
+} MenuParticle;
+
 extern ListMenu effect_config_menus[];
 extern RingSelectBar ring_select_bar;
 extern HudMessage hud_messages[32];
@@ -220,6 +234,7 @@ void HudMessage_AddPrefixed(const char *text, s32 color);
 void Hud_Reset(void);
 void Hud_ClearOverlays(void);
 void RingCharge_Update(void);
+void MenuParticle_StepDrift(MenuParticle *particle);
 s32 func_001765B0(s32 delay);
 void func_001789C8(s32 pos_x, s32 pos_y, s32 frame);
 void func_00179B30(s32 style);

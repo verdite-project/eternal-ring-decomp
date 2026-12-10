@@ -2087,6 +2087,7 @@ item_act_g_init_particle_vel = 0x00176CE0; // type:func
 item_act_g_init_particle_scatter = 0x00176D90; // type:func
 item_act_g_init_particle_drift = 0x00176E78; // type:func
 item_w44_h_update_particles = 0x00176F18; // type:func
+MenuParticle_StepDrift = 0x00176F98; // type:func
 item_act_h_step_particle_lerp = 0x00176FF8; // type:func
 item_act_h_step_particle_fall = 0x00177070; // type:func
 item_act_h_reset_font_state = 0x001772D0; // type:func

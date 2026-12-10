@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 133 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 339 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 340 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -631,6 +631,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C4390` | `func_001C4390` - -> `McSave_ShowCardRemoved` 2 | draws Please insert MEMORY CARD(PS2), No MEMORY CARD(PS2) detected or MEMORY CARD(PS2) removed by session state; states 2000 and 10000 of McSave_UpdateScreen |
 | 2026-12-10 | `001C53D8` | `func_001C53D8` - -> `Movie_InitPlayback` 3 | sets up everything Movie_StopPlayback tears down: read buffer, display, video and audio decoders, output buffer and field packets, idle and decode threads, the file ("File open error") and the vblank / GIF DMA handlers (Sony ezmpeg initAll) |
 | 2026-12-10 | `001C5188` | `func_001C5188` - -> `Movie_PlayStream` 3 | the movie play loop (Sony ezmpeg playMpeg): reads the file into the read buffer, demuxes it, starts display and audio once both are preset, lets the pad skip after 16 frames, then flushes the decoder; called by Movie_RunStream between Movie_InitPlayback and Movie_StopPlayback |
+| 2026-12-10 | `00176F98` | `func_00176F98` - -> `MenuParticle_StepDrift` 2 | Menu particle step callback (step table entries 0 and 3): adds the velocity to the position, damps x/z by 0.99, scales y by 1.01 and lowers the alpha by 2 |
 
 ## Functions
 
@@ -2046,6 +2047,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00176D90` | item_act_g_init_particle_scatter | 0 | inherited from the handover, not reviewed |
 | `00176E78` | item_act_g_init_particle_drift | 0 | inherited from the handover, not reviewed |
 | `00176F18` | item_w44_h_update_particles | 0 | inherited from the handover, not reviewed |
+| `00176F98` | MenuParticle_StepDrift | 2 | Menu particle step callback (step table entries 0 and 3): adds the velocity to the position, damps x/z by 0.99, scales y by 1.01 and lowers the alpha by 2 |
 | `00176FF8` | item_act_h_step_particle_lerp | 0 | inherited from the handover, not reviewed |
 | `00177070` | item_act_h_step_particle_fall | 0 | inherited from the handover, not reviewed |
 | `001772D0` | item_act_h_reset_font_state | 0 | inherited from the handover, not reviewed |
