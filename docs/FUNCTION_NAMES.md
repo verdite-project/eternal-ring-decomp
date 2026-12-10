@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 97 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 233 |
-| 1 | subsystem clear, exact role guessed | 37 |
+| 1 | subsystem clear, exact role guessed | 39 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -405,6 +405,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019C610` | `func_0019C610` - -> `Spell_EmitSparkle` 2 | Every 8th frame spawns one particle at a random offset of up to 32 around the spell in palette colour 7. |
 | 2026-12-10 | `0019C7F8` | `func_0019C7F8` - -> `Spell_WanderToTarget` 2 | Turns toward the target point in its work area with a random wander that grows with the distance; ends on arrival, timeout or a hit (spawning the impact spell 0x10). |
 | 2026-12-10 | `0019C3A0` | `func_0019C3A0` - -> `Spell_CenterOnOwnerBones` 2 | Places the spell midway between two bones (0x1A, 0x1D) of its owner and sparks between them while they are closer than 30; ends when the owner is gone. |
+| 2026-12-10 | `0019BEC8` | `func_0019BEC8` - -> `RingSeal_Strike` 1 | State 0 of the seal ring (D_0034C300[0]): runs its effect over the timer, then sets state 1, spawns the seal effect and runs the hit test (scale 0.75), with a sound on a hit. |
+| 2026-12-10 | `0019BFA0` | `func_0019BFA0` - -> `RingSeal_Restrike` 1 | State 1 of the seal ring (D_0034C300[1]): runs its effect over the timer, then sets state 2 (hold), clears the hit record and runs the hit test again (scale 0.25), with a sound on a hit. |
 
 ## Functions
 
@@ -2088,6 +2090,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019BDC0` | ring_act_release_target | 0 | inherited from the handover, not reviewed |
 | `0019BDE8` | ring_act_seal_init | 0 | inherited from the handover, not reviewed |
 | `0019BE90` | ring_act_seal_update | 0 | inherited from the handover, not reviewed |
+| `0019BEC8` | RingSeal_Strike | 1 | State 0 of the seal ring (D_0034C300[0]): runs its effect over the timer, then sets state 1, spawns the seal effect and runs the hit test (scale 0.75), with a sound on a hit. |
+| `0019BFA0` | RingSeal_Restrike | 1 | State 1 of the seal ring (D_0034C300[1]): runs its effect over the timer, then sets state 2 (hold), clears the hit record and runs the hit test again (scale 0.25), with a sound on a hit. |
 | `0019C078` | ring_act_seal_hold | 0 | inherited from the handover, not reviewed |
 | `0019C080` | ring_act_seal_fade | 0 | inherited from the handover, not reviewed |
 | `0019C150` | ring_act_set_xy_velocity | 0 | inherited from the handover, not reviewed |
