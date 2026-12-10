@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 116 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 310 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 311 |
 | 1 | subsystem clear, exact role guessed | 110 |
 | 0 | best guess | 1815 |
 
@@ -574,6 +574,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C0690` | `func_001C0690` - -> `ScriptCameraAim_Start` 2 | Turns a delta from the camera into target pitch and yaw (atan2), stores per-frame steps scaled to the speed operand and returns 1 when the camera already points there. |
 | 2026-12-10 | `001C0900` | `func_001C0900` - -> `ScriptCameraAim_Step` 2 | Adds the aim command pitch and yaw steps to game_camera.rot each frame and snaps to the target when ScriptCameraAim_GetRemainingSq is within the tolerance operand. |
 | 2026-12-10 | `001C05E8` | `func_001C05E8` - -> `ScriptOp_AimCameraAtEntity` 3 | Starts a camera aim at the script target entity position (minus a height operand) with ScriptCameraAim_Start, then steps it with ScriptCameraAim_Step. |
+| 2026-12-10 | `001BF418` | `func_001BF418` - -> `ScriptOp_RestoreStageColors` 2 | Copies stage_fog_color back into stage_control and rebuilds the four GS clear RGBAQ words from stage_clear_color, both filled at stage load by func_00118FF8. |
 
 ## Functions
 
@@ -2640,6 +2641,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BF150` | save_w32_i_eval_rand_mod | 0 | inherited from the handover, not reviewed |
 | `001BF238` | save_w32_i_set_clock_pause | 0 | inherited from the handover, not reviewed |
 | `001BF260` | save_w45_f_set_fov_scale | 0 | inherited from the handover, not reviewed |
+| `001BF418` | ScriptOp_RestoreStageColors | 2 | Copies stage_fog_color back into stage_control and rebuilds the four GS clear RGBAQ words from stage_clear_color, both filled at stage load by func_00118FF8. |
 | `001BF590` | script_op_set_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF5B0` | script_op_reset_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF688` | ScriptOp_GetCameraDistanceSq | 3 | Writes the squared XZ distance from game_camera to the point in its first and third arguments to its output argument. |
