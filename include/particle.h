@@ -307,6 +307,19 @@ typedef struct {
     u8 pad_88[8];
 } ParticleWorkDrift;
 
+/* Kinds that glide along a heading at a speed that changes by accel, grow on the axes axis_flags
+   leaves free (bits 1-3 for x, y, z; bit 0: no colour fade) and fade by colour_step. */
+typedef struct {
+    u8 pad_00[0x6C];
+    u32 axis_flags;
+    f32 speed;
+    f32 accel;
+    f32 heading;
+    f32 grow;
+    u8 pad_80[4];
+    f32 color_step[3];
+} ParticleWorkGlide;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
