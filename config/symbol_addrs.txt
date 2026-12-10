@@ -1310,6 +1310,7 @@ player_flyer_dispatch = 0x00140DD8; // type:func
 collision_w46_c_flyer_chase = 0x00140E00; // type:func
 player_flyer_return_anchor = 0x00140F10; // type:func
 player_flyer_hover_attack = 0x00140FB8; // type:func
+PerchFlyer_EvadeSpell = 0x001411E8; // type:func
 player_flyer_on_hit = 0x001413B0; // type:func
 player_flyer_on_die = 0x00141410; // type:func
 player_flyer_noop_a = 0x001416A8; // type:func

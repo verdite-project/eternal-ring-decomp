@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 189 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 190 |
 | 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
@@ -322,6 +322,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013D838` | `func_0013D838` - -> `PartSpin_Step` 2 | ramps ctrl velocity z to a cap over 18 frames, then decays it until the channel anim ends, advancing the spin angle each frame; returns 1 when the spin is done (collision_w47_i_part_idle waits on it) |
 | 2026-12-10 | `0013D9D0` | `func_0013D9D0` - -> `PartSpin_PlaceOnCircle` 2 | wraps the spin phase by its period, places the actor on a circle of the work radius around anchor_pos with cosf/sinf, sets its yaw and the yaw of stage prop 46 |
 | 2026-12-10 | `0013AFC8` | `func_0013AFC8` - -> `Flyer_DiveDrop` 2 | plays dive anim 0xE then 0xF, drops the flyer 124 units with a falling speed that grows each frame while it moves forward at a capped speed, then queues the flyer hover step func_0013A490 |
+| 2026-12-10 | `001411E8` | `func_001411E8` - -> `PerchFlyer_EvadeSpell` 2 | on_alert of the perch flyer (set in collision_w46_c_flyer_init): while perched or chasing, if a spell passes within 200 across, 100 up/down and 800 ahead (and the target is over 400 away), drops the flyer and banks it away from the spell |
 
 ## Functions
 
@@ -960,6 +961,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00140E00` | collision_w46_c_flyer_chase | 0 | inherited from the handover, not reviewed |
 | `00140F10` | player_flyer_return_anchor | 0 | inherited from the handover, not reviewed |
 | `00140FB8` | player_flyer_hover_attack | 0 | inherited from the handover, not reviewed |
+| `001411E8` | PerchFlyer_EvadeSpell | 2 | on_alert of the perch flyer (set in collision_w46_c_flyer_init): while perched or chasing, if a spell passes within 200 across, 100 up/down and 800 ahead (and the target is over 400 away), drops the flyer and banks it away from the spell |
 | `001413B0` | player_flyer_on_hit | 0 | inherited from the handover, not reviewed |
 | `00141410` | player_flyer_on_die | 0 | inherited from the handover, not reviewed |
 | `001416A8` | player_flyer_noop_a | 0 | inherited from the handover, not reviewed |
