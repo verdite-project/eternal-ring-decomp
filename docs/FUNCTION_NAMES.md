@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 178 |
-| 1 | subsystem clear, exact role guessed | 5 |
+| 1 | subsystem clear, exact role guessed | 6 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -305,6 +305,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00165B48` | `func_00165B48` - -> `RingMenu_BuildCategoryList` 2 | Fills ring_menu_list_entries with the owned rings whose RingDef.unk_06 equals the given category, the count reduced by the copies in game_work_state.equipped_rings when asked; same list layout as ring_build_owned_list |
 | 2026-12-10 | `00166260` | `func_00166260` - -> `RingMenu_FormatEquippedLabels` 3 | fills the labels of list menus 2 and 3 with the names of the ten equipped rings (game_work_state.equipped_rings, spell_entry_table names), empty when the slot is free |
 | 2026-12-10 | `0016AE58` | `func_0016AE58` - -> `UiOption_DrawChoice` 2 | draws the upper or lower half of UI image 0x34 (two stacked option words); func_00173A20 calls it in pairs at x 0x198/0x1F8 per option row, alpha 0x80 for the half matching the game_work_state option byte and 0x30 for the other |
+| 2026-12-10 | `0013EB28` | `func_0013EB28` - -> `HoverFlyer_Init` 1 | AI kind 16 init (kind init table): sets the wing-flap update, fall and push-recover callbacks and queues the hover step that holds the flyer near its target height |
 
 ## Functions
 
@@ -891,6 +892,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013E8C8` | collision_act_a_sync_spawn_pos | 0 | inherited from the handover, not reviewed |
 | `0013E928` | collision_act_a_has_active_track | 0 | inherited from the handover, not reviewed |
 | `0013E990` | collision_act_a_steer_approach | 0 | inherited from the handover, not reviewed |
+| `0013EB28` | HoverFlyer_Init | 1 | AI kind 16 init (kind init table): sets the wing-flap update, fall and push-recover callbacks and queues the hover step that holds the flyer near its target height |
 | `0013EE58` | collision_act_a_attack | 0 | inherited from the handover, not reviewed |
 | `0013EFF8` | collision_act_a_push_recover | 0 | inherited from the handover, not reviewed |
 | `0013F068` | collision_w37_a_fall_step | 0 | inherited from the handover, not reviewed |

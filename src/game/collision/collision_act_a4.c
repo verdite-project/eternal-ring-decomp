@@ -4,6 +4,7 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/effect.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 
 void collision_act_a_attack(ActorCtrl *ctrl, ModelInstance *actor) {

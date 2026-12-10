@@ -1258,6 +1258,7 @@ collision_w47_h_all_parts_clear = 0x0013E838; // type:func
 collision_act_a_sync_spawn_pos = 0x0013E8C8; // type:func
 collision_act_a_has_active_track = 0x0013E928; // type:func
 collision_act_a_steer_approach = 0x0013E990; // type:func
+HoverFlyer_Init = 0x0013EB28; // type:func
 collision_act_a_attack = 0x0013EE58; // type:func
 collision_act_a_push_recover = 0x0013EFF8; // type:func
 collision_w37_a_fall_step = 0x0013F068; // type:func

@@ -22,7 +22,6 @@ s32 func_001220A0(void);
 s32 func_00121438(f32 *pos, f32 *out_y);
 void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_act_a_free_voice(ActorCtrl *ctrl);
-void func_0013EBA8(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_act_a_alloc_voice(ActorCtrl *ctrl);
 void collision_act_a_sync_spawn_pos(ActorCtrl *ctrl);
 s32 collision_act_a_has_active_track(ActorCtrl *ctrl);
