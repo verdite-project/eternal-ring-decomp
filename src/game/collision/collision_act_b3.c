@@ -24,7 +24,7 @@ void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x1E, 0.1f, 0);
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x3C, 0.05f, 1);
     collision_act_c_calc_head_target(target_pos, ctrl, actor);
-    func_00140250(actor, target_pos);
+    PartBoss_SolveNeckChain(actor, target_pos);
     Actor_AimBoneAtTarget(actor, 0x17, 0x16, 0.0f, D_0032FEA0);
     Actor_AimBoneAtTarget(actor, 0x18, 0x17, 0.0f, D_0032FEB0);
     if (Vec_DistanceXZ(actor->bones[24].mat[3], ctrl->target_pos) <= D_0035BB80) {
@@ -124,7 +124,7 @@ void collision_act_b_boss_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     offset_vec[3] = 0.0f;
     Vector_ApplyMatrix(world_pos, actor->bones[23].mat, offset_vec);
     Vector_Add(world_pos, world_pos, actor->bones[23].mat[3]);
-    func_00140250(actor, world_pos);
+    PartBoss_SolveNeckChain(actor, world_pos);
     entity_aim_bone_euler(actor, 0x18, 0x17, aim_pos, D_0032FEB0);
 }
 
@@ -188,7 +188,7 @@ void collision_act_b_boss_on_die(ActorCtrl *ctrl, ModelInstance *actor) {
     Vector_Copy(bone_pos, actor->bones[23].mat[3]);
     bone_pos[1] += ctrl->velocity[1];
     ctrl->velocity[1] *= D_0035BB64;
-    func_00140250(actor, bone_pos);
+    PartBoss_SolveNeckChain(actor, bone_pos);
     aim_pos[0] = ctrl->target_pos[0];
     aim_pos[1] = bone_pos[1] - 100.0f;
     aim_pos[2] = ctrl->target_pos[2];

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 195 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 196 |
 | 1 | subsystem clear, exact role guessed | 12 |
 | 0 | best guess | 1815 |
 
@@ -329,6 +329,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013AA28` | `func_0013AA28` - -> `Flyer_Descend` 2 | winged flyer step queued by func_0013A490: plays anims 9-0xA, sinks with a downward speed of at least 1.2 until it reaches its ground height (work 0x54), then sets handlers a and hovers (anim 0xB, collision_w41_f_flyer_hover_step); states 6/7 are pad-driven debug hooks |
 | 2026-12-10 | `0013A490` | `func_0013A490` - -> `Flyer_Circle` 2 | winged flyer hover step: aims at a point 500 units out from the target, turns toward it at a capped turn rate (or eases the rate down inside the anchor range), banks, moves via model_act_a_flyer_move, and after 0x3D frames in band 3 facing the target within 45 deg queues Flyer_Descend |
 | 2026-12-10 | `0013BD90` | `func_0013BD90` - -> `Guard_ShieldTurn` 1 | guard step queued by script_behav_guard_*: raises the shield (anim 9, sfx 3 at frame 0x11, attacks if the target is still close), turns toward a point ahead of the moving target (lerp when over 15 deg), lowers the shield, then sets the patrol speed scale from how far the target moved and returns to script_behav_guard_patrol |
+| 2026-12-10 | `00140250` | `func_00140250` - -> `PartBoss_SolveNeckChain` 2 | two-pass IK on the part boss neck bones 17-23: pulls each joint toward the head target keeping its bone length, then re-aims each bone at the next joint with collision_act_c_clamp_bone_euler, wraps the angles and rebuilds the bone matrices |
 
 ## Functions
 
@@ -954,6 +955,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013FF70` | collision_act_c_ease_tail_pitch_zero | 0 | inherited from the handover, not reviewed |
 | `00140098` | collision_act_c_calc_head_target | 0 | inherited from the handover, not reviewed |
 | `00140160` | collision_act_c_debug_move_head | 0 | inherited from the handover, not reviewed |
+| `00140250` | PartBoss_SolveNeckChain | 2 | two-pass IK on the part boss neck bones 17-23: pulls each joint toward the head target keeping its bone length, then re-aims each bone at the next joint with collision_act_c_clamp_bone_euler, wraps the angles and rebuilds the bone matrices |
 | `00140698` | collision_act_c_clamp_bone_euler | 0 | inherited from the handover, not reviewed |
 | `001407F0` | BossPart_SyncSpellMarks | 2 | for the paired entity ids 0x13/0x20 (boss and its part, callers pass parent or child) copies the higher spell_mark and spell_rank to the other controller |
 | `00140868` | collision_w46_c_init_boss_part | 0 | inherited from the handover, not reviewed |

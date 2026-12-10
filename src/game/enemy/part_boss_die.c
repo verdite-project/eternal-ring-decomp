@@ -31,7 +31,7 @@ void PartBoss_Die(ActorCtrl *ctrl, ModelInstance *actor) {
         Vector_ApplyMatrix(pos, actor->bones[23].mat, offset);
         Vector_Add(pos, pos, actor->bones[23].mat[3]);
         ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] *= D_0035BB6C;
-        func_00140250(actor, pos);
+        PartBoss_SolveNeckChain(actor, pos);
         entity_act_h_ease_angle_toward(&actor->bones[23].rot[0], 0.0f, 10.0f);
         entity_act_h_ease_angle_toward(&actor->bones[23].rot[1], 0.0f, 10.0f);
         entity_act_h_ease_angle_toward(&actor->bones[23].rot[2], 0.0f, 10.0f);
