@@ -107,6 +107,8 @@ extern s32 menu_key_repeat_frames;
 extern s32 D_0035B844;
 extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
+/* the memory card port the load/save menu works on (0 slot 1, 1 slot 2) */
+extern s32 mc_menu_port;
 
 void ui_menu_effect_noop_a(void);
 void ui_menu_effect_noop_b(void);
@@ -124,6 +126,11 @@ s32 CdArchive_UpdateRead(void);
 void CdArchive_WaitAll(void);
 /* Puts text in a free slot of the 32 on-screen message slots. */
 void McSave_InitWork(s32 port, s32 mode);
+void func_0016AFB8(s32 pos_x, s32 pos_y, s32 mode);
+void LoadMenu_PickCard(void);
+void LoadMenu_Run(void);
+void SaveMenu_PickCard(void);
+void SaveMenu_Run(void);
 s32 McSave_RequestCardInfo(void);
 void ui_w28_j_draw_pulse_yellow(s32 enabled);
 void ui_w28_j_draw_pulse_magenta(s32 enabled);

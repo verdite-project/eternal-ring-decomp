@@ -72,7 +72,8 @@ typedef struct {
     u8 pad_012[2];
     s16 sub_menu_a;
     s16 sub_menu_b;
-    u8 pad_018[0x78];
+    s16 card_port_sel; /* the memory card port picked in the load/save menu, the list row to reopen */
+    u8 pad_01A[0x76];
     s16 equip_slots[64];
     s16 pending_slot;
     s16 explain_fade; /* the explain prompt fades in while a slot is pending */

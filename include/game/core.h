@@ -30,6 +30,7 @@ typedef struct {
 extern CdArchiveState cd_archive_state;
 extern CdArchiveEntry cd_archive_entries[];
 extern u8 *stage_asset_buf_a;
+extern u8 *stage_asset_buf_c;
 extern u32 game_frame_counter;
 
 /* The loaded stage file's header: its sound banks are found through sound_data (0, 1: sound

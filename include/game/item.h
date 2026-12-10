@@ -106,6 +106,8 @@ void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y);
 void item_act_a_draw_category_icon(s32 tex_offset, s32 pos_x, s32 pos_y);
 void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y);
 void item_act_a_set_cursor_target(s32 target_x, s32 target_y, s32 duration);
+void func_001683B0(s32 pos_x, s32 pos_y, s32 alpha, s32 width, s32 highlight);
+void func_001686A8(s32 pos_x, s32 pos_y, s32 alpha, s32 width, s32 style);
 void item_act_a_move_cursor_to_slot(s32 slot_idx, s32 row_idx, s32 duration);
 void item_act_c_upload_slot_icon(void);
 void item_act_c_clear_ring_slots(void);

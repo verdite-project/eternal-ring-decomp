@@ -646,6 +646,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00112D30` | `func_00112D30` - -> `ModelAnim_BindPack` 2 | Takes a 0x110-byte AnimBank from the arena tail (16-aligned, zeroed), sets model->anim_bank, then binds each of the pack header's clip_count clips with func_001126A0 and returns the end |
 | 2026-12-10 | `00111348` | `func_00111348` - -> `Actor_FindNearestInRange` 2 | Scans the stage active actor slots for a live actor (health > 0, model flag 4 clear) whose squared distance to pos is under range squared and smallest; writes sqrtf of it to out_dist and returns the slot, NULL when none |
 | 2026-12-10 | `001122E8` | `func_001122E8` - -> `Texture_CaptureTableToSlot` 1 | Saves the GS area at 0x3C00/0x2240 to the scratchpad and stage_asset_buf_a+0x40000, uploads every chunk of the texture table, stores the result into the slot buffers D_002C48C0/D_002748C0 at slot, then loads the saved area back |
+| 2026-12-10 | `001748E0` | `func_001748E0` - -> `LoadMenu_PickCard` 2 | draws the Load Data title, opens list menu 6 and stores the chosen memory card port before switching to the load screen |
+| 2026-12-10 | `00174AD0` | `func_00174AD0` - -> `LoadMenu_Run` 2 | draws Load Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 1) / McSave_UpdateScreen |
+| 2026-12-10 | `00174C30` | `func_00174C30` - -> `SaveMenu_PickCard` 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |
+| 2026-12-10 | `00174DC0` | `func_00174DC0` - -> `SaveMenu_Run` 2 | draws Save Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 0) / McSave_UpdateScreen |
 
 ## Functions
 
@@ -2048,6 +2052,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001717A8` | item_act_d_close_ring_menu | 0 | inherited from the handover, not reviewed |
 | `001729E0` | item_act_e_menu_top | 0 | inherited from the handover, not reviewed |
 | `00172C20` | item_act_e_menu_sub | 0 | inherited from the handover, not reviewed |
+| `001748E0` | LoadMenu_PickCard | 2 | draws the Load Data title, opens list menu 6 and stores the chosen memory card port before switching to the load screen |
+| `00174AD0` | LoadMenu_Run | 2 | draws Load Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 1) / McSave_UpdateScreen |
+| `00174C30` | SaveMenu_PickCard | 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |
+| `00174DC0` | SaveMenu_Run | 2 | draws Save Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 0) / McSave_UpdateScreen |
 | `00175D38` | item_w44_h_poll_menu_choice | 0 | inherited from the handover, not reviewed |
 | `00175D90` | item_w44_h_set_label_text | 0 | inherited from the handover, not reviewed |
 | `00175DA8` | item_w44_h_format_label_text | 0 | inherited from the handover, not reviewed |

@@ -75,7 +75,7 @@ typedef struct {
     u8 pad_285[3];
     u32 mode_flags;
     u8 pad_28C[2];
-    u16 dialog_id;
+    s16 dialog_id;
     u8 pad_290[4];
     s8 overlay_queue[4];
     u8 pad_298[0x268];
