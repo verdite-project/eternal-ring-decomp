@@ -75,24 +75,24 @@ typedef struct {
     u8 pad_298[0x268];
 } GameWork;
 
-/* The scripted camera turn toward a point, inside player_render_work: the look-at script
-   commands set the target and the turn speeds, the camera code steps it. */
-typedef struct PlayerLookAt {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
+/* The scripted camera path (PlayerRenderWork.cam_path, Script_MoveCameraTo): the camera travels to
+   target, speeding up for its first frames and slowing down near it, and turns towards the target
+   (or look_at while look_active) the same way. */
+typedef struct CameraPath {
+    u8 active;
+    u8 mode;
+    u8 look_active;
     u8 unk_03;
     u8 pad_04[4];
-    f32 unk_08;
-    f32 unk_0C;
-    f32 unk_10[3];
-    u8 pad_1C[4];
-    f32 target_pos[4];
-    f32 unk_30;
-    f32 unk_34;
-    s32 unk_38;
+    f32 speed;
+    f32 turn_speed;
+    f32 target[4];
+    f32 look_at[4];
+    f32 turn_speed_min;
+    f32 turn_accel;
+    s32 turn_ramp;
     u8 pad_3C[4];
-} PlayerLookAt;
+} CameraPath;
 
 /* The player's view and body state (player_render_work, zeroed and saved as 0x80 words): the
    camera matrix and vectors, the platform the player stands on, body radius and height, the
@@ -125,7 +125,7 @@ typedef struct PlayerRenderWork {
     f32 cam_dist;
     ModelInstance *unk_F8;
     u8 *model_data;
-    PlayerLookAt look_at;
+    CameraPath cam_path;
     u8 pad_140[0x20];
     u8 unk_160;
     u8 unk_161;

@@ -2755,6 +2755,7 @@ script_op_set_camera_params = 0x001BE9C0; // type:func
 script_op_wait_input_mask = 0x001BEA20; // type:func
 script_op_set_entity_sub_flag = 0x001BEA40; // type:func
 script_op_move_entity_to = 0x001BEAD0; // type:func
+Script_MoveCameraTo = 0x001BEB18; // type:func
 save_w32_i_clear_active = 0x001BEF10; // type:func
 save_w32_i_eval_atan2 = 0x001BEF18; // type:func
 save_w32_i_project_screen = 0x001BEF68; // type:func

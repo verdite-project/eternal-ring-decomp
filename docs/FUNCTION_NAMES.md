@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 121 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 329 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 330 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -609,6 +609,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BE770` | `func_001BE770` - -> `Script_BindModelTables` 2 | points script variable tables 1-4 at the stage, prop, actor and item model arrays; Script_InitVms calls it |
 | 2026-12-10 | `001BF198` | `func_001BF198` - -> `Script_ClearFadeColor` 2 | takes GameWork unk_21D/unk_21E from their values at the start down to zero over args[0] frames, then clears unk_21C: the reverse of script_op_fade_color_lerp |
 | 2026-12-10 | `001BF290` | `func_001BF290` - -> `Script_SetFogColor` 2 | writes args[0..2] as the RGB of the four GS clear RGBAQ registers and StageFog red/green/blue |
+| 2026-12-10 | `001BEB18` | `func_001BEB18` - -> `Script_MoveCameraTo` 2 | sets PlayerRenderWork.cam_path (active, target args0-2, speeds), ramps the speed and turn speed by the distance and angle to the target, stops when the camera is within 1 of it (and facing the look-at point) or stuck for 600 frames |
 
 ## Functions
 
@@ -2692,6 +2693,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BEA20` | script_op_wait_input_mask | 0 | inherited from the handover, not reviewed |
 | `001BEA40` | script_op_set_entity_sub_flag | 0 | inherited from the handover, not reviewed |
 | `001BEAD0` | script_op_move_entity_to | 0 | inherited from the handover, not reviewed |
+| `001BEB18` | Script_MoveCameraTo | 2 | sets PlayerRenderWork.cam_path (active, target args0-2, speeds), ramps the speed and turn speed by the distance and angle to the target, stops when the camera is within 1 of it (and facing the look-at point) or stuck for 600 frames |
 | `001BEF10` | save_w32_i_clear_active | 0 | inherited from the handover, not reviewed |
 | `001BEF18` | save_w32_i_eval_atan2 | 0 | inherited from the handover, not reviewed |
 | `001BEF68` | save_w32_i_project_screen | 0 | inherited from the handover, not reviewed |

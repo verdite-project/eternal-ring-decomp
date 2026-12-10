@@ -71,6 +71,16 @@ typedef struct ScriptWorkFadeColor {
     s32 from_b;
 } ScriptWorkFadeColor;
 
+/* The state of the camera path command (SCRIPT_CMD_WORK): frames spent nearly still and the
+   camera position of the previous frame. */
+typedef struct ScriptWorkCameraPath {
+    u8 pad_00[0x84];
+    s32 step;
+    u8 pad_88[8];
+    s32 stuck;
+    f32 prev_pos[3];
+} ScriptWorkCameraPath;
+
 /* A script code word, read whole or as its two 16-bit halves. */
 typedef union ScriptCodeWord {
     u32 word;
@@ -159,6 +169,8 @@ extern u32 *D_0035C550;
 extern u8 D_01B1EEB0[];
 extern ScriptVm script_vm_contexts[24];
 extern ScriptExternalState D_0034B6E0;
+/* never written: 0.0f, lui-addressed */
+extern f32 D_0035C384[];
 extern f32 D_0035BAC0;
 
 void Script_InitVms(u32 *code);
