@@ -3,6 +3,7 @@
 #include "map/map_w35_j.h"
 #include "include_asm.h"
 #include "actor.h"
+#include "entity/entity_act_c.h"
 #include "entity/entity_w31_d.h"
 #include "game/enemy.h"
 #include "game/entity.h"
@@ -74,7 +75,86 @@ void map_w35_j_calc_leap_vel(ActorCtrl *ctrl) {
     ctrl->velocity[2] = (target_pos[2] - actor->pos[2]) / flight_frames;
 }
 
-INCLUDE_ASM(func_001459A8);
+void GuardianLeaper_SpinJump(ActorCtrl *ctrl, ModelInstance *actor) {
+    switch (ctrl->step_state) {
+    case 0:
+        ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] =
+                entity_calc_xz_yaw(actor->pos, ctrl->target_pos) -
+                guardian_leaper_spin_aim_offset_deg * PI / 180.0f;
+        while (ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] > PI) {
+            ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] -= TWO_PI;
+        }
+
+        while (ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] < -PI) {
+            ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] += TWO_PI;
+        }
+
+        ctrl->step_state++;
+    /* fallthrough */
+    case 1:
+        entity_act_h_ease_angle_toward(
+                &actor->rot[1], ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], 10.0f);
+        if (entity_act_c_blend_channels(ctrl, 3, 9, ctrl->step_timer,
+                    (s16)guardian_leaper_spin_takeoff_blend, 0, 0.3f) != 0) {
+            func_0012F9C0(ctrl, 2);
+            ctrl->gravity = guardian_leaper_spin_gravity;
+            ctrl->velocity[1] = -guardian_leaper_spin_jump_speed;
+            entity_calc_xz_yaw(actor->pos, ctrl->target_pos);
+            ctrl->step_state++;
+            ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1] = guardian_leaper_spin_start_speed;
+            ctrl->step_timer = 0;
+            ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
+        }
+
+        break;
+    case 2:
+        if (ctrl->step_timer == 14) {
+            func_0012F9C0(ctrl, 6);
+        }
+
+        if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {
+            if (entity_try_apply(ctrl, 1) != 0) {
+                ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 1;
+            }
+        }
+
+        entity_act_h_add_clamped_f32(&ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1],
+                guardian_leaper_spin_accel, guardian_leaper_spin_max_deg * PI / 180.0f);
+        actor->rot[1] += ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1];
+        while (actor->rot[1] > PI) {
+            actor->rot[1] -= TWO_PI;
+        }
+
+        while (actor->rot[1] < -PI) {
+            actor->rot[1] += TWO_PI;
+        }
+
+        ctrl->velocity[1] += ctrl->gravity;
+        if (entity_ctrl_apply_vertical_step(ctrl, ctrl->velocity[1]) != 0) {
+            ctrl->step_state++;
+        }
+
+        break;
+    case 3:
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1] *= guardian_leaper_spin_decay;
+        actor->rot[1] = entity_act_d_wrap_angle_add(
+                actor->rot[1], ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1]);
+        if (ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1] <= guardian_leaper_spin_stop_speed) {
+            ctrl->step_timer = 0;
+            ctrl->step_state++;
+        }
+
+        break;
+    case 4:
+        entity_act_c_blend_channels(ctrl, 3, 14, ctrl->step_timer, 20, 0, 0.3f);
+        if (ctrl->step_timer >= 16) {
+            entity_w31_d_queue_step_handler(ctrl, map_w30_f_attack_step);
+        }
+
+        break;
+    }
+}
 
 void GuardianLeaper_Update(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ACTOR_WORK(ctrl, ActorWorkAim)->active_flag != 0) {

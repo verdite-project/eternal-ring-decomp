@@ -5,6 +5,15 @@
 #include "actor.h"
 
 extern f32 D_0035BC18;
+extern f32 guardian_leaper_spin_takeoff_blend;
+extern f32 guardian_leaper_spin_aim_offset_deg;
+extern f32 guardian_leaper_spin_jump_speed;
+extern f32 guardian_leaper_spin_gravity;
+extern f32 guardian_leaper_spin_start_speed;
+extern f32 guardian_leaper_spin_accel;
+extern f32 guardian_leaper_spin_max_deg;
+extern f32 guardian_leaper_spin_decay;
+extern f32 guardian_leaper_spin_stop_speed;
 extern f32 D_0035BC1C;
 extern f32 D_0035BC20;
 extern f32 D_0035BC24;
@@ -28,7 +37,7 @@ void map_w31_i_update_wings(ModelInstance *actor);
 void map_w31_j_stalker_nop(void);
 void map_w44_a_wing_nop(void);
 void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad);
-void func_001459A8(void);
+void GuardianLeaper_SpinJump(ActorCtrl *ctrl, ModelInstance *actor);
 void GuardianLeaper_Update(ActorCtrl *ctrl, ModelInstance *actor);
 void func_00191640(void);
 void func_001925D8(void);

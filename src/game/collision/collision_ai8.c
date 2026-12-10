@@ -15,7 +15,7 @@ void guardian_entity_step(GuardianEntityCtrl *ctrl) {
 }
 
 void guardian_entity_enter_a(void *ctrl) {
-    entity_w31_d_call_step_handler(ctrl, func_001459A8);
+    entity_w31_d_call_step_handler(ctrl, GuardianLeaper_SpinJump);
 }
 
 void guardian_entity_enter_b(void *ctrl) {
