@@ -1,14 +1,14 @@
 # The most findings each tools/lint.py check may report (AGENTS.md, rules 13-28).
 # `tools/lint.py --update` lowers these to the current counts; it never raises one.
 # Raising a floor is a hand edit with a reason in the commit message.
-extern_in_c               457   # `extern` declarations in a .c file
+extern_in_c               374   # `extern` declarations in a .c file
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
 game_headers_in_src       281   # header files under src/game (they belong in include/game/<subsystem>.h)
 label_types               141   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
 label_funcs               969   # game function names in symbol_addrs.txt with a work-batch or file label
 label_files               684   # game .c file names with a work-batch label, fragment letter or fragment number
-d_refs                   1367   # references to D_XXXXXXXX placeholders
+d_refs                   1359   # references to D_XXXXXXXX placeholders
 raw_offset                 67   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
 ptr_casts                 288   # pointer casts (rough)
 volatile                   37   # `volatile` without a comment on the same or the previous line
@@ -31,7 +31,7 @@ hex_names                   0   # offset-style names (f1B4, s44, p0C)
 match_artifacts             0   # permuter leftovers (new_var, dummy)
 raw_types                 248   # raw C types in code (int, unsigned, short, long, float, double)
 inline_address              0   # raw addresses in code ((u32 *)0x1000B000, 0x7000xxxx) outside a #define
-proto_conflict             78   # a prototype that disagrees with the definition (or most declarations)
+proto_conflict             76   # a prototype that disagrees with the definition (or most declarations)
 data_conflict               2   # a global declared with another type/shape than its definition (or most declarations)
 symbol_table                0   # config/symbol_addrs.txt: a name twice, two names for one address, game section out of order
 stale_names                 0   # func_/D_XXXXXXXX in code where symbol_addrs.txt names the address
