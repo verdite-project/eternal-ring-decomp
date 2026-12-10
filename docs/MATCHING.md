@@ -468,6 +468,17 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`target_snare_spell_strike_fx.c`) builds 768.0 as `ori 0x8110` + `dsll32 15` with no
   `.rodata` entry. Written `spell->pos[1] - 768.0` it matches; the value must be exact (784.0
   gives a different `ori`), and a float literal drops the helper calls.
+- **A vector built from a runtime value and copied into place is an initialised
+  `sceVu0FVECTOR`, not a `Vec4`.** The ring spell spawners build their rotation
+  `{0, spell->rot[1], 0, 1}` in the next local's stack slot and copy it into place with two
+  `ld`/`sd` pairs. `sceVu0FVECTOR rot = { 0.0f, spell->rot[1], 0.0f, 1.0f };` (a 16-byte aligned
+  `f32[4]`, which gcc gives a TImode register and builds in a temporary) matches
+  `func_001A3608` (`pillar_spell_fx.c`) and `func_001A3FC8` (`vortex_spell_charge_fx.c`); the same
+  initialiser on a `Vec4` builds and copies the same way but swaps `$f0`/`$f1` and five integer
+  registers (17 of 54 differ), as do element assignments to a `Vec4` temporary (13), a `Vec4`
+  compound literal (17) or a plain `f32[4]` (60). When retail builds the vector after a
+  `memset` of an earlier local, the declaration sits in an inner block after the `memset`
+  (`func_001A3DD8`, `drop_spell_emerge_fx.c`; as a top-level declaration 52 of 56 differ).
 - **A chained float zero stays in an FPU register.** `rot[0] = rot[1] = 0.0f;` stores
   `swc1 $fN` of an `mtc1 $0` register; separate statements store `sw $0`.
 - **A value read back from a member just stored gives retail's store-then-reload.** In the trap
