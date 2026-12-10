@@ -5,8 +5,9 @@
 #include "game/sound.h"
 #include "game/enemy.h"
 #include "game/math.h"
+#include "actor.h"
 
-void player_w37_f_burst_update(PlayerW37FSpell *spell) {
+void player_w37_f_burst_update(Spell *spell) {
     f32 work_pos[4];
     f32 work_rot[4];
     Vec4 scale;
@@ -24,7 +25,7 @@ void player_w37_f_burst_update(PlayerW37FSpell *spell) {
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     Vector_Scale(color.vec, color.vec, scale_ratio);
-    func_00158AD8(0x74, 0xA, spell->pos, spell->vel, scale.vec, color.vec);
+    func_00158AD8(0x74, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
     if (spell->timer == 0x3C) {
         player_w35_b_emit_scatter_spark(spell);
         sound_ops_a_play_se_3d(0x206, 0x540050, spell->pos, 2560.0f);

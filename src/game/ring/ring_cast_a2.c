@@ -3,10 +3,10 @@
 #include "ring/ring_cast_a.h"
 #include "actor.h"
 
-s32 ring_cast_a_probe_max_height(RingCastASpell *spell, f32 *out_max) {
+s32 ring_cast_a_probe_max_height(Spell *spell, f32 *out_max) {
     f32 pair[2];
 
-    if (spell->target_actor == NULL ||
+    if (spell->target == NULL ||
             effect_w29_b_get_target_bounds(spell, &pair[0], &pair[1], 0.05f) != 0) {
         return -1;
     }
@@ -16,11 +16,11 @@ s32 ring_cast_a_probe_max_height(RingCastASpell *spell, f32 *out_max) {
     return 0;
 }
 
-s32 ring_cast_a_check_target_timeout(RingCastASpell *spell) {
+s32 ring_cast_a_check_target_timeout(Spell *spell) {
     ActorCtrl *target_slot;
     ModelInstance *actor;
 
-    target_slot = spell->target_actor;
+    target_slot = spell->target;
     if (target_slot == NULL) {
         return 0;
     }

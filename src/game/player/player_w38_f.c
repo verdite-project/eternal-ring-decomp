@@ -5,7 +5,7 @@
 #include "game/effect.h"
 #include "game/item.h"
 
-void player_w38_f_target_spell_init(PlayerW38FSpell *spell) {
+void player_w38_f_target_spell_init(Spell *spell) {
     f32 dist;
     ActorCtrl *target_actor;
 

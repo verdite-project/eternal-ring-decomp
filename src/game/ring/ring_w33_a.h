@@ -9,34 +9,7 @@
 #include "particle.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x18]; /* 0x00 */
-    f32 speed; /* 0x18 */
-} RingW33AMeta;
-
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    void *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    s32 max_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    s32 state; /* 0x18 */
-    u8 pad_1C[0x14]; /* 0x1C */
-    f32 vel[2]; /* 0x30 */
-    f32 orb_size; /* 0x38 */
-    f32 orb_alpha; /* 0x3C */
-    u8 pad_40[0x10]; /* 0x40 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-    s32 kind; /* 0x70 */
-    RingW33AMeta *meta; /* 0x74 */
-    s8 active_flag; /* 0x78 */
-    u8 pad_79[0x27]; /* 0x79 */
-} __attribute__((aligned(8))) RingW33ASpell;
-
-typedef void (*RingW33AStateFunc)(RingW33ASpell *spell);
+typedef void (*RingW33AStateFunc)(Spell *spell);
 
 extern RingW33AStateFunc D_0034C788[];
 extern const Vec4 D_00356020;
@@ -44,17 +17,17 @@ extern const Vec4 D_00356030;
 extern ModelInstance *stage_actor_model_slots;
 
 extern void item_w44_c_copy_block64(void *src, void *dst);
-extern void effect_w45_a_offset_pos_by_rot(RingW33ASpell *spell, f32 radius);
-extern void effect_w46_e_bind_spell_target(RingW33ASpell *spell);
-extern void func_001AF870(RingW33ASpell *spell, f32 *pos, f32 *rot);
-extern f32 effect_w29_b_calc_launch_pitch(RingW33ASpell *spell);
+extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 radius);
+extern void effect_w46_e_bind_spell_target(Spell *spell);
+extern void func_001AF870(Spell *spell, f32 *pos, f32 *rot);
+extern f32 effect_w29_b_calc_launch_pitch(Spell *spell);
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
-extern void ui_menu_effect_aim_player_bones(RingW33ASpell *spell);
-void ring_w33_a_set_launch_vel(RingW33ASpell *spell);
-void ring_w33_a_copy_particle_timer(RingW33ASpell *spell);
-void ring_w33_a_init_beam_spell(RingW33ASpell *spell);
-void ring_w33_a_update_beam_spell(RingW33ASpell *spell);
-void ring_w33_a_beam_charge_update(RingW33ASpell *spell);
-void ring_w33_a_beam_fire_update(RingW33ASpell *spell);
-void ring_w33_a_init_floor_spell(RingW33ASpell *spell);
+extern void ui_menu_effect_aim_player_bones(Spell *spell);
+void ring_w33_a_set_launch_vel(Spell *spell);
+void ring_w33_a_copy_particle_timer(Spell *spell);
+void ring_w33_a_init_beam_spell(Spell *spell);
+void ring_w33_a_update_beam_spell(Spell *spell);
+void ring_w33_a_beam_charge_update(Spell *spell);
+void ring_w33_a_beam_fire_update(Spell *spell);
+void ring_w33_a_init_floor_spell(Spell *spell);
 #endif

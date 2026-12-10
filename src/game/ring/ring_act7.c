@@ -3,8 +3,9 @@
 #include "ring/ring_act.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "actor.h"
 
-void ring_act_spawn_random_arc(RingActSpell *spell, f32 radius) {
+void ring_act_spawn_random_arc(Spell *spell, f32 radius) {
     f32 dst_pos[4];
     s32 pitch_idx;
     s32 yaw_idx;

@@ -14,25 +14,15 @@ typedef struct {
     u8 pad_1A4[0x5C]; /* 0x1A4 */
 } PlayerW33DEnemyDef;
 
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u8 pad_04[0x1C]; /* 0x04 */
-    ActorCtrl *target; /* 0x20 */
-    u8 pad_24[0x2C]; /* 0x24 */
-    f32 pos[4]; /* 0x50 */
-    f32 vel[4]; /* 0x60 */
-} PlayerW33DSpell;
-
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 extern PlayerW33DEnemyDef *D_0035B8D4;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
-s32 player_w33_d_snap_target_to_floor(PlayerW33DSpell *spell);
-f32 player_w33_d_calc_cam_dist_atten(PlayerW33DSpell *spell, f32 max_dist);
-f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell);
-void player_w33_d_emit_target_aura(PlayerW33DSpell *spell, f32 scale_factor);
-f32 player_w33_d_get_target_scale(PlayerW33DSpell *spell);
-s32 player_w33_d_snap_to_target_center(PlayerW33DSpell *spell);
+s32 player_w33_d_snap_target_to_floor(Spell *spell);
+f32 player_w33_d_calc_cam_dist_atten(Spell *spell, f32 max_dist);
+f32 player_w33_d_get_target_hp_ratio(Spell *spell);
+void player_w33_d_emit_target_aura(Spell *spell, f32 scale_factor);
+f32 player_w33_d_get_target_scale(Spell *spell);
+s32 player_w33_d_snap_to_target_center(Spell *spell);
 #endif

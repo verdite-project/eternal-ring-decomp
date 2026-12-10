@@ -11,69 +11,27 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x1E4]; /* 0x000 */
-    union {
-        u16 bits; /* 0x1E4 */
-        u8 low_byte; /* 0x1E4 */
-    } flags; /* 0x1E4 */
-} UiMenuActorFlags;
-
-typedef struct {
-    u8 pad_00[0x11C]; /* 0x000 */
-    UiMenuActorFlags *info; /* 0x11C */
-} UiMenuTargetActor;
-
-typedef struct {
-    UiMenuTargetActor *actor; /* 0x00 */
-} UiMenuTargetSlot;
-
-typedef struct {
-    u8 pad_00[0x30]; /* 0x00 */
-    f32 scale[3]; /* 0x30 */
-} UiMenuOrbNode;
-
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 kind_id; /* 0x02 */
-    u32 timer; /* 0x04 */
-    u8 pad_08[0x10]; /* 0x08 */
-    union {
-        s32 stage;
-        UiMenuOrbNode *orb;
-    } effect; /* 0x18 */
-    u8 pad_1C[0x04]; /* 0x1C */
-    UiMenuTargetSlot *target; /* 0x20 */
-    u8 pad_24[0x2C]; /* 0x24 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-    u8 pad_70[0x08]; /* 0x70 */
-    s8 active_flag; /* 0x78 */
-    u8 pad_79[0x27]; /* 0x79 */
-} __attribute__((aligned(8))) UiMenuSpell;
-
-typedef struct {
     f32 min_height; /* 0x00 */
     f32 probe_y; /* 0x04 */
     f32 out_height; /* 0x08 */
 } UiMenuProbeBounds;
 
 extern f32 sin_cos_table[];
-extern UiMenuSpell menu_spell_slots[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_003560D0;
 extern ModelInstance *stage_actor_model_slots;
 
 extern s32 effect_w29_b_get_target_bounds(void *probe_pos, f32 *out_a, f32 *out_b, f32 radius);
-void ui_menu_effect_clear_active_flag(UiMenuSpell *spell);
-s32 ui_menu_effect_check_target_flag40(UiMenuSpell *spell);
-s32 ui_menu_effect_check_target_flag20(UiMenuSpell *spell);
+void ui_menu_effect_clear_active_flag(Spell *spell);
+s32 ui_menu_effect_check_target_flag40(Spell *spell);
+s32 ui_menu_effect_check_target_flag20(Spell *spell);
 s32 ui_menu_effect_probe_bounds(void *probe_pos, UiMenuProbeBounds *bounds);
-s32 ui_menu_effect_has_active_sibling(UiMenuSpell *spell);
-u64 ui_menu_effect_check_target_flag80(UiMenuSpell *spell);
-void ui_menu_effect_aim_player_bones(UiMenuSpell *spell);
-s32 ui_menu_effect_is_above_ground(UiMenuSpell *spell, f32 *out_pos);
-s32 ui_menu_effect_snap_to_ground(UiMenuSpell *spell, f32 *out_pos);
-void ui_menu_effect_spawn_core_orb(UiMenuSpell *spell);
-void ui_menu_effect_pulse_core_orb(UiMenuSpell *spell);
-void ui_menu_effect_calc_pulse_scale(UiMenuSpell *spell, f32 *out_scale);
+s32 ui_menu_effect_has_active_sibling(Spell *spell);
+u64 ui_menu_effect_check_target_flag80(Spell *spell);
+void ui_menu_effect_aim_player_bones(Spell *spell);
+s32 ui_menu_effect_is_above_ground(Spell *spell, f32 *out_pos);
+s32 ui_menu_effect_snap_to_ground(Spell *spell, f32 *out_pos);
+void ui_menu_effect_spawn_core_orb(Spell *spell);
+void ui_menu_effect_pulse_core_orb(Spell *spell);
+void ui_menu_effect_calc_pulse_scale(Spell *spell, f32 *out_scale);
 #endif

@@ -1,8 +1,9 @@
 /* Ring emitter effect initializer and state dispatcher (0x0018E180 - 0x0018E1FB). */
 #include "common.h"
 #include "effect/effect_emit_b.h"
+#include "actor.h"
 
-void effect_emit_b_ring_init(EffectEmitBSpell *spell) {
+void effect_emit_b_ring_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 192.0f);
     effect_w46_e_bind_spell_target(spell);
     spell->sub_timer = 0;
@@ -11,6 +12,6 @@ void effect_emit_b_ring_init(EffectEmitBSpell *spell) {
     spell->active_flag = 0;
 }
 
-void effect_emit_b_ring_update(EffectEmitBSpell *spell) {
+void effect_emit_b_ring_update(Spell *spell) {
     D_0034C1C0[spell->state](spell);
 }

@@ -9,18 +9,13 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x2D]; /* 0x00 */
-    u8 mp_cost; /* 0x2D */
-} RingCastEMeta;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u8 pad_04[0x4C]; /* 0x04 */
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */
     u8 pad_70[0x04]; /* 0x70 */
-    RingCastEMeta *meta; /* 0x74 */
+    SpellParams *meta; /* 0x74 */
 } RingCastETargetSpell;
 
 typedef struct {
@@ -29,20 +24,6 @@ typedef struct {
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */
 } RingCastETarget;
-
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    ActorCtrl *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    u8 pad_10[0x10]; /* 0x10 */
-    void *target; /* 0x20 */
-    u8 pad_24[0x2C]; /* 0x24 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-    s32 kind; /* 0x70 */
-} RingCastESpell;
 
 extern f32 sin_cos_table[];
 extern f32 player_eye_height_offset[];
@@ -54,12 +35,12 @@ extern u32 game_frame_counter;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 extern void *effect_w29_b_spawn_spell(s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
-void ring_cast_e_snap_ground_pos(RingCastESpell *spell, f32 *pos);
-s32 ring_cast_e_check_ground_hit(RingCastESpell *spell);
-f32 ring_cast_e_get_target_scale(RingCastESpell *spell);
-void ring_cast_e_emit_core_glow(RingCastESpell *spell);
-void ring_cast_e_orbit_follow_a(RingCastESpell *spell, s32 mode);
-void ring_cast_e_detonate_target(RingCastESpell *spell);
-void ring_cast_e_orbit_follow_b(RingCastESpell *spell, s32 mode);
-void ring_cast_e_emit_ring_wave(RingCastESpell *spell, s32 angle);
+void ring_cast_e_snap_ground_pos(Spell *spell, f32 *pos);
+s32 ring_cast_e_check_ground_hit(Spell *spell);
+f32 ring_cast_e_get_target_scale(Spell *spell);
+void ring_cast_e_emit_core_glow(Spell *spell);
+void ring_cast_e_orbit_follow_a(Spell *spell, s32 mode);
+void ring_cast_e_detonate_target(Spell *spell);
+void ring_cast_e_orbit_follow_b(Spell *spell, s32 mode);
+void ring_cast_e_emit_ring_wave(Spell *spell, s32 angle);
 #endif

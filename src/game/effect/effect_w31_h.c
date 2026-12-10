@@ -1,8 +1,9 @@
 /* Spark emitter initialization (0x0018C730 - 0x0018C77F). */
 #include "common.h"
 #include "effect/effect_w31_h.h"
+#include "actor.h"
 
-void effect_w31_h_spark_emitter_init(EffectW31HSpell *spell) {
+void effect_w31_h_spark_emitter_init(Spell *spell) {
     spell->timer = 2;
     item_w44_c_copy_block64(&effect_particle_params, &spell->max_timer);
     if (spell->sub_timer <= 0) {

@@ -6,8 +6,9 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "actor.h"
 
-void ring_w37_g_spawn_floor_ripple(RingW37GSpell *spell) {
+void ring_w37_g_spawn_floor_ripple(Spell *spell) {
     f32 pos[4];
     f32 rot[4];
     Vec4 scale;

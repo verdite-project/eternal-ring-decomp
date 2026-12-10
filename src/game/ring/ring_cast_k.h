@@ -7,16 +7,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xE8]; /* 0x00 */
-    u16 flags; /* 0xE8 */
-} RingCastKActor;
-
-typedef struct {
-    u8 pad_00[0x04]; /* 0x00 */
-    RingCastKActor *actor; /* 0x04 */
-} RingCastKTargetSlot;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
@@ -27,7 +17,7 @@ typedef struct {
     s32 state; /* 0x18 */
     s32 phase_timer; /* 0x1C */
     ActorCtrl *target_actor; /* 0x20 */
-    RingCastKTargetSlot *active_slot; /* 0x24 */
+    EffectSlot *active_slot; /* 0x24 */
     u8 pad_28[0x28]; /* 0x28 */
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */

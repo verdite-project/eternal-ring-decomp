@@ -6,8 +6,9 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "actor.h"
 
-void player_w48_h_burst_trail_update(PlayerW48HSpell *spell) {
+void player_w48_h_burst_trail_update(Spell *spell) {
     f32 spawn_pos[4];
     f32 work_rot[4];
     Vec4 scale;

@@ -3,6 +3,7 @@
 #define ER_CORE_BOOT_DATA_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     s32 total_size; /* 0x00 */
@@ -22,7 +23,6 @@ extern u8 *common_archive_ptr;
 extern u8 *item_info_table;
 extern u8 *D_0035B8D4;
 extern u8 *spell_entry_table;
-extern u8 *spell_def_table;
 extern u8 *magic_info_table;
 extern u8 *ring_info_table;
 #endif

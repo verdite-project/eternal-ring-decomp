@@ -2,8 +2,9 @@
 #include "common.h"
 #include "ring/ring_act.h"
 #include "game/ring.h"
+#include "actor.h"
 
-void ring_act_aura_hold(RingActSpell *spell) {
+void ring_act_aura_hold(Spell *spell) {
     spell->timer = 2;
 }
 

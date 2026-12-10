@@ -4,8 +4,9 @@
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "game/item.h"
+#include "actor.h"
 
-void ring_w49_j_emit_triple_ring(RingW49JSpell *spell) {
+void ring_w49_j_emit_triple_ring(Spell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
     Vec4 scale;

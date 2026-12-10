@@ -14,23 +14,6 @@ typedef struct {
     u32 flag_20 : 1;
 } RingCastCParticleFlags;
 
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    void *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    s32 max_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    s32 state; /* 0x18 */
-    s32 phase_timer; /* 0x1C */
-    ActorCtrl *target_actor; /* 0x20 */
-    void *active_slot; /* 0x24 */
-    u8 pad_28[0x28]; /* 0x28 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-} __attribute__((aligned(8))) RingCastCSpell;
-
 extern f32 sin_cos_table[];
 extern f32 player_eye_height_offset[];
 extern const Vec4 effect_scale_one_vec4;
@@ -39,8 +22,8 @@ extern const Vec4 D_00355E60;
 extern const Vec4 D_00355ED0;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
-s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell);
-void ring_cast_c_calc_front_pos(RingCastCSpell *spell, f32 *out_pos);
-void ring_cast_c_spawn_charge_orb(RingCastCSpell *spell, f32 scale);
-s32 ring_cast_c_snap_target_floor(RingCastCSpell *spell, f32 dist);
+s32 ring_cast_c_snap_target_to_ground(Spell *spell);
+void ring_cast_c_calc_front_pos(Spell *spell, f32 *out_pos);
+void ring_cast_c_spawn_charge_orb(Spell *spell, f32 scale);
+s32 ring_cast_c_snap_target_floor(Spell *spell, f32 dist);
 #endif

@@ -5,8 +5,9 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "actor.h"
 
-void ring_cast_e_emit_ring_wave(RingCastESpell *spell, s32 angle) {
+void ring_cast_e_emit_ring_wave(Spell *spell, s32 angle) {
     f32 unused_pos[4];
     f32 rot[4];
     Vec4 scale;

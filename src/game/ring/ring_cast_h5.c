@@ -3,8 +3,9 @@
 #include "ring/ring_cast_h.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "actor.h"
 
-void ring_cast_h_spawn_orb_a(RingCastHSpell *spell, f32 *color) {
+void ring_cast_h_spawn_orb_a(Spell *spell, f32 *color) {
     f32 vel[4];
     Vec4 scale;
 

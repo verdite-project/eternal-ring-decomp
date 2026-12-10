@@ -5,7 +5,7 @@
 #include "actor.h"
 #include "game/item.h"
 
-void player_w39_c_spell_init(PlayerW39CSpell *spell) {
+void player_w39_c_spell_init(Spell *spell) {
     Vec4 unused_scale;
     Vec4 unused_color;
     f32 dist;
@@ -16,8 +16,7 @@ void player_w39_c_spell_init(PlayerW39CSpell *spell) {
     if (menu_spell_find_matching_slot(spell) != NULL ||
             (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
             (spell->target = target_actor,
-                    ((s32 (*)(PlayerW39CSpell *, f32))ring_cast_b_sync_target_pos)(spell, dist) !=
-                            0)) {
+                    ((s32 (*)(Spell *, f32))ring_cast_b_sync_target_pos)(spell, dist) != 0)) {
         spell->timer = 0x40;
         spell->state = 3;
 

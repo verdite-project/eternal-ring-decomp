@@ -4,8 +4,9 @@
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "game/math.h"
+#include "actor.h"
 
-void ring_w50_i_spawn_cast_flash(RingW50ISpell *spell) {
+void ring_w50_i_spawn_cast_flash(Spell *spell) {
     f32 vel[4];
     Vec4 scale;
     Vec4 color;
@@ -22,5 +23,6 @@ void ring_w50_i_spawn_cast_flash(RingW50ISpell *spell) {
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     ((volatile RingW50IParticleFlags *)&effect_particle_params.ctrl)->flag_20 = 1;
-    spell->active_slot = func_00158AD8(0x79, 0xA, spell->pos, vel, scale.vec, color.vec);
+    SPELL_WORK(spell, SpellWorkMove)->active_slot =
+            func_00158AD8(0x79, 0xA, spell->pos, vel, scale.vec, color.vec);
 }

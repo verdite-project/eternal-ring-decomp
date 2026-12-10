@@ -6,26 +6,9 @@
 #include "sdk/libvu0.h"
 #include "game/math.h"
 #include "particle.h"
+#include "actor.h"
 
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    s32 timer; /* 0x04 */
-    void *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    s32 max_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    s32 state; /* 0x18 */
-    u8 pad_1C[0x34]; /* 0x1C */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-    s32 kind; /* 0x70 */
-    s32 damage; /* 0x74 */
-    s8 active_flag; /* 0x78 */
-    u8 pad_79[0x27]; /* 0x79 */
-} __attribute__((aligned(8))) EffectEmitFSpell;
-
-typedef void (*EffectEmitFStateFunc)(EffectEmitFSpell *spell);
+typedef void (*EffectEmitFStateFunc)(Spell *spell);
 
 extern EffectEmitFStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
@@ -37,18 +20,18 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355C30;
 
 extern void item_w44_c_copy_block64(void *src, void *dst);
-extern s32 func_0017C738(EffectEmitFSpell *spell, s32 param, f32 scale);
-extern void effect_w45_a_offset_pos_by_rot(EffectEmitFSpell *spell, f32 radius);
+extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);
+extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 radius);
 extern void effect_w33_c_find_spell_target(void);
-extern void effect_w46_e_bind_spell_target(EffectEmitFSpell *spell);
-extern void effect_w29_b_set_spell_faction(EffectEmitFSpell *spell, s32 param);
-void effect_emit_f_orb_a_update(EffectEmitFSpell *spell);
-void effect_emit_f_orb_a_fly(EffectEmitFSpell *spell);
-void effect_emit_f_orb_a_burst(EffectEmitFSpell *spell);
-void effect_emit_f_orb_b_init(EffectEmitFSpell *spell);
-void effect_emit_f_orb_c_init(EffectEmitFSpell *spell);
-void effect_emit_f_orb_c_update(EffectEmitFSpell *spell);
-void effect_emit_f_orb_d_init(EffectEmitFSpell *spell);
-void effect_emit_f_orb_d_update(EffectEmitFSpell *spell);
-void effect_emit_f_orb_d_setup(EffectEmitFSpell *spell);
+extern void effect_w46_e_bind_spell_target(Spell *spell);
+extern void effect_w29_b_set_spell_faction(Spell *spell, s32 param);
+void effect_emit_f_orb_a_update(Spell *spell);
+void effect_emit_f_orb_a_fly(Spell *spell);
+void effect_emit_f_orb_a_burst(Spell *spell);
+void effect_emit_f_orb_b_init(Spell *spell);
+void effect_emit_f_orb_c_init(Spell *spell);
+void effect_emit_f_orb_c_update(Spell *spell);
+void effect_emit_f_orb_d_init(Spell *spell);
+void effect_emit_f_orb_d_update(Spell *spell);
+void effect_emit_f_orb_d_setup(Spell *spell);
 #endif

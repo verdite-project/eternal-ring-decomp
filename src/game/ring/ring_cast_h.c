@@ -4,18 +4,19 @@
 #include "sdk/string.h"
 #include "game/ring.h"
 #include "game/math.h"
+#include "actor.h"
 
-s32 ring_cast_h_init_target_pos_a(RingCastHSpell *spell) {
-    RingCastHTargetSlot *target;
+s32 ring_cast_h_init_target_pos_a(Spell *spell) {
+    ActorCtrl *target;
     f32 *spell_pos;
 
-    target = spell->target_actor;
+    target = spell->target;
     if (target == NULL) {
         return -1;
     }
 
     spell_pos = spell->pos;
-    Vector_Copy(spell_pos, target->actor->position);
+    Vector_Copy(spell_pos, target->actor->pos);
 
     return (ring_cast_h_snap_pos_to_ground_a(spell_pos) == 0) ? 0 : -1;
 }

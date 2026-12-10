@@ -2,14 +2,15 @@
 #include "common.h"
 #include "effect/effect_emit_e.h"
 #include "game/effect.h"
+#include "actor.h"
 
-void effect_emit_e_orb_cleanup_a(EffectEmitESpell *spell) {
+void effect_emit_e_orb_cleanup_a(Spell *spell) {
     spell->active_flag = 0;
 }
 
 void effect_emit_e_orb_noop_a(void) {}
 
-void effect_emit_e_orb_cleanup_b(EffectEmitESpell *spell) {
+void effect_emit_e_orb_cleanup_b(Spell *spell) {
     spell->active_flag = 0;
 }
 

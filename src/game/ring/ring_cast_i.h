@@ -6,48 +6,18 @@
 #include "game/math.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x00 */
-} RingCastITarget;
-
-typedef struct {
-    u8 pad_00[0x14]; /* 0x00 */
-    f32 range; /* 0x14 */
-} RingCastIMeta;
-
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    ActorCtrl *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    s32 max_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    s32 state; /* 0x18 */
-    s32 phase_timer; /* 0x1C */
-    void *target; /* 0x20 */
-    u32 saved_timer; /* 0x24 */
-    u8 pad_28[0x28]; /* 0x28 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-    s32 kind; /* 0x70 */
-    RingCastIMeta *meta; /* 0x74 */
-    s8 active_flag; /* 0x78 */
-    u8 pad_79[0x27]; /* 0x79 */
-} __attribute__((aligned(8))) RingCastISpell;
-
-typedef void (*RingCastIStateFunc)(RingCastISpell *spell);
+typedef void (*RingCastIStateFunc)(Spell *spell);
 
 extern RingCastIStateFunc D_0034C720[];
 extern RingCastIStateFunc D_0034C730[];
 extern RingCastIStateFunc D_0034C740[];
 
-extern void *func_0017CD20(RingCastISpell *spell, f32 *pos, s32 mode, f32 *out_dist);
+extern void *func_0017CD20(Spell *spell, f32 *pos, s32 mode, f32 *out_dist);
 extern void effect_w33_c_find_spell_target(void);
-extern void func_001B8958(RingCastISpell *spell);
-s32 ring_cast_i_sync_target_pos(RingCastISpell *spell);
-void ring_cast_i_spell_a_update(RingCastISpell *spell);
-void ring_cast_i_spell_a_seek(RingCastISpell *spell);
-void ring_cast_i_spell_b_update(RingCastISpell *spell);
-void ring_cast_i_spell_c_update(RingCastISpell *spell);
+extern void func_001B8958(Spell *spell);
+s32 ring_cast_i_sync_target_pos(Spell *spell);
+void ring_cast_i_spell_a_update(Spell *spell);
+void ring_cast_i_spell_a_seek(Spell *spell);
+void ring_cast_i_spell_b_update(Spell *spell);
+void ring_cast_i_spell_c_update(Spell *spell);
 #endif

@@ -7,11 +7,11 @@
 #include "game/item.h"
 #include "actor.h"
 
-extern s32 ring_cast_i_sync_target_pos(RingActSpell *spell);
+extern s32 ring_cast_i_sync_target_pos(Spell *spell);
 
 void ring_act_bind_hold(void) {}
 
-void ring_act_bind_fade(RingActSpell *spell) {
+void ring_act_bind_fade(Spell *spell) {
     sceVu0FVECTOR color;
     u32 timer;
 
@@ -26,26 +26,26 @@ void ring_act_bind_fade(RingActSpell *spell) {
     effect_w33_c_spawn_camera_flash(color, (f32)timer / 48.0f);
 }
 
-void ring_act_hide_target(RingActSpell *spell) {
-    tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);
+void ring_act_hide_target(Spell *spell) {
+    tex_ops_a_select_anim_slot((s32)SPELL_WORK(spell, SpellWorkVel)->active_slot->model, 0);
 }
 
-void ring_act_release_target(RingActSpell *spell) {
-    RingActActor *actor;
+void ring_act_release_target(Spell *spell) {
+    ModelInstance *actor;
 
-    actor = spell->active_slot->actor;
-    if (actor->flags & 1) {
+    actor = SPELL_WORK(spell, SpellWorkVel)->active_slot->model;
+    if (actor->render_flags & 1) {
         func_001132B0((s32)actor);
     }
 }
 
-void ring_act_seal_init(RingActSpell *spell) {
+void ring_act_seal_init(Spell *spell) {
     f32 dist;
     ActorCtrl *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
             (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
-            (spell->target_actor = target_actor, ring_cast_i_sync_target_pos(spell) != 0)) {
+            (spell->target = target_actor, ring_cast_i_sync_target_pos(spell) != 0)) {
         spell->timer = 0x40;
         spell->state = 3;
 
@@ -58,6 +58,6 @@ void ring_act_seal_init(RingActSpell *spell) {
     effect_w29_b_max_actor_mark(target_actor, 0x131);
 }
 
-void ring_act_seal_update(RingActSpell *spell) {
+void ring_act_seal_update(Spell *spell) {
     D_0034C300[spell->state](spell);
 }

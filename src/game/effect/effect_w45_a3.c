@@ -1,8 +1,9 @@
 /* Spell ground-plane reset helper (0x0017FAC8 - 0x0017FAEF). */
 #include "common.h"
 #include "effect/effect_w45_a.h"
+#include "actor.h"
 
-void effect_w45_a_reset_spell_ground(EffectW45ASpell *spell) {
+void effect_w45_a_reset_spell_ground(Spell *spell) {
     f32 zero = 0.0f;
 
     spell->active_flag = 0;

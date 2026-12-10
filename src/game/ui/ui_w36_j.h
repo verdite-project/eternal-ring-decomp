@@ -5,27 +5,14 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    ActorCtrl *target; /* 0x08 */
-    u32 flags; /* 0x0C */
-    u8 pad_10[0x40]; /* 0x10 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-    s32 kind; /* 0x70 */
-    s32 damage; /* 0x74 */
-} UiW36JSpell;
-
-typedef void (*UiW36JStateFunc)(UiW36JSpell *spell);
+typedef void (*UiW36JStateFunc)(Spell *spell);
 
 extern f32 sin_cos_table[];
 extern UiW36JStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 
-extern s32 func_0017C738(UiW36JSpell *spell, s32 param, f32 scale);
-extern UiW36JSpell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
-s32 ui_w36_j_spell_spawn_impact(UiW36JSpell *spell);
-s32 ui_w36_j_spell_align_to_target(UiW36JSpell *spell);
+extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);
+extern Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
+s32 ui_w36_j_spell_spawn_impact(Spell *spell);
+s32 ui_w36_j_spell_align_to_target(Spell *spell);
 #endif

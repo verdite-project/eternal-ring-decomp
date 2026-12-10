@@ -4,8 +4,9 @@
 #include "game/gfx.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "actor.h"
 
-void map_spell_pillar_fade(MapSpellInstance *spell) {
+void map_spell_pillar_fade(Spell *spell) {
     sceVu0FVECTOR color;
 
     menu_spell_get_palette_color(color, 0, 1.0f);
@@ -18,15 +19,15 @@ void map_spell_pillar_fade(MapSpellInstance *spell) {
     effect_w33_c_spawn_camera_flash(color, (f32)spell->timer / 48.0f);
 }
 
-void map_spell_pillar_hide_target(MapSpellInstance *spell) {
-    tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);
+void map_spell_pillar_hide_target(Spell *spell) {
+    tex_ops_a_select_anim_slot((s32)SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
 }
 
-void map_spell_pillar_sync_target(MapSpellInstance *spell) {
-    MapSpellActor *actor;
+void map_spell_pillar_sync_target(Spell *spell) {
+    ModelInstance *actor;
 
-    actor = spell->active_slot->actor;
-    if (actor->flags & 1) {
+    actor = SPELL_WORK(spell, SpellWorkMove)->active_slot->model;
+    if (actor->render_flags & 1) {
         func_001132B0((s32)actor);
     }
 }

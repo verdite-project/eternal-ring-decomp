@@ -2,14 +2,15 @@
 #include "common.h"
 #include "map/map_world.h"
 #include "game/sound.h"
+#include "actor.h"
 
-extern void ring_cast_h_spawn_glow_a(MapSpellInstance *spell, f32 scale);
+extern void ring_cast_h_spawn_glow_a(Spell *spell, f32 scale);
 
-void map_spell_drop_update(MapSpellInstance *spell) {
+void map_spell_drop_update(Spell *spell) {
     D_0034C268[spell->state](spell);
 }
 
-void map_spell_drop_emerge(MapSpellInstance *spell) {
+void map_spell_drop_emerge(Spell *spell) {
     if (spell->timer == 0x3C) {
         sound_ops_a_play_se_3d(0x206, 0x400060, spell->pos, 2560.0f);
     }

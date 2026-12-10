@@ -4,8 +4,9 @@
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "game/math.h"
+#include "actor.h"
 
-void effect_w31_h_beam_emitter_init(EffectW31HSpell *spell) {
+void effect_w31_h_beam_emitter_init(Spell *spell) {
     Vec4 scale;
     Vec4 color;
 
@@ -16,13 +17,13 @@ void effect_w31_h_beam_emitter_init(EffectW31HSpell *spell) {
     spell->timer = 2;
     effect_particle_params.fade = 1;
     effect_particle_params.ctrl = 0x01000000;
-    spell->state.particle =
+    SPELL_AS(spell, SpellEffectState)->effect =
             func_00158AD8(spell->sub_timer, 0xE, spell->pos, spell->rot, scale.vec, color.vec);
     spell->active_flag = 0;
 }
 
-void effect_w31_h_beam_emitter_update(EffectW31HSpell *spell) {
-    EffectW31HParticle *particle = spell->state.particle;
+void effect_w31_h_beam_emitter_update(Spell *spell) {
+    EffectSlot *particle = SPELL_AS(spell, SpellEffectState)->effect;
 
     if (spell->max_timer != 0) {
         particle->active = 0;
@@ -32,13 +33,13 @@ void effect_w31_h_beam_emitter_update(EffectW31HSpell *spell) {
     }
 }
 
-void effect_w31_h_clear_active_flag(EffectW31HSpell *spell) {
+void effect_w31_h_clear_active_flag(Spell *spell) {
     spell->active_flag = 0;
 }
 
-void effect_w31_h_noop(EffectW31HSpell *spell) {}
+void effect_w31_h_noop(Spell *spell) {}
 
-void effect_w31_h_floor_spell_init(EffectW31HSpell *spell) {
+void effect_w31_h_floor_spell_init(Spell *spell) {
     f32 work_pos[4];
     f32 floor_y;
 
@@ -56,6 +57,6 @@ void effect_w31_h_floor_spell_init(EffectW31HSpell *spell) {
     spell->timer = 0x190;
     spell->max_timer = 0x190;
     spell->sub_timer = 0;
-    spell->state.life = 0;
+    spell->state = 0;
     spell->active_flag = 1;
 }

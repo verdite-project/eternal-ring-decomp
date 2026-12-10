@@ -6,11 +6,11 @@
 #include "game/math.h"
 #include "actor.h"
 
-s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell) {
+s32 ring_cast_c_snap_target_to_ground(Spell *spell) {
     ActorCtrl *target_actor;
     f32 *spell_pos;
 
-    target_actor = spell->target_actor;
+    target_actor = spell->target;
     if (target_actor == NULL) {
         return -1;
     }

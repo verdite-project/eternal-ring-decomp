@@ -2,8 +2,9 @@
 #include "common.h"
 #include "effect/effect_w45_a.h"
 #include "sdk/stdlib.h"
+#include "actor.h"
 
-void effect_w45_a_offset_pos_by_rot(EffectW45ASpell *spell, f32 distance) {
+void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 distance) {
     s32 yaw_idx;
     s32 pitch_idx;
 
@@ -17,7 +18,7 @@ void effect_w45_a_offset_pos_by_rot(EffectW45ASpell *spell, f32 distance) {
     }
 }
 
-void effect_w45_a_place_behind_camera(EffectW45ASpell *spell, f32 distance) {
+void effect_w45_a_place_behind_camera(Spell *spell, f32 distance) {
     s32 angle_idx;
 
     rand();

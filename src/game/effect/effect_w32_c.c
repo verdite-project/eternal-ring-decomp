@@ -3,8 +3,9 @@
 #include "effect/effect_w32_c.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "actor.h"
 
-void effect_w32_c_bolt_spell_init(EffectW32CSpell *spell) {
+void effect_w32_c_bolt_spell_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
     effect_w46_e_bind_spell_target(spell);
     spell->sub_timer = 0;
@@ -15,7 +16,7 @@ void effect_w32_c_bolt_spell_init(EffectW32CSpell *spell) {
     spell->se_slot = sound_ops_a_play_se_3d_loop(0x1F9, 0x370050, spell->pos, 2560.0f);
 }
 
-void effect_w32_c_bolt_spell_update(EffectW32CSpell *spell) {
+void effect_w32_c_bolt_spell_update(Spell *spell) {
     effect_w33_c_find_spell_target();
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
@@ -31,12 +32,12 @@ void effect_w32_c_bolt_spell_update(EffectW32CSpell *spell) {
     }
 }
 
-void effect_w32_c_lightning_clear(EffectW32CSpell *spell) {
+void effect_w32_c_lightning_clear(Spell *spell) {
     spell->timer = 1;
     spell->state = 0;
     spell->active_flag = 0;
 }
 
-void effect_w32_c_lightning_update(EffectW32CSpell *spell) {
+void effect_w32_c_lightning_update(Spell *spell) {
     D_0034C1B8[spell->state](spell);
 }

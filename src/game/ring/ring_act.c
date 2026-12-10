@@ -2,11 +2,12 @@
 #include "common.h"
 #include "ring/ring_act.h"
 #include "game/sound.h"
+#include "actor.h"
 
-extern void effect_w29_b_set_spell_faction(RingActSpell *spell, s32 param);
+extern void effect_w29_b_set_spell_faction(Spell *spell, s32 param);
 
-void ring_act_aura_init(RingActSpell *spell) {
-    RingActSpell *preset;
+void ring_act_aura_init(Spell *spell) {
+    Spell *preset;
 
     effect_w29_b_set_spell_faction(spell, 0);
     sound_ops_a_play_se_simple(0x206, 0x360050);

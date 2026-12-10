@@ -2,18 +2,19 @@
 #include "common.h"
 #include "entity/entity_act_b.h"
 #include "game/entity.h"
+#include "actor.h"
 
 void entity_act_b_clear_owner_particles(s32 owner_id) {
-    EntityActBParticle *particle;
+    Spell *particle;
     s32 remaining;
 
     particle = menu_spell_slots;
     remaining = 0x1FF;
     do {
         remaining--;
-        if (particle->active_id != 0 && particle->owner_id == owner_id) {
+        if (particle->active != 0 && particle->spell_id == owner_id) {
             particle->timer = 0;
-            particle->active_id = 0;
+            particle->active = 0;
         }
 
         particle++;

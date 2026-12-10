@@ -11,13 +11,13 @@ extern void effect_w29_b_init_actor_target(s32 kind, void *buf, ActorCtrl *actor
 // match: caller passes s32 spell kind in $a0 while definition reads f32 *pos
 extern void effect_w29_b_init_player_target(s32 kind, void *buf);
 
-s32 menu_spell_apply_actor_damage(MenuSpellSlot *spell, ActorCtrl *actor_slot, f32 power_scale) {
+s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power_scale) {
     s32 spell_faction;
     s32 is_player_cast;
     s32 damage;
 
     is_player_cast = 0;
-    spell_faction = (spell->flags.raw & 0x300) >> 8;
+    spell_faction = (spell->flags & 0x300) >> 8;
     if (spell_faction == 1) {
         effect_w29_b_init_player_target(spell->kind, spell_damage_attacker_buf);
         is_player_cast = 1;
@@ -37,11 +37,11 @@ s32 menu_spell_apply_actor_damage(MenuSpellSlot *spell, ActorCtrl *actor_slot, f
     return (u32)damage > 0;
 }
 
-s32 menu_spell_apply_player_damage(MenuSpellSlot *spell, s32 kind, f32 power_scale) {
+s32 menu_spell_apply_player_damage(Spell *spell, s32 kind, f32 power_scale) {
     s32 spell_faction;
     s32 damage;
 
-    spell_faction = (spell->flags.raw & 0x300) >> 8;
+    spell_faction = (spell->flags & 0x300) >> 8;
     if (spell_faction == 1) {
         effect_w29_b_init_player_target(spell->kind, spell_damage_attacker_buf);
     } else if (spell_faction == 2) {

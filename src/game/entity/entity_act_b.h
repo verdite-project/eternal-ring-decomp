@@ -4,13 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    u16 active_id; /* 0x00 */
-    u16 owner_id; /* 0x02 */
-    s32 timer; /* 0x04 */
-    u8 pad_08[0x98]; /* 0x08 */
-} EntityActBParticle; /* 0xA0 */
+#include "actor.h"
 
 typedef struct {
     u32 words[0x24]; /* 0x00 */
@@ -18,7 +12,6 @@ typedef struct {
 
 extern sceVu0FMATRIX entity_color_matrix;
 extern EntityActBEffectSlot memory_work_buf_primary[];
-extern EntityActBParticle menu_spell_slots[];
 extern s32 D_0035B81C;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);

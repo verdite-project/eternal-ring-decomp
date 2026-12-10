@@ -3,10 +3,11 @@
 #include "effect/effect_w29_b.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "actor.h"
 
-EffectW29BSpell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags) {
+Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags) {
     s32 slot_id;
-    EffectW29BSpell *spell;
+    Spell *spell;
 
     spell = func_0017D0B8(&slot_id);
     if (spell == NULL) {
@@ -17,10 +18,10 @@ EffectW29BSpell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 
         Memory_ZeroWords(spell, 0x28);
         active_id = slot_id;
         spell->spell_id = spell_id;
-        spell->flags.raw = flags;
+        spell->flags = flags;
         spell->kind = kind;
         spell->active = active_id;
-        spell->target_index = -1;
+        spell->se_slot = -1;
         menu_spell_bind_owner(spell);
         Vector_Copy(spell->pos, pos);
         Vector_Copy(spell->rot, rot);
@@ -30,6 +31,6 @@ EffectW29BSpell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 
     }
 }
 
-void effect_w29_b_dispatch_init(EffectW29BSpell *spell) {
+void effect_w29_b_dispatch_init(Spell *spell) {
     D_0034BB30[spell->spell_id](spell);
 }

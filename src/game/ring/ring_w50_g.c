@@ -2,8 +2,9 @@
 #include "common.h"
 #include "ring/ring_w50_g.h"
 #include "game/math.h"
+#include "actor.h"
 
-void ring_w50_g_update_orbit_pos(RingW50GSpell *spell, s32 step) {
+void ring_w50_g_update_orbit_pos(Spell *spell, s32 step) {
     f32 radius;
     f32 scale_idx;
     s32 yaw_idx;

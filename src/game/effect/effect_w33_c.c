@@ -39,7 +39,7 @@ void effect_w33_c_copy_camera_ground_pos(void) {
     effect_camera_spawn_pos[1] = player_eye_height_offset[0];
 }
 
-void effect_w33_c_find_spell_target(EffectW33CSpell *spell) {
+void effect_w33_c_find_spell_target(Spell *spell) {
     ActorCtrl *target;
     f32 hit_pos[4];
 

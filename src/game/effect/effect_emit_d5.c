@@ -5,12 +5,12 @@
 #include "game/math.h"
 #include "actor.h"
 
-void effect_emit_d_beam_init(EffectEmitDSpell *spell) {
+void effect_emit_d_beam_init(Spell *spell) {
     spell->active_flag = 0;
     spell->timer = 1;
 }
 
-void effect_emit_d_beam_update(EffectEmitDSpell *spell) {
+void effect_emit_d_beam_update(Spell *spell) {
     f32 pos[4];
     ActorCtrl *owner;
 
@@ -33,17 +33,17 @@ void effect_emit_d_beam_update(EffectEmitDSpell *spell) {
         effect_particle_extra.color[0] = 1.0f;
         effect_particle_extra.color[2] = 1.0f;
         effect_w29_b_spawn_spell(0x12, spell->pos, spell->rot, spell->kind, spell->flags)->meta =
-                spell_def_table + 0x2040;
+                SPELL_DEF(0x81);
     }
 }
 
-void effect_emit_d_arc_init(EffectEmitDSpell *spell) {
+void effect_emit_d_arc_init(Spell *spell) {
     f32 rot_x;
 
     item_w44_c_copy_block64(&effect_particle_params, &spell->max_timer);
     rot_x = spell->rot[0];
     spell->timer = 2;
     spell->active_flag = 1;
-    spell->radius_scale = rot_x;
+    SPELL_WORK(spell, SpellWorkEmit)->radius_scale = rot_x;
     spell->rot[0] = -rot_x;
 }

@@ -500,4 +500,177 @@ struct ActorData {
     u8 pad_1E6[6];
     s16 mp_reward;
 };
+
+/* the low byte of unk_1E4, as ui_menu_effect_check_target_flag80 loads it (lbu) */
+#define ACTOR_DATA_FLAGS_LO(data) (*(u8 *)&(data)->unk_1E4)
+/* A spawned effect instance, as func_00158AD8 returns it: whether it is live, the model it
+   draws or holds, and its height and scale. Spells keep one where they track their effect. */
+typedef struct EffectSlot {
+    u16 active;
+    u16 pad_02;
+    ModelInstance *model;
+    u8 pad_08[4];
+    s32 unk_0C;
+    u8 pad_10[4];
+    f32 pos_y;
+    u8 pad_18[0x18];
+    f32 scale[3];
+} EffectSlot;
+
+/* The parameters of a kind of spell (Spell.meta; spell_def_table holds them, 0x40 bytes each):
+   its id, hit shapes (kind and radius/height of two volumes), range, speed, whether the owner
+   may cast it and its MP cost. */
+typedef struct SpellParams {
+    s16 spell_id;
+    u8 shape_a;
+    u8 shape_b;
+    f32 radius_a;
+    f32 height_a;
+    f32 radius_b;
+    f32 height_b;
+    f32 range;
+    f32 speed;
+    u8 pad_1C[0x10];
+    u8 enabled;
+    u8 mp_cost;
+    u8 pad_2E[0x12];
+} SpellParams;
+
+/* The spell parameter table, loaded from the boot archive. A byte pointer: its readers add
+   (index << 6), which indexing a SpellParams array does not reproduce
+   (core_w32_d_reset_stage_and_spells swaps the addu operands); SPELL_DEF(index) is entry
+   index as they compute it. */
+extern u8 *spell_def_table;
+
+#define SPELL_DEF(index) ((SpellParams *)(spell_def_table + ((index) << 6)))
+
+typedef struct SpellWorkVel {
+    u8 pad_00[0x24];
+    EffectSlot *active_slot;
+    u8 pad_28[0x8];
+    f32 vel[4];
+    u8 pad_40[0x10];
+} SpellWorkVel;
+
+typedef struct SpellWorkFall {
+    u8 pad_00[0x30];
+    f32 move_speed;
+    f32 vel_y;
+    f32 gravity;
+    u8 pad_3C[0x14];
+} SpellWorkFall;
+
+typedef struct SpellWorkDrift {
+    u8 pad_00[0x30];
+    f32 speed;
+    f32 drag;
+    f32 scale;
+    u8 pad_3C[0x14];
+} SpellWorkDrift;
+
+typedef struct SpellWorkTimed {
+    u8 pad_00[0x24];
+    void *active_slot;
+    u8 pad_28[0x8];
+    f32 move_speed;
+    s32 phase_timer;
+    u8 pad_38[0x4];
+    f32 radius;
+    s32 dir_mode;
+    u8 pad_44[0x4];
+    s32 extra_a;
+    s32 extra_b;
+} SpellWorkTimed;
+
+typedef struct SpellWorkEmit {
+    u8 pad_00[0x40];
+    f32 radius_scale;
+    u8 pad_44[0xC];
+} SpellWorkEmit;
+
+typedef struct SpellWorkMove {
+    u8 pad_00[0x24];
+    EffectSlot *active_slot;
+    void *effect;
+    u8 pad_2C[0x4];
+    f32 move_speed;
+    u8 pad_34[0x8];
+    f32 radius;
+    f32 dir[4];
+} SpellWorkMove;
+
+typedef struct SpellWorkSlot {
+    u8 pad_00[0x24];
+    s32 unk_24;
+    u8 pad_28[0x28];
+} SpellWorkSlot;
+
+typedef struct SpellExtraHits {
+    u8 pad_00[0x80];
+    u8 hit_bits[32];
+} SpellExtraHits;
+
+typedef struct SpellExtraWords {
+    u8 pad_00[0x80];
+    u32 extra[8];
+} SpellExtraWords;
+
+/* Kinds that keep the handle of an effect they spawned where the others keep `state`. */
+typedef struct SpellEffectState {
+    u8 pad_00[0x18];
+    EffectSlot *effect;
+} SpellEffectState;
+
+/* Kinds whose target is another spell (a homing or absorbing spell). */
+typedef struct SpellTargetSpell {
+    u8 pad_00[0x20];
+    struct Spell *target_spell;
+} SpellTargetSpell;
+
+/* Kinds whose target is a spell or an actor controller, read as either. */
+typedef struct SpellTargetAny {
+    u8 pad_00[0x20];
+    void *target_any;
+} SpellTargetAny;
+
+/* One spell or effect instance (menu_spell_slots, 0xA0 bytes each): its timers and state, the
+   actor that cast it and the one it targets, position and rotation, its kind and parameters.
+   The area `work` is laid out per kind of spell by the SpellWork* records and `extra` by the
+   SpellExtra* records (reached with SPELL_WORK / SPELL_EXTRA, as for ActorCtrl). */
+typedef struct Spell {
+    u16 active;
+    u16 spell_id;
+    u32 timer;
+    ActorCtrl *owner;
+    u32 flags;
+    s32 max_timer;
+    s32 sub_timer;
+    s32 state;
+    s32 phase_timer;
+    ActorCtrl *target;
+    u8 work[0x2C];
+    f32 pos[4];
+    f32 rot[4];
+    s32 kind;
+    SpellParams *meta;
+    s8 active_flag;
+    u8 pad_79[2];
+    s8 se_slot;
+    u8 pad_7C[4];
+    u8 extra[0x20];
+    /* 8-aligned: whole-record copies are ld/sd pairs (player_w31_e_screen_flash_init) */
+} __attribute__((aligned(8))) Spell;
+
+#define SPELL_WORK(spell, type) ((type *)(spell))
+#define SPELL_EXTRA(spell, type) ((type *)(spell))
+/* the overlay records outside the two areas (SpellEffectState, SpellTarget*) */
+#define SPELL_AS(spell, type) ((type *)(spell))
+/* the halves of `flags` as the menu and some effects read them */
+#define SPELL_FLAGS_LO(spell) (((u16 *)&(spell)->flags)[0])
+#define SPELL_FLAGS_HI(spell) (((u16 *)&(spell)->flags)[1])
+/* kinds that keep their damage where others keep a pointer to their parameters */
+#define SPELL_DAMAGE(spell) (*(s32 *)&(spell)->meta)
+
+/* The spell and effect pool. */
+extern Spell menu_spell_slots[0x200];
 #endif

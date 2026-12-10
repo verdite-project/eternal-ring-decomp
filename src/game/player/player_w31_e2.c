@@ -2,9 +2,10 @@
 #include "common.h"
 #include "player/player_w31_e.h"
 #include "game/sound.h"
+#include "actor.h"
 
-void player_w31_e_homing_spell_init(PlayerW31ESpell *spell) {
-    PlayerW31ESpell *preset;
+void player_w31_e_homing_spell_init(Spell *spell) {
+    Spell *preset;
 
     sound_ops_a_play_se_3d(0x206, 0x3C006C, spell->pos, 2560.0f);
     preset = menu_spell_find_matching_slot(spell);
@@ -21,8 +22,8 @@ void player_w31_e_homing_spell_init(PlayerW31ESpell *spell) {
     spell->sub_timer = 0;
     spell->state = 0;
     spell->active_flag = 0;
-    spell->radius = 1024.0f;
+    SPELL_WORK(spell, SpellWorkMove)->radius = 1024.0f;
     spell->timer = 0x30C;
     spell->max_timer = 0x30C;
-    spell->target = func_00193020(spell, 2);
+    SPELL_AS(spell, SpellTargetSpell)->target_spell = func_00193020(spell, 2);
 }

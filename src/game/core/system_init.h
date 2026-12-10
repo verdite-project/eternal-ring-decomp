@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "particle.h"
+#include "actor.h"
 
 extern u32 stage_world_flags[];
 extern u32 stage_field_state_b[];
@@ -18,6 +19,5 @@ extern u32 item_icon_flags[];
 extern u32 ring_owned_counts[];
 extern u32 magic_level_table[];
 extern u32 memory_work_buf_primary[];
-extern u32 menu_spell_slots[];
 extern s32 D_0035B8E4;
 #endif

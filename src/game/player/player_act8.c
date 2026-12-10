@@ -3,8 +3,9 @@
 #include "player/player_act.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "actor.h"
 
-void player_spell_fade_color_b(SpellProjectile *spell) {
+void player_spell_fade_color_b(Spell *spell) {
     f32 color_vec[4];
     u32 timer;
 

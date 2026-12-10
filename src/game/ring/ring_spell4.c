@@ -2,9 +2,10 @@
 #include "common.h"
 #include "ring/ring_spell.h"
 #include "game/sound.h"
+#include "actor.h"
 
-void ring_spell_barrier_init(RingSpell *spell) {
-    RingSpell *preset;
+void ring_spell_barrier_init(Spell *spell) {
+    Spell *preset;
     RenderWorkState *render_work;
 
     effect_w29_b_set_spell_faction(spell, 0);

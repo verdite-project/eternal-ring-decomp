@@ -3,8 +3,9 @@
 #include "ui/ui_w32_f.h"
 #include "sdk/string.h"
 #include "game/math.h"
+#include "actor.h"
 
-void ui_w32_f_spell_b_init(UiW32FSpell *spell) {
+void ui_w32_f_spell_b_init(Spell *spell) {
     f32 work_vec[4];
 
     memset(work_vec, 0, sizeof(work_vec));
@@ -16,6 +17,6 @@ void ui_w32_f_spell_b_init(UiW32FSpell *spell) {
     spell->max_timer = 0x258;
     spell->sub_timer = 0;
     spell->state = 0;
-    spell->active_slot = 0;
+    SPELL_WORK(spell, SpellWorkSlot)->unk_24 = 0;
     spell->active_flag = 1;
 }

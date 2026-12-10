@@ -1,8 +1,9 @@
 /* Ring spell position advance and spark burst initializer (part 2: 0x001B3D80 - 0x001B3E7C). */
 #include "common.h"
 #include "ui/ui_panel_d.h"
+#include "actor.h"
 
-void ui_panel_d_advance_pos(UiPanelDSpell *spell) {
+void ui_panel_d_advance_pos(Spell *spell) {
     s32 pitch_idx;
     s32 yaw_idx;
     f32 speed;
@@ -11,8 +12,8 @@ void ui_panel_d_advance_pos(UiPanelDSpell *spell) {
 
     pitch_idx = (s32)((spell->rot[0] * 4096.0f) / TWO_PI) & 0xFFF;
     yaw_idx = (s32)((spell->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
-    speed = spell->speed;
-    drag = spell->drag;
+    speed = SPELL_WORK(spell, SpellWorkDrift)->speed;
+    drag = SPELL_WORK(spell, SpellWorkDrift)->drag;
     spell->pos[0] -= speed * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx];
     spell->pos[1] -= speed * sin_cos_table[pitch_idx];
     spell->pos[2] -= speed * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx + 0x400];
@@ -22,9 +23,9 @@ void ui_panel_d_advance_pos(UiPanelDSpell *spell) {
         next_speed = speed - drag;
     }
 
-    spell->speed = next_speed;
+    SPELL_WORK(spell, SpellWorkDrift)->speed = next_speed;
 }
 
-void ui_panel_d_init_spark_burst(UiPanelDSpell *spell) {
+void ui_panel_d_init_spark_burst(Spell *spell) {
     spell->timer = 0x5A;
 }

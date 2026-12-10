@@ -1,8 +1,9 @@
 /* Spell B lifecycle initialization and state dispatch helpers (0x0017E578 - 0x0017E60F). */
 #include "common.h"
 #include "effect/effect_w34_d.h"
+#include "actor.h"
 
-void effect_w34_d_spell_b_init(EffectW34DSpell *spell) {
+void effect_w34_d_spell_b_init(Spell *spell) {
     s32 timer;
 
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
@@ -14,7 +15,7 @@ void effect_w34_d_spell_b_init(EffectW34DSpell *spell) {
     spell->sub_timer = 0;
 }
 
-void effect_w34_d_spell_b_update(EffectW34DSpell *spell) {
+void effect_w34_d_spell_b_update(Spell *spell) {
     effect_w33_c_find_spell_target(spell);
     D_0034C0F0[spell->state](spell);
 }

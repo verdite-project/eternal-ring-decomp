@@ -1,8 +1,9 @@
 /* Ring cast front-position calculation helper (0x001A5360 - 0x001A53E4). */
 #include "common.h"
 #include "ring/ring_cast_c.h"
+#include "actor.h"
 
-void ring_cast_c_calc_front_pos(RingCastCSpell *spell, f32 *out_pos) {
+void ring_cast_c_calc_front_pos(Spell *spell, f32 *out_pos) {
     s32 angle_idx;
 
     angle_idx = (s32)(spell->rot[1] * 4096.0f / TWO_PI) & 0xFFF;

@@ -6,17 +6,12 @@
 #include "sdk/libvu0.h"
 #include "game/math.h"
 #include "particle.h"
-
-typedef struct {
-    u8 pad_00[0x50]; /* 0x00 */
-    f32 pos[4]; /* 0x50 */
-} __attribute__((aligned(8))) RingW37GSpell;
+#include "actor.h"
 
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 
-extern void effect_w46_e_scale_vectors_by_life(
-        RingW37GSpell *spell, f32 *scale, f32 *color, f32 floor_y);
+extern void effect_w46_e_scale_vectors_by_life(Spell *spell, f32 *scale, f32 *color, f32 floor_y);
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
-void ring_w37_g_spawn_floor_ripple(RingW37GSpell *spell);
+void ring_w37_g_spawn_floor_ripple(Spell *spell);
 #endif

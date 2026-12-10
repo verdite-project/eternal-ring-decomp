@@ -3,8 +3,9 @@
 #include "map/map_zone_a.h"
 #include "game/map.h"
 #include "game/sound.h"
+#include "actor.h"
 
-void map_zone_a_heal_init_a(MapZoneASpell *spell) {
+void map_zone_a_heal_init_a(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);
     if (menu_spell_find_matching_slot(spell) != NULL) {
         spell->active = 0;

@@ -5,24 +5,23 @@
 #include "actor.h"
 #include "game/item.h"
 
-void player_w49_h_spell_g_init(PlayerW49HSpell *spell) {
+void player_w49_h_spell_g_init(Spell *spell) {
     f32 dist;
     ActorCtrl *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
             (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
-            (spell->target_actor = target_actor,
-                    ring_cast_c_snap_target_to_ground(spell, dist) != 0)) {
+            (spell->target = target_actor, ring_cast_c_snap_target_to_ground(spell, dist) != 0)) {
         spell->timer = 0x40;
         spell->state = 4;
 
         return;
     }
 
-    spell->active_slot = NULL;
+    SPELL_WORK(spell, SpellWorkTimed)->active_slot = NULL;
     spell->state = 0;
-    spell->dir_mode = 0;
-    spell->radius = spell->pos[1];
+    SPELL_WORK(spell, SpellWorkTimed)->dir_mode = 0;
+    SPELL_WORK(spell, SpellWorkTimed)->radius = spell->pos[1];
     spell->timer = 0xB4;
     effect_w29_b_set_active_actor_marks(0x194);
 }

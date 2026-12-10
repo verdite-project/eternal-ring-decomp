@@ -11,14 +11,6 @@ typedef struct {
 } EntityOffsetPair;
 
 typedef struct {
-    u16 active; /* 0x00 */
-    u8 pad_02[6]; /* 0x02 */
-    ActorCtrl *owner; /* 0x08 */
-    u8 pad_0C[0x68]; /* 0x0C */
-    u8 *data_ptr; /* 0x74 */
-} EntityAiSummon;
-
-typedef struct {
     u8 pad_00[8]; /* 0x00 */
     ActorCtrl *owner; /* 0x08 */
 } EntityAiHitInfo;
@@ -55,5 +47,5 @@ extern u8 D_00330320[];
 extern f32 D_0035C070;
 extern f32 D_0035C074;
 
-s32 func_00154800(ActorCtrl *ctrl, EntityAiSummon *summon);
+s32 func_00154800(ActorCtrl *ctrl, Spell *summon);
 #endif

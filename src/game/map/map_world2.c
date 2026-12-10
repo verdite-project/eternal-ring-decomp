@@ -3,8 +3,9 @@
 #include "map/map_world.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "actor.h"
 
-void map_spell_sky_fade(MapSpellInstance *spell) {
+void map_spell_sky_fade(Spell *spell) {
     f32 color[4];
 
     menu_spell_get_palette_color(color, 2, 1.0f);

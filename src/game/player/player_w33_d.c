@@ -33,7 +33,7 @@ void player_w33_d_emit_ring_burst(f32 *pos) {
 
 void player_w33_d_noop(void) {}
 
-s32 player_w33_d_snap_target_to_floor(PlayerW33DSpell *spell) {
+s32 player_w33_d_snap_target_to_floor(Spell *spell) {
     ActorCtrl *target;
     f32 *spell_pos;
 
@@ -65,7 +65,7 @@ s32 player_w33_d_snap_pos_to_floor(f32 *pos) {
     return -1;
 }
 
-f32 player_w33_d_calc_cam_dist_atten(PlayerW33DSpell *spell, f32 max_dist) {
+f32 player_w33_d_calc_cam_dist_atten(Spell *spell, f32 max_dist) {
     f32 dist;
     f32 remaining;
     f32 clamped;

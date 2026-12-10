@@ -7,7 +7,7 @@
 #include "actor.h"
 #include "game/math.h"
 
-void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point) {
+void ring_act_steer_target(Spell *spell, RingActSteerPoint *point) {
     f32 target_pos[4];
     f32 *spell_pos;
     f32 half_dist;
@@ -44,11 +44,11 @@ void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point) {
     spell->rot[1] = rot_y;
 }
 
-s32 ring_act_check_target_timeout(RingActSpell *spell) {
+s32 ring_act_check_target_timeout(Spell *spell) {
     ActorCtrl *target_slot;
     ModelInstance *actor;
 
-    target_slot = spell->target_actor;
+    target_slot = spell->target;
     if (target_slot == NULL) {
         return 0;
     }

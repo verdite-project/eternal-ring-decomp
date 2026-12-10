@@ -6,6 +6,7 @@
 #include "game/entity.h"
 #include "game/script.h"
 #include "game/ui.h"
+#include "actor.h"
 
 void core_w32_d_reset_stage_and_spells(void) {
     s32 saved_timer;
@@ -24,10 +25,7 @@ void core_w32_d_reset_stage_and_spells(void) {
     if (player_render_work.aura_timer_a != 0) {
         saved_timer = player_render_work.aura_timer_a;
         effect_w29_b_spawn_spell(
-                ((CoreW32DSpellDef
-                                 *)(spell_def_table +
-                                    (((CoreW32DSpellEntry *)spell_entry_table)[0x55].spell_table_idx
-                                            << 6)))
+                SPELL_DEF(((CoreW32DSpellEntry *)spell_entry_table)[0x55].spell_table_idx)
                         ->spell_id,
                 game_camera.pos, game_camera.rot,
                 (s32)((CoreW32DSpellEntry *)spell_entry_table)[0x55].payload, 0x100);
@@ -37,10 +35,7 @@ void core_w32_d_reset_stage_and_spells(void) {
     if (player_render_work.aura_timer_b != 0) {
         saved_timer = player_render_work.aura_timer_b;
         effect_w29_b_spawn_spell(
-                ((CoreW32DSpellDef
-                                 *)(spell_def_table +
-                                    (((CoreW32DSpellEntry *)spell_entry_table)[0x2F].spell_table_idx
-                                            << 6)))
+                SPELL_DEF(((CoreW32DSpellEntry *)spell_entry_table)[0x2F].spell_table_idx)
                         ->spell_id,
                 game_camera.pos, game_camera.rot,
                 (s32)((CoreW32DSpellEntry *)spell_entry_table)[0x2F].payload, 0x100);
@@ -50,10 +45,7 @@ void core_w32_d_reset_stage_and_spells(void) {
     if (player_render_work.aura_timer_c != 0) {
         saved_timer = player_render_work.aura_timer_c;
         effect_w29_b_spawn_spell(
-                ((CoreW32DSpellDef
-                                 *)(spell_def_table +
-                                    (((CoreW32DSpellEntry *)spell_entry_table)[0x42].spell_table_idx
-                                            << 6)))
+                SPELL_DEF(((CoreW32DSpellEntry *)spell_entry_table)[0x42].spell_table_idx)
                         ->spell_id,
                 game_camera.pos, game_camera.rot,
                 (s32)((CoreW32DSpellEntry *)spell_entry_table)[0x42].payload, 0x100);
@@ -63,10 +55,7 @@ void core_w32_d_reset_stage_and_spells(void) {
     if (player_render_work.aura_timer_d != 0) {
         saved_timer = player_render_work.aura_timer_d;
         effect_w29_b_spawn_spell(
-                ((CoreW32DSpellDef
-                                 *)(spell_def_table +
-                                    (((CoreW32DSpellEntry *)spell_entry_table)[0x44].spell_table_idx
-                                            << 6)))
+                SPELL_DEF(((CoreW32DSpellEntry *)spell_entry_table)[0x44].spell_table_idx)
                         ->spell_id,
                 game_camera.pos, game_camera.rot,
                 (s32)((CoreW32DSpellEntry *)spell_entry_table)[0x44].payload, 0x100);

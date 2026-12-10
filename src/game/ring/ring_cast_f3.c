@@ -5,13 +5,13 @@
 #include "game/math.h"
 #include "actor.h"
 
-void ring_cast_f_place_target_b(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
+void ring_cast_f_place_target_b(Spell *spell, f32 *out_pos, f32 dist) {
     ActorCtrl *target_slot;
     ModelInstance *actor;
     f32 xz_dist;
     f32 zero;
 
-    target_slot = spell->target_actor;
+    target_slot = spell->target;
     if (target_slot == NULL) {
         out_pos[0] = (game_camera.pos[0] - 1024.0f) +
                      (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 2048.0f;

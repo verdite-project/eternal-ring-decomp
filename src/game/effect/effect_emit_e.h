@@ -6,37 +6,15 @@
 #include "core/game.h"
 #include "actor.h"
 
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    ActorCtrl *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    s32 max_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    s32 state; /* 0x18 */
-    s32 phase_timer; /* 0x1C */
-    ActorCtrl *target_actor; /* 0x20 */
-    u8 pad_24[0x2C]; /* 0x24 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-    s32 kind; /* 0x70 */
-    s32 damage; /* 0x74 */
-    s8 active_flag; /* 0x78 */
-    u8 pad_79[2]; /* 0x79 */
-    s8 se_slot; /* 0x7B */
-    u8 pad_7C[0x24]; /* 0x7C */
-} __attribute__((aligned(8))) EffectEmitESpell;
-
-typedef void (*EffectEmitEStateFunc)(EffectEmitESpell *spell);
+typedef void (*EffectEmitEStateFunc)(Spell *spell);
 
 extern EffectEmitEStateFunc D_0034C1A0[];
 
-extern void effect_w45_a_offset_pos_by_rot(EffectEmitESpell *spell, f32 radius);
-void effect_emit_e_orb_cleanup_a(EffectEmitESpell *spell);
-void effect_emit_e_orb_cleanup_b(EffectEmitESpell *spell);
-void effect_emit_e_blast_init(EffectEmitESpell *spell);
-void effect_emit_e_beam_init(EffectEmitESpell *spell);
-void effect_emit_e_target_orb_init(EffectEmitESpell *spell);
-void effect_emit_e_target_orb_update(EffectEmitESpell *spell);
+extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 radius);
+void effect_emit_e_orb_cleanup_a(Spell *spell);
+void effect_emit_e_orb_cleanup_b(Spell *spell);
+void effect_emit_e_blast_init(Spell *spell);
+void effect_emit_e_beam_init(Spell *spell);
+void effect_emit_e_target_orb_init(Spell *spell);
+void effect_emit_e_target_orb_update(Spell *spell);
 #endif

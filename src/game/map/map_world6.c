@@ -4,8 +4,9 @@
 #include "game/gfx.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "actor.h"
 
-void map_spell_drop_flash(MapSpellInstance *spell) {
+void map_spell_drop_flash(Spell *spell) {
     Vec4 color;
     f32 alpha;
 
@@ -17,7 +18,7 @@ void map_spell_drop_flash(MapSpellInstance *spell) {
     }
 }
 
-void map_spell_drop_fade(MapSpellInstance *spell) {
+void map_spell_drop_fade(Spell *spell) {
     sceVu0FVECTOR color;
 
     menu_spell_get_palette_color(color, 2, 1.0f);
@@ -30,18 +31,18 @@ void map_spell_drop_fade(MapSpellInstance *spell) {
     effect_w33_c_spawn_camera_flash(color, (f32)spell->timer / 48.0f);
 }
 
-void map_spell_drop_hide_target(MapSpellInstance *spell) {
-    tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);
+void map_spell_drop_hide_target(Spell *spell) {
+    tex_ops_a_select_anim_slot((s32)SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
 }
 
-void map_spell_drop_offset_target(MapSpellInstance *spell, f32 offset_y) {
-    MapSpellTarget *slot;
-    MapSpellActor *actor;
+void map_spell_drop_offset_target(Spell *spell, f32 offset_y) {
+    EffectSlot *slot;
+    ModelInstance *actor;
 
-    slot = spell->active_slot;
-    actor = slot->actor;
+    slot = SPELL_WORK(spell, SpellWorkMove)->active_slot;
+    actor = slot->model;
     slot->pos_y = spell->pos[1] - offset_y;
-    if (actor->flags & 1) {
+    if (actor->render_flags & 1) {
         func_001132B0((s32)actor);
     }
 }

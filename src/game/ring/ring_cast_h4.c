@@ -4,8 +4,9 @@
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "game/item.h"
+#include "actor.h"
 
-void ring_cast_h_spawn_rings_a(RingCastHSpell *spell) {
+void ring_cast_h_spawn_rings_a(Spell *spell) {
     f32 probe[4];
     f32 vel[4];
     Vec4 scale;

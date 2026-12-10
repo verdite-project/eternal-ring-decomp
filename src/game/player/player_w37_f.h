@@ -6,40 +6,12 @@
 #include "sdk/libvu0.h"
 #include "game/math.h"
 #include "particle.h"
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} PlayerW37FActor;
-
-typedef struct {
-    PlayerW37FActor *actor; /* 0x00 */
-    u8 pad_04[0x60]; /* 0x04 */
-    s16 cur_hp; /* 0x64 */
-} PlayerW37FTarget;
-
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    void *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    s32 max_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    s32 state; /* 0x18 */
-    u8 pad_1C[0x04]; /* 0x1C */
-    PlayerW37FTarget *target; /* 0x20 */
-    u8 pad_24[0x1C]; /* 0x24 */
-    f32 dir[4]; /* 0x40 */
-    f32 pos[4]; /* 0x50 */
-    f32 vel[4]; /* 0x60 */
-    u8 pad_70[0x30]; /* 0x70 */
-} __attribute__((aligned(8))) PlayerW37FSpell;
+#include "actor.h"
 
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355DE0;
 
-extern void player_w35_b_emit_scatter_spark(PlayerW37FSpell *spell);
-void player_w37_f_burst_update(PlayerW37FSpell *spell);
-s32 player_w37_f_calc_target_dir(PlayerW37FSpell *spell);
+extern void player_w35_b_emit_scatter_spark(Spell *spell);
+void player_w37_f_burst_update(Spell *spell);
+s32 player_w37_f_calc_target_dir(Spell *spell);
 #endif

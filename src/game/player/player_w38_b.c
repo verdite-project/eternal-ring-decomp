@@ -3,8 +3,9 @@
 #include "player/player_w38_b.h"
 #include "game/player.h"
 #include "game/sound.h"
+#include "actor.h"
 
-void player_w38_b_heal_init(PlayerW38BSpell *spell) {
+void player_w38_b_heal_init(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);
     if (menu_spell_find_matching_slot(spell) != NULL) {
         spell->active = 0;

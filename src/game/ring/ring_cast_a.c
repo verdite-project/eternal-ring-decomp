@@ -3,8 +3,9 @@
 #include "ring/ring_cast_a.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "actor.h"
 
-void ring_cast_a_spawn_random_bolt(RingCastASpell *spell, f32 radius) {
+void ring_cast_a_spawn_random_bolt(Spell *spell, f32 radius) {
     f32 dst_pos[4];
     s32 pitch_idx;
     s32 yaw_idx;

@@ -9,21 +9,6 @@
 #include "game/math.h"
 
 typedef struct {
-    u8 pad_00[0xE8];
-    u16 flags;
-} RingActActor;
-
-typedef struct {
-    u8 pad_00[0x04];
-    RingActActor *actor;
-} RingActTargetSlot;
-
-typedef struct {
-    u8 pad_00[0x18];
-    f32 speed;
-} RingActMeta;
-
-typedef struct {
     u32 pad_00;
     f32 pos_x;
     f32 pos_y;
@@ -31,34 +16,11 @@ typedef struct {
 } RingActSteerPoint;
 
 typedef struct {
-    u16 active;
-    u16 pad_02;
-    u32 timer;
-    void *owner;
-    u32 flags;
-    s32 max_timer;
-    s32 sub_timer;
-    s32 state;
-    s32 phase_timer;
-    ActorCtrl *target_actor;
-    RingActTargetSlot *active_slot;
-    u8 pad_28[0x08];
-    f32 vel[4];
-    u8 pad_40[0x10];
-    f32 pos[4];
-    f32 rot[4];
-    s32 kind;
-    RingActMeta *meta;
-    s8 active_flag;
-    u8 pad_79[0x27];
-} __attribute__((aligned(8))) RingActSpell;
-
-typedef struct {
     u8 pad_00[0x1A0];
     s32 aura_timer;
 } RingActRenderView;
 
-typedef void (*RingActStateFunc)(RingActSpell *spell);
+typedef void (*RingActStateFunc)(Spell *spell);
 
 extern f32 sin_cos_table[];
 extern s32 D_001FF530[];
@@ -66,21 +28,21 @@ extern s16 D_001FF8B8[];
 extern RingActStateFunc D_0034C2F0[];
 extern RingActStateFunc D_0034C300[];
 
-extern RingActSpell *menu_spell_find_matching_slot(RingActSpell *spell);
-void ring_act_aura_init(RingActSpell *spell);
-void ring_act_aura_hold(RingActSpell *spell);
-void ring_act_bind_update(RingActSpell *spell);
-void ring_act_bind_fade(RingActSpell *spell);
-void ring_act_hide_target(RingActSpell *spell);
-void ring_act_release_target(RingActSpell *spell);
-void ring_act_seal_init(RingActSpell *spell);
-void ring_act_seal_update(RingActSpell *spell);
-void ring_act_seal_hold(RingActSpell *spell);
-void ring_act_seal_fade(RingActSpell *spell);
-void ring_act_set_xy_velocity(RingActSpell *spell);
-void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point);
-s32 ring_act_check_target_timeout(RingActSpell *spell);
-void ring_act_spawn_random_arc(RingActSpell *spell, f32 radius);
-void func_001AB1C8(RingActSpell *spell, u32 timer);
-void func_0019D090(RingActSpell *spell, f32 *pos, f32 *dst_pos, f32 radius);
+extern Spell *menu_spell_find_matching_slot(Spell *spell);
+void ring_act_aura_init(Spell *spell);
+void ring_act_aura_hold(Spell *spell);
+void ring_act_bind_update(Spell *spell);
+void ring_act_bind_fade(Spell *spell);
+void ring_act_hide_target(Spell *spell);
+void ring_act_release_target(Spell *spell);
+void ring_act_seal_init(Spell *spell);
+void ring_act_seal_update(Spell *spell);
+void ring_act_seal_hold(Spell *spell);
+void ring_act_seal_fade(Spell *spell);
+void ring_act_set_xy_velocity(Spell *spell);
+void ring_act_steer_target(Spell *spell, RingActSteerPoint *point);
+s32 ring_act_check_target_timeout(Spell *spell);
+void ring_act_spawn_random_arc(Spell *spell, f32 radius);
+void func_001AB1C8(Spell *spell, u32 timer);
+void func_0019D090(Spell *spell, f32 *pos, f32 *dst_pos, f32 radius);
 #endif

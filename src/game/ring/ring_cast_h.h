@@ -7,36 +7,7 @@
 #include "core/game.h"
 #include "game/math.h"
 #include "particle.h"
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 position[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x64]; /* 0x0B0 */
-    f32 scale_base; /* 0x114 */
-    f32 scale_alt; /* 0x118 */
-} RingCastHActor;
-
-typedef struct {
-    RingCastHActor *actor; /* 0x00 */
-} RingCastHTargetSlot;
-
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    void *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    s32 max_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    s32 state; /* 0x18 */
-    s32 phase_timer; /* 0x1C */
-    RingCastHTargetSlot *target_actor; /* 0x20 */
-    void *active_slot; /* 0x24 */
-    u8 pad_28[0x28]; /* 0x28 */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-} __attribute__((aligned(8))) RingCastHSpell;
+#include "actor.h"
 
 extern f32 player_eye_height_offset[];
 extern const Vec4 effect_color_128_vec4;
@@ -47,9 +18,9 @@ extern const Vec4 D_00355E70;
 extern const Vec4 D_00355EB0;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
-s32 ring_cast_h_init_target_pos_a(RingCastHSpell *spell);
-void ring_cast_h_spawn_glow_a(RingCastHSpell *spell, f32 color_scale);
-s32 ring_cast_h_init_target_pos_b(RingCastHSpell *spell);
-void ring_cast_h_spawn_rings_a(RingCastHSpell *spell);
-void ring_cast_h_spawn_orb_a(RingCastHSpell *spell, f32 *color);
+s32 ring_cast_h_init_target_pos_a(Spell *spell);
+void ring_cast_h_spawn_glow_a(Spell *spell, f32 color_scale);
+s32 ring_cast_h_init_target_pos_b(Spell *spell);
+void ring_cast_h_spawn_rings_a(Spell *spell);
+void ring_cast_h_spawn_orb_a(Spell *spell, f32 *color);
 #endif

@@ -4,11 +4,12 @@
 #include "game/sound.h"
 #include "game/enemy.h"
 #include "game/gfx.h"
+#include "actor.h"
 
-void player_w48_h_beam_charge_update(PlayerW48HSpell *spell) {
+void player_w48_h_beam_charge_update(Spell *spell) {
     Vec4 scale;
     Vec4 color;
-    PlayerW48HEffectSlot *effect_slot;
+    EffectSlot *effect_slot;
 
     scale = D_00355F00;
     color = effect_color_128_vec4;
@@ -23,9 +24,9 @@ void player_w48_h_beam_charge_update(PlayerW48HSpell *spell) {
     ring_w50_g_update_orbit_pos(spell, spell->timer);
     effect_slot = func_00158AD8(0x8A, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
     /* match: prevent CSE of timer across the < 0x29 check */
-    if ((u32)((volatile PlayerW48HSpell *)spell)->timer < 0x29U) {
-        if ((effect_slot->actor->flags & 1) != 0) {
-            func_001132B0((s32)effect_slot->actor);
+    if ((u32)((volatile Spell *)spell)->timer < 0x29U) {
+        if ((effect_slot->model->render_flags & 1) != 0) {
+            func_001132B0((s32)effect_slot->model);
         }
     }
 

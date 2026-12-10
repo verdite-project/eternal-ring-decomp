@@ -3,8 +3,9 @@
 #include "ring/ring_spell.h"
 #include "game/ring.h"
 #include "game/sound.h"
+#include "actor.h"
 
-void ring_spell_cure_init(RingSpell *spell) {
+void ring_spell_cure_init(Spell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);
     if (menu_spell_find_matching_slot(spell) != NULL) {
         spell->active = 0;

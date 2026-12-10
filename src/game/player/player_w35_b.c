@@ -6,8 +6,9 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "actor.h"
 
-void player_w35_b_emit_scatter_spark(PlayerW35BSpell *spell) {
+void player_w35_b_emit_scatter_spark(Spell *spell) {
     f32 spawn_pos[4];
     f32 work_rot[4];
     Vec4 scale;

@@ -1,8 +1,9 @@
 /* Cross-burst spell initializer (0x0018D9C8 - 0x0018DA13). */
 #include "common.h"
 #include "effect/effect_w35_a.h"
+#include "actor.h"
 
-void effect_w35_a_spell_init(EffectW35ASpell *spell) {
+void effect_w35_a_spell_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
     effect_w46_e_bind_spell_target(spell);
     spell->timer = 0x82;

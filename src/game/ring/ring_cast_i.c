@@ -2,11 +2,12 @@
 #include "common.h"
 #include "ring/ring_cast_i.h"
 #include "game/math.h"
+#include "actor.h"
 
-s32 ring_cast_i_sync_target_pos(RingCastISpell *spell) {
-    RingCastITarget *target;
+s32 ring_cast_i_sync_target_pos(Spell *spell) {
+    ActorCtrl *target;
 
-    target = (RingCastITarget *)spell->target;
+    target = SPELL_AS(spell, SpellTargetAny)->target_any;
     if (target == NULL) {
         return -1;
     }

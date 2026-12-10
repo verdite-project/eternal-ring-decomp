@@ -4,8 +4,9 @@
 #include "game/item.h"
 #include "game/enemy.h"
 #include "game/sound.h"
+#include "actor.h"
 
-void ring_spell_beam_sustain(RingSpell *spell) {
+void ring_spell_beam_sustain(Spell *spell) {
     Vec4 unused_vec;
     Vec4 color;
 

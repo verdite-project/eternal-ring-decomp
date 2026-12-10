@@ -8,7 +8,7 @@
 #include "game/collision.h"
 #include "sdk/math.h"
 
-s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
+s32 effect_w29_b_copy_target_pos(Spell *spell) {
     ActorCtrl *target = spell->target;
 
     if (target == NULL) {
@@ -20,7 +20,7 @@ s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
     return 0;
 }
 
-s32 effect_w29_b_copy_target_xz(EffectW29BSpell *spell) {
+s32 effect_w29_b_copy_target_xz(Spell *spell) {
     ActorCtrl *target = spell->target;
 
     if (target == NULL) {
@@ -95,8 +95,7 @@ f32 effect_w29_b_get_actor_resist(ActorCtrl *actor_slot, s32 index) {
     return actor_slot->actor->data->stats[index];
 }
 
-s32 effect_w29_b_get_target_bounds(
-        EffectW29BSpell *spell, f32 *out_radius, f32 *out_half_height, f32 scale) {
+s32 effect_w29_b_get_target_bounds(Spell *spell, f32 *out_radius, f32 *out_half_height, f32 scale) {
     ActorCtrl *target = spell->target;
     ModelInstance *actor;
     f32 half_height;
@@ -117,7 +116,7 @@ s32 effect_w29_b_get_target_bounds(
     return 0;
 }
 
-f32 effect_w29_b_calc_launch_pitch(EffectW29BSpell *spell) {
+f32 effect_w29_b_calc_launch_pitch(Spell *spell) {
     f32 target_pos[4];
     f32 dist_xz;
     f32 delta_y;
@@ -130,7 +129,7 @@ f32 effect_w29_b_calc_launch_pitch(EffectW29BSpell *spell) {
     target_pos[1] -= D_001FF470[0] * 0.5f;
     dist_xz = Vec_DistanceXZ(target_pos, spell->pos);
     delta_y = target_pos[1] - spell->pos[1];
-    if (spell->move_speed == 0.0f) {
+    if (SPELL_WORK(spell, SpellWorkMove)->move_speed == 0.0f) {
         arc_angle = PI * 0.25f;
     } else {
         ratio = (dist_xz * 0.294f) / (spell->meta->speed * spell->meta->speed);
@@ -144,8 +143,8 @@ f32 effect_w29_b_calc_launch_pitch(EffectW29BSpell *spell) {
     return arc_angle + atan2f(-delta_y, dist_xz);
 }
 
-void effect_w29_b_set_spell_faction(EffectW29BSpell *spell, s32 faction) {
+void effect_w29_b_set_spell_faction(Spell *spell, s32 faction) {
     if (spell != NULL) {
-        spell->flags.raw = (spell->flags.raw & ~0x300) | ((faction & 0xFF) << 8);
+        spell->flags = (spell->flags & ~0x300) | ((faction & 0xFF) << 8);
     }
 }

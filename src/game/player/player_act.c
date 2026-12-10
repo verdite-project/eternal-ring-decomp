@@ -6,11 +6,11 @@
 #include "game/math.h"
 #include "actor.h"
 
-extern void player_w48_g_reflect_target_spell(SpellProjectile *spell);
-extern SpellProjectile *func_00193020(SpellProjectile *self, s32 team);
-extern void ring_cast_e_orbit_follow_a(SpellProjectile *spell, s32 param);
+extern void player_w48_g_reflect_target_spell(Spell *spell);
+extern Spell *func_00193020(Spell *self, s32 team);
+extern void ring_cast_e_orbit_follow_a(Spell *spell, s32 param);
 
-void player_spell_track_update(SpellProjectile *spell) {
+void player_spell_track_update(Spell *spell) {
     u32 team;
     s32 step_result;
     s32 next_team;
@@ -27,7 +27,7 @@ void player_spell_track_update(SpellProjectile *spell) {
     switch (team) {
     case 1:
         next_team = 2;
-        spell->target.proj = func_00193020(spell, next_team);
+        SPELL_AS(spell, SpellTargetSpell)->target_spell = func_00193020(spell, next_team);
         break;
     case 2:
         owner = spell->owner;
@@ -37,7 +37,7 @@ void player_spell_track_update(SpellProjectile *spell) {
             spell->active = 0;
         } else {
             next_team = 1;
-            spell->target.proj = func_00193020(spell, next_team);
+            SPELL_AS(spell, SpellTargetSpell)->target_spell = func_00193020(spell, next_team);
         }
 
         break;

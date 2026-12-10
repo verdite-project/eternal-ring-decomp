@@ -4,6 +4,7 @@
 #include "game/gfx.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "actor.h"
 
 void ring_cast_k_snare_flash(RingCastKSpell *spell) {
     f32 color[4];
@@ -32,14 +33,14 @@ void ring_cast_k_snare_fade(RingCastKSpell *spell) {
 }
 
 void ring_cast_k_hide_target(RingCastKSpell *spell) {
-    tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);
+    tex_ops_a_select_anim_slot((s32)spell->active_slot->model, 0);
 }
 
 void ring_cast_k_release_target(RingCastKSpell *spell) {
-    RingCastKActor *actor;
+    ModelInstance *actor;
 
-    actor = spell->active_slot->actor;
-    if (actor->flags & 1) {
+    actor = spell->active_slot->model;
+    if (actor->render_flags & 1) {
         func_001132B0((s32)actor);
     }
 }

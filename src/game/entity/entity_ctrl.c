@@ -14,8 +14,7 @@ extern void *entity_w30_e_spawn_spell_dir(
 // match: caller omits trailing s32 arg to match callsite register allocation
 extern void entity_w31_a_get_bone_pos_and_angles(f32 *out_pos, f32 *out_rot, ModelInstance *actor);
 // match: caller passes s32 args while definition takes s16/u32
-extern EntityEffectNode *effect_w29_b_spawn_spell(
-        s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
+extern Spell *effect_w29_b_spawn_spell(s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
 
 void *entity_ctrl_spawn_effect_at_actor(ActorCtrl *ctrl, u16 effect_id, s32 flag) {
     f32 pos[4];
@@ -64,12 +63,11 @@ void *entity_ctrl_spawn_local_effect(
     return func_0012C360(ctrl, effect_id, flag, world_pos, rot);
 }
 
-EntityEffectNode *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot) {
+Spell *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot) {
     return effect_w29_b_spawn_spell(effect_id, pos, rot, 0, 0);
 }
 
-EntityEffectNode *entity_actor_spawn_local_effect(
-        ModelInstance *actor, s8 effect_id, f32 *local_pos) {
+Spell *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, f32 *local_pos) {
     f32 world_pos[4];
 
     func_00113C30(actor, local_pos, world_pos);
@@ -78,10 +76,10 @@ EntityEffectNode *entity_actor_spawn_local_effect(
 }
 
 void entity_spawn_effect_type_7e(f32 *pos, s32 param_a) {
-    EntityEffectNode *node;
+    Spell *node;
 
     node = effect_w29_b_spawn_spell(0x7E, pos, pos, 0, 0);
     if (node != NULL) {
-        node->param_a = param_a;
+        node->max_timer = param_a;
     }
 }

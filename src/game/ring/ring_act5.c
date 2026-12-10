@@ -4,15 +4,16 @@
 #include "sdk/math.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "actor.h"
 
 /* retail calls it without arguments and without a prototype */
 extern f32 effect_w29_b_calc_launch_pitch();
 
-void ring_act_seal_hold(RingActSpell *spell) {
+void ring_act_seal_hold(Spell *spell) {
     func_001AB1C8(spell, spell->timer);
 }
 
-void ring_act_seal_fade(RingActSpell *spell) {
+void ring_act_seal_fade(Spell *spell) {
     sceVu0FVECTOR color;
     u32 timer;
 
@@ -27,10 +28,10 @@ void ring_act_seal_fade(RingActSpell *spell) {
     effect_w33_c_spawn_camera_flash(color, (f32)timer / 48.0f);
 }
 
-void ring_act_set_xy_velocity(RingActSpell *spell) {
+void ring_act_set_xy_velocity(Spell *spell) {
     f32 angle;
 
     angle = effect_w29_b_calc_launch_pitch();
-    spell->vel[1] = -spell->meta->speed * sinf(angle);
-    spell->vel[0] = spell->meta->speed * cosf(angle);
+    SPELL_WORK(spell, SpellWorkVel)->vel[1] = -spell->meta->speed * sinf(angle);
+    SPELL_WORK(spell, SpellWorkVel)->vel[0] = spell->meta->speed * cosf(angle);
 }

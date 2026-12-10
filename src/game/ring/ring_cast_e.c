@@ -5,7 +5,7 @@
 #include "actor.h"
 #include "game/math.h"
 
-void ring_cast_e_snap_ground_pos(RingCastESpell *spell, f32 *pos) {
+void ring_cast_e_snap_ground_pos(Spell *spell, f32 *pos) {
     f32 hit_y;
 
     if (effect_w29_b_check_floor(pos, (s32 *)&hit_y) != 0) {
@@ -19,7 +19,7 @@ void ring_cast_e_snap_ground_pos(RingCastESpell *spell, f32 *pos) {
     spell->pos[1] -= 1536.0f;
 }
 
-s32 ring_cast_e_check_ground_hit(RingCastESpell *spell) {
+s32 ring_cast_e_check_ground_hit(Spell *spell) {
     f32 check_pos[4];
     f32 hit_y;
 
@@ -36,12 +36,12 @@ s32 ring_cast_e_check_ground_hit(RingCastESpell *spell) {
     return 1;
 }
 
-f32 ring_cast_e_get_target_scale(RingCastESpell *spell) {
+f32 ring_cast_e_get_target_scale(Spell *spell) {
     RingCastETarget *target_slot;
     ModelInstance *actor;
     f32 size;
 
-    target_slot = spell->target;
+    target_slot = SPELL_AS(spell, SpellTargetAny)->target_any;
     if (target_slot == NULL) {
         return 1.0f;
     }

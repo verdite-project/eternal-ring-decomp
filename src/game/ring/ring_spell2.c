@@ -4,8 +4,9 @@
 #include "game/gfx.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "actor.h"
 
-void ring_spell_snare_fade(RingSpell *spell) {
+void ring_spell_snare_fade(Spell *spell) {
     f32 color[4];
     u32 timer;
 
@@ -20,15 +21,15 @@ void ring_spell_snare_fade(RingSpell *spell) {
     effect_w33_c_spawn_camera_flash(color, (f32)timer / 48.0f);
 }
 
-void ring_spell_snare_hide_actor(RingSpell *spell) {
-    tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);
+void ring_spell_snare_hide_actor(Spell *spell) {
+    tex_ops_a_select_anim_slot((s32)SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
 }
 
-void ring_spell_snare_show_actor(RingSpell *spell) {
-    RingSpellActor *actor;
+void ring_spell_snare_show_actor(Spell *spell) {
+    ModelInstance *actor;
 
-    actor = spell->active_slot->actor;
-    if (actor->flags & 1) {
+    actor = SPELL_WORK(spell, SpellWorkMove)->active_slot->model;
+    if (actor->render_flags & 1) {
         func_001132B0((s32)actor);
     }
 }

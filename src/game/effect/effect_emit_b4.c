@@ -1,8 +1,9 @@
 /* Ground-aligned emitter effect initializer (0x0018FC10 - 0x0018FC73). */
 #include "common.h"
 #include "effect/effect_emit_b.h"
+#include "actor.h"
 
-void effect_emit_b_ground_init(EffectEmitBSpell *spell) {
+void effect_emit_b_ground_init(Spell *spell) {
     f32 ground_y;
 
     effect_w45_a_offset_pos_by_rot(spell, 0.0f);

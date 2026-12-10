@@ -4,13 +4,13 @@
 #include "game/core.h"
 
 void stage_clear_effect_slots(void) {
-    u8 *slot;
-    u8 *end;
+    Spell *slot;
+    Spell *end;
 
     slot = menu_spell_slots;
-    end = (u8 *)((s32)slot + 0x14000);
+    end = slot + 0x200;
     do {
         Memory_ZeroWords(slot, 0x28);
-        slot += 0xA0;
+        slot++;
     } while ((s32)slot < (s32)end);
 }

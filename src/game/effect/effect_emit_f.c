@@ -5,13 +5,14 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "actor.h"
 
-void effect_emit_f_orb_a_update(EffectEmitFSpell *spell) {
+void effect_emit_f_orb_a_update(Spell *spell) {
     effect_w33_c_find_spell_target();
     D_0034C100[spell->state](spell);
 }
 
-void effect_emit_f_orb_a_fly(EffectEmitFSpell *spell) {
+void effect_emit_f_orb_a_fly(Spell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
     Vec4 scale;
@@ -44,7 +45,7 @@ void effect_emit_f_orb_a_fly(EffectEmitFSpell *spell) {
     }
 }
 
-void effect_emit_f_orb_a_burst(EffectEmitFSpell *spell) {
+void effect_emit_f_orb_a_burst(Spell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
     Vec4 scale;

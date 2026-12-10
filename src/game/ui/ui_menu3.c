@@ -5,9 +5,10 @@
 #include "game/gfx.h"
 #include "game/math.h"
 #include "sdk/math.h"
+#include "actor.h"
 
-u64 ui_menu_effect_check_target_flag80(UiMenuSpell *spell) {
-    UiMenuTargetSlot *target;
+u64 ui_menu_effect_check_target_flag80(Spell *spell) {
+    ActorCtrl *target;
     u64 flag_val;
 
     target = spell->target;
@@ -15,7 +16,7 @@ u64 ui_menu_effect_check_target_flag80(UiMenuSpell *spell) {
         return 1;
     }
 
-    flag_val = target->actor->info->flags.low_byte;
+    flag_val = ACTOR_DATA_FLAGS_LO(target->actor->data);
 
     return flag_val >> 7;
 }
@@ -44,7 +45,7 @@ s32 ui_menu_effect_probe_max_c(void *probe_pos, f32 *out_max) {
     return 0;
 }
 
-void ui_menu_effect_aim_player_bones(UiMenuSpell *spell) {
+void ui_menu_effect_aim_player_bones(Spell *spell) {
     f32 left_hand[4];
     f32 right_hand[4];
     f32 aim_target[4];

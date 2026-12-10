@@ -6,45 +6,24 @@
 #include "sdk/libvu0.h"
 #include "game/math.h"
 #include "particle.h"
-
-typedef struct {
-    u16 active; /* 0x00 */
-} EffectW31HParticle;
+#include "actor.h"
 
 typedef union {
     s32 life;
-    EffectW31HParticle *particle;
+    EffectSlot *particle;
 } EffectW31HSpellState;
-
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 spell_id; /* 0x02 */
-    s32 timer; /* 0x04 */
-    void *owner; /* 0x08 */
-    u32 flags; /* 0x0C */
-    s32 max_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    EffectW31HSpellState state; /* 0x18 */
-    u8 pad_1C[0x34]; /* 0x1C */
-    f32 pos[4]; /* 0x50 */
-    f32 rot[4]; /* 0x60 */
-    s32 kind; /* 0x70 */
-    void *meta; /* 0x74 */
-    s8 active_flag; /* 0x78 */
-    u8 pad_79[0x27]; /* 0x79 */
-} __attribute__((aligned(8))) EffectW31HSpell;
 
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 D_00355BF0;
 
 extern void item_w44_c_copy_block64(void *src, void *dst);
-extern void effect_w45_a_offset_pos_by_rot(EffectW31HSpell *spell, f32 radius);
-extern void effect_w46_e_bind_spell_target(EffectW31HSpell *spell);
+extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 radius);
+extern void effect_w46_e_bind_spell_target(Spell *spell);
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
-void effect_w31_h_spark_emitter_init(EffectW31HSpell *spell);
-void effect_w31_h_beam_emitter_init(EffectW31HSpell *spell);
-void effect_w31_h_beam_emitter_update(EffectW31HSpell *spell);
-void effect_w31_h_clear_active_flag(EffectW31HSpell *spell);
-void effect_w31_h_noop(EffectW31HSpell *spell);
-void effect_w31_h_floor_spell_init(EffectW31HSpell *spell);
+void effect_w31_h_spark_emitter_init(Spell *spell);
+void effect_w31_h_beam_emitter_init(Spell *spell);
+void effect_w31_h_beam_emitter_update(Spell *spell);
+void effect_w31_h_clear_active_flag(Spell *spell);
+void effect_w31_h_noop(Spell *spell);
+void effect_w31_h_floor_spell_init(Spell *spell);
 #endif

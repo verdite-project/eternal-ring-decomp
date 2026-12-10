@@ -3,6 +3,7 @@
 #include "ui/ui_menu.h"
 #include "game/ui.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 f32 ui_menu_effect_sin_acos_a(f32 value) {
     f32 angle;
@@ -28,15 +29,15 @@ s32 ui_menu_effect_probe_max_a(void *probe_pos, f32 *out_max) {
     return 0;
 }
 
-s32 ui_menu_effect_check_target_flag40(UiMenuSpell *spell) {
-    UiMenuTargetSlot *target;
+s32 ui_menu_effect_check_target_flag40(Spell *spell) {
+    ActorCtrl *target;
 
     target = spell->target;
     if (target == NULL) {
         return 1;
     }
 
-    if (target->actor->info->flags.bits & 0x40) {
+    if (target->actor->data->unk_1E4 & 0x40) {
         return 1;
     }
 
@@ -67,15 +68,15 @@ s32 ui_menu_effect_probe_max_b(void *probe_pos, f32 *out_max) {
     return 0;
 }
 
-s32 ui_menu_effect_check_target_flag20(UiMenuSpell *spell) {
-    UiMenuTargetSlot *target;
+s32 ui_menu_effect_check_target_flag20(Spell *spell) {
+    ActorCtrl *target;
 
     target = spell->target;
     if (target == NULL) {
         return 1;
     }
 
-    if (target->actor->info->flags.bits & 0x20) {
+    if (target->actor->data->unk_1E4 & 0x20) {
         return 1;
     }
 
@@ -114,16 +115,16 @@ s32 ui_menu_effect_probe_bounds(void *probe_pos, UiMenuProbeBounds *bounds) {
     return -1;
 }
 
-s32 ui_menu_effect_has_active_sibling(UiMenuSpell *spell) {
-    UiMenuTargetSlot *target;
-    UiMenuSpell *entry;
+s32 ui_menu_effect_has_active_sibling(Spell *spell) {
+    ActorCtrl *target;
+    Spell *entry;
     s32 i;
 
     target = spell->target;
     entry = menu_spell_slots;
     for (i = 0; i < 0x200; i++, entry++) {
-        if (entry->active != 0 && spell != entry && entry->kind_id == spell->kind_id &&
-                entry->target == target && entry->effect.stage >= 2) {
+        if (entry->active != 0 && spell != entry && entry->spell_id == spell->spell_id &&
+                entry->target == target && entry->state >= 2) {
             return 1;
         }
     }

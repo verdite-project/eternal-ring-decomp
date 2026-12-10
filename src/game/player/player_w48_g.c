@@ -2,12 +2,13 @@
 #include "common.h"
 #include "player/player_w48_g.h"
 #include "game/sound.h"
+#include "actor.h"
 
-void player_w48_g_reflect_target_spell(PlayerW48GSpell *spell) {
-    PlayerW48GSpell *target;
+void player_w48_g_reflect_target_spell(Spell *spell) {
+    Spell *target;
     f32 rot_y;
 
-    target = spell->target;
+    target = SPELL_AS(spell, SpellTargetSpell)->target_spell;
     rot_y = target->rot[1] + PI;
     target->rot[1] = rot_y;
     target->rot[0] = -target->rot[0];

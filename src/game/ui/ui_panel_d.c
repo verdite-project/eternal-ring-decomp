@@ -2,15 +2,16 @@
 #include "common.h"
 #include "ui/ui_panel_d.h"
 #include "sdk/stdlib.h"
+#include "actor.h"
 
-void ui_panel_d_init_meteor(UiPanelDSpell *spell) {
+void ui_panel_d_init_meteor(Spell *spell) {
     f32 angle;
 
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
     spell->timer = 0x78;
-    spell->speed = 30.0f;
-    spell->drag = 0.002f;
-    spell->scale = 2.0f;
+    SPELL_WORK(spell, SpellWorkDrift)->speed = 30.0f;
+    SPELL_WORK(spell, SpellWorkDrift)->drag = 0.002f;
+    SPELL_WORK(spell, SpellWorkDrift)->scale = 2.0f;
     angle = spell->rot[0] -
             (0.1308997f - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.2617994f));
     spell->rot[0] = angle;

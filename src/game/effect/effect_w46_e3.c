@@ -2,9 +2,10 @@
 #include "common.h"
 #include "effect/effect_w46_e.h"
 #include "game/item.h"
+#include "actor.h"
 
-void effect_w46_e_bind_spell_target(EffectW46ESpell *spell) {
-    switch ((s32)((spell->flags.raw & 0x300) >> 8)) {
+void effect_w46_e_bind_spell_target(Spell *spell) {
+    switch ((s32)((spell->flags & 0x300) >> 8)) {
     case 0:
         break;
     case 1:

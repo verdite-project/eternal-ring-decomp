@@ -7,6 +7,7 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
+#include "actor.h"
 
 void ring_cast_c_spawn_random_spark(f32 *pos) {
     s32 kind_idx = rand() % 2;
@@ -43,7 +44,7 @@ void ring_cast_c_spawn_random_spark(f32 *pos) {
     func_00158AD8(kinds[kind_idx], 0x14, emit_pos, vel.vec, scale.vec, color.vec);
 }
 
-void ring_cast_c_spawn_charge_orb(RingCastCSpell *spell, f32 scale) {
+void ring_cast_c_spawn_charge_orb(Spell *spell, f32 scale) {
     f32 pos[4];
     f32 vel[4];
     Vec4 scale_vec;

@@ -1,8 +1,9 @@
 /* Spell initialization helper (0x001882B8 - 0x00188303). */
 #include "common.h"
 #include "effect/effect_w38_i.h"
+#include "actor.h"
 
-void effect_w38_i_spell_init(EffectW38ISpell *spell) {
+void effect_w38_i_spell_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
     effect_w46_e_bind_spell_target(spell);
     spell->timer = 0xA;

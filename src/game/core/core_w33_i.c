@@ -3,6 +3,7 @@
 #include "core/core_w33_i.h"
 #include "game/core.h"
 #include "game/gfx.h"
+#include "actor.h"
 
 void core_w33_i_noop(void) {}
 
@@ -20,9 +21,9 @@ s32 core_w33_i_check_bone_player_hit(s32 actor, s32 bone_id, s32 mode, f32 radiu
     return CORE_W33_I_COLLISION->hit;
 }
 
-s32 core_w33_i_check_spell_actor_hit(CoreW33IActorSlot *slot, CoreW33ISpell *spell, s32 mode) {
+s32 core_w33_i_check_spell_actor_hit(CoreW33IActorSlot *slot, Spell *spell, s32 mode) {
     CoreW33IActor *actor;
-    CoreW33ISpellMeta *meta;
+    SpellParams *meta;
     f32 reach;
 
     actor = slot->actor;

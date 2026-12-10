@@ -3,17 +3,9 @@
 #define ER_PLAYER_PLAYER_W38_B_H
 
 #include "common.h"
+#include "actor.h"
 
-typedef struct {
-    u16 active; /* 0x00 */
-    u16 pad_02; /* 0x02 */
-    u32 timer; /* 0x04 */
-    u8 pad_08[0x70]; /* 0x08 */
-    s8 active_flag; /* 0x78 */
-    u8 pad_79[0x07]; /* 0x79 */
-} PlayerW38BSpell;
-
-extern void effect_w29_b_set_spell_faction(PlayerW38BSpell *spell, s32 faction);
-extern PlayerW38BSpell *menu_spell_find_matching_slot(PlayerW38BSpell *spell);
-void player_w38_b_heal_init(PlayerW38BSpell *spell);
+extern void effect_w29_b_set_spell_faction(Spell *spell, s32 faction);
+extern Spell *menu_spell_find_matching_slot(Spell *spell);
+void player_w38_b_heal_init(Spell *spell);
 #endif

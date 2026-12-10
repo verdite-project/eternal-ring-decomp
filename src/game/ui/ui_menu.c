@@ -2,10 +2,11 @@
 #include "common.h"
 #include "ui/ui_menu.h"
 #include "game/ui.h"
+#include "actor.h"
 
 void ui_menu_effect_noop_a(void) {}
 
-void ui_menu_effect_clear_active_flag(UiMenuSpell *spell) {
+void ui_menu_effect_clear_active_flag(Spell *spell) {
     spell->active_flag = 0;
 }
 

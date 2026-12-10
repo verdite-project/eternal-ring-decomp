@@ -2,9 +2,10 @@
 #include "common.h"
 #include "player/player_w31_e.h"
 #include "game/sound.h"
+#include "actor.h"
 
-void player_w31_e_screen_flash_init(PlayerW31ESpell *spell) {
-    PlayerW31ESpell *preset;
+void player_w31_e_screen_flash_init(Spell *spell) {
+    Spell *preset;
 
     effect_w29_b_set_spell_faction(spell, 0);
     sound_ops_a_play_se_simple(0x214, 0x440050);

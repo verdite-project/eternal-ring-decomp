@@ -15,35 +15,6 @@ typedef union {
 } MenuSplitWord;
 
 typedef struct {
-    u8 pad_00[0x18];
-    f32 speed;
-    u8 pad_1C[0x06];
-} MenuSpellMeta;
-
-typedef struct {
-    u16 active;
-    u16 spell_id;
-    u32 timer;
-    void *owner;
-    MenuSplitWord flags;
-    u32 max_timer;
-    s32 sub_timer;
-    u8 pad_18[0x08];
-    ActorCtrl *target;
-    u8 pad_24[0x0C];
-    f32 move_speed;
-    f32 vel_y;
-    f32 gravity;
-    u8 pad_3C[0x14];
-    f32 pos[4];
-    f32 rot[4];
-    s32 kind;
-    MenuSpellMeta *meta;
-    u8 pad_78[0x08];
-    u32 extra[8];
-} MenuSpellSlot;
-
-typedef struct {
     s16 damage;
     u16 event_flags;
     u8 pad_04[0x2C];
@@ -57,16 +28,15 @@ typedef struct {
 } MenuColorEntry;
 
 extern GameWork game_work_state;
-extern MenuSpellSlot menu_spell_slots[0x200];
 
-s32 menu_spell_move_3d(MenuSpellSlot *spell);
-s32 menu_spell_move_ground(MenuSpellSlot *spell);
-s32 menu_spell_move_gravity(MenuSpellSlot *spell);
-s32 menu_spell_apply_actor_damage(MenuSpellSlot *spell, ActorCtrl *actor_slot, f32 power_scale);
-s32 menu_spell_apply_player_damage(MenuSpellSlot *spell, s32 kind, f32 power_scale);
-void menu_spell_clear_extra(MenuSpellSlot *spell);
-MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell);
-void menu_spell_bind_owner(MenuSpellSlot *spell);
+s32 menu_spell_move_3d(Spell *spell);
+s32 menu_spell_move_ground(Spell *spell);
+s32 menu_spell_move_gravity(Spell *spell);
+s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power_scale);
+s32 menu_spell_apply_player_damage(Spell *spell, s32 kind, f32 power_scale);
+void menu_spell_clear_extra(Spell *spell);
+Spell *menu_spell_find_matching_slot(Spell *spell);
+void menu_spell_bind_owner(Spell *spell);
 
 extern f32 sin_cos_table[];
 extern u8 spell_damage_attacker_buf[];
@@ -74,5 +44,5 @@ extern u8 D_00202A50[];
 extern MenuDamageResult craft_preview_result;
 extern MenuColorEntry D_0034BFB0[];
 
-s32 func_0017C3D8(MenuSpellSlot *spell);
+s32 func_0017C3D8(Spell *spell);
 #endif

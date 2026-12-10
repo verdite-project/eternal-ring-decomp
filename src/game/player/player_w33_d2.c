@@ -7,7 +7,7 @@
 #include "game/item.h"
 #include "game/math.h"
 
-f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell) {
+f32 player_w33_d_get_target_hp_ratio(Spell *spell) {
     ActorCtrl *target;
     s16 max_hp;
 
@@ -24,7 +24,7 @@ f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell) {
     return (f32)target->health / (f32)max_hp;
 }
 
-void player_w33_d_emit_target_aura(PlayerW33DSpell *spell, f32 scale_factor) {
+void player_w33_d_emit_target_aura(Spell *spell, f32 scale_factor) {
     f32 work_pos[4];
     f32 work_rot[4];
     f32 scale[4];
@@ -46,10 +46,10 @@ void player_w33_d_emit_target_aura(PlayerW33DSpell *spell, f32 scale_factor) {
     scale[0] = scale[1] = scale[2] = aura_scale;
     menu_spell_get_palette_color(color, 3, 1.0f);
     Vector_Scale(color, color, scale_factor);
-    func_00158AD8(0x59, 9, spell->pos, spell->vel, scale, color);
+    func_00158AD8(0x59, 9, spell->pos, spell->rot, scale, color);
 }
 
-f32 player_w33_d_get_target_scale(PlayerW33DSpell *spell) {
+f32 player_w33_d_get_target_scale(Spell *spell) {
     ActorCtrl *target;
     ModelInstance *actor;
     f32 radius;
@@ -68,7 +68,7 @@ f32 player_w33_d_get_target_scale(PlayerW33DSpell *spell) {
     return (radius / 6.25f) * 1.5f;
 }
 
-s32 player_w33_d_snap_to_target_center(PlayerW33DSpell *spell) {
+s32 player_w33_d_snap_to_target_center(Spell *spell) {
     ActorCtrl *target;
 
     target = spell->target;

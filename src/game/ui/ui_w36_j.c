@@ -4,15 +4,15 @@
 #include "actor.h"
 #include "game/math.h"
 
-s32 ui_w36_j_spell_spawn_impact(UiW36JSpell *spell) {
-    UiW36JSpell *spawned;
+s32 ui_w36_j_spell_spawn_impact(Spell *spell) {
+    Spell *spawned;
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
     if (func_0017C738(spell, 2, 1.0f) != 0) {
         spawned = effect_w29_b_spawn_spell(0x10, spell->pos, spell->rot, spell->kind, spell->flags);
         spell->timer = 1;
-        spawned->damage = spell->damage;
+        SPELL_DAMAGE(spawned) = SPELL_DAMAGE(spell);
 
         return 1;
     }
@@ -20,13 +20,13 @@ s32 ui_w36_j_spell_spawn_impact(UiW36JSpell *spell) {
     return 0;
 }
 
-s32 ui_w36_j_spell_align_to_target(UiW36JSpell *spell) {
+s32 ui_w36_j_spell_align_to_target(Spell *spell) {
     ActorCtrl *target;
     ModelInstance *actor;
     s32 pitch_idx;
     s32 yaw_idx;
 
-    target = spell->target;
+    target = spell->owner;
     if (target == NULL) {
         return 1;
     }

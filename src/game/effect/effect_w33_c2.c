@@ -3,24 +3,24 @@
 #include "effect/effect_w33_c.h"
 #include "actor.h"
 
-s32 effect_w33_c_is_actor_hit(EffectW33CSpell *spell, ActorCtrl *actor_slot) {
+s32 effect_w33_c_is_actor_hit(Spell *spell, ActorCtrl *actor_slot) {
     u8 bit_idx = actor_slot->bit_index;
 
-    return (spell->hit_bits[bit_idx >> 3] >> (bit_idx & 7)) & 1;
+    return (SPELL_EXTRA(spell, SpellExtraHits)->hit_bits[bit_idx >> 3] >> (bit_idx & 7)) & 1;
 }
 
-void effect_w33_c_mark_actor_hit(EffectW33CSpell *spell, ActorCtrl *actor_slot) {
+void effect_w33_c_mark_actor_hit(Spell *spell, ActorCtrl *actor_slot) {
     u8 bit_idx = actor_slot->bit_index;
 
-    spell->hit_bits[bit_idx >> 3] |= 1 << (bit_idx & 7);
+    SPELL_EXTRA(spell, SpellExtraHits)->hit_bits[bit_idx >> 3] |= 1 << (bit_idx & 7);
 }
 
-u64 effect_w33_c_is_player_hit(EffectW33CSpell *spell) {
-    u64 flag_val = spell->hit_bits[7];
+u64 effect_w33_c_is_player_hit(Spell *spell) {
+    u64 flag_val = SPELL_EXTRA(spell, SpellExtraHits)->hit_bits[7];
 
     return flag_val >> 7;
 }
 
-void effect_w33_c_mark_player_hit(EffectW33CSpell *spell) {
-    spell->hit_bits[7] |= 0x80;
+void effect_w33_c_mark_player_hit(Spell *spell) {
+    SPELL_EXTRA(spell, SpellExtraHits)->hit_bits[7] |= 0x80;
 }

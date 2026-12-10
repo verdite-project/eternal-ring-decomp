@@ -1,8 +1,9 @@
 /* Beam spell initialization (0x00185D60 - 0x00185DAF). */
 #include "common.h"
 #include "effect/effect_w35_c.h"
+#include "actor.h"
 
-void effect_w35_c_beam_init(EffectW35CSpell *spell) {
+void effect_w35_c_beam_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
     effect_w46_e_bind_spell_target(spell);
     spell->timer = 0x190;

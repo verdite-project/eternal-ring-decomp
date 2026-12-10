@@ -3,8 +3,9 @@
 #include "map/map_world.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "actor.h"
 
-void map_spell_vortex_fade(MapSpellInstance *spell) {
+void map_spell_vortex_fade(Spell *spell) {
     sceVu0FVECTOR color;
 
     menu_spell_get_palette_color(color, 3, 1.0f);

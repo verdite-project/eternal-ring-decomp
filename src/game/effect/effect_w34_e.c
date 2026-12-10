@@ -4,8 +4,9 @@
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "game/item.h"
+#include "actor.h"
 
-void effect_w34_e_ring_burst_emit(EffectW34ESpell *spell) {
+void effect_w34_e_ring_burst_emit(Spell *spell) {
     f32 work_pos[4];
     f32 work_rot[4];
     Vec4 scale;
@@ -41,7 +42,7 @@ void effect_w34_e_ring_burst_emit(EffectW34ESpell *spell) {
     func_00158AD8(0x17, 0x10, spell->pos, work_rot, scale.vec, color.vec);
 }
 
-void effect_w34_e_spell_end(EffectW34ESpell *spell) {
+void effect_w34_e_spell_end(Spell *spell) {
     spell->active_flag = 0;
     spell->timer = 1;
 }

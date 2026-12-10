@@ -5,6 +5,7 @@
 #include "sdk/string.h"
 #include "game/ui.h"
 #include "game/enemy.h"
+#include "actor.h"
 
 void ui_w35_e_noop_a(void) {}
 
@@ -34,12 +35,12 @@ void ui_w35_e_noop_m(void) {}
 
 void ui_w35_e_noop_n(void) {}
 
-void ui_w35_e_ring_b_init(UiW35ESpell *spell) {
+void ui_w35_e_ring_b_init(Spell *spell) {
     spell->active_flag = 0;
     spell->timer = 0x64;
 }
 
-void ui_w35_e_ring_b_update(UiW35ESpell *spell) {
+void ui_w35_e_ring_b_update(Spell *spell) {
     f32 work_pos[4];
     f32 work_vel[4];
     f32 work_scale[4];

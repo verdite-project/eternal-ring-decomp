@@ -5,17 +5,18 @@
 #include "game/ui.h"
 #include "game/enemy.h"
 #include "game/math.h"
+#include "actor.h"
 
-void ring_w33_a_init_beam_spell(RingW33ASpell *spell) {
+void ring_w33_a_init_beam_spell(Spell *spell) {
     spell->state = 0;
     spell->timer = 0xD7;
 }
 
-void ring_w33_a_update_beam_spell(RingW33ASpell *spell) {
+void ring_w33_a_update_beam_spell(Spell *spell) {
     D_0034C788[spell->state](spell);
 }
 
-void ring_w33_a_beam_charge_update(RingW33ASpell *spell) {
+void ring_w33_a_beam_charge_update(Spell *spell) {
     f32 pos[4];
     u32 timer;
 
@@ -31,7 +32,7 @@ void ring_w33_a_beam_charge_update(RingW33ASpell *spell) {
     }
 }
 
-void ring_w33_a_beam_fire_update(RingW33ASpell *spell) {
+void ring_w33_a_beam_fire_update(Spell *spell) {
     f32 rot[4];
     Vec4 scale;
     Vec4 color;

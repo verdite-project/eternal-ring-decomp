@@ -4,7 +4,7 @@
 #include "game/math.h"
 #include "actor.h"
 
-s32 effect_w33_c_follow_target_center(EffectW33CSpell *spell) {
+s32 effect_w33_c_follow_target_center(Spell *spell) {
     ActorCtrl *target = spell->target;
 
     if (target == NULL) {

@@ -3,8 +3,9 @@
 #include "ring/ring_w33_a.h"
 #include "sdk/string.h"
 #include "game/math.h"
+#include "actor.h"
 
-void ring_w33_a_init_floor_spell(RingW33ASpell *spell) {
+void ring_w33_a_init_floor_spell(Spell *spell) {
     f32 probe_pos[4];
     f32 floor_y;
 

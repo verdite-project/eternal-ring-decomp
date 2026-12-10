@@ -2,16 +2,17 @@
 #include "common.h"
 #include "item/item_menu.h"
 #include "game/item.h"
+#include "actor.h"
 
-MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell) {
-    MenuSpellSlot *slot;
+Spell *menu_spell_find_matching_slot(Spell *spell) {
+    Spell *slot;
     s32 i;
     u32 faction;
     u32 team;
 
     slot = menu_spell_slots;
-    team = spell->flags.raw & 0xFF;
-    faction = (spell->flags.raw & 0x300) >> 8;
+    team = spell->flags & 0xFF;
+    faction = (spell->flags & 0x300) >> 8;
     for (i = 0; i < 0x200; i++, slot++) {
         u32 slot_faction;
 
@@ -23,7 +24,7 @@ MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell) {
             continue;
         }
 
-        slot_faction = (slot->flags.raw & 0x300) >> 8;
+        slot_faction = (slot->flags & 0x300) >> 8;
         if (slot_faction != faction) {
             continue;
         }
@@ -32,7 +33,7 @@ MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell) {
             continue;
         }
 
-        if (slot_faction == 1 || (slot->flags.raw & 0xFF) == team) {
+        if (slot_faction == 1 || (slot->flags & 0xFF) == team) {
             return slot;
         }
     }
@@ -40,13 +41,13 @@ MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell) {
     return NULL;
 }
 
-void menu_spell_bind_owner(MenuSpellSlot *spell) {
-    switch ((spell->flags.raw & 0x300) >> 8) {
+void menu_spell_bind_owner(Spell *spell) {
+    switch ((spell->flags & 0x300) >> 8) {
     case 1:
         spell->owner = NULL;
         break;
     case 2:
-        spell->owner = &active_actor_slots[spell->flags.raw & 0xFF];
+        spell->owner = &active_actor_slots[spell->flags & 0xFF];
         break;
     default:
         spell->owner = NULL;

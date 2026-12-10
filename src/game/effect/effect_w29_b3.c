@@ -1,8 +1,9 @@
 /* Spell 0 initialization and per-frame state dispatch. */
 #include "common.h"
 #include "effect/effect_w29_b.h"
+#include "actor.h"
 
-void effect_w29_b_spell_0_init(EffectW29BSpell *spell) {
+void effect_w29_b_spell_0_init(Spell *spell) {
     s32 timer;
 
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
@@ -14,7 +15,7 @@ void effect_w29_b_spell_0_init(EffectW29BSpell *spell) {
     spell->sub_timer = 0;
 }
 
-void effect_w29_b_spell_0_update(EffectW29BSpell *spell) {
+void effect_w29_b_spell_0_update(Spell *spell) {
     effect_w33_c_find_spell_target();
     D_0034C0E0[spell->state](spell);
 }

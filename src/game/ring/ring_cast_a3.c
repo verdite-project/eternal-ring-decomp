@@ -4,10 +4,10 @@
 #include "actor.h"
 #include "game/math.h"
 
-s32 ring_cast_a_snap_to_target_center(RingCastASpell *spell) {
+s32 ring_cast_a_snap_to_target_center(Spell *spell) {
     ActorCtrl *target_slot;
 
-    target_slot = spell->target_actor;
+    target_slot = spell->target;
     if (target_slot == NULL) {
         return -1;
     }

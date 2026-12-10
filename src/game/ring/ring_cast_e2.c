@@ -7,7 +7,7 @@
 #include "game/math.h"
 #include "actor.h"
 
-void ring_cast_e_emit_core_glow(RingCastESpell *spell) {
+void ring_cast_e_emit_core_glow(Spell *spell) {
     Vec4 scale;
     Vec4 color;
     Vec4 next_color;
@@ -36,7 +36,7 @@ void ring_cast_e_emit_core_glow(RingCastESpell *spell) {
     func_00158AD8(0x22, 9, spell->pos, spell->rot, &scale, &color);
 }
 
-void ring_cast_e_orbit_follow_a(RingCastESpell *spell, s32 mode) {
+void ring_cast_e_orbit_follow_a(Spell *spell, s32 mode) {
     f32 target_pos[4];
     f32 center_pos[4];
     RingCastETarget *target;
@@ -48,7 +48,7 @@ void ring_cast_e_orbit_follow_a(RingCastESpell *spell, s32 mode) {
     memset(target_pos, 0, sizeof(target_pos));
     target_pos[3] = 1.0f;
     memset(center_pos, 0, sizeof(center_pos));
-    target = spell->target;
+    target = SPELL_AS(spell, SpellTargetAny)->target_any;
     center_pos[3] = 1.0f;
     switch ((spell->flags & 0x300) >> 8) {
     case 1:

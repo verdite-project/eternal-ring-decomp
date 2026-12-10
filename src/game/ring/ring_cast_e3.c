@@ -8,12 +8,12 @@
 #include "game/math.h"
 #include "actor.h"
 
-void ring_cast_e_detonate_target(RingCastESpell *spell) {
+void ring_cast_e_detonate_target(Spell *spell) {
     f32 rot[4];
     RingCastETargetSpell *target;
     f32 angle;
 
-    target = spell->target;
+    target = SPELL_AS(spell, SpellTargetAny)->target_any;
     memset(rot, 0, sizeof(rot));
     rot[0] = -spell->rot[0];
     rot[3] = 1.0f;
@@ -32,7 +32,7 @@ void ring_cast_e_detonate_target(RingCastESpell *spell) {
     player_add_mp(target->meta->mp_cost);
 }
 
-void ring_cast_e_orbit_follow_b(RingCastESpell *spell, s32 mode) {
+void ring_cast_e_orbit_follow_b(Spell *spell, s32 mode) {
     f32 target_pos[4];
     f32 center_pos[4];
     RingCastETarget *target;
@@ -44,7 +44,7 @@ void ring_cast_e_orbit_follow_b(RingCastESpell *spell, s32 mode) {
     memset(target_pos, 0, sizeof(target_pos));
     target_pos[3] = 1.0f;
     memset(center_pos, 0, sizeof(center_pos));
-    target = spell->target;
+    target = SPELL_AS(spell, SpellTargetAny)->target_any;
     center_pos[3] = 1.0f;
     switch ((spell->flags & 0x300) >> 8) {
     case 1:

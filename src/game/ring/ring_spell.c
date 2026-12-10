@@ -9,20 +9,20 @@
 #include "actor.h"
 #include "game/item.h"
 
-void ring_spell_snare_hide_target(RingSpell *spell) {
-    tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);
+void ring_spell_snare_hide_target(Spell *spell) {
+    tex_ops_a_select_anim_slot((s32)SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
 }
 
-void ring_spell_snare_release_target(RingSpell *spell) {
-    RingSpellActor *actor;
+void ring_spell_snare_release_target(Spell *spell) {
+    ModelInstance *actor;
 
-    actor = spell->active_slot->actor;
-    if (actor->flags & 1) {
+    actor = SPELL_WORK(spell, SpellWorkMove)->active_slot->model;
+    if (actor->render_flags & 1) {
         func_001132B0((s32)actor);
     }
 }
 
-void ring_spell_snare_init(RingSpell *spell) {
+void ring_spell_snare_init(Spell *spell) {
     f32 pos[4];
     Vec4 unused_scale;
     Vec4 unused_color;
@@ -36,7 +36,7 @@ void ring_spell_snare_init(RingSpell *spell) {
     unused_color = effect_color_128_vec4;
     if (menu_spell_find_matching_slot(spell) != NULL ||
             (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
-            (spell->target_actor = target_actor, ring_cast_c_snap_target_floor(spell, dist) != 0) ||
+            (spell->target = target_actor, ring_cast_c_snap_target_floor(spell, dist) != 0) ||
             (ring_cast_c_calc_front_pos(spell, pos),
                     effect_w29_b_check_floor(pos, &hit_flag) != 0)) {
         spell->timer = 0x40;
@@ -45,17 +45,17 @@ void ring_spell_snare_init(RingSpell *spell) {
         return;
     }
 
-    spell->active_slot = NULL;
+    SPELL_WORK(spell, SpellWorkMove)->active_slot = NULL;
     spell->state = 0;
     spell->timer = 0x96;
     effect_w29_b_set_active_actor_marks(0x110);
 }
 
-void ring_spell_snare_update(RingSpell *spell) {
+void ring_spell_snare_update(Spell *spell) {
     D_0034C290[spell->state](spell);
 }
 
-void ring_spell_snare_charge(RingSpell *spell) {
+void ring_spell_snare_charge(Spell *spell) {
     f32 pos[4];
     f32 scale;
 
@@ -83,7 +83,7 @@ void ring_spell_snare_charge(RingSpell *spell) {
     }
 }
 
-void ring_spell_snare_lock(RingSpell *spell) {
+void ring_spell_snare_lock(Spell *spell) {
     f32 pos[4];
 
     memset(pos, 0, sizeof(pos));
