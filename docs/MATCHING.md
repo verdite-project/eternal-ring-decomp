@@ -508,6 +508,32 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `if (hit != 0) { switch (hit) { case 1: case 0x200: ...; break; case 0x100: ...; return; } }`
   (case order decides the block order: 292 -> 66).
 
+- **A dying float variable updated in place keeps its register for the result.**
+  `zero -= SPELL_WORK(spell, SpellWorkSpin)->spin_b; rot[0] = zero;` gives retail's
+  `sub.s $f20, $f20, $f1` (the reloaded zero in `$f20` overwritten by its last use);
+  `rot[0] = zero - ...spin_b;` allocates a fresh scratch register for the difference
+  (`HoverOrbSpell_Hover` in `hover_orb_spell.c`, 7 -> 0).
+- **In a chained assignment the rightmost target is stored first.**
+  `effect_particle_extra.unk_04 = effect_particle_extra.unk_08 = effect_particle_extra.unk_0C =
+  0.0f;` stores 0xC, 0x8, 0x4 (`TargetOrbSpell_Burst` in `target_orb_spell.c`); a chain of a
+  local and a global (`color.vec[1] = effect_particle_extra.color[1] = 53.0f;`) loads the
+  constant once and orders the two stores the same way (func_001893E0, 46 -> 18).
+- **A test of the result before the switch is its own `if`.** Retail's `beqz` ahead of the
+  compare tree for the cases 1, 0x100 and 0x200 of func_0017C738's result comes from
+  `if (hit != 0) { switch (hit) { ... } }`; with one case it is `if (hit != 0) { if (hit ==
+  0x100) {...} }` (`TargetOrbSpell_Burst`). Case bodies are laid out in source order, so the
+  body retail places right after the tree is the first case written (func_001883E8, 49 -> 28).
+- **Where `rot[3] = 1.0f` sits among the record copies moves their `ld`/`sd` pairs.** The
+  copies of `effect_scale_one_vec4` and `effect_color_128_vec4` were 16 off until
+  `rot[3] = 1.0f;` came between the two copies (`BlastSpell_Update` in `blast_spell.c`) or
+  before both (`MarkSpell_Hold` in `mark_spell.c`); try all orders of the opening block.
+- **A byte store through PARTICLE_CTRL_BYTE does not order the other ParticleParams stores.**
+  gcc sees the byte at 0x1F and `fade` at 0x4 of the same base as independent, so moving the
+  statements does not move the stores (func_0018B010, 2 off: retail `sb` before `fade`).
+- **Search the tree for the same body before writing a large function.** func_00187640
+  (`ArcBurstSpell_Strike`, 1,428 bytes) is `WaveSpell_Strike` with other palettes and sound
+  parameters and matched at once from a copy; similar.json did not list it.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
