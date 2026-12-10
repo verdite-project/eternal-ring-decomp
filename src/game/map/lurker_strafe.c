@@ -21,7 +21,7 @@ void Lurker_Strafe(ActorCtrl *ctrl, ModelInstance *actor) {
     if (entity_w46_h_clamp_and_check_pos(NULL, ctrl, ctrl->actor->pos) != 0) {
         side = entity_w36_h_anchor_side_sign(ctrl);
     } else {
-        side = func_0012CE88(ctrl, 0);
+        side = Actor_CalcStrafeSign(ctrl, 0);
     }
 
     speed = 0.25f;

@@ -30,7 +30,7 @@ void map_w44_a_wing_strafe_step(ActorCtrl *ctrl, ModelInstance *actor) {
             180.0f;
     forward_speed = 0.0f;
     entity_act_h_ease_f32_clamped(&forward_speed, z_diff, 0.1f, D_0035BE54);
-    entity_actor_move_strafe(actor, func_0012CE88(ctrl, 1) * D_0035BE58, forward_speed);
+    entity_actor_move_strafe(actor, Actor_CalcStrafeSign(ctrl, 1) * D_0035BE58, forward_speed);
     entity_act_h_ease_angle_toward(
             &ACTOR_WORK(ctrl, ActorWorkAim)->move_speed, target_pitch, 10.0f);
 }

@@ -128,7 +128,7 @@ void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat);
 void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat, f32 angle);
 ActorCtrl *Actor_FindRoot(ActorCtrl *ctrl);
 s32 entity_lerp_actor_yaw(ActorCtrl *ctrl, f32 base_yaw, f32 delta_yaw, s32 elapsed, s32 duration);
-f32 func_0012CE88(ActorCtrl *ctrl, s32 param);
+f32 Actor_CalcStrafeSign(ActorCtrl *ctrl, s32 param);
 void entity_act_c_advance_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask, s32 step_delta);
 void entity_act_c_advance_ctrl(ActorCtrl *ctrl, s32 step_delta);
 void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask);

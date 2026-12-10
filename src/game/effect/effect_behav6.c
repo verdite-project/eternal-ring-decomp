@@ -77,7 +77,7 @@ void effect_orb_steer_hover(ActorCtrl *ctrl, ModelInstance *actor) {
 
     entity_w31_d_turn_toward_target(ctrl, 30.0f);
     Actor_WorldToLocalPos(target_vec, actor, ctrl->target_pos);
-    target_vel[0] = func_0012CE88(ctrl, 1) * D_0035C018;
+    target_vel[0] = Actor_CalcStrafeSign(ctrl, 1) * D_0035C018;
     target_vel[2] = -D_0035C020;
     if (target_vec[2] > D_0035C014 ||
             entity_w46_h_clamp_and_check_pos(NULL, ctrl, actor->pos) != 0) {

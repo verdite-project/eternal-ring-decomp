@@ -29,7 +29,7 @@ s32 Guardian_StepAndAimHead(ActorCtrl *ctrl, s32 aim_flag) {
         strafe = 0.0f;
         side = entity_w36_h_anchor_side_sign(ctrl);
     } else {
-        side = func_0012CE88(ctrl, 0);
+        side = Actor_CalcStrafeSign(ctrl, 0);
         band = entity_ctrl_get_target_band(ctrl);
         switch (band) {
         case 0:

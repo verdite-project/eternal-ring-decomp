@@ -896,6 +896,7 @@ entity_w31_a_world_to_bone_local = 0x0012CBF8; // type:func
 Actor_CalcBoneTargetAngles = 0x0012CC68; // type:func
 entity_w31_a_calc_bone_aim_yaw_wrapped = 0x0012CD08; // type:func
 entity_w31_a_calc_target_yaw_diff = 0x0012CE18; // type:func
+Actor_CalcStrafeSign = 0x0012CE88; // type:func
 entity_get_bone_target_band = 0x0012CF90; // type:func
 entity_dir_from_player = 0x0012D2D8; // type:func
 entity_actor_move_local = 0x0012D318; // type:func
