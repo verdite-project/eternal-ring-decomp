@@ -1214,6 +1214,7 @@ script_behav_guard_patrol = 0x0013B840; // type:func
 script_behav_guard_alert = 0x0013BA50; // type:func
 script_behav_guard_attack = 0x0013BBC8; // type:func
 script_behav_guard_attack_end = 0x0013BD28; // type:func
+Guard_ShieldTurn = 0x0013BD90; // type:func
 script_behav_guard_turn_wait = 0x0013C258; // type:func
 script_behav_guard_update = 0x0013C318; // type:func
 script_behav_guard_on_hit = 0x0013C320; // type:func

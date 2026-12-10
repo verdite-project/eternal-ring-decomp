@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 195 |
-| 1 | subsystem clear, exact role guessed | 11 |
+| 1 | subsystem clear, exact role guessed | 12 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -328,6 +328,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00142118` | `func_00142118` - -> `Stalker_ChaseTarget` 2 | the stalker chase step (map_w31_j_stalker_get_chase_fn returns it): loops anim 8, steers its yaw speed toward the target after 0x79 frames, pulses forward speed on anim frames 1 and 12, and leaps (map_w48_b_stalker_leap_attack) when within 30 deg and 300 units |
 | 2026-12-10 | `0013AA28` | `func_0013AA28` - -> `Flyer_Descend` 2 | winged flyer step queued by func_0013A490: plays anims 9-0xA, sinks with a downward speed of at least 1.2 until it reaches its ground height (work 0x54), then sets handlers a and hovers (anim 0xB, collision_w41_f_flyer_hover_step); states 6/7 are pad-driven debug hooks |
 | 2026-12-10 | `0013A490` | `func_0013A490` - -> `Flyer_Circle` 2 | winged flyer hover step: aims at a point 500 units out from the target, turns toward it at a capped turn rate (or eases the rate down inside the anchor range), banks, moves via model_act_a_flyer_move, and after 0x3D frames in band 3 facing the target within 45 deg queues Flyer_Descend |
+| 2026-12-10 | `0013BD90` | `func_0013BD90` - -> `Guard_ShieldTurn` 1 | guard step queued by script_behav_guard_*: raises the shield (anim 9, sfx 3 at frame 0x11, attacks if the target is still close), turns toward a point ahead of the moving target (lerp when over 15 deg), lowers the shield, then sets the patrol speed scale from how far the target moved and returns to script_behav_guard_patrol |
 
 ## Functions
 
@@ -870,6 +871,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013BA50` | script_behav_guard_alert | 0 | inherited from the handover, not reviewed |
 | `0013BBC8` | script_behav_guard_attack | 0 | inherited from the handover, not reviewed |
 | `0013BD28` | script_behav_guard_attack_end | 0 | inherited from the handover, not reviewed |
+| `0013BD90` | Guard_ShieldTurn | 1 | guard step queued by script_behav_guard_*: raises the shield (anim 9, sfx 3 at frame 0x11, attacks if the target is still close), turns toward a point ahead of the moving target (lerp when over 15 deg), lowers the shield, then sets the patrol speed scale from how far the target moved and returns to script_behav_guard_patrol |
 | `0013C258` | script_behav_guard_turn_wait | 0 | inherited from the handover, not reviewed |
 | `0013C318` | script_behav_guard_update | 0 | inherited from the handover, not reviewed |
 | `0013C320` | script_behav_guard_on_hit | 0 | inherited from the handover, not reviewed |

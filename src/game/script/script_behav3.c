@@ -70,7 +70,7 @@ void script_behav_init_guard(ActorCtrl *ctrl) {
 void script_behav_guard_idle_enter(ActorCtrl *ctrl) {
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.1f);
     entity_w41_b_set_band_step_handler(ctrl, script_behav_guard_attack, script_behav_guard_alert,
-            script_behav_guard_alert, func_0013BD90, NULL);
+            script_behav_guard_alert, Guard_ShieldTurn, NULL);
 }
 
 void script_behav_guard_patrol(ActorCtrl *ctrl) {
@@ -109,18 +109,18 @@ void script_behav_guard_patrol(ActorCtrl *ctrl) {
                     entity_w31_d_queue_step_handler(ctrl, script_behav_guard_patrol);
                 } else {
                     entity_w31_d_pick_step_handler(ctrl, 0x46, script_behav_guard_alert, NULL);
-                    entity_w31_d_pick_step_handler(ctrl, 0x1E, func_0013BD90, NULL);
+                    entity_w31_d_pick_step_handler(ctrl, 0x1E, Guard_ShieldTurn, NULL);
                 }
             } else if (ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_14 >
                        ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_18) {
-                entity_w31_d_queue_step_handler(ctrl, func_0013BD90);
+                entity_w31_d_queue_step_handler(ctrl, Guard_ShieldTurn);
             } else if (ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_18 >
                        ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_10) {
-                if (entity_w31_d_pick_step_handler(ctrl, 0xA, func_0013BD90, NULL) == 0) {
+                if (entity_w31_d_pick_step_handler(ctrl, 0xA, Guard_ShieldTurn, NULL) == 0) {
                     entity_w31_d_pick_step_handler(ctrl, 2, script_behav_guard_turn_wait, NULL);
                 }
             } else {
-                entity_w31_d_pick_step_handler(ctrl, 0xA, func_0013BD90, NULL);
+                entity_w31_d_pick_step_handler(ctrl, 0xA, Guard_ShieldTurn, NULL);
             }
         }
     }
