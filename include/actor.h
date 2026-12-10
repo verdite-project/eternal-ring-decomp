@@ -741,6 +741,20 @@ typedef struct SpellWorkSeek {
     f32 hit_scale;
 } SpellWorkSeek;
 
+/* Kinds that place points on a sphere round them: the two angles, turned every frame. */
+typedef struct SpellWorkSphere {
+    u8 pad_00[0x44];
+    f32 pitch;
+    f32 yaw;
+    u8 pad_4C[0x4];
+} SpellWorkSphere;
+
+/* Kinds that roll with their turn: the yaw of the frame before. */
+typedef struct SpellWorkBank {
+    u8 pad_00[0x4C];
+    f32 prev_yaw;
+} SpellWorkBank;
+
 typedef struct SpellWorkSlot {
     u8 pad_00[0x24];
     s32 unk_24;

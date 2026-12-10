@@ -9,7 +9,7 @@ void effect_emit_b_ground_init(Spell *spell) {
 
     effect_w45_a_offset_pos_by_rot(spell, 0.0f);
     effect_w46_e_bind_spell_target(spell);
-    if (effect_w29_b_check_floor(spell->pos, (s32 *)&ground_y) != 0) {
+    if (effect_w29_b_check_floor(spell->pos, &ground_y) != 0) {
         spell->active = 0;
     }
 

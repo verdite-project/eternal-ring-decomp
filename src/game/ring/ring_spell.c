@@ -27,7 +27,7 @@ void ring_spell_snare_init(Spell *spell) {
     Vec4 unused_scale;
     Vec4 unused_color;
     f32 dist;
-    s32 hit_flag;
+    f32 floor_y;
     ActorCtrl *target_actor;
 
     memset(pos, 0, sizeof(pos));
@@ -38,7 +38,7 @@ void ring_spell_snare_init(Spell *spell) {
             (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
             (spell->target = target_actor, ring_cast_c_snap_target_floor(spell, dist) != 0) ||
             (ring_cast_c_calc_front_pos(spell, pos),
-                    effect_w29_b_check_floor(pos, &hit_flag) != 0)) {
+                    effect_w29_b_check_floor(pos, &floor_y) != 0)) {
         spell->timer = 0x40;
         spell->state = 3;
 

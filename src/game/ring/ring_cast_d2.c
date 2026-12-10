@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/ring.h"
 #include "game/math.h"
+#include "game/effect.h"
 
 s32 ring_cast_d_init_target_ground_pos(Spell *spell) {
     f32 *spell_pos;
@@ -28,7 +29,7 @@ void ring_cast_d_snap_pos_to_ground(f32 *pos) {
     probe_pos[3] = 1.0f;
     Vector_Copy(probe_pos, pos);
     probe_pos[1] -= 160.0f;
-    if (effect_w29_b_check_floor(probe_pos, (s32 *)&ground_y) != 0) {
+    if (effect_w29_b_check_floor(probe_pos, &ground_y) != 0) {
         pos[1] = player_eye_height_offset[0];
     } else {
         pos[1] = ground_y;

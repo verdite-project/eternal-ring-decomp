@@ -8,6 +8,7 @@
 #include "game/math.h"
 #include "actor.h"
 #include "game/ring.h"
+#include "game/effect.h"
 
 void ring_w37_g_spawn_floor_ripple(Spell *spell) {
     f32 pos[4];

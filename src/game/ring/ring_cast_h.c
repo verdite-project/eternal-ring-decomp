@@ -5,6 +5,7 @@
 #include "game/ring.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 s32 ring_cast_h_init_target_pos_a(Spell *spell) {
     ActorCtrl *target;

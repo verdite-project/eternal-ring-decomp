@@ -6,6 +6,7 @@
 #include "game/math.h"
 #include "actor.h"
 #include "game/ring.h"
+#include "game/effect.h"
 
 void ring_cast_f_place_target_a(Spell *spell, f32 *out_pos, f32 dist) {
     ActorCtrl *target_slot;
@@ -46,7 +47,7 @@ void ring_cast_f_place_target_a(Spell *spell, f32 *out_pos, f32 dist) {
 void ring_cast_f_snap_to_ground_a(Spell *spell, f32 *out_pos) {
     f32 ground_y;
 
-    if (effect_w29_b_check_floor(out_pos, (s32 *)&ground_y) != 0) {
+    if (effect_w29_b_check_floor(out_pos, &ground_y) != 0) {
         out_pos[1] = player_eye_height_offset[0];
     } else {
         out_pos[1] = ground_y;

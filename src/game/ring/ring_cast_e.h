@@ -32,5 +32,4 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355DA0;
 extern u32 game_frame_counter;
 
-extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 #endif

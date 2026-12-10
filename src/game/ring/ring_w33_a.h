@@ -18,5 +18,4 @@ extern ModelInstance *stage_actor_model_slots;
 
 extern void item_w44_c_copy_block64(void *src, void *dst);
 extern f32 effect_w29_b_calc_launch_pitch(Spell *spell);
-extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 #endif

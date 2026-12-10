@@ -18,5 +18,4 @@ extern const Vec4 D_00355DA0;
 extern const Vec4 D_00355E20;
 extern const Vec4 D_00355E30;
 
-extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 #endif

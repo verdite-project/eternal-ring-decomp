@@ -5,11 +5,12 @@
 #include "actor.h"
 #include "game/math.h"
 #include "game/ring.h"
+#include "game/effect.h"
 
 void ring_cast_e_snap_ground_pos(Spell *spell, f32 *pos) {
     f32 hit_y;
 
-    if (effect_w29_b_check_floor(pos, (s32 *)&hit_y) != 0) {
+    if (effect_w29_b_check_floor(pos, &hit_y) != 0) {
         pos[1] = player_eye_height_offset[0];
     } else {
         pos[1] = hit_y;
@@ -28,7 +29,7 @@ s32 ring_cast_e_check_ground_hit(Spell *spell) {
     check_pos[3] = 1.0f;
     Vector_Copy(check_pos, spell->pos);
     check_pos[1] -= 192.0f;
-    if (effect_w29_b_check_floor(check_pos, (s32 *)&hit_y) == 0) {
+    if (effect_w29_b_check_floor(check_pos, &hit_y) == 0) {
         spell->pos[1] = hit_y - 5.0f;
 
         return 0;

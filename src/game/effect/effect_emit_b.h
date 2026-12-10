@@ -11,5 +11,4 @@ extern EffectEmitBStateFunc D_0034C1C0[];
 extern EffectEmitBStateFunc D_0034C1D0[];
 extern EffectEmitBStateFunc D_0034C1D8[];
 
-extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 #endif

@@ -7,6 +7,7 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void player_w33_d_emit_ring_burst(f32 *pos) {
     f32 work_vec[4];
@@ -56,7 +57,7 @@ s32 player_w33_d_snap_pos_to_floor(f32 *pos) {
     probe_pos[3] = 1.0f;
     Vector_Copy(probe_pos, pos);
     probe_pos[1] -= 50.0f;
-    if (effect_w29_b_check_floor(probe_pos, (s32 *)&floor_y) == 0) {
+    if (effect_w29_b_check_floor(probe_pos, &floor_y) == 0) {
         pos[1] = floor_y - 2.0f;
 
         return 0;

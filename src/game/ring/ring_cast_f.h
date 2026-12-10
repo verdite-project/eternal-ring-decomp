@@ -11,5 +11,4 @@
 
 extern f32 sin_cos_table[];
 
-extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 #endif

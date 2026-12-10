@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 97 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 234 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 235 |
 | 1 | subsystem clear, exact role guessed | 39 |
 | 0 | best guess | 1815 |
 
@@ -408,6 +408,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019BEC8` | `func_0019BEC8` - -> `RingSeal_Strike` 1 | State 0 of the seal ring (D_0034C300[0]): runs its effect over the timer, then sets state 1, spawns the seal effect and runs the hit test (scale 0.75), with a sound on a hit. |
 | 2026-12-10 | `0019BFA0` | `func_0019BFA0` - -> `RingSeal_Restrike` 1 | State 1 of the seal ring (D_0034C300[1]): runs its effect over the timer, then sets state 2 (hold), clears the hit record and runs the hit test again (scale 0.25), with a sound on a hit. |
 | 2026-12-10 | `0019BB08` | `func_0019BB08` - -> `RingBind_Strike` 2 | State 1 of the bind ring (D_0034C2F0[1]): hit tests at frames 0x38, 0x62, 0x94 (scale 0.2) and 0xC (0.4) with a sound on each hit, then state 2 (hold). |
+| 2026-12-10 | `0019CF58` | `func_0019CF58` - -> `Spell_EmitBeam` 2 | Spawns the beam particle (kinds 0xB/0x2B) from pos to target_pos in palette colour 4 unless they are closer than 50 (the body of player_w40_d_emit_beam_hit with other sizes). |
+| 2026-12-10 | `0019CCA8` | `func_0019CCA8` - -> `Spell_OrbitPointPair` 3 | Turns two angles in the spell work area each frame and writes the two opposite points at radius on the sphere they give round the spell. |
+| 2026-12-10 | `0019D7A8` | `func_0019D7A8` - -> `Spell_BankWithTurn` 3 | Sets rot[2] to 0.9 of itself plus twice the wrapped yaw change since the last frame, and keeps the yaw for the next. |
 
 ## Functions
 
@@ -2104,10 +2107,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019C7F8` | Spell_WanderToTarget | 2 | Turns toward the target point in its work area with a random wander that grows with the distance; ends on arrival, timeout or a hit (spawning the impact spell 0x10). |
 | `0019CA20` | ring_act_steer_target | 0 | inherited from the handover, not reviewed |
 | `0019CC70` | ring_act_check_target_timeout | 0 | inherited from the handover, not reviewed |
+| `0019CCA8` | Spell_OrbitPointPair | 3 | Turns two angles in the spell work area each frame and writes the two opposite points at radius on the sphere they give round the spell. |
 | `0019CE20` | ring_act_spawn_random_arc | 0 | inherited from the handover, not reviewed |
+| `0019CF58` | Spell_EmitBeam | 2 | Spawns the beam particle (kinds 0xB/0x2B) from pos to target_pos in palette colour 4 unless they are closer than 50 (the body of player_w40_d_emit_beam_hit with other sizes). |
 | `0019D1F0` | player_w37_h_emit_floor_ring | 0 | inherited from the handover, not reviewed |
 | `0019D5C0` | ring_cast_f_probe_max_height | 0 | inherited from the handover, not reviewed |
 | `0019D620` | player_w50_d_emit_dual_burst | 0 | inherited from the handover, not reviewed |
+| `0019D7A8` | Spell_BankWithTurn | 3 | Sets rot[2] to 0.9 of itself plus twice the wrapped yaw change since the last frame, and keeps the yaw for the next. |
 | `0019E1D0` | ring_cast_f_place_target_a | 0 | inherited from the handover, not reviewed |
 | `0019E3B0` | ring_cast_f_snap_to_ground_a | 0 | inherited from the handover, not reviewed |
 | `0019E438` | ring_cast_f_calc_rear_offset | 0 | inherited from the handover, not reviewed |

@@ -5,6 +5,7 @@
 #include "game/ring.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 s32 ring_cast_b_sync_target_pos(RingCastBSpell *spell) {
     ActorCtrl *target_actor;
@@ -27,7 +28,7 @@ void ring_cast_b_snap_pos_to_ground(f32 *pos) {
     probe[3] = 1.0f;
     Vector_Copy(probe, pos);
     probe[1] -= 50.0f;
-    if (effect_w29_b_check_floor(probe, (s32 *)&ground_y) != 0) {
+    if (effect_w29_b_check_floor(probe, &ground_y) != 0) {
         pos[1] = player_eye_height_offset[0] - 2.0f;
     } else {
         pos[1] = ground_y - 2.0f;

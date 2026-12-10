@@ -5,6 +5,7 @@
 #include "game/ring.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game/effect.h"
 
 s32 ring_cast_c_snap_target_to_ground(Spell *spell) {
     ActorCtrl *target_actor;

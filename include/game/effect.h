@@ -41,6 +41,7 @@ extern f32 effect_last_spawn_pos[];
 extern SpellMoveFn effect_spell_state_funcs[];
 
 s32 effect_behav_rand_slot(void);
+s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 void func_00163368(f32 *from, f32 *to);
 void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible);
 void effect_behav_aim_wing_bones(ModelInstance *actor, f32 tilt);

@@ -6,6 +6,7 @@
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/ui.h"
+#include "game/effect.h"
 
 s32 ui_menu_effect_is_above_ground(Spell *spell, f32 *out_pos) {
     return ui_menu_effect_snap_to_ground(spell, out_pos) != 0;
@@ -14,7 +15,7 @@ s32 ui_menu_effect_is_above_ground(Spell *spell, f32 *out_pos) {
 s32 ui_menu_effect_snap_to_ground(Spell *spell, f32 *out_pos) {
     f32 ground_y;
 
-    if (effect_w29_b_check_floor(out_pos, (s32 *)&ground_y) == 0) {
+    if (effect_w29_b_check_floor(out_pos, &ground_y) == 0) {
         spell->pos[1] = ground_y + 125.0f;
         Vector_Copy(out_pos, spell->pos);
         out_pos[1] -= 1536.0f;

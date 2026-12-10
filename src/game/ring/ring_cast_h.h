@@ -17,7 +17,6 @@ extern const Vec4 D_00355E60;
 extern const Vec4 D_00355E70;
 extern const Vec4 D_00355EB0;
 
-extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 s32 ring_cast_h_init_target_pos_a(Spell *spell);
 s32 ring_cast_h_init_target_pos_b(Spell *spell);
 #endif

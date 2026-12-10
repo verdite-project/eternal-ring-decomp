@@ -4,8 +4,8 @@
 #include "game/item.h"
 #include "game/collision.h"
 #include "actor.h"
+#include "game/effect.h"
 
-extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 
 s32 menu_spell_move_3d(Spell *spell) {
     s32 yaw_idx;
@@ -55,7 +55,7 @@ s32 menu_spell_move_gravity(Spell *spell) {
     spell->pos[0] -= SPELL_WORK(spell, SpellWorkFall)->move_speed * sin_cos_table[angle_idx];
     spell->pos[2] -=
             SPELL_WORK(spell, SpellWorkFall)->move_speed * sin_cos_table[angle_idx + 0x400];
-    hit = effect_w29_b_check_floor(spell->pos, (s32 *)&out_y);
+    hit = effect_w29_b_check_floor(spell->pos, &out_y);
     SPELL_WORK(spell, SpellWorkFall)->vel_y += SPELL_WORK(spell, SpellWorkFall)->gravity * 0.294f;
     spell->pos[1] += SPELL_WORK(spell, SpellWorkFall)->vel_y;
     if (out_y <= spell->pos[1] && hit == 0) {
