@@ -5,6 +5,7 @@
 #include "game/effect.h"
 #include "game/gfx.h"
 #include "game/ui.h"
+#include "game/item.h"
 
 void effect_w28_e_draw_item_icon(
         s32 icon_id, s32 pos_x, s32 pos_y, s32 shade, s32 alpha, s32 mode) {
@@ -40,7 +41,7 @@ void effect_w28_e_draw_item_icon(
     coords[0][3] = 0;
     coords[0][2] = 0;
     if (mode != 0) {
-        func_001775B0(icon_id, 0);
+        IconImage_Upload(icon_id, 0);
         Texture_SendTexFlush();
     }
 

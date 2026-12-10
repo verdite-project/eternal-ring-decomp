@@ -58,7 +58,6 @@ void ui_w35_e_noop_n(void);
 u8 *func_001653E0(u8 *data);
 void func_001BAE58(void);
 void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);
-void func_001775B0(s32 tex_id, s32 mode);
 void func_00166CD0(void);
 void func_00169FC8(s32 x, s32 y);
 void func_0016A808(s32 x, s32 y, s32 height, s32 active);

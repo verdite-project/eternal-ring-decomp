@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 88 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 89 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -205,6 +205,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00147100` | `func_00147100` - -> `Ambusher_OrbitTarget` 2 | band step of map_w39_g_idle_step for entity 0x1F (others go to map_w31_c_state_ambush); orbits the target with enemy_set_orbit_dir and map_w46_a_strafe_orbit_step, reacts to the player strafe buttons, then flips orbit or hands over to enemy_leap_pursue / map_w46_f_leap_approach |
 | 2026-12-10 | `0012F9C0` | `func_0012F9C0` - -> `Actor_PlaySfx` 3 | plays the actor sound sfx_ids[16 + index] with its packed parameter pair sfx_params[index] at the actor position through sound_ops_a_play_se_3d with the fixed range 2500, as Actor_PlaySfxRange does with a caller-given range |
 | 2026-12-10 | `00132938` | `func_00132938` - -> `Actor_ResyncPeers` 2 | switches every other active actor slot with the same entity_id whose step handler is not entity_act_e_init_health to the entity_act_e_sync_entity_id step, then returns 1; the debug enter callbacks call it before changing mode |
+| 2026-12-10 | `001775B0` | `func_001775B0` - -> `IconImage_Upload` 2 | uploads entry icon_id (0x7F means 0) of the icon image table as a 32x32 8-bit texture with its 16x16 palette and waits for each transfer; the quick-item icon drawer calls it with its icon id |
 
 ## Functions
 
@@ -1481,6 +1482,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001772E8` | item_act_h_init_font_data | 0 | inherited from the handover, not reviewed |
 | `00177350` | item_act_h_upload_glyph_tex | 0 | inherited from the handover, not reviewed |
 | `00177480` | item_act_h_upload_small_glyph | 0 | inherited from the handover, not reviewed |
+| `001775B0` | IconImage_Upload | 2 | uploads entry icon_id (0x7F means 0) of the icon image table as a 32x32 8-bit texture with its 16x16 palette and waits for each transfer; the quick-item icon drawer calls it with its icon id |
 | `001776D8` | item_act_h_draw_text_fmt_a | 0 | inherited from the handover, not reviewed |
 | `00177730` | item_act_h_draw_text_fmt_b | 0 | inherited from the handover, not reviewed |
 | `00177788` | item_act_h_draw_text_fmt_c | 0 | inherited from the handover, not reviewed |

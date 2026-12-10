@@ -4,6 +4,15 @@
 #include "common.h"
 #include "actor.h"
 
+/* One entry of the icon image table loaded with the font data: a 32x32 8-bit image and its
+   16x16 32-bit palette. */
+typedef struct {
+    u8 pixels[32 * 32];
+    u32 clut[16 * 16];
+} IconImage;
+
+extern IconImage icon_images[];
+
 s32 item_act_a_get_item_tier(s32 item_id);
 void item_act_a_draw_window_title(s32 pos_x, s32 pos_y);
 void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y);
@@ -34,6 +43,7 @@ void item_act_g_noop_b(void);
 void item_act_h_reset_font_state(void);
 void item_act_h_upload_glyph_tex(void *glyph_data, void *clut_data, s32 flags);
 void item_act_h_upload_small_glyph(s32 glyph_idx, s32 load_clut);
+void IconImage_Upload(s32 icon_id, s32 mode);
 void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 void item_act_h_draw_text_fmt_d(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 void menu_spell_noop_a(void);
