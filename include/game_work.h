@@ -22,7 +22,7 @@ typedef struct {
     u8 bgm_volume; /* the BGM volume option, 0 to 32 */
     u8 unk_1D;
     u8 unk_1E;
-    u8 pad_1F;
+    u8 button_config; /* the controller configuration (button layout) option */
     s16 elem_power[8]; /* elem_levels plus the equipped rings' bonuses */
     s16 elem_levels[8];
     s16 unk_40[16];
