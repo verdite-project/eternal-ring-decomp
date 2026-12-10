@@ -7,7 +7,6 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/math.h"
-#include "game/ring.h"
 #include "game/sound.h"
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
