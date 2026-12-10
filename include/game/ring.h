@@ -51,6 +51,23 @@ typedef struct {
     u8 pad_112[0x26];
 } RingMenuWork;
 
+/* A ring's definition (spell_entry_table holds one 0x100-byte record per ring id, loaded from the
+   common archive): the spell it casts, its stage asset flag, its name and description. */
+typedef struct {
+    u8 spell_idx; /* SPELL_DEF index; + 0x5DC is the spell's stage asset file */
+    u8 pad_01[5];
+    s8 unk_06;
+    s8 load_flag;
+    u8 pad_08[8];
+    u8 payload[0x30];
+    char name[0x18];
+    char desc[0xA8];
+} RingDef;
+
+/* spell_entry_table is read as bytes: ring id << 8 is added to the table, which indexing a
+   RingDef array does not reproduce (as SPELL_DEF in actor.h). */
+#define RING_DEF(id) ((RingDef *)(spell_entry_table + ((id) << 8)))
+
 /* A ring menu step, called once a frame for the current ring_menu_work.state. */
 typedef void (*RingMenuStateFn)(void);
 
@@ -59,6 +76,8 @@ extern RingMenuStateFn ring_menu_state_handlers[];
 extern RingMenuBuffer *ring_menu_buffer;
 extern RingMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
+extern u8 *spell_entry_table;
+extern s8 ring_owned_counts[128];
 /* the level of each magic spell learned, 0 = not learned */
 extern s8 magic_level_table[64];
 extern s32 D_0035C4D0;

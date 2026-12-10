@@ -293,6 +293,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   join allocate other registers (34 of 134 differ). `Particle_CycleModelParts`
   (`particle_part_cycle.c`) is the same: `if (last != part) { last = part; } else { ...; last =
   part; }` matches, `if (last == part) { ... } last = part;` does not (9 of 55 differ).
+- **A `do { ... } while (0)` macro wrapper is not free.** `StatusPanel_DrawStatBadge`
+  (`status_panel.c`) ends with the GS transfer wait; written through `GS_WAIT_TRANSFER_IDLE()`
+  (`gfx.h`, the same `while` inside `do { } while (0)`) three stores of the texture coordinates
+  before the draw call move (3 of 84 instructions differ), written out as the bare `while` it
+  matches. `UiBorder_DrawVLine` and the other sprite draws of the unit match with the macro.
 - **The colour-step statements of an init callback are part of the store-order search.**
   `Particle_InitGrowTumble` (`particle_tumble.c`) matches only with its three colour-step
   divides between the growth store and the scale stores (all 5,040 orders of the other stores

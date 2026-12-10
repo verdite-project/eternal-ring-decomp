@@ -17,13 +17,6 @@
 #define CORE_W44_B_MEMORY_WORK_BUF_SECONDARY_WORDS 0x6000
 
 typedef struct {
-    u8 entry_id; /* 0x00 */
-    u8 pad_01[0x06]; /* 0x01 */
-    s8 load_flag; /* 0x07 */
-    u8 pad_08[0xF8]; /* 0x08 */
-} CoreW44BSpellEntry;
-
-typedef struct {
     s32 pos_x; /* 0x00 */
     s32 pos_y; /* 0x04 */
     s32 pos_z; /* 0x08 */
@@ -44,8 +37,6 @@ extern u32 memory_main_pool_addr;
 extern u8 *stage_asset_buf_a;
 extern u8 *stage_asset_buf_b;
 extern u8 *stage_asset_buf_c;
-/* match: volatile prevents hoisting spell_entry_table load out of the slot loop */
-extern u8 *volatile spell_entry_table;
 extern u8 memory_pool_storage[];
 extern u8 D_0185C700[];
 extern u8 D_018BC700[];

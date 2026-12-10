@@ -17,7 +17,7 @@ void ring_build_owned_list(void) {
     }
 
     entry_count = 0;
-    owned_counts = (s8 *)ring_owned_counts;
+    owned_counts = ring_owned_counts;
     for (i = 0; i < 0x80; i++) {
         if (owned_counts[i] != 0) {
             ring_menu_list_entries[entry_count].slot_id = i;

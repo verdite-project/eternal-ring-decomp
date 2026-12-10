@@ -7,19 +7,12 @@
 #include "game_work.h"
 #include "game/core.h"
 
-typedef struct {
-    u8 spell_table_idx; /* 0x00 */
-    u8 pad_01[0x0F]; /* 0x01 */
-    u8 payload[0xF0]; /* 0x10 */
-} CoreW32DSpellEntry;
-
 typedef void (*CoreW32DStageInitFunc)(void);
 
 extern CoreW32DStageInitFunc stage_init_table[];
 extern s32 current_stage_id;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_actor_model_slots;
-extern u8 *spell_entry_table;
 extern u32 D_01ADE260[];
 extern u32 D_01ADE2E0[];
 

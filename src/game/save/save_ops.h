@@ -62,7 +62,6 @@ extern u32 stage_prop_placements[];
 extern u32 stage_actor_placements[];
 extern u32 ring_icon_flags[];
 extern u32 item_icon_flags[];
-extern u32 ring_owned_counts[];
 extern MovieArenaBounds movie_arena_bounds;
 extern MovieWorkBuffers movie_work_buffers;
 extern s8 D_00356940[];

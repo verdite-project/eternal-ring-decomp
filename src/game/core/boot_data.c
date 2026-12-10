@@ -5,6 +5,7 @@
 #include "game/core.h"
 #include "game/item.h"
 #include "game/enemy.h"
+#include "game/ring.h"
 
 /* retail calls it as returning int (no prototype in scope); it returns nothing */
 extern s32 item_w29_c_load_se_voice_bank(void);
