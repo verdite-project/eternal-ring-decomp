@@ -8,5 +8,4 @@
 
 extern f32 D_0035C0FC;
 
-void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

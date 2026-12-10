@@ -8,7 +8,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern void enemy_wyvern_set_action(ActorCtrl *ctrl, void *action_fn);
 
 extern f32 D_0035C0E8;
 extern f32 D_0035C0EC;

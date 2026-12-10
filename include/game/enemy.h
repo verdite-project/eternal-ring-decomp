@@ -214,6 +214,22 @@ void enemy_stalker_patrol(ActorCtrl *ctrl, ModelInstance *target);
 void enemy_stalker_wait(ActorCtrl *ctrl);
 void enemy_stalker_die_fade(ActorCtrl *ctrl, ModelInstance *target);
 void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target);
+/* A wyvern action: the sub-handler the wyvern's step handlers run each frame. */
+typedef void (*EnemyActionFn)(ActorCtrl *ctrl);
+
+/* What the wyvern collided with: the owning controller. */
+typedef struct {
+    u8 pad_00[8];
+    ActorCtrl *owner;
+} EnemyHitInfo;
+
+/* Rest length of each bone of the wyvern's neck chain (bones 12 to 18). */
+extern f32 D_01ADE598[7];
+
+void enemy_wyvern_on_collide(ActorCtrl *ctrl, EnemyHitInfo *hit);
+void enemy_wyvern_set_action(ActorCtrl *ctrl, EnemyActionFn action_fn);
+void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor);
+void func_00156890(ActorCtrl *ctrl);
 s32 enemy_wyvern_check_hit_range(ActorCtrl *ctrl, f32 *target_pos);
 s32 enemy_wyvern_on_hit(ActorCtrl *ctrl);
 void enemy_wyvern_update_death(ActorCtrl *ctrl);

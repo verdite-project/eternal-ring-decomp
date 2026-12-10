@@ -6,16 +6,7 @@
 #include "actor.h"
 #include "game/enemy.h"
 
-typedef void (*EnemyActionFn)(ActorCtrl *ctrl);
-
-typedef struct {
-    u8 pad00[8]; /* 0x00 */
-    ActorCtrl *owner; /* 0x08 */
-} EnemyHitInfo;
-
-void enemy_wyvern_on_collide(ActorCtrl *ctrl, EnemyHitInfo *hit);
 void enemy_wyvern_nop(void);
-void enemy_wyvern_set_action(ActorCtrl *ctrl, EnemyActionFn action_fn);
 
 extern f32 D_0035C134;
 extern u8 D_00330360[];

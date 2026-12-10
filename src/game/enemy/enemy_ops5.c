@@ -4,8 +4,6 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-extern void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, void *actor);
-
 void enemy_wyvern_nop(void) {
     volatile u8 pad;
 }

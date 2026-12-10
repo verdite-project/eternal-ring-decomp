@@ -275,7 +275,8 @@ typedef struct ActorWorkWalk {
     s32 sub_cooldown;
     s32 sub_state;
     s32 sub_timer;
-    u8 pad_30[0x14];
+    u8 pad_30[0x10];
+    s32 turn_count;
     s32 aggro_flag;
     f32 target_yaw;
     void *sub_handler;

@@ -5,7 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-extern void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl);
 
 extern f32 D_0035C0F8;
 extern f32 D_0035C114;
