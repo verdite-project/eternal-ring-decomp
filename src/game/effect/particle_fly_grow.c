@@ -2,8 +2,64 @@
 #include "include_asm.h"
 #include "particle.h"
 #include "game/effect.h"
+#include "game/math.h"
+#include "sdk/stdlib.h"
 
-INCLUDE_ASM(func_0015AB40);
+void Particle_UpdateJitterFall(Particle *particle) {
+    ParticleWorkFall *fall;
+    f32 angle;
+    f32 dist;
+    f32 speed;
+    s32 angle_idx;
+    f32 scale_x;
+    f32 scale_y;
+    f32 scale_z;
+
+    fall = PARTICLE_WORK(particle, ParticleWorkFall);
+    angle = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI + -PI;
+    dist = fall->radius * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f));
+    angle_idx = (s32)((angle * 4096.0f) / TWO_PI) & 0xFFF;
+    speed = fall->speed + fall->accel;
+    particle->pos[0] = fall->center_x - dist * sin_cos_table[angle_idx];
+    particle->pos[2] = fall->center_z - dist * sin_cos_table[angle_idx + 0x400];
+    particle->pos[1] -= speed;
+    fall->speed = speed;
+    if (fall->spin != 0) {
+        particle->rot[2] = PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+    }
+
+    if (particle->pos[1] < (f32)fall->floor_y) {
+        particle->timer = 1;
+
+        return;
+    }
+
+    scale_x = particle->scale[0] - fall->shrink;
+    if (scale_x < 0.0f) {
+        particle->timer = 1;
+
+        return;
+    }
+
+    scale_y = particle->scale[1] - fall->shrink;
+    if (scale_y < 0.0f) {
+        particle->timer = 1;
+
+        return;
+    }
+
+    scale_z = particle->scale[2] - fall->shrink;
+    if (scale_z < 0.0f) {
+        particle->timer = 1;
+
+        return;
+    }
+
+    particle->scale[0] = scale_x;
+    particle->scale[1] = scale_y;
+    particle->scale[2] = scale_z;
+    particle->timer = 2;
+}
 
 void Particle_InitFlyGrow(Particle *particle) {
     s32 pitch_idx;

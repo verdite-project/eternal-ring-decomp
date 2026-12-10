@@ -163,4 +163,5 @@ void Particle_InitScatter(Particle *particle);
 void Particle_InitBounce(Particle *particle);
 void Particle_InitArc(Particle *particle);
 void Particle_CircleCamera(Particle *particle);
+void Particle_UpdateJitterFall(Particle *particle);
 #endif

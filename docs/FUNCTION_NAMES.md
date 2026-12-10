@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 71 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 65 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 66 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -176,6 +176,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015CFA8` | `func_0015CFA8` - -> `Particle_InitArc` 2 | kind 34 init: velocity from speed and the sines and cosines of rot[0] and rot[1], timer |
 | 2026-12-10 | `0015B7F8` | `func_0015B7F8` - -> `Particle_CircleCamera` 2 | kind 25 update: adds the turn change to the turn and the turn to the angle, wraps the angle to -PI..PI and places the particle at radius around the camera on that angle |
 | 2026-12-10 | `0015BAE0` | `func_0015BAE0` - -> `Particle_UpdateChain` 2 | kind 28 update: on the last frame while segments_left > 0 it picks a turn, spawns kind 28 again one segment length further along pitch and yaw with segments_left - 1, sometimes twice; afterwards it fades the colour over the last 30 frames |
+| 2026-12-10 | `0015AB40` | `func_0015AB40` - -> `Particle_UpdateJitterFall` 2 | kind 19 update: each frame puts the particle at a random point within radius of a centre on x and z, drops it by a growing fall speed, optionally rolls it at random, and ends it below the floor height or when a scale shrinks below zero |
 
 ## Functions
 
@@ -1270,6 +1271,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015A440` | Particle_InitSpinGrow | 2 | kind 16 init: growth per frame from scale[0] to scale[1] over the duration, timer, colour step |
 | `0015A7F8` | enemy_act_b_noop | 0 | inherited from the handover, not reviewed |
 | `0015AB28` | enemy_act_b_ember_start | 0 | inherited from the handover, not reviewed |
+| `0015AB40` | Particle_UpdateJitterFall | 2 | kind 19 update: each frame puts the particle at a random point within radius of a centre on x and z, drops it by a growing fall speed, optionally rolls it at random, and ends it below the floor height or when a scale shrinks below zero |
 | `0015ACF8` | Particle_InitFlyGrow | 2 | kind 20 init: pitch and yaw indexes, growth per frame from scale[0] to scale[1], timer, colour step |
 | `0015B178` | enemy_w44_i_noop | 0 | inherited from the handover, not reviewed |
 | `0015B638` | enemy_w39_a_activate_timer_a | 0 | inherited from the handover, not reviewed |

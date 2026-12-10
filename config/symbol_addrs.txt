@@ -1766,6 +1766,7 @@ enemy_act_b_spin_init = 0x0015A228; // type:func
 Particle_InitSpinGrow = 0x0015A440; // type:func
 enemy_act_b_noop = 0x0015A7F8; // type:func
 enemy_act_b_ember_start = 0x0015AB28; // type:func
+Particle_UpdateJitterFall = 0x0015AB40; // type:func
 Particle_InitFlyGrow = 0x0015ACF8; // type:func
 enemy_w44_i_noop = 0x0015B178; // type:func
 enemy_w39_a_activate_timer_a = 0x0015B638; // type:func

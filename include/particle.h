@@ -187,6 +187,23 @@ typedef struct {
     u8 pad_80[0x10];
 } ParticleWorkOrbit;
 
+/* Kinds that fall while they jitter around a centre: the floor height that ends them, the flag for
+   a random roll each frame, the fall speed and its growth per frame, the centre on x and z, the
+   radius of the jitter and the shrink of the scale per frame. */
+typedef struct {
+    u8 pad_00[0x60];
+    s32 floor_y;
+    u8 pad_64[0xB];
+    u8 spin;
+    f32 speed;
+    f32 accel;
+    f32 center_x;
+    f32 center_z;
+    f32 radius;
+    f32 shrink;
+    u8 pad_88[8];
+} ParticleWorkFall;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
