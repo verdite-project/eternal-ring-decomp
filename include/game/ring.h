@@ -135,7 +135,7 @@ void func_001A37C0(Spell *spell);
 void func_001A3A40(Spell *spell);
 void Spell_EmitStarBurst(Spell *spell);
 void player_w40_d_emit_beam_hit(Spell *spell, f32 *pos, f32 *target_pos);
-void func_001A1B90(f32 *pos);
+void Spell_EmitGroundRing(f32 *pos);
 void func_001A21B8(f32 *pos);
 void func_00197850(Spell *spell);
 void CureWaveSpell_SpawnCastSprites(void);

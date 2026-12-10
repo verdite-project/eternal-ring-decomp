@@ -36,7 +36,7 @@ void SkySpell_Fall(Spell *spell) {
     Vector_Copy(ground, spell->pos);
     ring_cast_d_snap_pos_to_ground(ground);
     if (spell->pos[1] > ground[1]) {
-        func_001A1B90(ground);
+        Spell_EmitGroundRing(ground);
         ring_cast_d_spawn_ripple_rings(ground);
         ring_cast_d_spawn_shockwave_rings(ground);
         func_001A21B8(ground);

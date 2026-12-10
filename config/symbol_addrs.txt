@@ -2404,6 +2404,7 @@ player_w35_b_emit_scatter_spark = 0x001A10E0; // type:func
 Spell_EmitFloorSpin = 0x001A12C0; // type:func
 Spell_EmitFloorSpray = 0x001A1490; // type:func
 player_w35_b_snap_to_target = 0x001A1838; // type:func
+Spell_EmitGroundRing = 0x001A1B90; // type:func
 ring_cast_d_spawn_ripple_rings = 0x001A1E10; // type:func
 ring_cast_d_spawn_shockwave_rings = 0x001A2000; // type:func
 ring_cast_d_init_target_ground_pos = 0x001A2438; // type:func
