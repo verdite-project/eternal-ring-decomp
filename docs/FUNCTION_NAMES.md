@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 84 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 85 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -200,6 +200,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00142A68` | `func_00142A68` - -> `SentryScout_StrafeFire` 2 | first two band handlers of the sentry scout (map_w31_j_sentry_action, sentry_scout_*); drifts sideways against the target's facing (vel_x, clamped) and backward, fires shot 0x8B, after a burst of 3-4 shots sets sentry_scout_set_cooldown, and after 60 frames re-picks the band |
 | 2026-12-10 | `0014F7F8` | `func_0014F7F8` - -> `Drake_BreathAttack` 2 | queued by mapobj_drake_idle; plays anim 2, raises the aim, allocates voice 4 at bone 8, emits breath through mapobj_drake_emit_breath until step_timer reaches 128, then returns to mapobj_drake_idle |
 | 2026-12-10 | `001469B8` | `func_001469B8` - -> `Swooper_Lunge` 2 | queued by map_zone_b_action_swoop_b and map_w31_c_recover_push and a band handler of map_zone_b_action_idle_b; adds forward xz velocity bursts on animation 8 and hands over to map_zone_b_action_attack_b once in place |
+| 2026-12-10 | `00145FE8` | `func_00145FE8` - -> `Leaper_HopAside` 2 | called by the map_w30_f patrol step after map_zone_b_set_jump_params; strafes, launches sideways with upward velocity after the take-off animation, spawns jump effects, returns 1 when the landing animation ends |
 
 ## Functions
 
@@ -901,6 +902,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00145F58` | map_zone_b_on_die | 0 | inherited from the handover, not reviewed |
 | `00145F70` | map_zone_b_play_idle_motion | 0 | inherited from the handover, not reviewed |
 | `00145FA8` | map_zone_b_set_jump_params | 0 | inherited from the handover, not reviewed |
+| `00145FE8` | Leaper_HopAside | 2 | called by the map_w30_f patrol step after map_zone_b_set_jump_params; strafes, launches sideways with upward velocity after the take-off animation, spawns jump effects, returns 1 when the landing animation ends |
 | `001462D8` | map_zone_b_spawn_jump_fx_a | 0 | inherited from the handover, not reviewed |
 | `001463F0` | map_zone_b_aim_head_bones | 0 | inherited from the handover, not reviewed |
 | `00146470` | map_zone_b_dispatch_enter_a | 0 | inherited from the handover, not reviewed |

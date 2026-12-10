@@ -14,6 +14,5 @@ typedef struct {
 
 void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, MapW35JHit *hit);
 
-extern f32 D_0035BCF0;
 extern f32 D_0035BCF4;
 #endif

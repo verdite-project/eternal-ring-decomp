@@ -41,7 +41,7 @@ void map_w30_f_patrol_step(ActorCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state = 2;
     /* fallthrough */
     case 2:
-        if (func_00145FE8(ctrl, actor) != 0) {
+        if (Leaper_HopAside(ctrl, actor) != 0) {
             ctrl->step_timer = 0;
             ctrl->wait_timer = entity_rand_range(2, 0x1E);
             ctrl->step_state = 3;

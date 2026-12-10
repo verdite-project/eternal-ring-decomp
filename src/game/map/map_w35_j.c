@@ -4,6 +4,7 @@
 #include "include_asm.h"
 #include "actor.h"
 #include "entity/entity_w31_d.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 

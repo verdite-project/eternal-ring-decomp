@@ -1373,6 +1373,7 @@ map_zone_b_on_hit = 0x00145EF8; // type:func
 map_zone_b_on_die = 0x00145F58; // type:func
 map_zone_b_play_idle_motion = 0x00145F70; // type:func
 map_zone_b_set_jump_params = 0x00145FA8; // type:func
+Leaper_HopAside = 0x00145FE8; // type:func
 map_zone_b_spawn_jump_fx_a = 0x001462D8; // type:func
 map_zone_b_aim_head_bones = 0x001463F0; // type:func
 map_zone_b_dispatch_enter_a = 0x00146470; // type:func
