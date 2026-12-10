@@ -55,7 +55,7 @@ void RingBind_Strike(Spell *spell) {
             sound_ops_a_play_se_3d(0x1FA, 0x3C006C, spell->pos, 2560.0f);
         }
 
-        func_001AA0F8(spell);
+        RingBind_EmitSparks(spell);
     }
 
     if (spell->timer == 1) {

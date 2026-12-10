@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 269 |
-| 1 | subsystem clear, exact role guessed | 63 |
+| 1 | subsystem clear, exact role guessed | 65 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -469,6 +469,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001AA548` | `func_001AA548` - -> `RingSeal_EmitStarBurst` 2 | RingSeal_Strike/Restrike call it when the seal lands; 40-ray star burst, 24 sparks, flash, se 0x216 |
 | 2026-12-10 | `001AA8E0` | `func_001AA8E0` - -> `RingSeal_EmitStrikeGlows` 2 | RingSeal_Strike calls it each frame with the timer: the two side glows (kind 0x76) of RingSeal_EmitSideGlows spinning and moving out by timer*50, a 0x29 flash every 4th frame |
 | 2026-12-10 | `001AAE40` | `func_001AAE40` - -> `RingSeal_EmitRestrikeGlows` 2 | RingSeal_Restrike calls it each frame with the timer: the two side glows (kind 0x76) at a distance that grows with the timer, holds at 384, then swings back on the sine table |
+| 2026-12-10 | `001AA0F8` | `func_001AA0F8` - -> `RingBind_EmitSparks` 1 | RingBind_Strike calls it every frame of its last phase: kind-1 sparks thrown to a random point 32..128 out on a sphere while the timer is under 13, three 0x29 flashes at timer 12 |
+| 2026-12-10 | `001A9948` | `func_001A9948` - -> `RingBind_EmitFlankingSparks` 1 | func_0019BA90 calls it every frame while the timer is 0x1F or more: a kind-1 spark and a kind-3 streak at 384 units to each side of the spell (yaw +/- HALF_PI) |
 
 ## Functions
 
@@ -2267,6 +2269,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A9210` | ring_cast_a_check_target_timeout | 0 | inherited from the handover, not reviewed |
 | `001A9248` | RingBind_EmitStarBurst | 2 | RingBind_Strike calls it at each hit (timers 0x38/0x62/0x94); body is the Spell_EmitStarBurst shape: 24 rays, 12 sparks, flash, se 0x216 |
 | `001A95C8` | RingBind_EmitFinalStarBurst | 2 | RingBind_Strike calls it at timer 0xC before the power-4 hit; longer-lived star burst (life 0x14, 32 sparks) of the same shape |
+| `001A9948` | RingBind_EmitFlankingSparks | 1 | func_0019BA90 calls it every frame while the timer is 0x1F or more: a kind-1 spark and a kind-3 streak at 384 units to each side of the spell (yaw +/- HALF_PI) |
+| `001AA0F8` | RingBind_EmitSparks | 1 | RingBind_Strike calls it every frame of its last phase: kind-1 sparks thrown to a random point 32..128 out on a sphere while the timer is under 13, three 0x29 flashes at timer 12 |
 | `001AA4D8` | ring_cast_a_snap_to_target_center | 0 | inherited from the handover, not reviewed |
 | `001AA548` | RingSeal_EmitStarBurst | 2 | RingSeal_Strike/Restrike call it when the seal lands; 40-ray star burst, 24 sparks, flash, se 0x216 |
 | `001AA8E0` | RingSeal_EmitStrikeGlows | 2 | RingSeal_Strike calls it each frame with the timer: the two side glows (kind 0x76) of RingSeal_EmitSideGlows spinning and moving out by timer*50, a 0x29 flash every 4th frame |

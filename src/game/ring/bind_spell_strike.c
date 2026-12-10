@@ -5,7 +5,7 @@
 
 void func_0019BA90(Spell *spell) {
     if (spell->timer >= 0x1FU) {
-        func_001A9948(spell);
+        RingBind_EmitFlankingSparks(spell);
     } else if (spell->timer == 0x1E) {
         func_001A9DF8(spell);
         ring_act_hide_target(spell);
