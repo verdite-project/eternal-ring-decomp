@@ -23,6 +23,16 @@ typedef struct {
 /* One byte of ParticleParams.ctrl, as the spawners that clear or set one flag reach it. */
 #define PARTICLE_CTRL_BYTE(params, index) (((ParticleCtrlBytes *)&(params)->ctrl)->byte[index])
 
+/* ParticleParams.ctrl as bit-fields: its top byte as one 8-bit field. Spawners that write or
+   rewrite that byte this way load it with lbu (and keep a self-assignment), where a store through
+   PARTICLE_CTRL_BYTE is a plain sb. */
+typedef struct {
+    u32 low : 24;
+    u32 top : 8;
+} ParticleCtrlBits;
+
+#define PARTICLE_CTRL_BITS(params) ((ParticleCtrlBits *)&(params)->ctrl)
+
 /* The spawn parameters as the screen sprite kind (0x35) reads them: the GS TEX0 register of the
    sprite where the others keep life and fade (reached with PARTICLE_PARAMS_AS). */
 typedef struct {

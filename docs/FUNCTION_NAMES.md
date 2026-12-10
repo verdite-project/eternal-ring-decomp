@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 245 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 246 |
 | 1 | subsystem clear, exact role guessed | 40 |
 | 0 | best guess | 1815 |
 
@@ -422,6 +422,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A0960` | `func_001A0960` - -> `Spell_EmitFloorSplash` 2 | spawns 16 particles (kind 0x57) 16 units off the given point at random headings and upward pitches, clipped at the floor below the point (the floorless Spell_EmitGroundSpray spawns 32) |
 | 2026-12-10 | `0019FD10` | `func_0019FD10` - -> `OrbSpell_SpawnRing` 2 | update step of the orb spell (player_spell_orb_update): four particles (kinds 0x80-0x83) on a turning ring of the work radius round the spell, faded in over 60 frames and out after 0x2D0, each with a glow and a trail link (func_00193300) while it has a target |
 | 2026-12-10 | `0019EBC0` | `func_0019EBC0` - -> `Spell_EmitGyroRings` 2 | three ring particles (kind 0x17) at the spell on crossed axes (base, +90 degrees pitch, +90 degrees yaw) turning with the frame counter, each pulsing by its own sine and faded in over the first 60 frames |
+| 2026-12-10 | `0019D090` | `func_0019D090` - -> `Spell_EmitScaledBeam` 2 | Spell_EmitBeam with the beam width scaled by a radius argument (radius * 0.15 / 5 across, radius / 16 deep), palette colour 4 at double strength; ring_act_spawn_random_arc draws its arcs with it |
 
 ## Functions
 
@@ -2121,6 +2122,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019CCA8` | Spell_OrbitPointPair | 3 | Turns two angles in the spell work area each frame and writes the two opposite points at radius on the sphere they give round the spell. |
 | `0019CE20` | ring_act_spawn_random_arc | 0 | inherited from the handover, not reviewed |
 | `0019CF58` | Spell_EmitBeam | 2 | Spawns the beam particle (kinds 0xB/0x2B) from pos to target_pos in palette colour 4 unless they are closer than 50 (the body of player_w40_d_emit_beam_hit with other sizes). |
+| `0019D090` | Spell_EmitScaledBeam | 2 | Spell_EmitBeam with the beam width scaled by a radius argument (radius * 0.15 / 5 across, radius / 16 deep), palette colour 4 at double strength; ring_act_spawn_random_arc draws its arcs with it |
 | `0019D1F0` | player_w37_h_emit_floor_ring | 0 | inherited from the handover, not reviewed |
 | `0019D5C0` | ring_cast_f_probe_max_height | 0 | inherited from the handover, not reviewed |
 | `0019D620` | player_w50_d_emit_dual_burst | 0 | inherited from the handover, not reviewed |

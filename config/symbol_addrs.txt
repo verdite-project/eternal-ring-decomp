@@ -2371,6 +2371,7 @@ ring_act_check_target_timeout = 0x0019CC70; // type:func
 Spell_OrbitPointPair = 0x0019CCA8; // type:func
 ring_act_spawn_random_arc = 0x0019CE20; // type:func
 Spell_EmitBeam = 0x0019CF58; // type:func
+Spell_EmitScaledBeam = 0x0019D090; // type:func
 player_w37_h_emit_floor_ring = 0x0019D1F0; // type:func
 ring_cast_f_probe_max_height = 0x0019D5C0; // type:func
 player_w50_d_emit_dual_burst = 0x0019D620; // type:func

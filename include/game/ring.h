@@ -184,7 +184,7 @@ void func_001AA0F8(Spell *spell);
 void func_001AA548(Spell *spell);
 void func_001AA8E0(Spell *spell, u32 timer);
 void func_001AAE40(Spell *spell, u32 timer);
-void func_0019D090(Spell *spell, f32 *pos, f32 *dst_pos, f32 radius);
+void Spell_EmitScaledBeam(Spell *spell, f32 *pos, f32 *dst_pos, f32 radius);
 void func_0019B6D0(Spell *spell);
 void func_0019B808(Spell *spell, f32 angle, f32 alpha);
 void ring_act_aura_hold(Spell *spell);
