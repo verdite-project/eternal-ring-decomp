@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 276 |
-| 1 | subsystem clear, exact role guessed | 76 |
+| 1 | subsystem clear, exact role guessed | 77 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -489,6 +489,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018B8E8` | `func_0018B8E8` - -> `TrailEmitter_Update` 1 | kind 0x25 update (D_0034BD68): in the first sub_timer frames of every max_timer frames (set by its init from the spawn parameters) spawns a flickering sprite at a random offset across the spell heading, spread over its work scale |
 | 2026-12-10 | `0018BBA0` | `func_0018BBA0` - -> `BurstEmitter_Update` 1 | kind 0x26 update (D_0034BD68): spawns four sprites of kind 0x20 at random pitch and size from the spell, then one of kind 0x1A on the floor height its legacy init stored in state |
 | 2026-12-10 | `0018AAE0` | `func_0018AAE0` - -> `BlastSpell_Update` 2 | kind 0x22 update (D_0034BD68), the blast BlastBoltSpell_Update spawns on a hit: each frame two blast sprites (0xA) round the reversed spell yaw and two sparks (0xE) |
+| 2026-12-10 | `0018B3E8` | `func_0018B3E8` - -> `TargetOrbSpell_Burst` 1 | kind 0x24 state 1 (D_0034C1A0[1]): follows the target, ends on func_0017C738 == 0x100, otherwise plays se 0x1FD and bursts a cross of ring sprites (0x17), a flash (0x22) and 32 sparks (2) |
 
 ## Functions
 
@@ -2024,6 +2025,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018AFD8` | effect_emit_e_beam_init | 0 | inherited from the handover, not reviewed |
 | `0018B198` | effect_emit_e_target_orb_init | 0 | inherited from the handover, not reviewed |
 | `0018B1B0` | effect_emit_e_target_orb_update | 0 | inherited from the handover, not reviewed |
+| `0018B3E8` | TargetOrbSpell_Burst | 1 | kind 0x24 state 1 (D_0034C1A0[1]): follows the target, ends on func_0017C738 == 0x100, otherwise plays se 0x1FD and bursts a cross of ring sprites (0x17), a flash (0x22) and 32 sparks (2) |
 | `0018B8A8` | effect_w36_a_trail_init | 0 | inherited from the handover, not reviewed |
 | `0018B8E8` | TrailEmitter_Update | 1 | kind 0x25 update (D_0034BD68): in the first sub_timer frames of every max_timer frames (set by its init from the spawn parameters) spawns a flickering sprite at a random offset across the spell heading, spread over its work scale |
 | `0018BB80` | effect_w36_a_burst_init | 0 | inherited from the handover, not reviewed |
