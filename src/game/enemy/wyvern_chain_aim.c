@@ -1,5 +1,4 @@
 #include "common.h"
-#include "entity/entity_util.h"
 #include "actor.h"
 #include "game/enemy.h"
 #include "game/entity.h"

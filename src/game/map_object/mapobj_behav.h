@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/map_object.h"
 
 typedef void (*MapObjBehavUpdateFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
@@ -22,12 +23,10 @@ s32 mapobj_leap_move_step(ActorCtrl *ctrl, ModelInstance *actor, MapObjBehavMove
 
 extern u8 D_0032FFF0[];
 extern f32 D_0035BED4;
-extern f32 D_0035BED8;
 extern f32 D_0035BEDC;
 extern f32 D_0035BEE0;
 extern f32 D_0035BEE4;
 extern sceVu0FMATRIX identity_matrix;
-extern f32 D_0035BECC;
 extern f32 D_0035BF0C;
 extern f32 D_0035BF14;
 extern f32 D_0035BF18;

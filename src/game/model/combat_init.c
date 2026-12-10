@@ -2,8 +2,6 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/model.h"
-#include "entity/entity_w31_d.h"
-#include "model/model_ops.h"
 
 void ModelCombat_Init(ActorCtrl *ctrl) {
     ctrl->on_update = model_combat_pause;

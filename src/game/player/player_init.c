@@ -2,7 +2,6 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/player.h"
-#include "entity/entity_w31_d.h"
 
 void func_00133FC0(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action = NULL;

@@ -1,6 +1,5 @@
 #include "common.h"
 #include "actor.h"
-#include "entity/entity_act_c.h"
 #include "game/effect.h"
 #include "game/map.h"
 #include "game/entity.h"

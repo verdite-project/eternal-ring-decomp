@@ -1,7 +1,5 @@
 #include "common.h"
 #include "actor.h"
-#include "entity/entity_util.h"
-#include "map_object/mapobj_behav.h"
 #include "game/entity.h"
 #include "game/map_object.h"
 

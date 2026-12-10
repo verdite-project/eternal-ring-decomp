@@ -1,6 +1,5 @@
 #include "common.h"
 #include "actor.h"
-#include "entity/entity_w41_b.h"
 #include "game/collision.h"
 #include "game/enemy.h"
 #include "game/entity.h"

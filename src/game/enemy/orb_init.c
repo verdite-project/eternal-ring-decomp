@@ -1,6 +1,5 @@
 #include "common.h"
 #include "actor.h"
-#include "effect/effect_behav.h"
 #include "game/effect.h"
 #include "game/enemy.h"
 #include "game/entity.h"

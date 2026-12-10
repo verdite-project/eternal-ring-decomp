@@ -3,8 +3,6 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/model.h"
-#include "entity/entity_w31_d.h"
-#include "entity/entity_w41_b.h"
 
 void Stalker_Init(ActorCtrl *ctrl) {
     ctrl->flags |= 8;

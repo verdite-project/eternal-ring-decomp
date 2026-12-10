@@ -1,8 +1,5 @@
 #include "common.h"
 #include "actor.h"
-#include "entity/entity_act_c.h"
-#include "entity/entity_util.h"
-#include "entity/entity_w31_d.h"
 #include "game/entity.h"
 #include "game/map_object.h"
 

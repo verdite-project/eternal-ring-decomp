@@ -173,10 +173,44 @@ def depth_at(code):
     return out
 
 
-def c_extern(s):
+def kept_reason(s, line):
+    """A kept file-local declaration (rule 15): a plain reason comment on its line or the line
+    before (not an old `// match:` comment, not an offset comment)."""
+    return any(not OFFSET_ONLY.fullmatch(c) and not re.match(r"//\s*match:", c)
+               for k in (line, line - 1) for c in s.comment_on.get(k, ()))
+
+
+def c_externs(s, kept):
     if not s.rel.endswith(".c"):
         return []
-    return [(i + 1, s.lines[i]) for i, l in enumerate(s.code_lines) if re.match(r"\s*extern\b", l)]
+    return [(i + 1, s.lines[i]) for i, l in enumerate(s.code_lines)
+            if re.match(r"\s*extern\b", l) and kept_reason(s, i + 1) == kept]
+
+
+def c_extern(s):
+    return c_externs(s, False)
+
+
+def kept_decl(s):
+    return c_externs(s, True)
+
+
+def legacy_include(s):
+    """#include lines that reach a per-file header under src/game (resolved as compile_c.sh
+    does: the including file's directory, include/, then src/game)."""
+    out = []
+    here = os.path.dirname(s.rel)
+    for i, l in enumerate(s.code_lines):
+        m = re.match(r'\s*#\s*include\s+"([^"]+)"', s.lines[i])
+        if not m:
+            continue
+        for base in (here, "include", "src/game"):
+            p = os.path.normpath(os.path.join(base, m.group(1)))
+            if os.path.exists(os.path.join(ROOT, p)):
+                if p.startswith("src/game/") and p.endswith(".h"):
+                    out.append((i + 1, s.lines[i].strip()))
+                break
+    return out
 
 
 def c_proto(s):
@@ -595,7 +629,8 @@ def make_conflict_checks(sources):
     def proto_conflict(s):
         return [(line, f"{name}: {sig}, but {pindex[name][2]} says {pindex[name][1]}")
                 for line, name, sig, form, is_def in protos.get(s.rel, ())
-                if not is_def and name in pindex and pindex[name][0] != form]
+                if not is_def and name in pindex and pindex[name][0] != form
+                and not (s.rel.endswith(".c") and kept_reason(s, line))]
 
     def data_conflict(s):
         return [(s.line_of(off), f"{name}: {form}, but {dindex[name][1]} says {dindex[name][0]}")
@@ -810,10 +845,11 @@ def clang_diagnostics(cfiles):
 # Driver
 
 DESCRIPTIONS = {
-    "extern_in_c": "`extern` declarations in a .c file",
+    "extern_in_c": "`extern` declarations in a .c file (a kept one, with its reason above, is info)",
     "proto_in_c": "non-static function prototypes at file scope in a .c file",
     "typedef_record_in_c": "`typedef struct|union` in a .c file",
     "game_headers_in_src": "header files under src/game (they belong in include/game/<subsystem>.h)",
+    "legacy_include": "#include of a per-file header under src/game (include/game/<subsystem>.h instead)",
     "label_types": "struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)",
     "label_funcs": "game function names in symbol_addrs.txt with a work-batch or file label",
     "label_files": "game .c file names with a work-batch label, fragment letter or fragment number",
@@ -852,7 +888,7 @@ DESCRIPTIONS = {
     "clang_warnings": "modern clang warnings (-Wall -Wextra), each distinct one once",
 }
 COMPILING = ("period_warnings", "clang_errors", "clang_warnings")
-INFO = ("c_files", "func_names", "kept_volatile", "kept_aligned", "kept_section", "kept_register")
+INFO = ("c_files", "func_names", "kept_decl", "kept_volatile", "kept_aligned", "kept_section", "kept_register")
 
 
 def build_checks(game, quick):
@@ -866,6 +902,7 @@ def build_checks(game, quick):
         "proto_in_c": c_proto,
         "typedef_record_in_c": c_typedef_record,
         "game_headers_in_src": game_header_in_src,
+        "legacy_include": legacy_include,
         "label_types": make_type_label({pascal(st) for st in stems}),
         "d_refs": d_refs,
         "raw_offset": raw_offset,
@@ -907,6 +944,7 @@ def build_checks(game, quick):
         whole["period_warnings"] = period_warnings(cfiles)
         whole["clang_errors"], whole["clang_warnings"] = clang_diagnostics(cfiles)
     info = {
+        "kept_decl": kept_decl,
         "kept_volatile": make_spelling("volatile", True),
         "kept_aligned": make_spelling("aligned", True),
         "kept_section": make_spelling("section", True),

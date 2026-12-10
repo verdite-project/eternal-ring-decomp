@@ -1,8 +1,9 @@
 #include "common.h"
-#include "core/core_w28_a.h"
-#include "enemy/enemy_ai.h"
 #include "game/enemy.h"
 #include "game/math.h"
+
+/* Retail called it with no prototype in scope, so as returning int; it returns nothing. */
+extern s32 Memory_ZeroWords(void *dst, s32 word_count);
 
 void *Shockwave_Spawn(s32 type, f32 *pos, f32 *dir, s32 duration, f32 strength, f32 radius) {
     ShockwaveEffect *wave;

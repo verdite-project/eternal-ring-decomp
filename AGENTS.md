@@ -48,7 +48,8 @@ author and the reviewer.
 12. One header per subsystem, `include/game/<subsystem>.h`, laid out as: constants, forward
     types, type definitions, extern data, prototypes, inline functions. Self-contained. Records
     shared by several subsystems go in `include/common.h` or `include/<thing>.h`. No per-unit
-    headers.
+    headers; a file not in `config/lint_legacy.txt` includes none of the old ones under `src/game`
+    (lint `legacy_include`).
 13. One declaration each. A function has exactly one prototype, in the header of the subsystem
     that defines it. A global is declared once there. **No `extern` and no non-static prototype
     in a `.c` file.** File-local functions are `static`.

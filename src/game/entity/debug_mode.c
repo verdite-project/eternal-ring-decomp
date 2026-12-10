@@ -2,7 +2,6 @@
 #include "include_asm.h"
 #include "actor.h"
 #include "game/entity.h"
-#include "entity/entity_w31_d.h"
 
 INCLUDE_ASM(func_00132A08);
 

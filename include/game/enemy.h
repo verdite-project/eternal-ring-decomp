@@ -4,6 +4,23 @@
 #include "common.h"
 #include "actor.h"
 
+/* One shockwave (a pool of 32): kind, strength, radius, timer, position and direction. */
+typedef struct ShockwaveEffect {
+    s8 active_id;
+    s8 type;
+    u8 pad_02[2];
+    f32 strength;
+    f32 radius;
+    s32 timer;
+    f32 pos[4];
+    f32 dir[4];
+    s32 duration;
+    u8 pad_34[0xC];
+} ShockwaveEffect;
+
+typedef void (*ShockwaveCallback)(ShockwaveEffect *wave);
+
+extern ShockwaveEffect D_00205B70[32];
 extern const Vec4 D_00354D70;
 extern const Vec4 D_00354D80;
 extern const Vec4 D_00354D90;

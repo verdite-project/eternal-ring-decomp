@@ -8,6 +8,7 @@
 #include "enemy/enemy_ops.h"
 #include "entity/entity_ops.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 typedef struct {
     EnemyDebugMenu base; /* 0x00 */
@@ -44,21 +45,6 @@ typedef struct {
     u8 pad00[0x0C]; /* 0x00 */
     f32 tune_scale; /* 0x0C */
 } EnemyDebugTuneData;
-
-typedef struct {
-    s8 active_id; /* 0x00 */
-    s8 type; /* 0x01 */
-    u8 pad02[2]; /* 0x02 */
-    f32 strength; /* 0x04 */
-    f32 radius; /* 0x08 */
-    s32 timer; /* 0x0C */
-    f32 pos[4]; /* 0x10 */
-    f32 dir[4]; /* 0x20 */
-    s32 duration; /* 0x30 */
-    u8 pad34[0x0C]; /* 0x34 */
-} ShockwaveEffect; /* 0x40 */
-
-typedef void (*ShockwaveCallback)(ShockwaveEffect *wave);
 
 typedef struct {
     s16 active_id; /* 0x00 */
@@ -109,7 +95,6 @@ extern s32 D_0035C1B8[];
 extern TunerF32Field D_00330638[];
 extern TunerF32Field D_00330660[];
 extern ActorTargetRange enemy_debug_transform;
-extern ShockwaveEffect D_00205B70[32];
 extern ShockwaveCallback D_003306E8[];
 extern f32 sin_cos_table[];
 extern ParticleCallback D_00330738[];

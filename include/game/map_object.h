@@ -6,6 +6,8 @@
 #include "particle.h"
 
 extern f32 D_0032FFE0[];
+extern f32 D_0035BECC;
+extern f32 D_0035BED8;
 extern f32 D_0035BED0;
 extern f32 D_0035BEE8;
 extern f32 D_0035BEEC;

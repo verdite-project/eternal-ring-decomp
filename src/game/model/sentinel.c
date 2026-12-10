@@ -2,7 +2,6 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/model.h"
-#include "entity/entity_w31_d.h"
 
 void Sentinel_Init(ActorCtrl *ctrl) {
     ctrl->push_scale = 0.6f;
