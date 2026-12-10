@@ -27,5 +27,4 @@ typedef struct {
 typedef struct {
     u32 bits; /* 0x00 */
 } CoreW29AStripBits;
-
 #endif
