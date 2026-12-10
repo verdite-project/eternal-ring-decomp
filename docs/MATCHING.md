@@ -531,6 +531,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **A byte store through PARTICLE_CTRL_BYTE does not order the other ParticleParams stores.**
   gcc sees the byte at 0x1F and `fade` at 0x4 of the same base as independent, so moving the
   statements does not move the stores (func_0018B010, 2 off: retail `sb` before `fade`).
+  What does order them is one chained assignment through the bit-field:
+  `PARTICLE_CTRL_BITS(&effect_particle_params)->top = effect_particle_params.ctrl =
+  effect_particle_params.fade = 0;` gives retail's `sw` ctrl early, `sb` top, `sw` fade last
+  (func_0018B010 in `beam_spell.c`, 2 -> 0); the same three stores as separate statements, as
+  any other chain order or with `PARTICLE_CTRL_BYTE` stay 2-3 off under every statement order.
 - **Search the tree for the same body before writing a large function.** func_00187640
   (`ArcBurstSpell_Strike`, 1,428 bytes) is `WaveSpell_Strike` with other palettes and sound
   parameters and matched at once from a copy; similar.json did not list it.
