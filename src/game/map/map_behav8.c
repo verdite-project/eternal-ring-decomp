@@ -22,7 +22,7 @@ void map_lurker_action_attack(MapBehavCtrl *ctrl, ModelInstance *actor) {
         ctrl->hit_flag = 0;
     }
 
-    speed = D_00359954;
+    speed = 0.15f;
     entity_act_c_blend_or_play(ctrl, 1, 8, ctrl->step_timer, 0x10, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 0, 8, ctrl->step_timer, 0x10, speed, 0) != 0) {
         if ((ctrl->hit_flag == 0) && (func_0012FC38(ctrl, 0, 1, 0x14) != 0)) {

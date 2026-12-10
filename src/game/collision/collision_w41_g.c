@@ -19,9 +19,9 @@ void collision_w41_g_ease_bone_aim(CollisionW41GCtrl *ctrl, ModelInstance *actor
         return;
     }
 
-    raw_yaw = entity_w31_a_calc_bone_aim_yaw_wrapped(actor, 4, ctrl->target_pos) + D_00359534;
-    aim_yaw = (raw_yaw - (f32)(s32)(raw_yaw / D_00359534) * D_00359534) - D_00359538;
-    clamped_yaw =
-            (aim_yaw < D_0035953C) ? D_0035953C : ((D_00359540 < aim_yaw) ? D_00359540 : aim_yaw);
+    raw_yaw = entity_w31_a_calc_bone_aim_yaw_wrapped(actor, 4, ctrl->target_pos) + TWO_PI;
+    aim_yaw = (raw_yaw - (f32)(s32)(raw_yaw / TWO_PI) * TWO_PI) - PI;
+    clamped_yaw = (aim_yaw < -0.34906587f) ? -0.34906587f
+                                           : ((0.34906587f < aim_yaw) ? 0.34906587f : aim_yaw);
     entity_act_h_ease_angle_toward(&actor->bones[4].rot[1], clamped_yaw, 30.0f);
 }

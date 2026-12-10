@@ -8,14 +8,12 @@ extern s32 sound_ops_a_play_se_3d_loop();
 
 s32 entity_play_sfx_1c4(EntitySlot *slot) {
     return sound_ops_a_play_se_3d(((EntityActorData *)slot->actor->data)->sfx_ids[0x10],
-            (slot->sfx_params[0][1] << 0x10) | slot->sfx_params[0][0], slot->actor->pos,
-            D_00359190);
+            (slot->sfx_params[0][1] << 0x10) | slot->sfx_params[0][0], slot->actor->pos, 2500.0f);
 }
 
 s32 entity_play_sfx_1c6(EntitySlot *slot) {
     return sound_ops_a_play_se_3d(((EntityActorData *)slot->actor->data)->sfx_ids[0x11],
-            (slot->sfx_params[1][1] << 0x10) | slot->sfx_params[1][0], slot->actor->pos,
-            D_00359194);
+            (slot->sfx_params[1][1] << 0x10) | slot->sfx_params[1][0], slot->actor->pos, 2500.0f);
 }
 
 u8 entity_alloc_voice(EntitySlot *slot, s32 index, s32 param_a, s32 param_b) {

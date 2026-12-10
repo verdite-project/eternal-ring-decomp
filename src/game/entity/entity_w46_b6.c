@@ -29,7 +29,7 @@ void entity_w46_b_combat_attack_step(EntityW46BCtrl *ctrl, ModelInstance *actor)
             case 3:
                 break;
             case 0:
-                model_combat_step_push(ctrl, D_003592E8);
+                model_combat_step_push(ctrl, 0.2f);
             /* fallthrough */
             case 1:
                 func_0012B540(actor, 1, 9, 0);

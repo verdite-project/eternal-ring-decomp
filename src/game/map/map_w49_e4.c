@@ -16,8 +16,8 @@ extern void mapobj_winged_update(MapW49ECtrl *ctrl, ModelInstance *actor);
 void map_w49_e_winged_init(MapW49ECtrl *ctrl) {
     ModelInstance *actor;
 
-    ctrl->hover_height = D_003599D4;
-    ctrl->hover_speed = D_003599D8;
+    ctrl->hover_height = -650.0f;
+    ctrl->hover_speed = 3500.0f;
     ctrl->wing_mode = -1;
     ctrl->track_target = 0;
     ctrl->aim_yaw = 0;

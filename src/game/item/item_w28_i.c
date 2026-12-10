@@ -49,10 +49,10 @@ void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_
         rgba[0] = 0x80;
         rgba[3] = 0x80;
         ring_upload_64x64_texture(0, ring_menu_buffer->desc_buf);
-        tex_uv[0] = D_0035A104;
-        tex_uv[1] = D_0035A104;
-        tex_uv[2] = D_0035A108;
-        tex_uv[3] = D_0035A108;
+        tex_uv[0] = 0.001f;
+        tex_uv[1] = 0.001f;
+        tex_uv[2] = 0.999f;
+        tex_uv[3] = 0.999f;
         coords[0][0] = (pos_x + 0x6C8) * 16;
         coords[0][1] = (pos_y + 0x794) * 16;
         coords[1][0] = (pos_x + 0x708) * 16;

@@ -22,7 +22,7 @@ extern void func_0014C110(void);
 extern void map_w30_b_attack_action(void);
 
 void mapobj_step_idle_motion(MapObjCtrl *ctrl) {
-    entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->action_timer, 0x14, D_003599C4, 1);
+    entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->action_timer, 0x14, 0.2f, 1);
 }
 
 void mapobj_nop_action(void) {}
@@ -30,7 +30,7 @@ void mapobj_nop_action(void) {}
 void mapobj_step_chase_motion(MapObjCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, D_0035BE20);
     entity_actor_move_forward(actor, D_0035BE1C);
-    entity_act_c_blend_or_play(ctrl, 1, 1, ctrl->action_timer, 0x14, D_003599C8, 1);
+    entity_act_c_blend_or_play(ctrl, 1, 1, ctrl->action_timer, 0x14, 0.2f, 1);
 }
 
 void mapobj_update_primary(MapObjCtrl *ctrl, ModelInstance *actor) {

@@ -41,7 +41,7 @@ void enemy_wyvern_action_hover(EnemyCtrl *ctrl) {
 }
 
 void enemy_wyvern_action_descend(EnemyCtrl *ctrl) {
-    if (entity_act_c_blend_or_play(ctrl, 2, 0, ctrl->phase_timer, 0x3C, D_00359C24, 0) != 0) {
+    if (entity_act_c_blend_or_play(ctrl, 2, 0, ctrl->phase_timer, 0x3C, 0.08f, 0) != 0) {
         enemy_wyvern_set_action(ctrl, enemy_wyvern_action_idle);
     }
 }
@@ -55,7 +55,7 @@ void enemy_wyvern_action_recoil(EnemyCtrl *ctrl) {
         ctrl->phase += 1;
     }
 
-    if (entity_act_c_blend_or_play(ctrl, 2, 0x11, ctrl->phase_timer, 0x28, D_00359C28, 0) != 0) {
+    if (entity_act_c_blend_or_play(ctrl, 2, 0x11, ctrl->phase_timer, 0x28, 0.3f, 0) != 0) {
         enemy_wyvern_set_action(ctrl, enemy_wyvern_action_descend);
     }
 }

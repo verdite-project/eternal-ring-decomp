@@ -60,7 +60,7 @@ void map_lurker_init(MapBehavCtrl *ctrl) {
 void map_lurker_action_idle(MapBehavCtrl *ctrl) {
     f32 speed;
 
-    speed = D_00359928;
+    speed = 0.2f;
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x1E, speed, 1);
     entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->step_timer, 0x1E, speed, 1);
     entity_w41_b_set_band_step_handler(ctrl, map_lurker_action_attack, map_lurker_action_alert,
@@ -75,7 +75,7 @@ void map_lurker_action_alert(MapBehavCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state += 1;
     }
 
-    speed = D_0035992C;
+    speed = 0.1f;
     entity_act_c_blend_or_play(ctrl, 1, 0xC, ctrl->step_timer, 0xA, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 0, 0xC, ctrl->step_timer, 0xA, speed, 0) != 0) {
         if (entity_act_c_is_anim_finished(actor, 0, 0xC) != 0) {

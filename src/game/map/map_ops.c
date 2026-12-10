@@ -6,5 +6,5 @@ extern u8 entity_alloc_voice(
         MapEntityCtrl *ctrl, s32 index, s32 param_a, f32 *bone_pos, f32 volume);
 
 void map_stalker_alloc_voice(MapEntityCtrl *ctrl) {
-    entity_alloc_voice(ctrl, 4, 0x7F, ctrl->actor->bones[13].mat[3], D_0035996C);
+    entity_alloc_voice(ctrl, 4, 0x7F, ctrl->actor->bones[13].mat[3], 1500.0f);
 }

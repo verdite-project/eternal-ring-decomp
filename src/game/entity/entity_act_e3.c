@@ -46,7 +46,7 @@ void entity_act_e_debug_sound_test(EntityActECtrl *ctrl) {
 }
 
 void entity_act_e_debug_transform_tuner(EntityActECtrl *ctrl, ModelInstance *actor) {
-    f32 rad_scale = D_00359230;
+    f32 rad_scale = PI;
 
     entity_tuner_fields[0].target = &actor->pos[0];
     entity_tuner_fields[1].target = &actor->pos[1];

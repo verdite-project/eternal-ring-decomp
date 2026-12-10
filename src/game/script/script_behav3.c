@@ -76,7 +76,7 @@ void script_behav_init_guard(ScriptBehavCtrl *ctrl) {
     ctrl->on_hit_b = script_behav_guard_on_hit;
     ctrl->on_damage = script_behav_guard_on_damage;
     if (actor->clip_dist == 0.0f) {
-        actor->clip_dist = D_003594D0;
+        actor->clip_dist = 3000.0f;
     }
 
     ctrl->state_flag = (s8)D_0035BABC;
@@ -85,7 +85,7 @@ void script_behav_init_guard(ScriptBehavCtrl *ctrl) {
 }
 
 void script_behav_guard_idle_enter(ScriptBehavCtrl *ctrl) {
-    entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, D_003594D4);
+    entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.1f);
     entity_w41_b_set_band_step_handler(ctrl, script_behav_guard_attack, script_behav_guard_alert,
             script_behav_guard_alert, func_0013BD90, NULL);
 }
@@ -94,7 +94,7 @@ void script_behav_guard_patrol(ScriptBehavCtrl *ctrl) {
     f32 cur_dist;
 
     script_behav_guard_reset_anim(ctrl);
-    if (entity_w31_d_abs_turn_toward_target(ctrl, 15.0f) <= D_003594D8) {
+    if (entity_w31_d_abs_turn_toward_target(ctrl, 15.0f) <= 1.2217306f) {
         if (entity_w41_b_set_band_step_handler(ctrl, script_behav_guard_attack,
                     script_behav_guard_alert, NULL, NULL, script_behav_guard_idle_enter) != 0) {
             return;

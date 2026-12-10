@@ -7,7 +7,7 @@ void entity_act_f_idle_turn(EntityActFCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
-        if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, D_0035924C) != 0) {
+        if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.1f) != 0) {
             entity_w44_e_set_forward_velocity(ctrl, D_0035B9DC);
             ctrl->step_state++;
         }
@@ -132,7 +132,7 @@ void entity_act_f_dash_attack(EntityActFCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state++;
     }
 
-    if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, D_00359268) == 0) {
+    if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, 0.08f) == 0) {
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if ((player_combat_flag[0] != 0) && ((rand() % 100) < 0x1F)) {
             entity_w31_d_queue_step_handler(ctrl, entity_act_f_select_next);

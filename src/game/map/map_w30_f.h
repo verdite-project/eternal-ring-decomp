@@ -31,7 +31,6 @@ f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, ModelInstance *actor);
 void map_w30_f_alert_dispatch(MapW30FCtrl *ctrl);
 void map_w30_f_attack_step(MapW30FCtrl *ctrl, ModelInstance *actor);
 
-extern f32 D_003597D0;
 extern f32 D_0035BCDC;
 extern f32 D_0035BCE0;
 extern f32 D_0035BCE4;

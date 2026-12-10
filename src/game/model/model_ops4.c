@@ -53,7 +53,7 @@ void model_combat_on_hit(ModelCtrl *ctrl, ModelInstance *target) {
         ctrl->step_state += 1;
     }
 
-    speed = D_00359354;
+    speed = 0.1f;
     entity_act_c_blend_or_play(ctrl, 0, 2, ctrl->step_timer, 0x14, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 1, 2, ctrl->step_timer, 0x14, speed, 0) != 0) {
         bone_state = target->bones[0].frame_timer;
@@ -130,7 +130,7 @@ void model_combat_evade_check(ModelCtrl *ctrl, ModelHitPayload *hit) {
 }
 
 void model_combat_play_idle(ModelCtrl *ctrl, s16 blend) {
-    f32 speed = D_00359358;
+    f32 speed = 0.08f;
 
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, blend, speed, 1);
     entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->step_timer, blend, speed, 1);

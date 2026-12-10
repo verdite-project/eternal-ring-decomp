@@ -57,14 +57,13 @@ void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target) {
             }
 
             if (entity_w46_h_clamp_and_check_pos(NULL, ctrl, target->pos) != 0) {
-                raw_angle = entity_calc_xz_yaw(target->pos, ctrl->aim_pos) + D_003593A4;
-                raw_angle -= (f32)(s32)(raw_angle / D_003593A4) * D_003593A4;
-                delta_yaw = entity_act_h_wrap_angle_diff(raw_angle - D_003593A8, target->rot[1]);
-                delta_yaw = (delta_yaw < D_003593AC)
-                                    ? D_003593AC
-                                    : ((delta_yaw > D_003593B0) ? D_003593B0 : delta_yaw);
+                raw_angle = entity_calc_xz_yaw(target->pos, ctrl->aim_pos) + TWO_PI;
+                raw_angle -= (f32)(s32)(raw_angle / TWO_PI) * TWO_PI;
+                delta_yaw = entity_act_h_wrap_angle_diff(raw_angle - PI, target->rot[1]);
+                delta_yaw = (delta_yaw < -HALF_PI) ? -HALF_PI
+                                                   : ((delta_yaw > HALF_PI) ? HALF_PI : delta_yaw);
             } else {
-                delta_yaw = (f32)entity_rand_signed_range(0x1E, 0x5A) * D_003593B4 / 180.0f;
+                delta_yaw = (f32)entity_rand_signed_range(0x1E, 0x5A) * PI / 180.0f;
             }
 
             abs_yaw = delta_yaw;

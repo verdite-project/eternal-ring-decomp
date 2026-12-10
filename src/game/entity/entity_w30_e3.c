@@ -8,7 +8,7 @@ void *entity_w30_e_spawn_aimed_spell_at_offset(EntityW30ECtrl *ctrl, u16 effect_
     f32 aim_pos[4];
     f32 rot[4];
     f32 dir[4];
-    f32 pi_val = D_0035909C;
+    f32 pi_val = HALF_PI;
 
     aim_pos[0] = ctrl->target_pos[0] + offset_xz * cosf(pi_val - ctrl->target_rot[1]);
     aim_pos[2] = ctrl->target_pos[2] + offset_xz * sinf(pi_val - ctrl->target_rot[1]);

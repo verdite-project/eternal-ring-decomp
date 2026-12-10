@@ -34,12 +34,12 @@ void map_lurker_action_step(MapBehavCtrl *ctrl, ModelInstance *actor) {
         return;
     }
 
-    speed = D_00359948;
+    speed = 0.2f;
     entity_act_c_blend_or_play(ctrl, 1, 0xE, ctrl->step_timer, 6, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 0, 0xE, ctrl->step_timer, 6, speed, 0) != 0) {
-        angle = entity_calc_xz_yaw(actor->pos, ctrl->target_pos) + D_0035994C;
-        wrapped = angle - ((s32)(angle / D_0035994C) * D_0035994C);
-        delta = entity_act_h_wrap_angle_diff(wrapped - D_00359950, ctrl->target_yaw);
+        angle = entity_calc_xz_yaw(actor->pos, ctrl->target_pos) + TWO_PI;
+        wrapped = angle - ((s32)(angle / TWO_PI) * TWO_PI);
+        delta = entity_act_h_wrap_angle_diff(wrapped - PI, ctrl->target_yaw);
         ctrl->turn_step += 1;
         if (entity_lerp_actor_yaw(ctrl, ctrl->turn_step, 0x14, ctrl->target_yaw, delta) != 0) {
             entity_w41_b_set_band_step_handler(ctrl, map_lurker_action_attack, func_0014A238,

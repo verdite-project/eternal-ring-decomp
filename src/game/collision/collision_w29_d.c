@@ -45,7 +45,7 @@ void collision_w29_d_boss_patrol(CollisionW29DCtrl *ctrl) {
         return;
     }
 
-    entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x78, 1, D_00359518);
+    entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x78, 1, 0.1f);
     elapsed = ctrl->state_timer + 1;
     ctrl->state_timer = elapsed;
     if (elapsed >= 0x259) {
@@ -59,7 +59,7 @@ void collision_w29_d_boss_attack(CollisionW29DCtrl *ctrl) {
         ctrl->step_state += 1;
     }
 
-    if (entity_act_c_blend_or_play(ctrl, 0, 0xE, ctrl->step_timer, 0x14, D_0035951C, 0) != 0) {
+    if (entity_act_c_blend_or_play(ctrl, 0, 0xE, ctrl->step_timer, 0x14, 0.15f, 0) != 0) {
         ctrl->attack_active = 1;
         entity_w31_d_queue_step_handler(ctrl, collision_w29_d_boss_attack_recover);
     }

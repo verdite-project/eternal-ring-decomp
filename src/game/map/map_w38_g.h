@@ -20,7 +20,6 @@ typedef struct {
 void map_w38_g_hover_guard_drop_step(MapW38GCtrl *ctrl, ModelInstance *actor);
 void map_w38_g_hover_guard_idle_step(MapW38GCtrl *ctrl);
 
-extern f32 D_00359774;
 extern s32 pad_buttons_pressed;
 extern f32 D_0035BC88;
 extern f32 D_0035BC8C;

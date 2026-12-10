@@ -36,8 +36,6 @@ typedef void (*EffectEmitCHandler)(EffectEmitCEffect *effect);
 
 extern EffectEmitCSlot D_00210BB0[];
 extern EffectEmitCHandler D_00330938[];
-extern f32 D_00359EA4;
-extern f32 D_00359EA8;
 extern u32 game_frame_counter;
 
 void effect_emit_c_orb_slot_update(EffectEmitCEffect *effect);

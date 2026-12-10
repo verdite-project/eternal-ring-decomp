@@ -33,7 +33,7 @@ s32 mapobj_winged_toggle_shot_anim(s32 anim_id) {
 }
 
 s32 mapobj_winged_blend_idle(MapObjCtrl *ctrl, s32 timer) {
-    return entity_act_c_blend_or_play(ctrl, 0, 0, timer, 0x28, D_003599F0, 1);
+    return entity_act_c_blend_or_play(ctrl, 0, 0, timer, 0x28, 0.08f, 1);
 }
 
 void mapobj_winged_update(MapObjCtrl *ctrl, ModelInstance *actor) {

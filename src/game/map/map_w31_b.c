@@ -20,14 +20,14 @@ extern void map_w44_a_wing_strafe_step(MapW31BCtrl *ctrl, ModelInstance *actor);
 void map_w31_b_idle_step(MapW31BCtrl *ctrl) {
     if (ctrl->sub_state == 0) {
         entity_w31_d_turn_toward_target(ctrl, D_0035BE7C);
-        entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->phase_timer, 0x14, D_00359A04, 1);
+        entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->phase_timer, 0x14, 0.2f, 1);
     }
 }
 
 void map_w31_b_move_forward_step(MapW31BCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, D_0035BE7C);
     entity_actor_move_forward(actor, D_0035BE78);
-    entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->phase_timer, 0x14, D_00359A08, 1);
+    entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->phase_timer, 0x14, 0.2f, 1);
 }
 
 void map_w31_b_rise_step(MapW31BCtrl *ctrl, ModelInstance *actor) {
@@ -38,7 +38,7 @@ void map_w31_b_rise_step(MapW31BCtrl *ctrl, ModelInstance *actor) {
     phase_timer = ctrl->phase_timer;
     switch (sub_state) {
     case 0:
-        if (entity_act_c_blend_or_play(ctrl, 1, 0xD, phase_timer, 8, D_00359A0C, 1) != 0) {
+        if (entity_act_c_blend_or_play(ctrl, 1, 0xD, phase_timer, 8, 0.35f, 1) != 0) {
             ctrl->step_timer = 0;
             sub_state = 1;
         }
@@ -46,7 +46,7 @@ void map_w31_b_rise_step(MapW31BCtrl *ctrl, ModelInstance *actor) {
         break;
     case 1:
         entity_act_h_ease_f32_clamped(
-                &actor->pos[1], ctrl->target_pos[1] - D_0035BE50, D_00359A10, D_0035BE68);
+                &actor->pos[1], ctrl->target_pos[1] - D_0035BE50, 0.1f, D_0035BE68);
         if ((ctrl->step_timer >= 0x1F) && (entity_act_c_is_anim_finished(actor, 1, 0xD) != 0)) {
             func_0012B540(actor, 1, 0, 1);
         }
@@ -71,8 +71,8 @@ void map_w31_b_descend_step(MapW31BCtrl *ctrl, ModelInstance *actor) {
     /* fallthrough */
     case 1:
         entity_act_h_ease_f32_clamped(
-                &actor->pos[1], ctrl->target_pos[1] - D_0035BE4C, D_00359A14, D_0035BE60);
-        entity_act_c_blend_or_play(ctrl, 1, 0xE, phase_timer, 0x1E, D_00359A18, 0);
+                &actor->pos[1], ctrl->target_pos[1] - D_0035BE4C, 0.1f, D_0035BE60);
+        entity_act_c_blend_or_play(ctrl, 1, 0xE, phase_timer, 0x1E, 0.08f, 0);
         if (map_w31_b_get_target_height_diff(ctrl) > (-D_0035BE4C - 100.0f)) {
             map_w31_b_set_action_if_changed(ctrl, map_w44_a_wing_strafe_step);
 

@@ -22,7 +22,7 @@ void collision_w42_i_boss_strike(CollisionW42ICtrl *ctrl, ModelInstance *actor) 
         ctrl->step_state += 1;
     /* fallthrough */
     case 1:
-        if (entity_act_c_blend_or_play(ctrl, 0, 0xD, ctrl->step_timer, 0x5A, D_00359514, 0) != 0) {
+        if (entity_act_c_blend_or_play(ctrl, 0, 0xD, ctrl->step_timer, 0x5A, 0.1f, 0) != 0) {
             actor->anim_flags &= 0xFE;
             ctrl->state_timer = 0;
             ctrl->patrol_timer = 0;

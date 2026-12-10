@@ -23,7 +23,7 @@ void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
     /* fall through */
     case 1:
         if (ctrl->action_timer <= 0 || entity_ctrl_dist_xz_to_target(ctrl) > D_0035C11C ||
-                entity_ctrl_abs_yaw_diff_to_target(ctrl) > (D_0035C118 * D_00359BFC) / 180.0f) {
+                entity_ctrl_abs_yaw_diff_to_target(ctrl) > (D_0035C118 * PI) / 180.0f) {
             ctrl->step_state = 5;
         } else {
             ctrl->step_timer = 0;

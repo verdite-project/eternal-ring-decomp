@@ -65,15 +65,4 @@ extern f32 D_0035BDB8;
 extern f32 D_0035BDBC;
 extern f32 D_0035BDC0;
 extern u8 D_0032FF80[];
-extern f32 D_00359910;
-extern f32 D_00359914;
-extern f32 D_00359918;
-extern f32 D_0035991C;
-extern f32 D_00359920;
-extern f32 D_00359928;
-extern f32 D_0035992C;
-extern f32 D_00359948;
-extern f32 D_0035994C;
-extern f32 D_00359950;
-extern f32 D_00359954;
 #endif

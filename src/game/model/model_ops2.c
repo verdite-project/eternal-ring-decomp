@@ -121,7 +121,7 @@ void model_combat_approach(ModelCtrl *ctrl, ModelInstance *target) {
         ctrl->step_state += 1;
     }
 
-    speed = D_00359330;
+    speed = 0.2f;
     entity_act_c_step_blend_and_play(ctrl, 1, 1, ctrl->step_timer, 4, speed, 1);
     entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 4, speed, 1);
     if (model_w48_d_can_dodge_or_turn(ctrl, target, 1) == 0) {
@@ -190,7 +190,7 @@ void model_combat_dodge_left(ModelCtrl *ctrl, ModelInstance *target) {
 }
 
 void model_combat_lunge(ModelCtrl *ctrl, ModelInstance *target) {
-    f32 speed = D_00359334;
+    f32 speed = 0.1f;
 
     entity_act_c_blend_or_play(ctrl, 0, 0xF, ctrl->step_timer, 0xA, speed, 1);
     if (entity_act_c_blend_or_play(ctrl, 1, 0xF, ctrl->step_timer, 0xA, speed, 1) != 0) {

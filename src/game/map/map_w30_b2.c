@@ -85,7 +85,7 @@ void map_w30_b_on_die(MapW30BCtrl *ctrl) {
         ctrl->step_state += 1;
     /* fallthrough */
     case 1:
-        if (entity_act_c_blend_channels(ctrl, 3, 2, ctrl->step_timer, 0xA, 0, D_003599C0) != 0) {
+        if (entity_act_c_blend_channels(ctrl, 3, 2, ctrl->step_timer, 0xA, 0, 0.3f) != 0) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }

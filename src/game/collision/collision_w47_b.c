@@ -20,8 +20,8 @@ void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, ModelInstance *a
     if (ctrl->step_state == 0) {
         entity_play_sfx_1c6(ctrl);
         collision_act_b_sync_parent_flag(ctrl);
-        ctrl->aim_pos[0] = entity_act_h_rand_signed_range_f32(D_003595D8, D_003595DC);
-        ctrl->fall_accel = D_003595E0;
+        ctrl->aim_pos[0] = entity_act_h_rand_signed_range_f32(0.34906587f, HALF_PI);
+        ctrl->fall_accel = 0.7f;
         ctrl->step_state += 1;
         ctrl->velocity[1] = 0.0f;
     }

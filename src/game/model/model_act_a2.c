@@ -28,7 +28,7 @@ void model_act_a_attack_step(ModelActACtrl *ctrl, ModelInstance *target) {
         ctrl->hit_flag = 0;
     }
 
-    if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, D_00359458) != 0) {
+    if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, 0.15f) != 0) {
         if (target->bones[0].frame_timer == 0xF) {
             func_0012F9C0(ctrl, 2);
         }
@@ -76,7 +76,7 @@ void model_act_a_on_death(ModelActACtrl *ctrl, ModelInstance *target) {
 }
 
 s32 model_act_a_step_turn_anim(ModelActACtrl *ctrl) {
-    s32 done = entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, D_0035945C);
+    s32 done = entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, 0.1f);
 
     if (done != 0) {
         ctrl->actor->anim_flags &= 0xFE;

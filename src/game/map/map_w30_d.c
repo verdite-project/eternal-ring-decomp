@@ -100,7 +100,7 @@ void map_w30_d_swoop_step(MapW30DCtrl *ctrl, ModelInstance *actor) {
     switch (state) {
     case 0:
         ctrl->track_target = 0;
-        if (entity_act_c_blend_channels(ctrl, 5, 8, ctrl->step_timer, 0x32, 0, D_00359B1C) != 0) {
+        if (entity_act_c_blend_channels(ctrl, 5, 8, ctrl->step_timer, 0x32, 0, 0.1f) != 0) {
             ctrl->step_timer = 0;
             ctrl->step_state++;
         }
@@ -122,7 +122,7 @@ void map_w30_d_swoop_step(MapW30DCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 2:
-        if (entity_act_c_blend_channels(ctrl, 5, 0, ctrl->step_timer, 0x3C, 1, D_00359B20) != 0) {
+        if (entity_act_c_blend_channels(ctrl, 5, 0, ctrl->step_timer, 0x3C, 1, 0.1f) != 0) {
             entity_w31_d_queue_step_handler(ctrl, effect_behav_raise_head);
         }
 

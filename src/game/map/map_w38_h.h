@@ -24,7 +24,6 @@ typedef struct {
 void map_w38_h_flyer_takeoff(MapW38HFlyerCtrl *ctrl, ModelInstance *target);
 void map_w38_h_flyer_spit_attack(MapW38HFlyerCtrl *ctrl, ModelInstance *target);
 
-extern f32 D_003598B0;
 extern f32 D_0035BD7C;
 extern f32 D_0035BD80;
 #endif

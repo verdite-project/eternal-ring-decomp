@@ -44,7 +44,4 @@ void map_w30_b_special_action(MapW30BCtrl *ctrl, ModelInstance *actor);
 void map_w30_b_attack_action(MapW30BCtrl *ctrl);
 void map_w30_b_on_hit(MapW30BCtrl *ctrl);
 void map_w30_b_on_die(MapW30BCtrl *ctrl);
-
-extern f32 D_003599B8;
-extern f32 D_003599C0;
 #endif

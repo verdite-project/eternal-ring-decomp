@@ -18,9 +18,9 @@ s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelInstance *target, s3
         yaw_diff = 180.0f;
     }
 
-    entity_w31_d_move_forward_xz_velocity(ctrl, D_00359364, 8.0f);
+    entity_w31_d_move_forward_xz_velocity(ctrl, 0.4f, 8.0f);
     result = 0;
-    if (!(D_00359368 < yaw_diff)) {
+    if (!(0.5235988f < yaw_diff)) {
         delta[0] = ctrl->target_pos[0] - target->pos[0];
         delta[2] = ctrl->target_pos[2] - target->pos[2];
         in_front = 1;

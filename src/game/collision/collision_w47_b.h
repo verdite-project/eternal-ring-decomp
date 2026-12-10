@@ -18,8 +18,4 @@ typedef struct {
 } CollisionW47BCtrl;
 
 void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, ModelInstance *actor);
-
-extern f32 D_003595D8;
-extern f32 D_003595DC;
-extern f32 D_003595E0;
 #endif

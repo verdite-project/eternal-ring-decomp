@@ -54,7 +54,6 @@ typedef void (*ItemActGParticleInitFn)(ItemActGParticle *particle);
 extern ItemActGCdArchive cd_archive_state;
 extern ItemActGParticleInitFn D_00349640[];
 extern const s8 D_003559B0[];
-extern f32 D_0035A154;
 extern ItemActGParticle *D_0035B8D8;
 extern ItemActGCdReq item_cd_req;
 

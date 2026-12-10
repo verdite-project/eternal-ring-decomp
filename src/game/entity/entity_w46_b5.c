@@ -13,12 +13,12 @@ void entity_w46_b_combat_wander(EntityW46BCtrl *ctrl, ModelInstance *actor) {
     ctrl->phase = 0;
     if (ctrl->step_state == 0) {
         ctrl->wait_timer = entity_rand_range(0x78, 0x12C);
-        yaw_offset = ((f32)entity_rand_signed_range(0xA, 0x2D) * D_003592D0) / 180.0f;
+        yaw_offset = ((f32)entity_rand_signed_range(0xA, 0x2D) * PI) / 180.0f;
         ctrl->step_state++;
         ctrl->turn_start_yaw = actor->rot[1] + yaw_offset;
     }
 
-    anim_speed = D_003592D4;
+    anim_speed = 0.1f;
     entity_act_c_try_play_anim(ctrl, 1, 0, anim_speed, 1);
     ctrl->wait_timer--;
     if (ctrl->wait_timer < 0) {

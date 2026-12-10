@@ -19,6 +19,4 @@ typedef struct {
 } CollisionW42ICtrl;
 
 void collision_w42_i_boss_strike(CollisionW42ICtrl *ctrl, ModelInstance *actor);
-
-extern f32 D_00359514;
 #endif

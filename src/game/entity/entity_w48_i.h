@@ -32,10 +32,6 @@ struct EntityW48ICtrl {
 };
 
 extern u8 player_combat_flag[];
-extern const f32 D_0035930C;
-extern const f32 D_00359310;
-extern const f32 D_00359314;
-extern const f32 D_00359318;
 
 extern s32 entity_act_c_blend_channels(
         void *ctrl, u32 channel_mask, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 blend_speed);

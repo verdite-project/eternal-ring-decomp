@@ -39,17 +39,10 @@ void map_w31_b_approach_step(MapW31BCtrl *ctrl, ModelInstance *actor);
 void map_w31_b_nop_a(void);
 void map_w31_b_nop_b(void);
 
-extern f32 D_00359A04;
-extern f32 D_00359A08;
-extern f32 D_00359A0C;
-extern f32 D_00359A10;
-extern f32 D_00359A14;
-extern f32 D_00359A18;
 extern f32 D_0035BE4C;
 extern f32 D_0035BE50;
 extern f32 D_0035BE60;
 extern f32 D_0035BE68;
 extern f32 D_0035BE78;
 extern f32 D_0035BE7C;
-extern f32 D_00359A24;
 #endif

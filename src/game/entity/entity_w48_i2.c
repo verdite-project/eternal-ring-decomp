@@ -9,7 +9,7 @@ void entity_w48_i_player_alert_blend(EntityW48ICtrl *ctrl, ModelInstance *target
     }
 
     ctrl->sub_phase = 1;
-    if (entity_act_c_blend_channels(ctrl, 3, 0xF, (s16)ctrl->step_timer, 0xA, 0, D_0035930C) != 0) {
+    if (entity_act_c_blend_channels(ctrl, 3, 0xF, (s16)ctrl->step_timer, 0xA, 0, 0.3f) != 0) {
         target->anim_flags &= 0xFD;
     }
 
@@ -20,9 +20,9 @@ void entity_w48_i_player_alert_blend(EntityW48ICtrl *ctrl, ModelInstance *target
 }
 
 void entity_w48_i_player_alert_push(EntityW48ICtrl *ctrl, ModelInstance *target) {
-    entity_act_c_blend_channels(ctrl, 3, 0xA, (s16)ctrl->step_timer, 5, 0, D_00359310);
+    entity_act_c_blend_channels(ctrl, 3, 0xA, (s16)ctrl->step_timer, 5, 0, 0.3f);
     ctrl->sub_phase = 1;
-    if (model_combat_apply_push(ctrl, target, D_00359314) <= D_00359318) {
+    if (model_combat_apply_push(ctrl, target, 0.8f) <= 0.05f) {
         ctrl->sub_phase = 0;
         entity_w31_d_queue_step_handler(ctrl, player_combat_alert_turn);
     }

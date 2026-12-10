@@ -13,9 +13,6 @@ typedef struct {
 
 typedef void (*TexOpsCCallback)(ModelInstance *slot);
 
-extern f32 D_00358CB8;
-extern f32 D_00358CBC;
-extern f32 D_00358CC0;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;

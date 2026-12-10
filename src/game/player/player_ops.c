@@ -14,7 +14,7 @@ extern f32 entity_w46_b_turn_bone_aim(PlayerCtrl *ctrl, f32 limit);
 extern void entity_w46_b_idle_effect_step(PlayerCtrl *ctrl, ModelInstance *actor);
 
 void player_motion_idle_blend(PlayerCtrl *ctrl) {
-    entity_motion_op_b930(ctrl, 0, ctrl->step_timer, 0x1E, 1, D_003592A8);
+    entity_motion_op_b930(ctrl, 0, ctrl->step_timer, 0x1E, 1, 0.1f);
 }
 
 void player_idle_enter(PlayerCtrl *ctrl) {
@@ -31,12 +31,12 @@ void player_idle_wait(PlayerCtrl *ctrl) {
         ctrl->action_flags.parts.wait_timer = delay;
     }
 
-    entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x28, 1, D_003592AC);
+    entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x28, 1, 0.08f);
     yaw_diff = entity_w46_b_turn_bone_aim(ctrl, 30.0f);
     ctrl->action_flags.parts.wait_timer -= 1;
     if (ctrl->action_flags.parts.wait_timer <= 0) {
         ctrl->action_flags.parts.wait_timer = 0;
-        if (yaw_diff <= D_003592B0) {
+        if (yaw_diff <= 0.17453294f) {
             entity_w31_d_queue_step_handler(ctrl, entity_w46_b_idle_effect_step);
         }
     }

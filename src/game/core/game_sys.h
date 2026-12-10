@@ -15,7 +15,6 @@ extern sceVu0FMATRIX world_view_matrix;
 extern GameWork game_work_state;
 extern u8 menu_spell_slots[];
 extern s8 D_003541F0[];
-extern f32 D_00358CC4;
 extern u32 game_frame_counter;
 extern s8 D_0035B950[];
 

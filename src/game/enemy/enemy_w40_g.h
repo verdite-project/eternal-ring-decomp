@@ -39,8 +39,6 @@ extern void enemy_wyvern_aim_wing(EnemyW40GCtrl *ctrl, s32 bone_idx, f32 offset_
 
 extern EnemyW40GAimLimits D_00330340;
 extern EnemyW40GAimLimits D_00330350;
-extern f32 D_00359C2C;
-extern f32 D_00359C30;
 extern f32 D_0035C0E8;
 extern f32 D_0035C100;
 extern f32 D_0035C104;

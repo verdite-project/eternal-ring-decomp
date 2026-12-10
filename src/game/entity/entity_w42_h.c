@@ -34,7 +34,7 @@ void entity_w42_h_select_band_action(EntityW42HCtrl *ctrl) {
         entity_w31_d_queue_step_handler(ctrl, entity_act_f_idle_turn);
         break;
     case 4:
-        entity_motion_op_b6b0(ctrl, 0, 1, D_00359248);
+        entity_motion_op_b6b0(ctrl, 0, 1, 0.1f);
         break;
     default:
         break;

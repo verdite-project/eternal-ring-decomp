@@ -10,7 +10,7 @@ void map_w31_b_nop_init(void) {}
 
 void map_w31_b_approach_step(MapW31BCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, 40.0f);
-    entity_actor_move_forward(actor, D_00359A24);
+    entity_actor_move_forward(actor, 0.1f);
 }
 
 void map_w31_b_nop_a(void) {}

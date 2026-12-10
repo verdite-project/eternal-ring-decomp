@@ -29,11 +29,11 @@ extern s32 model_w32_a_get_target_band_and_aim(ModelW41DCtrl *ctrl);
 extern void model_w32_a_set_sub_handler(ModelW41DCtrl *ctrl, void *sub_handler);
 
 void model_w41_d_sentinel_start_dash(ModelW41DCtrl *ctrl, s32 band) {
-    f32 raw_angle = entity_calc_xz_yaw(ctrl->actor->pos, ctrl->target_pos) + D_003593F0;
+    f32 raw_angle = entity_calc_xz_yaw(ctrl->actor->pos, ctrl->target_pos) + TWO_PI;
 
     ctrl->dash_count = band;
-    raw_angle -= (f32)(s32)(raw_angle / D_003593F0) * D_003593F0;
-    ctrl->target_yaw = raw_angle - D_003593F4;
+    raw_angle -= (f32)(s32)(raw_angle / TWO_PI) * TWO_PI;
+    ctrl->target_yaw = raw_angle - PI;
     entity_w31_d_queue_step_handler(ctrl, func_00137CE0);
 }
 
@@ -60,7 +60,7 @@ void model_w41_d_idle_or_approach(ModelW41DCtrl *ctrl) {
     if (model_w43_h_queue_band_step_handler(ctrl, model_w28_f_melee_attack,
                 model_w28_f_walk_approach, model_w28_f_walk_approach, model_w28_f_walk_approach,
                 NULL) == 0) {
-        entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, D_003593F8);
+        entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.1f);
     }
 }
 

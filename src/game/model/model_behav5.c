@@ -41,7 +41,7 @@ void model_behav_sentinel_on_damage(ModelBehavCtrl *ctrl) {
     }
 
     if (effect_push_step_primary(ctrl, 3) != 0) {
-        ctrl->push_scale = D_003593E8;
+        ctrl->push_scale = 0.6f;
         ctrl->sub_phase = 1;
         entity_w31_d_queue_step_handler(ctrl, model_behav_sentinel_idle);
         model_w41_d_sentinel_start_dash(ctrl, entity_ctrl_get_target_band(ctrl));

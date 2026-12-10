@@ -13,7 +13,7 @@ s32 mapobj_toggle_attack_anim(s32 anim_id) {
 }
 
 s32 mapobj_blend_idle_anim(MapObjCtrl *ctrl, s32 timer) {
-    return entity_act_c_blend_or_play(ctrl, 0, 0, timer, 0x28, D_003599D0, 1);
+    return entity_act_c_blend_or_play(ctrl, 0, 0, timer, 0x28, 0.08f, 1);
 }
 
 void mapobj_aim_upper_bones(MapObjCtrl *ctrl, ModelInstance *actor) {

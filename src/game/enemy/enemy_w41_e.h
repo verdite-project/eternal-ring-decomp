@@ -39,7 +39,6 @@ extern s32 func_0012B540(EnemyW41EActor *actor, s32 channel, s32 anim_id, s32 lo
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(EnemyW41ECtrl *ctrl, s32 channel);
 
-extern f32 D_00359BFC;
 extern f32 D_0035C118;
 extern f32 D_0035C11C;
 extern f32 D_0035C120;

@@ -36,8 +36,8 @@ s32 ui_w36_j_spell_align_to_target(UiW36JSpell *spell) {
 
     actor = target->actor;
     spell->timer = 0xC9;
-    pitch_idx = (s32)((actor->rot[0] * 4096.0f) / D_0035B608) & 0xFFF;
-    yaw_idx = (s32)((actor->rot[1] * 4096.0f) / D_0035B608) & 0xFFF;
+    pitch_idx = (s32)((actor->rot[0] * 4096.0f) / TWO_PI) & 0xFFF;
+    yaw_idx = (s32)((actor->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
     spell->pos[0] =
             actor->pos[0] - (sin_cos_table[pitch_idx + 0x400] * 192.0f * sin_cos_table[yaw_idx]);
     spell->pos[1] = (actor->pos[1] - (actor->height * 0.5f)) - (sin_cos_table[pitch_idx] * 192.0f);

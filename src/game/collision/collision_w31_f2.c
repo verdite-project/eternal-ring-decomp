@@ -22,7 +22,7 @@ void collision_w31_f_init_ctrl(CollisionW31FCtrl *ctrl) {
     }
 
     ctrl->clip_dist = clip_dist;
-    ctrl->scaled_clip_dist = clip_dist * D_00359544;
+    ctrl->scaled_clip_dist = clip_dist * TWO_PI;
     ctrl->on_default_mode = mapobj_behav_get_default_mode;
     ctrl->on_hit_a = collision_w31_f_on_hit;
     ctrl->on_hit_b = collision_w31_f_on_hit;

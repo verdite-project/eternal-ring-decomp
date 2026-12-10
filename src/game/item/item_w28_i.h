@@ -9,8 +9,6 @@ typedef struct {
     u8 desc_buf[0x8000]; /* 0x2200 */
 } ItemW28IMenuBuffer;
 
-extern f32 D_0035A104;
-extern f32 D_0035A108;
 extern u8 *item_info_table;
 extern u8 *spell_entry_table;
 extern u8 *magic_info_table;

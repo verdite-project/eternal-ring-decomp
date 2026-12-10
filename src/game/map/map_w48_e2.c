@@ -59,11 +59,11 @@ void map_w48_e_flyer_evade_check(
     Vector_Subtract(delta, collider->pos, hit_info->pos);
     entity_actor_world_to_local_delta(delta, ctrl->actor, delta);
     if (local_pos[0] >= 0.0f) {
-        roll_angle = D_00359A6C;
+        roll_angle = 0.69813174f;
         strafe_speed = -D_0035BEE4;
     } else {
         strafe_speed = D_0035BEE4;
-        roll_angle = D_00359A70;
+        roll_angle = -0.69813174f;
     }
 
     ctrl->roll_angle = roll_angle;
@@ -77,6 +77,6 @@ void map_w48_e_flyer_evade_check(
     Vector_ApplyMatrix(goal_pos, rot_mat, local_offset);
     Vector_Add(goal_pos, ctrl->actor->pos, goal_pos);
     mapobj_flyer_set_goal_pos(ctrl, goal_pos[0], goal_pos[1], goal_pos[2]);
-    mapobj_flyer_play_anim_a(ctrl, 0xB, 0xF, 0, D_00359A74);
+    mapobj_flyer_play_anim_a(ctrl, 0xB, 0xF, 0, 0.1f);
     entity_w31_d_queue_step_handler(ctrl, mapobj_flyer_land_or_recover);
 }

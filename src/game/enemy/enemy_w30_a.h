@@ -46,8 +46,6 @@ extern void func_00155CA8(EnemyW30ACtrl *ctrl, ModelInstance *actor);
 extern void func_00156178(EnemyW30ACtrl *ctrl);
 extern void enemy_w37_j_wyvern_sweep_step(EnemyW30ACtrl *ctrl);
 
-extern f32 D_00359BEC;
-extern f32 D_00359BF0;
 extern f32 D_0035C0F8;
 extern f32 D_0035C114;
 

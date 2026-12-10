@@ -15,7 +15,7 @@ void map_w38_h_flyer_takeoff(MapW38HFlyerCtrl *ctrl, ModelInstance *target) {
 
     switch (ctrl->step_state) {
     case 0:
-        blend_speed = D_003598B0;
+        blend_speed = 0.2f;
         entity_act_c_blend_or_play(ctrl, 1, 8, ctrl->step_timer, 0x14, blend_speed, 0);
         if (entity_act_c_blend_or_play(ctrl, 0, 8, ctrl->step_timer, 0x14, blend_speed, 0) != 0) {
             ctrl->velocity[0] = 0.0f;

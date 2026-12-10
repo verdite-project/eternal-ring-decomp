@@ -16,8 +16,8 @@ void mapobj_winged_hover_rise(MapObjCtrl *ctrl) {
         ctrl->velocity[0] = 0.0f;
         break;
     case 1:
-        entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->step_timer, 0x14, D_003599DC, 1);
-        ctrl->velocity[1] += D_003599E0;
+        entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->step_timer, 0x14, 0.2f, 1);
+        ctrl->velocity[1] += 0.7f;
         if (entity_ctrl_apply_vertical_step(ctrl, ctrl->velocity[1]) != 0) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;

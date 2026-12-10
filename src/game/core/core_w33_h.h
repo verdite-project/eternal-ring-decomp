@@ -22,8 +22,6 @@ typedef struct {
 
 extern Camera game_camera;
 extern CoreW33HRenderWork player_render_work;
-extern f32 D_00358DBC;
-extern f32 D_00358DC0;
 
 extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern void Vector_Copy(f32 *dst, f32 *src);

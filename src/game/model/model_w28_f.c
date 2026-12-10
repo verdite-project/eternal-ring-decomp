@@ -99,7 +99,7 @@ void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelInstance *target) {
         ctrl->hit_flag = 0;
     }
 
-    if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, D_003593FC) != 0) {
+    if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, 0.15f) != 0) {
         ctrl->stance_flag = 1;
         if (target->bones[3].frame_timer == 1) {
             func_0012F9C0(ctrl, 2);
@@ -126,7 +126,7 @@ void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelInstance *target) {
 void model_w28_f_leap_attack(ModelW28FCtrl *ctrl, ModelInstance *target) {
     switch (ctrl->step_state) {
     case 0:
-        if (entity_ctrl_abs_yaw_diff_to_target(ctrl) >= D_00359400) {
+        if (entity_ctrl_abs_yaw_diff_to_target(ctrl) >= HALF_PI) {
             entity_w31_d_call_step_handler(ctrl, model_w28_f_turn_to_target);
 
             return;
@@ -200,14 +200,14 @@ void model_w28_f_on_death(ModelW28FCtrl *ctrl, ModelInstance *target) {
 void model_w28_f_sub_nop(ModelW28FCtrl *ctrl, ModelInstance *target) {}
 
 void model_w28_f_sub_blend_idle(ModelW28FCtrl *ctrl) {
-    entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->sub_timer, 0x14, D_00359404, 1);
+    entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->sub_timer, 0x14, 0.1f, 1);
 }
 
 void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelInstance *target) {
     f32 raw_angle;
     f64 abs_yaw;
 
-    entity_act_c_try_play_anim(ctrl, 1, 0, 0, D_00359408);
+    entity_act_c_try_play_anim(ctrl, 1, 0, 0, 0.2f);
     ctrl->aim_sub_flag = 1;
     if (ctrl->sub_state == 0) {
         ctrl->sub_cooldown = entity_rand_range(0x3C, 0xB4);
@@ -216,10 +216,9 @@ void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelInstance *target) {
 
     ctrl->sub_cooldown -= 1;
     if ((ctrl->sub_cooldown < 0) && (ctrl->active_flag != 0)) {
-        raw_angle =
-                entity_w31_a_calc_bone_aim_yaw_wrapped(target, 0x11, ctrl->target_pos) + D_0035940C;
-        raw_angle -= (f32)(s32)(raw_angle / D_0035940C) * D_0035940C;
-        abs_yaw = (f64)(raw_angle - D_00359410);
+        raw_angle = entity_w31_a_calc_bone_aim_yaw_wrapped(target, 0x11, ctrl->target_pos) + TWO_PI;
+        raw_angle -= (f32)(s32)(raw_angle / TWO_PI) * TWO_PI;
+        abs_yaw = (f64)(raw_angle - PI);
         if (abs_yaw < 0.0) {
             abs_yaw = -abs_yaw;
         }
@@ -313,19 +312,17 @@ void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelInstance *target) {
 }
 
 f32 model_w28_f_face_target(ModelW28FCtrl *ctrl, ModelInstance *target, f32 rate) {
-    f32 yaw = entity_calc_xz_yaw(target->pos, ctrl->target_pos) + D_0035941C;
+    f32 yaw = entity_calc_xz_yaw(target->pos, ctrl->target_pos) + TWO_PI;
 
-    yaw -= (f32)(s32)(yaw / D_0035941C) * D_0035941C;
-    yaw -= D_00359420;
-    entity_act_h_ease_angle_toward(
-            &target->rot[1], yaw + ((D_0035BA30 * D_00359420) / 180.0f), rate);
+    yaw -= (f32)(s32)(yaw / TWO_PI) * TWO_PI;
+    yaw -= PI;
+    entity_act_h_ease_angle_toward(&target->rot[1], yaw + ((D_0035BA30 * PI) / 180.0f), rate);
 
     return yaw;
 }
 
 s32 model_w28_f_step_idle_anim(ModelW28FCtrl *ctrl, s32 timer) {
-    return entity_motion_op_b890(
-            ctrl, (ctrl->stance_flag != 0) ? 0xA : 0, timer, 0x14, 1, D_00359424);
+    return entity_motion_op_b890(ctrl, (ctrl->stance_flag != 0) ? 0xA : 0, timer, 0x14, 1, 0.2f);
 }
 
 void model_w28_f_reset_walk(ModelW28FCtrl *ctrl) {

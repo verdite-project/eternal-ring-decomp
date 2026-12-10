@@ -40,10 +40,6 @@ struct EntityW46BCtrl {
 };
 
 extern u8 player_combat_flag[];
-extern f32 D_003592B4;
-extern f32 D_003592D0;
-extern f32 D_003592D4;
-extern f32 D_003592E8;
 
 extern s32 entity_act_c_blend_or_play(
         EntityW46BCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);

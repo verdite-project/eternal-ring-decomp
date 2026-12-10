@@ -27,10 +27,6 @@ extern s32 entity_motion_op_b890(
         EnemyW44ICtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_w31_d_turn_toward_target(EnemyW44ICtrl *ctrl, f32 speed);
 extern s32 entity_w41_b_has_entity_id(EnemyW44ICtrl *ctrl, s32 entity_id);
-
-extern f32 D_00359B6C;
-extern f32 D_00359B70;
-
 s32 enemy_w44_i_count_active_spawns(EnemyW44ICtrl *ctrl);
 void enemy_w44_i_deactivate_spawns(EnemyW44ICtrl *ctrl);
 void enemy_w44_i_hop_step(EnemyW44ICtrl *ctrl);

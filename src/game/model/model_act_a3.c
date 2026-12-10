@@ -20,14 +20,14 @@ void model_act_a_flyer_move(ModelActACtrl *ctrl) {
     f64 abs_pitch;
 
     if (phase != 0) {
-        entity_motion_op_b6b0(ctrl, 0x10, 1, D_0035948C);
+        entity_motion_op_b6b0(ctrl, 0x10, 1, 0.1f);
         ctrl->move_speed *= D_0035BA74;
         if (ctrl->move_speed < D_0035BA78) {
             ctrl->sub_phase = 0;
             ctrl->step_timer = 0;
         }
     } else {
-        if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x17, 1, D_00359490) != 0) {
+        if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x17, 1, 0.18f) != 0) {
             if (actor->bones[7].frame_timer == 5) {
                 sound_ops_a_play_se_simple(((ModelActAModel *)ctrl->actor->data)->model_id, 0x7F);
             }

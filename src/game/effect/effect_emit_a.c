@@ -24,8 +24,8 @@ void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 sha
     color[1] = color[2];
     color[0] = color[2];
     func_00166410(0x29, 0, 0);
-    tex_uv[2] = u_base + D_0035A0F8;
-    tex_uv[3] = v_base + D_0035A0F8;
+    tex_uv[2] = u_base + 0.1874f;
+    tex_uv[3] = v_base + 0.1874f;
     coords[0][0] = (pos_x + 0x6C0) * 16;
     coords[0][1] = (pos_y + 0x790) * 16;
     coords[1][0] = (pos_x + 0x6D8) * 16;

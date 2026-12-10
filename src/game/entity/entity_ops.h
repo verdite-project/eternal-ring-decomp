@@ -59,6 +59,4 @@ s32 func_00120DA0(EntitySlot *slot, s32 mode);
 void func_0012C208(EntitySlot *slot, s32 mode);
 
 extern s32 D_0035B9A0[];
-extern f32 D_00359190;
-extern f32 D_00359194;
 #endif

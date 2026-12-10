@@ -7,8 +7,6 @@
 typedef struct EntityW42HCtrl EntityW42HCtrl;
 typedef struct EntityW42HActor EntityW42HActor;
 
-extern f32 D_00359248;
-
 extern s32 rand(void);
 extern s32 entity_ctrl_get_target_band(EntityW42HCtrl *ctrl);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12

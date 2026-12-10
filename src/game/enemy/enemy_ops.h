@@ -77,13 +77,10 @@ void enemy_debug_menu_init(void);
 void enemy_debug_menu_set_state(EnemyDebugMenu *menu, EnemyDebugMenuFn handler);
 
 extern f32 D_0035C134;
-extern f32 D_00359C24;
-extern f32 D_00359C28;
 extern u8 D_00330360[];
 extern u8 D_00330370[];
 extern f32 D_0035C128;
 extern f32 game_camera[];
-extern f32 D_00359C38;
 extern s32 pad_debug_buttons_held;
 extern s32 pad_debug_buttons_pressed;
 extern f32 D_0035C138;

@@ -39,8 +39,4 @@ void model_w41_d_sentinel_start_dash(ModelW41DCtrl *ctrl, s32 band);
 void model_w41_d_init_biped(ModelW41DCtrl *ctrl);
 void model_w41_d_idle_or_approach(ModelW41DCtrl *ctrl);
 void model_w41_d_patrol(ModelW41DCtrl *ctrl, ModelInstance *target);
-
-extern f32 D_003593F0;
-extern f32 D_003593F4;
-extern f32 D_003593F8;
 #endif

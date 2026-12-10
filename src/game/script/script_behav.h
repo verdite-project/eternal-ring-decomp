@@ -106,18 +106,8 @@ void script_behav_drop_shield_zero(ScriptBehavCtrl *ctrl);
 void script_behav_boss_idle(ScriptBehavCtrl *ctrl);
 void script_behav_boss_alert(ScriptBehavCtrl *ctrl);
 
-extern f32 D_003594D0;
-extern f32 D_003594D4;
-extern f32 D_003594D8;
 extern f32 D_0035BABC;
-extern f32 D_003594DC;
-extern f32 D_003594E0;
-extern f32 D_003594E4;
 extern f32 D_0035BAB0;
 extern f32 D_0035BAB4;
 extern f32 D_0035BAB8;
-extern f32 D_003594FC;
-extern f32 D_00359500;
-extern f32 D_0035950C;
-extern f32 D_00359510;
 #endif

@@ -36,7 +36,7 @@ void model_act_a_init_handlers(ModelActACtrl *ctrl) {
 }
 
 void model_act_a_idle_anim(ModelActACtrl *ctrl) {
-    entity_motion_op_b930(ctrl, 0, ctrl->step_timer, 0x270F, 0, D_0035943C);
+    entity_motion_op_b930(ctrl, 0, ctrl->step_timer, 0x270F, 0, 0.01f);
 }
 
 void model_act_a_patrol_turn(ModelActACtrl *ctrl, ModelInstance *target) {
@@ -54,16 +54,16 @@ void model_act_a_patrol_turn(ModelActACtrl *ctrl, ModelInstance *target) {
         rand_deg = entity_rand_signed_range(0x14, 0x46);
         ctrl->turn_steps = 0;
         ctrl->step_state += 1;
-        ctrl->target_delta = (f32)rand_deg * D_00359440 / 180.0f;
+        ctrl->target_delta = (f32)rand_deg * PI / 180.0f;
     }
 
     ctrl->wait_timer -= 1;
     if (ctrl->wait_timer > 0) {
-        entity_motion_op_b6b0(ctrl, 0, 1, D_00359444);
+        entity_motion_op_b6b0(ctrl, 0, 1, 0.1f);
         ctrl->step_timer = 0;
     } else {
         ctrl->wait_timer = 0;
-        if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 6, 1, D_00359448) != 0) {
+        if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 6, 1, 0.3f) != 0) {
             ctrl->turn_steps += 1;
             if (entity_lerp_actor_yaw(
                         ctrl, ctrl->turn_steps, 0x14, ctrl->saved_yaw, ctrl->target_delta) != 0) {
@@ -74,8 +74,8 @@ void model_act_a_patrol_turn(ModelActACtrl *ctrl, ModelInstance *target) {
 }
 
 void model_act_a_check_alert(ModelActACtrl *ctrl) {
-    entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 6, 1, D_0035944C);
-    if (entity_w31_d_abs_turn_toward_target(ctrl, 20.0f) <= D_00359450) {
+    entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 6, 1, 0.3f);
+    if (entity_w31_d_abs_turn_toward_target(ctrl, 20.0f) <= 0.08726647f) {
         entity_w31_d_queue_step_handler(ctrl, model_w43_e_approach_step);
     }
 }

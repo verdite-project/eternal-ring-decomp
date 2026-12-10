@@ -38,8 +38,8 @@ void mapobj_winged_turn_and_fly(MapObjCtrl *ctrl) {
         ctrl->step_state += 1;
     /* fallthrough */
     case 1:
-        entity_act_h_ease_angle_toward(&ctrl->wing_tilt, (D_0035BE3C * D_003599E8) / 180.0f, 10.0f);
-        if (entity_act_c_blend_channels(ctrl, 3, 1, ctrl->step_timer, 0x28, 0, D_003599EC) != 0) {
+        entity_act_h_ease_angle_toward(&ctrl->wing_tilt, (D_0035BE3C * PI) / 180.0f, 10.0f);
+        if (entity_act_c_blend_channels(ctrl, 3, 1, ctrl->step_timer, 0x28, 0, 0.2f) != 0) {
             ctrl->step_state += 1;
         }
 

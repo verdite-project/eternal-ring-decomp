@@ -12,7 +12,7 @@ void entity_w46_b_idle_effect_step(EntityW46BCtrl *ctrl, ModelInstance *actor) {
     switch (state) {
     case 0:
         entity_w46_b_turn_bone_aim(ctrl, 10.0f);
-        if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x1E, 0, D_003592B4) != 0) {
+        if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x1E, 0, 0.1f) != 0) {
             model = actor->bones;
             if (model[11].frame_timer == 0x1A) {
                 rot[0] = 0.0f;

@@ -17,7 +17,7 @@ extern s32 entity_w31_d_queue_step_handler(ScriptBehavCtrl *ctrl, void *handler)
 void script_behav_guard_turn_wait(ScriptBehavCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
-        if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, D_003594FC) != 0) {
+        if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, 0.15f) != 0) {
             if (entity_motion_op_ba30(actor, 9) != 0) {
                 ctrl->step_timer = 0;
                 ctrl->step_state++;
@@ -57,7 +57,7 @@ void script_behav_guard_on_damage(ScriptBehavCtrl *ctrl, ModelInstance *actor) {
 }
 
 void script_behav_guard_reset_anim(ScriptBehavCtrl *ctrl) {
-    if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 0, D_00359500) != 0) {
+    if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 0, 0.1f) != 0) {
         ctrl->actor->anim_flags &= 0xFE;
     }
 }

@@ -67,18 +67,9 @@ s32 map_guardian_check_transitions(MapEntityCtrl *ctrl);
 void map_guardian_play_idle(MapEntityCtrl *ctrl);
 s32 map_guardian_check_wait(MapEntityCtrl *ctrl);
 
-extern f32 D_0035996C;
-extern f32 D_00359970;
-extern f32 D_00359974;
-extern f32 D_00359978;
 extern f32 D_0035BDE4;
 extern f32 D_0035BDE8;
 extern s16 D_001FFB06[];
-extern f32 D_00359984;
-extern f32 D_00359988;
-extern f32 D_003599A8;
-extern f32 D_003599AC;
-extern f32 D_003599B0;
 extern f32 D_0035BE00;
 extern f32 D_0035BE04;
 extern f32 D_0035BE08;

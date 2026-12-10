@@ -23,14 +23,8 @@ void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelInstance *target);
 s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelInstance *target, s32 should_turn);
 
 extern f32 D_001FF46C[];
-extern f32 D_00359338;
-extern f32 D_0035933C;
-extern f32 D_00359340;
-extern f32 D_00359344;
 extern f32 D_0035B9F4;
 extern f32 D_0035B9F8;
 extern f32 D_0035B9FC;
 extern f32 D_0035BA00;
-extern f32 D_00359364;
-extern f32 D_00359368;
 #endif

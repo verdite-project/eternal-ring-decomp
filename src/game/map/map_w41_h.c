@@ -44,7 +44,7 @@ void map_w41_h_flyer_takeoff(MapW41HCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 2:
-        anim_speed = D_00359A50;
+        anim_speed = 0.2f;
         entity_act_c_blend_or_play(ctrl, 0, 9, ctrl->step_timer, 4, anim_speed, 0);
         if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 4, anim_speed, 0) != 0) {
             ctrl->descend_flag = 1;
@@ -85,7 +85,7 @@ void map_w41_h_flyer_hover(MapW41HCtrl *ctrl) {
     }
 
     target_band = mapobj_flyer_steer_to_goal(ctrl, 1);
-    if (mapobj_flyer_play_anim_a(ctrl, 1, 0xF, 1, D_00359A54) == 0) {
+    if (mapobj_flyer_play_anim_a(ctrl, 1, 0xF, 1, 0.2f) == 0) {
         ctrl->descend_flag = 1;
 
         return;

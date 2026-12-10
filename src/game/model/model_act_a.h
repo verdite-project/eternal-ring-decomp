@@ -58,16 +58,6 @@ s32 model_act_a_step_turn_anim(ModelActACtrl *ctrl);
 void model_act_a_init_flyer(ModelActACtrl *ctrl);
 void model_act_a_flyer_move(ModelActACtrl *ctrl);
 
-extern f32 D_0035943C;
-extern f32 D_00359440;
-extern f32 D_00359444;
-extern f32 D_00359448;
-extern f32 D_0035944C;
-extern f32 D_00359450;
-extern f32 D_00359458;
-extern f32 D_0035945C;
-extern f32 D_0035948C;
-extern f32 D_00359490;
 extern f32 D_0035BA68;
 extern f32 D_0035BA6C;
 extern f32 D_0035BA70;

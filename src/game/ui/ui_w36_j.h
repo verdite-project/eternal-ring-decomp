@@ -29,7 +29,6 @@ typedef void (*UiW36JStateFunc)(UiW36JSpell *spell);
 extern f32 sin_cos_table[];
 extern UiW36JStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
-extern f32 D_0035B608;
 
 extern void Vector_Copy(void *dst, void *src);
 extern s32 func_0017C738(UiW36JSpell *spell, s32 param, f32 scale);

@@ -24,7 +24,7 @@ s32 model_combat_on_damage(ModelCtrl *ctrl, ModelDamageInfo *damage) {
         return 1;
     }
 
-    if (entity_ctrl_abs_target_angle(ctrl, ctrl->actor->pos) > D_0035931C) {
+    if (entity_ctrl_abs_target_angle(ctrl, ctrl->actor->pos) > 572.95776f) {
         ctrl->sub_phase = 0;
 
         return 1;
@@ -49,13 +49,13 @@ s32 model_combat_can_attack(ModelCtrl *ctrl, ModelInstance *target) {
     f32 *target_pos;
 
     yaw_diff = entity_w31_d_abs_turn_toward_target(ctrl, 15.0f);
-    entity_w31_d_move_forward_xz_velocity(ctrl, D_00359320, 8.0f);
+    entity_w31_d_move_forward_xz_velocity(ctrl, 0.4f, 8.0f);
     if ((entity_w47_d_clamp_pos_radius(0, ctrl, ctrl->target_pos) != 0) &&
             (entity_w47_d_clamp_pos_radius(0, ctrl, target->pos) != 0)) {
         return 0;
     }
 
-    if (yaw_diff > D_00359324) {
+    if (yaw_diff > 0.5235988f) {
         return 0;
     }
 

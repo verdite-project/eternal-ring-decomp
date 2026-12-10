@@ -24,7 +24,7 @@ void script_behav_guard_alert(ScriptBehavCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         ctrl->timer_10 = entity_rand_range(0xB4, 0x12C);
-        if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, D_003594DC) != 0) {
+        if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.1f) != 0) {
             ctrl->step_timer = 0;
             ctrl->step_state++;
         }
@@ -71,7 +71,7 @@ void script_behav_guard_attack(ScriptBehavCtrl *ctrl, ModelInstance *actor) {
     switch (state) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
-        if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 4, 0, D_003594E0) != 0) {
+        if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 4, 0, 0.3f) != 0) {
             if (actor->bones[0].frame_timer >= 0x1E) {
                 ctrl->hit_flag = 0;
                 ctrl->step_state++;
@@ -109,7 +109,7 @@ void script_behav_guard_attack(ScriptBehavCtrl *ctrl, ModelInstance *actor) {
 }
 
 void script_behav_guard_attack_end(ScriptBehavCtrl *ctrl) {
-    if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x28, 0, D_003594E4) != 0) {
+    if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x28, 0, 0.07f) != 0) {
         entity_w31_d_queue_step_handler(ctrl, script_behav_guard_patrol);
     }
 

@@ -46,6 +46,4 @@ void collision_w31_f_step_update(CollisionW31FCtrl *ctrl);
 void collision_w31_f_on_hit(CollisionW31FCtrl *ctrl);
 void collision_w31_f_on_damage(CollisionW31FCtrl *ctrl, ModelInstance *actor);
 void collision_w31_f_reset_motion_timers(CollisionW31FCtrl *ctrl);
-
-extern f32 D_00359544;
 #endif

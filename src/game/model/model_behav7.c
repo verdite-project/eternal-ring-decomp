@@ -8,7 +8,7 @@ extern s32 entity_motion_op_b890(
 
 s32 model_behav_step_wing_flap(ModelBehavCtrl *ctrl) {
     s32 done = entity_motion_op_b890(
-            ctrl, (ctrl->turn_side != 0) ? 8 : 9, ctrl->step_timer, 0x3C, 0, D_003593EC);
+            ctrl, (ctrl->turn_side != 0) ? 8 : 9, ctrl->step_timer, 0x3C, 0, 0.05f);
 
     if (done != 0) {
         ctrl->actor->anim_flags &= ~1;

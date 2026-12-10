@@ -20,11 +20,4 @@ typedef struct {
 
 void entity_w37_e_combat_advance(EntityW37ECtrl *ctrl, ModelInstance *actor);
 void entity_w37_e_recover_push(EntityW37ECtrl *ctrl, ModelInstance *actor);
-
-extern f32 D_003592DC;
-extern f32 D_003592E0;
-extern f32 D_003592EC;
-extern f32 D_003592F0;
-extern f32 D_003592F4;
-extern f32 D_003592F8;
 #endif

@@ -56,7 +56,7 @@ void stage_model_draw_alt_pass(ModelInstance *model) {
     sceVu0FMATRIX view_mat;
 
     sceVu0CopyMatrix(view_mat, world_view_matrix);
-    view_mat[3][2] += D_00358CC4;
+    view_mat[3][2] += 5000.0f;
     LightMatrix_BuildScaled(model, light_mat, color_mat);
     func_0010CA48(model);
     sceGsSyncPath(0, 0);

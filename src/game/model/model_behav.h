@@ -97,19 +97,5 @@ s32 model_behav_step_wing_flap(ModelBehavCtrl *ctrl);
 
 extern f32 arena_center_pos[];
 extern f32 D_0032FE30[];
-extern f32 D_00359360;
-extern f32 D_00359380;
-extern f32 D_00359384;
-extern f32 D_00359388;
-extern f32 D_0035938C;
-extern f32 D_00359390;
-extern f32 D_00359394;
-extern f32 D_003593A4;
-extern f32 D_003593A8;
-extern f32 D_003593AC;
-extern f32 D_003593B0;
-extern f32 D_003593B4;
 extern f32 D_0032FE58[];
-extern f32 D_003593E8;
-extern f32 D_003593EC;
 #endif

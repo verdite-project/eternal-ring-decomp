@@ -18,7 +18,7 @@ void script_behav_boss_idle(ScriptBehavCtrl *ctrl) {
                 collision_w42_i_boss_strike, script_behav_boss_alert, script_behav_boss_alert,
                 NULL) == 0) {
         collision_w31_f_set_track_flag(ctrl, 0);
-        entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x14, D_0035950C, 0);
+        entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x14, 0.1f, 0);
     }
 }
 
@@ -26,6 +26,6 @@ void script_behav_boss_alert(ScriptBehavCtrl *ctrl) {
     collision_w31_f_set_track_flag(ctrl, 2);
     if (entity_w41_b_set_band_step_handler(ctrl, collision_w42_i_boss_strike,
                 collision_w42_i_boss_strike, NULL, NULL, collision_w29_d_boss_patrol) == 0) {
-        entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x5A, 1, D_00359510);
+        entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x5A, 1, 0.1f);
     }
 }

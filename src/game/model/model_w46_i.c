@@ -31,7 +31,7 @@ void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelInstance *target) {
     /* fall through */
     case 1:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
-        if (entity_motion_op_b890(ctrl, 0x11, ctrl->step_timer, 0x14, 0, D_003593DC) != 0) {
+        if (entity_motion_op_b890(ctrl, 0x11, ctrl->step_timer, 0x14, 0, 0.1f) != 0) {
             model_behav_calc_beam_origin(beam_pos, target);
             beam_rot[0] = 0.0f;
             beam_rot[1] = target->rot[1];
@@ -43,9 +43,9 @@ void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelInstance *target) {
         return;
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 20.0f);
-        alpha = model_behav_get_beam_alpha(ctrl) + D_003593E0;
-        if (alpha >= D_003593E4) {
-            alpha = D_003593E4;
+        alpha = model_behav_get_beam_alpha(ctrl) + 0.016666668f;
+        if (alpha >= 0.99f) {
+            alpha = 0.99f;
             entity_motion_op_b540(target, 0x12, 0);
             ctrl->step_timer = 0;
             ctrl->step_state += 1;

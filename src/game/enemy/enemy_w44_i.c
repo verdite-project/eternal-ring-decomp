@@ -46,8 +46,8 @@ void enemy_w44_i_hop_step(EnemyW44ICtrl *ctrl) {
         ctrl->velocity[0] = 0.0f;
         break;
     case 1:
-        entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, D_00359B6C);
-        next_vel_y = ctrl->velocity[1] + D_00359B70;
+        entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.2f);
+        next_vel_y = ctrl->velocity[1] + 0.7f;
         ctrl->velocity[1] = next_vel_y;
         if (entity_ctrl_apply_vertical_step(ctrl, next_vel_y) != 0) {
             ctrl->step_timer = 0;

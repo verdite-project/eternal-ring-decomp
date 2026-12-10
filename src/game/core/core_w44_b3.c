@@ -12,10 +12,10 @@ void core_w44_b_draw_menu_overlay(void) {
     color[1] = 0x40;
     color[0] = 0x40;
     color[3] = 0x80;
-    tex_uv[0] = D_00358B8C;
-    tex_uv[1] = D_00358B8C;
-    tex_uv[2] = D_00358B90;
-    tex_uv[3] = D_00358B94;
+    tex_uv[0] = 0.001f;
+    tex_uv[1] = 0.001f;
+    tex_uv[2] = 0.6248f;
+    tex_uv[3] = 0.8748f;
     verts[0].pos_x = 0x6C00;
     verts[0].pos_y = 0x7900;
     verts[0].pos_z = 0x10;

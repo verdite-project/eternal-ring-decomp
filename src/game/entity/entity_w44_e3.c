@@ -8,7 +8,7 @@ void entity_w44_e_death_fall(EntityW44ECtrl *ctrl, ModelInstance *actor) {
         entity_free_voice(ctrl, 1);
         entity_play_sfx_1c6(ctrl);
         ctrl->velocity[1] = 0.0f;
-        ctrl->vel_y_step = D_003592A0;
+        ctrl->vel_y_step = 0.3f;
         ctrl->step_state++;
 
         return;

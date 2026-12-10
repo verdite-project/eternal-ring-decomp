@@ -24,7 +24,6 @@ typedef struct {
 } EffectEmitAConfigMenu;
 
 extern EffectEmitAConfigMenu effect_config_menus[];
-extern f32 D_0035A0F8;
 
 extern void func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);

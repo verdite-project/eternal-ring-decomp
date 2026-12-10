@@ -20,7 +20,7 @@ void enemy_w40_g_update_tail_aim(EnemyW40GCtrl *ctrl, ModelInstance *actor) {
         yaw = entity_act_d_wrap_angle_add(
                 entity_calc_xz_yaw(actor->pos, aim_pos), ctrl->aim_yaw_rate);
         dist = Vec_DistanceXZ(actor->pos, aim_pos);
-        angle = D_00359C30 - yaw;
+        angle = HALF_PI - yaw;
         aim_pos[0] = actor->pos[0] + (dist * cosf(angle));
         aim_pos[2] = actor->pos[2] + (dist * sinf(angle));
     }

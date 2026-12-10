@@ -47,7 +47,7 @@ void map_stalker_action_emerge(MapEntityCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state += 1;
     }
 
-    speed = D_00359970;
+    speed = 0.4f;
     entity_act_c_blend_or_play(ctrl, 0, 8, ctrl->step_timer, 4, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 1, 8, ctrl->step_timer, 4, speed, 0) != 0) {
         if (entity_act_c_is_anim_finished(actor, 1, 8) != 0) {
@@ -69,7 +69,7 @@ void map_stalker_action_chase(MapEntityCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state += 1;
     }
 
-    if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x14, D_00359974, 0) != 0) {
+    if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x14, 0.15f, 0) != 0) {
         if (actor->bones[3].frame_timer == 0x13) {
             func_0012F9C0(ctrl, 2);
         }
@@ -171,7 +171,7 @@ void map_stalker_action_submerge(MapEntityCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state += 1;
     }
 
-    speed = D_00359978;
+    speed = 0.1f;
     entity_act_c_blend_or_play(ctrl, 1, 2, ctrl->step_timer, 0x14, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 0, 2, ctrl->step_timer, 0x14, speed, 0) != 0) {
         if (entity_motion_op_ba30((void *)actor, 2) != 0) {

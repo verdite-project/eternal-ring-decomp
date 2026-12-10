@@ -22,14 +22,14 @@ void entity_w37_e_recover_push(EntityW37ECtrl *ctrl, ModelInstance *actor) {
 
     ctrl->phase = 0;
     entity_w31_d_turn_toward_target(ctrl, 40.0f);
-    push_len = model_combat_apply_push(ctrl, actor, D_003592EC);
+    push_len = model_combat_apply_push(ctrl, actor, 0.95f);
     if (2.5f < push_len) {
-        entity_act_c_blend_or_play(ctrl, 0, 0xE, ctrl->step_timer, 0x3C, D_003592F0, 0);
-        entity_act_c_blend_or_play(ctrl, 1, 0xE, ctrl->step_timer, 0x1E, D_003592F4, 0);
+        entity_act_c_blend_or_play(ctrl, 0, 0xE, ctrl->step_timer, 0x3C, 0.05f, 0);
+        entity_act_c_blend_or_play(ctrl, 1, 0xE, ctrl->step_timer, 0x1E, 0.2f, 0);
         ctrl->step_timer = 0;
     } else {
         entity_w31_d_turn_toward_target(ctrl, 50.0f);
-        if (push_len <= D_003592F8) {
+        if (push_len <= 0.2f) {
             if ((entity_w47_d_clamp_pos_radius(0, ctrl, ctrl->target_pos) != 0) &&
                     (entity_w47_d_clamp_pos_radius(0, ctrl, actor->pos) != 0)) {
                 entity_w31_d_queue_step_handler(ctrl, entity_w46_b_combat_face_target);

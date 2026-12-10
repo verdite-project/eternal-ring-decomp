@@ -46,9 +46,6 @@ extern s32 func_0012FA18(EnemyW46DCtrl *ctrl, s32 mode, f32 scale);
 extern void enemy_w40_g_update_wing_aim(EnemyW46DCtrl *ctrl);
 extern void enemy_wyvern_action_hover(EnemyW46DCtrl *ctrl);
 
-extern f32 D_00359C10;
-extern f32 D_00359C14;
-extern f32 D_00359C18;
 extern f32 D_0035C0E8;
 extern f32 D_0035C0EC;
 extern f32 D_0035C0F0;

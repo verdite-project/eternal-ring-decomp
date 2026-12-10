@@ -39,8 +39,6 @@ void map_w30_d_dive_reset(MapW30DCtrl *ctrl, ModelInstance *actor);
 void map_w30_d_idle_choose(MapW30DCtrl *ctrl, ModelInstance *actor);
 void map_w30_d_swoop_step(MapW30DCtrl *ctrl, ModelInstance *actor);
 
-extern f32 D_00359B1C;
-extern f32 D_00359B20;
 extern f32 D_0035BF94;
 extern f32 D_0035BFD4;
 extern f32 D_0035BFD8;

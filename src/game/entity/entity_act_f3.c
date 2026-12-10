@@ -26,7 +26,7 @@ void entity_act_f_on_hit_a(EntityActFCtrl *ctrl, ModelInstance *actor) {
 void entity_act_f_on_hit_bc(EntityActFCtrl *ctrl) {
     ctrl->motion_rate = 1.0f;
     if (effect_push_step_primary(ctrl, 3) != 0) {
-        ctrl->motion_rate = D_00359274;
+        ctrl->motion_rate = 0.2f;
         entity_w41_b_set_band_step_handler(ctrl, entity_w42_h_select_band_action,
                 entity_w42_h_select_band_action, entity_act_f_strafe_circle, entity_act_f_idle_turn,
                 entity_w42_h_select_band_action);
@@ -77,7 +77,7 @@ s32 entity_act_f_jump_arc(
         ctrl->step_state++;
     /* fallthrough */
     case 1:
-        entity_motion_op_b890(ctrl, param->anim_rise, ctrl->step_timer, 0xA, 0, D_0035927C);
+        entity_motion_op_b890(ctrl, param->anim_rise, ctrl->step_timer, 0xA, 0, 0.2f);
         ctrl->velocity[1] += ctrl->vel_y_step;
         actor->pos[1] += ctrl->velocity[1];
         ctrl->rise_accum += ctrl->velocity[1];
@@ -90,8 +90,7 @@ s32 entity_act_f_jump_arc(
 
         break;
     case 2:
-        if (entity_motion_op_b890(ctrl, param->anim_end, ctrl->step_timer, 0xA, 0, D_00359280) !=
-                0) {
+        if (entity_motion_op_b890(ctrl, param->anim_end, ctrl->step_timer, 0xA, 0, 0.2f) != 0) {
             start_pos[0] = ctrl->work_30;
             start_pos[1] = ctrl->work_34;
             start_pos[2] = ctrl->work_38;

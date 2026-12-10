@@ -37,6 +37,6 @@ s32 map_w39_g_idle_step(MapW39GCtrl *ctrl, MapW39GActor *actor) {
         }
     } else if (entity_w41_b_set_band_step_handler(ctrl, enemy_leap_pursue, func_00147100,
                        func_00147100, func_00147100, NULL) == 0) {
-        return entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, D_00359860);
+        return entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.2f);
     }
 }

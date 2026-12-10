@@ -29,8 +29,8 @@ void enemy_w30_a_wyvern_chase(EnemyW30ACtrl *ctrl) {
         ctrl->step_state = 1;
     /* fall through */
     case 1:
-        entity_act_c_blend_channels(ctrl, 0xF, 0xD, ctrl->step_timer, 0x14, 1, D_00359BEC);
-        if (entity_ctrl_abs_yaw_diff_to_target(ctrl) > (D_0035C114 * D_00359BF0) / 180.0f) {
+        entity_act_c_blend_channels(ctrl, 0xF, 0xD, ctrl->step_timer, 0x14, 1, 0.2f);
+        if (entity_ctrl_abs_yaw_diff_to_target(ctrl) > (D_0035C114 * PI) / 180.0f) {
             if (ctrl->loop_count != 0) {
                 ctrl->turn_count++;
             }

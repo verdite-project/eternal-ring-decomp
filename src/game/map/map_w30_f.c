@@ -141,7 +141,7 @@ void map_w30_f_attack_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
         map_zone_b_play_idle_motion(ctrl, actor);
     /* fallthrough */
     case 2:
-        if (entity_act_c_blend_channels(ctrl, 3, 0xF, ctrl->step_timer, 4, 0, D_003597D0) != 0) {
+        if (entity_act_c_blend_channels(ctrl, 3, 0xF, ctrl->step_timer, 4, 0, 0.3f) != 0) {
             bone_state = actor->bones[0].frame_timer;
             if (bone_state == 0) {
                 entity_w44_e_set_forward_velocity(ctrl, -D_0035BCDC);

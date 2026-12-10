@@ -64,29 +64,6 @@ typedef struct {
     f32 dist; /* 0x18 */
 } EntityActFAttackParam;
 
-extern f32 D_00359244;
-extern f32 D_00359248;
-extern f32 D_0035924C;
-extern f32 D_00359250;
-extern f32 D_00359254;
-extern f32 D_00359258;
-extern f32 D_0035925C;
-extern f32 D_00359260;
-extern f32 D_00359264;
-extern f32 D_00359268;
-extern f32 D_0035926C;
-extern f32 D_00359270;
-extern f32 D_00359274;
-extern f32 D_00359278;
-extern f32 D_0035927C;
-extern f32 D_00359280;
-extern f32 D_00359284;
-extern f32 D_00359288;
-extern f32 D_0035928C;
-extern f32 D_00359290;
-extern f32 D_00359294;
-extern f32 D_00359298;
-extern f32 D_0035929C;
 extern f32 D_0035B9DC;
 extern f32 D_0035B9E0;
 extern f32 D_0035B9E4;

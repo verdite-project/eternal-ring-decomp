@@ -21,7 +21,7 @@ void map_w49_e_guardian_cast(MapW49ECtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state += 1;
         break;
     case 1:
-        if (entity_act_c_blend_channels(ctrl, 3, 0xB, ctrl->step_timer, 0x14, 0, D_0035999C) != 0) {
+        if (entity_act_c_blend_channels(ctrl, 3, 0xB, ctrl->step_timer, 0x14, 0, 0.2f) != 0) {
             if (entity_w44_e_spawn_aimed_bone_spell(ctrl, 0xA2, 3, 0x12) == NULL) {
                 ctrl->track_target += 1;
                 ctrl->cast_cooldown = entity_rand_range(1, 0xA);

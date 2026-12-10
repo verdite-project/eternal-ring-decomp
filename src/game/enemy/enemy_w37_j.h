@@ -33,9 +33,6 @@ extern void enemy_w30_a_wyvern_alert(EnemyW37JCtrl *ctrl);
 extern s32 func_0012F9C0(EnemyW37JCtrl *ctrl, s32 channel);
 extern void enemy_w46_d_wyvern_spawn_breath(EnemyW37JCtrl *ctrl, ModelInstance *actor);
 
-extern f32 D_00359C00;
-extern f32 D_00359C04;
-extern f32 D_00359C08;
 extern f32 D_0035C0FC;
 
 void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, ModelInstance *actor);

@@ -17,7 +17,7 @@ s32 map_w49_e_mapobj_attack_step(MapW49ECtrl *ctrl, s32 anim_id, s32 timer) {
     s32 bone_idx;
     f32 offset_xz;
 
-    if (entity_act_c_blend_or_play(ctrl, 0, anim_id & 0xFF, timer, 8, D_003599CC, 0) != 0) {
+    if (entity_act_c_blend_or_play(ctrl, 0, anim_id & 0xFF, timer, 8, 0.4f, 0) != 0) {
         if (ctrl->actor->bones[0x11].frame_timer == 0xC) {
             func_0012F9C0(ctrl, 2);
             bone_idx = (anim_id == 8) ? 0x11 : 0x17;

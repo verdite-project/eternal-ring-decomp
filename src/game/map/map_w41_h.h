@@ -23,8 +23,6 @@ typedef struct {
 void map_w41_h_flyer_takeoff(MapW41HCtrl *ctrl, ModelInstance *actor);
 void map_w41_h_flyer_hover(MapW41HCtrl *ctrl);
 
-extern f32 D_00359A50;
-extern f32 D_00359A54;
 extern s32 pad_buttons_pressed;
 extern f32 D_0035BEC8;
 #endif

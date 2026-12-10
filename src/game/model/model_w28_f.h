@@ -59,15 +59,6 @@ s32 model_w28_f_step_idle_anim(ModelW28FCtrl *ctrl, s32 timer);
 void model_w28_f_reset_walk(ModelW28FCtrl *ctrl);
 s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelInstance *target);
 
-extern f32 D_003593FC;
-extern f32 D_00359400;
-extern f32 D_00359404;
-extern f32 D_00359408;
-extern f32 D_0035940C;
-extern f32 D_00359410;
-extern f32 D_0035941C;
-extern f32 D_00359420;
-extern f32 D_00359424;
 extern f32 D_0035BA18;
 extern f32 D_0035BA1C;
 extern f32 D_0035BA20;

@@ -16,7 +16,7 @@ void enemy_w40_g_update_wing_aim(EnemyW40GCtrl *ctrl) {
 
         break;
     case 1:
-        offset_y = D_00359C2C;
+        offset_y = -10000.0f;
         if (ctrl->phase_timer > 60) {
             phase = 2;
         }

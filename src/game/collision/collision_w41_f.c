@@ -21,7 +21,7 @@ void collision_w41_f_flyer_hover_step(CollisionW41FCtrl *ctrl, CollisionW41FActo
     }
 
     entity_w31_d_turn_toward_target(ctrl, 20.0f);
-    if (entity_motion_op_b890(ctrl, 0xC, ctrl->step_timer, 0x1E, 0, D_003594A0) != 0) {
+    if (entity_motion_op_b890(ctrl, 0xC, ctrl->step_timer, 0x1E, 0, 0.1f) != 0) {
         actor->anim_flags &= 1;
     }
 

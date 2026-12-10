@@ -25,6 +25,4 @@ typedef struct {
 
 void map_w39_g_init_behav(MapW39GCtrl *ctrl, void *on_damage);
 s32 map_w39_g_idle_step(MapW39GCtrl *ctrl, MapW39GActor *actor);
-
-extern f32 D_00359860;
 #endif

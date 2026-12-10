@@ -23,8 +23,8 @@ void entity_w37_e_combat_advance(EntityW37ECtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         entity_act_c_try_play_anim(ctrl, 0, 0xC, 1, 0.5f);
-        entity_act_c_step_blend_and_play(ctrl, 1, 0, ctrl->step_timer, 0xF, D_003592DC, 1);
-        if (entity_w31_d_abs_turn_toward_target(ctrl, 5.0f) <= D_003592E0) {
+        entity_act_c_step_blend_and_play(ctrl, 1, 0, ctrl->step_timer, 0xF, 0.1f, 1);
+        if (entity_w31_d_abs_turn_toward_target(ctrl, 5.0f) <= 0.08726647f) {
             ctrl->phase = 1;
             ctrl->step_state++;
             ctrl->velocity[0] = 0.0f;

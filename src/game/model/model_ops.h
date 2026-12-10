@@ -67,21 +67,11 @@ void model_combat_evade_check(ModelCtrl *ctrl, ModelHitPayload *hit);
 void model_combat_play_idle(ModelCtrl *ctrl, s16 blend);
 void model_combat_arena_push(ModelCtrl *ctrl, s32 bone_idx, f32 *offset);
 
-extern f32 D_0035931C;
-extern f32 D_00359320;
-extern f32 D_00359324;
 extern u8 player_combat_flag[];
 extern f32 D_0032FD20[];
 extern f32 D_0032FD40[];
 extern f32 D_0032FD60[];
-extern f32 D_00359330;
-extern f32 D_00359334;
-extern f32 D_00359348;
-extern f32 D_0035934C;
 extern ModelHitEffectEntry D_0032FD90[];
-extern f32 D_00359354;
-extern f32 D_00359358;
 extern f32 D_0035B9F0;
 extern f32 arena_center_pos[];
-extern f32 D_0035935C;
 #endif

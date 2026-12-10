@@ -76,10 +76,4 @@ void player_combat_alert_turn(PlayerCtrl *ctrl);
 void player_combat_pause(PlayerCtrl *ctrl);
 void player_combat_check_reset(PlayerCtrl *ctrl);
 void player_combat_on_event(PlayerCtrl *ctrl);
-
-extern f32 D_003592A8;
-extern f32 D_003592AC;
-extern f32 D_003592B0;
-extern f32 D_003592FC;
-extern f32 D_00359300;
 #endif

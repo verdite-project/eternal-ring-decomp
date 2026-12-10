@@ -18,6 +18,4 @@ typedef struct {
 } CollisionW41FCtrl;
 
 void collision_w41_f_flyer_hover_step(CollisionW41FCtrl *ctrl, CollisionW41FActor *actor);
-
-extern f32 D_003594A0;
 #endif

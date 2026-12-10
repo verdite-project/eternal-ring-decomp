@@ -24,7 +24,7 @@ extern void func_001378D8(ModelBehavCtrl *ctrl, f32 target_dist);
 
 void model_behav_stalk_approach(ModelBehavCtrl *ctrl) {
     func_001378D8(ctrl, ctrl->range_max);
-    entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x5A, 1, D_00359380);
+    entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x5A, 1, 0.08f);
     entity_w41_b_set_band_step_handler(ctrl, func_001374C8, NULL, model_behav_stalk_wait,
             model_behav_stalk_retreat, func_00137428);
 }
@@ -40,7 +40,7 @@ void model_behav_stalk_wait(ModelBehavCtrl *ctrl) {
         ctrl->step_state += 1;
     }
 
-    entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x5A, 1, D_00359384);
+    entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x5A, 1, 0.08f);
     func_001378D8(ctrl, ctrl->range_max - 1.0f);
     if (entity_w41_b_set_band_step_handler(ctrl, func_001374C8, model_behav_stalk_approach, NULL,
                 model_behav_stalk_retreat, func_00137428) == 0) {
@@ -52,14 +52,14 @@ void model_behav_stalk_wait(ModelBehavCtrl *ctrl) {
 
 void model_behav_stalk_retreat(ModelBehavCtrl *ctrl) {
     func_001378D8(ctrl, ctrl->range_min - 1.0f);
-    entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x5A, 1, D_00359388);
+    entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x5A, 1, 0.08f);
     entity_w41_b_set_band_step_handler(ctrl, model_behav_stalk_approach, model_behav_stalk_approach,
             model_behav_stalk_wait, NULL, func_00137428);
 }
 
 void model_behav_stalk_attack(ModelBehavCtrl *ctrl, ModelInstance *target) {
     func_001378D8(ctrl, ctrl->range_min);
-    if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x14, 0, D_0035938C) != 0) {
+    if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x14, 0, 0.1f) != 0) {
         if (target->bones[0].frame_timer == 0x12C) {
             entity_w44_e_spawn_aimed_bone_spell(ctrl, 0x81, 1, 0x1E);
         }
@@ -72,9 +72,9 @@ void model_behav_stalk_attack(ModelBehavCtrl *ctrl, ModelInstance *target) {
 
 void model_behav_stalk_on_damage(ModelBehavCtrl *ctrl) {
     ctrl->work48.raw = 0;
-    ctrl->push_scale = D_00359390;
+    ctrl->push_scale = 0.9f;
     if (effect_push_step_primary(ctrl, 3) != 0) {
-        ctrl->push_scale = D_00359394;
+        ctrl->push_scale = 0.2f;
         entity_w31_d_queue_step_handler(ctrl, func_00137428);
     }
 }

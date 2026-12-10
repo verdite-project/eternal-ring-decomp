@@ -37,8 +37,6 @@ typedef struct {
     f32 *target_rot; /* 0x134 */
 } EntityW30ECtrl;
 
-extern f32 D_0035909C;
-
 extern void Vector_Subtract(void *dst, void *lhs, void *rhs);
 extern s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW30ECtrl *ctrl, f32 *target_pos);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EntityW30ECtrl *ctrl, f32 *pos);

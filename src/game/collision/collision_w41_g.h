@@ -11,9 +11,4 @@ typedef struct {
 } CollisionW41GCtrl;
 
 void collision_w41_g_ease_bone_aim(CollisionW41GCtrl *ctrl, ModelInstance *actor);
-
-extern f32 D_00359534;
-extern f32 D_00359538;
-extern f32 D_0035953C;
-extern f32 D_00359540;
 #endif

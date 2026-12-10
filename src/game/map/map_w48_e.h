@@ -55,8 +55,5 @@ void map_w48_e_flyer_evade_check(
         MapW48EFlyerCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info);
 
 extern sceVu0FMATRIX identity_matrix;
-extern f32 D_00359A6C;
-extern f32 D_00359A70;
-extern f32 D_00359A74;
 extern f32 D_0035BEE4;
 #endif

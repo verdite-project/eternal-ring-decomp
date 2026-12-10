@@ -19,7 +19,7 @@ extern s32 entity_w41_b_set_band_step_handler(
 extern void map_w47_j_sentry_action_attack(MapBehavCtrl *ctrl, ModelInstance *actor);
 
 void map_sentry_action_idle(MapBehavCtrl *ctrl) {
-    entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x1E, 1, D_00359910);
+    entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x1E, 1, 0.15f);
     entity_w41_b_set_band_step_handler(ctrl, map_sentry_action_turn, map_sentry_action_turn,
             map_sentry_action_turn, map_sentry_action_turn, NULL);
 }
@@ -31,7 +31,7 @@ void map_sentry_action_turn(MapBehavCtrl *ctrl, ModelInstance *actor) {
 
     if (ctrl->step_state == 0) {
         if ((actor->engage_range == 0.0f) ||
-                (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= D_00359914)) {
+                (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= 0.08726647f)) {
             entity_w31_d_call_step_handler(ctrl, map_w47_j_sentry_action_attack);
 
             return;
@@ -42,10 +42,10 @@ void map_sentry_action_turn(MapBehavCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state += 1;
     }
 
-    if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 6, 0, D_00359918) != 0) {
-        angle = entity_calc_xz_yaw(actor->pos, ctrl->target_pos) + D_0035991C;
-        wrapped = angle - ((s32)(angle / D_0035991C) * D_0035991C);
-        delta = entity_act_h_wrap_angle_diff(wrapped - D_00359920, ctrl->target_yaw);
+    if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 6, 0, 0.3f) != 0) {
+        angle = entity_calc_xz_yaw(actor->pos, ctrl->target_pos) + TWO_PI;
+        wrapped = angle - ((s32)(angle / TWO_PI) * TWO_PI);
+        delta = entity_act_h_wrap_angle_diff(wrapped - PI, ctrl->target_yaw);
         ctrl->turn_step += 1;
         if (entity_lerp_actor_yaw(ctrl, ctrl->turn_step, 0x28, ctrl->target_yaw, delta) != 0) {
             entity_w31_d_queue_step_handler(ctrl, map_w47_j_sentry_action_attack);

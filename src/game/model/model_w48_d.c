@@ -26,8 +26,8 @@ void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelInstance *target) {
 
     switch (ctrl->step_state) {
     case 0:
-        entity_w31_d_move_forward_xz_velocity(ctrl, D_00359338, 2.0f);
-        if (entity_act_c_blend_or_play(ctrl, 1, 0x10, ctrl->step_timer, 0x3C, D_0035933C, 0) != 0) {
+        entity_w31_d_move_forward_xz_velocity(ctrl, 0.4f, 2.0f);
+        if (entity_act_c_blend_or_play(ctrl, 1, 0x10, ctrl->step_timer, 0x3C, 0.05f, 0) != 0) {
             ctrl->hit_flag = 0;
             ctrl->turn_steps = 0;
             entity_w44_e_set_forward_velocity(ctrl, D_0035B9F4);
@@ -37,11 +37,11 @@ void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelInstance *target) {
 
         break;
     case 1:
-        entity_act_c_blend_or_play(ctrl, 0, 0x11, ctrl->step_timer, 4, D_00359340, 0);
+        entity_act_c_blend_or_play(ctrl, 0, 0x11, ctrl->step_timer, 4, 0.2f, 0);
         ctrl->turn_steps -= 1;
         if (ctrl->turn_steps < 0) {
             if ((entity_ctrl_dist_xz_to_target(ctrl) <= (target->radius + D_001FF46C[0] + 5.0f)) &&
-                    (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= D_00359344)) {
+                    (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= 1.2217306f)) {
                 if (ctrl->hit_flag == 0) {
                     func_0012C208(ctrl, 3);
                     ctrl->turn_steps = 0xC;

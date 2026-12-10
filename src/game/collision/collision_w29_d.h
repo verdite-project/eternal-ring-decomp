@@ -36,7 +36,4 @@ s32 collision_w29_d_check_guard(
 void collision_w29_d_on_hit(CollisionW29DCtrl *ctrl, ModelInstance *actor);
 void collision_w29_d_on_damage(CollisionW29DCtrl *ctrl);
 void collision_w29_d_sub_step_1(CollisionW29DCtrl *ctrl, ModelInstance *actor);
-
-extern f32 D_00359518;
-extern f32 D_0035951C;
 #endif

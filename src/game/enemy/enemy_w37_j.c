@@ -36,11 +36,11 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, ModelInstance *actor) {
 
         ctrl->step_state = 2;
         ctrl->sweep_dir = dir;
-        ctrl->turn_angle = ((D_0035C0FC * D_00359C00) / 180.0f) * (f32)dir;
+        ctrl->turn_angle = ((D_0035C0FC * PI) / 180.0f) * (f32)dir;
     /* fall through */
     case 2:
         if (entity_act_c_blend_channels(
-                    ctrl, 3, 0xA, ctrl->step_timer, (s16)ctrl->blend_frames, 0, D_00359C04) != 0) {
+                    ctrl, 3, 0xA, ctrl->step_timer, (s16)ctrl->blend_frames, 0, 0.3f) != 0) {
             func_0012F9C0(ctrl, 4);
             ctrl->step_timer = 0;
             ctrl->step_state = 3;
@@ -63,7 +63,7 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, ModelInstance *actor) {
             }
         }
 
-        entity_act_h_ease_f32_clamped(&ctrl->ease_val, 1.0f, D_00359C08, 1.0f);
+        entity_act_h_ease_f32_clamped(&ctrl->ease_val, 1.0f, 0.4f, 1.0f);
         break;
     }
 }

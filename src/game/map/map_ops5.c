@@ -27,13 +27,13 @@ void map_guardian_action_lunge(MapEntityCtrl *ctrl, ModelInstance *actor) {
     switch (state) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
-        if (entity_act_c_blend_channels(ctrl, 3, 0xA, ctrl->step_timer, 0x1E, 0, D_003599A8) != 0) {
+        if (entity_act_c_blend_channels(ctrl, 3, 0xA, ctrl->step_timer, 0x1E, 0, 0.2f) != 0) {
             ctrl->hit_flag_a = 0;
             func_0012F9C0(ctrl, 4);
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BE00, D_0035BE08);
             ctrl->step_state += 1;
         } else {
-            entity_w31_d_scale_xz_velocity_and_move(ctrl, D_003599AC);
+            entity_w31_d_scale_xz_velocity_and_move(ctrl, 0.95f);
         }
 
         break;
@@ -79,7 +79,7 @@ s32 map_guardian_check_transitions(MapEntityCtrl *ctrl) {
 
 void map_guardian_play_idle(MapEntityCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 30.0f);
-    entity_act_c_blend_channels(ctrl, 3, 0xE, ctrl->step_timer, 0x14, 1, D_003599B0);
+    entity_act_c_blend_channels(ctrl, 3, 0xE, ctrl->step_timer, 0x14, 1, 0.2f);
 }
 
 s32 map_guardian_check_wait(MapEntityCtrl *ctrl) {

@@ -29,7 +29,7 @@ void model_combat_slash(ModelCtrl *ctrl, ModelInstance *target) {
         ctrl->step_state += 1;
     }
 
-    speed = D_00359348;
+    speed = 0.08f;
     entity_act_c_blend_or_play(ctrl, 0, 8, ctrl->step_timer, 0x14, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 1, 8, ctrl->step_timer, 0x14, speed, 0) == 0) {
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
@@ -86,7 +86,7 @@ void model_combat_combo_slash(ModelCtrl *ctrl, ModelInstance *target) {
         ctrl->step_state += 1;
     }
 
-    speed = D_0035934C;
+    speed = 0.08f;
     entity_act_c_blend_or_play(ctrl, 0, 9, ctrl->step_timer, 0x14, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x14, speed, 0) == 0) {
         entity_w31_d_turn_toward_target(ctrl, 10.0f);

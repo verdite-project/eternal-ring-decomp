@@ -47,13 +47,6 @@ s32 map_w49_e_mapobj_attack_step(MapW49ECtrl *ctrl, s32 anim_id, s32 timer);
 void map_w49_e_winged_init(MapW49ECtrl *ctrl);
 void map_w49_e_winged_hover(MapW49ECtrl *ctrl, ModelInstance *actor);
 
-extern f32 D_0035999C;
-extern f32 D_003599A0;
-extern f32 D_003599A4;
 extern f32 D_0035BDFC;
-extern f32 D_003599CC;
 extern f32 D_0035BE38;
-extern f32 D_003599D4;
-extern f32 D_003599D8;
-extern f32 D_003599E4;
 #endif

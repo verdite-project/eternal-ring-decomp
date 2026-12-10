@@ -18,7 +18,7 @@ void collision_w39_h_wing_attack(CollisionW39HCtrl *ctrl, ModelInstance *actor) 
 
     switch (ctrl->step_state) {
     case 0:
-        if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0xA, 0, D_003594A4) != 0) {
+        if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0xA, 0, 0.1f) != 0) {
             model = actor->bones;
             wing_state = model[7].frame_timer;
             if (wing_state < 0x1E) {
