@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/script.h"
+#include "game/gfx.h"
 #include "game/core.h"
 #include "game_work.h"
 #include "include_asm.h"

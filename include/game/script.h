@@ -122,4 +122,7 @@ void ScriptOp_SetSavedCameraAnchor(ScriptCmd *cmd);
 void ScriptOp_SetLookAtTarget(ScriptCmd *cmd);
 void ScriptOp_SpawnParticle(ScriptCmd *cmd);
 void ScriptOp_SetParticleParams(ScriptCmd *cmd);
+void ScriptOp_SpinEntityX(ScriptCmd *cmd);
+void ScriptOp_SpinEntityY(ScriptCmd *cmd);
+void ScriptOp_SpinEntityZ(ScriptCmd *cmd);
 #endif

@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 110 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 113 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 307 |
 | 1 | subsystem clear, exact role guessed | 110 |
 | 0 | best guess | 1815 |
@@ -565,6 +565,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BF8E0` | `func_001BF8E0` - -> `ScriptOp_SetLookAtTarget` 1 | Sets the target position and two speeds of the player_render_work look-at block from its operands and marks it started. |
 | 2026-12-10 | `001C0418` | `func_001C0418` - -> `ScriptOp_SpawnParticle` 3 | Calls Particle_Spawn with its kind operands and position, velocity, scale and colour vectors built from the rest. |
 | 2026-12-10 | `001C04D8` | `func_001C04D8` - -> `ScriptOp_SetParticleParams` 3 | Copies its eight integer operands into effect_particle_params and its eight float operands into effect_particle_extra. |
+| 2026-12-10 | `001C0158` | `func_001C0158` - -> `ScriptOp_SpinEntityX` 3 | Adds its angle operand (degrees, converted once) to rot[0] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
+| 2026-12-10 | `001C0208` | `func_001C0208` - -> `ScriptOp_SpinEntityY` 3 | Adds its angle operand (degrees, converted once) to rot[1] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
+| 2026-12-10 | `001C02B8` | `func_001C02B8` - -> `ScriptOp_SpinEntityZ` 3 | Adds its angle operand (degrees, converted once) to rot[2] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
 
 ## Functions
 
@@ -2650,6 +2653,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BFF48` | ScriptOp_SpinPropX | 3 | Adds its angle operand (degrees, converted once) to rot[0] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 | `001BFFF8` | ScriptOp_SpinPropY | 3 | Adds its angle operand (degrees, converted once) to rot[1] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 | `001C00A8` | ScriptOp_SpinPropZ | 3 | Adds its angle operand (degrees, converted once) to rot[2] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
+| `001C0158` | ScriptOp_SpinEntityX | 3 | Adds its angle operand (degrees, converted once) to rot[0] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
+| `001C0208` | ScriptOp_SpinEntityY | 3 | Adds its angle operand (degrees, converted once) to rot[1] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
+| `001C02B8` | ScriptOp_SpinEntityZ | 3 | Adds its angle operand (degrees, converted once) to rot[2] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
 | `001C0368` | script_op_spawn_effect | 0 | inherited from the handover, not reviewed |
 | `001C0418` | ScriptOp_SpawnParticle | 3 | Calls Particle_Spawn with its kind operands and position, velocity, scale and colour vectors built from the rest. |
 | `001C04D8` | ScriptOp_SetParticleParams | 3 | Copies its eight integer operands into effect_particle_params and its eight float operands into effect_particle_extra. |
