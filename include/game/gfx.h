@@ -27,6 +27,16 @@ typedef union {
    it); the stage load copies its rows from the stage file as ColorRow records. */
 extern ColorMatrix D_001F5880;
 extern ColorMatrix entity_color_matrix;
+/* The matrix the model cull tests multiply a model's world matrix by. */
+extern sceVu0FMATRIX D_001FF240;
+/* The model cull distances: per axis, and squared for the full distance. */
+extern f32 D_0035B838;
+extern f32 D_0035B83C;
+
+/* The product the model cull tests build on the scratchpad, and its translation x and z. */
+#define SPR_CULL_MATRIX ((void *)0x70000000)
+#define SPR_CULL_MATRIX_X (*(f32 *)0x70000030)
+#define SPR_CULL_MATRIX_Z (*(f32 *)0x70000038)
 /* The stage file's base light matrix and light colour matrix, kept for the time-of-day blend
    (it adds the sun direction to the first and tints the second with the sky colour). */
 extern sceVu0FMATRIX D_001FF280;
@@ -383,6 +393,9 @@ void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 void Texture_CaptureTableToSlot(void *buf, s32 slot_idx);
 void Vram_BackupFrame(void);
+s32 ModelCull_Test(ModelInstance *model);
+s32 ModelCull_TestWide(ModelInstance *model);
+s32 ModelCull_TestSmall(ModelInstance *model);
 void Vram_RestoreFrame(void);
 void ModelPacket_BindBoneMatrices(ModelInstance *model);
 void ModelPacket_BindLinkedBoneMatrices(ModelInstance *model);

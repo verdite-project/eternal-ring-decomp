@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 154 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 378 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 381 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
@@ -694,6 +694,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0010F768` | `func_0010F768` - -> `Vram_BackupFrame` 2 | copies the 640x224 frame the GS draws into (page 0x8C0 or 0 by context1_buffer_half) to the spare area at 0x1180 in 64x32 blocks through func_00115CE8 |
 | 2026-12-10 | `0010F898` | `func_0010F898` - -> `Vram_RestoreFrame` 2 | copies the spare area at 0x1180 back to the frame the GS draws into (0x8C0 or 0 by context1_buffer_half), the reverse of Vram_BackupFrame |
 | 2026-12-10 | `0010E550` | `func_0010E550` - -> `Screen_DrawLetterbox` 3 | draws two black untextured sprites across the screen width, top lines from the screen top and bottom lines up from the screen bottom |
+| 2026-12-10 | `0010FF30` | `func_0010FF30` - -> `ModelCull_Test` 2 | returns 1 when the model is beyond the per-axis cull distance (setting flag 2), too deep in view space, off screen for its distance band, or beyond the squared cull distance |
+| 2026-12-10 | `00110198` | `func_00110198` - -> `ModelCull_TestWide` 2 | the ModelCull_Test checks with a wider mid-distance band (2400 instead of 1800) and screen margins |
+| 2026-12-10 | `00110418` | `func_00110418` - -> `ModelCull_TestSmall` 2 | for models of radius under 200 only: returns 1 when off screen or too deep beyond 1200 units, and sets flag 0x80 beyond 3600 |
 
 ## Functions
 
@@ -784,6 +787,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0010F9C8` | Vu1_UploadMicroprograms | 0 | inherited from the handover, not reviewed (handover note: uploads two VU1 microprogram VIF packets via DMA channel 1) |
 | `0010FE20` | tex_ops_b_select_lod_packet | 0 | inherited from the handover, not reviewed |
 | `0010FEB0` | tex_ops_b_check_depth_cull | 0 | inherited from the handover, not reviewed |
+| `0010FF30` | ModelCull_Test | 2 | returns 1 when the model is beyond the per-axis cull distance (setting flag 2), too deep in view space, off screen for its distance band, or beyond the squared cull distance |
+| `00110198` | ModelCull_TestWide | 2 | the ModelCull_Test checks with a wider mid-distance band (2400 instead of 1800) and screen margins |
+| `00110418` | ModelCull_TestSmall | 2 | for models of radius under 200 only: returns 1 when off screen or too deep beyond 1200 units, and sets flag 0x80 beyond 3600 |
 | `00110748` | GsState_SetAlpha | 3 | sends an A+D packet that clears PABE and writes ALPHA_1 or ALPHA_2 (by the context argument) from the A, B, C, D and FIX fields |
 | `001107F8` | GsState_SetTest | 3 | sends an A+D packet writing TEST_1 or TEST_2 (by the context argument) from the eight TEST fields |
 | `001108B8` | GsState_SetZbuf | 3 | sends an A+D packet writing ZBUF_1 or ZBUF_2 (by the context argument) from zbp, psm and zmsk |
