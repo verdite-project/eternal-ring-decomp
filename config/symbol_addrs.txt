@@ -2081,6 +2081,7 @@ item_act_g_poll_cd_read = 0x00176738; // type:func
 item_act_g_noop_a = 0x00176808; // type:func
 item_act_g_noop_b = 0x00176810; // type:func
 item_act_g_interp_point = 0x00176818; // type:func
+RingCharge_Update = 0x00176A98; // type:func
 item_act_g_spawn_particles = 0x00176BA0; // type:func
 item_act_g_init_particle_vel = 0x00176CE0; // type:func
 item_act_g_init_particle_scatter = 0x00176D90; // type:func

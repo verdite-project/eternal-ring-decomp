@@ -217,4 +217,5 @@ void HudMessage_Add(const char *text, s32 color);
 void HudMessage_AddPrefixed(const char *text, s32 color);
 void Hud_Reset(void);
 void Hud_ClearOverlays(void);
+void RingCharge_Update(void);
 #endif

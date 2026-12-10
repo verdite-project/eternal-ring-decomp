@@ -55,7 +55,8 @@ typedef struct {
    common archive): the spell it casts, its stage asset flag, its name and description. */
 typedef struct {
     u8 spell_idx; /* SPELL_DEF index; + 0x5DC is the spell's stage asset file */
-    u8 pad_01[5];
+    u8 pad_01[3];
+    s16 charge_time; /* the frames its ring takes to charge, in eighths of the charge gauge time */
     s8 unk_06;
     s8 load_flag;
     u8 pad_08[8];

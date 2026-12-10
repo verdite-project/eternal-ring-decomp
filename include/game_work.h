@@ -35,7 +35,7 @@ typedef struct {
     u8 unk_75;
     u8 prev_pressure_mode;
     u8 pad_77[9];
-    u16 ring_charge_count; /* frames charged so far, up to ring_charge_frames */
+    s16 ring_charge_count; /* frames charged so far, up to ring_charge_frames */
     u8 pad_82[6];
     s64 regen_frames; /* frames counted for the HP and MP regeneration of the equipment */
     s16 unk_90[8];
