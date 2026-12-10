@@ -3,6 +3,6 @@
 #include "ui/ui_w32_h.h"
 
 void ui_w32_h_spell_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C838[spell->state](spell);
 }

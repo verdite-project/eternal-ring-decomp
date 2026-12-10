@@ -2220,6 +2220,7 @@ effect_emit_b_ring_init = 0x0018E180; // type:func
 effect_emit_b_ring_update = 0x0018E1C8; // type:func
 effect_emit_b_trail_init = 0x0018EDF0; // type:func
 effect_emit_b_trail_update = 0x0018EE38; // type:func
+GroundTrailSpell_Charge = 0x0018EE70; // type:func
 effect_emit_b_orb_init = 0x0018F170; // type:func
 effect_emit_b_orb_update = 0x0018F1C8; // type:func
 effect_emit_b_ground_init = 0x0018FC10; // type:func

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 251 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 252 |
 | 1 | subsystem clear, exact role guessed | 46 |
 | 0 | best guess | 1815 |
 
@@ -434,6 +434,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001919E8` | `func_001919E8` - -> `HealOrbSpell_Fly` 2 | State 1 of the heal orb spell: runs the move state, and on a func_0017C738 hit plays SE 0x200/0x201 and enters the sparkle state 2. |
 | 2026-12-10 | `001914A8` | `func_001914A8` - -> `MinorHealSpell_Update` 2 | Update of spell kind 0x3A (D_0034BD68): camera flash while the timer runs down, adds func_001BBC00(stats, elem_power) * 16 / 10 HP at 0x30 (HealSpell_Update adds * 32 / 10). |
 | 2026-12-10 | `00191640` | `func_00191640` - -> `MinorHealSpell_SpawnSprites` 2 | Called by the kind 0x3A init (map_zone_a_heal_init_a): spawns 16 screen sprites (kind 0x35) at random points, as HealSpell_SpawnSprites does for the larger heal. |
+| 2026-12-10 | `0018EE70` | `func_0018EE70` - -> `GroundTrailSpell_Charge` 2 | State 0 of spell kind 0x35 (D_0034C1D0): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x218 and enters state 1, which runs the ground move step. |
 
 ## Functions
 
@@ -1982,6 +1983,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018E1C8` | effect_emit_b_ring_update | 0 | inherited from the handover, not reviewed |
 | `0018EDF0` | effect_emit_b_trail_init | 0 | inherited from the handover, not reviewed |
 | `0018EE38` | effect_emit_b_trail_update | 0 | inherited from the handover, not reviewed |
+| `0018EE70` | GroundTrailSpell_Charge | 2 | State 0 of spell kind 0x35 (D_0034C1D0): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x218 and enters state 1, which runs the ground move step. |
 | `0018F170` | effect_emit_b_orb_init | 0 | inherited from the handover, not reviewed |
 | `0018F1C8` | effect_emit_b_orb_update | 0 | inherited from the handover, not reviewed |
 | `0018FC10` | effect_emit_b_ground_init | 0 | inherited from the handover, not reviewed |
