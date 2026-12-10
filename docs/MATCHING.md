@@ -214,6 +214,26 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   pass). Writing `12 + i` folds it away (22 of 88 differ); `for (i = 0, bone = 12; ...;
   i++, bone++)` matches, while `bone++` at the end of the body instead of in the `for` moves
   the register allocation (20 differ).
+- **The order of independent stores in a block decides their schedule, not only their slots.**
+  After the take-off in `GuardianLeaper_SpinJump` (`map_w35_j.c`) only one of 24 orders of
+  `step_state++`, the spin speed, `step_timer = 0` and the byte hit flag matches (6 others
+  are 2 off); `Leaper_HopAside` (`leaper_jump.c`) stores the phase back before the timer.
+  When the diff is a handful of swapped stores, generate the orders and build them all.
+- **An unwrapped angle needs its own local.** `Leaper_HopAside` wraps the target yaw with
+  `yaw - (f32)(s32)(yaw / TWO_PI) * TWO_PI - PI`; reusing one variable for the raw and the
+  wrapped value moves the temporaries into `$f20` (14 differ), a separate `angle` local
+  matches.
+- **A `u16` local compared with constants gives `sltiu`, an `s32` local `slti`.**
+  `Drake_BreathAttack` (`drake_breath.c`) reads the bone frame timer (`lhu` either way) into an
+  `s32`; the `u16` local was 3 of 135 off.
+- **Branch sense and `beq` operand order follow the source.** `Ambusher_OrbitTarget`
+  (`ambusher_orbit.c`) matches with `if (rand >= 51) { +1 } else { -1 }` (the `< 51` form
+  flips `bnez`/`beqz` and swaps the blocks) and with `(s32)tuning == ctrl->step_timer` (the
+  timer on the left swaps the `beq` registers).
+- **A float argument a function only forwards stays in `$f12` and still belongs in the
+  prototype.** `entity_alloc_voice` (`entity_ops4.c`) takes a fifth `f32 range` it passes on to
+  `sound_ops_a_play_se_3d_loop`; the body never touches `$f12`, so from the callee it looks
+  like four parameters. The five-parameter prototype settles the conflict for all callers.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
