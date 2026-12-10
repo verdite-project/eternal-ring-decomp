@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 241 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 242 |
 | 1 | subsystem clear, exact role guessed | 40 |
 | 0 | best guess | 1815 |
 
@@ -418,6 +418,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A0E68` | `func_001A0E68` - -> `Spell_EmitStarBurst` 1 | spawns 8 particles (kind 0x25) fanned round the roll axis at 45-degree steps, then one flash particle (kind 0x9E); TargetBoltSpell_Fly runs it on a hit |
 | 2026-12-10 | `001A1B90` | `func_001A1B90` - -> `Spell_EmitGroundRing` 2 | spawns 16 particles (kind 0xC) whose yaw steps round the circle, at the floor height of the given point; SkySpell_Fall runs it at its ground point |
 | 2026-12-10 | `001A21B8` | `func_001A21B8` - -> `Spell_EmitGroundSpray` 2 | spawns 32 particles (kind 0x57) 16 units off the given point at random headings and upward pitches; SkySpell_Fall runs it at its ground point |
+| 2026-12-10 | `001A1880` | `func_001A1880` - -> `Spell_EmitGroundDust` 2 | spawns 2 particles (kind 0x58) at random points up to 128 round and 150 below the given point, then one particle (kind 0x89) at the point itself; SkySpell_Fall runs it at the spell position |
 
 ## Functions
 
@@ -2150,6 +2151,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A12C0` | Spell_EmitFloorSpin | 2 | spawns one particle (kind 0x74) at spell->pos with the floor height below it, tilting spell->rot[0] by -1 and spinning rot[1] by PI each call |
 | `001A1490` | Spell_EmitFloorSpray | 2 | spawns 12 particles (kind 0x59) 50 units behind spell->pos along a randomly jittered heading, with the floor height below the spell |
 | `001A1838` | player_w35_b_snap_to_target | 0 | inherited from the handover, not reviewed |
+| `001A1880` | Spell_EmitGroundDust | 2 | spawns 2 particles (kind 0x58) at random points up to 128 round and 150 below the given point, then one particle (kind 0x89) at the point itself; SkySpell_Fall runs it at the spell position |
 | `001A1B90` | Spell_EmitGroundRing | 2 | spawns 16 particles (kind 0xC) whose yaw steps round the circle, at the floor height of the given point; SkySpell_Fall runs it at its ground point |
 | `001A1E10` | ring_cast_d_spawn_ripple_rings | 0 | inherited from the handover, not reviewed |
 | `001A2000` | ring_cast_d_spawn_shockwave_rings | 0 | inherited from the handover, not reviewed |

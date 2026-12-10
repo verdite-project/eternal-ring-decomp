@@ -128,7 +128,7 @@ void func_001A2BE0(Spell *spell, s32 angle);
 void Spell_EmitFloorSpin(Spell *spell);
 void Spell_EmitFloorSpray(Spell *spell);
 void func_001A2528(f32 *pos, u32 timer, f32 scale);
-void func_001A1880(f32 *pos);
+void Spell_EmitGroundDust(f32 *pos);
 void func_001A3490(Spell *spell, f32 fall, f32 rise);
 void func_001A3608(Spell *spell);
 void func_001A37C0(Spell *spell);

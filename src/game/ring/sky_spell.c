@@ -29,7 +29,7 @@ void SkySpell_Fall(Spell *spell) {
     effect_particle_params.fade = 0;
     PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 0x10;
     Particle_Spawn(0x75, 0xA, spell->pos, spell->rot, &scale, &color);
-    func_001A1880(spell->pos);
+    Spell_EmitGroundDust(spell->pos);
     Vector_Copy(pos, spell->pos);
     pos[1] = SPELL_WORK(spell, SpellWorkSky)->origin_y;
     func_001A2528(pos, 60, 1.0f);
