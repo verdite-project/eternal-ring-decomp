@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 118 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 322 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 323 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -598,6 +598,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017C500` | `func_0017C500` - -> `Spell_FindAimedActor` 2 | of the active actors (D_0034C320) within PI/8 pitch and PI/4 yaw of the camera view returns the nearest (distance less its radius, also written to out_dist); the casters take it as the target of a new spell |
 | 2026-12-10 | `0017D408` | `func_0017D408` - -> `Spell_CheckInView` 2 | returns -1 when the camera-to-spell pitch is off by more than PI/8 or the yaw by more than PI/4, 0 otherwise; writes the camera distance; callers pick the nearest spell in view |
 | 2026-12-10 | `00180228` | `func_00180228` - -> `SparkBurstSpell_Update` 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
+| 2026-12-10 | `00181AF0` | `func_00181AF0` - -> `GreenOrbSpell_Launch` 2 | state 0 of the green orb (D_0034C110[0], before GreenOrbSpell_Fly and _Linger): spawns a ring of 16 sprites at the spell and moves it to state 1 with timer 0x79 |
 
 ## Functions
 
@@ -2099,6 +2100,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001817F8` | effect_emit_f_orb_b_init | 0 | inherited from the handover, not reviewed |
 | `00181A58` | effect_emit_f_orb_c_init | 0 | inherited from the handover, not reviewed |
 | `00181AA8` | effect_emit_f_orb_c_update | 0 | inherited from the handover, not reviewed |
+| `00181AF0` | GreenOrbSpell_Launch | 2 | state 0 of the green orb (D_0034C110[0], before GreenOrbSpell_Fly and _Linger): spawns a ring of 16 sprites at the spell and moves it to state 1 with timer 0x79 |
 | `00181CA8` | GreenOrbSpell_Fly | 1 | state 1 of spell 0xA (D_0034C110): moves, bobs its height with the frame counter and draws its orb sprite; on a hit or at timer 1 plays sounds 0x200 and 0x201 and enters GreenOrbSpell_Linger (state 2, timer 0x3D) |
 | `00181EF8` | GreenOrbSpell_Linger | 1 | State 2 of spell kind 0xA (D_0034C110, init effect_emit_f_orb_c_init; state 0 spawns a ring of green particles): stays in place with a hit test every frame, at timer 60 bursts grey dust and 24 green sparks |
 | `001822C0` | effect_emit_f_orb_d_init | 0 | inherited from the handover, not reviewed |
