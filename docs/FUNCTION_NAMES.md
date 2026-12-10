@@ -11,9 +11,9 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 117 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 316 |
-| 1 | subsystem clear, exact role guessed | 111 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 118 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 317 |
+| 1 | subsystem clear, exact role guessed | 114 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -582,6 +582,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C0BB8` | `func_001C0BB8` - -> `ScriptOp_WalkEntityToPoint` 2 | turns the target entity toward the point in operands 8 and 9 by the operand 5 angle step, moves it forward by the operand 3 speed with operand 2 and 4 ramp-ups, inside the operand 10 radius slides it onto the point (mode 1) or stops (mode 2), ends after the operand 6 frame count |
 | 2026-12-10 | `001BF840` | `func_001BF840` - -> `ScriptOp_AdvanceEntityAnim` 2 | steps the target entity model with func_001132B0 once, then again until tex_ops_c_is_anim_finished when operand 2 is -1, else operand 2 minus one more times, all in one frame |
 | 2026-12-10 | `001BF940` | `func_001BF940` - -> `ScriptOp_ShowItemModel` 1 | points player_render_work.unk_F8 at stage_item_model_slots[operand 0], stores the slot in unk_160, sets unk_161 to 0xFF, pauses the clock and sets the camera anchor flag to 2 |
+| 2026-12-10 | `0017D0B8` | `func_0017D0B8` - -> `Spell_AllocSlot` 3 | returns the first menu_spell_slots entry whose active id is 0 and its 1-based slot id, NULL when all 0x200 are in use |
+| 2026-12-10 | `00181210` | `func_00181210` - -> `OrbBoltSpell_Init` 2 | entry 8 of the spell init table D_0034BB30 (kind 8, whose update is effect_emit_f_orb_a_update); binds the target and starts 32 back along its direction like BoltSpell_Init |
+| 2026-12-10 | `0017DC30` | `func_0017DC30` - -> `SpiralBoltSpell_Launch` 1 | state 0 of spell 0 (D_0034C0E0): spawns the cast effect 0xE at timer 0xA, then plays the launch sound and starts the flight |
+| 2026-12-10 | `0017DCC0` | `func_0017DCC0` - -> `SpiralBoltSpell_Fly` 1 | state 1 of spell 0: moves, tests hits (sound 0x1F5 and the burst state on a hit) and trails sprites whose roll turns with the frame counter |
+| 2026-12-10 | `0017E1C8` | `func_0017E1C8` - -> `SpiralBoltSpell_Burst` 1 | state 2 of spell 0: at timer 0x1E clears its faction and scatters 24 sparks and 4 puffs |
 
 ## Functions
 
@@ -2027,6 +2032,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017CF08` | menu_spell_noop_b | 0 | inherited from the handover, not reviewed |
 | `0017CF10` | effect_w45_a_offset_pos_by_rot | 0 | inherited from the handover, not reviewed |
 | `0017CFF8` | effect_w45_a_place_behind_camera | 0 | inherited from the handover, not reviewed |
+| `0017D0B8` | Spell_AllocSlot | 3 | returns the first menu_spell_slots entry whose active id is 0 and its 1-based slot id, NULL when all 0x200 are in use |
 | `0017D108` | effect_w33_c_spawn_camera_flash | 0 | inherited from the handover, not reviewed |
 | `0017D290` | effect_w33_c_copy_camera_ground_pos | 0 | inherited from the handover, not reviewed |
 | `0017D2D0` | effect_w33_c_find_spell_target | 0 | inherited from the handover, not reviewed |
@@ -2053,6 +2059,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017DA38` | effect_w29_b_dispatch_init | 0 | inherited from the handover, not reviewed |
 | `0017DB98` | effect_w29_b_spell_0_init | 0 | inherited from the handover, not reviewed |
 | `0017DBE8` | effect_w29_b_spell_0_update | 0 | inherited from the handover, not reviewed |
+| `0017DC30` | SpiralBoltSpell_Launch | 1 | state 0 of spell 0 (D_0034C0E0): spawns the cast effect 0xE at timer 0xA, then plays the launch sound and starts the flight |
+| `0017DCC0` | SpiralBoltSpell_Fly | 1 | state 1 of spell 0: moves, tests hits (sound 0x1F5 and the burst state on a hit) and trails sprites whose roll turns with the frame counter |
+| `0017E1C8` | SpiralBoltSpell_Burst | 1 | state 2 of spell 0: at timer 0x1E clears its faction and scatters 24 sparks and 4 puffs |
 | `0017E578` | effect_w34_d_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `0017E5C8` | effect_w34_d_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `0017F3C0` | effect_w34_e_ring_burst_emit | 0 | inherited from the handover, not reviewed |
@@ -2062,6 +2071,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017FE28` | effect_w33_b_spell_6_init | 0 | inherited from the handover, not reviewed |
 | `00180200` | effect_w33_b_spell_7_init | 0 | inherited from the handover, not reviewed |
 | `001808A0` | effect_w35_f_burst_spell_init | 0 | inherited from the handover, not reviewed |
+| `00181210` | OrbBoltSpell_Init | 2 | entry 8 of the spell init table D_0034BB30 (kind 8, whose update is effect_emit_f_orb_a_update); binds the target and starts 32 back along its direction like BoltSpell_Init |
 | `001812C8` | effect_emit_f_orb_a_update | 0 | inherited from the handover, not reviewed |
 | `00181310` | effect_emit_f_orb_a_fly | 0 | inherited from the handover, not reviewed |
 | `00181460` | effect_emit_f_orb_a_burst | 0 | inherited from the handover, not reviewed |

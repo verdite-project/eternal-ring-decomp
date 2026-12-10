@@ -193,7 +193,7 @@ s32 effect_w29_b_copy_target_pos(Spell *spell);
 s32 effect_w29_b_copy_target_xz(Spell *spell);
 s32 effect_w29_b_get_target_bounds(Spell *spell, f32 *out_radius, f32 *out_half_height, f32 scale);
 void effect_w29_b_set_spell_faction(Spell *spell, s32 faction);
-Spell *func_0017D0B8(s32 *out_slot_id);
+Spell *Spell_AllocSlot(s32 *out_slot_id);
 void effect_w29_b_dispatch_init(Spell *spell);
 void effect_w29_b_spell_0_init(Spell *spell);
 void effect_w29_b_spell_0_update(Spell *spell);

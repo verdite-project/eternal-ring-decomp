@@ -11,7 +11,7 @@ Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 
     s32 slot_id;
     Spell *spell;
 
-    spell = func_0017D0B8(&slot_id);
+    spell = Spell_AllocSlot(&slot_id);
     if (spell == NULL) {
         menu_spell_noop_b();
     } else {
