@@ -6,8 +6,6 @@
 #include "game/map.h"
 
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void map_sentry_action_idle(ActorCtrl *ctrl) {
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x1E, 1, 0.15f);

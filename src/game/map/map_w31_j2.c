@@ -10,8 +10,6 @@
 
 extern void *entity_actor_spawn_local_effect(void *actor, s8 effect_id, s32 bone_idx);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void map_w31_j_stalker_update_orb(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 world_offset[4];

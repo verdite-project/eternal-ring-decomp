@@ -10,8 +10,6 @@
 extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(
         ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);

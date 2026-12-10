@@ -9,8 +9,6 @@
 
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, void *branch_a, void *branch_b,
-        void *branch_c, void *branch_d, void *branch_e);
 
 void map_stalker_action_init(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {

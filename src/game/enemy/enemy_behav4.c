@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void enemy_flyer_idle(ActorCtrl *ctrl) {
     f32 speed = 0.15f;

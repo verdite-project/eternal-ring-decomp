@@ -12,8 +12,6 @@ extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void sentry_scout_idle(ActorCtrl *ctrl) {
     entity_motion_op_b6b0(ctrl, 8, 1, 0.05f);

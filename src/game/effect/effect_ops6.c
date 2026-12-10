@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *user_data);
 
 void effect_guardian_spawn(ActorCtrl *ctrl) {
     f32 speed = 0.15f;

@@ -8,8 +8,6 @@
 
 extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void colossus_patrol_step(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 next_timer;

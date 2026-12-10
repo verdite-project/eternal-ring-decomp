@@ -11,8 +11,6 @@ extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         ActorCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 ActorCtrl *script_behav_find_front_peer(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist) {
     ActorCtrl *best_node;

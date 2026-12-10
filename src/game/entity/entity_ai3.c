@@ -9,8 +9,6 @@
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 
 s32 entity_sentinel_check_owner_hit(ActorCtrl *ctrl, EntityAiHitInfo *hit) {
     ActorCtrl *cur;

@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 local_pos[4];

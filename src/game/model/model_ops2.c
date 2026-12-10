@@ -14,8 +14,6 @@ extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         ActorCtrl *ctrl, s32 chance, void *handler, void *alt_handler);
-extern void *entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, void *branch_a, void *branch_b,
-        void *branch_c, void *branch_d, void *branch_e);
 
 void model_combat_idle(ActorCtrl *ctrl) {
     model_combat_play_idle(ctrl, 0x14);

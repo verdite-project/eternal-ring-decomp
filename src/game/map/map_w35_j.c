@@ -9,8 +9,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void map_w35_j_leap_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;

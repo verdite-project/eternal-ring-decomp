@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void model_w43_e_approach_step(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(

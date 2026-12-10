@@ -19,8 +19,6 @@ extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 // match: retail caller passes s32 return of entity_rand_range without s16 cast
 extern void entity_set_step_state(ActorCtrl *ctrl, void *handler, s32 timer);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 // match: 12 of 39 repo declarations use s32 return

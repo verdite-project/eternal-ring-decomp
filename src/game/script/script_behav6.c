@@ -8,8 +8,6 @@
 
 extern s32 entity_act_c_step_blend_and_play(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void script_behav_boss_idle(ActorCtrl *ctrl) {
     if (entity_w41_b_set_band_step_handler(ctrl, collision_w42_i_boss_strike,

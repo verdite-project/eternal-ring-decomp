@@ -258,4 +258,5 @@ s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 s32 Actor_PlayHitReaction(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, ActorStepFn handler);
 ActorStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl);
+ActorStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0, ActorStepFn fn1, ActorStepFn fn2, ActorStepFn fn3, ActorStepFn fn4);
 #endif

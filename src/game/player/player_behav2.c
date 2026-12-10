@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void player_flyer_perch_wait(ActorCtrl *ctrl, ModelInstance *target) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;

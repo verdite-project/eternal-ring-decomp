@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void func_001418B8(ActorCtrl *ctrl, ModelInstance *target);
 
 void player_stalker_hover_pause(ActorCtrl *ctrl) {

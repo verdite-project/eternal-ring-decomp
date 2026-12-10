@@ -7,8 +7,6 @@
 
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void script_behav_guard_alert(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {

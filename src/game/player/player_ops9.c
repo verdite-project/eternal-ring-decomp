@@ -7,8 +7,6 @@
 // match: entity_ops3.c omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_act_c_step_blend_and_play(
         void *slot, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn1, void *fn2, void *fn3, void *fn4, void *fn5);
 
 void player_combat_alert_turn(ActorCtrl *ctrl) {
     f32 speed = 0.1f;

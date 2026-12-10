@@ -12,8 +12,6 @@ extern s32 entity_act_c_try_play_anim(
 extern s32 entity_act_c_step_blend_and_play(
         void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void entity_w37_e_combat_advance(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;

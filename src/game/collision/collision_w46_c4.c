@@ -6,8 +6,6 @@
 #include "game/collision.h"
 #include "game/player.h"
 
-extern void *entity_w41_b_set_band_step_handler(
-        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void collision_w46_c_flyer_chase(ActorCtrl *ctrl, ModelInstance *actor) {

@@ -30,8 +30,6 @@ extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         ActorCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);
-extern void *entity_w41_b_set_band_step_handler(
-        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void entity_w42_h_select_band_action(ActorCtrl *ctrl, ModelInstance *actor);
 extern void func_00133458(ActorCtrl *ctrl, ModelInstance *actor);
 s32 entity_act_f_jump_arc(ActorCtrl *ctrl, ModelInstance *actor, EntityActFAttackParam *param);
