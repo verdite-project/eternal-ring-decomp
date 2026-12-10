@@ -26,8 +26,6 @@ typedef struct {
     MovieReadBuffer *read_buf; /* 0x28 */
 } MovieWorkBuffers;
 
-extern const char D_003567F0[];
-extern const char D_00356810[];
 extern s32 pad_buttons_pressed;
 extern u32 stage_world_flags[];
 extern u32 stage_entity_spawn_flags[];

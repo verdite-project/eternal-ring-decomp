@@ -56,7 +56,7 @@ s32 McSave_UpdateScreen(void) {
         next = func_001C3EE8();
         break;
     case 1000: {
-        s32 answer = func_001C4240();
+        s32 answer = McSave_ShowCardSwitched();
 
         if (answer == -1) {
             mc_save_work.mc_state = 0;
@@ -69,7 +69,7 @@ s32 McSave_UpdateScreen(void) {
         break;
     }
     case 2000:
-        result = (func_001C4390() == -1) ? -1 : 0;
+        result = (McSave_ShowCardRemoved() == -1) ? -1 : 0;
         break;
     case 3000:
         result = (McSave_ShowFormatFailed() == -1) ? -1 : 0;
@@ -78,7 +78,7 @@ s32 McSave_UpdateScreen(void) {
         result = (McSave_ShowLoadFailed() == -1) ? -1 : 0;
         break;
     case 10000:
-        result = (func_001C4390() == -1) ? -1 : 0;
+        result = (McSave_ShowCardRemoved() == -1) ? -1 : 0;
         break;
     case 20000:
         result = (McSave_ShowInsertCard() == -1) ? -1 : 0;

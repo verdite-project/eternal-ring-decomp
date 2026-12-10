@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 129 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 338 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 130 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 339 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -627,6 +627,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C4EB0` | `func_001C4EB0` - -> `McSave_RunUnformat` 3 | issues sceMcUnformat through McSave_UnformatCard, waits for sceMcSync, returns -1 on success and 3000 on an error result |
 | 2026-12-10 | `001C4E00` | `func_001C4E00` - -> `McSave_UpdateUnformat` 2 | one frame of the unformat session: runs McSave_RunUnformat while current_op is 0, polls sceMcSync, returns -1 once the unformat finished |
 | 2026-12-10 | `001C4838` | `func_001C4838` - -> `SaveData_PackBuffer` 3 | zeroes stage_asset_buf_a and copies into it the same game state arrays SaveData_UnpackBuffer restores, then sets the valid byte; called by the save state before the file write |
+| 2026-12-10 | `001C4240` | `func_001C4240` - -> `McSave_ShowCardSwitched` 3 | draws the MEMORY CARD(PS2) switched prompt (with Load failed, Validity of data not guaranteed or Check again) and returns the button result; state 1000 of McSave_UpdateScreen |
+| 2026-12-10 | `001C4390` | `func_001C4390` - -> `McSave_ShowCardRemoved` 2 | draws Please insert MEMORY CARD(PS2), No MEMORY CARD(PS2) detected or MEMORY CARD(PS2) removed by session state; states 2000 and 10000 of McSave_UpdateScreen |
 
 ## Functions
 
@@ -2799,6 +2801,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C30C0` | McSave_ReadFile | 0 | inherited from the handover, not reviewed |
 | `001C30F0` | McSave_CloseFile | 0 | inherited from the handover, not reviewed |
 | `001C40F0` | McSave_FormatCard | 0 | inherited from the handover, not reviewed |
+| `001C4240` | McSave_ShowCardSwitched | 3 | draws the MEMORY CARD(PS2) switched prompt (with Load failed, Validity of data not guaranteed or Check again) and returns the button result; state 1000 of McSave_UpdateScreen |
+| `001C4390` | McSave_ShowCardRemoved | 2 | draws Please insert MEMORY CARD(PS2), No MEMORY CARD(PS2) detected or MEMORY CARD(PS2) removed by session state; states 2000 and 10000 of McSave_UpdateScreen |
 | `001C44E8` | McSave_ShowFormatFailed | 0 | inherited from the handover, not reviewed |
 | `001C4548` | McSave_ShowLoadFailed | 0 | inherited from the handover, not reviewed |
 | `001C45A8` | McSave_ShowNoSavedData | 0 | inherited from the handover, not reviewed |
