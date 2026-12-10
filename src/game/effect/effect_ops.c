@@ -39,7 +39,7 @@ s32 effect_burst_step(EffectController *ctrl, void *target, s32 anim_id) {
             entity_act_c_blend_or_play(ctrl, i, anim_id & 0xFF, ctrl->step_timer, 0xA, 0.3f, 0);
         }
 
-        if (ctrl->step_timer >= 0x15 && entity_motion_op_ba30((EntitySlot *)target, anim_id) != 0) {
+        if (ctrl->step_timer >= 0x15 && entity_motion_op_ba30(target, anim_id) != 0) {
             entity_act_e_deactivate(ctrl);
 
             return 1;

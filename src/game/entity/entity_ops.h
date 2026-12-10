@@ -23,27 +23,23 @@ typedef struct {
     u8 pad04[0x75]; /* 0x004 */
     u8 voice_id; /* 0x079 */
     u8 pad7A[0x66]; /* 0x07A */
-    Bone *parts; /* 0x0E0 */
-    u8 padE4[0x62]; /* 0x0E4 */
-    u8 motion_mask; /* 0x146 */
-    u8 pad147; /* 0x147 */
-    u8 motion_ids[8]; /* 0x148 */
+    u8 padE0[0x70];
     u8 sfx_params[4][2]; /* 0x150 */
 } EntitySlot;
 
 void debug_tune_f32_default(TunerF32Field *entries, s32 count);
-s32 entity_motion_op_b540(EntitySlot *slot, s32 anim_id, s32 flags);
-s32 entity_motion_op_b5f8(EntitySlot *slot, s32 anim_id, s32 blend, s32 loop);
-s32 entity_motion_slot_b5f8(EntitySlot *slot, s32 idx, s32 blend);
-s32 entity_motion_primary_b5f8(EntitySlot *slot, s32 blend);
+s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
+s32 entity_motion_op_b5f8(ModelInstance *actor, s32 anim_id, s32 blend, s32 loop);
+s32 entity_motion_slot_b5f8(ModelInstance *actor, s32 idx, s32 blend);
+s32 entity_motion_primary_b5f8(ModelInstance *actor, s32 blend);
 s32 entity_motion_op_b6b0(EntitySlot *slot, s32 anim_id, s32 blend, f32 blend_speed);
 s32 entity_motion_op_b890(
         EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 blend_speed);
 s32 entity_motion_op_b930(
         EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 blend_speed);
-s32 entity_motion_op_ba30(EntitySlot *slot, s32 anim_id);
-s32 entity_motion_op_bae0(EntitySlot *slot, s32 anim_id, f32 blend_speed);
-void entity_set_part_flag(EntitySlot *slot, s32 index, s8 flag);
+s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
+s32 entity_motion_op_bae0(ModelInstance *actor, s32 anim_id, f32 blend_speed);
+void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 s32 entity_play_sfx(EntitySlot *slot, s32 sfx_id, s32 param_lo, s32 param_hi, f32 volume);
 s32 entity_play_sfx_1c4(EntitySlot *slot);
 s32 entity_play_sfx_1c6(EntitySlot *slot);

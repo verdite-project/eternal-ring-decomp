@@ -15,7 +15,7 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         ModelCtrl *ctrl, s32 chance, void *handler, void *alt_handler);
 extern s32 model_behav_try_dodge(ModelCtrl *ctrl);
-extern s32 entity_motion_op_ba30(ModelCtrl *ctrl, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 
 void model_combat_slash(ModelCtrl *ctrl, ModelInstance *target) {
     f32 speed;
@@ -46,7 +46,7 @@ void model_combat_slash(ModelCtrl *ctrl, ModelInstance *target) {
         ctrl->combo_step = 1;
     }
 
-    if (entity_motion_op_ba30((ModelCtrl *)target, 8) != 0) {
+    if (entity_motion_op_ba30(target, 8) != 0) {
         ctrl->actor->anim_flags &= ~1;
         if (ctrl->combo_step != 0) {
             combo_chance = 0x50;
@@ -101,7 +101,7 @@ void model_combat_combo_slash(ModelCtrl *ctrl, ModelInstance *target) {
         ctrl->combo_step = 1;
     }
 
-    if (entity_motion_op_ba30((ModelCtrl *)target, 9) != 0) {
+    if (entity_motion_op_ba30(target, 9) != 0) {
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (ctrl->combo_step != 0) {
             entity_w31_d_queue_step_handler(ctrl, model_combat_dodge_back);

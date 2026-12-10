@@ -22,7 +22,7 @@ extern void *entity_w41_b_set_band_step_handler(ModelCtrl *ctrl, void *branch_a,
 extern void model_w48_d_charge_attack(ModelCtrl *ctrl, ModelInstance *target);
 extern s32 model_w48_d_can_dodge_or_turn(ModelCtrl *ctrl, ModelInstance *target, s32 flags);
 extern s32 model_behav_try_dodge(ModelCtrl *ctrl);
-extern s32 entity_motion_op_ba30(ModelCtrl *ctrl, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 
 void model_combat_idle(ModelCtrl *ctrl) {
     model_combat_play_idle(ctrl, 0x14);
@@ -194,7 +194,7 @@ void model_combat_lunge(ModelCtrl *ctrl, ModelInstance *target) {
         }
     }
 
-    if (entity_motion_op_ba30((ModelCtrl *)target, 0xF) != 0) {
+    if (entity_motion_op_ba30(target, 0xF) != 0) {
         entity_w31_d_call_step_handler(ctrl, model_combat_idle);
     }
 }
