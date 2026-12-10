@@ -563,6 +563,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (10 of 101 off), with `f32 bright = ...;` declared at the top of each arm it matches. The
   block-local pseudo is allocated by local-alloc (see the colour fade facts above), the shared one
   by global-alloc.
+- **A clear loop whose counter retail loads late counts up.**
+  `ItemDrop_Spawn` (`item_drop.c`) clears `drop->state[4]` and `drop->fall[4]`; written
+  `for (i = 3; i >= 0; i--)` the `li 3` of the counter comes before the drop's base and the
+  model pos/rot pointers swap saved registers (9 of 129 off); `for (i = 0; i < 4; i++)` matches
+  (gcc reverses it itself). It also needs `ModelInstance.view_mat`/`world_mat` as
+  `sceVu0FMATRIX` (the 0x180-byte model copy is `ld`/`sd` with no alignment test).
 - **A loop whose counter is not used in the body is still written counting up.**
   `func_001A4270` (`vortex_spell_burst_fx.c`) and `func_001A81B0` run 24 and 12 passes with
   `for (i = 0; i < 24; i++)`; gcc turns that into a down-counter and allocates it after the
