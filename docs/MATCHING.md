@@ -296,6 +296,25 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `sd`), not as a word (`sceSifResetIop`, `libkernl/iopreset_reset.c`).
 - **This cc1 rejects `-fsched-verbose=N`;** `-da` works and writes the `.lreg`, `.greg`,
   `.sched`, `.sched2` and `.dbr` dumps.
+- **A `switch` over a few small values compiles to a compare tree; a chain of `bne` tests is
+  an `if`/`else if` chain.** `Sound_UpdateBgm` (`sound_bgm_cycle.c`) tests mode 1, 2, 0 with
+  `bne`, `bne`, `bnez` and matches only as `if (mode == 1) ... else if (mode == 2) ... else if
+  (mode == 0)`; written as a `switch` the same cases become `beq 1`, `slti 2`, `beqz`. The
+  blocks of a `switch` are laid out in source case order, not in the order of the tests.
+- **A byte read through `lui`/`%lo` is not a scalar extern.** Under `-G 8` an `extern u8` is
+  read `$gp`-relative; retail's `lui` + `lbu` of the hour at 0x1F65EB means a member of a larger
+  object. Declared as `GameClock.hour` (`game_clock_state`), `Sound_UpdateBgm` matches.
+- **A loop over an array that copies the base into a local first recomputes the base each
+  pass before the index shift.** `Sound_UpdateSeVoices` (`sound_se_update.c`) matches with
+  `slots = se_voice_slots; slot = &slots[i];` in the loop body; `&se_voice_slots[i]`,
+  `se_voice_slots + i` and `i + se_voice_slots` all shift the index first.
+- **A `void` callee that the caller saw returning a value is the implicit-`int` case again,
+  and the callee's own body decides.** `func_001653E0` (UI image table setup) matches only
+  as a `void` function with no `return`, and `Boot_LoadCommonArchive` matches only while it
+  is declared returning a pointer; any `return` statement in the callee moves its registers
+  (10 of 17 differ). `Sound_ClearSeVoiceSlots` likewise: `func_00164068` and `func_00163A58`
+  need it declared `s32` while its body returns nothing. A new unit cannot carry the
+  file-local declaration this needs (lint), so these stay unmatched for now.
 
 ## Carried over from another project: verify before relying on
 
