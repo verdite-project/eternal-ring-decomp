@@ -61,7 +61,8 @@ typedef struct {
     u8 unk_21E;
     u8 pad_21F;
     ActorAttack player_attack;
-    u8 pad_250[0x11];
+    u8 pad_250[0x10];
+    u8 equipped_ring_count; /* how many of the five spell ring slots hold a ring */
     u8 ring_slot; /* the selected slot of equipped_rings */
     u8 equipped_rings[10];
     s8 unk_26C;
