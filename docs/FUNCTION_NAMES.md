@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 148 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 149 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -269,6 +269,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00131D40` | `func_00131D40` - -> `Actor_Update` 2 | per-frame controller update: spell mark countdown, death (on_damage) and hit (on_hit_a/b) dispatch, step_timer++, runs actor_step_modes[step_mode], wraps the model rotation to -pi..pi and calls on_update |
 | 2026-12-10 | `00137428` | `func_00137428` - -> `Stalker_Idle` 2 | stops, loops anim 0, turns to the target and picks the next step by distance band (Stalker_MeleeAttack, approach, wait, retreat); the step Stalker_Init queues |
 | 2026-12-10 | `00130D68` | `func_00130D68` - -> `Actor_AimBoneAtTarget` 2 | copies the controller target position, raises it by height and turns bone_idx (relative to parent_idx) toward it with entity_aim_bone_euler at the given per-axis rates |
+| 2026-12-10 | `0013A050` | `func_0013A050` - -> `ModelAct_FaceTarget` 2 | re-picks by band (attack/approach/patrol turn); otherwise plays the turn anim and, when the target is 10 degrees or more off, turns the yaw over 40 frames with anim 9 (entity_lerp_actor_yaw) |
 
 ## Functions
 
@@ -778,6 +779,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00139D28` | model_act_a_patrol_turn | 0 | inherited from the handover, not reviewed |
 | `00139E70` | model_act_a_check_alert | 0 | inherited from the handover, not reviewed |
 | `00139EE0` | model_w43_e_approach_step | 0 | inherited from the handover, not reviewed |
+| `0013A050` | ModelAct_FaceTarget | 2 | re-picks by band (attack/approach/patrol turn); otherwise plays the turn anim and, when the target is 10 degrees or more off, turns the yaw over 40 frames with anim 9 (entity_lerp_actor_yaw) |
 | `0013A1A0` | model_act_a_attack_step | 0 | inherited from the handover, not reviewed |
 | `0013A2C0` | model_act_a_on_update | 0 | inherited from the handover, not reviewed |
 | `0013A2C8` | model_act_a_on_damage | 0 | inherited from the handover, not reviewed |

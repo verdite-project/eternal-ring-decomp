@@ -114,7 +114,7 @@ void model_w41_d_init_biped(ActorCtrl *ctrl);
 void model_w41_d_idle_or_approach(ActorCtrl *ctrl);
 void model_w41_d_patrol(ActorCtrl *ctrl, ModelInstance *target);
 void model_w43_e_approach_step(ActorCtrl *ctrl, ModelInstance *target);
-void func_0013A050(ActorCtrl *ctrl, ModelInstance *target);
+void ModelAct_FaceTarget(ActorCtrl *ctrl, ModelInstance *actor);
 void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target);
 void model_w46_i_sentinel_on_alert(ActorCtrl *ctrl);
 s32 model_w46_i_sentinel_set_beam_alpha(ActorCtrl *ctrl, f32 alpha);

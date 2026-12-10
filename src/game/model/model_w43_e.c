@@ -8,7 +8,7 @@
 
 void model_w43_e_approach_step(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(
-                ctrl, model_act_a_attack_step, NULL, NULL, NULL, func_0013A050) != 0) {
+                ctrl, model_act_a_attack_step, NULL, NULL, NULL, ModelAct_FaceTarget) != 0) {
         return;
     }
 

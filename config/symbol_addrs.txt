@@ -1181,6 +1181,7 @@ model_act_a_idle_anim = 0x00139D10; // type:func
 model_act_a_patrol_turn = 0x00139D28; // type:func
 model_act_a_check_alert = 0x00139E70; // type:func
 model_w43_e_approach_step = 0x00139EE0; // type:func
+ModelAct_FaceTarget = 0x0013A050; // type:func
 model_act_a_attack_step = 0x0013A1A0; // type:func
 model_act_a_on_update = 0x0013A2C0; // type:func
 model_act_a_on_damage = 0x0013A2C8; // type:func
