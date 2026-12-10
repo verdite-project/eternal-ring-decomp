@@ -5,6 +5,10 @@
 #include "actor.h"
 
 extern const Vec4 D_00354D70;
+extern f32 D_0035BF88;
+extern f32 D_0035BF8C;
+extern f32 D_0035BF90;
+extern f32 D_003302A0[4];
 
 void enemy_act_b_noop(void);
 void enemy_debug_menu_noop(void);
