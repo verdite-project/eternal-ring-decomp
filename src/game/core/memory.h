@@ -13,8 +13,20 @@
 #define MEMORY_WORK_BUF_PRIMARY_WORDS 0x4800
 #define MEMORY_WORK_BUF_SECONDARY_WORDS 0x6000
 
+/* the loaded stage file's header: its sound banks are found through sound_data (the voice
+   headers and samples and the sequences) and sound_sizes */
 typedef struct {
-    u32 pad_00; /* 0x00 */
+    u8 pad_000[0x124];
+    u8 bgm_mode; /* 1: four sequences (day and night), else one */
+    u8 bgm_kind;
+    u8 pad_126[2];
+    s32 sound_data
+            [8]; /* 0, 1: sound effect voice header, samples; 2, 3: BGM voice; 4-7: sequences */
+    s32 sound_sizes[8];
+} StageHeader;
+
+typedef struct {
+    StageHeader *stage_header; /* 0x00 */
     u8 *primary_base; /* 0x04 */
     u8 *tail_base; /* 0x08 */
     u8 *primary_cursor; /* 0x0C */

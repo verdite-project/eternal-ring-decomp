@@ -5,7 +5,7 @@
 #include "sdk/eekernel.h"
 
 s32 sound_w41_i_step_load_bgm_pack(void) {
-    SoundW41IBgmTag unused_tag = D_0035C1C0[0];
+    BgmTag unused_tag = D_0035C1C0[0];
     BgmPackHeader *pack;
     s32 result;
     s32 i;

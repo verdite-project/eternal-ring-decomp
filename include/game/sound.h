@@ -117,7 +117,7 @@ typedef struct {
     s32 voice_ids[4];
     s32 seq_ids[4]; /* -1 when the slot holds no sequence */
     s32 se_voice; /* the sound effect voice bank (item_w29_c_load_se_voice_bank) */
-    s32 unk_34;
+    s32 stage_se_voice; /* the stage sound effect voice bank (voice 5) */
     s32 reverb_slot;
     u8 pad_3C[0x24];
     s32 current_slot;
@@ -169,6 +169,12 @@ typedef struct {
     u8 pad_3E[0x42];
 } SeVoiceSlot;
 
+/* a 4-byte tag ("abcd") the BGM loaders copy to the stack and never use */
+typedef struct {
+    u8 bytes[4];
+} BgmTag;
+
+extern BgmTag D_0035C1C0[];
 extern BgmDriverState bgm_driver_state_buf;
 extern SeVoiceSlot se_voice_slots[64];
 extern SeVoiceSlot se_voice_scratch_slot;
@@ -246,6 +252,9 @@ void sound_w47_e_build_item_list(void);
 void sound_w49_a_build_ring_list(s32 mode);
 void sound_w49_i_draw_hline(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
 void func_00163CA8(void);
+void Sound_LoadStageSeVoice(void);
+void Sound_LoadStageBgm(void);
+void func_00163A58(void);
 void Sound_ApplyBgmVolume(void);
 void func_001649F8(void);
 s32 Sound_PlaySeLoopAtPoint(

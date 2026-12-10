@@ -27,7 +27,11 @@ typedef struct {
     s8 pressure_mode;
     u8 pad_74[2];
     u8 prev_pressure_mode;
-    u8 pad_77[0x191];
+    u8 pad_77[0xED];
+    u8 se_voice_load_failed; /* the stage sound effect voice failed to load */
+    u8 bgm_voice_load_failed; /* the stage BGM voice failed to load */
+    u8 sound_free_failed; /* freeing the stage sound banks failed */
+    u8 pad_167[0xA1];
     u8 boot_flags[4];
     u8 pad_20C[2];
     u16 unk_20E;
