@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 294 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 295 |
 | 1 | subsystem clear, exact role guessed | 107 |
 | 0 | best guess | 1815 |
 
@@ -538,6 +538,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001856F0` | `func_001856F0` - -> `ShockwaveRing_Update` 2 | Update of spell kind 0x17 (entity_spawn_effect_simple(0x17, ...) spawns it): flat ring sprites (0x17, pitch 90 degrees) sized by SpellWorkScale.scale at timer 0, 12 and 24 and two flashes at 40; two ring puffs 50-200 out at timers 10-13; from timer 39 a ring of eight sparks (2) thrown outward each frame |
 | 2026-12-10 | `001866F8` | `func_001866F8` - -> `ForwardShockwave_Update` 2 | Update of spell kind 0x19, the larger sibling of ShockwaveRing_Update (kind 0x17): four ring puffs 250-550 out at timers 0-3, two flat ring flashes and a wave (0x24) along its yaw at timer 40, and from timer 36 six flares (0x22) a frame thrown backward along its yaw within PI/8 either side |
 | 2026-12-10 | `00182720` | `func_00182720` - -> `FloatOrbSpell_SpinRings` 2 | Kind 0xB state 2 (FloatOrbSpell_Fly sets state 2, timer 0x12D): on its first frame (timer 0x12C) a burst of eight smoke puffs and 24 sparks; then five ring sprites turning about the orb at periods 60, 96, 128, 256 and 384 frames, 4 to 6 across and growing in over the first 30 frames, fading in over the first 120 and out over the last 60 (the timer counts down) |
+| 2026-12-10 | `00184E68` | `func_00184E68` - -> `RadialShockwave_Update` 2 | Update of spell kind 0x16, sibling of ShockwaveRing_Update (0x17) and ForwardShockwave_Update (0x19): flat rings at timers 0, 12 and 24, four ring puffs 150-400 out at timers 0-3, two ring flashes and a wave (0x23) at timer 40, and from timer 36 six flares (0x22) and six rising smoke trails (0xC) a frame thrown in all directions |
 
 ## Functions
 
@@ -2053,6 +2054,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00184C18` | ClusterSpell_BurstPuffs | 1 | Entry of the kind 0x15 burst table: three to five grey puffs and sparks scattered round the given point |
 | `00184E30` | effect_w34_c_cluster_burst_noop | 0 | inherited from the handover, not reviewed |
 | `00184E38` | effect_w45_a_drop_spell_a | 0 | inherited from the handover, not reviewed |
+| `00184E68` | RadialShockwave_Update | 2 | Update of spell kind 0x16, sibling of ShockwaveRing_Update (0x17) and ForwardShockwave_Update (0x19): flat rings at timers 0, 12 and 24, four ring puffs 150-400 out at timers 0-3, two ring flashes and a wave (0x23) at timer 40, and from timer 36 six flares (0x22) and six rising smoke trails (0xC) a frame thrown in all directions |
 | `001856C0` | effect_w45_a_drop_spell_b | 0 | inherited from the handover, not reviewed |
 | `001856F0` | ShockwaveRing_Update | 2 | Update of spell kind 0x17 (entity_spawn_effect_simple(0x17, ...) spawns it): flat ring sprites (0x17, pitch 90 degrees) sized by SpellWorkScale.scale at timer 0, 12 and 24 and two flashes at 40; two ring puffs 50-200 out at timers 10-13; from timer 39 a ring of eight sparks (2) thrown outward each frame |
 | `00185D60` | effect_w35_c_beam_init | 0 | inherited from the handover, not reviewed |

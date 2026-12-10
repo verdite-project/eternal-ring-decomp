@@ -2187,6 +2187,7 @@ ClusterSpell_BurstGlow = 0x00184930; // type:func
 ClusterSpell_BurstPuffs = 0x00184C18; // type:func
 effect_w34_c_cluster_burst_noop = 0x00184E30; // type:func
 effect_w45_a_drop_spell_a = 0x00184E38; // type:func
+RadialShockwave_Update = 0x00184E68; // type:func
 effect_w45_a_drop_spell_b = 0x001856C0; // type:func
 ShockwaveRing_Update = 0x001856F0; // type:func
 effect_w35_c_beam_init = 0x00185D60; // type:func
