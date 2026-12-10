@@ -3,7 +3,7 @@
 #include "game/sound.h"
 
 void Sound_StepAndPollBgm(void) {
-    func_00163CA8();
+    Sound_UpdateBgm();
     SoundDriver_Remote(1, 0x81020, D_01B7BA00);
     func_001649F8();
     SoundDriver_FlushCommands();

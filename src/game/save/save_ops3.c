@@ -13,7 +13,7 @@ s32 SaveData_UnpackBuffer(void) {
         return 1;
     }
 
-    Memory_CopyWords(game_clock_state, pack_buf->clock_state, 6);
+    Memory_CopyWords(&game_clock_state, pack_buf->clock_state, 6);
     Memory_CopyWords(&player_render_work, pack_buf->render_work, 0x80);
     Memory_CopyWords(&game_work_state, pack_buf->game_work, 0x140);
     Memory_CopyWords(stage_world_flags, pack_buf->field_state_a, 0x640);

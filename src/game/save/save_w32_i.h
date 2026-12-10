@@ -30,7 +30,6 @@ typedef struct {
     u8 pad_25[0x1B]; /* 0x25 */
 } SaveW32ICameraAnchor;
 
-extern u32 game_clock_state[];
 extern GameWork game_work_state;
 extern u8 D_001FFAA3[];
 extern SaveW32ICameraAnchor save_camera_anchor;

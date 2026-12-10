@@ -1905,6 +1905,7 @@ Sound_LoadStageSeVoice = 0x00163790; // type:func
 Sound_LoadStageBgm = 0x00163840; // type:func
 Sound_FreeExtraVoiceAndReset = 0x00163C08; // type:func
 Sound_FadeOutAndStopAll = 0x00163C68; // type:func
+Sound_UpdateBgm = 0x00163CA8; // type:func
 Sound_InitAudioSystem = 0x00163FC8; // type:func
 Sound_StepAndPollBgm = 0x001640C8; // type:func
 Sound_ApplyBgmVolume = 0x00164120; // type:func

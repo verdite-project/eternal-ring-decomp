@@ -20,5 +20,5 @@ void TimeOfDay_Tick(void) {
         return;
     }
 
-    game_clock_state[2]++;
+    game_clock_state.frames++;
 }
