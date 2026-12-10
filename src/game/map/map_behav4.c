@@ -6,7 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern void entity_w31_a_bone_offset_to_world_neg(
         f32 *out, ModelInstance *actor, s32 bone_idx, u8 *offset);
 extern void func_0012EBB0(f32 *out, f32 mat[4][4]);

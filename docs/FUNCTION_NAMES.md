@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 82 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 170 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 172 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1818 |
 
@@ -295,6 +295,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00154DD8` | `func_00154DD8` - -> `Strafe_HopAroundTarget` 2 | Step of an enemy that hops sideways around its target on animation frames 19/47, damps its velocity between hops and on frames 9/34 counts the hops down and picks lunge, watch or walk-home steps. |
 | 2026-12-10 | `001551E8` | `func_001551E8` - -> `HomeReturn_WatchTarget` 2 | Step that turns to keep facing the target and after home_return_watch_time frames (or when the linked handler is the walk home) queues the walk back home. |
 | 2026-12-10 | `001554F8` | `func_001554F8` - -> `HomeReturn_WalkHome` 3 | Step that turns toward anchor_pos, walks there until within 300 units, turns half a circle and queues enemy_act_c_init. |
+| 2026-12-10 | `00152B88` | `func_00152B88` - -> `Orb_FireVolley` 2 | Orb step: after a random wait spawns spell 0xAA at a random distance around the orb, turning the aim each shot, for a random number of shots, then effect_orb_choose_mode. |
+| 2026-12-10 | `00152D58` | `func_00152D58` - -> `Orb_ChargeTarget` 2 | Orb step: after a random hover sets its velocity toward the target, steers at it and applies its hit (entity_try_apply mode 2) once while fast enough; heading away ends the charge. |
 
 ## Functions
 
@@ -1299,6 +1301,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00152980` | Orb_Init | 2 | effect_orb_enter queues it as the first step; it installs the orb update, hit, child-hit and damage handlers, clears the linked bone effect and picks the first mode with effect_orb_choose_mode. |
 | `00152A10` | effect_orb_idle_wait | 0 | inherited from the handover, not reviewed |
 | `00152AC8` | map_w39_e_orb_sweep_attack | 0 | inherited from the handover, not reviewed |
+| `00152B88` | Orb_FireVolley | 2 | Orb step: after a random wait spawns spell 0xAA at a random distance around the orb, turning the aim each shot, for a random number of shots, then effect_orb_choose_mode. |
+| `00152D58` | Orb_ChargeTarget | 2 | Orb step: after a random hover sets its velocity toward the target, steers at it and applies its hit (entity_try_apply mode 2) once while fast enough; heading away ends the charge. |
 | `00152FB0` | effect_orb_update | 0 | inherited from the handover, not reviewed |
 | `00153060` | effect_orb_check_child_hit | 0 | inherited from the handover, not reviewed |
 | `001530C8` | effect_orb_on_hit | 0 | inherited from the handover, not reviewed |

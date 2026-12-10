@@ -95,12 +95,13 @@ void effect_orb_steer_hover(ActorCtrl *ctrl, ModelInstance *actor) {
     actor->pos[0] += ctrl->velocity[0];
     actor->pos[1] += ctrl->velocity[1];
     actor->pos[2] += ctrl->velocity[2];
-    entity_act_h_ease_f32_clamped(&actor->pos[1], ctrl->target_pos[1], D_0035C030, D_0035C034);
+    entity_act_h_ease_f32_clamped(
+            &actor->pos[1], ctrl->target_pos[1], orb_height_ease, orb_height_step);
 }
 
 void effect_orb_choose_mode(ActorCtrl *ctrl) {
     if (ctrl->health < 1000 && enemy_w44_i_count_active_spawns(ctrl) == 0) {
-        entity_w31_d_queue_step_handler(ctrl, func_00152D58);
+        entity_w31_d_queue_step_handler(ctrl, Orb_ChargeTarget);
     } else {
         entity_w41_b_change_band_step_handler(ctrl, effect_orb_idle_wait, effect_orb_idle_wait,
                 effect_orb_idle_wait, effect_orb_idle_wait, effect_orb_idle_wait);

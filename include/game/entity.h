@@ -114,6 +114,7 @@ s32 func_0012D600(
         f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
 void func_0012B0D0(void *init_arg);
 f32 func_0012CC68(f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
+Spell *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 void func_0012A8C8(s32 param0, s32 param1);
 void entity_act_c_set_bone_channel_mask_range(

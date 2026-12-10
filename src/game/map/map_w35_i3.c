@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
-
 void map_w35_i_fire_beam(ActorCtrl *ctrl, s32 anim_id, u16 effect_id, s32 attack_idx) {
     f32 angles[4];
     f32 aim_pos[4];

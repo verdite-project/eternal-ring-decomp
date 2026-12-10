@@ -6,7 +6,6 @@
 #include "game/math.h"
 
 extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
-extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 // match: caller omits trailing s32 arg to match callsite register allocation
 extern void entity_w31_a_get_bone_pos_and_angles(f32 *out_pos, f32 *out_rot, ModelInstance *actor);
 // match: caller passes s32 args while definition takes s16/u32

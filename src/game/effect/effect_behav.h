@@ -53,8 +53,6 @@ extern f32 D_0035C020;
 extern f32 D_0035C024;
 extern f32 D_0035C028;
 extern f32 D_0035C02C;
-extern f32 D_0035C030;
-extern f32 D_0035C034;
 extern f32 D_0035C038;
 extern f32 D_003302C0[];
 extern f32 D_0035BFE0;

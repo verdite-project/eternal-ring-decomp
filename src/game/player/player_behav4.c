@@ -6,8 +6,6 @@
 #include "game/collision.h"
 #include "game/player.h"
 
-extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-
 void player_flyer_return_anchor(ActorCtrl *ctrl, ModelInstance *target) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 1;
     entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.1f);

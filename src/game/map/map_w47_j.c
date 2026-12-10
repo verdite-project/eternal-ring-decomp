@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-
 void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     Bone *model;
     s32 state_id;

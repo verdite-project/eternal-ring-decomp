@@ -10,7 +10,6 @@
 #include "game/effect.h"
 
 extern f64 fabs(f64 value);
-extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 
 void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 target_pos[4];

@@ -8,7 +8,6 @@
 #include "game/map.h"
 
 extern f64 fabs(f64 value);
-extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 
 void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s16 step_state;

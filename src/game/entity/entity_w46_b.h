@@ -7,6 +7,4 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-// match: 12 of 39 repo declarations use s32 return
 #endif

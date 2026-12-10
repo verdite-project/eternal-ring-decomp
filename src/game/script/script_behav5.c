@@ -6,9 +6,6 @@
 #include "game/entity.h"
 #include "game/script.h"
 
-extern ScriptBehavEffect *func_0012C360(
-        ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-
 void script_behav_guard_turn_wait(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
@@ -65,7 +62,7 @@ s32 script_behav_is_shield_up(ActorCtrl *ctrl) {
     return ctrl->actor->bones[16].hidden == 0;
 }
 
-ScriptBehavEffect *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset) {
+Spell *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset) {
     f32 pos[4];
     ModelInstance *actor;
 
@@ -80,5 +77,5 @@ ScriptBehavEffect *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset) {
 }
 
 void script_behav_drop_shield_zero(ActorCtrl *ctrl) {
-    script_behav_drop_shield(ctrl, 0.0f)->param_30 = 0.0f;
+    SPELL_AS(script_behav_drop_shield(ctrl, 0.0f), ScriptBehavEffect)->param_30 = 0.0f;
 }

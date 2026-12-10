@@ -15,7 +15,7 @@ void effect_orb_idle_wait(ActorCtrl *ctrl, ModelInstance *actor) {
 
     effect_orb_steer_hover(ctrl, actor);
     if (entity_ctrl_get_target_band(ctrl) < 2) {
-        entity_w31_d_queue_step_handler(ctrl, func_00152B88);
+        entity_w31_d_queue_step_handler(ctrl, Orb_FireVolley);
     } else if (ctrl->step_timer > ctrl->wait_timer) {
         entity_w31_d_queue_step_handler(ctrl, map_w39_e_orb_sweep_attack);
     }

@@ -4,6 +4,6 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
 #endif

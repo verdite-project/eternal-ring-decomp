@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-
 void map_w46_a_beholder_die_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 scale;
     f32 pulse;

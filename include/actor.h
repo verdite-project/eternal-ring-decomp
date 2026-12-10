@@ -405,10 +405,15 @@ typedef struct ActorWorkEffect {
 } ActorWorkEffect;
 
 typedef struct ActorWorkOrb {
-    u8 pad_00[0xE];
+    u8 pad_00[0x8];
+    s8 hit_flag;
+    u8 pad_09[0x5];
     s8 turn_side;
     s8 sub_phase;
-    u8 pad_10[0x38];
+    s32 shots_left;
+    u8 pad_14[0x1C];
+    f32 aim_yaw;
+    u8 pad_34[0x14];
     void *orb_fx;
     f32 *orb_pos;
     u8 pad_50[0x8];

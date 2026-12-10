@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/enemy.h"
 
-extern Spell *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-
 void entity_caster_ensure_summon(ActorCtrl *ctrl) {
     ModelInstance *actor;
 

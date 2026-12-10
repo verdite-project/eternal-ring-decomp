@@ -14,7 +14,7 @@ typedef void (*ScriptBehavUpdateFn)(ActorCtrl *ctrl, ModelInstance *actor);
 typedef void (*ScriptBehavHitFn)(ActorCtrl *ctrl);
 typedef void (*ScriptBehavDamageFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
-ScriptBehavEffect *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset);
+Spell *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset);
 
 extern f32 D_0035BABC;
 extern f32 D_0035BAB0;
