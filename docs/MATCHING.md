@@ -285,6 +285,19 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   registers only with `f32 height` declared before `f32 *rates` (4 of 33 differ otherwise; the
   parameter order decides the tie between two equally used pseudos).
 
+- **Identical stores at the end of both arms of an `if` are merged by cross-jumping, so retail
+  shows them once after the join.** `Particle_UpdateFlyDir` (`particle_fly_fade.c`) subtracts
+  the motion from the three position members in each arm and retail stores them once, after the
+  arms meet; written that way it matches, while x/y/z locals set in the arms and stored after the
+  join allocate other registers (34 of 134 differ). `Particle_CycleModelParts`
+  (`particle_part_cycle.c`) is the same: `if (last != part) { last = part; } else { ...; last =
+  part; }` matches, `if (last == part) { ... } last = part;` does not (9 of 55 differ).
+- **The colour-step statements of an init callback are part of the store-order search.**
+  `Particle_InitGrowTumble` (`particle_tumble.c`) matches only with its three colour-step
+  divides between the growth store and the scale stores (all 5,040 orders of the other stores
+  with the steps last stay 9 of 46 off); `Particle_InitFlyGrowFlipPitch` (`particle_fly_grow.c`)
+  only with `rot[0] = -rot[0]` written right after the pitch index is taken from it.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
