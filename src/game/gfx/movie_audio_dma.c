@@ -4,7 +4,7 @@
 #include "sdk/sifrpc.h"
 #include "game/gfx.h"
 
-int Movie_SendToIop(void *dest, void *src, int size) {
+int Movie_SendToIop(s32 dest, void *src, int size) {
     sceSifDmaData dma;
     int dma_id;
 
@@ -13,7 +13,7 @@ int Movie_SendToIop(void *dest, void *src, int size) {
     }
 
     dma.src = (u32)src;
-    dma.dest = (u32)dest;
+    dma.dest = dest;
     dma.size = size;
     dma.u.attr = 0;
     FlushCache(0);

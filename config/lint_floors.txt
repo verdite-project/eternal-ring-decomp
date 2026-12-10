@@ -31,7 +31,7 @@ non_ascii                   0   # lines with non-ASCII bytes
 m2c_locals                  0   # m2c-style names in code (temp_, var_, phi_, spXX, argN)
 hex_names                   0   # offset-style names (f1B4, s44, p0C)
 match_artifacts             0   # permuter leftovers (new_var, dummy)
-raw_types                 239   # raw C types in code (int, unsigned, short, long, float, double)
+raw_types                 238   # raw C types in code (int, unsigned, short, long, float, double)
 inline_address              0   # raw addresses in code ((u32 *)0x1000B000, 0x7000xxxx) outside a #define
 proto_conflict             19   # a prototype that disagrees with the definition (or most declarations)
 data_conflict               1   # a global declared with another type/shape than its definition (or most declarations)

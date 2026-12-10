@@ -106,7 +106,7 @@ u8 *Model_LoadTp2File(char *filename, u8 *buf, ModelInstance *model, s32 skip_al
 u8 *Model_LoadVmdFile(char *filename, u8 *buf, ModelInstance *model);
 u8 *Model_ParseVmd(u8 *data, ModelInstance *model);
 u8 *Model_LoadHmdFile(char *filename, u8 *buf, ModelInstance *model);
-s32 Movie_SendToIop(void *dest, void *src, s32 size);
+s32 Movie_SendToIop(s32 dest, void *src, s32 size);
 void Movie_LoadModule(const char *path);
 s32 Movie_OpenFileWithSize(char *path, s32 *size);
 s32 GsPacket_AddTexturedSprite(s32 packet, s32 *screen_rect, s32 *texture_rect);
@@ -191,7 +191,7 @@ u8 *func_00103CD8(u8 *data, ModelInstance *model);
 u8 *func_001036D0(u8 *data, ModelInstance *model, u8 **tex_cursor);
 u8 *func_001129B0(u8 *data, ModelInstance *model, u8 **tex_cursor);
 u8 *func_00103EC8(u8 *data, ModelInstance *model);
-s32 MovieAudio_SendTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest,
+s32 MovieAudio_SendTwoAreas(s32 first_dest, s32 first_dest_size, s32 second_dest,
         s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
         s32 second_src_size);
 s32 func_00114450(s32 entity, s32 param);

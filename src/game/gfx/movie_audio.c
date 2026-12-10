@@ -3,6 +3,7 @@
 #include "sdk/eekernel.h"
 #include "sdk/libsdr.h"
 #include "sdk/sifrpc.h"
+#include "game/gfx.h"
 
 int MovieAudio_Init(MovieAudio *audio, u8 *data, int size, int iop_buffer_size) {
     int iop_block;
@@ -115,4 +116,54 @@ void MovieAudio_Start(MovieAudio *audio) {
     sceSdRemote(1, 0x8010, 0x801, 0xC);
     sceSdRemote(1, 0x80E0, 0, 0x10, audio->iop_buffer, (audio->iop_buffer_size / 512) * 512);
     audio->state = MOVIE_AUDIO_STATE_PLAY;
+}
+
+s32 MovieAudio_SendToIop(MovieAudio *audio) {
+    s32 first_dest;
+    s32 first_dest_size;
+    s32 second_dest;
+    s32 second_dest_size;
+    s32 sent = 0;
+    s32 play_pos;
+    s32 aligned;
+    s32 get;
+    s32 first_size;
+    s32 second_size;
+    u8 *first_src;
+
+    switch (audio->state) {
+    case MOVIE_AUDIO_STATE_INIT:
+        return 0;
+    case MOVIE_AUDIO_STATE_PRESET:
+        first_dest = audio->iop_buffer + audio->total_bytes_sent % audio->iop_buffer_size;
+        first_dest_size = audio->iop_buffer_size - audio->total_bytes_sent;
+        second_dest = 0;
+        second_dest_size = 0;
+        break;
+    case MOVIE_AUDIO_STATE_PLAY:
+        play_pos = (sceSdRemote(1, 0x8100, 0, 0) & 0xFFFFFF) - audio->iop_buffer;
+        MovieAudio_GetIopSpace(
+                &first_dest, &first_dest_size, &second_dest, &second_dest_size, audio, play_pos);
+        break;
+    }
+
+    aligned = audio->count / 512 * 512;
+    get = (audio->put - audio->count + audio->size) % audio->size;
+    first_src = audio->data + get;
+    first_size = audio->size - get;
+    if (aligned < first_size) {
+        first_size = aligned;
+    }
+
+    second_size = aligned - first_size;
+    if (first_dest_size + second_dest_size >= 512 && first_size + second_size >= 512) {
+        sent = MovieAudio_SendTwoAreas(first_dest, first_dest_size, second_dest, second_dest_size,
+                first_src, first_size, audio->data, second_size);
+    }
+
+    audio->count -= sent;
+    audio->total_bytes_sent += sent;
+    audio->iop_last_pos = (audio->iop_last_pos + sent) % audio->iop_buffer_size;
+
+    return sent;
 }

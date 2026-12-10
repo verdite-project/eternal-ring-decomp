@@ -181,7 +181,7 @@ void MovieAudio_BeginPut(
 void MovieAudio_EndPut(MovieAudio *audio, int size);
 s32 MovieAudio_IsPreset(MovieAudio *audio);
 void MovieAudio_Start(MovieAudio *audio);
-int MovieAudio_SendToIop(MovieAudio *audio);
+s32 MovieAudio_SendToIop(MovieAudio *audio);
 void MovieAudio_GetIopSpace(int *first, int *first_size, int *second, int *second_size,
         MovieAudio *audio, int play_pos);
 void MovieDisplay_Init(MovieDisplay *display, s32 screen_x, s32 screen_y, s32 width, s32 height,
