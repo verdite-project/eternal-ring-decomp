@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 126 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 336 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 337 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -621,6 +621,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017BC40` | `func_0017BC40` - -> `Hud_ClearOverlays` 2 | Closes the message window and ring select bar and clears every message line; the script reset command calls it |
 | 2026-12-10 | `00176A98` | `func_00176A98` - -> `RingCharge_Update` 3 | Counts the equipped ring charge up to its charge time (from the ring definition, scaled by mode flag 0x100) and keeps game_work ring_charge in percent; -1 while status 2 lasts |
 | 2026-12-10 | `0017BCB8` | `func_0017BCB8` - -> `MessageWindow_Update` 3 | Opens, closes and fades message_window, advances its entries by button or timer, steps the command kinds (text, wait, speed) and draws the frame and text each frame |
+| 2026-12-10 | `001C20E8` | `func_001C20E8` - -> `McSave_CheckCard` 3 | first state of McSave_UpdateScreen: shows the Checking MEMORY CARD(PS2) prompt and maps the sceMcGetInfo result to the next screen state |
+| 2026-12-10 | `001C2258` | `func_001C2258` - -> `McSave_PollCardInfo` 2 | issues sceMcGetInfo through McSave_RequestCardInfo, returns -1 while it is pending, then the error screen state for a removed or changed card; called by the later card states |
 
 ## Functions
 
@@ -2783,6 +2785,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C1CA8` | McSave_CheckDirectory | 2 | returns 10000 for no card, 20000 for a card of the wrong type, else requests the card directory with McSave_RequestDir and maps the libmc result to the next screen state, storing the file count |
 | `001C1E38` | McSave_WatchPorts | 2 | called from main and the main loop; alternates between the two card ports, requests card info, records whether a formatted card is present and its free space, bumps op_seq after each port |
 | `001C20B0` | McSave_RequestCardInfo | 0 | inherited from the handover, not reviewed |
+| `001C20E8` | McSave_CheckCard | 3 | first state of McSave_UpdateScreen: shows the Checking MEMORY CARD(PS2) prompt and maps the sceMcGetInfo result to the next screen state |
+| `001C2258` | McSave_PollCardInfo | 2 | issues sceMcGetInfo through McSave_RequestCardInfo, returns -1 while it is pending, then the error screen state for a removed or changed card; called by the later card states |
 | `001C2400` | McSave_RequestDir | 0 | inherited from the handover, not reviewed |
 | `001C2440` | McSave_Noop | 0 | inherited from the handover, not reviewed |
 | `001C3030` | McSave_OpenWriteFile | 0 | inherited from the handover, not reviewed |

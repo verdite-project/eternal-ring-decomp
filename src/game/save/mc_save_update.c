@@ -18,7 +18,7 @@ s32 McSave_UpdateScreen(void) {
     case -1:
         break;
     case 0:
-        next = func_001C20E8();
+        next = McSave_CheckCard();
         mc_save_work.pending_op = mc_save_work.current_op;
         break;
     case 1:
