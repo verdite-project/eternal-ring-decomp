@@ -470,6 +470,32 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   gives a different `ori`), and a float literal drops the helper calls.
 - **A chained float zero stays in an FPU register.** `rot[0] = rot[1] = 0.0f;` stores
   `swc1 $fN` of an `mtc1 $0` register; separate statements store `sw $0`.
+- **A value read back from a member just stored gives retail's store-then-reload.** In the trap
+  spell's armed state (`func_0018E290` in `trap_spell.c`, still asm at 4 off), at timer 0x4B0 retail
+  stores 0 to `effect_particle_extra.unk_08` and then loads it with `lwc1` into the alpha
+  register used for the palette call and the angle stores. `alpha = extra.unk_08 = 0.0f;`
+  gives `mtc1 $0` (155 of 327 differ); `extra.unk_08 = 0.0f; alpha = extra.unk_08;` gives the
+  reload (39, then 4 after a store-order search).
+- **`rand() % 32` feeding two parameters is one local with the larger offset folded in.** The
+  six sparks of the trap's sprung state (`func_0018E7B0`) and the ground rush burst
+  (`func_00190D78`) write life `r + 0x30` and fade `r + 0x2C`; retail's register order comes
+  from `r = rand() % 32 + 0x30; life = r; fade = r - 4;` (20 -> 12 and 22 -> 6 of the
+  remaining differences), not from `r = rand() % 32` with two additions.
+- **A discarded `rand()` call is a statement of its own.** `GroundRushSpell_Run`
+  (`ground_rush_spell.c`) calls `rand` once between the position jitter and the spawn and
+  ignores the result; `rand();` there matches.
+- **A table index taken from an angle is its own statement before the copy that follows.**
+  `GroundRushSpell_Run` sets `rot[1]` from a random angle, then
+  `idx = (s32)(rot[1] * 4096.0f / TWO_PI) & 0xFFF;` before `Vector_Copy(pos, spell->pos)`,
+  and only then subtracts `sin_cos_table[idx]` / `[idx + 0x400]`; converting inside the
+  subscripts puts the `cvt.w.s` after the copy. The zero store `rot[2] = 0.0f` that retail
+  makes after the `rand` call is written after the `rot[1]` statement (7 -> 0).
+- **A hit test whose 0x100 case shares the move-step failure path.** In
+  `GroundRushSpell_Run` both `effect_spell_state_funcs[1](spell) == 1` and hit 0x100 set
+  `timer = 1`, stop the sound slot and return; written twice (an `if` before the hit test and a
+  `case 0x100:` with `return`) gcc cross-jumps them to one block, as retail. The cases are
+  `if (hit != 0) { switch (hit) { case 1: case 0x200: ...; break; case 0x100: ...; return; } }`
+  (case order decides the block order: 292 -> 66).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
