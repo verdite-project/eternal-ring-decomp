@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 289 |
-| 1 | subsystem clear, exact role guessed | 101 |
+| 1 | subsystem clear, exact role guessed | 102 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -527,6 +527,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00184C18` | `func_00184C18` - -> `ClusterSpell_BurstPuffs` 1 | Entry of the kind 0x15 burst table: three to five grey puffs and sparks scattered round the given point |
 | 2026-12-10 | `001833F0` | `func_001833F0` - -> `CastGlow_Update` 2 | Update of spell kind 0xE, which the charge states of the ring spells spawn (SpinSpell_Charge, MarkSpell_Charge, ...) with their palette in params.life (kept as max_timer by its init): glows in that palette every 4 frames, a grey puff at timer 0x14 |
 | 2026-12-10 | `00182F00` | `func_00182F00` - -> `CastRing_Update` 1 | Update of spell kind 0xC, the cast effect BoltStormSpell_Update spawns with its palette in params.life (kept as max_timer by effect_emit_d_spell_a_init): at timer 5 a spinning ring in that palette and a grey glow, at timer 1 a smaller grey glow |
+| 2026-12-10 | `00183170` | `func_00183170` - -> `SmallCastRing_Update` 1 | Update of spell kind 0xD (spawned by func_0017FCE8): CastRing_Update with a shorter, smaller palette ring at timer 5 and a blue glow at timer 1 |
 
 ## Functions
 
@@ -2018,6 +2019,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00182ED8` | effect_emit_d_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `00182F00` | CastRing_Update | 1 | Update of spell kind 0xC, the cast effect BoltStormSpell_Update spawns with its palette in params.life (kept as max_timer by effect_emit_d_spell_a_init): at timer 5 a spinning ring in that palette and a grey glow, at timer 1 a smaller grey glow |
 | `00183150` | effect_emit_d_spell_b_init | 0 | inherited from the handover, not reviewed |
+| `00183170` | SmallCastRing_Update | 1 | Update of spell kind 0xD (spawned by func_0017FCE8): CastRing_Update with a shorter, smaller palette ring at timer 5 and a blue glow at timer 1 |
 | `001833D0` | effect_emit_d_spell_c_init | 0 | inherited from the handover, not reviewed |
 | `001833F0` | CastGlow_Update | 2 | Update of spell kind 0xE, which the charge states of the ring spells spawn (SpinSpell_Charge, MarkSpell_Charge, ...) with their palette in params.life (kept as max_timer by its init): glows in that palette every 4 frames, a grey puff at timer 0x14 |
 | `001835E0` | ChargeOrbSpell_Init | 1 | Init of spell kind 0xF (D_0034BB30): fall speed 25, gravity 1 and a charge of 0.1 that ChargeOrbSpell_Update grows the orb by |
