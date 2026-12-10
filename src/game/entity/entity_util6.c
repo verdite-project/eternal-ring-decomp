@@ -21,7 +21,7 @@ void entity_calc_aim_euler(
     Vector_Subtract(up_dir, world_pos, target_pos);
     Vector_ApplyMatrix(basis[1], parent_inv, up_dir);
     if (limits != NULL) {
-        func_0012D600(basis[1], basis[1], limits->pitch_min, limits->pitch_max, limits->yaw_min,
+        Aim_ClampDirection(basis[1], basis[1], limits->pitch_min, limits->pitch_max, limits->yaw_min,
                 limits->yaw_max);
     }
 

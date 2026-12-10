@@ -18,7 +18,7 @@ void entity_w31_d_build_aim_basis(sceVu0FMATRIX out_basis, void *parent_bone, f3
     Vector_Subtract(up_dir, world_pos, target_pos);
     Vector_ApplyMatrix(out_basis[2], parent_inv, up_dir);
     if (limits != NULL) {
-        func_0012D600(out_basis[2], out_basis[2], limits->pitch_min, limits->pitch_max,
+        Aim_ClampDirection(out_basis[2], out_basis[2], limits->pitch_min, limits->pitch_max,
                 limits->yaw_min, limits->yaw_max);
     }
 

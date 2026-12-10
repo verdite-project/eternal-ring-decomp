@@ -110,7 +110,7 @@ void Actor_AimBoneAtTarget(
 void func_0012A320(s32 stage_id);
 void func_0012DDA0(ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 void func_0012B240(ModelInstance *actor, s32 channel_mask, s32 step_delta, f32 blend_alpha);
-s32 func_0012D600(
+s32 Aim_ClampDirection(
         f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
 void Actor_ResetAnimPose(ModelInstance *actor);
 f32 Actor_CalcBoneTargetAngles(

@@ -338,6 +338,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012F1D8` | `func_0012F1D8` - -> `DebugTune_EditS16` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with entity_w46_h_step_s16_range. |
 | 2026-12-10 | `0012F2F0` | `func_0012F2F0` - -> `DebugTune_EditS32` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_s32. |
 | 2026-12-10 | `0012F418` | `func_0012F418` - -> `DebugTune_EditF32` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_f32. |
+| 2026-12-10 | `0012D600` | `func_0012D600` - -> `Aim_ClampDirection` 3 | Takes the pitch and yaw of a direction (atan2f), clamps them to the given limits and, if either was clamped, rebuilds the direction from the clamped angles with its old length; returns whether it clamped (AimLimits callers). |
 
 ## Functions
 
@@ -571,6 +572,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012D3E8` | entity_set_velocity_toward | 0 | inherited from the handover, not reviewed |
 | `0012D470` | entity_ctrl_add_local_velocity | 0 | inherited from the handover, not reviewed |
 | `0012D568` | entity_clamp_vector_length | 0 | inherited from the handover, not reviewed |
+| `0012D600` | Aim_ClampDirection | 3 | Takes the pitch and yaw of a direction (atan2f), clamps them to the given limits and, if either was clamped, rebuilds the direction from the clamped angles with its old length; returns whether it clamped (AimLimits callers). |
 | `0012D7C0` | entity_ctrl_add_forward_xz_vel | 0 | inherited from the handover, not reviewed |
 | `0012D8B8` | entity_ctrl_add_strafe_xz_vel | 0 | inherited from the handover, not reviewed |
 | `0012D9B8` | entity_ctrl_apply_vertical_step | 0 | inherited from the handover, not reviewed |

@@ -905,6 +905,7 @@ entity_actor_move_strafe = 0x0012D3B8; // type:func
 entity_set_velocity_toward = 0x0012D3E8; // type:func
 entity_ctrl_add_local_velocity = 0x0012D470; // type:func
 entity_clamp_vector_length = 0x0012D568; // type:func
+Aim_ClampDirection = 0x0012D600; // type:func
 entity_ctrl_add_forward_xz_vel = 0x0012D7C0; // type:func
 entity_ctrl_add_strafe_xz_vel = 0x0012D8B8; // type:func
 entity_ctrl_apply_vertical_step = 0x0012D9B8; // type:func
