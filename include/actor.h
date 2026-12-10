@@ -598,13 +598,22 @@ extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_item_model_slots;
 
 /* A model's actor data (ModelInstance.data): its entity id, the s16 stats the damage code reads
-   by index (EffectW29BDamageTarget.resist_table points at stats; how far it reads is not
+   by index (DamageTarget.resist_table points at stats; how far it reads is not
    known), the experience and MP it gives when killed, its starting health and 32 sound ids
    (each entry also carries a bone tag: kind in bits 13..15, bone index in bits 0..7). */
+/* One attack of an actor (ActorData.attacks; the player's is GameWork.player_attack): the
+   damage code reads it through DamageTarget.attack; hit_se is played when it hits. */
+typedef struct ActorAttack {
+    u8 pad_00[0xE];
+    s16 hit_se;
+    u8 pad_10[0x20];
+} ActorAttack;
+
 struct ActorData {
     u8 pad_00[0xA];
     u8 entity_id;
-    u8 pad_0B[0x185];
+    u8 pad_0B[5];
+    ActorAttack attacks[8];
     s16 stats[8];
     s16 exp_reward;
     s16 init_hp;

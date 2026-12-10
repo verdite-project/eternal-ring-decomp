@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/libdev.h"
 
 typedef union {
     u32 raw;
@@ -17,14 +18,6 @@ typedef struct {
     s16 resist_table[0x129]; /* 0x000 */
     u8 equip_data[0x20]; /* 0x252 */
 } EffectW29BPlayerStats;
-
-typedef struct {
-    f32 *pos; /* 0x00 */
-    s16 *resist_table; /* 0x04 */
-    u16 guard_rate; /* 0x08 */
-    u8 pad_0A[0x02]; /* 0x0A */
-    void *extra_data; /* 0x0C */
-} EffectW29BDamageTarget;
 
 typedef void (*EffectW29BSpellFunc)(Spell *spell);
 
@@ -40,7 +33,7 @@ extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern void effect_w33_c_find_spell_target(void);
 s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 void effect_w29_b_init_actor_target(
-        f32 *pos, EffectW29BDamageTarget *target, ActorCtrl *actor_slot);
-void effect_w29_b_init_player_target(f32 *pos, EffectW29BDamageTarget *target);
+        ActorAttack *attack, DamageTarget *target, ActorCtrl *actor_slot);
+void effect_w29_b_init_player_target(ActorAttack *attack, DamageTarget *target);
 f32 effect_w29_b_calc_launch_pitch(Spell *spell);
 #endif

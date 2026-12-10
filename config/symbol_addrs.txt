@@ -2825,6 +2825,7 @@ stage_entity_spawn_flags = 0x00201CD0; // type:label (per-stage entity spawn bit
 save_camera_anchor = 0x00202950; // type:label (saved camera anchor)
 save_camera_anchor_backup = 0x00202990; // type:label (backup saved camera anchor)
 spell_damage_attacker_buf = 0x002029D0; // type:label (attacker stats scratch buffer for spell damage calc)
+spell_damage_target_buf = 0x00202A50; // type:label (target side of the damage calculation, DamageTarget)
 craft_preview_result = 0x00202AD0; // type:label (ring craft preview / spell damage result)
 game_dbuff = 0x00202B00; // type:label (primary GS double buffer)
 game_dbuff_context2 = 0x00202D30; // type:label (context 2 GS double buffer)

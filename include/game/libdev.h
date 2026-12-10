@@ -4,6 +4,28 @@
 #include "common.h"
 #include "actor.h"
 
+/* One side of a damage calculation (func_001BB2C8, func_001BB750): the attack, the stats it
+   reads by index, the guard rate and the extra values of that side. */
+typedef struct DamageTarget {
+    ActorAttack *attack;
+    s16 *resist_table;
+    u16 guard_rate;
+    u8 pad_0A[2];
+    void *extra_data;
+    s32 unk_10;
+} DamageTarget;
+
+/* The result of a damage calculation: the damage and the event flags it raises. */
+typedef struct DamageResult {
+    s16 damage;
+    u16 event_flags;
+    u8 pad_04[0x2C];
+} DamageResult;
+
+extern DamageTarget spell_damage_attacker_buf;
+extern DamageTarget spell_damage_target_buf;
+extern DamageResult craft_preview_result;
+
 void libdev_noop(void);
 void craft_clear_preview(void);
 s32 craft_roll_variant(s32 mode, s32 tier);

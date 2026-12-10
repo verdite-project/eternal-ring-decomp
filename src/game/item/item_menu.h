@@ -6,6 +6,7 @@
 #include "actor.h"
 #include "game_work.h"
 #include "game/core.h"
+#include "game/libdev.h"
 
 typedef union {
     u32 raw;
@@ -16,12 +17,6 @@ typedef union {
 } MenuSplitWord;
 
 typedef struct {
-    s16 damage;
-    u16 event_flags;
-    u8 pad_04[0x2C];
-} MenuDamageResult;
-
-typedef struct {
     f32 red;
     f32 green;
     f32 blue;
@@ -29,8 +24,5 @@ typedef struct {
 } MenuColorEntry;
 
 extern f32 sin_cos_table[];
-extern u8 spell_damage_attacker_buf[];
-extern u8 D_00202A50[];
-extern MenuDamageResult craft_preview_result;
 extern MenuColorEntry D_0034BFB0[];
 #endif

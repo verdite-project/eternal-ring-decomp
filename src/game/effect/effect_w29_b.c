@@ -47,19 +47,19 @@ s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y) {
 }
 
 void effect_w29_b_init_actor_target(
-        f32 *pos, EffectW29BDamageTarget *target, ActorCtrl *actor_slot) {
+        ActorAttack *attack, DamageTarget *target, ActorCtrl *actor_slot) {
     if (actor_slot != NULL) {
         ActorData *meta = actor_slot->actor->data;
 
-        target->pos = pos;
+        target->attack = attack;
         target->resist_table = meta->stats;
         target->guard_rate = meta->unk_1E4;
         target->extra_data = actor_slot->part_vals;
     }
 }
 
-void effect_w29_b_init_player_target(f32 *pos, EffectW29BDamageTarget *target) {
-    target->pos = pos;
+void effect_w29_b_init_player_target(ActorAttack *attack, DamageTarget *target) {
+    target->attack = attack;
     target->resist_table = D_001FF8B0.resist_table;
     target->guard_rate = 0;
     target->extra_data = D_001FF8B0.equip_data;

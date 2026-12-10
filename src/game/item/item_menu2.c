@@ -19,13 +19,13 @@ s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power
     is_player_cast = 0;
     spell_faction = (spell->flags & 0x300) >> 8;
     if (spell_faction == 1) {
-        effect_w29_b_init_player_target(spell->kind, spell_damage_attacker_buf);
+        effect_w29_b_init_player_target(spell->kind, &spell_damage_attacker_buf);
         is_player_cast = 1;
     } else if (spell_faction == 2) {
-        effect_w29_b_init_actor_target(spell->kind, spell_damage_attacker_buf, actor_slot);
+        effect_w29_b_init_actor_target(spell->kind, &spell_damage_attacker_buf, actor_slot);
     }
 
-    effect_w29_b_init_actor_target(spell->kind, D_00202A50, actor_slot);
+    effect_w29_b_init_actor_target(spell->kind, &spell_damage_target_buf, actor_slot);
     func_001BB2C8();
     damage = (s32)((f32)craft_preview_result.damage * power_scale);
     actor_slot->hit_damage += damage;
@@ -43,12 +43,12 @@ s32 menu_spell_apply_player_damage(Spell *spell, s32 kind, f32 power_scale) {
 
     spell_faction = (spell->flags & 0x300) >> 8;
     if (spell_faction == 1) {
-        effect_w29_b_init_player_target(spell->kind, spell_damage_attacker_buf);
+        effect_w29_b_init_player_target(spell->kind, &spell_damage_attacker_buf);
     } else if (spell_faction == 2) {
-        effect_w29_b_init_actor_target(spell->kind, spell_damage_attacker_buf, (ActorCtrl *)kind);
+        effect_w29_b_init_actor_target(spell->kind, &spell_damage_attacker_buf, (ActorCtrl *)kind);
     }
 
-    effect_w29_b_init_player_target(spell->kind, D_00202A50);
+    effect_w29_b_init_player_target(spell->kind, &spell_damage_target_buf);
     func_001BB750();
     damage = (s32)((f32)craft_preview_result.damage * power_scale);
     game_work_state.unk_20E += damage;

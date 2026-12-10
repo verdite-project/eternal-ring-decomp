@@ -7,18 +7,12 @@
 #include "game/math.h"
 #include "sdk/stdlib.h"
 #include "actor.h"
-
-typedef struct {
-    s16 damage; /* 0x00 */
-    u16 event_flags; /* 0x02 */
-    u8 pad_04[0x2C]; /* 0x04 */
-} CraftPreviewResult;
+#include "game/libdev.h"
 
 typedef struct {
     u16 script_id; /* 0x000 */
     u8 pad_002[0xC4A]; /* 0x002 */
 } ScriptVmContext;
 
-extern CraftPreviewResult craft_preview_result;
 extern ScriptVmContext script_vm_contexts[24];
 #endif

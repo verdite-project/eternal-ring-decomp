@@ -50,7 +50,9 @@ typedef struct {
     u8 unk_21C;
     u8 unk_21D;
     u8 unk_21E;
-    u8 pad_21F[0x43];
+    u8 pad_21F;
+    ActorAttack player_attack;
+    u8 pad_250[0x12];
     u8 equipped_rings[10];
     s8 unk_26C;
     u8 pad_26D;
