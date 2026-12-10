@@ -330,6 +330,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013A490` | `func_0013A490` - -> `Flyer_Circle` 2 | winged flyer hover step: aims at a point 500 units out from the target, turns toward it at a capped turn rate (or eases the rate down inside the anchor range), banks, moves via model_act_a_flyer_move, and after 0x3D frames in band 3 facing the target within 45 deg queues Flyer_Descend |
 | 2026-12-10 | `0013BD90` | `func_0013BD90` - -> `Guard_ShieldTurn` 1 | guard step queued by script_behav_guard_*: raises the shield (anim 9, sfx 3 at frame 0x11, attacks if the target is still close), turns toward a point ahead of the moving target (lerp when over 15 deg), lowers the shield, then sets the patrol speed scale from how far the target moved and returns to script_behav_guard_patrol |
 | 2026-12-10 | `00140250` | `func_00140250` - -> `PartBoss_SolveNeckChain` 2 | two-pass IK on the part boss neck bones 17-23: pulls each joint toward the head target keeping its bone length, then re-aims each bone at the next joint with collision_act_c_clamp_bone_euler, wraps the angles and rebuilds the bone matrices |
+| 2026-12-10 | `0012CC68` | `func_0012CC68` - -> `Actor_CalcBoneTargetAngles` 3 | Transforms a world point into a bone frame (entity_w31_a_world_to_bone_local) and writes its pitch and yaw (atan2f), returning the yaw. |
+| 2026-12-10 | `0012CB70` | `func_0012CB70` - -> `Actor_WorldToLocalPos` 3 | Subtracts the actor position from a world point and rotates the difference into the actor frame (transposed view matrix). |
 
 ## Functions
 
@@ -547,7 +549,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012CAD8` | entity_w31_a_copy_bone_matrix | 0 | inherited from the handover, not reviewed |
 | `0012CAF0` | entity_w31_a_copy_bone_pos | 0 | inherited from the handover, not reviewed |
 | `0012CB08` | entity_w31_a_get_bone_pos_and_angles | 0 | inherited from the handover, not reviewed |
+| `0012CB70` | Actor_WorldToLocalPos | 3 | Subtracts the actor position from a world point and rotates the difference into the actor frame (transposed view matrix). |
 | `0012CBF8` | entity_w31_a_world_to_bone_local | 0 | inherited from the handover, not reviewed |
+| `0012CC68` | Actor_CalcBoneTargetAngles | 3 | Transforms a world point into a bone frame (entity_w31_a_world_to_bone_local) and writes its pitch and yaw (atan2f), returning the yaw. |
 | `0012CD08` | entity_w31_a_calc_bone_aim_yaw_wrapped | 0 | inherited from the handover, not reviewed |
 | `0012CE18` | entity_w31_a_calc_target_yaw_diff | 0 | inherited from the handover, not reviewed |
 | `0012CF90` | entity_get_bone_target_band | 0 | inherited from the handover, not reviewed |

@@ -10,7 +10,6 @@
 #include "game/entity.h"
 #include "game/effect.h"
 
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
 extern void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, void *handler);
 
@@ -74,7 +73,7 @@ void mapobj_winged_update_wings(ModelInstance *actor, f32 tilt) {
     Vector_Cross(basis, basis[1], basis[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, tilt);
     Matrix_Multiply(basis, basis, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->bones[5]);
+    entity_act_h_transpose_matrix(bone_mat, actor->bones[5].mat);
     Matrix_Multiply(basis, bone_mat, basis);
     func_0012EEB0(euler, basis);
     for (i = 0; i < 4; i++) {

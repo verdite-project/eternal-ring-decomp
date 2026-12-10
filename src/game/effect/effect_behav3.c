@@ -7,7 +7,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 
 s32 effect_behav_rand_slot(void) {
@@ -62,7 +61,7 @@ void effect_behav_aim_wing_bones(ModelInstance *actor, f32 tilt) {
     Vector_Cross(basis, basis[1], basis[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, tilt);
     Matrix_Multiply(basis, basis, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->bones[20]);
+    entity_act_h_transpose_matrix(bone_mat, actor->bones[20].mat);
     Matrix_Multiply(basis, bone_mat, basis);
     func_0012EEB0(euler, basis);
     for (i = 0; i < 3; i++) {

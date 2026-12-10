@@ -7,7 +7,6 @@
 
 extern void entity_w31_a_bone_offset_to_world_neg(
         f32 *out, ModelInstance *actor, s32 bone_idx, f32 *offset);
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 
 void entity_actor_calc_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta) {
     f32 flipped[4];

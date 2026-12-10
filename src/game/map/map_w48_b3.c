@@ -15,7 +15,7 @@ void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor) {
 
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
     entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x14, 1, 0.1f);
-    func_0012CB70(local_pos, actor, ctrl->child->actor->pos);
+    Actor_WorldToLocalPos(local_pos, actor, ctrl->child->actor->pos);
     dir_x = -1.0f;
     if (local_pos[0] >= 0.0f) {
         dir_x = 1.0f;

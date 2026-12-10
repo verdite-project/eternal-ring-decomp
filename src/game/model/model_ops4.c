@@ -85,7 +85,7 @@ void model_combat_evade_check(ActorCtrl *ctrl, Spell *hit) {
         return;
     }
 
-    func_0012CB70(local_pos, ctrl->actor, hit->pos);
+    Actor_WorldToLocalPos(local_pos, ctrl->actor, hit->pos);
     Vector_Scale(local_pos, local_pos, 1.0f / ctrl->actor->scale[0]);
     abs_x = local_pos[0];
     if (abs_x < 0.0) {

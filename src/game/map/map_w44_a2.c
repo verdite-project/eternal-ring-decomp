@@ -22,7 +22,7 @@ void map_w44_a_wing_strafe_step(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_blend_or_play(
             ctrl, 1, 0, ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer, 0x14, 0.2f, 1);
     entity_w31_d_turn_toward_target(ctrl, 40.0f);
-    func_0012CB70(offset_vec, actor, ctrl->target_pos);
+    Actor_WorldToLocalPos(offset_vec, actor, ctrl->target_pos);
     z_diff = offset_vec[2] - ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0];
     target_pitch =
             (((z_diff > 200.0f) ? D_0035BE40 : ((z_diff < -200.0f) ? D_0035BE44 : D_0035BE48)) *

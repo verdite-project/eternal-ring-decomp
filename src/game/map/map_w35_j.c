@@ -185,7 +185,7 @@ void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, MapW35JHit *hit) {
         return;
     }
 
-    func_0012CB70(local_pos, ctrl->actor, hit->hit_pos);
+    Actor_WorldToLocalPos(local_pos, ctrl->actor, hit->hit_pos);
     if (local_pos[2] < 0.0f) {
         return;
     }

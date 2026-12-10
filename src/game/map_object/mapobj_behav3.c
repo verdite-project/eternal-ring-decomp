@@ -11,7 +11,6 @@
 #include "game/effect.h"
 #include "game/map.h"
 
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
 
 void mapobj_flyer_on_hit(ActorCtrl *ctrl) {
@@ -92,7 +91,7 @@ void mapobj_flyer_tilt_wings(ModelInstance *actor, f32 pitch_angle) {
     Vector_Cross(basis[0], basis[1], basis[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, pitch_angle);
     Matrix_Multiply(basis, basis, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->bones[9]);
+    entity_act_h_transpose_matrix(bone_mat, actor->bones[9].mat);
     Matrix_Multiply(basis, bone_mat, basis);
     func_0012EEB0(euler, basis);
     for (i = 0; i < 4; i++) {

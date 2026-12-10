@@ -113,9 +113,10 @@ void func_0012B240(ModelInstance *actor, s32 channel_mask, s32 step_delta, f32 b
 s32 func_0012D600(
         f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
 void func_0012B0D0(void *init_arg);
-f32 func_0012CC68(f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
+f32 Actor_CalcBoneTargetAngles(
+        f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 Spell *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
+void Actor_WorldToLocalPos(f32 *out, ModelInstance *actor, f32 *pos);
 void func_0012A8C8(s32 param0, s32 param1);
 void entity_act_c_set_bone_channel_mask_range(
         ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
@@ -123,6 +124,8 @@ void entity_actor_calc_local_delta(f32 *out_delta, ModelInstance *actor, f32 *lo
 void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
+void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat);
+void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat, f32 angle);
 ActorCtrl *Actor_FindRoot(ActorCtrl *ctrl);
 s32 entity_lerp_actor_yaw(ActorCtrl *ctrl, f32 base_yaw, f32 delta_yaw, s32 elapsed, s32 duration);
 f32 func_0012CE88(ActorCtrl *ctrl, s32 param);

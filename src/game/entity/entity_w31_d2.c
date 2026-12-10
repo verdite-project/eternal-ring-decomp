@@ -5,8 +5,6 @@
 #include "game/math.h"
 #include "actor.h"
 
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
-
 void entity_w31_d_build_aim_basis(sceVu0FMATRIX out_basis, void *parent_bone, f32 *local_offset,
         f32 *target_pos, AimLimits *limits) {
     sceVu0FMATRIX parent_inv;

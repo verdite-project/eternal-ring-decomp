@@ -83,7 +83,7 @@ void Orb_ChargeTarget(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 3:
         entity_w31_d_turn_toward_target(ctrl, 20.0f);
-        func_0012CB70(local, actor, ctrl->target_pos);
+        Actor_WorldToLocalPos(local, actor, ctrl->target_pos);
         local[1] += 50.0f;
         for (i = 0; i < 3; i++) {
             dir[i] = (local[i] >= 0.0f) ? orb_charge_steer : -orb_charge_steer;

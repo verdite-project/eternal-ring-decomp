@@ -9,7 +9,6 @@
 #include "game/entity.h"
 
 extern void *effect_w29_b_spawn_spell(s16 effect_id, f32 *pos, f32 *rot, s32 param_a, u32 param_b);
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *in_mat);
 void *entity_w31_a_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx, f32 *local_offset);
 void entity_w31_a_bone_offset_to_world_neg(

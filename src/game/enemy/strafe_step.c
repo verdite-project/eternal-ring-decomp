@@ -27,7 +27,7 @@ void Strafe_HopAroundTarget(ActorCtrl *ctrl, ModelInstance *actor) {
             side = 0.0f;
             peer = entity_w49_c_find_nearest_peer(ctrl, 110.0f);
             if (peer != NULL) {
-                func_0012CB70(local, actor, peer->actor->pos);
+                Actor_WorldToLocalPos(local, actor, peer->actor->pos);
                 if (local[0] < 0.0f) {
                     side = 0.25f * strafe_hop_speed;
                 } else {

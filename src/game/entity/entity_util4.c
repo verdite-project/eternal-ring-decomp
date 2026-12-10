@@ -6,7 +6,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 
 s32 entity_lerp_actor_yaw(ActorCtrl *ctrl, f32 base_yaw, f32 delta_yaw, s32 elapsed, s32 duration) {
@@ -73,7 +72,7 @@ void entity_aim_bone_euler(
     Vector_Subtract(basis[1], delta, proj);
     Vector_Normalize(basis[1], basis[1]);
     Vector_Cross(basis[0], basis[1], basis[2]);
-    entity_act_h_transpose_matrix(parent_inv, &actor->bones[parent_idx]);
+    entity_act_h_transpose_matrix(parent_inv, actor->bones[parent_idx].mat);
     Matrix_Multiply(basis, parent_inv, basis);
     func_0012EEB0(euler, basis);
     entity_act_h_ease_angle_toward(&actor->bones[bone_idx].rot[0], euler[0], rates[0]);

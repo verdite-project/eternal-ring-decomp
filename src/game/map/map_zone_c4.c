@@ -9,7 +9,6 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out_euler, sceVu0FMATRIX mat);
 
 void map_zone_c_guardian_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
@@ -115,7 +114,7 @@ void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad) {
     Vector_Cross(basis_mat[0], basis_mat[1], basis_mat[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, pitch_rad);
     Matrix_Multiply(basis_mat, basis_mat, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->bones[4]);
+    entity_act_h_transpose_matrix(bone_mat, actor->bones[4].mat);
     Matrix_Multiply(basis_mat, bone_mat, basis_mat);
     func_0012EEB0(euler, basis_mat);
     for (i = 0; i < 4; i++) {

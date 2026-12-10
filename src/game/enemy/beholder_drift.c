@@ -12,7 +12,7 @@ void Beholder_DriftTowardTarget(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 *out;
     s32 i;
 
-    func_0012CB70(local_target, actor, ctrl->target_pos);
+    Actor_WorldToLocalPos(local_target, actor, ctrl->target_pos);
     out = accel;
     for (i = 0; i < 3; i++) {
         speed = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[2];

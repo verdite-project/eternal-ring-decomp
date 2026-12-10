@@ -9,7 +9,6 @@
 #include "game/entity.h"
 #include "game/effect.h"
 
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 // match: retail func_0012EEB0 takes 2 args
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 extern void map_w47_j_colossus_update_bone_fx(void *actor, s32 *timer, s32 bone_idx, f32 *offset);
@@ -59,7 +58,7 @@ void colossus_aim_core_bone(ModelInstance *actor, f32 yaw) {
 
     sceVu0RotMatrixY(rot_mat, identity_matrix, yaw);
     Vector_Copy(rot_mat[3], actor->bones[13].mat[3]);
-    entity_act_h_transpose_matrix(bone_mat, &actor->bones[4]);
+    entity_act_h_transpose_matrix(bone_mat, actor->bones[4].mat);
     Matrix_Multiply(rot_mat, bone_mat, rot_mat);
     func_0012EEB0(actor->bones[13].rot, rot_mat);
 }

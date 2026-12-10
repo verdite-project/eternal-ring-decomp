@@ -14,7 +14,7 @@ extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
 /* local: game/entity.h would prototype entity_ctrl_add_strafe_xz_vel for this unit */
 extern ActorStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
+extern void Actor_WorldToLocalPos(f32 *out, ModelInstance *actor, f32 *pos);
 
 void map_w48_e_flyer_evade_check(ActorCtrl *ctrl, Spell *collider, SpellHitInfo *hit_info) {
     f32 local_pos[4];
@@ -34,7 +34,7 @@ void map_w48_e_flyer_evade_check(ActorCtrl *ctrl, Spell *collider, SpellHitInfo 
         return;
     }
 
-    func_0012CB70(local_pos, ctrl->actor, collider->pos);
+    Actor_WorldToLocalPos(local_pos, ctrl->actor, collider->pos);
     abs_x = (f64)local_pos[0];
     if (abs_x < 0.0) {
         abs_x = -abs_x;

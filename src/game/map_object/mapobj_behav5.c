@@ -8,7 +8,6 @@
 #include "game/map_object.h"
 #include "game/math.h"
 
-extern void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, Bone *bone, f32 angle);
 
 void mapobj_drake_set_aim_target(ActorCtrl *ctrl, f32 y_offset) {
     f32 *target = ctrl->target_pos;
@@ -24,7 +23,7 @@ void mapobj_drake_emit_breath(ActorCtrl *ctrl, ModelInstance *actor) {
     sceVu0FMATRIX mats[2];
     f32 dir[4];
 
-    entity_act_h_rot_matrix_x(mats[1], &actor->bones[8],
+    entity_act_h_rot_matrix_x(mats[1], actor->bones[8].mat,
             ((D_0035BF0C * PI) / 180.0f) * ACTOR_WORK(ctrl, ActorWorkAim)->move_speed);
     Vector_Scale(dir, mats[1][2], -1.0f);
     entity_ctrl_spawn_bone_offset_fx(ctrl, 0xA8, 0, 8, dir, D_0035BF14, D_0035BF18);

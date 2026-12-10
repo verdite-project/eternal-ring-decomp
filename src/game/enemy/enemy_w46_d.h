@@ -20,7 +20,6 @@ struct EnemyW46DDebugMenu {
 };
 
 extern void enemy_wyvern_set_action(ActorCtrl *ctrl, void *action_fn);
-extern void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat, f32 angle);
 
 extern f32 D_0035C0E8;
 extern f32 D_0035C0EC;

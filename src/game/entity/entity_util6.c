@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 
 void entity_calc_aim_euler(
@@ -18,7 +17,7 @@ void entity_calc_aim_euler(
     f32 proj[4];
 
     Vector_ApplyMatrix(world_pos, parent_bone, local_offset);
-    entity_act_h_transpose_matrix(parent_inv, parent_bone);
+    entity_act_h_transpose_matrix(parent_inv, parent_bone->mat);
     Vector_Subtract(up_dir, world_pos, target_pos);
     Vector_ApplyMatrix(basis[1], parent_inv, up_dir);
     if (limits != NULL) {

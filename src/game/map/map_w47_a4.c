@@ -9,7 +9,7 @@ s32 map_w47_a_is_target_in_aim_cone(ActorCtrl *ctrl) {
     f32 angles[4];
     f32 limit;
 
-    func_0012CC68(angles, ctrl->actor, 3, ctrl->target_pos);
+    Actor_CalcBoneTargetAngles(angles, ctrl->actor, 3, ctrl->target_pos);
     limit = (D_0035BF34 * PI) / 180.0f;
     if ((angles[0] <= limit) && (angles[1] <= limit)) {
         return 1;
