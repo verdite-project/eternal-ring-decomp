@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 108 |
-| 1 | subsystem clear, exact role guessed | 2 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 109 |
+| 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -226,6 +226,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00160AE8` | `func_00160AE8` - -> `Particle_SteerBoltToTarget` 2 | Called by the kind 50 update: turns rot toward the target by up to PI (func_00162A40), adds a random jitter that grows with the distance, and returns 1 (clearing the spawn bits of mode) once the target is within 50 * scale[2] or max_segments is passed |
 | 2026-12-10 | `00160CE0` | `func_00160CE0` - -> `Particle_PickBoltBranchTarget` 2 | Called by the kind 50 update before a branch segment: puts the spawn target in effect_particle_extra at 0.75 of the distance to the target, at a random yaw and a pitch redrawn until it lies between -135 and -45 degrees |
 | 2026-12-10 | `0015DB38` | `func_0015DB38` - -> `Particle_UpdateSpiralRise` 2 | Update callback of particle kind 42 (init mapobj_act_b_spiral_rise_init_b): turns around a centre or the camera at a radius that grows, rises, fades the colour over the timer and steps the scale (in thousandths) before or after scale_delay |
+| 2026-12-10 | `0015D480` | `func_0015D480` - -> `Particle_UpdateDriftFade` 2 | Update callback of particle kind 39 (init mapobj_act_b_drift_fade_init): fades the colour over the timer, raises alpha by 4 up to the start alpha the init kept, slows the velocity by 0.99, pushes it by D_0034C310 and a rise of 0.016, moves and grows |
+| 2026-12-10 | `00160348` | `func_00160348` - -> `Particle_UpdateBeamDrift` 1 | Update callback of particle kind 49 (init effect_emit_c_beam_init): the same body as Particle_UpdateDriftFade in a unit of its own |
 
 ## Functions
 
@@ -1385,6 +1387,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015D2E0` | Particle_UpdateScalePulse | 3 | Sets scale[0..2] to base + amplitude * sin(2 pi * (frame counter mod period) / period) |
 | `0015D3E0` | mapobj_act_b_noop_b | 0 | inherited from the handover, not reviewed |
 | `0015D3E8` | mapobj_act_b_drift_fade_init | 0 | inherited from the handover, not reviewed |
+| `0015D480` | Particle_UpdateDriftFade | 2 | Update callback of particle kind 39 (init mapobj_act_b_drift_fade_init): fades the colour over the timer, raises alpha by 4 up to the start alpha the init kept, slows the velocity by 0.99, pushes it by D_0034C310 and a rise of 0.016, moves and grows |
 | `0015D600` | mapobj_act_b_sphere_orbit_init | 0 | inherited from the handover, not reviewed |
 | `0015D6A0` | mapobj_act_b_sphere_orbit_update | 0 | inherited from the handover, not reviewed |
 | `0015D7C0` | mapobj_act_b_spiral_rise_init_a | 0 | inherited from the handover, not reviewed |
@@ -1404,6 +1407,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015F868` | item_w44_g_init_orb_slot | 0 | inherited from the handover, not reviewed |
 | `0015F880` | effect_emit_c_orb_slot_update | 0 | inherited from the handover, not reviewed |
 | `001602A0` | effect_emit_c_beam_init | 0 | inherited from the handover, not reviewed |
+| `00160348` | Particle_UpdateBeamDrift | 1 | Update callback of particle kind 49 (init effect_emit_c_beam_init): the same body as Particle_UpdateDriftFade in a unit of its own |
 | `001604C8` | Particle_InitBolt | 2 | Init callback of particle kind 50: keeps the starting pitch, negates rot[0], counts the segment, wraps the follow-up kind row to 0..2 and sets the timer to duration + 30 (the update spawns the next segment at timer - 30) |
 | `00160AE8` | Particle_SteerBoltToTarget | 2 | Called by the kind 50 update: turns rot toward the target by up to PI (func_00162A40), adds a random jitter that grows with the distance, and returns 1 (clearing the spawn bits of mode) once the target is within 50 * scale[2] or max_segments is passed |
 | `00160CE0` | Particle_PickBoltBranchTarget | 2 | Called by the kind 50 update before a branch segment: puts the spawn target in effect_particle_extra at 0.75 of the distance to the target, at a random yaw and a pitch redrawn until it lies between -135 and -45 degrees |

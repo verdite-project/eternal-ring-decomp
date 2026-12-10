@@ -6,6 +6,7 @@
 #include "particle.h"
 
 extern s32 D_003306F8[4][4];
+extern f32 D_0034C310[4];
 extern const Vec4 D_00354DA0;
 extern const Vec4 D_00354DB0;
 
@@ -169,6 +170,8 @@ void Particle_CircleCamera(Particle *particle);
 void Particle_UpdateJitterFall(Particle *particle);
 void Particle_InitScalePulse(Particle *particle);
 void Particle_UpdateScalePulse(Particle *particle);
+void Particle_UpdateDriftFade(Particle *particle);
+void Particle_UpdateBeamDrift(Particle *particle);
 void Particle_UpdateSpiralRise(Particle *particle);
 void Particle_UpdateGlowRise(Particle *particle);
 void Particle_InitMoveInOut(Particle *particle);

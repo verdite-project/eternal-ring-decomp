@@ -295,6 +295,18 @@ typedef struct {
     f32 radius_accel;
 } ParticleWorkSpiral;
 
+/* Kinds that drift with the wind while they grow, fade their colour and fade their alpha in: the
+   launch speed and the velocity (slowed and pushed by the wind each frame), the growth of the
+   scale per frame and the alpha to fade in to. */
+typedef struct {
+    u8 pad_00[0x70];
+    f32 speed;
+    f32 vel[3];
+    f32 grow;
+    f32 alpha_max;
+    u8 pad_88[8];
+} ParticleWorkDrift;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
