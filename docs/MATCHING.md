@@ -71,6 +71,42 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `f32`. `model_behav_sentinel_idle` (`model_behav4.c`) uses `TWO_PI` three times and
   `HALF_PI` and `-HALF_PI` twice each; its `.lit4` piece is five words, as in retail.
 
+### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
+
+- **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
+  for every unit). `libmpeg/mpc_mc0.c` keeps `_motionComp0` and `_getAllRefs` as asm around
+  the C `_getRef0`, and the ROM matches.
+- **Global allocation order follows reference counts.** Among pseudos that live across calls,
+  the one with the higher `floor_log2(refs) * refs / live_length` (the `.lreg` dump prints
+  "used N times across M insns") gets the lower callee-saved register. Two ways it showed:
+  `sceCdReadChain` (`libcdvd/cdvd_readchain.c`) matches only with a `default:` arm that sets
+  `size = 2048` itself instead of sharing case 0, which swaps `$18`/`$19`; in `_printf`
+  (`libkernl/kprintf_printf.c`) the `%s` arm walks the string with the same pointer the
+  number arms print from, and that pointer then outranks the 64-bit value.
+- **Reorg fills a conditional branch delay slot from the fall-through path only with an
+  instruction that cannot trap.** A load in the delay slot of a branch was before the branch
+  in the source: `_printf` reads the second width character before testing the first.
+- **`x = a; if (c) x = b;` becomes `movz`/`movn`; an `if`/`else` of two stores stays a
+  branch,** with the first value moved into the delay slot (`_printf`, hex digit).
+- **A `for` loop sets its pointer before the entry test.** To get the pointer set after the
+  test (retail: test, then the copy), write `if (n > 0) { q = pad; do ... while (--n > 0); }`
+  (`_printf`, zero padding).
+- **`&buf[31] - n` folds to `sp - (n - 31)`.** Going through a pointer variable
+  (`fill = &buf[31]; pad = fill - n;`) keeps `addiu $2, $29, 31; subu` (`_printf`).
+- **A value read into a local in an earlier statement is loaded first.** `_decMB0`
+  (`libmpeg/mpc_decmb0.c`) reads the picture type into `ptype` before reading `IPU_CTRL`.
+- **A loop label ends the stretch cse works on; an `asm` block does not.** `sceSifInitRpc`
+  (`libkernl/sifrpc_init.c`) disables interrupts with the C-loop form
+  `do { di; sync.p; mfc0 } while (status & 0x10000)`. Written as one `asm` block (loop inside
+  the asm), cse shares the constant 1 of three stores across the call that follows, and 28 of
+  100 instructions differ.
+- **`-fstrict-aliasing` is on at `-O2`,** so stores through one type and loads through another
+  can be reordered (`sceSifCallRpc`, `libkernl/sifrpc_callrpc.c`).
+- **A bitfield in an `aligned(64)` extern is written as its whole doubleword** (`ld`, `and`,
+  `sd`), not as a word (`sceSifResetIop`, `libkernl/iopreset_reset.c`).
+- **This cc1 rejects `-fsched-verbose=N`;** `-da` works and writes the `.lreg`, `.greg`,
+  `.sched`, `.sched2` and `.dbr` dumps.
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).
