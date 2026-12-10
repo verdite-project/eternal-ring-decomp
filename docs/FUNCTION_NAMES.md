@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 118 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 317 |
-| 1 | subsystem clear, exact role guessed | 116 |
+| 1 | subsystem clear, exact role guessed | 119 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -589,6 +589,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017E1C8` | `func_0017E1C8` - -> `SpiralBoltSpell_Burst` 1 | state 2 of spell 0: at timer 0x1E clears its faction and scatters 24 sparks and 4 puffs |
 | 2026-12-10 | `0017E610` | `func_0017E610` - -> `HoldBoltSpell_Launch` 1 | state 0 of spell 1 (D_0034C0F0): spawns the cast effect 0xE at timer 0xA, then plays the launch sound and starts the flight (BoundSpell_Launch with another timer) |
 | 2026-12-10 | `0017ED40` | `func_0017ED40` - -> `HoldBoltSpell_Hold` 1 | state 2 of spell 1, entered when the flight hits and marks the target: glows at the spell, starts a sound loop and sparks at timer 0x3C, ends it with floor splashes at timer 1 (as BoundSpell_Hold) |
+| 2026-12-10 | `0017FCE8` | `func_0017FCE8` - -> `FanSpell_Update` 1 | update of spell 4 (D_0034BD68[4]): spawns the cast effect 0xD at timer 0x28, then from timer 24 down every eighth frame spawns a spell 5 at its position, its yaw stepped by a quarter pi each time and given its own parameters |
+| 2026-12-10 | `0017FAF0` | `func_0017FAF0` - -> `TripleRingSpell_Update` 1 | update of spell 3 (D_0034BD68[3]), whose init leaves it one frame: spawns two ring sprites (0x17) and a flare (0x22) of three sizes at its position |
+| 2026-12-10 | `00181578` | `func_00181578` - -> `OrbBoltSpell_Impact` 1 | state 2 of spell 8 (D_0034C100), which effect_emit_f_orb_a_fly enters on a hit: clears its faction, spawns a flash and six sparks round the point (as BoltSpell_Burst) |
 
 ## Functions
 
@@ -2071,7 +2074,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017F3C0` | effect_w34_e_ring_burst_emit | 0 | inherited from the handover, not reviewed |
 | `0017F570` | effect_w34_e_spell_end | 0 | inherited from the handover, not reviewed |
 | `0017FAC8` | effect_w45_a_reset_spell_ground | 0 | inherited from the handover, not reviewed |
+| `0017FAF0` | TripleRingSpell_Update | 1 | update of spell 3 (D_0034BD68[3]), whose init leaves it one frame: spawns two ring sprites (0x17) and a flare (0x22) of three sizes at its position |
 | `0017FCA8` | effect_w33_b_spell_5_init | 0 | inherited from the handover, not reviewed |
+| `0017FCE8` | FanSpell_Update | 1 | update of spell 4 (D_0034BD68[4]): spawns the cast effect 0xD at timer 0x28, then from timer 24 down every eighth frame spawns a spell 5 at its position, its yaw stepped by a quarter pi each time and given its own parameters |
 | `0017FE28` | effect_w33_b_spell_6_init | 0 | inherited from the handover, not reviewed |
 | `00180200` | effect_w33_b_spell_7_init | 0 | inherited from the handover, not reviewed |
 | `001808A0` | effect_w35_f_burst_spell_init | 0 | inherited from the handover, not reviewed |
@@ -2079,6 +2084,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001812C8` | effect_emit_f_orb_a_update | 0 | inherited from the handover, not reviewed |
 | `00181310` | effect_emit_f_orb_a_fly | 0 | inherited from the handover, not reviewed |
 | `00181460` | effect_emit_f_orb_a_burst | 0 | inherited from the handover, not reviewed |
+| `00181578` | OrbBoltSpell_Impact | 1 | state 2 of spell 8 (D_0034C100), which effect_emit_f_orb_a_fly enters on a hit: clears its faction, spawns a flash and six sparks round the point (as BoltSpell_Burst) |
 | `001817F8` | effect_emit_f_orb_b_init | 0 | inherited from the handover, not reviewed |
 | `00181A58` | effect_emit_f_orb_c_init | 0 | inherited from the handover, not reviewed |
 | `00181AA8` | effect_emit_f_orb_c_update | 0 | inherited from the handover, not reviewed |
