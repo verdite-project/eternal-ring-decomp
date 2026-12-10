@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 117 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 118 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -236,6 +236,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00161328` | `func_00161328` - -> `Particle_UpdateCenteredGlow` 2 | kind 53 update (D_00330830[53]); rises the centre, re-places the quad corners around it and fades the colour as Particle_UpdateGlowRise |
 | 2026-12-10 | `0015F2B0` | `func_0015F2B0` - -> `Particle_LiftVortex` 2 | vortex state 2 (D_00330928[2], kind 47): spins up round the centre D_00354DD0 while the radius shrinks by 0.92 a frame and the vortex rises to -140, then sets state 3 |
 | 2026-12-10 | `0015F000` | `func_0015F000` - -> `Particle_RaiseVortex` 2 | vortex state 0 (D_00330928[0], kind 47): flies in along the spawn angles while rising, slows above -250 and aims at the centre D_00354DD0 before setting state 1 |
+| 2026-12-10 | `0015ED58` | `func_0015ED58` - -> `Particle_InitVortex` 2 | kind 47 init (D_00330738[47]); the update mapobj_act_a_update_vortex runs the vortex states D_00330928 from duration 0, which it sets |
 
 ## Functions
 
@@ -1414,6 +1415,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015EA88` | mapobj_act_a_noop | 0 | inherited from the handover, not reviewed |
 | `0015EA90` | Particle_InitGlide | 2 | Init callback of particle kind 46: growth per frame from scale[0] to scale[1] over the duration, colour step over duration - fade_start, yaw_idx from the heading |
 | `0015EB70` | Particle_UpdateGlide | 2 | Update callback of particle kind 46: moves along yaw_idx at a speed that changes by accel, grows on the axes axis_flags leaves free and runs the colour fade unless flags bit 0 |
+| `0015ED58` | Particle_InitVortex | 2 | kind 47 init (D_00330738[47]); the update mapobj_act_a_update_vortex runs the vortex states D_00330928 from duration 0, which it sets |
 | `0015EF70` | mapobj_act_a_update_vortex | 0 | inherited from the handover, not reviewed |
 | `0015F000` | Particle_RaiseVortex | 2 | vortex state 0 (D_00330928[0], kind 47): flies in along the spawn angles while rising, slows above -250 and aims at the centre D_00354DD0 before setting state 1 |
 | `0015F1A0` | mapobj_act_a_vortex_hover | 0 | inherited from the handover, not reviewed |

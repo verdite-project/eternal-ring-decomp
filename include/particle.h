@@ -324,7 +324,8 @@ typedef struct {
 /* The vortex kind: the angle round its centre (index into sin_cos_table), the rise per frame
    and its change, the spin per frame and its change, and the radius. */
 typedef struct {
-    u8 pad_00[0x58];
+    u8 pad_00[0x54];
+    s32 magic_id;
     s32 started;
     u8 pad_5C[0x10];
     s32 angle_idx;

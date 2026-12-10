@@ -178,6 +178,7 @@ void Particle_UpdateGlide(Particle *particle);
 void Particle_UpdateDriftFade(Particle *particle);
 void Particle_UpdateBeamDrift(Particle *particle);
 void Particle_UpdateSpiralRise(Particle *particle);
+void Particle_InitVortex(Particle *particle);
 void Particle_RaiseVortex(Particle *particle);
 void Particle_LiftVortex(Particle *particle);
 void Particle_InitCenteredGlow(Particle *particle);

@@ -13,6 +13,7 @@ typedef struct {
 } IconImage;
 
 extern IconImage icon_images[];
+extern u8 *magic_info_table;
 
 s32 item_act_a_get_item_tier(s32 item_id);
 void item_act_a_draw_window_title(s32 pos_x, s32 pos_y);
