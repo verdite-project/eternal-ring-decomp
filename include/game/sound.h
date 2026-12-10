@@ -259,7 +259,6 @@ void sound_ops_a_set_se_pos(s32 slot_index, f32 pos_x, f32 pos_y, f32 pos_z, f32
 s32 sound_w41_i_step_load_bgm_pack(void);
 void sound_w47_e_build_item_list(void);
 void sound_w49_a_build_ring_list(s32 mode);
-void sound_w49_i_draw_hline(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
 void Sound_UpdateBgm(void);
 void func_00163E50(s32 step);
 void Sound_LoadStageSeVoice(void);

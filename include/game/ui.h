@@ -160,5 +160,9 @@ void ui_w35_e_ring_b_init(Spell *spell);
 void ui_w35_e_ring_b_update(Spell *spell);
 s32 ui_w36_j_spell_spawn_impact(Spell *spell);
 s32 ui_w36_j_spell_align_to_target(Spell *spell);
+void StatusPanel_DrawStatBadge(s32 stat, s32 pos_x, s32 pos_y);
+void StatusPanel_DrawStats(s32 pos_x, s32 pos_y);
+s32 StatusPanel_PickStatColor(s32 value);
+void UiBorder_DrawHLine(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
 void UiBorder_DrawVLine(s32 pos_x, s32 pos_y, s32 height);
 #endif

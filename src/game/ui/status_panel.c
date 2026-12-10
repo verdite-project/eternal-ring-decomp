@@ -5,17 +5,16 @@
 #include "game/gfx.h"
 #include "game/ui.h"
 #include "game/core.h"
-#include "game/sound.h"
 #include "sdk/stdio.h"
 
-void item_act_b_draw_element_badge(s32 elem_idx, s32 pos_x, s32 pos_y) {
+void StatusPanel_DrawStatBadge(s32 stat, s32 pos_x, s32 pos_y) {
     s32 pos[2][4];
     s32 rgba[4];
     f32 tex_uv[4];
     s32 tex_offset;
 
-    tex_offset = (elem_idx == 1) ? 3 : elem_idx;
-    if (elem_idx == 3) {
+    tex_offset = (stat == 1) ? 3 : stat;
+    if (stat == 3) {
         tex_offset = 1;
     }
 
@@ -57,8 +56,8 @@ void StatusPanel_DrawStats(s32 pos_x, s32 pos_y) {
     pos[1][3] = 0;
     pos[1][2] = 0;
     func_00167B20(pos_x, pos_y, 296, 52, 0x80);
-    sound_w49_i_draw_hline(pos_x + 128, pos_y + 31, 228, 0x80);
-    sound_w49_i_draw_hline(pos_x + 128, pos_y + 56, 228, 0x80);
+    UiBorder_DrawHLine(pos_x + 128, pos_y + 31, 228, 0x80);
+    UiBorder_DrawHLine(pos_x + 128, pos_y + 56, 228, 0x80);
     func_00177858(46, pos_y + 5, "Cain Morgan");
     func_001689C0(260, pos_y + 9, "~LEVEL", 2, 0x100);
     sprintf(text, "~%2d", game_work_state.level);
@@ -118,13 +117,13 @@ void StatusPanel_DrawStats(s32 pos_x, s32 pos_y) {
     GS_WAIT_TRANSFER_IDLE();
 }
 
-s32 item_act_b_get_stat_color(s32 value) {
+s32 StatusPanel_PickStatColor(s32 value) {
     return (value > 0) ? 0 : ((value == 0) ? 1 : 2);
 }
 
 INCLUDE_ASM(func_001694A0);
 
-void sound_w49_i_draw_hline(s32 pos_x, s32 pos_y, s32 width, s32 alpha) {
+void UiBorder_DrawHLine(s32 pos_x, s32 pos_y, s32 width, s32 alpha) {
     s32 pos[2][4];
     s32 rgba[4];
     f32 tex_uv[4];
