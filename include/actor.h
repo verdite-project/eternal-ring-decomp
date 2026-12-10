@@ -697,7 +697,8 @@ typedef struct SpellWorkFall {
     u8 pad_3C[0x14];
 } SpellWorkFall;
 
-/* Kinds that grow: their current scale, eased toward a size each frame (the pillar spell). */
+/* Kinds with a size: the pillar spell eases it toward its full size, the trail emitter spreads
+   its sprites across it. */
 typedef struct SpellWorkScale {
     u8 pad_00[0x30];
     f32 scale;

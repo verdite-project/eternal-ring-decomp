@@ -70,6 +70,7 @@ extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 player_spell_scale_vec4;
 extern f32 effect_last_spawn_pos[];
 extern f32 effect_camera_spawn_pos[4];
+extern f32 D_001F5380[];
 /* [0] is the step most travelling spells run each frame before their own (move, hit checks);
    the steps return how the move ended */
 extern SpellMoveFn effect_spell_state_funcs[];
@@ -194,6 +195,7 @@ void effect_w33_b_spell_6_init(Spell *spell);
 void effect_w33_b_spell_7_init(Spell *spell);
 void SparkEmitter_Update(Spell *spell);
 void LightningSpell_Aim(Spell *spell);
+void TrailEmitter_Update(Spell *spell);
 void LightningSpell_Strike(Spell *spell);
 void effect_w33_c_find_spell_target(Spell *spell);
 s32 effect_w33_c_is_actor_hit(Spell *spell, ActorCtrl *actor_slot);

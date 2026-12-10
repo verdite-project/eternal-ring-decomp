@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 275 |
-| 1 | subsystem clear, exact role guessed | 74 |
+| 1 | subsystem clear, exact role guessed | 75 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -486,6 +486,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018C550` | `func_0018C550` - -> `RadialBurstSpell_Update` 1 | kind 0x29 update (D_0034BD68): turns the spell to six angles round a 160-unit circle and spawns 16 particles of kind 2 at each, with random fade and spread |
 | 2026-12-10 | `0018A4D8` | `func_0018A4D8` - -> `BlastBoltSpell_Update` 1 | kind 0x21 update (D_0034BD68): flies with a looping sound and trail sprites and on a hit spawns a kind 0x22 spell (the blast) with its parameters |
 | 2026-12-10 | `0018A8B0` | `func_0018A8B0` - -> `BlastBoltSpell_PickTrailPoint` 2 | picks a random angle round the reverse of the spell rot, wraps it, and returns that rot and the point 32 units along it from the spell; BlastBoltSpell_Update spawns a trail sprite there |
+| 2026-12-10 | `0018B8E8` | `func_0018B8E8` - -> `TrailEmitter_Update` 1 | kind 0x25 update (D_0034BD68): in the first sub_timer frames of every max_timer frames (set by its init from the spawn parameters) spawns a flickering sprite at a random offset across the spell heading, spread over its work scale |
 
 ## Functions
 
@@ -2021,6 +2022,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018B198` | effect_emit_e_target_orb_init | 0 | inherited from the handover, not reviewed |
 | `0018B1B0` | effect_emit_e_target_orb_update | 0 | inherited from the handover, not reviewed |
 | `0018B8A8` | effect_w36_a_trail_init | 0 | inherited from the handover, not reviewed |
+| `0018B8E8` | TrailEmitter_Update | 1 | kind 0x25 update (D_0034BD68): in the first sub_timer frames of every max_timer frames (set by its init from the spawn parameters) spawns a flickering sprite at a random offset across the spell heading, spread over its work scale |
 | `0018BB80` | effect_w36_a_burst_init | 0 | inherited from the handover, not reviewed |
 | `0018BE70` | effect_w32_b_pillar_init | 0 | inherited from the handover, not reviewed |
 | `0018BE88` | effect_w32_b_pillar_update | 0 | inherited from the handover, not reviewed |

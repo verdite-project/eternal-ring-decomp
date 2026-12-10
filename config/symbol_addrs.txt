@@ -2207,6 +2207,7 @@ effect_emit_e_beam_init = 0x0018AFD8; // type:func
 effect_emit_e_target_orb_init = 0x0018B198; // type:func
 effect_emit_e_target_orb_update = 0x0018B1B0; // type:func
 effect_w36_a_trail_init = 0x0018B8A8; // type:func
+TrailEmitter_Update = 0x0018B8E8; // type:func
 effect_w36_a_burst_init = 0x0018BB80; // type:func
 effect_w32_b_pillar_init = 0x0018BE70; // type:func
 effect_w32_b_pillar_update = 0x0018BE88; // type:func
