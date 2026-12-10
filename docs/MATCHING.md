@@ -83,6 +83,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `entity_ctrl_add_strafe_xz_vel` (float parameters; `map_w48_e_flyer_evade_check`) and
   `entity_set_step_state` (an `s16` parameter; `enemy_act_c_init`), so retail called these
   without a prototype too. They keep an unprototyped file-local declaration with that reason.
+- **`CALL_UNPROTOTYPED` loses a tail call; a variadic kept declaration keeps it.** The cast
+  through a function pointer turns retail's closing `j` into `jalr` plus an epilogue
+  (`item_act_d_draw_page_tabs`, `McSave_DrawPromptBox`). A file-local
+  `extern void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, const char *text, ...);` with its
+  reason comment on the line above gives the unprototyped call's argument code, keeps the `j`
+  and is clang-clean (`status_panel.c`). One reason comment per kept declaration: lint counts
+  a declaration whose previous line is not its comment as `extern_in_c`/`proto_conflict`.
 - **A float parameter takes no integer argument slot.** Under this EABI floats go in `$f12`
   upwards whatever their position among the integer parameters, so a wrapper forwards one
   without a single instruction. `entity_motion_op_b890` (`entity_ops3.c`) takes a trailing
@@ -685,6 +692,23 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   and `addiu $4, $3, 0x11` (`FanBoltStrike_Update`); `kind = rand() % 2 + 0x11;` or
   `0x11 + rand() % 2` swap the two registers (2 off), and the call in the argument list puts
   the `rand` after the stores.
+- **A bit set into a word array is written `1 << (id % 32)`.** In `func_0016FB60` and
+  `func_00170AC0` (`status_panel.c`) the seen-bit store `... |= 1 << (slot_idx % 32)` matches
+  retail; `1 << slot_idx` (the hardware masks the shift anyway) schedules differently.
+- **A value kept in a saved register across a call was a local set before the call.** In
+  `func_0016E180` retail keeps `page + 16` in `` across the draw calls; `entry_id = page +
+  16;` before the first call gives it, the expression written at each use does not.
+- **Two `s16` halves compared as one word are a union.** `func_0016BC38` tests
+  `ring_menu_work`'s explain state and timer together (`lw` and `== 0x80001`, state 1 with
+  timer 8); `RingMenuExplain` (`ring.h`) is a union of the two halves and the word.
+- **A switch can hold an early-return case between the other tests.** `func_0016E910` tests
+  the result for 0 first but places the zero body after the 9 body; `switch (result) { case 9:
+  ... break; case 0: ... return; default: if (result & 0x100) ... }` gives that layout,
+  `if`/`else if` chains in any order do not (23 -> 11 differences; the function is still 4 off).
+- **A parameter that is dead in a switch arm can be the arm's scratch variable.** In
+  `func_0016C2D8` retail keeps the magic level and the MP remainder in the first parameter's
+  saved register; reusing `kind` for them closes 4 instructions, separate locals do not (the
+  function is still 28 off).
 
 - **A word split into two halves is loaded whole only when neither half is narrowed.**
   `MessageWindow_Update` (`ui/hud_messages.c`) reads a command word of `message_window.entries`

@@ -13,6 +13,11 @@
 #include "game_work.h"
 #include "sdk/string.h"
 
+/* retail calls it without a prototype, with three arguments */
+extern void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, const char *text, ...);
+/* retail calls it without a prototype, with three or four arguments */
+extern void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, const char *text, ...);
+
 void StatusPanel_DrawStatBadge(s32 stat, s32 pos_x, s32 pos_y) {
     s32 pos[2][4];
     s32 rgba[4];
@@ -677,11 +682,6 @@ void item_act_d_reset_menu_slots(void) {
         slot->magic_id = 0;
     }
 }
-
-/* retail calls it without a prototype, with three arguments */
-extern void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, const char *text, ...);
-/* retail calls it without a prototype, with three or four arguments */
-extern void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, const char *text, ...);
 
 void item_act_d_draw_page_tabs(s32 page, s32 show_all) {
     switch (page) {
