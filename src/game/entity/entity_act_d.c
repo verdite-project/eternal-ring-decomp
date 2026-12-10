@@ -64,7 +64,7 @@ f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta) {
 }
 
 void entity_act_d_set_mode(ActorCtrl *ctrl, u8 mode) {
-    ctrl->unk_5B = mode;
+    ctrl->step_mode = mode;
     ctrl->step_state = 0;
     ctrl->step_timer = 0;
 }

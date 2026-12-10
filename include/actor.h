@@ -157,6 +157,10 @@ typedef void (*ActorStepFn)();
 
 #define ACTOR_VALUE_STEP(fn) ((ActorStepFn)(void (*)(void))(fn))
 
+/* A controller's per-frame callback (ActorCtrl.on_update, unk_F8): called with the controller and
+   its model instance; most take the controller only. */
+typedef void (*ActorEventFn)(ActorCtrl *ctrl, ModelInstance *actor);
+
 typedef struct ActorWorkCombat {
     u8 pad_00[0xF];
     s8 track_target;
@@ -466,11 +470,12 @@ struct ActorCtrl {
     u8 work[0x50];
     u16 unk_58;
     u8 flags;
-    u8 unk_5B;
+    u8 step_mode;
     s16 reset_flag;
     u16 unk_5E;
     u8 unk_60;
-    u8 pad_61[3];
+    u8 mark_expired;
+    u8 pad_62[2];
     s16 health;
     s16 hit_damage;
     u16 player_damage;

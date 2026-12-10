@@ -23,6 +23,10 @@ typedef struct ActorDebugMenuEntry {
 extern sceVu0FVECTOR D_0032F530;
 extern ActorDebugMenuEntry actor_debug_menu[5];
 
+/* How a controller runs its step each frame, by ActorCtrl.step_mode: run the step handler
+   (entity_w43_j_run_step_and_check_changed) or count down the wait timer
+   (entity_w43_j_tick_wait_timer). Called with the controller and its model instance. */
+extern s32 (*actor_step_modes[])(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_a_set_boss_flag(void);
 void entity_act_a_scroll_tex_and_shift_vram(void);
 void entity_act_a_shift_vram_large(void);
@@ -135,6 +139,7 @@ void entity_act_e_init_targets(ActorCtrl *ctrl);
 void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl);
 void entity_act_e_deactivate(ActorCtrl *ctrl);
 void func_00131930(ActorCtrl *ctrl, ModelInstance *actor, u16 entity_id);
+void Actor_Update(ActorCtrl *ctrl);
 void ActorDebug_RunMenu(ActorCtrl *ctrl);
 void ActorDebug_PlaceAtCamera(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Actor_ResyncPeers(ActorCtrl *ctrl);

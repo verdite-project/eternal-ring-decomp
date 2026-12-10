@@ -91,7 +91,7 @@ s32 entity_set_step_handler(
         ctrl->prev_step_state = ctrl->step_state;
         ctrl->prev_step_timer = ctrl->step_timer;
         ctrl->step_fn = handler;
-        ctrl->unk_5B = 0;
+        ctrl->step_mode = 0;
         ctrl->step_state = 0;
         ctrl->step_timer = 0;
         if (call_now != 0) {

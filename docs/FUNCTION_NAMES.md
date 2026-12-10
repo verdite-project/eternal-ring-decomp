@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 145 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 146 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -266,6 +266,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00134BB0` | `func_00134BB0` - -> `ActorCombat_SwingAttack` 2 | turns to the target for 20 frames, blends anim 11 on both channels, sfx 2 at frame 60, one hit in frames 50-70, then face target or re-pick by band; may break off to entity_w48_i_player_alert_blend |
 | 2026-12-10 | `00133458` | `func_00133458` - -> `ActorCombat_LeapAttack` 2 | gives up if the target is 150 below, winds up with anim 9, entity_act_f_launch_jump + sfx 3, hits while airborne (frames 30-999) under gravity, lands with anim 13 and re-picks |
 | 2026-12-10 | `001325E8` | `func_001325E8` - -> `ActorDebug_PlaceAtCamera` 2 | keeps the actor at a debug-pad adjustable offset (default 500 ahead) from the camera, rotated by the camera yaw, at eye height; returns to ActorDebug_RunMenu on confirm |
+| 2026-12-10 | `00131D40` | `func_00131D40` - -> `Actor_Update` 2 | per-frame controller update: spell mark countdown, death (on_damage) and hit (on_hit_a/b) dispatch, step_timer++, runs actor_step_modes[step_mode], wraps the model rotation to -pi..pi and calls on_update |
 
 ## Functions
 
@@ -616,6 +617,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001316A8` | entity_w49_c_init_controllers | 0 | inherited from the handover, not reviewed |
 | `001318A0` | entity_act_d_find_first_child | 0 | inherited from the handover, not reviewed |
 | `001318D8` | Actor_AttachChild | 2 | appends child to the end of the parent child/sibling chain unless it is already there (as a node or a node child); entity_w49_c_init_controllers links each controller to its parent with it |
+| `00131D40` | Actor_Update | 2 | per-frame controller update: spell mark countdown, death (on_damage) and hit (on_hit_a/b) dispatch, step_timer++, runs actor_step_modes[step_mode], wraps the model rotation to -pi..pi and calls on_update |
 | `00132020` | entity_w43_j_run_step_and_check_changed | 0 | inherited from the handover, not reviewed |
 | `00132060` | entity_w43_j_tick_wait_timer | 0 | inherited from the handover, not reviewed |
 | `001320A8` | entity_w43_j_noop_a | 0 | inherited from the handover, not reviewed |
