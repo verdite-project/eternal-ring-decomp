@@ -7,7 +7,7 @@
 #include "game/map.h"
 
 void map_w47_a_guardian_attack_a(ActorCtrl *ctrl, ModelInstance *actor) {
-    func_00151330(ctrl, ctrl->step_state != 0);
+    Guardian_StepAndAimHead(ctrl, ctrl->step_state != 0);
     switch (ctrl->step_state) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;

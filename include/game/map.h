@@ -22,6 +22,16 @@ extern f32 D_0035BC3C;
 extern f32 D_0035BC40;
 extern f32 D_0035BDD0;
 extern f32 D_0035BDD4;
+extern f32 guardian_side_gain;
+extern f32 guardian_strafe_speed;
+extern f32 guardian_side_limit;
+extern f32 guardian_strafe_limit;
+extern f32 guardian_strafe_damping;
+extern f32 guardian_pitch_max;
+extern f32 guardian_pitch_min;
+extern f32 guardian_yaw_near;
+extern f32 guardian_yaw_mid;
+extern f32 guardian_yaw_far;
 
 void map_w30_b_nop(void);
 void map_w30_c_nop_init(void);

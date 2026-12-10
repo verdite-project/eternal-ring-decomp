@@ -9,7 +9,7 @@
 void map_zone_c_guardian_wake(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;
 
-    func_00151330(ctrl, 0);
+    Guardian_StepAndAimHead(ctrl, 0);
     if (ctrl->step_state == 0) {
         blend_speed = 0.1f;
         ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
@@ -26,7 +26,7 @@ void map_zone_c_guardian_wake(ActorCtrl *ctrl, ModelInstance *actor) {
 void map_zone_c_guardian_idle(ActorCtrl *ctrl) {
     s32 target_band;
 
-    target_band = func_00151330(ctrl, 0);
+    target_band = Guardian_StepAndAimHead(ctrl, 0);
     if (ctrl->step_state == 0) {
         if (map_w35_i_is_eye_visible(ctrl) == 0) {
             entity_w31_d_queue_step_handler(ctrl, map_zone_c_guardian_wake);

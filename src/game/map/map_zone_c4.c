@@ -16,7 +16,7 @@ void map_zone_c_guardian_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 target_band;
     f32 blend_speed;
 
-    target_band = func_00151330(ctrl, ctrl->step_state != 0);
+    target_band = Guardian_StepAndAimHead(ctrl, ctrl->step_state != 0);
     switch (ctrl->step_state) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;

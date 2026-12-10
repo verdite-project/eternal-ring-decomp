@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 82 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 172 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 173 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1818 |
 
@@ -297,6 +297,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001554F8` | `func_001554F8` - -> `HomeReturn_WalkHome` 3 | Step that turns toward anchor_pos, walks there until within 300 units, turns half a circle and queues enemy_act_c_init. |
 | 2026-12-10 | `00152B88` | `func_00152B88` - -> `Orb_FireVolley` 2 | Orb step: after a random wait spawns spell 0xAA at a random distance around the orb, turning the aim each shot, for a random number of shots, then effect_orb_choose_mode. |
 | 2026-12-10 | `00152D58` | `func_00152D58` - -> `Orb_ChargeTarget` 2 | Orb step: after a random hover sets its velocity toward the target, steers at it and applies its hit (entity_try_apply mode 2) once while fast enough; heading away ends the charge. |
+| 2026-12-10 | `00151330` | `func_00151330` - -> `Guardian_StepAndAimHead` 2 | turns to the target, side-steps and steps forward/back by target band (entity_actor_move_strafe), holds height over the anchor, eases body yaw, and when asked clamps the head pitch toward the target; called by the zone C guardian attack steps |
 
 ## Functions
 
@@ -1274,6 +1275,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00151200` | map_w35_i_guardian_die | 0 | inherited from the handover, not reviewed |
 | `001512A0` | map_w35_i_set_anim_mode | 0 | inherited from the handover, not reviewed |
 | `001512E8` | map_w35_i_set_track_mode | 0 | inherited from the handover, not reviewed |
+| `00151330` | Guardian_StepAndAimHead | 2 | turns to the target, side-steps and steps forward/back by target band (entity_actor_move_strafe), holds height over the anchor, eases body yaw, and when asked clamps the head pitch toward the target; called by the zone C guardian attack steps |
 | `00151640` | map_w35_i_set_eye_visible | 0 | inherited from the handover, not reviewed |
 | `00151658` | map_w35_i_is_eye_visible | 0 | inherited from the handover, not reviewed |
 | `00151670` | map_w47_a_is_target_in_aim_cone | 0 | inherited from the handover, not reviewed |

@@ -186,7 +186,7 @@ void enemy_w48_f_caster_spell(ActorCtrl *ctrl, ModelInstance *actor);
 s32 enemy_w48_f_caster_move(ActorCtrl *ctrl, ModelInstance *actor, s32 play_intro);
 void SentryScout_StrafeFire(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Leaper_HopAside(ActorCtrl *ctrl, ModelInstance *actor);
-s32 func_00151330(ActorCtrl *ctrl, s32 aim_flag);
+s32 Guardian_StepAndAimHead(ActorCtrl *ctrl, s32 aim_flag);
 void func_0013A490(ActorCtrl *ctrl);
 s32 func_00154800(ActorCtrl *ctrl, Spell *summon);
 void Swooper_Update(ActorCtrl *ctrl, ModelInstance *actor);
