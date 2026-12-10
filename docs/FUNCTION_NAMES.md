@@ -339,6 +339,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012F2F0` | `func_0012F2F0` - -> `DebugTune_EditS32` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_s32. |
 | 2026-12-10 | `0012F418` | `func_0012F418` - -> `DebugTune_EditF32` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_f32. |
 | 2026-12-10 | `0012D600` | `func_0012D600` - -> `Aim_ClampDirection` 3 | Takes the pitch and yaw of a direction (atan2f), clamps them to the given limits and, if either was clamped, rebuilds the direction from the clamped angles with its old length; returns whether it clamped (AimLimits callers). |
+| 2026-12-10 | `0012F160` | `func_0012F160` - -> `Bone_EaseRotTowardMatrix` 2 | Converts a matrix to three angles (entity_get_target_vec -> func_0012EEB0) and eases each of the given angles toward them (entity_act_h_ease_angle_toward); func_0012DDA0/func_0012DF90 pass bones[i].rot. |
 
 ## Functions
 
@@ -602,6 +603,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012EAF8` | entity_act_h_transpose_matrix | 0 | inherited from the handover, not reviewed |
 | `0012EB60` | entity_act_h_rot_matrix_x | 0 | inherited from the handover, not reviewed |
 | `0012F158` | entity_get_target_vec | 0 | inherited from the handover, not reviewed |
+| `0012F160` | Bone_EaseRotTowardMatrix | 2 | Converts a matrix to three angles (entity_get_target_vec -> func_0012EEB0) and eases each of the given angles toward them (entity_act_h_ease_angle_toward); func_0012DDA0/func_0012DF90 pass bones[i].rot. |
 | `0012F1D8` | DebugTune_EditS16 | 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with entity_w46_h_step_s16_range. |
 | `0012F2F0` | DebugTune_EditS32 | 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_s32. |
 | `0012F418` | DebugTune_EditF32 | 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_f32. |

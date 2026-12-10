@@ -7,7 +7,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 
 s32 effect_behav_rand_slot(void) {
     return entity_rand_range(0, 2);

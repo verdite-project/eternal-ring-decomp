@@ -9,7 +9,6 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 
-extern void func_0012EEB0(f32 *out_euler, sceVu0FMATRIX mat);
 
 void map_zone_c_guardian_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 target_band;

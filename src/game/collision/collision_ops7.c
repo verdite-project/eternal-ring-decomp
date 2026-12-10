@@ -9,8 +9,6 @@
 #include "game/entity.h"
 #include "game/effect.h"
 
-// match: retail func_0012EEB0 takes 2 args
-extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 extern void map_w47_j_colossus_update_bone_fx(void *actor, s32 *timer, s32 bone_idx, f32 *offset);
 // match: caller forwards implicit $a0 ctrl into bone_fx_release_all
 extern void bone_fx_release_all(void);

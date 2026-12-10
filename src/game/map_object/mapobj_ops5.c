@@ -10,7 +10,6 @@
 #include "game/entity.h"
 #include "game/effect.h"
 
-extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
 extern void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, void *handler);
 
 void mapobj_winged_spawn_bone14_fx(ActorCtrl *ctrl) {

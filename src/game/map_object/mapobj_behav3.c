@@ -11,7 +11,6 @@
 #include "game/effect.h"
 #include "game/map.h"
 
-extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
 
 void mapobj_flyer_on_hit(ActorCtrl *ctrl) {
     ctrl->velocity[1] += D_0035BECC;

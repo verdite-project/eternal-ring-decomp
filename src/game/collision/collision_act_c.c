@@ -9,7 +9,6 @@
 #include "game/collision.h"
 
 extern void func_0012EBB0(f32 *out, sceVu0FMATRIX mat);
-extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 
 s32 collision_act_c_ease_tail_pitch_zero(ActorCtrl *ctrl, ModelInstance *actor, f32 rate) {
     f32 angles[4];
