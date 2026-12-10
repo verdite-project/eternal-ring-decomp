@@ -106,5 +106,5 @@ s32 Pad_RequestAnalog(s32 port, s32 slot, s32 lock);
 s32 Pad_RequestPressure(s32 port, s32 slot);
 s32 Pad_GetMode(s32 port, s32 slot);
 void GamePad_Init(void);
-void func_001014F8(void);
+void GamePad_Update(void);
 #endif

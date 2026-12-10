@@ -77,7 +77,7 @@ s32 Movie_PlayStream(MovieVideoDecoder *decoder, MovieReadBuffer *read_buf, s32 
     while (proceed >= 5 && MovieVideo_GetState(decoder) != MOVIE_VIDEO_STATE_ENDED) {
         if (allow_skip && !skip && decoder->mpeg.frameCount >= 11) {
             /* retail calls it with no prototype in scope (implicit int) */
-            CALL_UNPROTOTYPED(s32, func_001014F8, (void))();
+            CALL_UNPROTOTYPED(s32, GamePad_Update, (void))();
             PAD_BUTTONS_HELD_LOW = pad_report.held;
             if (!released) {
                 released = !(pad_buttons_held & 0x4008);

@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 147 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 148 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 370 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
@@ -677,6 +677,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00115CE8` | `func_00115CE8` - -> `GsVram_CopyRectReverse` 3 | Same GS local-to-local copy packet as GsVram_CopyRect but with TRXPOS direction 3 (from the lower right), used by gs_vram_shift_down/right for overlapping copies |
 | 2026-12-10 | `00117418` | `func_00117418` - -> `Stage_BeginPlay` 2 | Called by main after the stage load: points stage_control and the stage slot globals at the arrays memory_arena laid out, starts the script VMs on the stage script, places the camera at the saved camera anchor, links each model to its linked model and restores the saved prop and actor placements |
 | 2026-12-10 | `00118FF8` | `func_00118FF8` - -> `Stage_LoadLightAndFog` 2 | Called by Stage_BeginPlay: builds the four GS clear RGBAQ words and the colour matrix rows from the stage header, keeps the base light and colour matrices for the time-of-day blend, loads the light matrix rows and saves the clear colour, fog vector and fog colour that ScriptOp_RestoreStageColors restores. |
+| 2026-12-10 | `001014F8` | `func_001014F8` - -> `GamePad_Update` 3 | Each frame reads the pad mode, requests analog or pressure mode as the pressure option wants, copies the pad report (zeroed when no pad) and counts down the rumble |
 
 ## Functions
 
@@ -694,6 +695,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001012C8` | Memory_ConfigureArenas | 0 | inherited from the handover, not reviewed (handover note: optionally resets sizes and clears arenas) |
 | `00101370` | Boot_InitIopAndModules | 0 | inherited from the handover, not reviewed (handover note: reboots IOP with IOPRP165.IMG and loads 9 IRX modules) |
 | `001014A8` | GamePad_Init | 3 | Calls Pad_Init(0) and Pad_OpenPort(0, 0), sets pad_enabled and zeroes the game's pad report and button words. |
+| `001014F8` | GamePad_Update | 3 | Each frame reads the pad mode, requests analog or pressure mode as the pressure option wants, copies the pad report (zeroed when no pad) and counts down the rumble |
 | `001016B0` | Debug_ClearPadFlag | 0 | inherited from the handover, not reviewed (handover note: clears pad active flag) |
 | `001016B8` | Debug_PrintVector4 | 0 | inherited from the handover, not reviewed (handover note: prints 4-component float vector via printf) |
 | `00101740` | Boot_InitSubsystems | 0 | inherited from the handover, not reviewed (handover note: initializes arenas, sound/data subsystems, and loads common archive) |

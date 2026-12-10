@@ -689,6 +689,7 @@ Memory_ResetArenas = 0x00101270; // type:func (recomputes MemoryArena cursors in
 Memory_ConfigureArenas = 0x001012C8; // type:func (optionally resets sizes and clears arenas)
 Boot_InitIopAndModules = 0x00101370; // type:func (reboots IOP with IOPRP165.IMG and loads 9 IRX modules)
 GamePad_Init = 0x001014A8; // type:func (initializes libpad port 0 and clears DualShock work buffers)
+GamePad_Update = 0x001014F8; // type:func
 Debug_ClearPadFlag = 0x001016B0; // type:func (clears pad active flag)
 Debug_PrintVector4 = 0x001016B8; // type:func (prints 4-component float vector via printf)
 Boot_InitSubsystems = 0x00101740; // type:func (initializes arenas, sound/data subsystems, and loads common archive)

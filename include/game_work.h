@@ -156,13 +156,14 @@ typedef struct PlayerRenderWork {
     s32 aura_timer_c;
     s32 aura_timer_d;
     s32 items_bought; /* the item and weapon quantities bought in the gem shop, summed */
-    u8 pad_1A8[8];
+    s32 pad_mode; /* the controller mode read by the per-frame pad poll (PAD_MODE_*) */
+    u8 pad_1AC[4];
     u8 recoil_flag_a;
     u8 recoil_flag_b;
     s16 recoil_timer;
     u8 pad_1B4[4];
-    u16 rumble_power;
-    u16 rumble_timer;
+    s16 rumble_power;
+    s16 rumble_timer;
     u8 pad_1BC[0x44];
 } PlayerRenderWork;
 

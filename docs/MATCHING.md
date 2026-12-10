@@ -774,7 +774,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   even when its value is unused.** `Movie_InitPlayback` (`save/save_ops7.c`) needs
   `CALL_UNPROTOTYPED(s32, MovieOut_Init, (...))(...)` (2 off with the void prototype: the loop
   bound after it lands in `$2`), and `Movie_PlayStream` (`save/save_ops6.c`) needs the
-  per-frame pad poll `func_001014F8` called the same way (3 off: the `pad_report.held` load swaps
+  per-frame pad poll `GamePad_Update` called the same way (3 off: the `pad_report.held` load swaps
   its address and value registers).
 - **`extern void *_gp;` with `&_gp`, not `extern char _gp[];`.** With the array, CSE keeps the
   address in a saved register across both `CreateThread` parameter blocks and every register
