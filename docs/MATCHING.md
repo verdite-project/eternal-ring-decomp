@@ -686,6 +686,21 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `0x11 + rand() % 2` swap the two registers (2 off), and the call in the argument list puts
   the `rand` after the stores.
 
+- **A word split into two halves is loaded whole only when neither half is narrowed.**
+  `MessageWindow_Update` (`ui/hud_messages.c`) reads a command word of `message_window.entries`
+  and splits it into kind (top half) and value; with an `s16 value = cmd & 0xFFFF;` gcc replaces
+  the word load by two halfword loads (122 of 257 off), with `s32 value` it keeps retail's `lw`,
+  `andi`, `srl` (55), and with `kind = cmd >> 16;` written before `value = ...` the two land in
+  retail's order (12).
+- **A value read into a local and scaled in a second statement keeps its own register.**
+  `RingCharge_Update` (`ui/ring_charge.c`) computes the ring's charge frames as
+  `frames = def->charge_time; frames = frames * scale / 8;`; in one expression the `lh` and the
+  `mult` take other registers and the stores before them move (4 of 66 off).
+- **A store chain of zeros to one record goes leftmost first, then from the right.**
+  `Hud_ClearOverlays` (`ui/hud_messages.c`) zeroes six message window members;
+  `fade_state = alpha = open_size = wait = frames = entry_count = 0;` gives retail's
+  0x1A, 0x4, 0xE, 0x10, 0x12, 0x18; no order of separate statements does (13-14 off).
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
