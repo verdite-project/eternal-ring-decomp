@@ -109,6 +109,73 @@ typedef struct {
     f32 turn_max;
 } ParticleWorkChain;
 
+/* Kinds that move by a velocity set from speed and their pitch and yaw, and fade by colour_step. */
+typedef struct {
+    u8 pad_00[0x70];
+    f32 speed;
+    f32 vel[3];
+    u8 pad_80[4];
+    f32 color_step[3];
+} ParticleWorkVelocity;
+
+/* Kinds that grow from scale[0] to scale[1] over their duration while they spin and fade: the
+   axes the growth skips (bits 1-3 for x, y, z; bit 4 keeps the particle behind the player), the
+   growth per frame, the spin per frame of rot[0..2] or of rot[2] alone (roll), and the colour
+   change per frame. */
+typedef struct {
+    u8 pad_00[0x6C];
+    u32 axis_flags;
+    f32 grow;
+    f32 spin[3];
+    f32 roll;
+    f32 color_step[3];
+} ParticleWorkGrowSpin;
+
+/* Kinds that fly along pitch_idx and yaw_idx at a speed that changes by accel, roll and grow
+   on the axes axis_flags leaves free, and fade by colour_step. */
+typedef struct {
+    u8 pad_00[0x6C];
+    u32 axis_flags;
+    f32 speed;
+    f32 accel;
+    f32 roll;
+    f32 grow;
+    u8 pad_80[4];
+    f32 color_step[3];
+} ParticleWorkFlyGrow;
+
+/* Kinds that bounce on a floor: the bounces allowed and made so far, the floor height, the flags
+   (bit 8: no quarter-turn on rot[0]), the launch speed and the velocity it gives, the shrink of
+   the scale per frame, and the colour change per frame. */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 max_bounces;
+    s32 floor_y;
+    s32 bounces;
+    u8 pad_64[8];
+    u32 flags;
+    f32 speed;
+    f32 vel[3];
+    f32 shrink;
+    f32 color_step[3];
+} ParticleWorkBounce;
+
+/* Kinds that scatter: frames before they start (added to the timer), the height they start
+   from, the frames since start, the mode of their end step, the launch speed and the velocity
+   it gives, the scale target and the colour change per frame. */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 delay;
+    s32 start_y;
+    s32 frames;
+    u8 pad_64[0xB];
+    u8 mode;
+    f32 speed;
+    f32 vel[3];
+    f32 drag;
+    f32 color_step[3];
+} ParticleWorkScatter;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */

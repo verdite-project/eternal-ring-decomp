@@ -155,4 +155,10 @@ void Particle_InitColorFade(Particle *particle);
 void Particle_InitChain(Particle *particle);
 void Particle_PickChainTurn(Particle *particle, f32 *angles);
 void Particle_InitDrop(Particle *particle);
+void Particle_InitFlyFade(Particle *particle);
+void Particle_InitSpinGrow(Particle *particle);
+void Particle_InitFlyGrow(Particle *particle);
+void Particle_InitScatter(Particle *particle);
+void Particle_InitBounce(Particle *particle);
+void Particle_InitArc(Particle *particle);
 #endif
