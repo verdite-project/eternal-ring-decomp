@@ -41,7 +41,7 @@ void entity_act_f_select_next(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 
     if ((ACTOR_WORK(ctrl, ActorWorkAim)->action_timer != 0) && ((rand() % 100) < 0x33)) {
-        entity_w31_d_queue_step_handler(ctrl, func_00133458);
+        entity_w31_d_queue_step_handler(ctrl, ActorCombat_LeapAttack);
 
         return;
     }
@@ -128,7 +128,7 @@ void entity_act_f_dash_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         delta_y = (ctrl->target_pos[1] + 150.0f) - actor->pos[1];
         if ((delta_y > 50.0f) || (delta_y < -150.0f)) {
-            entity_w31_d_queue_step_handler(ctrl, func_00133458);
+            entity_w31_d_queue_step_handler(ctrl, ActorCombat_LeapAttack);
 
             return;
         }
@@ -155,7 +155,7 @@ void entity_act_f_dash_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     if (entity_motion_op_ba30(actor, 8) != 0) {
         ctrl->actor->anim_flags &= 0xFE;
         entity_w31_d_pick_step_handler(ctrl,
-                (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag != 0) ? 0xA : 0x23, func_00133458,
+                (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag != 0) ? 0xA : 0x23, ActorCombat_LeapAttack,
                 entity_w42_h_select_band_action);
     } else if (actor->bones[0].frame_timer == 0xA) {
         Actor_PlaySfx(ctrl, 2);

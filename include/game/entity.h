@@ -289,7 +289,7 @@ s32 entity_act_c_step_blend_and_play(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 s32 entity_act_c_blend_pose(ModelInstance *actor, s32 channel, s32 anim_id, f32 blend_speed);
-void func_00133458(ActorCtrl *ctrl, ModelInstance *actor);
+void ActorCombat_LeapAttack(ActorCtrl *ctrl, ModelInstance *actor);
 Spell *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
 Spell *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, s32 bone_idx);
 void entity_actor_world_to_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);

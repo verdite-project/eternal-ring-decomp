@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 143 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 144 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -264,6 +264,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00136760` | `func_00136760` - -> `ModelCombat_CastAimedSpell` 2 | turns to the target, plays anim 10, spawns aimed spell 0x83 from bone 10 at frame 26, back to model_combat_idle when the anim ends |
 | 2026-12-10 | `001381D0` | `func_001381D0` - -> `Sentinel_MeleeStrike` 2 | plays sfx 1 and anim 16, in close range plays sfx 0 and applies a hit while bone 3 is in frames 30-43, then back to model_behav_sentinel_idle |
 | 2026-12-10 | `00134BB0` | `func_00134BB0` - -> `ActorCombat_SwingAttack` 2 | turns to the target for 20 frames, blends anim 11 on both channels, sfx 2 at frame 60, one hit in frames 50-70, then face target or re-pick by band; may break off to entity_w48_i_player_alert_blend |
+| 2026-12-10 | `00133458` | `func_00133458` - -> `ActorCombat_LeapAttack` 2 | gives up if the target is 150 below, winds up with anim 9, entity_act_f_launch_jump + sfx 3, hits while airborne (frames 30-999) under gravity, lands with anim 13 and re-picks |
 
 ## Functions
 
@@ -639,6 +640,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00132F80` | entity_act_f_select_next | 0 | inherited from the handover, not reviewed |
 | `00133098` | entity_act_f_strafe_circle | 0 | inherited from the handover, not reviewed |
 | `00133290` | entity_act_f_dash_attack | 0 | inherited from the handover, not reviewed |
+| `00133458` | ActorCombat_LeapAttack | 2 | gives up if the target is 150 below, winds up with anim 9, entity_act_f_launch_jump + sfx 3, hits while airborne (frames 30-999) under gravity, lands with anim 13 and re-picks |
 | `00133648` | entity_act_f_launch_jump | 0 | inherited from the handover, not reviewed |
 | `001336D8` | entity_act_f_on_hit_a | 0 | inherited from the handover, not reviewed |
 | `001336E0` | entity_act_f_on_hit_bc | 0 | inherited from the handover, not reviewed |

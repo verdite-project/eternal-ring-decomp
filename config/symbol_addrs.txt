@@ -1047,6 +1047,7 @@ entity_act_f_idle_turn = 0x00132E80; // type:func
 entity_act_f_select_next = 0x00132F80; // type:func
 entity_act_f_strafe_circle = 0x00133098; // type:func
 entity_act_f_dash_attack = 0x00133290; // type:func
+ActorCombat_LeapAttack = 0x00133458; // type:func
 entity_act_f_launch_jump = 0x00133648; // type:func
 entity_act_f_on_hit_a = 0x001336D8; // type:func
 entity_act_f_on_hit_bc = 0x001336E0; // type:func

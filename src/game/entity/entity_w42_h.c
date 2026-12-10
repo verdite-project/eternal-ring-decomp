@@ -13,7 +13,7 @@ void entity_w42_h_select_band_action(ActorCtrl *ctrl) {
     switch (band) {
     case 0:
         if (roll < 0x1F) {
-            entity_w31_d_queue_step_handler(ctrl, func_00133458);
+            entity_w31_d_queue_step_handler(ctrl, ActorCombat_LeapAttack);
         } else {
             entity_w31_d_queue_step_handler(ctrl, entity_act_f_select_next);
         }
@@ -23,7 +23,7 @@ void entity_w42_h_select_band_action(ActorCtrl *ctrl) {
         if (roll < 0x15) {
             entity_w31_d_queue_step_handler(ctrl, entity_act_f_select_next);
         } else if (roll < 0x33) {
-            entity_w31_d_queue_step_handler(ctrl, func_00133458);
+            entity_w31_d_queue_step_handler(ctrl, ActorCombat_LeapAttack);
         } else {
             entity_w31_d_queue_step_handler(ctrl, entity_act_f_dash_attack);
         }
