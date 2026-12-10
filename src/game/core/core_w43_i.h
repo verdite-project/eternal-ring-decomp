@@ -6,11 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR pos; /* 0x00 */
-    sceVu0FVECTOR rot; /* 0x10 */
-} CoreW43ICamera;
-
-typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     sceVu0FVECTOR pos; /* 0x090 */
     sceVu0FVECTOR rot; /* 0x0A0 */
@@ -66,7 +61,7 @@ typedef struct {
 } CoreW43IGameWork;
 
 extern sceVu0FMATRIX identity_matrix;
-extern CoreW43ICamera game_camera;
+extern Camera game_camera;
 extern CoreW43IRenderWork player_render_work;
 extern CoreW43IActorSlot player_actor_slot;
 extern CoreW43IActor player_actor_data;

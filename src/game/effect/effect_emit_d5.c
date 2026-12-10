@@ -20,15 +20,15 @@ void effect_emit_d_beam_update(EffectEmitDSpell *spell) {
     if (owner != NULL && !(owner->flags & 0x80)) {
         Vector_Copy(pos, game_camera);
         effect_particle_params.life = 0xF;
-        effect_particle_params.param_14 = 0x5A;
-        effect_particle_params.param_18 = 0;
+        effect_particle_params.unk_14 = 0x5A;
+        effect_particle_params.unk_18 = 0;
         effect_particle_params.fade = 1;
-        effect_particle_params.param_08 = 1;
-        effect_particle_params.param_0C = 1;
-        effect_particle_extra.param_00 = Vec_Distance3D(pos, spell->pos);
-        effect_particle_extra.param_04 = pos[0];
-        effect_particle_extra.param_08 = pos[1];
-        effect_particle_extra.param_0C = pos[2];
+        effect_particle_params.unk_08 = 1;
+        effect_particle_params.unk_0C = 1;
+        effect_particle_extra.unk_00 = Vec_Distance3D(pos, spell->pos);
+        effect_particle_extra.unk_04 = pos[0];
+        effect_particle_extra.unk_08 = pos[1];
+        effect_particle_extra.unk_0C = pos[2];
         effect_particle_extra.color[1] = 1.0f;
         effect_particle_extra.color[0] = 1.0f;
         effect_particle_extra.color[2] = 1.0f;

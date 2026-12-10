@@ -20,7 +20,7 @@ void ring_w49_j_emit_triple_ring(RingW49JSpell *spell) {
     effect_particle_params.life = 8;
     effect_particle_params.fade = 4;
     effect_particle_params.ctrl = 0;
-    effect_particle_extra.param_10 = zero;
+    effect_particle_extra.unk_10 = zero;
     menu_spell_get_palette_color(effect_particle_extra.color, 3, 0.75f);
     menu_spell_get_palette_color(color.vec, 3, 0.25f);
     rot_vec[3] = 1.0f;

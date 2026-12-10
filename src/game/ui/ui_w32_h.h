@@ -5,22 +5,12 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "math/vu0.h"
+#include "particle.h"
 
 typedef struct {
     u32 pad_0 : 18;
     u32 flag_18 : 1;
 } UiW32HParticleFlags;
-
-typedef struct {
-    s32 life; /* 0x00 */
-    s32 fade; /* 0x04 */
-    s32 param_08; /* 0x08 */
-    s32 param_0C; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} UiW32HParticleParams;
 
 typedef struct {
     u16 active; /* 0x00 */
@@ -42,7 +32,7 @@ typedef struct {
 
 typedef void (*UiW32HStateFunc)(UiW32HSpell *spell);
 
-extern UiW32HParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern UiW32HStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 extern UiW32HStateFunc D_0034C838[];

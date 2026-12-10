@@ -5,11 +5,6 @@
 #include "common.h"
 
 typedef struct {
-    f32 pos[4]; /* 0x00 */
-    f32 rot[4]; /* 0x10 */
-} EffectW45ACamera;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 spell_id; /* 0x02 */
     u32 timer; /* 0x04 */
@@ -30,7 +25,7 @@ typedef struct {
 } __attribute__((aligned(8))) EffectW45ASpell;
 
 extern f32 sin_cos_table[];
-extern EffectW45ACamera game_camera;
+extern Camera game_camera;
 extern f32 player_eye_height_offset[];
 
 void effect_w45_a_offset_pos_by_rot(EffectW45ASpell *spell, f32 distance);

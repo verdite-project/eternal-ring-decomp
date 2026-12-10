@@ -5,26 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "math/vu0.h"
-
-typedef struct {
-    s32 life; /* 0x00 */
-    s32 fade; /* 0x04 */
-    s32 param_08; /* 0x08 */
-    s32 param_0C; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} EffectEmitFParticleParams;
-
-typedef struct {
-    f32 param_00; /* 0x00 */
-    f32 param_04; /* 0x04 */
-    f32 param_08; /* 0x08 */
-    f32 param_0C; /* 0x0C */
-    f32 param_10; /* 0x10 */
-    f32 color[3]; /* 0x14 */
-} EffectEmitFParticleExtra;
+#include "particle.h"
 
 typedef struct {
     u16 active; /* 0x00 */
@@ -46,8 +27,8 @@ typedef struct {
 
 typedef void (*EffectEmitFStateFunc)(EffectEmitFSpell *spell);
 
-extern EffectEmitFParticleParams effect_particle_params;
-extern EffectEmitFParticleExtra effect_particle_extra;
+extern ParticleParams effect_particle_params;
+extern ParticleExtra effect_particle_extra;
 extern EffectEmitFStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 extern EffectEmitFStateFunc D_0034C100[];

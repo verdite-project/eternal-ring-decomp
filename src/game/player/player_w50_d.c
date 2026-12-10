@@ -17,9 +17,9 @@ void player_w50_d_emit_dual_burst(PlayerW50DSpell *spell) {
     effect_particle_params.fade = 4;
     effect_particle_params.ctrl = 0;
     work_rot[3] = 1.0f;
-    effect_particle_extra.param_0C = zero;
-    effect_particle_extra.param_08 = zero;
-    effect_particle_extra.param_04 = zero;
+    effect_particle_extra.unk_0C = zero;
+    effect_particle_extra.unk_08 = zero;
+    effect_particle_extra.unk_04 = zero;
     menu_spell_get_palette_color(color.vec, 2, 0.5f);
     menu_spell_get_palette_color(effect_particle_extra.color, 4, 1.0f);
     Vector_Copy(work_rot, spell->rot);

@@ -15,10 +15,10 @@ void mapobj_act_a_spawn_burst(MapObjActAEffect *effect) {
     pos[3] = 1.0f;
     scale = D_00354DB0;
     if ((effect->hold_len & 7) == 0) {
-        effect_particle_params.tag_low = 0xC;
-        effect_particle_params.tag_high = 8;
+        effect_particle_params.life = 0xC;
+        effect_particle_params.fade = 8;
         effect_particle_params.ctrl = 0;
-        effect_particle_extra.param_10 = DEG_TO_RAD(60.0f);
+        effect_particle_extra.unk_10 = DEG_TO_RAD(60.0f);
         effect_particle_extra.color[1] = 192.0f;
         effect_particle_extra.color[0] = 192.0f;
         effect_particle_extra.color[2] = 64.0f;

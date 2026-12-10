@@ -4,17 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    s32 tag_low; /* 0x00 */
-    s32 tag_high; /* 0x04 */
-    s32 life; /* 0x08 */
-    s32 fade; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} EffectFxParticleParams;
+#include "particle.h"
 
 typedef struct {
     u8 pad_00[2]; /* 0x00 */
@@ -48,13 +38,13 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern f32 game_camera[];
-extern EffectFxParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern s32 D_003306F8[4][4];
 extern const Vec4 D_00354DA0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 func_001624A0(EffectFx *effect, f32 *pos, f32 *rot);
-extern void item_w44_c_copy_block64(s32 *params, EffectFxParticleParams *dst);
+extern void item_w44_c_copy_block64(s32 *params, ParticleParams *dst);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 void effect_fx_sprite_expand_update(EffectFx *effect);
 void effect_fx_glow_b_init(EffectFx *effect);

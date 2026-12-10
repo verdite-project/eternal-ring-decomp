@@ -26,4 +26,10 @@ typedef struct {
     f32 vec[4];
     /* 16-byte aligned like sceVu0FVECTOR: copies are lq/sq */
 } __attribute__((aligned(16))) Vec4;
+
+typedef struct {
+    f32 pos[4];
+    f32 rot[4];
+    /* 16-byte aligned like the sceVu0FVECTOR views of game_camera */
+} __attribute__((aligned(16))) Camera;
 #endif

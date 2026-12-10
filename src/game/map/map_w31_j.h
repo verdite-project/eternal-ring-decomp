@@ -3,12 +3,7 @@
 #define ER_MAP_MAP_W31_J_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x04]; /* 0x00 */
-    s32 fade; /* 0x04 */
-    u8 pad_08[0x18]; /* 0x08 */
-} MapW31JParticleParams;
+#include "particle.h"
 
 typedef struct {
     f32 mat[4][4]; /* 0x00 */
@@ -79,6 +74,6 @@ void map_w31_j_stalker_clear_orb(MapW31JStalkerCtrl *ctrl);
 void map_w31_j_sentry_init(MapW31JSentryCtrl *ctrl);
 void map_w31_j_sentry_action(MapW31JSentryCtrl *ctrl);
 
-extern MapW31JParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern f32 D_0032FEC0[4];
 #endif

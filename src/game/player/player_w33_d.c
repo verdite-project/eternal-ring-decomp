@@ -12,12 +12,12 @@ void player_w33_d_emit_ring_burst(f32 *pos) {
     scale = effect_scale_one_vec4;
     color = effect_color_128_vec4;
     effect_particle_params.life = 0x28;
-    effect_particle_extra.param_00 = 5.0f;
+    effect_particle_extra.unk_00 = 5.0f;
     effect_particle_params.fade = 0xF;
     effect_particle_params.ctrl = 0;
-    effect_particle_extra.param_04 = 7.5f;
+    effect_particle_extra.unk_04 = 7.5f;
     work_vec[3] = 1.0f;
-    effect_particle_extra.param_08 = 0.0f;
+    effect_particle_extra.unk_08 = 0.0f;
     menu_spell_get_palette_color(color.vec, 4, 1.0f);
     menu_spell_get_palette_color(effect_particle_extra.color, 4, 0.5f);
     scale.vec[1] = 0.0f;

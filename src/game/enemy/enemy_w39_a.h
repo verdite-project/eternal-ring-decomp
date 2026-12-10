@@ -3,15 +3,7 @@
 #define ER_ENEMY_ENEMY_W39_A_H
 
 #include "common.h"
-
-typedef struct {
-    f32 param_00; /* 0x00 */
-    f32 param_04; /* 0x04 */
-    f32 param_08; /* 0x08 */
-    f32 param_0C; /* 0x0C */
-    f32 param_10; /* 0x10 */
-    f32 color[3]; /* 0x14 */
-} EnemyW39AParticleExtra;
+#include "particle.h"
 
 typedef struct {
     u8 pad_00[2]; /* 0x00 */
@@ -40,7 +32,7 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern f32 game_camera[];
-extern EnemyW39AParticleExtra effect_particle_extra;
+extern ParticleExtra effect_particle_extra;
 
 extern void func_00162A40(f32 *pos, f32 *rot, f32 *vel, f32 max_angle);
 extern void func_00162E28(EnemyW39AEffect *effect);

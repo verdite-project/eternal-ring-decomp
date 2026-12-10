@@ -17,7 +17,7 @@ void player_w35_b_emit_scatter_spark(PlayerW35BSpell *spell) {
     scale = D_00355D80;
     color = effect_color_128_vec4;
     effect_particle_params.life = 0x40;
-    effect_particle_extra.param_10 = PI / 24.0f;
+    effect_particle_extra.unk_10 = PI / 24.0f;
     effect_particle_params.fade = 0x10;
     effect_particle_params.ctrl = 0;
     effect_particle_extra.color[2] = 128.0f;

@@ -24,16 +24,16 @@ void ring_cast_h_spawn_rings_a(RingCastHSpell *spell) {
     vel[0] = vel[2] = 0.0f;
     menu_spell_get_palette_color(effect_particle_extra.color, 3, 1.0f);
     menu_spell_get_palette_color(color.vec, 4, 1.5f);
-    effect_particle_extra.param_00 = 24.0f;
-    effect_particle_extra.param_08 = 0.0f;
-    effect_particle_extra.param_04 = 5.0f;
+    effect_particle_extra.unk_00 = 24.0f;
+    effect_particle_extra.unk_08 = 0.0f;
+    effect_particle_extra.unk_04 = 5.0f;
     func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
-    effect_particle_extra.param_00 = 16.0f;
-    effect_particle_extra.param_08 = 0.0f;
-    effect_particle_extra.param_04 = 8.0f;
+    effect_particle_extra.unk_00 = 16.0f;
+    effect_particle_extra.unk_08 = 0.0f;
+    effect_particle_extra.unk_04 = 8.0f;
     func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
-    effect_particle_extra.param_00 = 8.5f;
-    effect_particle_extra.param_08 = 0.0f;
-    effect_particle_extra.param_04 = 10.0f;
+    effect_particle_extra.unk_00 = 8.5f;
+    effect_particle_extra.unk_08 = 0.0f;
+    effect_particle_extra.unk_04 = 10.0f;
     func_00158AD8(0x23, 0xB, spell_pos, vel, scale.vec, color.vec);
 }

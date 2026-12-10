@@ -6,6 +6,7 @@
 #include "sdk/libvu0.h"
 #include "core/game.h"
 #include "math/vu0.h"
+#include "particle.h"
 
 typedef struct {
     u8 pad_00[0xE8]; /* 0x00 */
@@ -40,32 +41,14 @@ typedef struct {
     u8 pad_7C[0x24]; /* 0x7C */
 } __attribute__((aligned(8))) RingSpell;
 
-typedef union {
-    u64 raw;
-    struct {
-        s32 low;
-        s32 high;
-    } words;
-} RingParticleTag;
-
 typedef struct {
     u32 pad_0 : 20;
     u32 flag_20 : 1;
 } RingParticleFlags;
 
-typedef struct {
-    RingParticleTag tag; /* 0x00 */
-    s32 life; /* 0x08 */
-    s32 fade; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} RingParticleParams;
-
 typedef void (*RingSpellStateFunc)(RingSpell *spell);
 
-extern RingParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern s32 D_001FF52C[];
 extern RingSpellStateFunc D_0034C290[];
 extern RingSpellStateFunc D_0034C2A0[];

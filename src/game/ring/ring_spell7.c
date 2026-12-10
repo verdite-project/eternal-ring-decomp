@@ -13,9 +13,9 @@ void ring_spell_beam_sustain(RingSpell *spell) {
         sound_ops_a_play_se_simple(0x20F, 0x48006C);
     }
 
-    effect_particle_params.tag.words.low = 1;
+    effect_particle_params.life = 1;
     effect_particle_params.ctrl = 0;
-    effect_particle_params.tag.words.high = 0;
+    effect_particle_params.fade = 0;
     ((volatile RingParticleFlags *)&effect_particle_params.ctrl)->flag_20 = 1;
     ring_w50_g_update_orbit_pos(spell, 0);
     func_00158AD8(0x8A, 0xA, spell->pos, spell->rot, unused_vec.vec, color.vec);

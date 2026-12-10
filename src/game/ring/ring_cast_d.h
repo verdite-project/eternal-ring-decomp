@@ -7,26 +7,7 @@
 #include "core/game.h"
 #include "math/vu0.h"
 #include "math/vec_math.h"
-
-typedef struct {
-    s32 life; /* 0x00 */
-    s32 fade; /* 0x04 */
-    s32 param_08; /* 0x08 */
-    s32 param_0C; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} RingCastDParticleParams;
-
-typedef struct {
-    f32 param_00; /* 0x00 */
-    f32 param_04; /* 0x04 */
-    f32 param_08; /* 0x08 */
-    f32 param_0C; /* 0x0C */
-    f32 param_10; /* 0x10 */
-    f32 color[3]; /* 0x14 */
-} RingCastDParticleExtra;
+#include "particle.h"
 
 typedef struct {
     u8 pad_00[0x20]; /* 0x00 */
@@ -38,8 +19,8 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern f32 player_eye_height_offset[];
-extern RingCastDParticleParams effect_particle_params;
-extern RingCastDParticleExtra effect_particle_extra;
+extern ParticleParams effect_particle_params;
+extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355D90;

@@ -14,11 +14,6 @@ typedef struct {
 } CoreW33ICollisionResult;
 
 typedef struct {
-    f32 pos[4]; /* 0x00 */
-    f32 rot[4]; /* 0x10 */
-} CoreW33ICamera;
-
-typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     u8 pad_A0[0x74]; /* 0x0A0 */
@@ -47,7 +42,7 @@ typedef struct {
     CoreW33ISpellMeta *meta; /* 0x74 */
 } CoreW33ISpell;
 
-extern CoreW33ICamera game_camera;
+extern Camera game_camera;
 extern f32 player_eye_height_offset[];
 
 extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);

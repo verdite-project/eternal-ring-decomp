@@ -30,7 +30,7 @@ void player_w48_h_burst_trail_update(PlayerW48HSpell *spell) {
         effect_particle_params.life = 0x1E;
         effect_particle_params.fade = 0xA;
         effect_particle_params.ctrl = 0;
-        effect_particle_extra.param_10 = 0.0f;
+        effect_particle_extra.unk_10 = 0.0f;
         effect_particle_extra.color[2] = 128.0f;
         effect_particle_extra.color[0] = 128.0f;
         effect_particle_extra.color[1] = 160.0f;

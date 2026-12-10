@@ -13,9 +13,9 @@ void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha) {
     memset(pos, 0, sizeof(pos));
     pos[3] = 1.0f;
     scale = D_00355A50;
-    effect_particle_extra.param_04 = 0.0f;
-    effect_particle_extra.param_08 = 0.0f;
-    effect_particle_extra.param_0C = 0.0f;
+    effect_particle_extra.unk_04 = 0.0f;
+    effect_particle_extra.unk_08 = 0.0f;
+    effect_particle_extra.unk_0C = 0.0f;
     effect_particle_params.life = 1;
     pitch_idx = (s32)((game_camera.rot[0] * 4096.0f) / TWO_PI) & 0xFFF;
     yaw_idx = (s32)((game_camera.rot[1] * 4096.0f) / TWO_PI) & 0xFFF;

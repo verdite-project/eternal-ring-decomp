@@ -56,13 +56,13 @@ void ui_w35_e_ring_b_update(UiW35ESpell *spell) {
         zero = 0.0f;
         effect_particle_params.life = 0x3C;
         effect_particle_params.ctrl = 0;
-        effect_particle_extra.param_00 = 5.0f;
-        effect_particle_extra.param_0C = zero;
-        effect_particle_extra.param_08 = zero;
-        effect_particle_extra.param_04 = zero;
+        effect_particle_extra.unk_00 = 5.0f;
+        effect_particle_extra.unk_0C = zero;
+        effect_particle_extra.unk_08 = zero;
+        effect_particle_extra.unk_04 = zero;
         effect_particle_extra.color[0] = effect_particle_extra.color[1] =
                 effect_particle_extra.color[2] = 0.2f;
-        effect_particle_extra.param_10 = 0.09f;
+        effect_particle_extra.unk_10 = 0.09f;
         scale_val = (2.0f * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f))) + 1.0f;
         work_scale[0] = work_scale[1] = work_scale[2] = scale_val;
         work_vel[0] = (HALF_PI + (PI / 32.0f)) -

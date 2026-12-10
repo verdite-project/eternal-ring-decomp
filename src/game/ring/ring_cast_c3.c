@@ -31,9 +31,9 @@ void ring_cast_c_spawn_random_spark(f32 *pos) {
     emit_pos[2] = pos[2] - dist * sin_cos_table[angle_idx + 0x400];
     scale.vec[0] = 2.0f;
     scale.vec[1] = 3.0f;
-    effect_particle_extra.param_00 = 0.0f;
-    effect_particle_extra.param_04 = 0.4f;
-    effect_particle_extra.param_08 = 0.0f;
+    effect_particle_extra.unk_00 = 0.0f;
+    effect_particle_extra.unk_04 = 0.4f;
+    effect_particle_extra.unk_08 = 0.0f;
     menu_spell_get_palette_color(effect_particle_extra.color, 4, 1.0f);
     menu_spell_get_palette_color(color.vec, 4, 1.5f);
     func_00158AD8(kinds[kind_idx], 0x14, emit_pos, vel.vec, scale.vec, color.vec);

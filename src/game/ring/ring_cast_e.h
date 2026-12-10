@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "math/vu0.h"
+#include "particle.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
@@ -57,28 +58,10 @@ typedef struct {
     s32 kind; /* 0x70 */
 } RingCastESpell;
 
-typedef union {
-    u64 raw;
-    struct {
-        s32 low;
-        s32 high;
-    } words;
-} RingCastEParticleTag;
-
-typedef struct {
-    RingCastEParticleTag tag; /* 0x00 */
-    s32 life; /* 0x08 */
-    s32 fade; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} RingCastEParticleParams;
-
 extern f32 sin_cos_table[];
 extern f32 game_camera[];
 extern f32 player_eye_height_offset[];
-extern RingCastEParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern Vec4 D_0034BFB0[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;

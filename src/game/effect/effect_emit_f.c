@@ -29,9 +29,9 @@ void effect_emit_f_orb_a_fly(EffectEmitFSpell *spell) {
         effect_particle_params.life = 1;
         effect_particle_params.fade = 0;
         effect_particle_params.ctrl = 0;
-        effect_particle_extra.param_04 = 0.0f;
-        effect_particle_extra.param_08 = 0.0f;
-        effect_particle_extra.param_0C = 0.0f;
+        effect_particle_extra.unk_04 = 0.0f;
+        effect_particle_extra.unk_08 = 0.0f;
+        effect_particle_extra.unk_0C = 0.0f;
         func_00158AD8(0xE, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
         effect_particle_params.life = 0;
         if (spell->timer == 1) {
@@ -59,7 +59,7 @@ void effect_emit_f_orb_a_burst(EffectEmitFSpell *spell) {
     effect_particle_params.ctrl = 0;
     menu_spell_get_palette_color(effect_particle_extra.color, 4, 2.0f);
     scale.vec[1] = 2.0f;
-    effect_particle_extra.param_10 = PI / 16.0f;
+    effect_particle_extra.unk_10 = PI / 16.0f;
     scale.vec[0] = 0.0f;
     func_00158AD8(0xD, 0x10, spell->pos, rot_vec, scale.vec, color.vec);
 }

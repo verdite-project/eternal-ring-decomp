@@ -6,17 +6,7 @@
 #include "sdk/libvu0.h"
 #include "core/game.h"
 #include "math/vu0.h"
-
-typedef struct {
-    s32 life; /* 0x00 */
-    s32 fade; /* 0x04 */
-    s32 param_08; /* 0x08 */
-    s32 param_0C; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} RingW33AParticleParams;
+#include "particle.h"
 
 typedef struct {
     u8 pad_00[0x18]; /* 0x00 */
@@ -47,7 +37,7 @@ typedef struct {
 
 typedef void (*RingW33AStateFunc)(RingW33ASpell *spell);
 
-extern RingW33AParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern RingW33AStateFunc D_0034C788[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_00356030;

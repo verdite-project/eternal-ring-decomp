@@ -18,9 +18,9 @@ void effect_w35_g_camera_flash_init(EffectW35GSpell *spell) {
     memset(spawn_pos, 0, sizeof(spawn_pos));
     spawn_pos[3] = 1.0f;
     memset(spawn_rot, 0, sizeof(spawn_rot));
-    effect_particle_extra.param_04 = 0.0f;
-    effect_particle_extra.param_08 = 0.0f;
-    effect_particle_extra.param_0C = 0.0f;
+    effect_particle_extra.unk_04 = 0.0f;
+    effect_particle_extra.unk_08 = 0.0f;
+    effect_particle_extra.unk_0C = 0.0f;
     scale = effect_scale_one_vec4;
     spawn_rot[3] = 1.0f;
     effect_particle_params.life = 1;

@@ -6,11 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR pos; /* 0x00 */
-    sceVu0FVECTOR rot; /* 0x10 */
-} GameLoopDCamera; /* 0x20 */
-
-typedef struct {
     u8 pad_00[0x1E4]; /* 0x000 */
     u16 flags; /* 0x1E4 */
 } GameLoopDActorModel;
@@ -36,7 +31,7 @@ typedef struct {
 } GameLoopDStageControl;
 
 extern f32 D_001F5900[];
-extern GameLoopDCamera game_camera;
+extern Camera game_camera;
 extern f32 game_camera_rot[];
 extern GameLoopDActorSlot active_actor_slots[0x40];
 extern GameLoopDStageControl *stage_control;

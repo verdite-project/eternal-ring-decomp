@@ -16,9 +16,9 @@ void effect_w32_b_pillar_active(EffectW32BSpell *spell) {
     work_vec[3] = 1.0f;
     memset(rot_vec, 0, sizeof(rot_vec));
     rot_vec[3] = 1.0f;
-    effect_particle_extra.param_04 = 0.0f;
-    effect_particle_extra.param_08 = 0.0f;
-    effect_particle_extra.param_0C = 0.0f;
+    effect_particle_extra.unk_04 = 0.0f;
+    effect_particle_extra.unk_08 = 0.0f;
+    effect_particle_extra.unk_0C = 0.0f;
     cur_scale = spell->scale;
     cur_scale += (1.5f - cur_scale) * 0.03125f;
     scale = effect_scale_one_vec4;

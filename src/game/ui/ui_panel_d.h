@@ -7,6 +7,7 @@
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "particle.h"
 
 typedef struct {
     u16 active; /* 0x00 */
@@ -39,21 +40,10 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) UiPanelDSpell;
 
-typedef struct {
-    s32 life; /* 0x00 */
-    s32 fade; /* 0x04 */
-    s32 param_08; /* 0x08 */
-    s32 param_0C; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} UiPanelDParticleParams;
-
 typedef void (*UiPanelDFunc)(UiPanelDSpell *spell);
 
 extern f32 sin_cos_table[];
-extern UiPanelDParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern UiPanelDFunc D_0034C830[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_003560D0;

@@ -17,8 +17,8 @@ void ring_cast_e_emit_ring_wave(RingCastESpell *spell, s32 angle) {
     rot[3] = 1.0f;
     scale = D_00355DA0;
     color = effect_color_128_vec4;
-    effect_particle_params.tag.words.low = 1;
-    effect_particle_params.tag.words.high = 0;
+    effect_particle_params.life = 1;
+    effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     Vector_Scale(&scale, &scale, ratio);
     menu_spell_get_palette_color((f32 *)&color, 4, 2.0f);

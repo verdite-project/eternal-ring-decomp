@@ -18,7 +18,7 @@ void effect_w34_e_ring_burst_emit(EffectW34ESpell *spell) {
     scale = effect_scale_one_vec4;
     color = effect_color_128_vec4;
     effect_w29_b_set_spell_faction(spell, 0);
-    effect_particle_extra.param_10 = zero;
+    effect_particle_extra.unk_10 = zero;
     effect_particle_params.life = 8;
     effect_particle_params.fade = 4;
     effect_particle_params.ctrl = 0;

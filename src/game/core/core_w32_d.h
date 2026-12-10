@@ -5,11 +5,6 @@
 #include "common.h"
 
 typedef struct {
-    f32 pos[4]; /* 0x00 */
-    f32 rot[4]; /* 0x10 */
-} CoreW32DCamera;
-
-typedef struct {
     u8 pad_00[0x194]; /* 0x000 */
     s32 aura_timer_a; /* 0x194 */
     s32 aura_timer_b; /* 0x198 */
@@ -48,7 +43,7 @@ typedef struct {
 
 typedef void (*CoreW32DStageInitFunc)(void);
 
-extern CoreW32DCamera game_camera;
+extern Camera game_camera;
 extern CoreW32DRenderWork player_render_work;
 extern CoreW32DActorSlot active_actor_slots[];
 extern CoreW32DStageInitFunc stage_init_table[];

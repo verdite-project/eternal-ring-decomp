@@ -21,9 +21,9 @@ void ring_w37_g_spawn_floor_ripple(RingW37GSpell *spell) {
         effect_particle_params.life = 1;
         effect_particle_params.fade = 0;
         effect_particle_params.ctrl = 0;
-        effect_particle_extra.param_04 = 0.0f;
-        effect_particle_extra.param_08 = 0.0f;
-        effect_particle_extra.param_0C = 0.0f;
+        effect_particle_extra.unk_04 = 0.0f;
+        effect_particle_extra.unk_08 = 0.0f;
+        effect_particle_extra.unk_0C = 0.0f;
         Vector_Copy(pos, spell->pos);
         pos[1] = floor_y - 5.0f;
         rot[0] = HALF_PI;

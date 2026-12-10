@@ -3,6 +3,7 @@
 #define ER_MAP_MAP_W47_J_H
 
 #include "common.h"
+#include "particle.h"
 
 typedef struct {
     f32 mat[4][4]; /* 0x00 */
@@ -24,12 +25,6 @@ typedef struct {
     u8 pad_E4[0x4C]; /* 0x0E4 */
     f32 engage_range; /* 0x130 */
 } MapW47JActor;
-
-typedef struct {
-    u8 pad_00[0x04]; /* 0x00 */
-    s32 fade; /* 0x04 */
-    u8 pad_08[0x18]; /* 0x08 */
-} MapW47JParticleParams;
 
 typedef struct {
     u8 pad_00[0x10]; /* 0x00 */
@@ -61,7 +56,7 @@ f32 map_w47_j_hover_knockback_step(MapW47JCtrl *ctrl, MapW47JActor *actor);
 void map_w47_j_hover_ease_pitch(MapW47JCtrl *ctrl, f32 target_y, f32 rate);
 void map_w47_j_sentry_action_attack(MapW47JCtrl *ctrl, MapW47JActor *actor);
 
-extern MapW47JParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern f32 D_0035BC54;
 extern f32 D_0035BC58;
 extern f32 D_0035BDC4;

@@ -10,17 +10,17 @@ void player_w40_d_emit_beam_hit(PlayerW40DSpell *spell, f32 *pos, f32 *target_po
     scale = effect_scale_one_vec4;
     color = effect_color_128_vec4;
     dist = Vec_Distance3D(pos, target_pos);
-    effect_particle_extra.param_00 = dist;
+    effect_particle_extra.unk_00 = dist;
     if (!(dist < 50.0f)) {
-        effect_particle_extra.param_04 = target_pos[0];
-        effect_particle_extra.param_08 = target_pos[1];
-        effect_particle_extra.param_0C = target_pos[2];
+        effect_particle_extra.unk_04 = target_pos[0];
+        effect_particle_extra.unk_08 = target_pos[1];
+        effect_particle_extra.unk_0C = target_pos[2];
         effect_particle_params.life = 2;
         effect_particle_params.fade = 0;
-        effect_particle_params.param_08 = 1;
-        effect_particle_params.param_10 = 1;
-        effect_particle_params.param_14 = 0x5F;
-        effect_particle_params.param_18 = 0;
+        effect_particle_params.unk_08 = 1;
+        effect_particle_params.unk_10 = 1;
+        effect_particle_params.unk_14 = 0x5F;
+        effect_particle_params.unk_18 = 0;
         effect_particle_params.ctrl = 0;
         ((volatile PlayerW40DParticleCtrlBytes *)&effect_particle_params)->flags_hi = 0;
         scale.vec[1] = 0.5f;

@@ -3,17 +3,7 @@
 #define ER_ITEM_ITEM_W44_G_H
 
 #include "common.h"
-
-typedef struct {
-    s32 life; /* 0x00 */
-    s32 fade; /* 0x04 */
-    s32 param_08; /* 0x08 */
-    s32 param_0C; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} ItemW44GParticleParams;
+#include "particle.h"
 
 typedef struct {
     u8 byte_0; /* 0x00 */
@@ -31,7 +21,7 @@ typedef struct {
     s32 spell_id; /* 0x54 */
 } ItemW44GEffect;
 
-extern ItemW44GParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 
 void item_w44_g_enable_effect_timer(ItemW44GEffect *effect);
 void item_w44_g_reset_effect_timer(ItemW44GEffect *effect);

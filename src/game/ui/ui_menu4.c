@@ -26,8 +26,8 @@ void ui_menu_effect_spawn_core_orb(UiMenuSpell *spell) {
 
     scale = D_00356020;
     color = D_003560D0;
-    effect_particle_params.tag.words.low = 0xA;
-    effect_particle_params.tag.words.high = 0;
+    effect_particle_params.life = 0xA;
+    effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     spell->effect.orb = func_00158AD8(0x22, 9, spell->pos, spell->rot, scale.vec, color.vec);
 }

@@ -5,11 +5,6 @@
 #include "common.h"
 
 typedef struct {
-    f32 pos[4]; /* 0x00 */
-    f32 rot[4]; /* 0x10 */
-} CoreW33HCamera;
-
-typedef struct {
     u8 pad_00[0x90]; /* 0x00 */
     f32 pos[4]; /* 0x90 */
 } CoreW33HPlatformActor;
@@ -29,7 +24,7 @@ typedef struct {
     s16 recoil_timer; /* 0x1B2 */
 } CoreW33HRenderWork;
 
-extern CoreW33HCamera game_camera;
+extern Camera game_camera;
 extern CoreW33HRenderWork player_render_work;
 extern f32 D_00358DBC;
 extern f32 D_00358DC0;

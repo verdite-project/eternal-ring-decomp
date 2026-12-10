@@ -5,17 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "math/vu0.h"
-
-typedef struct {
-    s32 life; /* 0x00 */
-    s32 fade; /* 0x04 */
-    s32 param_08; /* 0x08 */
-    s32 param_0C; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} PlayerW37FParticleParams;
+#include "particle.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x00 */
@@ -46,7 +36,7 @@ typedef struct {
     u8 pad_70[0x30]; /* 0x70 */
 } __attribute__((aligned(8))) PlayerW37FSpell;
 
-extern PlayerW37FParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355DE0;
 

@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/stdlib.h"
+#include "particle.h"
 
 typedef struct {
     u16 active; /* 0x00 */
@@ -27,28 +28,10 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) UiPanelASpell;
 
-typedef union {
-    u64 raw;
-    struct {
-        s32 low;
-        s32 high;
-    } words;
-} UiPanelAParticleTag;
-
-typedef struct {
-    UiPanelAParticleTag tag; /* 0x00 */
-    s32 life; /* 0x08 */
-    s32 fade; /* 0x0C */
-    s32 param_10; /* 0x10 */
-    s32 param_14; /* 0x14 */
-    s32 param_18; /* 0x18 */
-    u32 ctrl; /* 0x1C */
-} UiPanelAParticleParams;
-
 typedef void (*UiPanelAFunc)(UiPanelASpell *spell);
 
 extern f32 sin_cos_table[];
-extern UiPanelAParticleParams effect_particle_params;
+extern ParticleParams effect_particle_params;
 extern UiPanelAFunc D_0034C850[];
 
 extern void item_w44_c_copy_block64(s32 *params, void *dst);

@@ -13,9 +13,9 @@ void ring_spell_beam_init(RingSpell *spell) {
     color = effect_color_128_vec4;
     spell->timer = 0x3C;
     ring_w50_g_update_orbit_pos(spell, 0x3C);
-    effect_particle_params.tag.words.low = 1;
+    effect_particle_params.life = 1;
     effect_particle_params.ctrl = 0;
-    effect_particle_params.tag.words.high = 0;
+    effect_particle_params.fade = 0;
     ((volatile RingParticleFlags *)&effect_particle_params.ctrl)->flag_20 = 1;
     effect_slot = func_00158AD8(0x8A, 0xA, spell->pos, spell->rot, unused_vec.vec, color.vec);
     tex_ops_a_select_anim_slot((s32)effect_slot->actor, 0);
