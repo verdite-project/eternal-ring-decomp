@@ -7,7 +7,7 @@
 void Sound_FreeExtraVoiceAndReset(void) {
     s32 freed;
 
-    freed = SoundDriver_FreeVoice(bgm_driver_state->extra.words.voice_a);
+    freed = SoundDriver_FreeVoice(bgm_driver_state->se_voice);
     Sound_ClearSeVoiceSlots();
     if (freed != 0) {
         game_work_state.pad_77[0xEF] = 1;

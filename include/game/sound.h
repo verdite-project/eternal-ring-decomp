@@ -110,6 +110,79 @@ typedef struct {
     u8 pad_4D8[0x08]; /* the block in .bss is 0x4E0 bytes */
 } SoundState;
 
+/* bgm_driver_state (bgm_driver_state_buf): the BGM sequences and the voice banks of the game's
+   sound layer. current_slot is the sequence slot playing (-1: none), slot_active marks it. */
+typedef struct {
+    s32 slot_active[4];
+    s32 voice_ids[4];
+    s32 seq_ids[4]; /* -1 when the slot holds no sequence */
+    s32 se_voice; /* the sound effect voice bank (item_w29_c_load_se_voice_bank) */
+    s32 unk_34;
+    s32 reverb_slot;
+    u8 pad_3C[0x24];
+    s32 current_slot;
+    s32 fade_step;
+    s32 volume;
+    s32 bgm_counter;
+    s32 mode;
+    u8 pad_74[0x0C];
+} BgmDriverState;
+
+/* the header of a BGM pack (Sound_QueueBgmPack) */
+typedef struct {
+    u32 pad_00;
+    s32 mode;
+    s32 header_offset;
+    s32 sample_offset;
+    s32 seq_offsets[4];
+    u8 pad_20[0x08];
+    s32 header_size;
+    s32 sample_size;
+    s32 seq_sizes[4];
+} BgmPackHeader;
+
+/* se_voice_slots[n]: one playing sound effect */
+typedef struct {
+    s8 active;
+    s8 state;
+    s8 pad_02;
+    s8 flags;
+    f32 *pos;
+    f32 range;
+    s16 sound_id;
+    s16 volume;
+    f32 local_pos[3];
+    u8 pad_1C[0x04];
+    s16 pad_20;
+    s16 pad_22;
+    s16 pad_24;
+    s16 pad_26;
+    s32 timer;
+    s32 se_id;
+    s16 playing;
+    s16 pitch;
+    s16 channel;
+    s16 note_key;
+    s16 program;
+    s16 pan;
+    s16 bend;
+    u8 pad_3E[0x42];
+} SeVoiceSlot;
+
+extern BgmDriverState bgm_driver_state_buf;
+extern SeVoiceSlot se_voice_slots[64];
+extern SeVoiceSlot se_voice_scratch_slot;
+extern s32 sound_stream_active;
+extern s32 D_0035C1D0;
+extern BgmDriverState *bgm_driver_state;
+extern BgmPackHeader *bgm_pack_header;
+extern s32 bgm_load_step;
+extern s32 bgm_pending_id;
+extern s32 bgm_transfer_substep;
+extern s32 bgm_voice_upload_substep;
+extern BgmDriverState *bgm_driver_state_alt;
+extern SeVoiceSlot *se_voice_scratch_ptr;
+
 /* shared COMMON filename buffer (0x01B7B900) */
 extern char sound_rpc_file_name[];
 
@@ -174,7 +247,7 @@ void sound_w47_e_build_item_list(void);
 void sound_w49_a_build_ring_list(s32 mode);
 void sound_w49_i_draw_hline(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
 void func_00163CA8(void);
-void func_00164120(void);
+void Sound_ApplyBgmVolume(void);
 void func_001649F8(void);
 s32 func_00165280(
         s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);

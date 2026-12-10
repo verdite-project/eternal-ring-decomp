@@ -17,7 +17,7 @@ typedef struct {
     s32 exp;
     u8 pad_10[8];
     s32 next_exp;
-    u8 pad_1C;
+    u8 bgm_volume; /* the BGM volume option, 0 to 32 */
     u8 unk_1D;
     u8 pad_1E[0x12];
     s16 elem_levels[8];

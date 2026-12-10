@@ -3,7 +3,7 @@
 #include "game/sound.h"
 
 void sound_ops_a_set_se_pos(s32 slot_index, f32 pos_x, f32 pos_y, f32 pos_z, f32 range) {
-    SoundOpsASeVoiceSlot *slot;
+    SeVoiceSlot *slot;
 
     if (slot_index >= 0x3F) {
         D_001FFA26[0] = 1;

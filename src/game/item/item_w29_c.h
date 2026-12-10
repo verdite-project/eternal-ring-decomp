@@ -21,16 +21,8 @@ typedef struct {
     s32 sample_size; /* 0x2C */
 } ItemW29CVoicePack;
 
-typedef struct {
-    u8 pad_00[0x30]; /* 0x00 */
-    s32 voice_se; /* 0x30 */
-    u8 pad_34[0x2C]; /* 0x34 */
-    s32 current_slot; /* 0x60 */
-} ItemW29CBgmDriverState;
-
 extern u32 memory_main_pool_addr;
 extern u8 *D_0035B8CC;
-extern ItemW29CBgmDriverState *bgm_driver_state;
 
 extern s32 func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 extern u8 *func_001038F8(u8 *data, void *model, s32 skip_alloc);

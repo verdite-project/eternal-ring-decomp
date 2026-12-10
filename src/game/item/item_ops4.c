@@ -7,5 +7,5 @@ void Sound_BeginBgmFadeOut(void) {
         bgm_driver_state->fade_step = 1;
     }
 
-    func_00164120();
+    Sound_ApplyBgmVolume();
 }

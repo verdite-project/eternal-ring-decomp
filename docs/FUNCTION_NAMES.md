@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 130 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 131 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -251,6 +251,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00162A40` | `func_00162A40` - -> `Effect_TurnToward` 3 | Takes the pitch and yaw toward target from Effect_AimAngles and turns rot[0] and rot[1] toward them by at most max_angle per call, wrapping each into -PI..PI. |
 | 2026-12-10 | `00162E28` | `func_00162E28` - -> `Particle_ScatterBurst` 2 | End step of the scatter kind when its mode is set (enemy_w39_a_step_scatter): spawns four kind 0x12/0x21 particles along its pitch and yaw, shrinking with distance, then sets the timer to 1. |
 | 2026-12-10 | `00163158` | `func_00163158` - -> `Particle_ScatterFall` 2 | End step of the scatter kind when its mode is clear: moves by the velocity under gravity, bounces at start_y and fades the colour in toward 255 then out after fade_start. |
+| 2026-12-10 | `00164120` | `func_00164120` - -> `Sound_ApplyBgmVolume` 2 | sets bgm_driver_state volume from the BGM volume option (x4 - 1) less 4 per fade step, min 1, and sends it to the playing sequence |
 
 ## Functions
 
@@ -1484,6 +1485,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00163C68` | Sound_FadeOutAndStopAll | 0 | inherited from the handover, not reviewed |
 | `00163FC8` | Sound_InitAudioSystem | 0 | inherited from the handover, not reviewed |
 | `001640C8` | Sound_StepAndPollBgm | 0 | inherited from the handover, not reviewed |
+| `00164120` | Sound_ApplyBgmVolume | 2 | sets bgm_driver_state volume from the BGM volume option (x4 - 1) less 4 per fade step, min 1, and sends it to the playing sequence |
 | `00164220` | Sound_BeginBgmFadeOut | 0 | inherited from the handover, not reviewed |
 | `00164378` | Sound_QueueBgmPack | 0 | inherited from the handover, not reviewed |
 | `00164398` | sound_w41_i_step_load_bgm_pack | 0 | inherited from the handover, not reviewed |
