@@ -86,7 +86,6 @@ extern RingInfo *ring_info_table;
 extern char D_00344A60[];
 /* the level of each magic spell learned, 0 = not learned */
 extern s8 magic_level_table[64];
-extern f32 D_0035A9C0;
 extern s32 D_0035C4D0;
 extern s32 D_0035C4D4;
 
@@ -158,6 +157,7 @@ void BurstSpell_Update(Spell *spell);
 void BurstSpell_SpawnSprites(void);
 void TargetSpell_SpawnBolts(Spell *spell);
 void TargetBoltSpell_Fly(Spell *spell);
+void SkySpell_Init(Spell *spell);
 void SkySpell_Fall(Spell *spell);
 void SkySpell_Strike(Spell *spell);
 void PillarSpell_Rise(Spell *spell);

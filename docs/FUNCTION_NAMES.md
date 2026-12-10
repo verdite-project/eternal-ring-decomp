@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 225 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 226 |
 | 1 | subsystem clear, exact role guessed | 21 |
 | 0 | best guess | 1815 |
 
@@ -380,6 +380,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00195798` | `func_00195798` - -> `PillarSpell_Rise` 2 | state 0 of the pillar spell (D_0034C250[0]): sound at 180, func_001A3490 and aura pulses while the timer runs down from 180, then func_001A3608, hides and syncs the target and goes to state 1 |
 | 2026-12-10 | `00195BE0` | `func_00195BE0` - -> `PillarSpell_Strike` 2 | state 3 of the pillar spell (D_0034C250[3]): syncs the target above 64, camera flash and aura pulses fading, hit check (func_0017C738) with sound 0x1F5 at frame 64 |
 | 2026-12-10 | `001960A8` | `func_001960A8` - -> `DropSpell_Lift` 2 | state 1 of the drop spell (D_0034C268[1]): loop sound from 316 to 16, lifts the target on a sine curve (map_spell_drop_offset_target) with a glow, camera flash under 32, func_001A3A40/func_001A37C0 under 16, hit check at 16, then state 2 |
+| 2026-12-10 | `00194D38` | `func_00194D38` - -> `SkySpell_Init` 2 | init of spell kind 0x48 (D_0034BB30[0x48]): gives up (state 4, 64 frames) with no target within 2048 or no ground point, else keeps the target, pitches down, keeps its start height in origin_y, 60 frames of state 0 and marks the target (0x118) |
 
 ## Functions
 
@@ -1978,6 +1979,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001949B0` | player_w37_f_burst_update | 0 | inherited from the handover, not reviewed |
 | `00194B38` | TargetBoltSpell_Fly | 1 | state 1 of spell kind 0x47 (D_0034C230[1]), the bolts TargetSpell_SpawnBolts spawns: runs effect_spell_state_funcs[0] and func_0017C738; on a hit (1, 0x200) two hit effects and sound 5, on 0x100 func_001A12C0 and timer 1, else a trail particle (kind 0x74) or the scatter spark at its last frame |
 | `00194D08` | player_w37_f_calc_target_dir | 0 | inherited from the handover, not reviewed |
+| `00194D38` | SkySpell_Init | 2 | init of spell kind 0x48 (D_0034BB30[0x48]): gives up (state 4, 64 frames) with no target within 2048 or no ground point, else keeps the target, pitches down, keeps its start height in origin_y, 60 frames of state 0 and marks the target (0x118) |
 | `00194DF8` | map_spell_sky_update | 0 | inherited from the handover, not reviewed |
 | `00194E40` | player_w37_i_sky_charge | 0 | inherited from the handover, not reviewed |
 | `00194F58` | SkySpell_Fall | 2 | state 1 of the sky spell (D_0034C238[1]): moves with effect_spell_state_funcs[0], trail particle and column (func_001A2528); when below the ground point it spawns ripple and shockwave rings, plays 0x20D, keeps its target in struck_target and goes to state 2 for 90 frames |

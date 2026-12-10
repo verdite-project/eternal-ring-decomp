@@ -2270,6 +2270,7 @@ player_spell_homing_update = 0x00194978; // type:func
 player_w37_f_burst_update = 0x001949B0; // type:func
 TargetBoltSpell_Fly = 0x00194B38; // type:func
 player_w37_f_calc_target_dir = 0x00194D08; // type:func
+SkySpell_Init = 0x00194D38; // type:func
 map_spell_sky_update = 0x00194DF8; // type:func
 player_w37_i_sky_charge = 0x00194E40; // type:func
 SkySpell_Fall = 0x00194F58; // type:func
