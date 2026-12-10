@@ -229,6 +229,20 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkToss;
 
+/* Glows that rise while they grow: the frame from which they fade out, the height risen so far
+   (in units of 16) and the rise per frame, the centre on x they jitter around (0: no jitter), the
+   flags (bit 0: no colour fade) and the colour change per frame. */
+typedef struct {
+    u8 pad_00[0x5C];
+    s32 fade_start;
+    s32 risen;
+    s32 rise;
+    s32 center_x;
+    u32 flags;
+    u8 pad_70[0x14];
+    f32 color_step[3];
+} ParticleWorkGlowRise;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
