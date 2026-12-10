@@ -4,8 +4,6 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-extern void func_00157B60(EnemyDebugMenu *menu);
-
 void wind_zone_think(ActorCtrl *wind, ModelInstance *actor) {
     if (entity_w31_d_get_step_handler(wind) == wind_zone_setup) {
         actor->rot[2] = 0.0f;
@@ -19,5 +17,5 @@ void wind_zone_think(ActorCtrl *wind, ModelInstance *actor) {
 }
 
 void enemy_debug_menu_init(void) {
-    enemy_debug_menu_set_state(&enemy_debug_menu, (EnemyDebugMenuFn)func_00157B60);
+    enemy_debug_menu_set_state(&enemy_debug_menu, EnemyDebugMenu_RunMainPage);
 }

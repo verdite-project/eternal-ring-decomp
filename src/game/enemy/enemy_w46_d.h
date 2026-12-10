@@ -8,22 +8,10 @@
 #include "actor.h"
 #include "game/entity.h"
 
-typedef struct EnemyW46DDebugMenu EnemyW46DDebugMenu;
-typedef s32 (*EnemyW46DDebugRunFn)(
-        EnemyW46DDebugMenu *menu, ActorCtrl *ctrl, s32 user_data, ModelInstance *actor);
-
-struct EnemyW46DDebugMenu {
-    EnemyW46DDebugRunFn handler; /* 0x00 */
-    s32 initialized; /* 0x04 */
-    s32 counter; /* 0x08 */
-    s32 selected; /* 0x0C */
-};
-
 extern void enemy_wyvern_set_action(ActorCtrl *ctrl, void *action_fn);
 
 extern f32 D_0035C0E8;
 extern f32 D_0035C0EC;
 extern f32 D_0035C0F0;
 extern f32 D_0035C0F4;
-extern EnemyW46DDebugMenu enemy_debug_menu;
 #endif

@@ -4,7 +4,7 @@
 #include "game/entity.h"
 #include "actor.h"
 
-void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, ActorCtrl *ctrl) {
+void enemy_w47_c_debug_menu_edit_sfx(EnemyDebugMenu *panel, ActorCtrl *ctrl) {
     s32 selected;
     s32 sub_selected;
 
@@ -37,6 +37,6 @@ void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, ActorCtrl *ctrl)
     if ((*(volatile s32 *)&pad_debug_buttons_held & *(volatile s32 *)&pad_debug_buttons_pressed) &
             0x4000) {
         entity_free_voice(ctrl, 0);
-        enemy_debug_menu_set_state(panel, func_00157B60);
+        enemy_debug_menu_set_state(panel, EnemyDebugMenu_RunMainPage);
     }
 }

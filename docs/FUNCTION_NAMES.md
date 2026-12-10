@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 94 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 207 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 208 |
 | 1 | subsystem clear, exact role guessed | 12 |
 | 0 | best guess | 1815 |
 
@@ -351,6 +351,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00129F78` | `func_00129F78` - -> `Light_SetBrightnessMode` 2 | Sets the colour matrix diagonal to 1, 0.5, 0.48 or 0.35 and the GS clear colour by a mode switch. |
 | 2026-12-10 | `0015DE00` | `func_0015DE00` - -> `Particle_UpdateArcBolt` 2 | Kind 43 entry of the particle update table D_00330830; on the ParticleWorkArcBolt spawn frame it spawns the next bolt segment from the row table and possibly one branch |
 | 2026-12-10 | `00160518` | `func_00160518` - -> `Particle_UpdateBolt` 2 | Kind 50 entry of the particle update table D_00330830 (Particle_InitBolt is its init); fades the palette colour in its last 30 frames and on the ParticleWorkBolt spawn frame spawns the next segment and possibly one branch |
+| 2026-12-10 | `00157B60` | `func_00157B60` - -> `EnemyDebugMenu_RunMainPage` 2 | enemy_debug_menu_init opens it as the first page and the other pages return to it on button 0x4000; moves the cursor over the nine lines of enemy_debug_menu_pages and opens the selected page on button 0x2000 |
 
 ## Functions
 
@@ -1493,6 +1494,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00157AF0` | enemy_debug_menu_init | 0 | inherited from the handover, not reviewed |
 | `00157B08` | enemy_w46_d_debug_menu_run | 0 | inherited from the handover, not reviewed |
 | `00157B50` | enemy_debug_menu_set_state | 0 | inherited from the handover, not reviewed |
+| `00157B60` | EnemyDebugMenu_RunMainPage | 2 | enemy_debug_menu_init opens it as the first page and the other pages return to it on button 0x4000; moves the cursor over the nine lines of enemy_debug_menu_pages and opens the selected page on button 0x2000 |
 | `00157C58` | enemy_debug_menu_edit_flags | 0 | inherited from the handover, not reviewed |
 | `00157CF0` | enemy_debug_menu_edit_params | 0 | inherited from the handover, not reviewed |
 | `00157F38` | enemy_debug_menu_edit_scale | 0 | inherited from the handover, not reviewed |

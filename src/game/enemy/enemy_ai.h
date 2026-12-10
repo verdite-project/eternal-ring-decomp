@@ -12,11 +12,6 @@
 #include "game/debug.h"
 
 typedef struct {
-    EnemyDebugMenu base; /* 0x00 */
-    s32 sub_selected; /* 0x10 */
-} EnemyDebugPanel;
-
-typedef struct {
     u8 pad00[0x190]; /* 0x000 */
     s16 flags[8]; /* 0x190 */
 } EnemyDebugFlags;
@@ -60,14 +55,14 @@ typedef struct {
 
 typedef void (*ParticleCallback)(ParticleEffect *particle);
 
-void enemy_debug_menu_edit_flags(EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugFlags *flags);
+void enemy_debug_menu_edit_flags(EnemyDebugMenu *panel, ActorCtrl *ctrl, EnemyDebugFlags *flags);
 void enemy_debug_menu_edit_params(
-        EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugParamTable *params);
+        EnemyDebugMenu *panel, ActorCtrl *ctrl, EnemyDebugParamTable *params);
 void enemy_debug_menu_edit_scale(
-        EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugTuneData *tune_data);
-void enemy_debug_menu_edit_transform(EnemyDebugPanel *panel, ActorCtrl *ctrl);
-void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, ActorCtrl *ctrl);
-void enemy_debug_menu_reset_pose(EnemyDebugPanel *panel, ActorCtrl *ctrl);
+        EnemyDebugMenu *panel, ActorCtrl *ctrl, EnemyDebugTuneData *tune_data);
+void enemy_debug_menu_edit_transform(EnemyDebugMenu *panel, ActorCtrl *ctrl);
+void enemy_debug_menu_edit_hit_state(EnemyDebugMenu *panel, ActorCtrl *ctrl);
+void enemy_debug_menu_reset_pose(EnemyDebugMenu *panel, ActorCtrl *ctrl);
 void shockwave_init_expand_3d(ShockwaveEffect *wave);
 void shockwave_init_ring_rise(ShockwaveEffect *wave);
 void shockwave_init_ring_fade(ShockwaveEffect *wave);
@@ -84,7 +79,6 @@ extern DebugTuneS16 D_00330458[];
 extern DebugTuneS16 D_003304C8[];
 extern s32 pad_debug_buttons_held;
 extern s32 pad_debug_buttons_pressed;
-extern char D_0035C1B8[];
 extern DebugTuneF32 D_00330638[];
 extern DebugTuneF32 D_00330660[];
 extern ActorTargetRange enemy_debug_transform;

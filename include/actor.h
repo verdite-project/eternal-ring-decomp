@@ -610,7 +610,9 @@ typedef struct ActorAttack {
 } ActorAttack;
 
 struct ActorData {
-    u8 pad_00[0xA];
+    f32 radius;
+    f32 height;
+    u8 pad_08[2];
     u8 entity_id;
     u8 pad_0B[5];
     ActorAttack attacks[8];

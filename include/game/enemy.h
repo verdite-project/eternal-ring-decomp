@@ -3,6 +3,36 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/debug.h"
+
+/* A page of the enemy debug menu: called each frame by enemy_w46_d_debug_menu_run with the menu,
+   the controller, its actor data and its model instance; each page takes what it uses and returns
+   nothing (the caller treats the call as returning s32). */
+typedef void (*EnemyDebugMenuFn)();
+
+/* The enemy debug menu: the page shown, whether the page has set itself up, the frames on the
+   page, and the selected line (and a second selection some pages keep). */
+typedef struct EnemyDebugMenu {
+    EnemyDebugMenuFn page;
+    s32 initialized;
+    s32 counter;
+    s32 selected;
+    s32 sub_selected;
+} EnemyDebugMenu;
+
+/* One line of the enemy debug menu's main page: its label and the page it opens. */
+typedef struct {
+    char *label;
+    EnemyDebugMenuFn page;
+} EnemyDebugMenuEntry;
+
+/* The values the hit point and size page edits (DebugTune_EditS16 lines HP, damageHP, R, tall). */
+typedef struct {
+    u16 hp;
+    u16 damage_hp;
+    s16 radius;
+    s16 height;
+} EnemyDebugBodyEdit;
 
 /* One shockwave (a pool of 32): kind, strength, radius, timer, position and direction. */
 typedef struct ShockwaveEffect {
@@ -89,6 +119,11 @@ extern f32 strafe_hop_damping;
 extern f32 strafe_rest_damping;
 extern f32 strafe_turn_rate;
 extern f32 home_return_watch_time;
+extern EnemyDebugMenu enemy_debug_menu;
+extern EnemyDebugMenuEntry enemy_debug_menu_pages[9];
+extern EnemyDebugBodyEdit enemy_debug_body_edit;
+extern DebugTuneS16 enemy_debug_body_lines[4];
+extern char D_0035C1B8[];
 
 void enemy_act_b_noop(void);
 void HoverFlyer_Init(ActorCtrl *ctrl);
@@ -112,6 +147,9 @@ void shockwave_clear_all(void);
 void particle_update_all(void);
 void particle_update_noop(void);
 void enemy_debug_menu_init(void);
+void enemy_debug_menu_set_state(EnemyDebugMenu *menu, EnemyDebugMenuFn page);
+void EnemyDebugMenu_RunMainPage(EnemyDebugMenu *menu);
+void func_00157E40(EnemyDebugMenu *menu, ActorCtrl *ctrl, ActorData *data);
 void enemy_w30_a_nop_a(void);
 void enemy_w30_a_nop_b(void);
 void enemy_w34_i_noop_a(void);
