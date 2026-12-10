@@ -142,6 +142,7 @@ void CureSpell_SpawnRings(void);
 void CureSpell_Flash(Spell *spell);
 void HealSpell_Update(Spell *spell);
 void BurstSpell_Update(Spell *spell);
+void BurstSpell_SpawnSprites(void);
 void ScreenFlashSpell_Update(Spell *spell);
 void ScreenFlashSpell_SpawnSprite(void);
 void PillarSpell_Swirl(Spell *spell);

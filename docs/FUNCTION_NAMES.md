@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 220 |
-| 1 | subsystem clear, exact role guessed | 16 |
+| 1 | subsystem clear, exact role guessed | 17 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -370,6 +370,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001959D8` | `func_001959D8` - -> `PillarSpell_Swirl` 2 | state 1 of the pillar spell (D_0034C250[1], dispatched by map_spell_pillar_update): pillar burst at its start, swirl particles widening over 65 frames, sound at frame 60, then state 2 |
 | 2026-12-10 | `00195AD8` | `func_00195AD8` - -> `PillarSpell_Burst` 2 | state 2 of the pillar spell (D_0034C250[2]): func_001A2BE0 pairs every 4 frames, func_001A2820 and two sounds at frame 4, then state 3 |
 | 2026-12-10 | `00193658` | `func_00193658` - -> `BurstSpell_Update` 2 | update of spell kind 0x42 (D_0034BD68[0x42]): camera flash in palette colour 5 rising over frames 16-32 and falling over 0-16, plus a kind 0x22 particle scaled by the same alpha |
+| 2026-12-10 | `00193828` | `func_00193828` - -> `BurstSpell_SpawnSprites` 1 | called once by player_spell_burst_init (init of spell kind 0x42): spawns 16 screen sprites (kind 0x69/0x35, GS TEX0 in the spawn parameters) at random screen positions, random scale 0.25-2, in palette colour 5 |
 
 ## Functions
 
@@ -1949,6 +1950,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001934E0` | OrbSpell_FindNearestSpell | 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_orb_init/update store it as the target spell |
 | `00193608` | player_spell_burst_init | 0 | inherited from the handover, not reviewed |
 | `00193658` | BurstSpell_Update | 2 | update of spell kind 0x42 (D_0034BD68[0x42]): camera flash in palette colour 5 rising over frames 16-32 and falling over 0-16, plus a kind 0x22 particle scaled by the same alpha |
+| `00193828` | BurstSpell_SpawnSprites | 1 | called once by player_spell_burst_init (init of spell kind 0x42): spawns 16 screen sprites (kind 0x69/0x35, GS TEX0 in the spawn parameters) at random screen positions, random scale 0.25-2, in palette colour 5 |
 | `00193AA0` | player_spell_storm_init | 0 | inherited from the handover, not reviewed |
 | `00193B30` | player_spell_storm_update | 0 | inherited from the handover, not reviewed |
 | `00193B68` | StormSpell_Charge | 2 | state 0 of the storm spell (D_0034C218[0], dispatched by player_spell_storm_update): grows the ring wave over 0xB4 frames, starts the looping sound, then switches to state 1 |
