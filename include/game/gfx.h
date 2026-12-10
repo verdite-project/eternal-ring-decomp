@@ -383,6 +383,9 @@ void func_00115AC8(ModelInstance *model, u8 *packet);
 void func_00115B78(ModelInstance *model);
 void func_00115C08(ModelInstance *model);
 void func_00115C78(ModelInstance *model);
+void GsVram_CopyRect(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height,
+        s32 dbp, s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
+void GsVram_ShiftUp(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_y);
 
 /* Waits until the path-2 DMA and the GIF are idle after an image transfer (needs sdk/eeregs.h). */
 #define GS_WAIT_TRANSFER_IDLE()                                                     \

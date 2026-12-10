@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 144 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 147 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 368 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
@@ -672,6 +672,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00119DF0` | `func_00119DF0` - -> `Ring_UpdateAccessoryFlags` 2 | Clears game_work_state.mode_flags and sets one bit per accessory ring id in equipped_rings[5..9]; the bits are read by the ring charge speed (0x100), the game clock (0x200) and the level-up code (0x400) |
 | 2026-12-10 | `00119458` | `func_00119458` - -> `Stage_SelectTextureTable` 2 | Uploads memory_arena tex_table (argument 1) or alt_tex_table (otherwise) with Texture_UploadTableAll, stores the VRAM texture pages and records which one is active in game_work_state; called from the script camera opcode |
 | 2026-12-10 | `001197B8` | `func_001197B8` - -> `Stage_CullModelsByArea` 2 | When game_work_state.cur_area changes, sets model flag 0x20 (the culled flag actor_culling.c tests) on every stage model whose spawn record area is neither the current area nor in the current area 0xFF-terminated visible list, and clears it on the others |
+| 2026-12-10 | `00116298` | `func_00116298` - -> `GsVram_ShiftUp` 3 | Stores the top shift_y rows of a VRAM area to the scratchpad, copies the rest up by shift_y with the GS local-to-local copy and loads the saved rows back at the bottom, as gs_vram_shift_down/right do for the other directions |
+| 2026-12-10 | `00116140` | `func_00116140` - -> `GsVram_CopyRect` 3 | Builds a BITBLTBUF/TRXPOS/TRXREG/TRXDIR=2 A+D GIF packet from its source and destination rectangle arguments (transmission from the top left), sends it and waits for the GIF |
+| 2026-12-10 | `00115CE8` | `func_00115CE8` - -> `GsVram_CopyRectReverse` 3 | Same GS local-to-local copy packet as GsVram_CopyRect but with TRXPOS direction 3 (from the lower right), used by gs_vram_shift_down/right for overlapping copies |
 
 ## Functions
 
@@ -802,8 +805,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00115700` | ModelPacket_SetColor | 2 | copies the given vector into the colour quadword of every vertex of every strip of the model packet; gfx_reset_all_model_colors passes its colour |
 | `00115800` | ModelPacket_SetMeshColor | 2 | ModelPacket_SetColor restricted to one mesh index, the other meshes only skipped |
 | `00115968` | ModelPacket_MirrorAxes | 2 | adds to every vertex position its product with 2*((0,0,0,1) - axis), negating the components whose axis entry is 1 |
+| `00115CE8` | GsVram_CopyRectReverse | 3 | Same GS local-to-local copy packet as GsVram_CopyRect but with TRXPOS direction 3 (from the lower right), used by gs_vram_shift_down/right for overlapping copies |
 | `00115E48` | gs_vram_shift_down | 0 | inherited from the handover, not reviewed |
 | `00115FE0` | gs_vram_shift_right | 0 | inherited from the handover, not reviewed |
+| `00116140` | GsVram_CopyRect | 3 | Builds a BITBLTBUF/TRXPOS/TRXREG/TRXDIR=2 A+D GIF packet from its source and destination rectangle arguments (transmission from the top left), sends it and waits for the GIF |
+| `00116298` | GsVram_ShiftUp | 3 | Stores the top shift_y rows of a VRAM area to the scratchpad, copies the rest up by shift_y with the GS local-to-local copy and loads the saved rows back at the bottom, as gs_vram_shift_down/right do for the other directions |
 | `001163F8` | stage_debug_guard_log | 0 | inherited from the handover, not reviewed |
 | `00117F88` | stage_shift_overlay_queue | 0 | inherited from the handover, not reviewed |
 | `00119458` | Stage_SelectTextureTable | 2 | Uploads memory_arena tex_table (argument 1) or alt_tex_table (otherwise) with Texture_UploadTableAll, stores the VRAM texture pages and records which one is active in game_work_state; called from the script camera opcode |

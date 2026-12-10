@@ -156,8 +156,8 @@ void func_00123DF8(f32 *start_pos, f32 *end_pos, f32 *dir, f32 radius, f32 heigh
 void Ring_UpdateAccessoryFlags(void);
 void func_001198E8(void);
 void Memory_ResetArenas(void);
-void func_00115CE8(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height, s32 dbp,
-        s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
+void GsVram_CopyRectReverse(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height,
+        s32 dbp, s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
 void Memory_ConfigureArenas(s32 reset_defaults);
 void func_00110C00(s32 param0, s32 param1, s32 param2);
 void Stage_SelectTextureTable(s32 table);
