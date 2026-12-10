@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 292 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 293 |
 | 1 | subsystem clear, exact role guessed | 107 |
 | 0 | best guess | 1815 |
 
@@ -536,6 +536,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00185DB0` | `func_00185DB0` - -> `BurstOrbSpell_Update` 2 | Update of spell kind 0x18 (D_0034BD68): moves by the state table, glows for 400 frames (fading in over the first 60 and out over the last 60), every 32 frames sets off burst_orb_spell_bursts[0] at a random point 32-96 ahead of it and, 16 frames later, at itself |
 | 2026-12-10 | `00186258` | `func_00186258` - -> `BurstOrbSpell_Burst` 1 | burst_orb_spell_bursts[0], set off by BurstOrbSpell_Update: sound 0x202 at the orb, a flash, two spinning flares, a spark and two smoke puffs at the given point |
 | 2026-12-10 | `001856F0` | `func_001856F0` - -> `ShockwaveRing_Update` 2 | Update of spell kind 0x17 (entity_spawn_effect_simple(0x17, ...) spawns it): flat ring sprites (0x17, pitch 90 degrees) sized by SpellWorkScale.scale at timer 0, 12 and 24 and two flashes at 40; two ring puffs 50-200 out at timers 10-13; from timer 39 a ring of eight sparks (2) thrown outward each frame |
+| 2026-12-10 | `001866F8` | `func_001866F8` - -> `ForwardShockwave_Update` 2 | Update of spell kind 0x19, the larger sibling of ShockwaveRing_Update (kind 0x17): four ring puffs 250-550 out at timers 0-3, two flat ring flashes and a wave (0x24) along its yaw at timer 40, and from timer 36 six flares (0x22) a frame thrown backward along its yaw within PI/8 either side |
 
 ## Functions
 
@@ -2058,6 +2059,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001866B8` | effect_w35_c_beam_noop_a | 0 | inherited from the handover, not reviewed |
 | `001866C0` | effect_w35_c_beam_noop_b | 0 | inherited from the handover, not reviewed |
 | `001866C8` | effect_w45_a_drop_spell_c | 0 | inherited from the handover, not reviewed |
+| `001866F8` | ForwardShockwave_Update | 2 | Update of spell kind 0x19, the larger sibling of ShockwaveRing_Update (kind 0x17): four ring puffs 250-550 out at timers 0-3, two flat ring flashes and a wave (0x24) along its yaw at timer 40, and from timer 36 six flares (0x22) a frame thrown backward along its yaw within PI/8 either side |
 | `00186D70` | ArcBurstSpell_Init | 2 | Init of spell kind 0x1A (D_0034BB30), whose strike state is ArcBurstSpell_Strike; same body as WaveSpell_Init |
 | `00186DD8` | effect_w33_e_update | 0 | inherited from the handover, not reviewed |
 | `00186E10` | effect_w33_e_state_0 | 0 | inherited from the handover, not reviewed |

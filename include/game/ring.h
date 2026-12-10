@@ -177,6 +177,7 @@ void ArcBolt_Update(Spell *spell);
 void BurstOrbSpell_Update(Spell *spell);
 void BurstOrbSpell_Burst(Spell *spell, f32 *pos);
 void ShockwaveRing_Update(Spell *spell);
+void ForwardShockwave_Update(Spell *spell);
 void LobSpell_AimArc(Spell *spell);
 void SpinSpell_Init(Spell *spell);
 void SpinSpell_Charge(Spell *spell);
