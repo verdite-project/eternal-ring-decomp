@@ -540,7 +540,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   order. `TrapSpell_AwaitTrigger` (`trap_spell.c`, 4 off), `func_001A81B0`
   (`target_snare_spell_strike_fx.c`, 3) and `StormSpell_Strike` (`storm_spell.c`, 9) matched
   on that change alone; `func_001A53E8` went from 88 to 9 off. When a control-byte store is part
-  of a store-order difference, try both forms before searching orders.
+  of a store-order difference, try both forms before searching orders. Package 31 closed three
+  more this way after exhaustive order searches had failed: `func_001B6738`
+  (`bright_bolt_spell.c`, 3 off), `func_001B5010` (`halo_bolt_spell_burst.c`, 12) and
+  `func_001B4570` (`pillar_spell_drop.c`, 13).
 - **A random value used only inside a loop is declared in the loop body.**
   `GroundRushSpell_Burst` (`ground_rush_spell.c`) matched with `s32 n = rand() % 32 + 0x30;` at
   the top of its puff loop; the same statement with `n` declared at function level left the
@@ -549,6 +552,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `func_001A4270` (`vortex_spell_burst_fx.c`) and `func_001A81B0` run 24 and 12 passes with
   `for (i = 0; i < 24; i++)`; gcc turns that into a down-counter and allocates it after the
   hoisted constants, as retail does. A hand-written down-counter keeps it ahead of them.
+  Retail also has one-pass loops: `func_001B3E80` (`spark_burst_spell.c`) needs
+  `for (i = 0; i < 1; i++)` around a spawn to get its counter and `bgez`.
 - **A chained assignment stores its first target, then the rest from the last.**
   `a[0] = a[1] = a[2] = x;` stores `[0]`, `[2]`, `[1]`; `a[2] = a[1] = a[0] = x;` stores `[2]`,
   `[0]`, `[1]` (`TrapSpell_Spring`, `func_0019E038` in `spell_bank.c`). Pick the order of the
