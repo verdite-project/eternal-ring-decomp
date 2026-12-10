@@ -27,7 +27,7 @@ s32 player_w40_c_check_target_hit(Spell *spell) {
         return 1;
     }
 
-    if (func_0017D408(target, &dist) != 0) {
+    if (Spell_CheckInView(target, &dist) != 0) {
         SPELL_AS(spell, SpellTargetSpell)->target_spell = NULL;
 
         return 1;

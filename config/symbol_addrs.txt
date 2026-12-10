@@ -2129,6 +2129,7 @@ effect_w33_c_is_actor_hit = 0x0017D398; // type:func
 effect_w33_c_mark_actor_hit = 0x0017D3B8; // type:func
 effect_w33_c_is_player_hit = 0x0017D3E8; // type:func
 effect_w33_c_mark_player_hit = 0x0017D3F8; // type:func
+Spell_CheckInView = 0x0017D408; // type:func
 effect_w33_c_follow_target_center = 0x0017D598; // type:func
 effect_w29_b_copy_target_pos = 0x0017D608; // type:func
 effect_w29_b_copy_target_xz = 0x0017D640; // type:func

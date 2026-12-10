@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 118 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 320 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 321 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -596,6 +596,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017CD20` | `func_0017CD20` - -> `Spell_FindNearestOfTeam` 2 | returns the active spell nearest to pos (and its distance) among those whose team bits (flags 0x300) equal team, skipping self and the special spells; the seek spell takes it as its target |
 | 2026-12-10 | `0017C3D8` | `func_0017C3D8` - -> `Spell_SteerToTarget` 2 | the homing step of menu_spell_move_3d: while timer < max_timer turns the spell toward its target actor (mid-height) or, for team 2, the camera, at most PI / meta->turn_rate a frame; returns 1 when a team-1 spell has lost its target |
 | 2026-12-10 | `0017C500` | `func_0017C500` - -> `Spell_FindAimedActor` 2 | of the active actors (D_0034C320) within PI/8 pitch and PI/4 yaw of the camera view returns the nearest (distance less its radius, also written to out_dist); the casters take it as the target of a new spell |
+| 2026-12-10 | `0017D408` | `func_0017D408` - -> `Spell_CheckInView` 2 | returns -1 when the camera-to-spell pitch is off by more than PI/8 or the yaw by more than PI/4, 0 otherwise; writes the camera distance; callers pick the nearest spell in view |
 
 ## Functions
 
@@ -2053,6 +2054,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017D3B8` | effect_w33_c_mark_actor_hit | 0 | inherited from the handover, not reviewed |
 | `0017D3E8` | effect_w33_c_is_player_hit | 0 | inherited from the handover, not reviewed |
 | `0017D3F8` | effect_w33_c_mark_player_hit | 0 | inherited from the handover, not reviewed |
+| `0017D408` | Spell_CheckInView | 2 | returns -1 when the camera-to-spell pitch is off by more than PI/8 or the yaw by more than PI/4, 0 otherwise; writes the camera distance; callers pick the nearest spell in view |
 | `0017D598` | effect_w33_c_follow_target_center | 0 | inherited from the handover, not reviewed |
 | `0017D608` | effect_w29_b_copy_target_pos | 0 | inherited from the handover, not reviewed |
 | `0017D640` | effect_w29_b_copy_target_xz | 0 | inherited from the handover, not reviewed |

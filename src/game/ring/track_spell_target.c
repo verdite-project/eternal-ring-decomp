@@ -20,7 +20,7 @@ Spell *TrackSpell_FindNearestSpell(Spell *self, s32 team) {
     for (spell = menu_spell_slots; i < 0x200; i++, spell++) {
         if (spell->active != 0 && team == (spell->flags & 0x300) >> 8 && self != spell &&
                 spell->meta != NULL && spell->meta->enabled != 0 &&
-                func_0017D408(spell, &dist) == 0 && dist < best_dist) {
+                Spell_CheckInView(spell, &dist) == 0 && dist < best_dist) {
             best_dist = dist;
             found = i;
         }

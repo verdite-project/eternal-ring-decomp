@@ -137,7 +137,7 @@ s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power
 s32 menu_spell_apply_player_damage(Spell *spell, s32 kind, f32 power_scale);
 void menu_spell_clear_extra(Spell *spell);
 Spell *menu_spell_find_matching_slot(Spell *spell);
-s32 func_0017D408(Spell *spell, f32 *out_dist);
+s32 Spell_CheckInView(Spell *spell, f32 *out_dist);
 s32 func_0017C738(Spell *spell, s32 param, f32 scale);
 void menu_spell_bind_owner(Spell *spell);
 Spell *Spell_FindNearestOfTeam(Spell *self, f32 *pos, s32 team, f32 *out_dist);
