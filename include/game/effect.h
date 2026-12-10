@@ -206,5 +206,8 @@ void Particle_InitArcBolt(Particle *particle);
 void Particle_FlyDropMove(Particle *particle);
 void Particle_FlyDropFall(Particle *particle);
 void effect_fx_arc_update(Particle *particle);
+void enemy_w39_a_step_scatter(Particle *particle);
+void Particle_ScatterBurst(Particle *particle);
+void Particle_ScatterFall(Particle *particle);
 s32 Particle_SteerArcBolt(Particle *particle, f32 *target_pos, f32 *rot);
 #endif
