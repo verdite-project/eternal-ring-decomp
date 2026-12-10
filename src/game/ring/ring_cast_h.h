@@ -8,8 +8,8 @@
 #include "game/math.h"
 #include "particle.h"
 #include "actor.h"
+#include "game/player.h"
 
-extern f32 player_eye_height_offset[];
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355E20;
 extern const Vec4 D_00355E30;

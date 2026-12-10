@@ -7,6 +7,7 @@
 #include "core/game.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/player.h"
 
 typedef struct {
     u16 active; /* 0x00 */
@@ -20,7 +21,6 @@ typedef struct {
     u8 pad_70[0x30]; /* 0x70 */
 } __attribute__((aligned(8))) RingCastBSpell;
 
-extern f32 player_eye_height_offset[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 

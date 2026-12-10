@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/math.h"
 
 typedef struct {
     u8 pad_00[0x1A4];
@@ -36,7 +37,6 @@ extern f32 D_0035BF84;
 extern f32 D_0035BFBC;
 extern f32 D_0035BFCC;
 extern f32 D_0035BFD0;
-extern sceVu0FMATRIX identity_matrix;
 extern f32 D_00330208[4];
 extern f32 D_00330218[4];
 extern f32 D_00330228[4];

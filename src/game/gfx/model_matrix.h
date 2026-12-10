@@ -6,6 +6,7 @@
 #include "sdk/libvu0.h"
 #include "game/gfx.h"
 #include "actor.h"
+#include "game/math.h"
 
 #define MODEL_PI 3.1415927f
 #define MODEL_TWO_PI 6.2831855f
@@ -69,7 +70,6 @@ typedef struct {
     u32 pad10[4]; /* 0x10 */
 } ModelHmdHeader; /* 0x20 */
 
-extern sceVu0FMATRIX identity_matrix;
 extern sceVu0FMATRIX D_001F57C0;
 extern sceVu0FMATRIX D_001FF100;
 extern sceVu0FMATRIX D_001FF140;

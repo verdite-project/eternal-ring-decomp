@@ -5,6 +5,6 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/player.h"
 
-extern f32 player_eye_height_offset[];
 #endif

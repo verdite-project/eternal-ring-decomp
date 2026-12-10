@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 144 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 145 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -265,6 +265,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001381D0` | `func_001381D0` - -> `Sentinel_MeleeStrike` 2 | plays sfx 1 and anim 16, in close range plays sfx 0 and applies a hit while bone 3 is in frames 30-43, then back to model_behav_sentinel_idle |
 | 2026-12-10 | `00134BB0` | `func_00134BB0` - -> `ActorCombat_SwingAttack` 2 | turns to the target for 20 frames, blends anim 11 on both channels, sfx 2 at frame 60, one hit in frames 50-70, then face target or re-pick by band; may break off to entity_w48_i_player_alert_blend |
 | 2026-12-10 | `00133458` | `func_00133458` - -> `ActorCombat_LeapAttack` 2 | gives up if the target is 150 below, winds up with anim 9, entity_act_f_launch_jump + sfx 3, hits while airborne (frames 30-999) under gravity, lands with anim 13 and re-picks |
+| 2026-12-10 | `001325E8` | `func_001325E8` - -> `ActorDebug_PlaceAtCamera` 2 | keeps the actor at a debug-pad adjustable offset (default 500 ahead) from the camera, rotated by the camera yaw, at eye height; returns to ActorDebug_RunMenu on confirm |
 
 ## Functions
 
@@ -629,6 +630,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00132340` | entity_act_e_debug_motion_stub | 0 | inherited from the handover, not reviewed |
 | `00132348` | entity_act_e_debug_sound_test | 0 | inherited from the handover, not reviewed |
 | `00132480` | entity_act_e_debug_transform_tuner | 0 | inherited from the handover, not reviewed |
+| `001325E8` | ActorDebug_PlaceAtCamera | 2 | keeps the actor at a debug-pad adjustable offset (default 500 ahead) from the camera, rotated by the camera yaw, at eye height; returns to ActorDebug_RunMenu on confirm |
 | `00132890` | entity_act_e_debug_enter_cam | 0 | inherited from the handover, not reviewed |
 | `001328D8` | entity_act_e_debug_enter_menu | 0 | inherited from the handover, not reviewed |
 | `00132938` | Actor_ResyncPeers | 2 | switches every other active actor slot with the same entity_id whose step handler is not entity_act_e_init_health to the entity_act_e_sync_entity_id step, then returns 1; the debug enter callbacks call it before changing mode |

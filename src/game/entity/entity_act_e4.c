@@ -9,7 +9,7 @@ s32 entity_act_e_debug_enter_cam(ActorCtrl *ctrl) {
         return 0;
     }
 
-    entity_w31_d_queue_step_handler(ctrl, func_001325E8);
+    entity_w31_d_queue_step_handler(ctrl, ActorDebug_PlaceAtCamera);
 
     return 1;
 }

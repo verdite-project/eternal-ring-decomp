@@ -7,10 +7,9 @@
 #include "core/game.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/player.h"
 
 extern f32 sin_cos_table[];
-extern sceVu0FMATRIX identity_matrix;
-extern f32 player_eye_height_offset[];
 
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 #endif

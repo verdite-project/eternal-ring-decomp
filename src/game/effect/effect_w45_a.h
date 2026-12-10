@@ -4,7 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/player.h"
 
 extern f32 sin_cos_table[];
-extern f32 player_eye_height_offset[];
 #endif

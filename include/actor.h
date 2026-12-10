@@ -424,6 +424,13 @@ typedef struct ActorWorkDebugMenu {
     u8 pad_28[0x30];
 } ActorWorkDebugMenu;
 
+typedef struct ActorWorkDebugPlace {
+    u8 pad_00[0x30];
+    f32 offset[3];
+    f32 yaw_offset;
+    u8 pad_40[0x18];
+} ActorWorkDebugPlace;
+
 typedef struct ActorAuxSfx {
     u8 pad_00[0x150];
     u8 sfx_params[11][2];

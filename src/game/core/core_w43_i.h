@@ -6,8 +6,8 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game_work.h"
+#include "game/math.h"
 
-extern sceVu0FMATRIX identity_matrix;
 extern ModelInstance player_actor_data;
 extern GameWork game_work_state;
 

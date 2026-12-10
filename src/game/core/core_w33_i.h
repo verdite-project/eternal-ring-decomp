@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/player.h"
 
 #define CORE_W33_I_SPR_BASE 0x70000000
 #define CORE_W33_I_COLLISION ((CoreW33ICollisionResult *)CORE_W33_I_SPR_BASE)
@@ -25,8 +26,6 @@ typedef struct {
 typedef struct {
     CoreW33IActor *actor; /* 0x00 */
 } CoreW33IActorSlot;
-
-extern f32 player_eye_height_offset[];
 
 s32 core_w33_i_check_spell_actor_hit(CoreW33IActorSlot *slot, Spell *spell, s32 mode);
 #endif

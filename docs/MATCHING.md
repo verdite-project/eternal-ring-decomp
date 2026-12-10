@@ -275,6 +275,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   arguments swapped. Likewise `entity_turn_toward_pos` returns the `f32` of
   `entity_act_h_ease_angle_toward` (its callers read `$f0`), and `entity_set_step_state` takes an
   `s32` wait limit (no caller changes).
+- **The callee cannot show the order of its mixed int and float parameters; the callers' argument
+  scheduling can.** Ints go to `$4`-`$11` and floats to `$f12`-`$f19` each in their own order,
+  so `debug_adjust_f32` compiles the same with the `s32 wrap` before or after the `f32 step`.
+  `ActorDebug_PlaceAtCamera` (`actor_debug_place.c`) loads `$f12` before `$8` only with the
+  step first (otherwise 4 of 169 differ, a swapped delay slot in two calls); the other caller
+  matches either way.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 

@@ -6,6 +6,8 @@
 
 /* Set while the player is in combat (a byte inside player_render_work). */
 extern u8 player_combat_flag[];
+/* Height of the player's eye above its position (inside player_render_work). */
+extern f32 player_eye_height_offset[];
 
 void player_spell_rotate_dir_a(f32 *vec, f32 angle);
 void player_spell_rotate_dir_b(f32 *vec, f32 angle);

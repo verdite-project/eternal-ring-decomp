@@ -70,11 +70,11 @@ void collision_act_c_debug_move_head(f32 *out_pos, ActorCtrl *ctrl, ModelInstanc
     min_val = D_0035BB84[0];
     max_val = D_0035BB88[0];
     debug_adjust_f32(
-            pad_debug_buttons_held, 0x20, 0x80, &local_delta[0], 0, D_0035BB38, min_val, max_val);
+            pad_debug_buttons_held, 0x20, 0x80, &local_delta[0], D_0035BB38, 0, min_val, max_val);
     debug_adjust_f32(
-            pad_debug_buttons_held, 0x200, 0x800, &local_delta[1], 0, D_0035BB38, min_val, max_val);
+            pad_debug_buttons_held, 0x200, 0x800, &local_delta[1], D_0035BB38, 0, min_val, max_val);
     debug_adjust_f32(
-            pad_debug_buttons_held, 0x10, 0x40, &local_delta[2], 0, D_0035BB38, min_val, max_val);
+            pad_debug_buttons_held, 0x10, 0x40, &local_delta[2], D_0035BB38, 0, min_val, max_val);
     entity_actor_calc_local_delta(out_pos, actor, local_delta);
     Vector_Add(out_pos, out_pos, actor->bones[23].mat[3]);
 }

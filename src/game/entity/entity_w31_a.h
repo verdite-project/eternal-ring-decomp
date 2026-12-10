@@ -5,8 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
-
-extern sceVu0FMATRIX identity_matrix;
+#include "game/math.h"
 
 extern void *effect_w29_b_spawn_spell(s16 effect_id, f32 *pos, f32 *rot, s32 param_a, u32 param_b);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *in_mat);

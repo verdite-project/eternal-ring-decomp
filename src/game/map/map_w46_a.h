@@ -5,8 +5,8 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/math.h"
 
-extern sceVu0FMATRIX identity_matrix;
 extern f32 D_0035BD30;
 extern f32 D_0035BD34;
 extern f32 D_0035BD3C;

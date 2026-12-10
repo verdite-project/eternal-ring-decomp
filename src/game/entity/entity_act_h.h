@@ -4,8 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-extern sceVu0FMATRIX identity_matrix;
+#include "game/math.h"
 
 void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat);
 void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat, f32 angle);

@@ -6,7 +6,7 @@ void debug_tune_f32_default(TunerF32Field *entries, s32 count) {
     func_0012F418(entries, count, D_0035B9A0, 0);
 }
 
-s32 debug_adjust_f32(u16 buttons, u16 inc_mask, u16 dec_mask, f32 *target, s32 wrap, f32 step,
+s32 debug_adjust_f32(u16 buttons, u16 inc_mask, u16 dec_mask, f32 *target, f32 step, s32 wrap,
         f32 min_val, f32 max_val) {
     f32 initial;
     f32 current;

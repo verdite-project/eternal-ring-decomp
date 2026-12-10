@@ -63,7 +63,7 @@ f32 entity_actor_yaw_turn_sign(ModelInstance *actor, f32 *target_pos);
 void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos);
 void entity_dir_xz_from_player(f32 *out_dir, f32 *from_pos);
 void entity_get_target_vec(f32 *out);
-s32 debug_adjust_f32(u16 buttons, u16 inc_mask, u16 dec_mask, f32 *target, s32 wrap, f32 step,
+s32 debug_adjust_f32(u16 buttons, u16 inc_mask, u16 dec_mask, f32 *target, f32 step, s32 wrap,
         f32 min_val, f32 max_val);
 s32 debug_adjust_s32(u16 buttons, u16 inc_mask, u16 dec_mask, s32 *target, s32 step, s32 min_val,
         s32 max_val, s32 wrap);
@@ -136,7 +136,7 @@ void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl);
 void entity_act_e_deactivate(ActorCtrl *ctrl);
 void func_00131930(ActorCtrl *ctrl, ModelInstance *actor, u16 entity_id);
 void ActorDebug_RunMenu(ActorCtrl *ctrl);
-void func_001325E8(ActorCtrl *ctrl, ModelInstance *actor);
+void ActorDebug_PlaceAtCamera(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Actor_ResyncPeers(ActorCtrl *ctrl);
 void func_00132A08(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_e_init_health(ActorCtrl *ctrl);

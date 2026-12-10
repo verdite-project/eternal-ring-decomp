@@ -3,9 +3,11 @@
 
 #include "common.h"
 #include "actor.h"
+#include "sdk/libvu0.h"
 
 /* Sine of 4096 steps of a full turn; the cosine of step i is entry i + 0x400. */
 extern f32 sin_cos_table[];
+extern sceVu0FMATRIX identity_matrix;
 
 f32 Vec_Distance3D(f32 *pos_a, f32 *pos_b);
 f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);

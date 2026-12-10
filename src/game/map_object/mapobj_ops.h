@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/math.h"
 
 typedef void (*MapObjActionFn)(ActorCtrl *ctrl, ModelInstance *actor);
 typedef void (*MapObjUpdateFn)(ActorCtrl *ctrl, ModelInstance *actor);
@@ -21,7 +22,6 @@ extern u8 D_0032FFA0[];
 extern f32 D_0035BE24;
 extern f32 D_0035BE28;
 extern f32 D_0035BE3C;
-extern sceVu0FMATRIX identity_matrix;
 extern f32 D_0032FFB0[4];
 extern f32 D_0032FFC0[4];
 extern f32 D_0032FFD0[4];

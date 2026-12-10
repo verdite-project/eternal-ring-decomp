@@ -7,6 +7,7 @@
 #include "game/math.h"
 #include "particle.h"
 #include "actor.h"
+#include "game/player.h"
 
 typedef struct {
     u16 active; /* 0x00 */
@@ -26,7 +27,6 @@ typedef struct {
 } RingCastETarget;
 
 extern f32 sin_cos_table[];
-extern f32 player_eye_height_offset[];
 extern Vec4 D_0034BFB0[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
