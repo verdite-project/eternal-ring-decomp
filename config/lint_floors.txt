@@ -9,7 +9,7 @@ legacy_include            837   # #include of a per-file header under src/game (
 label_types                73   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
 label_funcs               966   # game function names in symbol_addrs.txt with a work-batch or file label
 label_files               676   # game .c file names with a work-batch label, fragment letter or fragment number
-d_refs                   1267   # references to D_XXXXXXXX placeholders
+d_refs                   1265   # references to D_XXXXXXXX placeholders
 raw_offset                 54   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
 ptr_casts                 221   # pointer casts (rough)
 fn_casts                    9   # casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)

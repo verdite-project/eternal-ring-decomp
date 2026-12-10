@@ -113,6 +113,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   its declaration or `sptr` do not help. The other locals of the unit took `s32` without a
   change. So a mechanical `int` -> `s32` retype must be checked per unit like any other edit; a
   local that needs the keyword keeps it with a one-line reason.
+  The script VM's word fill `Script_FillWords` (`script_vm.c`) is the same loop and matches
+  with `signed remaining` (lint counts `int`, not `signed`); as `s32` 5 of 11 differ, as `u32`
+  the -1 of the test becomes `lui`/`ori`.
 - **A call in tail position of a `void` function becomes a jump after the epilogue; a
   returned call keeps `jal` and the epilogue after it.** `Stalker_MeleeAttack` (`stalker.c`)
   ends in retail with `jal entity_w31_d_pick_step_handler` and then the epilogue: written as

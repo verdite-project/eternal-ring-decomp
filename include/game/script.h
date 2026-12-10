@@ -141,11 +141,15 @@ extern ScriptOpFn D_0034CCA0[];
 extern ScriptOpFn D_0034CE30[];
 extern ScriptVm *script_vm_current;
 extern s32 D_0035C54C;
+extern u32 *D_0035C550;
 extern u8 D_01B1EEB0[];
 extern ScriptVm script_vm_contexts[24];
 extern ScriptExternalState D_0034B6E0;
 extern f32 D_0035BAC0;
 
+void Script_InitVms(u32 *code);
+void func_001BE770(void);
+void func_001BE250(ScriptCmd *cmd);
 s32 script_vm_is_active(s32 slot_idx);
 u32 *script_vm_skip_op(u32 *code);
 s32 func_001BCF68(ScriptVm *script);

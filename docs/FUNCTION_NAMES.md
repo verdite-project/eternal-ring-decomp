@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 118 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 120 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 323 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
@@ -600,6 +600,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00180228` | `func_00180228` - -> `SparkBurstSpell_Update` 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
 | 2026-12-10 | `00181AF0` | `func_00181AF0` - -> `GreenOrbSpell_Launch` 2 | state 0 of the green orb (D_0034C110[0], before GreenOrbSpell_Fly and _Linger): spawns a ring of 16 sprites at the spell and moves it to state 1 with timer 0x79 |
 | 2026-12-10 | `00180228` | `SparkBurstSpell_Update` 2 -> `FanBoltStrike_Update` 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
+| 2026-12-10 | `001BCD68` | `func_001BCD68` - -> `Script_FillWords` 3 | stores the value into count consecutive words; the script VM clears a command slot and its work area with it |
+| 2026-12-10 | `001BCDA0` | `func_001BCDA0` - -> `Script_InitVms` 3 | points every script VM at the given code, clears its script id and first command, resets the run counter and rebinds the variable tables |
 
 ## Functions
 
@@ -2638,6 +2640,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BCBF0` | craft_roll_variant | 0 | inherited from the handover, not reviewed |
 | `001BCCF8` | player_add_hp | 0 | inherited from the handover, not reviewed |
 | `001BCD30` | player_add_mp | 0 | inherited from the handover, not reviewed |
+| `001BCD68` | Script_FillWords | 3 | stores the value into count consecutive words; the script VM clears a command slot and its work area with it |
+| `001BCDA0` | Script_InitVms | 3 | points every script VM at the given code, clears its script id and first command, resets the run counter and rebinds the variable tables |
 | `001BCF48` | script_vm_is_active | 0 | inherited from the handover, not reviewed |
 | `001BCFB0` | script_vm_skip_op | 0 | inherited from the handover, not reviewed |
 | `001BD258` | save_w41_a_update_slots | 0 | inherited from the handover, not reviewed |

@@ -6,7 +6,29 @@
 #include "game/script.h"
 #include "game/effect.h"
 
-INCLUDE_ASM(func_001BCDA0);
+static void Script_FillWords(void *dst, s32 count, s32 value) {
+    s32 *word = dst;
+    signed remaining = count; /* s32 (the typedef) compiles this loop differently */
+
+    while (remaining-- != 0) {
+        *word++ = value;
+    }
+}
+
+void Script_InitVms(u32 *code) {
+    s32 i;
+
+    D_0035C550 = code;
+    D_0035C54C = 0;
+    for (i = 0; i < 24; i++) {
+        script_vm_contexts[i].code = D_0035C550;
+        Script_FillWords(script_vm_contexts[i].cmds, sizeof(ScriptCmd) / sizeof(s32), 0);
+        script_vm_contexts[i].script_id = 0;
+    }
+
+    func_001BE770();
+}
+
 INCLUDE_ASM(func_001BCE20);
 
 s32 script_vm_is_active(s32 slot_idx) {
