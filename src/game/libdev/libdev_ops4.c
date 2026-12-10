@@ -1,14 +1,15 @@
 #include "common.h"
 #include "libdev/libdev_ops.h"
+#include "game_work.h"
 
 void player_award_enemy_exp(FieldActorRecord *actor) {
-    PlayerBattleStats *stats;
+    GameWork *stats;
     s32 reward;
     s32 diff_bonus;
     s32 gained_exp;
 
     player_add_mp(actor->hit_points);
-    stats = (PlayerBattleStats *)&game_work_state;
+    stats = &game_work_state;
     reward = actor->exp_reward;
     diff_bonus = (reward - stats->level) * 4;
     if (diff_bonus < 0) {

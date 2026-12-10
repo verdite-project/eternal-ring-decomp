@@ -11,13 +11,6 @@ typedef struct {
     s16 sfx_ids[32];
 } EffectBehavActorData;
 
-typedef struct {
-    u8 pad_00[0x4C];
-    f32 scale;
-    u8 pad_50[0x14];
-    f32 param_64;
-} EffectBehavLinked;
-
 typedef struct EffectBehavCtrl EffectBehavCtrl;
 
 typedef struct {
@@ -41,7 +34,7 @@ struct EffectBehavCtrl {
     u8 pad_14[0x18];
     union {
         s32 spawn_slot;
-        EffectBehavLinked *linked;
+        BoneFxHandle *linked;
     } sub;
     f32 orbit_angle;
     u8 pad_34[0x14];

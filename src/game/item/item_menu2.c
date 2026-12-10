@@ -53,7 +53,7 @@ s32 menu_spell_apply_player_damage(MenuSpellSlot *spell, s32 kind, f32 power_sca
     effect_w29_b_init_player_target(spell->kind, D_00202A50);
     func_001BB750();
     damage = (s32)((f32)craft_preview_result.damage * power_scale);
-    game_work_state.cur_hp += damage;
+    game_work_state.unk_20E += damage;
 
     return (u32)damage > 0;
 }

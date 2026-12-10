@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "math/vu0.h"
+#include "game_work.h"
 
 typedef union {
     s32 as_s32;
@@ -44,18 +45,6 @@ typedef struct {
 } SaveMenuRenderWork;
 
 typedef struct {
-    u8 pad_00[0x21A]; /* 0x000 */
-    u8 cam_anchor_flag_a; /* 0x21A */
-    u8 cam_anchor_flag_b; /* 0x21B */
-    u8 pad_21C[0x50]; /* 0x21C */
-    s8 dialog_active; /* 0x26C */
-    u8 pad_26D[0x17]; /* 0x26D */
-    s8 dialog_trigger; /* 0x284 */
-    u8 pad_285[0x09]; /* 0x285 */
-    u16 dialog_id; /* 0x28E */
-} SaveMenuGameWork;
-
-typedef struct {
     f32 vec0[4]; /* 0x00 */
     f32 vec1[4]; /* 0x10 */
     s32 active_flag; /* 0x20 */
@@ -72,7 +61,7 @@ typedef struct {
 extern f32 D_001FF310[];
 extern SaveMenuRenderWork player_render_work;
 extern u8 player_combat_flag[];
-extern SaveMenuGameWork game_work_state;
+extern GameWork game_work_state;
 extern SaveMenuCameraAnchor save_camera_anchor;
 extern SaveMenuCameraAnchor save_camera_anchor_backup;
 extern SaveMenuActorSlot active_actor_slots[0x40];

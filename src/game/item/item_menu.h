@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game_work.h"
 
 typedef union {
     u32 raw;
@@ -12,12 +13,6 @@ typedef union {
         u16 high;
     } parts;
 } MenuSplitWord;
-
-typedef struct {
-    u8 pad_00[0x20E];
-    u16 cur_hp;
-    u8 pad_210[0x40];
-} MenuGameWork;
 
 typedef struct {
     ModelInstance *actor;
@@ -69,7 +64,7 @@ typedef struct {
     f32 alpha;
 } MenuColorEntry;
 
-extern MenuGameWork game_work_state;
+extern GameWork game_work_state;
 extern MenuSpellSlot menu_spell_slots[0x200];
 
 s32 menu_spell_move_3d(MenuSpellSlot *spell);

@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game_work.h"
 
 typedef struct {
     ModelInstance *actor; /* 0x000 */
@@ -45,18 +46,12 @@ typedef struct {
     u8 pad_172[0x8E]; /* 0x172 */
 } CoreW43IRenderWork;
 
-typedef struct {
-    u8 pad_00[0x06]; /* 0x000 */
-    u16 player_hp; /* 0x006 */
-    u8 pad_08[0x284]; /* 0x008 */
-} CoreW43IGameWork;
-
 extern sceVu0FMATRIX identity_matrix;
 extern Camera game_camera;
 extern CoreW43IRenderWork player_render_work;
 extern CoreW43IActorSlot player_actor_slot;
 extern ModelInstance player_actor_data;
-extern CoreW43IGameWork game_work_state;
+extern GameWork game_work_state;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern void game_loop_c_set_render_masks(void);

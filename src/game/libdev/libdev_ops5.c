@@ -1,5 +1,6 @@
 #include "common.h"
 #include "libdev/libdev_ops.h"
+#include "game_work.h"
 
 s32 craft_roll_variant(s32 mode, s32 tier) {
     u32 idx;
@@ -28,7 +29,7 @@ s32 craft_roll_variant(s32 mode, s32 tier) {
 }
 
 void player_add_hp(s32 amount) {
-    PlayerBattleStats *stats = (PlayerBattleStats *)&game_work_state;
+    GameWork *stats = &game_work_state;
 
     stats->cur_hp += amount;
     if (stats->cur_hp > stats->max_hp) {
@@ -37,7 +38,7 @@ void player_add_hp(s32 amount) {
 }
 
 void player_add_mp(s32 amount) {
-    PlayerBattleStats *stats = (PlayerBattleStats *)&game_work_state;
+    GameWork *stats = &game_work_state;
 
     stats->cur_mp += amount;
     if (stats->cur_mp > stats->max_mp) {

@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "input/pad.h"
+#include "game_work.h"
 
 typedef union {
     u32 raw;
@@ -25,25 +26,6 @@ typedef struct {
     s16 overlay_timer; /* 0x1BC */
     u16 pad1BE; /* 0x1BE */
 } RenderWorkState;
-
-typedef struct {
-    u8 pad00[0x71]; /* 0x000 */
-    s8 rumble_enabled; /* 0x071 */
-    u8 pad72; /* 0x072 */
-    s8 pressure_mode; /* 0x073 */
-    u8 pad74[2]; /* 0x074 */
-    u8 prev_pressure_mode; /* 0x076 */
-    u8 pad77[0x191]; /* 0x077 */
-    u8 boot_flags[4]; /* 0x208 */
-    u8 pad20C[7]; /* 0x20C */
-    s8 clock_pause_a; /* 0x213 */
-    s8 clock_pause_b; /* 0x214 */
-    u8 pad215[0x57]; /* 0x215 */
-    s8 pad_mode_locked; /* 0x26C */
-    u8 pad26D[0x1B]; /* 0x26D */
-    u32 mode_flags; /* 0x288 */
-    u8 pad28C[0x274]; /* 0x28C */
-} GameWorkState;
 
 typedef struct {
     u32 pad00; /* 0x000 */
@@ -74,7 +56,7 @@ typedef struct {
 extern PadReport pad_report;
 extern u32 game_clock_state[];
 extern RenderWorkState player_render_work;
-extern GameWorkState game_work_state;
+extern GameWork game_work_state;
 extern EntityModelSlot entity_model_slots[0x100];
 extern ActiveActorSlot active_actor_slots[0x40];
 extern u32 game_frame_counter;

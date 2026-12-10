@@ -6,13 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad00[0x10];
-    s32 remove_flag;
-    u8 pad14[0x3C];
-    f32 pos[4];
-} BoneFxHandle;
-
-typedef struct {
     ModelInstance *actor;
     u8 pad04[0x20];
     BoneFxHandle *primary_fx[3];

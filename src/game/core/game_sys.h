@@ -6,17 +6,13 @@
 #include "sdk/libvu0.h"
 #include "sdk/libgraph.h"
 #include "actor.h"
+#include "game_work.h"
 
 #define STAGE_SPR_BASE 0x70000000
 
-typedef struct {
-    u8 pad00[0x294]; /* 0x000 */
-    u8 overlay_queue[4]; /* 0x294 */
-} StageGameWork;
-
 extern f32 sin_cos_table[];
 extern sceVu0FMATRIX world_view_matrix;
-extern StageGameWork game_work_state;
+extern GameWork game_work_state;
 extern u8 menu_spell_slots[];
 extern s8 D_003541F0[];
 extern f32 D_00358CC4;

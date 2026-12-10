@@ -24,7 +24,7 @@ void core_w43_i_init_player_render(void) {
     player_actor_data.radius = player_render_work.radius;
     player_actor_data.height = player_render_work.height;
     player_actor_slot.actor = &player_actor_data;
-    player_actor_slot.health = game_work_state.player_hp;
+    player_actor_slot.health = game_work_state.max_hp;
     game_loop_c_set_render_masks();
 }
 

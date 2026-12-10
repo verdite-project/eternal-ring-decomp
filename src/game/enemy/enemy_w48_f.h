@@ -5,11 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x4C]; /* 0x00 */
-    f32 progress; /* 0x4C */
-} EnemyW48FOrbLink;
-
 typedef struct EnemyW48FCtrl EnemyW48FCtrl;
 typedef void (*EnemyW48FStepFn)(EnemyW48FCtrl *ctrl, ModelInstance *actor);
 
@@ -24,7 +19,7 @@ struct EnemyW48FCtrl {
     u8 pad_14[0x10]; /* 0x014 */
     s32 action_timer; /* 0x024 */
     s32 phase_timer; /* 0x028 */
-    EnemyW48FOrbLink *orb_link; /* 0x02C */
+    BoneFxHandle *orb_link; /* 0x02C */
     u8 pad_30[0x3C]; /* 0x030 */
     s16 step_timer; /* 0x06C */
     s16 step_state; /* 0x06E */

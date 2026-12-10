@@ -3,6 +3,7 @@
 #define ER_SAVE_SAVE_W32_I_H
 
 #include "common.h"
+#include "game_work.h"
 
 typedef union {
     s32 as_s32;
@@ -22,12 +23,6 @@ typedef struct {
 } SaveW32ICmd;
 
 typedef struct {
-    u8 pad_00[0x21A]; /* 0x000 */
-    u8 cam_anchor_flag_a; /* 0x21A */
-    u8 cam_anchor_flag_b; /* 0x21B */
-} SaveW32IGameWork;
-
-typedef struct {
     f32 vec0[4]; /* 0x00 */
     f32 vec1[4]; /* 0x10 */
     s32 active_flag; /* 0x20 */
@@ -36,7 +31,7 @@ typedef struct {
 } SaveW32ICameraAnchor;
 
 extern u32 game_clock_state[];
-extern SaveW32IGameWork game_work_state;
+extern GameWork game_work_state;
 extern u8 D_001FFAA3[];
 extern SaveW32ICameraAnchor save_camera_anchor;
 

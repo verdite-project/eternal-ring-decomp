@@ -99,4 +99,15 @@ struct ActorInfo {
     u8 pad_6F;
     u16 init_param;
 };
+
+/* An effect attached to a bone of a model. */
+typedef struct {
+    u8 pad_00[0x10];
+    s32 remove_flag;
+    u8 pad_14[0x38];
+    f32 unk_4C;
+    f32 pos[4];
+    u8 pad_60[4];
+    f32 unk_64;
+} BoneFxHandle;
 #endif

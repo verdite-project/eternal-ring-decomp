@@ -26,19 +26,6 @@ typedef struct {
 } FieldActorSlot;
 
 typedef struct {
-    s16 level; /* 0x000 */
-    u16 pad_02; /* 0x002 */
-    s16 cur_hp; /* 0x004 */
-    s16 max_hp; /* 0x006 */
-    s16 cur_mp; /* 0x008 */
-    s16 max_mp; /* 0x00A */
-    s32 exp; /* 0x00C */
-    u8 pad_10[0x08]; /* 0x010 */
-    s32 next_exp; /* 0x018 */
-    u8 pad_1C[0x4E4]; /* 0x01C */
-} PlayerBattleStats;
-
-typedef struct {
     s16 damage; /* 0x00 */
     u16 event_flags; /* 0x02 */
     u8 pad_04[0x2C]; /* 0x04 */

@@ -1,6 +1,7 @@
 /* Bone FX handle release helpers (0x001441B0 - 0x00144217). */
 #include "common.h"
 #include "collision/collision_ai.h"
+#include "actor.h"
 
 void bone_fx_release_all(BoneFxSetCtrl *ctrl) {
     bone_fx_release(&ctrl->primary_fx[0]);

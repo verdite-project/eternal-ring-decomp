@@ -2,12 +2,10 @@
 #include "actor.h"
 
 void script_op_fade_color_lerp(ScriptOpContext *cmd) {
-    game_work_state.pad215[7] = 1;
+    game_work_state.unk_21C = 1;
     cmd->step += 1;
-    game_work_state.pad215[8] =
-            (cmd->slots[0].value.as_s32 * cmd->step) / cmd->slots[2].value.as_s32;
-    game_work_state.pad215[9] =
-            (cmd->slots[1].value.as_s32 * cmd->step) / cmd->slots[2].value.as_s32;
+    game_work_state.unk_21D = (cmd->slots[0].value.as_s32 * cmd->step) / cmd->slots[2].value.as_s32;
+    game_work_state.unk_21E = (cmd->slots[1].value.as_s32 * cmd->step) / cmd->slots[2].value.as_s32;
     if (cmd->step >= cmd->slots[2].value.as_s32) {
         cmd->active = 0;
     }

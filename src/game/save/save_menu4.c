@@ -13,9 +13,9 @@ void script_op_trigger_event_121720(ScriptMenuCmd *cmd) {
 }
 
 void script_op_start_dialog(ScriptMenuCmd *cmd) {
-    if (player_combat_flag[0] == 0 && game_work_state.dialog_active == 0) {
+    if (player_combat_flag[0] == 0 && game_work_state.unk_26C == 0) {
         item_act_f_close_quick_item_bar();
-        game_work_state.dialog_active = 1;
+        game_work_state.unk_26C = 1;
         game_work_state.dialog_trigger = 1;
         game_work_state.dialog_id = cmd->slots[0].value.as_u16;
     }

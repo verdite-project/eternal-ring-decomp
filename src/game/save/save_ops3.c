@@ -24,8 +24,8 @@ s32 SaveData_UnpackBuffer(void) {
     Memory_CopyWords(item_icon_flags, pack_buf->item_flags_b, 0x20);
     Memory_CopyWords(ring_owned_counts, pack_buf->ring_counts, 0x20);
     Memory_CopyWords(magic_level_table, pack_buf->magic_levels, 0x10);
-    game_work_state.pad26D[0x17] = 0;
-    game_work_state.pad_mode_locked = 0;
+    game_work_state.dialog_trigger = 0;
+    game_work_state.unk_26C = 0;
     game_work_state.clock_pause_b = 0;
 
     return 0;
