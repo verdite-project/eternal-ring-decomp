@@ -2,7 +2,9 @@
 #include "common.h"
 #include "include_asm.h"
 #include "game/core.h"
+#include "game/effect.h"
 #include "game/item.h"
+#include "game/libdev.h"
 #include "game/ring.h"
 #include "game/save.h"
 #include "game/sound.h"
@@ -192,5 +194,67 @@ void SaveMenu_Run(void) {
     }
 }
 
-INCLUDE_ASM(func_00174F08);
+void *ShopMenu_Init(s32 shop_idx, void *buffer) {
+    EffectOrbSlot *slot;
+    u8 *bytes;
+    s32 i;
+
+    shop_menu_idx = shop_idx;
+    ring_menu_work.frame_count = 0;
+    ring_menu_work.step = 0;
+    ring_menu_work.result = 0;
+    menu_cursor_drawn_x = -0x80;
+    menu_cursor_drawn_y = ring_menu_work.page_index * 16 + 0x70;
+    menu_cursor_x = -0x80;
+    item_cursor_interp.duration = 0;
+    D_0035C4E8 = 1;
+    item_tex_state = &D_002103B0;
+    menu_cursor_y = ring_menu_work.page_index * 16 + 0x70;
+    for (i = 5; i >= 0; i--) {
+        D_01ADE978[i] = &D_00210BB0[i];
+    }
+
+    item_tex_state->state = 0;
+    item_tex_state->fade_timer = 0;
+    item_tex_state->frame_count = 0;
+    item_tex_state->unk_04 = 0;
+    item_tex_state->upload_active = 0;
+    item_tex_state->backdrop_alpha = 0;
+    for (i = 0; i < 6; i++) {
+        slot = D_01ADE978[i];
+        slot->unk_30 = 0;
+        slot->magic_id = 0;
+    }
+
+    item_act_c_clear_ring_slots();
+    D_0035C4D4 = 0;
+    for (i = 0; i < 64; i++) {
+        D_0035C4D4 += magic_level_table[i];
+    }
+
+    ring_menu_buffer = buffer;
+    bytes = buffer;
+    for (i = 0; (u32)i < sizeof(RingMenuBuffer); i++) {
+        *bytes++ = 0;
+    }
+
+    ring_menu_list_entries = ring_menu_buffer->list_items;
+    func_001BB030();
+    ring_build_shop_list(shop_idx);
+    ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
+    ring_menu_buffer->name_list.prev_selected = 999;
+    ring_menu_buffer->name_list.pos_x = 0x20;
+    ring_menu_buffer->name_list.pos_y = 0x60;
+    ring_menu_buffer->name_list.width = 0x200;
+    ring_menu_buffer->name_list.height = 0x44;
+    ring_menu_buffer->name_list.page_rows = 5;
+    ring_menu_buffer->name_list.icon_id = 1;
+    ring_menu_buffer->name_list.flags = 0x104;
+    ring_menu_buffer->name_list.selected = 0;
+    item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
+    item_act_g_reset_cd_req();
+
+    return buffer + 0x20000;
+}
+
 INCLUDE_ASM(func_001750F0);

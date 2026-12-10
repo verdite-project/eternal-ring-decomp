@@ -127,6 +127,8 @@ extern s32 D_0035C4D0;
 extern s32 D_0035C4D4;
 extern s32 D_0035C4D8;
 extern s32 D_0035C4DC;
+/* the shop the gem shop screen was opened for */
+extern s32 shop_menu_idx;
 /* the bursts of the cluster spell (kind 0x15), one picked at random */
 extern SpellBurstFn cluster_spell_bursts[];
 /* the burst of the burst orb spell (kind 0x18), set off around the orb and at it */

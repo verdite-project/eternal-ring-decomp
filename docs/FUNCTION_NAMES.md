@@ -650,6 +650,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00174AD0` | `func_00174AD0` - -> `LoadMenu_Run` 2 | draws Load Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 1) / McSave_UpdateScreen |
 | 2026-12-10 | `00174C30` | `func_00174C30` - -> `SaveMenu_PickCard` 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |
 | 2026-12-10 | `00174DC0` | `func_00174DC0` - -> `SaveMenu_Run` 2 | draws Save Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 0) / McSave_UpdateScreen |
+| 2026-12-10 | `00174F08` | `func_00174F08` - -> `ShopMenu_Init` 2 | clears the ring menu buffer, records the shop index, builds the list with ring_build_shop_list and sets up the five-row name list |
 
 ## Functions
 
@@ -2056,6 +2057,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00174AD0` | LoadMenu_Run | 2 | draws Load Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 1) / McSave_UpdateScreen |
 | `00174C30` | SaveMenu_PickCard | 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |
 | `00174DC0` | SaveMenu_Run | 2 | draws Save Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 0) / McSave_UpdateScreen |
+| `00174F08` | ShopMenu_Init | 2 | clears the ring menu buffer, records the shop index, builds the list with ring_build_shop_list and sets up the five-row name list |
 | `00175D38` | item_w44_h_poll_menu_choice | 0 | inherited from the handover, not reviewed |
 | `00175D90` | item_w44_h_set_label_text | 0 | inherited from the handover, not reviewed |
 | `00175DA8` | item_w44_h_format_label_text | 0 | inherited from the handover, not reviewed |
