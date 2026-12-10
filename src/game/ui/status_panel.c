@@ -317,10 +317,13 @@ void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 sha
     }
 }
 
-void effect_emit_a_noop(void) {
+void effect_emit_a_noop(s32 pos_x, s32 pos_y, s32 side) {
     s32 unused[16]; /* never read; gives retail's frame size */
 
     (void)unused;
+    (void)pos_x;
+    (void)pos_y;
+    (void)side;
 }
 
 void ListMenu_Open(s32 menu_id, s32 selected) {
@@ -1542,7 +1545,209 @@ void WeaponsMenu_Update(void) {
     }
 }
 
-INCLUDE_ASM(func_00173A20);
+void OptionsMenu_Update(void) {
+    char text[0x80];
+
+    func_00166CD0();
+    func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x116, 0xA, "Options");
+    ring_menu_work.step++;
+    if (ring_menu_work.step < 16) {
+        func_00167B20(0x280 - ring_menu_work.step * 0x26, 0x1A, 0x200, 0x60, 0x80);
+        func_00167B20(ring_menu_work.step * 0x26 - 0x240, 0x9A, 0x200, 0xE, 0x80);
+
+        return;
+    }
+
+    func_00167B20(0x20, 0x1A, 0x200, 0x60, 0x80);
+    func_00167B20(0x20, 0x9A, 0x200, 0xE, 0x80);
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x40, 0x28, "_577Walk effect");
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+            0x40, 0x38, "_577DUALSHOCK Vibration");
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+            0x40, 0x48, "_577DUALSHOCK 2 Analog");
+    if (game_work_state.pressure_mode != 0) {
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x40, 0x58, "_577            Sensitivity");
+    } else {
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x40, 0x58, "_333            Sensitivity");
+    }
+
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x40, 0x68, "_577Ring Display");
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+            0x40, 0x78, "_577Status Gauge Visibility");
+    UiOption_DrawChoice(0, 0x198, 0x28, game_work_state.walk_bob == 1 ? 0x80 : 0x30);
+    UiOption_DrawChoice(1, 0x1F8, 0x28, game_work_state.walk_bob == 0 ? 0x80 : 0x30);
+    UiOption_DrawChoice(0, 0x198, 0x38, game_work_state.rumble_enabled == 1 ? 0x80 : 0x30);
+    UiOption_DrawChoice(1, 0x1F8, 0x38, game_work_state.rumble_enabled == 0 ? 0x80 : 0x30);
+    UiOption_DrawChoice(0, 0x198, 0x48, game_work_state.pressure_mode == 1 ? 0x80 : 0x30);
+    UiOption_DrawChoice(1, 0x1F8, 0x48, game_work_state.pressure_mode == 0 ? 0x80 : 0x30);
+    if (game_work_state.ring_window_always == 0) {
+        item_act_h_draw_text_fmt_b(0x198, 0x6C, "_777Not Always");
+        item_act_h_draw_text_fmt_b(0x200, 0x6C, "_333Always");
+    } else {
+        item_act_h_draw_text_fmt_b(0x198, 0x6C, "_333Not Always");
+        item_act_h_draw_text_fmt_b(0x200, 0x6C, "_777Always");
+    }
+
+    func_00167410(game_work_state.pressure_level, 0x194, 0x57,
+            game_work_state.pressure_mode == 1 ? 0x80 : 0x30);
+    sprintf(text, "%2d %c", game_work_state.gauge_fade, '%');
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x198, 0x78, text);
+    if ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000)) {
+        CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(1);
+        if (ring_menu_work.equip_slots[0] == 0) {
+            game_work_state.walk_bob = game_work_state.walk_bob == 0;
+        }
+
+        if (ring_menu_work.equip_slots[0] == 1) {
+            game_work_state.rumble_enabled = game_work_state.rumble_enabled == 0;
+        }
+
+        if (ring_menu_work.equip_slots[0] == 2) {
+            game_work_state.pressure_mode = game_work_state.pressure_mode == 0;
+        }
+
+        if (ring_menu_work.equip_slots[0] == 4) {
+            game_work_state.ring_window_always = game_work_state.ring_window_always == 0;
+        }
+    } else if ((pad_buttons_held & 0x2000) && (pad_buttons_pressed & 0x2000)) {
+        CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(2);
+        ring_clear_menu_selection();
+        ring_menu_work.state = 1;
+    } else {
+        switch (func_001765B0(4)) {
+        case 0x10:
+            if (ring_menu_work.equip_slots[0] == 4 && game_work_state.pressure_mode == 0) {
+                ring_menu_work.equip_slots[0] -= 2;
+            } else {
+                ring_menu_work.equip_slots[0] =
+                        ring_menu_work.equip_slots[0] != 0 ? ring_menu_work.equip_slots[0] - 1 : 5;
+            }
+
+            item_act_a_set_cursor_target(0x1A, ring_menu_work.equip_slots[0] * 16 + 0x26, 4);
+            CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            break;
+        case 0x40:
+            if (ring_menu_work.equip_slots[0] == 2 && game_work_state.pressure_mode == 0) {
+                ring_menu_work.equip_slots[0] += 2;
+            } else {
+                ring_menu_work.equip_slots[0] =
+                        ring_menu_work.equip_slots[0] != 5 ? ring_menu_work.equip_slots[0] + 1 : 0;
+            }
+
+            item_act_a_set_cursor_target(0x1A, ring_menu_work.equip_slots[0] * 16 + 0x26, 4);
+            CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            break;
+        case 0x20:
+            if (ring_menu_work.equip_slots[0] == 3) {
+                if (game_work_state.pressure_level != 15) {
+                    game_work_state.pressure_level++;
+                }
+
+                CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            }
+
+            if (ring_menu_work.equip_slots[0] == 5) {
+                if (game_work_state.gauge_fade != 90) {
+                    game_work_state.gauge_fade += 5;
+                }
+
+                CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            }
+
+            break;
+        case 0x80:
+            if (ring_menu_work.equip_slots[0] == 3) {
+                if (game_work_state.pressure_level != 0) {
+                    game_work_state.pressure_level--;
+                }
+
+                CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            }
+
+            if (ring_menu_work.equip_slots[0] == 5) {
+                if (game_work_state.gauge_fade != 0) {
+                    game_work_state.gauge_fade -= 5;
+                }
+
+                CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            }
+
+            break;
+        }
+    }
+
+    switch (ring_menu_work.equip_slots[0]) {
+    case 0:
+        if (game_work_state.walk_bob != 0) {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x30, 0xA0, "_883[ON]");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Adds the up/down motion in walking.");
+        } else {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xA0, "_883[OFF]");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Remains level to reduce motion sickness.");
+        }
+
+        break;
+    case 1:
+        if (game_work_state.rumble_enabled != 0) {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x30, 0xA0, "_883[ON]");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Enables \"Vibration\" of DUALSHOCK.");
+        } else {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xA0, "_883[OFF]");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Disables \"Vibration\" of DUALSHOCK.");
+        }
+
+        break;
+    case 2:
+        if (game_work_state.pressure_mode != 0) {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xA0, "_883[ON] _477when using DUALSHOCK 2.");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Enables button analog.");
+        } else {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xA0, "_883[OFF] _477when using DUALSHOCK 2.");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Disables button analog.");
+        }
+
+        break;
+    case 3:
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x30, 0xA0, "Adjusts level of button analog.");
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x2C, 0xAE, "_883\"MIN\" gives max. at min. pressure.");
+        break;
+    case 4:
+        if (game_work_state.ring_window_always != 0) {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xA0, "_883[Always]");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Always shows Ring window.");
+        } else {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xA0, "_883[Not Always]");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Shows Ring window when button is pressed.");
+        }
+
+        break;
+    case 5:
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x30, 0xA0, "Sets visibility of gauges like \"HP\".");
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x30, 0xAE, "_883Greater the value, the less it's visibility.");
+        break;
+    }
+}
 
 void SoundMenu_Update(void) {
     s32 alpha;

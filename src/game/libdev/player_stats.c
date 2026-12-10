@@ -17,15 +17,15 @@ void Player_InitStats(void) {
     game_work_state.max_hp = 0x40;
     game_work_state.volume[0] = 0x1B;
     game_work_state.volume[1] = 0x20;
-    game_work_state.unk_74 = 8;
+    game_work_state.pressure_level = 8;
     game_work_state.cur_mp = 0;
     game_work_state.max_mp = 0;
     game_work_state.sound_mono = 0;
-    game_work_state.unk_75 = 0;
+    game_work_state.gauge_fade = 0;
     game_work_state.rumble_enabled = 1;
-    game_work_state.unk_70 = 1;
+    game_work_state.walk_bob = 1;
     game_work_state.pressure_mode = 0;
-    game_work_state.unk_72 = 0;
+    game_work_state.ring_window_always = 0;
     for (i = 15; i >= 0; i--) {
         game_work_state.unk_40[i] = 0;
     }

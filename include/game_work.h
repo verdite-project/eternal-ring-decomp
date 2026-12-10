@@ -26,12 +26,12 @@ typedef struct {
     s16 elem_levels[8];
     s16 unk_40[16];
     u32 ring_seen_bits[4]; /* a bit per ring id from 300, set when one is gained */
-    u8 unk_70;
+    s8 walk_bob; /* the Walk effect option: nonzero adds the up/down motion */
     s8 rumble_enabled;
-    u8 unk_72;
+    s8 ring_window_always; /* the Ring Display option: nonzero always shows the ring window */
     s8 pressure_mode;
-    u8 unk_74;
-    u8 unk_75;
+    s8 pressure_level; /* the analog button sensitivity option, 0 to 15 */
+    s8 gauge_fade; /* the Status Gauge Visibility option, 0 to 90 in steps of 5 */
     u8 prev_pressure_mode;
     u8 pad_77[9];
     s16 ring_charge_count; /* frames charged so far, up to ring_charge_frames */

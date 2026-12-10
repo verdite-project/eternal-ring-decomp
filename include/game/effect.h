@@ -102,7 +102,7 @@ void func_00163368(f32 *from, f32 *to);
 void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible);
 void effect_behav_aim_wing_bones(ModelInstance *actor, f32 tilt);
 void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha);
-void effect_emit_a_noop(void);
+void effect_emit_a_noop(s32 pos_x, s32 pos_y, s32 side);
 void effect_emit_a_close_menu(s32 menu_id);
 void effect_emit_e_orb_noop_a(void);
 void effect_emit_e_orb_noop_b(void);
