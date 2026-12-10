@@ -20,4 +20,38 @@ void Spell_BankWithTurn(Spell *spell) {
 
 INCLUDE_ASM(func_0019D808);
 INCLUDE_ASM(func_0019DD48);
-INCLUDE_ASM(func_0019E038);
+
+void func_0019E038(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 floor_y;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    if (spell->timer == 0x3C || spell->timer == 0x2D || spell->timer == 0x28) {
+        if (effect_w29_b_check_floor(spell->pos, &floor_y) != 0) {
+            effect_particle_params.life = 0x30;
+            effect_particle_params.fade = 0x18;
+            effect_particle_params.ctrl = 0;
+            effect_particle_extra.unk_04 = effect_particle_extra.unk_08 =
+                    effect_particle_extra.unk_0C = 0.0f;
+            effect_particle_extra.color[0] = effect_particle_extra.color[1] =
+                    effect_particle_extra.color[2] = 64.0f;
+            Vector_Copy(pos, spell->pos);
+            pos[1] = floor_y - 5.0f;
+            rot[0] = HALF_PI;
+            scale.vec[0] = 6.0f;
+            scale.vec[1] = 16.0f;
+            scale.vec[2] = rot[1] = rot[2] = 0.0f;
+            rot[3] = 1.0f;
+            menu_spell_get_palette_color(color.vec, 4, 1.0f);
+            Particle_Spawn(0x2A, 0x12, pos, rot, scale.vec, color.vec);
+        }
+    }
+}
