@@ -1,4 +1,4 @@
-# Eternal Ring (`er-b4b-decomp`) Roadmap
+# Eternal Ring (`eternal-ring-decomp`) Roadmap
 
 ## Current Status
 

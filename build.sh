@@ -8,22 +8,8 @@
 #   tools/gen_ninja.py + ninja (the last step checks the ROM SHA-1)
 set -euo pipefail
 cd "$(dirname "$0")"
-VENV="${ER_VENV:-}"
-if [[ -z "$VENV" ]]; then
-    if [[ ! -x .venv/bin/python && -x /opt/ps2-decomp/venv/bin/python ]]; then
-        VENV="/opt/ps2-decomp/venv"
-    else
-        VENV=".venv"
-    fi
-fi
-CC_DIR="${ER_CC_DIR:-}"
-if [[ -z "$CC_DIR" ]]; then
-    if [[ ! -x tools/cc/binutils-2.10-ee/bin/ld && -x /opt/ps2-decomp/cc/binutils-2.10-ee/bin/ld ]]; then
-        CC_DIR="/opt/ps2-decomp/cc"
-    else
-        CC_DIR="tools/cc"
-    fi
-fi
+VENV="${ER_VENV:-.venv}"
+CC_DIR="${ER_CC_DIR:-tools/cc}"
 export ER_VENV="$VENV"
 export ER_CC_DIR="$CC_DIR"
 export ER_PYTHON="$VENV/bin/python"

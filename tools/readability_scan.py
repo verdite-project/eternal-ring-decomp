@@ -47,13 +47,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GAME = ROOT / "src" / "game"
-_ENV_CC = os.environ.get("ER_CC_DIR")
-if _ENV_CC:
-    _CC_ROOT = Path(_ENV_CC)
-elif not (ROOT / "tools" / "cc" / "ee-gcc2.9-991111" / "ee-gcc").exists() and Path("/opt/ps2-decomp/cc/ee-gcc2.9-991111/ee-gcc").exists():
-    _CC_ROOT = Path("/opt/ps2-decomp/cc")
-else:
-    _CC_ROOT = ROOT / "tools" / "cc"
+_CC_ROOT = ROOT / os.environ.get("ER_CC_DIR", "tools/cc")
 CC_DIR = _CC_ROOT / "ee-gcc2.9-991111"
 SCE_OBJS = ROOT / "build" / "src" / "sce"
 ELF = ROOT / "build" / "er.elf"

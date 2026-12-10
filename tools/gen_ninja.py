@@ -20,14 +20,7 @@ VER = "us"
 
 
 def _resolve_cc_dir() -> str:
-    env_cc = os.environ.get("ER_CC_DIR")
-    if env_cc:
-        return env_cc
-    local_ld = ROOT / "tools/cc/binutils-2.10-ee/bin/ld"
-    opt_ld = Path("/opt/ps2-decomp/cc/binutils-2.10-ee/bin/ld")
-    if not local_ld.exists() and opt_ld.exists():
-        return "/opt/ps2-decomp/cc"
-    return "tools/cc"
+    return os.environ.get("ER_CC_DIR") or "tools/cc"
 
 
 def _resolve_python() -> str:
@@ -37,9 +30,6 @@ def _resolve_python() -> str:
     local_py = ROOT / ".venv/bin/python"
     if local_py.exists():
         return ".venv/bin/python"
-    opt_py = Path("/opt/ps2-decomp/venv/bin/python")
-    if opt_py.exists():
-        return "/opt/ps2-decomp/venv/bin/python"
     return sys.executable
 
 

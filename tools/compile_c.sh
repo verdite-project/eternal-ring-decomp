@@ -33,23 +33,13 @@ set -eu
 [ $# -eq 2 ] || { echo "usage: $0 <src.c> <out.o>" >&2; exit 2; }
 SRC="$1"; OUT="$2"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-if [ -n "${ER_CC_DIR:-}" ]; then
-    # build.sh exports it relative to the checkout; the compile below runs
-    # from the source's directory
-    case "${ER_CC_DIR}" in /*) CC_ROOT="${ER_CC_DIR}" ;; *) CC_ROOT="${ROOT}/${ER_CC_DIR}" ;; esac
-elif [ ! -x "${ROOT}/tools/cc/ee-gcc2.9-991111/ee-gcc" ] && [ -x "/opt/ps2-decomp/cc/ee-gcc2.9-991111/ee-gcc" ]; then
-    CC_ROOT="/opt/ps2-decomp/cc"
-else
-    CC_ROOT="${ROOT}/tools/cc"
-fi
+# build.sh exports ER_CC_DIR relative to the checkout; the compile below runs
+# from the source's directory
+CC_ROOT="${ER_CC_DIR:-tools/cc}"
+case "${CC_ROOT}" in /*) ;; *) CC_ROOT="${ROOT}/${CC_ROOT}" ;; esac
 CC_DIR="${CC_ROOT}/ee-gcc2.9-991111"
-SDK_CC_DIR=""
-for _d in "${CC_ROOT}/ee-gcc2.9-990721" "/opt/ps2-decomp/cc/ee-gcc2.9-990721" "/tmp/work/cc/ee-gcc2.9-990721"; do
-    if [ -x "${_d}/ee-gcc" ]; then
-        SDK_CC_DIR="${_d}"
-        break
-    fi
-done
+SDK_CC_DIR="${CC_ROOT}/ee-gcc2.9-990721"
+[ -x "${SDK_CC_DIR}/ee-gcc" ] || SDK_CC_DIR=""
 AS_OLD="${CC_DIR}/bin/as"
 AS_SDK="${CC_ROOT}/ee-gcc2.96/bin/as"
 AS_GAME="${ROOT}/build/ee-as-2.9-fill"
