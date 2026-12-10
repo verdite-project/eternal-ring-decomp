@@ -1,6 +1,7 @@
 #include "common.h"
 #include "actor.h"
 #include "particle.h"
+#include "sdk/libvu0.h"
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
@@ -11,7 +12,6 @@
 #include "game/math.h"
 #include "game/ring.h"
 #include "game/sound.h"
-#include "include_asm.h"
 
 void RingBind_EmitStarBurst(Spell *spell) {
     f32 unused[4]; /* retail builds and never reads an identity vector */
@@ -188,7 +188,46 @@ void RingBind_EmitFlankingSparks(Spell *spell) {
     Particle_Spawn(3, 7, pos.vec, rot, scale.vec, color.vec);
 }
 
-INCLUDE_ASM(func_001A9DF8);
+void func_001A9DF8(Spell *spell) {
+    f32 pos[4];
+    s32 idx;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    {
+        sceVu0FVECTOR rot = { 0.0f, spell->rot[1], 0.0f, 1.0f };
+        Vec4 scale = player_spell_scale_vec4;
+        Vec4 color = D_00355F90;
+
+        effect_particle_params.life = 0x12A;
+        effect_particle_params.fade = 0;
+        effect_particle_params.ctrl = 0;
+        rot[0] = 0.0f;
+        rot[1] = spell->rot[1] + HALF_PI;
+        rot[1] -= (rot[1] > PI) ? TWO_PI : ((rot[1] < -PI) ? -TWO_PI : 0.0f);
+        rot[2] = 0.0f;
+        idx = (s32)((rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
+        Vector_Copy(pos, spell->pos);
+        PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 0x10;
+        pos[0] -= sin_cos_table[idx] * 384.0f;
+        pos[2] -= sin_cos_table[idx + 0x400] * 384.0f;
+        Particle_Spawn(0x73, 0xA, pos, rot, scale.vec, color.vec);
+        effect_particle_params.life = 0x12A;
+        effect_particle_params.fade = 0;
+        effect_particle_params.ctrl = 0;
+        rot[0] = 0.0f;
+        rot[1] = spell->rot[1] - HALF_PI;
+        rot[1] -= (rot[1] > PI) ? TWO_PI : ((rot[1] < -PI) ? -TWO_PI : 0.0f);
+        rot[2] = 0.0f;
+        idx = (s32)((rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
+        Vector_Copy(pos, spell->pos);
+        PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 0x10;
+        pos[0] -= sin_cos_table[idx] * 384.0f;
+        pos[2] -= sin_cos_table[idx + 0x400] * 384.0f;
+        SPELL_WORK(spell, SpellWorkMove)->active_slot =
+                Particle_Spawn(0x73, 0xA, pos, rot, scale.vec, color.vec);
+    }
+}
 
 void RingBind_EmitSparks(Spell *spell) {
     s32 unused;
