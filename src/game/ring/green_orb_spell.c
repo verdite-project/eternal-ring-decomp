@@ -1,0 +1,75 @@
+#include "common.h"
+#include "include_asm.h"
+#include "actor.h"
+#include "particle.h"
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
+#include "game/core.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
+#include "game/ring.h"
+
+INCLUDE_ASM(func_00181AF0);
+INCLUDE_ASM(func_00181CA8);
+
+void GreenOrbSpell_Linger(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    s32 i;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    if (game_frame_counter % 60 == 0) {
+        menu_spell_clear_extra(spell);
+    }
+
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    func_0017C738(spell, 4, 0.5f);
+    if (spell->timer == 60) {
+        effect_particle_params.life = spell->timer;
+        effect_particle_params.fade = 0x1E;
+        effect_particle_params.ctrl = 0;
+        effect_particle_extra.unk_10 = 0.0f;
+        effect_particle_extra.color[2] = 128.0f;
+        effect_particle_extra.color[0] = 128.0f;
+        effect_particle_extra.color[1] = 160.0f;
+        color.vec[2] = 16.0f;
+        color.vec[0] = 16.0f;
+        color.vec[1] = 64.0f;
+        for (i = 0; i < 4; i++) {
+            Vector_Copy(pos, spell->pos);
+            pos[0] -= 32.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f;
+            pos[1] -= 32.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f;
+            pos[2] -= 32.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f;
+            scale.vec[0] = 0.0f;
+            scale.vec[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 4.0f + 4.0f;
+            Particle_Spawn(0xC, 0x10, pos, spell->rot, scale.vec, color.vec);
+        }
+
+        for (i = 0; i < 24; i++) {
+            effect_particle_params.life = 0x18;
+            effect_particle_extra.unk_00 = 4.0f;
+            effect_particle_params.unk_08 = 0;
+            effect_particle_params.fade = 8;
+            effect_particle_params.unk_0C = 999999;
+            effect_particle_params.ctrl = 0;
+            effect_particle_extra.unk_10 = 0.02f;
+            effect_particle_extra.color[0] = effect_particle_extra.color[2] = 0.33f;
+            effect_particle_extra.color[1] = 1.0f;
+            rot[0] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI + -PI;
+            rot[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI + -PI;
+            scale.vec[0] = scale.vec[1] = scale.vec[2] = 1.0f;
+            color.vec[0] = color.vec[2] = 16.0f;
+            color.vec[1] = 48.0f;
+            Particle_Spawn(0xA, 0x20, spell->pos, rot, scale.vec, color.vec);
+        }
+    }
+}

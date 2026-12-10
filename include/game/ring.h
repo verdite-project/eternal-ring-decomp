@@ -169,6 +169,7 @@ void CastRing_Update(Spell *spell);
 void SmallCastRing_Update(Spell *spell);
 void DustRing_Update(Spell *spell);
 void FloatOrbSpell_Fly(Spell *spell);
+void GreenOrbSpell_Linger(Spell *spell);
 void LobSpell_AimArc(Spell *spell);
 void SpinSpell_Init(Spell *spell);
 void SpinSpell_Charge(Spell *spell);

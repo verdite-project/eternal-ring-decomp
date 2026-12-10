@@ -2157,6 +2157,7 @@ effect_emit_f_orb_a_burst = 0x00181460; // type:func
 effect_emit_f_orb_b_init = 0x001817F8; // type:func
 effect_emit_f_orb_c_init = 0x00181A58; // type:func
 effect_emit_f_orb_c_update = 0x00181AA8; // type:func
+GreenOrbSpell_Linger = 0x00181EF8; // type:func
 effect_emit_f_orb_d_init = 0x001822C0; // type:func
 effect_emit_f_orb_d_update = 0x00182310; // type:func
 effect_emit_f_orb_d_setup = 0x00182358; // type:func
