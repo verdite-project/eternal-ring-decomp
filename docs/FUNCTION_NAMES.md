@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 247 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 249 |
 | 1 | subsystem clear, exact role guessed | 46 |
 | 0 | best guess | 1815 |
 
@@ -430,6 +430,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A7418` | `func_001A7418` - -> `TargetSnareSpell_SpawnSpinRing` 1 | Called by TargetSnareSpell_Grow/Strike; spawns one particle (kind 0x8B) under the spell, turning with the frame counter, scaled by its arguments. |
 | 2026-12-10 | `001A7D78` | `func_001A7D78` - -> `TargetSnareSpell_SpawnRings` 1 | Called by TargetSnareSpell_Strike; spawns four flat particles (kinds 0x94, 0x23) at the spell in palette colours 4 and 5. |
 | 2026-12-10 | `001A8668` | `func_001A8668` - -> `TargetSnareSpell_SpawnSpark` 1 | Called by TargetSnareSpell_Strike; spawns one particle (kind 0x25) at a random point within 350 of the spell, 768 below it (as VortexSpell_SpawnSpark). |
+| 2026-12-10 | `00191950` | `func_00191950` - -> `HealOrbSpell_Charge` 2 | State 0 of the heal orb spell (D_0034C208 before HealOrbSpell_Sparkle): spawns the cast effect 0xE at timer 10 and enters state 1 with timer 0x8D. |
+| 2026-12-10 | `001919E8` | `func_001919E8` - -> `HealOrbSpell_Fly` 2 | State 1 of the heal orb spell: runs the move state, and on a func_0017C738 hit plays SE 0x200/0x201 and enters the sparkle state 2. |
 
 ## Functions
 
@@ -1988,6 +1990,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00191440` | map_zone_a_heal_init_a | 0 | inherited from the handover, not reviewed |
 | `001918B8` | player_w40_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `00191908` | map_zone_a_orb_update | 0 | inherited from the handover, not reviewed |
+| `00191950` | HealOrbSpell_Charge | 2 | State 0 of the heal orb spell (D_0034C208 before HealOrbSpell_Sparkle): spawns the cast effect 0xE at timer 10 and enters state 1 with timer 0x8D. |
+| `001919E8` | HealOrbSpell_Fly | 2 | State 1 of the heal orb spell: runs the move state, and on a func_0017C738 hit plays SE 0x200/0x201 and enters the sparkle state 2. |
 | `00191AF8` | HealOrbSpell_Sparkle | 1 | state 2 of spell kind 0x3A (D_0034C208[2], dispatched by map_zone_a_orb_update): plays sound 0x207 when func_0017C738 reports a hit, and every 4 frames spawns a kind 0x0C particle near the spell in a random palette colour (D_0034BFB0) |
 | `00191DC8` | map_zone_a_cure_init | 0 | inherited from the handover, not reviewed |
 | `00191E10` | CureSpell_Update | 2 | update of spell kind 0x3D (D_0034BD68) whose init is map_zone_a_cure_init: spawns its two bursts at frames 110 and 80, plays its sounds, runs the flash and clears game_work_state.unk_272[0] (a status gate) at frame 60 |
