@@ -97,6 +97,30 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `f32`. `model_behav_sentinel_idle` (`model_behav4.c`) uses `TWO_PI` three times and
   `HALF_PI` and `-HALF_PI` twice each; its `.lit4` piece is five words, as in retail.
 
+- **No anonymous unions or structs in C.** ee-gcc 2.9 rejects them ("unnamed struct/union that
+  defines no instances"); every union member needs a name.
+- **An access through a union schedules differently from the same access through a struct.**
+  With the per-kind work areas of `ActorCtrl` modelled as a union inside the record
+  (`ctrl->work.aim.x`), 11 units differ, e.g. `sentry_scout_update` (`collision_ops2.c`): the
+  union is treated as aliasing everything. Reaching a record placed at the area,
+  `((T *)&ctrl->work)->x`, still changes `map_w46_f_patrol_swoop` (`map_w46_f.c`, two registers
+  swap), as does `((T *)((u8 *)ctrl + 8))->x`. A cast of the record pointer itself to a record
+  whose members sit at the same offsets, `((T *)ctrl)->x` (`ACTOR_WORK` in `actor.h`),
+  compiles exactly like the per-file views did.
+- **An int member and a float member are not interchangeable, even for `= 0`.**
+  `map_w49_e_winged_init` (`map_w49_e.c`) stores 0 to the word at 0x84 of its controller; with
+  that member typed `f32` the store moves. In `map_w31_j_sentry_init` the same change (`vel_x`,
+  `vel_z`) gives the same code, so check each unit.
+- **Signedness follows the load:** `collision_w47_h_all_parts_clear` loads the halfword at 0x6A
+  of `ActorCtrl` with `lh`, so it is `s16`.
+- **Only declared sizes of 8 bytes or less change addressing under `-G 8`.** `extern ActorCtrl
+  active_actor_slots[0x40]` (0x6000 bytes) assembles to the same code as the incomplete
+  `extern u8 active_actor_slots[]` it replaced; the ROM
+  matches.
+- **Removing a cast that C would apply anyway changes nothing:** a `void *` member read as the
+  initialiser of a typed pointer, the right side of `=`, an operand of `==`, or a prototyped
+  argument compiles the same with and without `(ActorCtrl *)` (`enemy_act_c3.c`).
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).
