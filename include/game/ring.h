@@ -88,6 +88,8 @@ extern char D_00344A60[];
 extern s8 magic_level_table[64];
 extern s32 D_0035C4D0;
 extern s32 D_0035C4D4;
+/* the bursts of the cluster spell (kind 0x15), one picked at random */
+extern SpellBurstFn cluster_spell_bursts[];
 
 void ring_act_aura_noop(void);
 void ring_act_bind_hold(void);
@@ -159,6 +161,9 @@ void func_0019DD48(Spell *spell);
 void func_0019E038(Spell *spell);
 void ChargeOrbSpell_Init(Spell *spell);
 void ChargeOrbSpell_Update(Spell *spell);
+void ClusterSpell_Update(Spell *spell);
+void ClusterSpell_BurstGlow(Spell *spell, f32 *pos);
+void ClusterSpell_BurstPuffs(Spell *spell, f32 *pos);
 void LobSpell_AimArc(Spell *spell);
 void SpinSpell_Init(Spell *spell);
 void SpinSpell_Charge(Spell *spell);

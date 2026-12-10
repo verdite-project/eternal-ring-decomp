@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 287 |
-| 1 | subsystem clear, exact role guessed | 98 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 288 |
+| 1 | subsystem clear, exact role guessed | 100 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -522,6 +522,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00186D70` | `func_00186D70` - -> `ArcBurstSpell_Init` 2 | Init of spell kind 0x1A (D_0034BB30), whose strike state is ArcBurstSpell_Strike; same body as WaveSpell_Init |
 | 2026-12-10 | `001835E0` | `func_001835E0` - -> `ChargeOrbSpell_Init` 1 | Init of spell kind 0xF (D_0034BB30): fall speed 25, gravity 1 and a charge of 0.1 that ChargeOrbSpell_Update grows the orb by |
 | 2026-12-10 | `00183618` | `func_00183618` - -> `ChargeOrbSpell_Update` 1 | Update of spell kind 0xF (D_0034BD68): while charging it sits between two bones of its caster scaled by the charge, at full charge it is thrown and falls, spawning kind 0x10 on impact |
+| 2026-12-10 | `00184830` | `func_00184830` - -> `ClusterSpell_Update` 2 | Update of spell kind 0x15 (D_0034BD68), whose init is effect_w34_c_cluster_spell_init: hit test for five frames, then one of its bursts (D_0034C130) picked at random |
+| 2026-12-10 | `00184930` | `func_00184930` - -> `ClusterSpell_BurstGlow` 1 | Entry of the kind 0x15 burst table: a palette-0 glow, a yellow flash and two randomly turned palette-4 sprites at the given point |
+| 2026-12-10 | `00184C18` | `func_00184C18` - -> `ClusterSpell_BurstPuffs` 1 | Entry of the kind 0x15 burst table: three to five grey puffs and sparks scattered round the given point |
 
 ## Functions
 
@@ -2023,6 +2026,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00184338` | effect_w34_c_spawn_mist_trail | 0 | inherited from the handover, not reviewed |
 | `00184588` | effect_w34_c_wave_spell_init | 0 | inherited from the handover, not reviewed |
 | `00184820` | effect_w34_c_cluster_spell_init | 0 | inherited from the handover, not reviewed |
+| `00184830` | ClusterSpell_Update | 2 | Update of spell kind 0x15 (D_0034BD68), whose init is effect_w34_c_cluster_spell_init: hit test for five frames, then one of its bursts (D_0034C130) picked at random |
+| `00184930` | ClusterSpell_BurstGlow | 1 | Entry of the kind 0x15 burst table: a palette-0 glow, a yellow flash and two randomly turned palette-4 sprites at the given point |
+| `00184C18` | ClusterSpell_BurstPuffs | 1 | Entry of the kind 0x15 burst table: three to five grey puffs and sparks scattered round the given point |
 | `00184E30` | effect_w34_c_cluster_burst_noop | 0 | inherited from the handover, not reviewed |
 | `00184E38` | effect_w45_a_drop_spell_a | 0 | inherited from the handover, not reviewed |
 | `001856C0` | effect_w45_a_drop_spell_b | 0 | inherited from the handover, not reviewed |

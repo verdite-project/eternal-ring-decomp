@@ -898,6 +898,8 @@ typedef void (*SpellStateFunc)(Spell *spell);
 /* A move step of effect_spell_state_funcs (menu_spell_move_3d, _ground, _gravity): its
    result says how the move ended, and the update functions branch on it. */
 typedef s32 (*SpellMoveFn)(Spell *spell);
+/* A function a kind picks to burst at a point (spell kind 0x15 picks one of its table at random). */
+typedef void (*SpellBurstFn)(Spell *spell, f32 *pos);
 
 /* The hit report a spell's hit callbacks get with the spell (a scratchpad record built by
    func_0017C738): where the spell hit. */
