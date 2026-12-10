@@ -2,7 +2,9 @@
 # =============================================================================
 # tools/setup.sh — one-shot, idempotent host setup.
 #
-#   1. Python venv at .venv with tools/requirements.txt.
+#   1. Python venv at .venv with tools/requirements.txt (this includes
+#      clang-format 21.1.8 for tools/format.py; its uncrustify pass needs
+#      uncrustify from the host's packages).
 #   2. Period compilers from decompme/compilers into tools/cc/:
 #        ee-gcc 2.9-ee-991111-01  compiles everything; its ee-as 2.9 assembles
 #                                 the game, libc, libm and libgcc
@@ -40,6 +42,8 @@ if [[ ! -x "$VENV/bin/python" ]]; then
 fi
 "$VENV/bin/python" -m pip install -q --upgrade pip
 "$VENV/bin/python" -m pip install -q -r tools/requirements.txt
+command -v uncrustify >/dev/null ||
+    echo "==> warning: no uncrustify on PATH; tools/format.py needs it (Debian/Ubuntu: apt install uncrustify)" >&2
 
 [[ "${SKIP_TOOLCHAIN:-0}" == "1" ]] && { echo "==> SKIP_TOOLCHAIN=1; done"; exit 0; }
 
