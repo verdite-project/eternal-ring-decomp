@@ -17,7 +17,7 @@ void core_w43_i_init_player_render(void) {
     player_render_work.unk_C3 = 0;
     player_render_work.platform_actor = NULL;
     player_render_work.unk_166 = 0;
-    Memory_ZeroWords(player_render_work.state_block, 0x10);
+    Memory_ZeroWords(&player_render_work.look_at, 0x10);
     core_w43_i_reset_camera_vectors();
     sceVu0CopyMatrix(player_render_work.camera_matrix, identity_matrix);
     Vector_Copy(player_actor_data.pos, game_camera.pos);
@@ -44,7 +44,7 @@ void core_w43_i_reset_camera_vectors(void) {
     Vector_CopyQuadword(player_render_work.cam_vec_d, zero_vec);
     player_render_work.cam_dist = 200.0f;
     player_render_work.unk_E8 = 0;
-    player_render_work.state_block[0] = 0;
+    player_render_work.look_at.unk_00 = 0;
     player_render_work.unk_CE = 0;
     player_render_work.unk_CC = 0;
     player_render_work.unk_C8 = 0;

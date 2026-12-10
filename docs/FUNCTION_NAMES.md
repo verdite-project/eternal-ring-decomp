@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 105 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 108 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 306 |
 | 1 | subsystem clear, exact role guessed | 109 |
 | 0 | best guess | 1815 |
@@ -558,6 +558,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BF688` | `func_001BF688` - -> `ScriptOp_GetCameraDistanceSq` 3 | Writes the squared XZ distance from game_camera to the point in its first and third arguments to its output argument. |
 | 2026-12-10 | `001BF7C8` | `func_001BF7C8` - -> `ScriptOp_OpenMenu` 2 | Sets GameWork.menu_request to 1, which main runs as the item and ring menu (func_0016E638 resets the menu pages), and finishes when the menu clears it. |
 | 2026-12-10 | `001BFA50` | `func_001BFA50` - -> `ScriptOp_OpenShop` 2 | Sets GameWork.menu_request to 0xA, which main runs as the screen of func_001750F0 (item and weapon types, gems owned and needed), and finishes when it is cleared. |
+| 2026-12-10 | `001BFF48` | `func_001BFF48` - -> `ScriptOp_SpinPropX` 3 | Adds its angle operand (degrees, converted once) to rot[0] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
+| 2026-12-10 | `001BFFF8` | `func_001BFFF8` - -> `ScriptOp_SpinPropY` 3 | Adds its angle operand (degrees, converted once) to rot[1] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
+| 2026-12-10 | `001C00A8` | `func_001C00A8` - -> `ScriptOp_SpinPropZ` 3 | Adds its angle operand (degrees, converted once) to rot[2] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 
 ## Functions
 
@@ -2638,6 +2641,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BFEB8` | script_op_stop_actor_se | 0 | inherited from the handover, not reviewed |
 | `001BFF20` | script_op_clear_camera_offset | 0 | inherited from the handover, not reviewed |
 | `001BFF40` | script_op_noop_stub | 0 | inherited from the handover, not reviewed |
+| `001BFF48` | ScriptOp_SpinPropX | 3 | Adds its angle operand (degrees, converted once) to rot[0] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
+| `001BFFF8` | ScriptOp_SpinPropY | 3 | Adds its angle operand (degrees, converted once) to rot[1] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
+| `001C00A8` | ScriptOp_SpinPropZ | 3 | Adds its angle operand (degrees, converted once) to rot[2] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 | `001C0368` | script_op_spawn_effect | 0 | inherited from the handover, not reviewed |
 | `001C0570` | save_ui_a_camera_look_at_pos | 0 | inherited from the handover, not reviewed |
 | `001C0A10` | save_ui_a_calc_accel_frames | 0 | inherited from the handover, not reviewed |

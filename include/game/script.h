@@ -28,6 +28,32 @@ typedef struct ScriptCmd {
     u8 pad_8C[0x18];
 } ScriptCmd;
 
+/* The operands of the prop spin commands (SCRIPT_CMD_WORK): the prop slot, the angle added per
+   frame (degrees, turned into radians on the first frame) and the frames left. */
+typedef struct ScriptWorkSpinProp {
+    u8 pad_00[0x08];
+    s32 prop_index;
+    u8 pad_0C[4];
+    f32 angle_step;
+    u8 pad_14[4];
+    s32 frames_left;
+} ScriptWorkSpinProp;
+
+/* The operands of the entity spin commands (SCRIPT_CMD_WORK): the entity kind and index, the
+   angle added per frame and the frames left. */
+typedef struct ScriptWorkSpinEntity {
+    u8 pad_00[0x08];
+    s32 kind;
+    u8 pad_0C[4];
+    s32 index;
+    u8 pad_14[4];
+    f32 angle_step;
+    u8 pad_1C[4];
+    s32 frames_left;
+} ScriptWorkSpinEntity;
+
+#define SCRIPT_CMD_WORK(cmd, type) ((type *)(cmd))
+
 extern f32 D_0035BAC0;
 
 s32 script_get_target_entity(s32 kind, s32 index);
@@ -65,4 +91,8 @@ void func_001BF638(ScriptCmd *cmd);
 void ScriptOp_GetCameraDistanceSq(ScriptCmd *cmd);
 void ScriptOp_OpenMenu(ScriptCmd *cmd);
 void ScriptOp_OpenShop(ScriptCmd *cmd);
+void func_001BF940(ScriptCmd *cmd);
+void ScriptOp_SpinPropX(ScriptCmd *cmd);
+void ScriptOp_SpinPropY(ScriptCmd *cmd);
+void ScriptOp_SpinPropZ(ScriptCmd *cmd);
 #endif
