@@ -4,7 +4,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 
-void *shockwave_spawn(s32 type, f32 *pos, f32 *dir, s32 duration, f32 strength, f32 radius) {
+void *Shockwave_Spawn(s32 type, f32 *pos, f32 *dir, s32 duration, f32 strength, f32 radius) {
     ShockwaveEffect *wave;
     s32 i;
 

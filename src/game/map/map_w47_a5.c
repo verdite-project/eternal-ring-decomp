@@ -10,5 +10,5 @@ void map_w47_a_spawn_splash_fx(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 unused_pos[4];
 
     (void)ctrl;
-    shockwave_spawn(2, actor->pos, actor->rot, (s32)D_0035BF70, D_0035BF68, D_0035BF6C);
+    Shockwave_Spawn(2, actor->pos, actor->rot, (s32)D_0035BF70, D_0035BF68, D_0035BF6C);
 }

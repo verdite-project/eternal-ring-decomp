@@ -5,7 +5,7 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-void enemy_wyvern_aim_body_chain(ModelInstance *actor, f32 (*targets)[4]) {
+void Wyvern_AimBodyChain(ModelInstance *actor, f32 (*targets)[4]) {
     f32 pos[4];
     f32 delta[8];
     f32 aim[4];

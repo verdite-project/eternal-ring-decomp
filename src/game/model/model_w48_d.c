@@ -42,7 +42,7 @@ void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target) {
                     ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 6;
                 }
 
-                shockwave_spawn(0, target->pos, target->rot, 0x1E, 30.0f, 1024.0f);
+                Shockwave_Spawn(0, target->pos, target->rot, 0x1E, 30.0f, 1024.0f);
                 ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag += 1;
             }
         }
