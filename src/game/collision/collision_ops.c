@@ -15,23 +15,23 @@ extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w31_j_sentry_action(SentryScoutCtrl *ctrl);
-extern void func_00142A68(SentryScoutCtrl *ctrl, void *target);
+extern void map_w31_j_sentry_action(ActorCtrl *ctrl);
+extern void func_00142A68(ActorCtrl *ctrl, void *target);
 extern s32 map_w48_b_sentry_fire_shot(
-        SentryScoutCtrl *ctrl, s32 effect_id, s32 channel, s32 min_val, s32 max_val);
+        ActorCtrl *ctrl, s32 effect_id, s32 channel, s32 min_val, s32 max_val);
 
-void sentry_scout_idle(SentryScoutCtrl *ctrl) {
+void sentry_scout_idle(ActorCtrl *ctrl) {
     entity_motion_op_b6b0(ctrl, 8, 1, 0.05f);
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
     if ((entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68, NULL,
-                 ctrl->on_defend, map_w31_j_sentry_action) == 0) &&
+                 ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend, map_w31_j_sentry_action) == 0) &&
             (sentry_scout_cooldown_ready(ctrl) != 0)) {
         entity_w31_d_pick_step_handler(
                 ctrl, (s32)D_0035BC2C, sentry_scout_attack_a, sentry_scout_attack_b);
     }
 }
 
-void sentry_scout_attack_a(SentryScoutCtrl *ctrl, ModelInstance *actor) {
+void sentry_scout_attack_a(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
     switch (ctrl->step_state) {
     case 0:
@@ -48,13 +48,14 @@ void sentry_scout_attack_a(SentryScoutCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 2:
-        entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68, ctrl->on_attack,
-                ctrl->on_defend, map_w31_j_sentry_action);
+        entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68,
+                ACTOR_WORK(ctrl, ActorWorkCombat)->on_attack,
+                ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend, map_w31_j_sentry_action);
         break;
     }
 }
 
-void sentry_scout_attack_b(SentryScoutCtrl *ctrl) {
+void sentry_scout_attack_b(ActorCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
     switch (ctrl->step_state) {
     case 0:
@@ -75,17 +76,18 @@ void sentry_scout_attack_b(SentryScoutCtrl *ctrl) {
         break;
     case 2:
         if (ctrl->step_timer >= 0x1F) {
-            entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68, ctrl->on_attack,
-                    ctrl->on_defend, map_w31_j_sentry_action);
+            entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68,
+                    ACTOR_WORK(ctrl, ActorWorkCombat)->on_attack,
+                    ACTOR_WORK(ctrl, ActorWorkCombat)->on_defend, map_w31_j_sentry_action);
         }
 
         break;
     }
 }
 
-void sentry_scout_wait(SentryScoutCtrl *ctrl) {
+void sentry_scout_wait(ActorCtrl *ctrl) {
     entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x1E, 1, 0.1f);
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
-    entity_w41_b_set_band_step_handler(
-            ctrl, func_00142A68, func_00142A68, ctrl->on_attack, NULL, map_w31_j_sentry_action);
+    entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68,
+            ACTOR_WORK(ctrl, ActorWorkCombat)->on_attack, NULL, map_w31_j_sentry_action);
 }

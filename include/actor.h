@@ -138,4 +138,349 @@ struct AnimBank {
     u16 frame_timer;
     u8 pad_104[0xC];
 };
+
+/* The range test an actor applies to its target (func_0012D138): height, angle and four
+   distance thresholds. */
+typedef struct ActorTargetRange {
+    f32 max_y;
+    f32 max_angle;
+    f32 thresholds[4];
+} ActorTargetRange;
+
+/* A controller's step handler: the controller and its model instance (some take only the
+   controller), unprototyped because the handlers differ in what they take. */
+typedef void (*ActorStepFn)();
+
+typedef struct ActorWorkCombat {
+    u8 pad_00[0xF];
+    s8 track_target;
+    u8 pad_10[0x1C];
+    s32 cooldown;
+    u8 pad_30[0x10];
+    void *on_attack;
+    void *on_defend;
+    f32 vel_x;
+    f32 vel_z;
+    u8 pad_50[0x8];
+} ActorWorkCombat;
+
+typedef struct ActorWorkAim {
+    u8 pad_00[0x8];
+    s8 hit_flag;
+    s8 hit_flag_b;
+    u8 pad_0A[0x2];
+    s8 attack_active;
+    s8 active_flag;
+    s8 phase;
+    s8 track_target;
+    s32 action_timer;
+    s32 sub_timer;
+    u8 pad_18[0x8];
+    s32 wing_angle_a;
+    s32 action_timer_24;
+    s32 phase_timer;
+    s32 move_timer;
+    f32 aim_pos[3];
+    f32 aim_z_offset;
+    f32 goal_pos[3];
+    f32 move_speed;
+    f32 height_offset;
+    f32 max_height;
+} ActorWorkAim;
+
+typedef struct ActorWorkCallbacks {
+    u8 pad_00[0x8];
+    s8 state_a;
+    s8 state_b;
+    s8 move_state;
+    u8 pad_0B[0x19];
+    s32 move_timer;
+    s32 timer_b;
+    s32 timer_a;
+    s32 timer_c;
+    u8 pad_34[0x4];
+    void *cb_a;
+    void *cb_b;
+    void *cb_c;
+    f32 pitch_speed;
+    f32 yaw_speed;
+    f32 move_speed;
+    u8 pad_50[0x8];
+} ActorWorkCallbacks;
+
+typedef struct ActorWorkHover {
+    u8 pad_00[0x8];
+    s8 hit_flag_a;
+    s8 hit_flag_b;
+    u8 pad_0A[0x3];
+    s8 wing_mode;
+    u8 pad_0E[0x1];
+    u8 track_target;
+    s32 action_param;
+    u8 pad_14[0x18];
+    s32 cast_cooldown;
+    f32 start_yaw;
+    u8 pad_34[0xC];
+    s32 sub_mode;
+    u8 pad_44[0x4];
+    s32 aim_yaw;
+    s32 aim_pitch;
+    u8 pad_50[0x30];
+    f32 hover_height;
+    s32 wing_phase;
+    f32 hover_speed;
+    u8 pad_8C[0x4];
+} ActorWorkHover;
+
+typedef struct ActorWorkWalk {
+    u8 pad_00[0x8];
+    s8 hit_flag;
+    u8 pad_09[0x2];
+    s8 active_flag;
+    s8 stance_flag;
+    s8 aim_head_flag;
+    s8 aim_sub_flag;
+    s8 track_target;
+    u8 pad_10[0xC];
+    s32 walk_state;
+    s32 walk_timer;
+    s32 sub_cooldown;
+    s32 sub_state;
+    s32 sub_timer;
+    u8 pad_30[0x14];
+    s32 aggro_flag;
+    f32 target_yaw;
+    void *sub_handler;
+    u8 pad_50[0x8];
+} ActorWorkWalk;
+
+typedef struct ActorWorkLinked {
+    u8 pad_00[0x8];
+    s8 anim_sub;
+    s8 anim_sub_b;
+    u8 pad_0A[0x2];
+    s8 hit_flag;
+    u8 pad_0D[0x1];
+    s8 phase;
+    s8 track_target;
+    s32 slot_counts[7];
+    void *sub_action;
+    f32 turn_start_yaw;
+    f32 turn_yaw_diff;
+    u8 pad_38[0x8];
+    s32 turn_count;
+    f32 offset_x;
+    f32 offset_y;
+    void *linked_ctrl;
+    u8 pad_50[0x8];
+} ActorWorkLinked;
+
+typedef struct ActorWorkAnchor {
+    u8 pad_00[0x8];
+    s8 hit_flag;
+    u8 pad_09[0x5];
+    s8 aim_active;
+    s8 sub_phase;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 countdown;
+    u8 pad_20[0x4];
+    s32 action_timer;
+    s32 dash_count;
+    void *anchor_pos;
+    f32 prev_dist;
+    f32 target_delta;
+    u8 pad_38[0x4];
+    f32 aim_pos[3];
+    f32 turn_rate;
+    f32 move_speed;
+    u8 pad_50[0x8];
+} ActorWorkAnchor;
+
+typedef struct ActorWorkSpawn {
+    u8 pad_00[0xB];
+    s8 active_flag;
+    s8 stance_flag;
+    s8 aim_head_flag;
+    s8 phase;
+    s8 track_target;
+    s32 action_timer;
+    s32 patrol_timer;
+    u8 pad_18[0x10];
+    s32 dash_count;
+    union {
+        s32 spawn_slot;
+        BoneFxHandle *linked;
+    } sub;
+    u8 pad_30[0x14];
+    s32 aggro_flag;
+    f32 offset_x;
+    f32 offset_y;
+    u8 pad_50[0x8];
+} ActorWorkSpawn;
+
+typedef struct ActorWorkAction {
+    u8 pad_00[0xE];
+    s8 aim_enabled;
+    s8 track_target;
+    s32 action_param;
+    u8 pad_14[0x10];
+    s32 action_timer;
+    s32 phase_timer;
+    void *action_fn;
+    s32 sub_counter;
+    u8 pad_34[0xC];
+    s32 sub_mode;
+    void *wing_action_fn;
+    s32 aim_yaw;
+    f32 wing_tilt;
+    u8 pad_50[0x8];
+} ActorWorkAction;
+
+typedef struct ActorWorkBeam {
+    u8 pad_00[0xE];
+    s8 turn_side;
+    s8 sub_phase;
+    u8 pad_10[0x4];
+    s32 idle_frames;
+    u8 pad_18[0x10];
+    s32 dash_count;
+    u8 pad_2C[0x1C];
+    union {
+        struct ModelBehavBeam *beam;
+        s32 raw;
+    } work48;
+    f32 target_yaw;
+    u8 pad_50[0x8];
+} ActorWorkBeam;
+
+typedef struct ActorWorkEffect {
+    u8 pad_00[0x14];
+    struct MapW30CEffect *effect;
+    u8 pad_18[0x28];
+    f32 goal_pos[3];
+    f32 breath_scale;
+    u8 pad_50[0x8];
+} ActorWorkEffect;
+
+typedef struct ActorWorkOrb {
+    u8 pad_00[0xE];
+    s8 turn_side;
+    s8 sub_phase;
+    u8 pad_10[0x38];
+    void *orb_fx;
+    f32 *orb_pos;
+    u8 pad_50[0x8];
+} ActorWorkOrb;
+
+typedef struct ActorAuxSfx {
+    u8 pad_00[0x150];
+    u8 sfx_params[11][2];
+    u8 pad_166[0x2];
+} ActorAuxSfx;
+
+typedef struct ActorAuxEvent {
+    u8 pad_00[0x151];
+    s8 ai_kind;
+    u8 pad_152[0x2];
+    u8 flyer_timer;
+    u8 pad_155[0x1];
+    s8 move_slot;
+    u8 pad_157[0xD];
+    void *event_fn;
+} ActorAuxEvent;
+
+typedef struct ActorAuxParam {
+    u8 pad_00[0x154];
+    s8 sub_param;
+    u8 pad_155[0x13];
+} ActorAuxParam;
+
+/* The controller of one actor (elements of active_actor_slots, 0x180 bytes each): its model
+   instance, the step machine (timer, state, handlers), motion, links to parent and child
+   controllers and the target. Two areas are used differently per kind of actor: `work` and
+   `aux` are laid out by the ActorWork* / ActorAux* records, one per layout. */
+struct ActorCtrl {
+    ModelInstance *actor;
+    u16 entity_id;
+    u8 bit_index;
+    u8 active;
+    u8 work[0x50];
+    u16 unk_58;
+    u8 flags;
+    u8 unk_5B;
+    s16 reset_flag;
+    u16 unk_5E;
+    u8 unk_60;
+    u8 pad_61[3];
+    s16 health;
+    s16 hit_damage;
+    u16 player_damage;
+    s16 unk_6A;
+    s16 step_timer;
+    s16 step_state;
+    s16 prev_step_timer;
+    s16 prev_step_state;
+    s16 wait_timer;
+    u64 sub_flag_a : 1;
+    u64 sub_flag_b : 1;
+    u64 unk_76 : 14;
+    u8 unk_78;
+    u8 voice_id;
+    u16 spell_mark;
+    u16 unk_7C;
+    s16 spell_rank;
+    f32 anchor_pos[4];
+    f32 velocity[4];
+    f32 fly_dir[4];
+    f32 gravity;
+    f32 push_scale;
+    ActorStepFn step_fn;
+    ActorStepFn prev_step_fn;
+    void *on_update;
+    void *on_hit_a;
+    void *on_hit_b;
+    void *on_damage;
+    void *on_default_mode;
+    void *on_check_guard;
+    void *on_alert;
+    void *on_in_range;
+    void *unk_E0;
+    f32 sight_range;
+    struct ActorCtrl *parent;
+    struct ActorCtrl *child;
+    struct ActorCtrl *sibling;
+    u8 pad_F4[4];
+    void *unk_F8;
+    u8 pad_FC[4];
+    s16 part_vals[8];
+    f32 target_a[4];
+    f32 cam_rot[4];
+    f32 *target_pos;
+    f32 *target_rot;
+    ActorTargetRange target_range;
+    u8 aux[0x18];
+    u8 pad_168[0x18];
+};
+
+/* A kind's record in the work or aux area overlays the controller (its members sit at
+   controller offsets) and is reached through a cast of the controller pointer. Not a union in
+   ActorCtrl: ee-gcc lets an access through a union alias everything, and an access through
+   &ctrl->work takes the address apart; both schedule differently from retail
+   (sentry_scout_update, map_w46_f_patrol_swoop). */
+#define ACTOR_WORK(ctrl, type) ((type *)(ctrl))
+#define ACTOR_AUX(ctrl, type) ((type *)(ctrl))
+/* 0x58..0x5F as one word: bits 16..23 are `flags` */
+#define ACTOR_STATUS_BITS(ctrl) (*(u64 *)&(ctrl)->unk_58)
+/* 0x70..0x77 as one word: bits 48 and 49 are sub_flag_a and sub_flag_b */
+#define ACTOR_ACTION_BITS(ctrl) (*(u64 *)&(ctrl)->prev_step_timer)
+
+/* Actor_SelectBestSlot's model instances hold a pointer to seven s16 scores where others
+   keep world_mat[2][0] */
+#define MODEL_SCORES(actor) (*(s16 **)&(actor)->world_mat[2][0])
+
+/* The controllers of the actors on the stage, and the player's. */
+extern ActorCtrl active_actor_slots[0x40];
+extern ActorCtrl player_actor_slot;
 #endif

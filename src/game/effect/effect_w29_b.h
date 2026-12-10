@@ -20,23 +20,6 @@ typedef struct {
 } EffectW29BActorMeta;
 
 typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u16 active; /* 0x004 */
-    u8 pad_06; /* 0x006 */
-    u8 slot_active; /* 0x007 */
-    u8 pad_08[0x52]; /* 0x008 */
-    u8 status_flags; /* 0x05A */
-    u8 pad_5B[0x09]; /* 0x05B */
-    s16 health; /* 0x064 */
-    u8 pad_66[0x14]; /* 0x066 */
-    u16 spell_mark; /* 0x07A */
-    u8 pad_7C[0x02]; /* 0x07C */
-    s16 spell_rank; /* 0x07E */
-    u8 pad_80[0x80]; /* 0x080 */
-    u8 extra_data[0x80]; /* 0x100 */
-} EffectW29BActorSlot;
-
-typedef struct {
     s16 resist_table[0x129]; /* 0x000 */
     u8 equip_data[0x20]; /* 0x252 */
 } EffectW29BPlayerStats;
@@ -64,7 +47,7 @@ typedef struct {
     s32 sub_timer; /* 0x14 */
     s32 state; /* 0x18 */
     u8 pad_1C[0x04]; /* 0x1C */
-    EffectW29BActorSlot *target; /* 0x20 */
+    ActorCtrl *target; /* 0x20 */
     u8 pad_24[0x0C]; /* 0x24 */
     f32 move_speed; /* 0x30 */
     u8 pad_34[0x1C]; /* 0x34 */
@@ -85,7 +68,7 @@ extern EffectW29BPlayerStats D_001FF8B0;
 extern EffectW29BSpellFunc D_0034BB30[];
 extern f32 effect_camera_spawn_pos[4];
 extern EffectW29BSpellFunc D_0034C0E0[];
-extern EffectW29BActorSlot *D_0034C320[];
+extern ActorCtrl *D_0034C320[];
 extern s32 D_0035C370;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
@@ -98,11 +81,11 @@ s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell);
 s32 effect_w29_b_copy_target_xz(EffectW29BSpell *spell);
 s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 void effect_w29_b_init_actor_target(
-        f32 *pos, EffectW29BDamageTarget *target, EffectW29BActorSlot *actor_slot);
+        f32 *pos, EffectW29BDamageTarget *target, ActorCtrl *actor_slot);
 void effect_w29_b_init_player_target(f32 *pos, EffectW29BDamageTarget *target);
-void effect_w29_b_max_actor_mark(EffectW29BActorSlot *actor_slot, s32 value);
-void effect_w29_b_max_actor_rank(EffectW29BActorSlot *actor_slot, s32 value);
-f32 effect_w29_b_get_actor_resist(EffectW29BActorSlot *actor_slot, s32 index);
+void effect_w29_b_max_actor_mark(ActorCtrl *actor_slot, s32 value);
+void effect_w29_b_max_actor_rank(ActorCtrl *actor_slot, s32 value);
+f32 effect_w29_b_get_actor_resist(ActorCtrl *actor_slot, s32 index);
 s32 effect_w29_b_get_target_bounds(
         EffectW29BSpell *spell, f32 *out_radius, f32 *out_half_height, f32 scale);
 f32 effect_w29_b_calc_launch_pitch(EffectW29BSpell *spell);

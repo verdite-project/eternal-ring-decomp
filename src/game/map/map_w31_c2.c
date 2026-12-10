@@ -1,6 +1,7 @@
 /* Enemy ambush state handler (0x001474C8 - 0x001475DB). */
 #include "common.h"
 #include "map/map_w31_c.h"
+#include "actor.h"
 
 extern s32 entity_w30_e_is_target_visible(void *ctrl);
 extern void enemy_set_orbit_dir(void *ctrl, f32 dir);
@@ -15,7 +16,7 @@ extern void map_w43_f_ambush_wait(void *ctrl);
 extern void map_w46_f_leap_approach(void *ctrl, void *target);
 extern f32 map_w46_a_strafe_orbit_step(void *ctrl, f32 param);
 
-void map_w31_c_state_ambush(MapW31CCtrl *ctrl) {
+void map_w31_c_state_ambush(ActorCtrl *ctrl) {
     switch (ctrl->step_state) {
     case 0:
         if (entity_w30_e_is_target_visible(ctrl) == 0) {

@@ -3,10 +3,10 @@
 #include "model/model_w48_d.h"
 #include "actor.h"
 
-extern f32 entity_w31_d_abs_turn_toward_target(ModelW48DCtrl *ctrl, f32 turn_rate);
-extern f32 entity_w31_d_move_forward_xz_velocity(ModelW48DCtrl *ctrl, f32 speed, f32 max_speed);
+extern f32 entity_w31_d_abs_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate);
+extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 speed, f32 max_speed);
 
-s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelInstance *target, s32 should_turn) {
+s32 model_w48_d_can_dodge_or_turn(ActorCtrl *ctrl, ModelInstance *target, s32 should_turn) {
     f32 delta[4];
     f32 yaw_diff;
     s32 result;
@@ -24,7 +24,7 @@ s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelInstance *target, s3
         delta[0] = ctrl->target_pos[0] - target->pos[0];
         delta[2] = ctrl->target_pos[2] - target->pos[2];
         in_front = 1;
-        if (!((delta[0] * ctrl->push_vec[0] + delta[2] * ctrl->push_vec[2]) >= 0.0f)) {
+        if (!((delta[0] * ctrl->velocity[0] + delta[2] * ctrl->velocity[2]) >= 0.0f)) {
             in_front = 0;
         }
 

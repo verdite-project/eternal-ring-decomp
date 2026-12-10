@@ -5,37 +5,38 @@
 #include "actor.h"
 #include "game/math.h"
 
-extern void collision_w39_h_flyer_update(ScriptBehavCtrl *ctrl, ModelInstance *actor);
-extern void collision_w47_g_flyer_fall_step(ScriptBehavCtrl *ctrl, ModelInstance *actor);
+extern void collision_w39_h_flyer_update(ActorCtrl *ctrl, ModelInstance *actor);
+extern void collision_w47_g_flyer_fall_step(ActorCtrl *ctrl, ModelInstance *actor);
 
-void script_behav_set_handlers_a(ScriptBehavCtrl *ctrl) {
+void script_behav_set_handlers_a(ActorCtrl *ctrl) {
     ctrl->on_update = collision_w39_h_flyer_update;
     ctrl->on_hit_a = script_behav_hit_return_a;
     ctrl->on_hit_b = script_behav_hit_return_a;
     ctrl->on_damage = script_behav_burst_run;
 }
 
-void script_behav_set_handlers_b(ScriptBehavCtrl *ctrl) {
+void script_behav_set_handlers_b(ActorCtrl *ctrl) {
     ctrl->on_update = collision_w39_h_flyer_update;
     ctrl->on_hit_a = script_behav_hit_return_b;
     ctrl->on_hit_b = script_behav_hit_return_b;
     ctrl->on_damage = collision_w47_g_flyer_fall_step;
 }
 
-void script_behav_set_anchor_range(ScriptBehavCtrl *ctrl, f32 *anchor_pos, f32 range_limit) {
+void script_behav_set_anchor_range(ActorCtrl *ctrl, f32 *anchor_pos, f32 range_limit) {
     if (anchor_pos == NULL) {
-        if (ctrl->anchor_pos == NULL) {
-            ctrl->anchor_pos = ctrl->anchor_buf;
+        if (ACTOR_WORK(ctrl, ActorWorkAnchor)->anchor_pos == NULL) {
+            ACTOR_WORK(ctrl, ActorWorkAnchor)->anchor_pos = ctrl->anchor_pos;
         }
     } else {
-        ctrl->anchor_pos = anchor_pos;
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->anchor_pos = anchor_pos;
     }
 
-    ctrl->alt.range_limit = range_limit;
+    ACTOR_WORK(ctrl, ActorWorkAnchor)->aim_pos[2] = range_limit;
 }
 
-s32 script_behav_is_within_anchor(ScriptBehavCtrl *ctrl) {
-    if (Vec_DistanceXZ(ctrl->actor->pos, ctrl->anchor_pos) <= ctrl->alt.range_limit) {
+s32 script_behav_is_within_anchor(ActorCtrl *ctrl) {
+    if (Vec_DistanceXZ(ctrl->actor->pos, ACTOR_WORK(ctrl, ActorWorkAnchor)->anchor_pos) <=
+            ACTOR_WORK(ctrl, ActorWorkAnchor)->aim_pos[2]) {
         return 1;
     }
 

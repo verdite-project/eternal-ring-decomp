@@ -3,12 +3,12 @@
 #include "enemy/enemy_w46_d.h"
 #include "actor.h"
 
-void enemy_w46_d_wyvern_takeoff_step(EnemyW46DCtrl *ctrl, ModelInstance *actor) {
+void enemy_w46_d_wyvern_takeoff_step(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         enemy_wyvern_set_action(ctrl, enemy_w40_g_update_wing_aim);
         func_0012FA18(ctrl, 1, 100000.0f);
-        ctrl->track_target = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
         ctrl->step_state++;
     /* fall through */
     case 1:

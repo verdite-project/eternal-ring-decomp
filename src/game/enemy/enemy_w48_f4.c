@@ -3,15 +3,15 @@
 #include "enemy/enemy_w48_f.h"
 #include "actor.h"
 
-s32 enemy_w48_f_caster_move(EnemyW48FCtrl *ctrl, ModelInstance *actor, s32 play_intro) {
+s32 enemy_w48_f_caster_move(ActorCtrl *ctrl, ModelInstance *actor, s32 play_intro) {
     s32 finished = 0;
-    s32 anim_id = (ctrl->phase != 0) ? 1 : 0xB;
-    s32 action_state = ctrl->action_timer;
-    s32 timer = ctrl->phase_timer + 1;
+    s32 anim_id = (ACTOR_WORK(ctrl, ActorWorkLinked)->phase != 0) ? 1 : 0xB;
+    s32 action_state = ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[5];
+    s32 timer = ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[6] + 1;
 
     switch (action_state) {
     case 0:
-        ctrl->phase ^= 1;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->phase ^= 1;
         anim_id = (anim_id == 1) ? 0xB : 1;
         action_state = 1;
     /* fallthrough */
@@ -45,8 +45,8 @@ s32 enemy_w48_f_caster_move(EnemyW48FCtrl *ctrl, ModelInstance *actor, s32 play_
         break;
     }
 
-    ctrl->action_timer = action_state;
-    ctrl->phase_timer = timer;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[5] = action_state;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[6] = timer;
 
     return finished;
 }

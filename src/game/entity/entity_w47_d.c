@@ -4,7 +4,7 @@
 #include "actor.h"
 #include "game/math.h"
 
-s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, EntityW47DCtrl *ctrl, f32 *target_pos) {
+s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos) {
     f32 clamped_pos[4];
     ModelInstance *actor;
     s32 clamped;

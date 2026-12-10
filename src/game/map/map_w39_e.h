@@ -5,15 +5,5 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x10]; /* 0x00 */
-    s32 action_timer; /* 0x10 */
-    u8 pad_14[0x18]; /* 0x14 */
-    void *linked; /* 0x2C */
-    u8 pad_30[0x3C]; /* 0x30 */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-} MapW39ECtrl;
-
-void map_w39_e_orb_sweep_attack(MapW39ECtrl *ctrl, ModelInstance *actor);
+void map_w39_e_orb_sweep_attack(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

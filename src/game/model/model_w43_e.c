@@ -4,15 +4,15 @@
 #include "actor.h"
 
 extern s32 entity_motion_op_b890(
-        ModelW43ECtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern void entity_w44_e_set_forward_velocity(ModelW43ECtrl *ctrl, f32 speed);
-extern f32 entity_w31_d_move_forward_xz_velocity(ModelW43ECtrl *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_turn_toward_target(ModelW43ECtrl *ctrl, f32 speed);
+        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
+extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 min_dist, f32 max_dist);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern void *entity_w41_b_set_band_step_handler(
-        ModelW43ECtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void model_act_a_attack_step(ModelW43ECtrl *ctrl, ModelInstance *target);
+        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern void model_act_a_attack_step(ActorCtrl *ctrl, ModelInstance *target);
 
-void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelInstance *target) {
+void model_w43_e_approach_step(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(
                 ctrl, model_act_a_attack_step, NULL, NULL, NULL, func_0013A050) != 0) {
         return;

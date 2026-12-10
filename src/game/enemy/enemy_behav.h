@@ -5,74 +5,26 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad04[4]; /* 0x004 */
-    s8 anim_sub; /* 0x008 */
-    u8 pad09[5]; /* 0x009 */
-    s8 phase_a; /* 0x00E */
-    s8 phase_b; /* 0x00F */
-    s32 action_timer; /* 0x010 */
-    s32 sub_timer; /* 0x014 */
-    u8 pad18[0x10]; /* 0x018 */
-    s32 move_mode; /* 0x028 */
-    s32 move_timer; /* 0x02C */
-    u8 pad30[0x18]; /* 0x030 */
-    f32 aim_yaw; /* 0x048 */
-    f32 turn_dir; /* 0x04C */
-    u8 pad50[4]; /* 0x050 */
-    f32 jump_height; /* 0x054 */
-    u8 pad58[2]; /* 0x058 */
-    u8 flags; /* 0x05A */
-    u8 pad5B[0x11]; /* 0x05B */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u16 prev_step_timer; /* 0x070 */
-    u16 prev_step_state; /* 0x072 */
-    s16 wait_limit; /* 0x074 */
-    u64 sub_flag_a : 1; /* 0x076 */
-    u64 sub_flag_b : 1; /* 0x076 */
-    u8 pad78[0x18]; /* 0x078 */
-    f32 velocity[4]; /* 0x090 */
-    u8 padA0[0x10]; /* 0x0A0 */
-    f32 gravity; /* 0x0B0 */
-    u8 padB4[0x0C]; /* 0x0B4 */
-    void *on_update; /* 0x0C0 */
-    void *on_hit_a; /* 0x0C4 */
-    void *on_hit_b; /* 0x0C8 */
-    void *on_damage; /* 0x0CC */
-    u8 padD0[0x10]; /* 0x0D0 */
-    void *on_die_fx; /* 0x0E0 */
-    u8 padE4[0x14]; /* 0x0E4 */
-    void *on_wake; /* 0x0F8 */
-    u8 padFC[0x34]; /* 0x0FC */
-    f32 *target_pos; /* 0x130 */
-    u8 pad134[0x18]; /* 0x134 */
-    f32 aim_threshold; /* 0x14C */
-    u8 pad150[4]; /* 0x150 */
-    s8 sub_param; /* 0x154 */
-} EnemyBehavCtrl;
-
-void enemy_leap_slam(EnemyBehavCtrl *ctrl);
-void enemy_leap_pursue(EnemyBehavCtrl *ctrl, ModelInstance *target);
-void enemy_behav_step_sub(EnemyBehavCtrl *ctrl, ModelInstance *target);
-void enemy_behav_recover_push(EnemyBehavCtrl *ctrl);
-void enemy_behav_hit_react(EnemyBehavCtrl *ctrl, ModelInstance *target);
-void enemy_behav_burst_die(EnemyBehavCtrl *ctrl, ModelInstance *target);
-s32 enemy_check_strafe_input(EnemyBehavCtrl *ctrl);
-void enemy_set_orbit_dir(EnemyBehavCtrl *ctrl, f32 dir);
-s32 enemy_update_strafe_approach(EnemyBehavCtrl *ctrl);
-void enemy_flip_orbit_dir(EnemyBehavCtrl *ctrl);
-void enemy_flyer_idle(EnemyBehavCtrl *ctrl);
-void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, ModelInstance *target);
-void enemy_flyer_pause(EnemyBehavCtrl *ctrl);
-void enemy_flyer_on_hit(EnemyBehavCtrl *ctrl);
-void enemy_flyer_on_wake(EnemyBehavCtrl *ctrl);
-void enemy_stalker_init(EnemyBehavCtrl *ctrl);
-void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, ModelInstance *target);
-void enemy_stalker_wait(EnemyBehavCtrl *ctrl);
-void enemy_stalker_die_fade(EnemyBehavCtrl *ctrl, ModelInstance *target);
-void enemy_hover_orbit(EnemyBehavCtrl *ctrl, ModelInstance *target);
+void enemy_leap_slam(ActorCtrl *ctrl);
+void enemy_leap_pursue(ActorCtrl *ctrl, ModelInstance *target);
+void enemy_behav_step_sub(ActorCtrl *ctrl, ModelInstance *target);
+void enemy_behav_recover_push(ActorCtrl *ctrl);
+void enemy_behav_hit_react(ActorCtrl *ctrl, ModelInstance *target);
+void enemy_behav_burst_die(ActorCtrl *ctrl, ModelInstance *target);
+s32 enemy_check_strafe_input(ActorCtrl *ctrl);
+void enemy_set_orbit_dir(ActorCtrl *ctrl, f32 dir);
+s32 enemy_update_strafe_approach(ActorCtrl *ctrl);
+void enemy_flip_orbit_dir(ActorCtrl *ctrl);
+void enemy_flyer_idle(ActorCtrl *ctrl);
+void enemy_flyer_swoop(ActorCtrl *ctrl, ModelInstance *target);
+void enemy_flyer_pause(ActorCtrl *ctrl);
+void enemy_flyer_on_hit(ActorCtrl *ctrl);
+void enemy_flyer_on_wake(ActorCtrl *ctrl);
+void enemy_stalker_init(ActorCtrl *ctrl);
+void enemy_stalker_patrol(ActorCtrl *ctrl, ModelInstance *target);
+void enemy_stalker_wait(ActorCtrl *ctrl);
+void enemy_stalker_die_fade(ActorCtrl *ctrl, ModelInstance *target);
+void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target);
 
 extern f32 D_0035BD3C;
 extern f32 D_0035BD58;

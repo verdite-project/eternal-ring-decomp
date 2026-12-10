@@ -14,17 +14,17 @@ extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w37_d_colossus_melee_attack(ColossusCtrl *ctrl, ModelInstance *actor);
-extern void map_w37_d_colossus_beam_attack(ColossusCtrl *ctrl, ModelInstance *actor);
-extern void map_w37_d_colossus_hover_wait(ColossusCtrl *ctrl);
-extern void map_w47_j_colossus_slam_attack(ColossusCtrl *ctrl, ModelInstance *actor);
+extern void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor);
+extern void map_w37_d_colossus_beam_attack(ActorCtrl *ctrl, ModelInstance *actor);
+extern void map_w37_d_colossus_hover_wait(ActorCtrl *ctrl);
+extern void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
-void colossus_patrol_step(ColossusCtrl *ctrl, ModelInstance *actor) {
+void colossus_patrol_step(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 next_timer;
 
     switch (ctrl->step_state) {
     case 0:
-        ctrl->action_timer = entity_rand_range(0x78, 0x1E0);
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = entity_rand_range(0x78, 0x1E0);
         ctrl->step_state += 1;
     /* fallthrough */
     case 1:
@@ -46,8 +46,8 @@ void colossus_patrol_step(ColossusCtrl *ctrl, ModelInstance *actor) {
         break;
     }
 
-    next_timer = ctrl->action_timer - 1;
-    ctrl->action_timer = next_timer;
+    next_timer = ACTOR_WORK(ctrl, ActorWorkAim)->action_timer - 1;
+    ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = next_timer;
     if ((next_timer < 0) && (entity_motion_op_ba30(actor, 1) != 0)) {
         actor->anim_flags &= 0xFE;
         entity_w31_d_pick_step_handler(
@@ -55,7 +55,7 @@ void colossus_patrol_step(ColossusCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void colossus_select_attack(ColossusCtrl *ctrl, ModelInstance *actor) {
+void colossus_select_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 threshold;
 
     threshold = 0x50;

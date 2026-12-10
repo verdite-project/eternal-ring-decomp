@@ -4,10 +4,11 @@
 #include "sdk/math.h"
 #include "game/entity.h"
 #include "sdk/stdlib.h"
+#include "actor.h"
 
 extern f64 fabs(f64 value);
 
-u16 entity_act_d_get_parent_id(EntityActDCtrl *ctrl) {
+u16 entity_act_d_get_parent_id(ActorCtrl *ctrl) {
     if (ctrl == NULL) {
         return 0;
     }
@@ -15,7 +16,7 @@ u16 entity_act_d_get_parent_id(EntityActDCtrl *ctrl) {
     return (ctrl->parent != NULL) ? ctrl->parent->entity_id : 0;
 }
 
-s32 entity_act_d_has_parent_id(EntityActDCtrl *ctrl, s32 target_id) {
+s32 entity_act_d_has_parent_id(ActorCtrl *ctrl, s32 target_id) {
     u16 model_id;
 
     if (ctrl == NULL) {
@@ -62,12 +63,12 @@ f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta) {
     return sum;
 }
 
-void entity_act_d_set_mode(EntityActDCtrl *ctrl, u8 mode) {
-    ctrl->mode = mode;
+void entity_act_d_set_mode(ActorCtrl *ctrl, u8 mode) {
+    ctrl->unk_5B = mode;
     ctrl->step_state = 0;
     ctrl->step_timer = 0;
 }
 
-s32 entity_act_d_is_past_anim_end(EntityActDCtrl *ctrl, s16 frame) {
+s32 entity_act_d_is_past_anim_end(ActorCtrl *ctrl, s16 frame) {
     return frame >= ((EntityActDAnimData *)ctrl->actor->data)->max_frame;
 }

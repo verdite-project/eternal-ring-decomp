@@ -9,18 +9,18 @@
 #include "game/math.h"
 
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
-extern u8 entity_alloc_voice(EffectBehavCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern void entity_free_voice(EffectBehavCtrl *ctrl, s32 stop_flag);
-extern void entity_act_c_step_ctrl_masked(EffectBehavCtrl *ctrl, s32 slot);
+extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
+extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
+extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
-        EffectBehavCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
+        ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void entity_act_e_deactivate(EffectBehavCtrl *ctrl);
-extern void map_w30_d_dive_reset(EffectBehavCtrl *ctrl, ModelInstance *actor);
+extern void entity_act_e_deactivate(ActorCtrl *ctrl);
+extern void map_w30_d_dive_reset(ActorCtrl *ctrl, ModelInstance *actor);
 
-void effect_behav_dive_finish(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_behav_dive_finish(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 pos[4];
 
     switch (ctrl->step_state) {
@@ -28,8 +28,8 @@ void effect_behav_dive_finish(EffectBehavCtrl *ctrl, ModelInstance *actor) {
         entity_alloc_voice(ctrl, 5, 0x7F, actor->pos, D_0035BFD0);
         entity_act_c_blend_channels(ctrl, 7, 1, ctrl->step_timer, 0x14, 0, 0.2f);
         ctrl->step_state++;
-        ctrl->action_timer = 0;
-        ctrl->accel_y = D_0035BFBC;
+        ACTOR_WORK(ctrl, ActorWorkSpawn)->action_timer = 0;
+        ctrl->gravity = D_0035BFBC;
         ctrl->step_timer = 0;
     /* fallthrough */
     case 1:
@@ -39,8 +39,9 @@ void effect_behav_dive_finish(EffectBehavCtrl *ctrl, ModelInstance *actor) {
 
         entity_act_h_ease_angle_toward(&actor->rot[0], 3.1241393f, D_0035BF84);
         if (actor->pos[1] > player_tilt_angle[0]) {
-            if (D_0035BF74 < (f32)(++ctrl->action_timer)) {
-                effect_behav_copy_spawn_pos(pos, ctrl, ctrl->sub.spawn_slot);
+            if (D_0035BF74 < (f32)(++ACTOR_WORK(ctrl, ActorWorkSpawn)->action_timer)) {
+                effect_behav_copy_spawn_pos(
+                        pos, ctrl, ACTOR_WORK(ctrl, ActorWorkSpawn)->sub.spawn_slot);
                 func_00158480(3, pos, actor->rot, (s32)D_0035BF80, D_0035BF78, D_0035BF7C);
                 ctrl->step_state++;
             }
@@ -60,10 +61,10 @@ void effect_behav_dive_finish(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     actor->pos[1] += ctrl->velocity[1];
 }
 
-void effect_behav_primary_update(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_behav_primary_update(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_w31_a_update_actor_matrices(ctrl->actor);
-    if (ctrl->track_target != 0) {
+    if (ACTOR_WORK(ctrl, ActorWorkSpawn)->track_target != 0) {
         effect_behav_set_neck_visible(actor, 1);
         effect_behav_aim_neck_bones(ctrl, actor);
     } else {
@@ -77,29 +78,29 @@ void effect_behav_primary_update(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     }
 
     entity_act_c_step_ctrl_masked(ctrl, 2);
-    if (ctrl->phase != 0) {
+    if (ACTOR_WORK(ctrl, ActorWorkSpawn)->phase != 0) {
         Vector_Add(actor->pos, actor->pos, actor->bones[0].local_pos);
         actor->bones[0].local_pos[0] = 0.0f;
         actor->bones[0].local_pos[1] = 0.0f;
         actor->bones[0].local_pos[2] = 0.0f;
     }
 
-    ctrl->phase = 0;
+    ACTOR_WORK(ctrl, ActorWorkSpawn)->phase = 0;
 }
 
-void effect_behav_retract_step(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_behav_retract_step(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         entity_free_voice(ctrl, 0);
-        ctrl->track_target = 0;
+        ACTOR_WORK(ctrl, ActorWorkSpawn)->track_target = 0;
         func_0012FA18(ctrl, 1, D_0035BF88);
         ctrl->step_state++;
     /* fallthrough */
     case 1:
         if (entity_act_c_blend_channels(ctrl, 7, 2, ctrl->step_timer, 0x3C, 0, 0.15f) != 0) {
             ctrl->step_state++;
-            ctrl->param_b4 = 0.3f;
-            ctrl->accel_y = D_0035BFCC;
+            ctrl->push_scale = 0.3f;
+            ctrl->gravity = D_0035BFCC;
             ctrl->velocity[1] = 0.0f;
         }
 

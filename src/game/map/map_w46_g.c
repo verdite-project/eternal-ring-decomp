@@ -12,11 +12,11 @@ extern void hover_entity_on_alert_rise(void *ctrl, void *actor);
 extern void map_w38_g_hover_guard_drop_step(void *ctrl, void *actor);
 extern s32 sentinel_beacon_linked_active(void *ctrl);
 
-void map_w46_g_beacon_alert_step(MapW46GCtrl *ctrl) {
+void map_w46_g_beacon_alert_step(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         if ((sentinel_beacon_linked_active(ctrl) != 0) &&
                 (entity_w31_d_get_step_handler(ctrl) != (void *)map_w38_g_hover_guard_drop_step)) {
-            entity_w31_d_queue_step_handler(ctrl->linked, hover_entity_on_alert_rise);
+            entity_w31_d_queue_step_handler(ctrl->child, hover_entity_on_alert_rise);
         }
 
         ctrl->wait_timer = 0x3C;
@@ -28,13 +28,13 @@ void map_w46_g_beacon_alert_step(MapW46GCtrl *ctrl) {
     }
 }
 
-void map_w46_g_beacon_shrink_step(MapW46GCtrl *ctrl, ModelInstance *actor) {
+void map_w46_g_beacon_shrink_step(ActorCtrl *ctrl, ModelInstance *actor) {
     ActorInfo *scale_ref;
     f32 scale;
 
     if (ctrl->step_state == 0) {
         if (sentinel_beacon_linked_active(ctrl) != 0) {
-            entity_w31_d_queue_step_handler(ctrl->linked, ctrl->linked->on_death);
+            entity_w31_d_queue_step_handler(ctrl->child, ctrl->child->on_damage);
         }
 
         ctrl->step_state += 1;

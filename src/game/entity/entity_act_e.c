@@ -3,11 +3,12 @@
 #include "entity/entity_act_e.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "actor.h"
 
-void entity_act_e_init_targets(EntityActECtrl *ctrl) {
+void entity_act_e_init_targets(ActorCtrl *ctrl) {
     f32 delta[4];
     f32 *target_a = ctrl->target_a;
-    f32 *target_b = ctrl->target_b;
+    f32 *target_b = ctrl->cam_rot;
 
     Vector_Copy(target_a, ctrl->actor->pos);
     delta[0] = game_camera[0] - ctrl->target_a[0];
@@ -16,15 +17,15 @@ void entity_act_e_init_targets(EntityActECtrl *ctrl) {
     Vector_Scale(delta, delta, entity_rand_range_f32(0.2f, 0.99f));
     Vector_Add(target_a, target_a, delta);
     Vector_Copy(target_b, &game_camera[4]);
-    ctrl->target_a_ptr = target_a;
-    ctrl->target_b_ptr = target_b;
+    ctrl->target_pos = target_a;
+    ctrl->target_rot = target_b;
 }
 
-void entity_act_e_dispatch_actor_action(EntityActECtrl *ctrl) {
+void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl) {
     func_00131930(ctrl, ctrl->actor, ctrl->entity_id);
 }
 
-void entity_act_e_deactivate(EntityActECtrl *ctrl) {
+void entity_act_e_deactivate(ActorCtrl *ctrl) {
     ctrl->health = 0;
     ctrl->flags |= 0x80;
 }

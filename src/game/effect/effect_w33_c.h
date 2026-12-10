@@ -9,14 +9,6 @@
 #include "actor.h"
 
 typedef struct {
-    ModelInstance *actor; /* 0x00 */
-    u16 active; /* 0x04 */
-    u8 bit_index; /* 0x06 */
-    u8 slot_active; /* 0x07 */
-    u8 pad_08[0x178]; /* 0x08 */
-} EffectW33CActorSlot;
-
-typedef struct {
     u8 pad_00[0x14]; /* 0x00 */
     f32 range; /* 0x14 */
 } EffectW33CSpellMeta;
@@ -31,7 +23,7 @@ typedef struct {
     s32 sub_timer; /* 0x14 */
     s32 state; /* 0x18 */
     u8 pad_1C[0x04]; /* 0x1C */
-    EffectW33CActorSlot *target; /* 0x20 */
+    ActorCtrl *target; /* 0x20 */
     u8 pad_24[0x2C]; /* 0x24 */
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */
@@ -50,10 +42,10 @@ extern ParticleExtra effect_particle_extra;
 extern f32 effect_camera_spawn_pos[4];
 extern const Vec4 D_00355A50;
 
-extern EffectW33CActorSlot *func_00111348(f32 *pos, f32 *out_pos, f32 range);
+extern ActorCtrl *func_00111348(f32 *pos, f32 *out_pos, f32 range);
 void effect_w33_c_find_spell_target(EffectW33CSpell *spell);
-s32 effect_w33_c_is_actor_hit(EffectW33CSpell *spell, EffectW33CActorSlot *actor_slot);
-void effect_w33_c_mark_actor_hit(EffectW33CSpell *spell, EffectW33CActorSlot *actor_slot);
+s32 effect_w33_c_is_actor_hit(EffectW33CSpell *spell, ActorCtrl *actor_slot);
+void effect_w33_c_mark_actor_hit(EffectW33CSpell *spell, ActorCtrl *actor_slot);
 u64 effect_w33_c_is_player_hit(EffectW33CSpell *spell);
 void effect_w33_c_mark_player_hit(EffectW33CSpell *spell);
 s32 effect_w33_c_follow_target_center(EffectW33CSpell *spell);

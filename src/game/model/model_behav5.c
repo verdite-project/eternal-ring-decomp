@@ -10,15 +10,15 @@ extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern s32 model_w46_i_sentinel_set_beam_alpha(ModelBehavCtrl *ctrl, f32 alpha);
-extern void model_w41_d_sentinel_start_dash(ModelBehavCtrl *ctrl, s32 band);
+extern s32 model_w46_i_sentinel_set_beam_alpha(ActorCtrl *ctrl, f32 alpha);
+extern void model_w41_d_sentinel_start_dash(ActorCtrl *ctrl, s32 band);
 
-void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelInstance *target) {
-    if (ctrl->state_flags == 0x3C) {
-        ctrl->sub_phase = 1;
+void model_behav_sentinel_update(ActorCtrl *ctrl, ModelInstance *target) {
+    if (ctrl->entity_id == 0x3C) {
+        ACTOR_WORK(ctrl, ActorWorkBeam)->sub_phase = 1;
     }
 
-    if (ctrl->sub_phase != 0) {
+    if (ACTOR_WORK(ctrl, ActorWorkBeam)->sub_phase != 0) {
         target->bones[4].skip_anim = 1;
         entity_act_c_step_ctrl(ctrl, target);
         entity_w31_a_update_actor_matrices(target);
@@ -29,20 +29,20 @@ void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelInstance *target) {
     }
 }
 
-void model_behav_sentinel_clear_beam(ModelBehavCtrl *ctrl) {
+void model_behav_sentinel_clear_beam(ActorCtrl *ctrl) {
     model_w46_i_sentinel_set_beam_alpha(ctrl, 0.0f);
 }
 
-void model_behav_sentinel_on_damage(ModelBehavCtrl *ctrl) {
+void model_behav_sentinel_on_damage(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
-        ctrl->sub_phase = 0;
+        ACTOR_WORK(ctrl, ActorWorkBeam)->sub_phase = 0;
         ctrl->push_scale = 1.0f;
         model_w46_i_sentinel_set_beam_alpha(ctrl, 0.0f);
     }
 
     if (effect_push_step_primary(ctrl, 3) != 0) {
         ctrl->push_scale = 0.6f;
-        ctrl->sub_phase = 1;
+        ACTOR_WORK(ctrl, ActorWorkBeam)->sub_phase = 1;
         entity_w31_d_queue_step_handler(ctrl, model_behav_sentinel_idle);
         model_w41_d_sentinel_start_dash(ctrl, entity_ctrl_get_target_band(ctrl));
     }

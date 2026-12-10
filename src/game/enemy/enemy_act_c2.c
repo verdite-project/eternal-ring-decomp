@@ -2,12 +2,13 @@
 #include "common.h"
 #include "enemy/enemy_act_c.h"
 #include "game/entity.h"
+#include "actor.h"
 
-void enemy_act_c_hover_wait(EnemyActCCtrl *ctrl) {
+void enemy_act_c_hover_wait(ActorCtrl *ctrl) {
     s32 band;
 
     if (ctrl->step_state == 0) {
-        ctrl->wait_limit = entity_rand_range(0x1E0, 0x2D0);
+        ctrl->wait_timer = entity_rand_range(0x1E0, 0x2D0);
         ctrl->step_state++;
     }
 
@@ -19,7 +20,7 @@ void enemy_act_c_hover_wait(EnemyActCCtrl *ctrl) {
     }
 
     entity_act_c_blend_channels(ctrl, 3, 0xE, ctrl->step_timer, 0x3C, 1, 0.1f);
-    if (ctrl->step_timer > ctrl->wait_limit) {
+    if (ctrl->step_timer > ctrl->wait_timer) {
         switch (band) {
         case 0:
             entity_w31_d_queue_step_handler(ctrl, enemy_act_c_lunge);

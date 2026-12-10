@@ -5,15 +5,15 @@
 #include "game/math.h"
 
 s32 ring_cast_a_snap_to_target_center(RingCastASpell *spell) {
-    ActiveActorSlot *target_slot;
+    ActorCtrl *target_slot;
 
     target_slot = spell->target_actor;
     if (target_slot == NULL) {
         return -1;
     }
 
-    Vector_Copy(spell->pos, target_slot->actor->position);
-    spell->pos[1] -= ((ModelInstance *)target_slot->actor)->height * 0.5f;
+    Vector_Copy(spell->pos, target_slot->actor->pos);
+    spell->pos[1] -= target_slot->actor->height * 0.5f;
 
     return 0;
 }

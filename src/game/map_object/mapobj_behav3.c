@@ -10,33 +10,33 @@
 #include "game/entity.h"
 #include "sdk/math.h"
 
-extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
-        s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
 extern s32 entity_w46_h_clamp_and_check_pos(
-        f32 *out, MapObjBehavCtrl *ctrl, f32 *pos); // match: out is f32 *vec
-extern s32 entity_w31_d_queue_step_handler(MapObjBehavCtrl *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(MapObjBehavCtrl *ctrl);
-extern void entity_act_e_deactivate(MapObjBehavCtrl *ctrl);
+        f32 *out, ActorCtrl *ctrl, f32 *pos); // match: out is f32 *vec
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
+extern void entity_act_e_deactivate(ActorCtrl *ctrl);
 // match: callback signature in mapobj_behav3.c
 extern void map_w30_c_flyer_idle_setup(void);
 extern void map_w41_h_flyer_takeoff(void *ctrl, void *actor);
 extern void map_w41_h_flyer_hover(void *ctrl);
 
-void mapobj_flyer_on_hit(MapObjBehavCtrl *ctrl) {
+void mapobj_flyer_on_hit(ActorCtrl *ctrl) {
     ctrl->velocity[1] += D_0035BECC;
     if (ctrl->step_state == 0) {
-        ctrl->move_active = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
     }
 
     ctrl->velocity[1] += 0.1f;
-    if (effect_sfx_and_step_motion((EffectController *)ctrl, 3, 1) != 0) {
+    if (effect_sfx_and_step_motion(ctrl, 3, 1) != 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w41_h_flyer_hover);
     }
 }
 
-void mapobj_flyer_on_die(MapObjBehavCtrl *ctrl) {
+void mapobj_flyer_on_die(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ctrl->step_state += 1;
     }
@@ -46,11 +46,11 @@ void mapobj_flyer_on_die(MapObjBehavCtrl *ctrl) {
     }
 }
 
-s32 mapobj_flyer_is_idle_state(MapObjBehavCtrl *ctrl) {
+s32 mapobj_flyer_is_idle_state(ActorCtrl *ctrl) {
     return entity_w31_d_get_step_handler(ctrl) == map_w30_c_flyer_idle_setup;
 }
 
-s32 mapobj_flyer_get_alert_level(MapObjBehavCtrl *ctrl) {
+s32 mapobj_flyer_get_alert_level(ActorCtrl *ctrl) {
     void *handler = entity_w31_d_get_step_handler(ctrl);
 
     if ((handler == map_w41_h_flyer_takeoff) || (handler == ctrl->on_damage) ||
@@ -61,24 +61,24 @@ s32 mapobj_flyer_get_alert_level(MapObjBehavCtrl *ctrl) {
     return 1;
 }
 
-s32 mapobj_flyer_play_anim_a(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed) {
-    if (ctrl->aim_active != anim_id) {
-        ctrl->aim_active = anim_id;
-        ctrl->motion_timer_a = 0;
+s32 mapobj_flyer_play_anim_a(ActorCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed) {
+    if (ACTOR_WORK(ctrl, ActorWorkAim)->phase != anim_id) {
+        ACTOR_WORK(ctrl, ActorWorkAim)->phase = anim_id;
+        ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = 0;
     }
 
-    return entity_act_c_blend_or_play(
-            ctrl, 0, (u8)anim_id, ctrl->motion_timer_a, (s16)blend, speed, flags);
+    return entity_act_c_blend_or_play(ctrl, 0, (u8)anim_id,
+            ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer, (s16)blend, speed, flags);
 }
 
-s32 mapobj_flyer_play_anim_b(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed) {
-    if (ctrl->track_active != anim_id) {
-        ctrl->track_active = anim_id;
-        ctrl->motion_timer_b = 0;
+s32 mapobj_flyer_play_anim_b(ActorCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed) {
+    if (ACTOR_WORK(ctrl, ActorWorkAim)->track_target != anim_id) {
+        ACTOR_WORK(ctrl, ActorWorkAim)->track_target = anim_id;
+        ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
     }
 
-    return entity_act_c_blend_or_play(
-            ctrl, 1, (u8)anim_id, ctrl->motion_timer_b, (s16)blend, speed, flags);
+    return entity_act_c_blend_or_play(ctrl, 1, (u8)anim_id,
+            ACTOR_WORK(ctrl, ActorWorkAim)->move_timer, (s16)blend, speed, flags);
 }
 
 void mapobj_flyer_tilt_wings(ModelInstance *actor, f32 pitch_angle) {
@@ -111,13 +111,13 @@ void mapobj_flyer_tilt_wings(ModelInstance *actor, f32 pitch_angle) {
     }
 }
 
-void mapobj_flyer_set_goal_pos(MapObjBehavCtrl *ctrl, f32 pos_x, f32 pos_y, f32 pos_z) {
-    ctrl->goal_pos[0] = pos_x;
-    ctrl->goal_pos[1] = pos_y;
-    ctrl->goal_pos[2] = pos_z;
+void mapobj_flyer_set_goal_pos(ActorCtrl *ctrl, f32 pos_x, f32 pos_y, f32 pos_z) {
+    ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] = pos_x;
+    ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1] = pos_y;
+    ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = pos_z;
 }
 
-void mapobj_flyer_set_orbit_goal(MapObjBehavCtrl *ctrl, f32 angle, f32 height, f32 radius) {
+void mapobj_flyer_set_orbit_goal(ActorCtrl *ctrl, f32 angle, f32 height, f32 radius) {
     f32 adj_angle = HALF_PI - angle;
     f32 goal[4];
     f32 *target = ctrl->target_pos;

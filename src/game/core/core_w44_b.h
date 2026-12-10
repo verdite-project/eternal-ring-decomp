@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/libgraph.h"
+#include "actor.h"
 
 #define CORE_W44_B_MEMORY_POOL_CLEAR_WORDS 0x540000
 #define CORE_W44_B_MEMORY_ARENA_SUB_OFFSET 0x30000
@@ -38,7 +39,6 @@ extern CoreW44BRenderWork player_render_work;
 extern u8 D_001FFAF2[];
 extern u8 D_00204360[];
 extern u32 memory_work_buf_primary[];
-extern u8 active_actor_slots[];
 extern u32 memory_arena_primary_size;
 extern u32 memory_arena_mid_size;
 extern u32 memory_arena_tail_size;

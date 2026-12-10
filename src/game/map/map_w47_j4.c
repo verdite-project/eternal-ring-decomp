@@ -7,11 +7,12 @@
 
 extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
 
-void map_w47_j_hover_ease_pitch(MapW47JCtrl *ctrl, f32 target_y, f32 rate) {
+void map_w47_j_hover_ease_pitch(ActorCtrl *ctrl, f32 target_y, f32 rate) {
     ModelInstance *actor;
     f32 dist;
 
     actor = ctrl->actor;
     dist = entity_ctrl_dist_xz_to_target(ctrl);
-    entity_act_h_ease_angle_toward(&ctrl->pitch, atan2f(target_y - actor->pos[1], dist), rate);
+    entity_act_h_ease_angle_toward(&ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0],
+            atan2f(target_y - actor->pos[1], dist), rate);
 }

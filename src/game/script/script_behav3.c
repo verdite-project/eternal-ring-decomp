@@ -8,21 +8,20 @@
 #include "game/math.h"
 
 extern s32 entity_motion_op_b890(
-        ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 func_0012F9C0(ScriptBehavCtrl *ctrl, s32 channel);
-extern f32 entity_ctrl_dist_xz_to_target(ScriptBehavCtrl *ctrl);
-extern s32 entity_ctrl_get_target_band(ScriptBehavCtrl *ctrl);
-extern f32 entity_w31_d_turn_toward_target(ScriptBehavCtrl *ctrl, f32 speed);
-extern f32 entity_w31_d_abs_turn_toward_target(ScriptBehavCtrl *ctrl, f32 speed);
-extern s32 entity_w31_d_queue_step_handler(ScriptBehavCtrl *ctrl, void *handler);
+        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern f32 entity_ctrl_dist_xz_to_target(ActorCtrl *ctrl);
+extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
+extern f32 entity_w31_d_abs_turn_toward_target(ActorCtrl *ctrl, f32 speed);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
-        ScriptBehavCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);
+        ActorCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);
 extern void *entity_w41_b_set_band_step_handler(
-        ScriptBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
-ScriptBehavCtrl *script_behav_find_front_peer(
-        ScriptBehavCtrl *ctrl, ScriptBehavCtrl *node, f32 *best_dist) {
-    ScriptBehavCtrl *best_node;
+ActorCtrl *script_behav_find_front_peer(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist) {
+    ActorCtrl *best_node;
     f32 diff[4];
     f32 dist;
     f32 chosen_dist;
@@ -56,17 +55,17 @@ ScriptBehavCtrl *script_behav_find_front_peer(
     return best_node;
 }
 
-void script_behav_init_action_timer(ScriptBehavCtrl *ctrl) {
-    if (ctrl->action_timer == 0) {
+void script_behav_init_action_timer(ActorCtrl *ctrl) {
+    if (ACTOR_WORK(ctrl, ActorWorkAnchor)->action_timer == 0) {
         func_0012F9C0(ctrl, 2);
-        ctrl->action_timer = entity_rand_range(0xB4, 0x12C);
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->action_timer = entity_rand_range(0xB4, 0x12C);
     }
 }
 
-void script_behav_init_guard(ScriptBehavCtrl *ctrl) {
+void script_behav_init_guard(ActorCtrl *ctrl) {
     ModelInstance *actor;
 
-    ctrl->move_speed = 1.0f;
+    ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed = 1.0f;
     actor = ctrl->actor;
     ctrl->on_update = script_behav_guard_update;
     ctrl->on_hit_a = script_behav_guard_on_hit;
@@ -76,18 +75,18 @@ void script_behav_init_guard(ScriptBehavCtrl *ctrl) {
         actor->clip_dist = 3000.0f;
     }
 
-    ctrl->state_flag = (s8)D_0035BABC;
+    ACTOR_AUX(ctrl, ActorAuxEvent)->move_slot = (s8)D_0035BABC;
     script_behav_set_shield_flag(ctrl, 0);
     entity_w31_d_queue_step_handler(ctrl, script_behav_guard_idle_enter);
 }
 
-void script_behav_guard_idle_enter(ScriptBehavCtrl *ctrl) {
+void script_behav_guard_idle_enter(ActorCtrl *ctrl) {
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.1f);
     entity_w41_b_set_band_step_handler(ctrl, script_behav_guard_attack, script_behav_guard_alert,
             script_behav_guard_alert, func_0013BD90, NULL);
 }
 
-void script_behav_guard_patrol(ScriptBehavCtrl *ctrl) {
+void script_behav_guard_patrol(ActorCtrl *ctrl) {
     f32 cur_dist;
 
     script_behav_guard_reset_anim(ctrl);
@@ -100,33 +99,36 @@ void script_behav_guard_patrol(ScriptBehavCtrl *ctrl) {
 
     entity_w31_d_turn_toward_target(ctrl, 20.0f);
     if (ctrl->step_state == 0) {
-        ctrl->count_14 = 0;
-        ctrl->count_18 = 0;
-        ctrl->countdown = entity_rand_range(1, 0x14);
-        ctrl->prev_dist = entity_ctrl_dist_xz_to_target(ctrl);
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_14 = 0;
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_18 = 0;
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->countdown = entity_rand_range(1, 0x14);
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist = entity_ctrl_dist_xz_to_target(ctrl);
         ctrl->step_state++;
     } else {
         cur_dist = entity_ctrl_dist_xz_to_target(ctrl);
-        if (cur_dist == ctrl->prev_dist) {
-            ctrl->timer_10++;
-        } else if (cur_dist < ctrl->prev_dist) {
-            ctrl->count_14++;
+        if (cur_dist == ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist) {
+            ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_10++;
+        } else if (cur_dist < ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist) {
+            ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_14++;
         } else {
-            ctrl->count_18++;
+            ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_18++;
         }
 
-        ctrl->prev_dist = cur_dist;
-        if (--ctrl->countdown <= 0) {
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist = cur_dist;
+        if (--ACTOR_WORK(ctrl, ActorWorkAnchor)->countdown <= 0) {
             if (entity_ctrl_get_target_band(ctrl) < 3) {
-                if (ctrl->count_14 > ctrl->count_18) {
+                if (ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_14 >
+                        ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_18) {
                     entity_w31_d_queue_step_handler(ctrl, script_behav_guard_patrol);
                 } else {
                     entity_w31_d_pick_step_handler(ctrl, 0x46, script_behav_guard_alert, NULL);
                     entity_w31_d_pick_step_handler(ctrl, 0x1E, func_0013BD90, NULL);
                 }
-            } else if (ctrl->count_14 > ctrl->count_18) {
+            } else if (ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_14 >
+                       ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_18) {
                 entity_w31_d_queue_step_handler(ctrl, func_0013BD90);
-            } else if (ctrl->count_18 > ctrl->timer_10) {
+            } else if (ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_18 >
+                       ACTOR_WORK(ctrl, ActorWorkAnchor)->unk_10) {
                 if (entity_w31_d_pick_step_handler(ctrl, 0xA, func_0013BD90, NULL) == 0) {
                     entity_w31_d_pick_step_handler(ctrl, 2, script_behav_guard_turn_wait, NULL);
                 }

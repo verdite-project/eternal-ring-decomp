@@ -3,10 +3,7 @@
 #define ER_ENTITY_ENTITY_W46_H_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x150]; /* 0x000 */
-} EntityW46HCtrl;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x10]; /* 0x00 */
@@ -16,11 +13,11 @@ typedef struct {
     f32 move_speed; /* 0x30 */
 } EntityW46HSpell;
 
-extern s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW46HCtrl *ctrl, f32 *target_pos);
-extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EntityW46HCtrl *ctrl, f32 *pos);
+extern s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
+extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 extern EntityW46HSpell *effect_w29_b_spawn_spell(
         s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
-s32 entity_w46_h_clamp_and_check_pos(f32 *out_pos, EntityW46HCtrl *ctrl, f32 *target_pos);
+s32 entity_w46_h_clamp_and_check_pos(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
 EntityW46HSpell *entity_w46_h_spawn_spell_params(
         f32 *pos, s32 max_timer, s32 sub_timer, f32 move_speed);
 #endif

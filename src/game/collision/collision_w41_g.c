@@ -4,10 +4,10 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern void *entity_w31_d_get_step_handler(CollisionW41GCtrl *ctrl);
-extern void script_behav_boss_idle(CollisionW41GCtrl *ctrl);
+extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
+extern void script_behav_boss_idle(ActorCtrl *ctrl);
 
-void collision_w41_g_ease_bone_aim(CollisionW41GCtrl *ctrl, ModelInstance *actor) {
+void collision_w41_g_ease_bone_aim(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 unused_vec[4];
     f32 raw_yaw;
     f32 aim_yaw;

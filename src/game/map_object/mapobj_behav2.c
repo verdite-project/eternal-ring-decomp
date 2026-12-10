@@ -4,10 +4,10 @@
 #include "actor.h"
 
 extern s32 Actor_SelectBestSlot(ModelInstance *actor);
-extern s32 entity_w31_d_queue_step_handler(MapObjBehavCtrl *ctrl, void *handler);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void map_w41_h_flyer_takeoff(void *ctrl, void *actor);
 
-s32 mapobj_flyer_check_aggro(MapObjBehavCtrl *ctrl) {
+s32 mapobj_flyer_check_aggro(ActorCtrl *ctrl) {
     if (mapobj_flyer_is_idle_state(ctrl) != 0) {
         if (mapobj_flyer_get_variant_idx(ctrl) == 6) {
             mapobj_flyer_start_death(ctrl);
@@ -21,7 +21,7 @@ s32 mapobj_flyer_check_aggro(MapObjBehavCtrl *ctrl) {
     return mapobj_flyer_get_alert_level(ctrl);
 }
 
-s32 mapobj_flyer_check_slot_aggro(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
+s32 mapobj_flyer_check_slot_aggro(ActorCtrl *ctrl, ModelInstance *actor) {
     if (mapobj_flyer_is_idle_state(ctrl) != 0) {
         if (mapobj_flyer_get_variant_idx(ctrl) == Actor_SelectBestSlot(actor)) {
             mapobj_flyer_start_death(ctrl);

@@ -18,29 +18,10 @@ typedef struct {
     f32 pos[4]; /* 0x10 */
 } MapW48EHitInfo;
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x0C]; /* 0x004 */
-    s32 action_param; /* 0x010 */
-    u8 pad_14[0x2C]; /* 0x014 */
-    s32 sub_mode; /* 0x040 */
-    u8 pad_44[0x28]; /* 0x044 */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[4]; /* 0x070 */
-    s16 wait_limit; /* 0x074 */
-} MapW48EWingCtrl;
-
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x38]; /* 0x004 */
-    f32 roll_angle; /* 0x03C */
-} MapW48EFlyerCtrl;
-
-void map_w48_e_wing_strafe_shoot(MapW48EWingCtrl *ctrl);
-s32 map_w48_e_winged_fire_spell(MapW48EWingCtrl *ctrl, s32 anim_id, s32 step_timer);
+void map_w48_e_wing_strafe_shoot(ActorCtrl *ctrl);
+s32 map_w48_e_winged_fire_spell(ActorCtrl *ctrl, s32 anim_id, s32 step_timer);
 void map_w48_e_flyer_evade_check(
-        MapW48EFlyerCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info);
+        ActorCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info);
 
 extern sceVu0FMATRIX identity_matrix;
 extern f32 D_0035BEE4;

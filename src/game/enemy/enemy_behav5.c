@@ -22,11 +22,11 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w38_h_flyer_takeoff(EnemyBehavCtrl *ctrl, ModelInstance *target);
-extern void map_w43_a_flyer_hover(EnemyBehavCtrl *ctrl, ModelInstance *target);
-extern void map_w46_a_stalker_die_step(EnemyBehavCtrl *ctrl, ModelInstance *target);
+extern void map_w38_h_flyer_takeoff(ActorCtrl *ctrl, ModelInstance *target);
+extern void map_w43_a_flyer_hover(ActorCtrl *ctrl, ModelInstance *target);
+extern void map_w46_a_stalker_die_step(ActorCtrl *ctrl, ModelInstance *target);
 
-void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, ModelInstance *target) {
+void enemy_flyer_swoop(ActorCtrl *ctrl, ModelInstance *target) {
     f32 speed;
 
     switch (ctrl->step_state) {
@@ -37,16 +37,16 @@ void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, ModelInstance *target) {
         if (entity_act_c_blend_or_play(ctrl, 0, 0xB, ctrl->step_timer, 0x1E, speed, 0) != 0) {
             func_0012F9C0(ctrl, 3);
             entity_w44_e_set_forward_velocity(ctrl, D_0035BD84);
-            ctrl->anim_sub = 0;
+            ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
 
         break;
     case 1:
-        if (ctrl->anim_sub == 0) {
+        if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {
             if (entity_try_apply(ctrl, 0) != 0) {
-                ctrl->anim_sub = 1;
+                ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 1;
             }
         }
 
@@ -64,7 +64,7 @@ void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, ModelInstance *target) {
         speed = 0.15f;
         entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x14, speed, 1);
         if (entity_act_c_blend_or_play(ctrl, 0, 9, ctrl->step_timer, 0x14, speed, 1) != 0) {
-            ctrl->move_timer = entity_rand_range(0x78, 0xB4);
+            ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = entity_rand_range(0x78, 0xB4);
             entity_w31_d_queue_step_handler(ctrl, map_w43_a_flyer_hover);
         }
 
@@ -72,39 +72,39 @@ void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, ModelInstance *target) {
     }
 }
 
-void enemy_flyer_pause(EnemyBehavCtrl *ctrl) {
+void enemy_flyer_pause(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);
-    if (--ctrl->move_timer < 0) {
-        ctrl->move_timer = 0;
+    if (--ACTOR_WORK(ctrl, ActorWorkAim)->move_timer < 0) {
+        ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
     }
 }
 
-void enemy_flyer_on_hit(EnemyBehavCtrl *ctrl) {
+void enemy_flyer_on_hit(ActorCtrl *ctrl) {
     ctrl->velocity[1] += 0.1f;
     if (effect_push_and_step_motion(ctrl, 3, 3) != 0) {
-        ctrl->move_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
         entity_w31_d_queue_step_handler(ctrl, map_w43_a_flyer_hover);
     }
 }
 
-void enemy_flyer_on_wake(EnemyBehavCtrl *ctrl) {
-    ctrl->move_timer = 0;
+void enemy_flyer_on_wake(ActorCtrl *ctrl) {
+    ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
     if (entity_w31_d_get_step_handler(ctrl) == enemy_flyer_idle) {
         entity_w31_d_queue_step_handler(ctrl, map_w38_h_flyer_takeoff);
     }
 }
 
-void enemy_stalker_init(EnemyBehavCtrl *ctrl) {
-    ctrl->sub_param = 0x32;
+void enemy_stalker_init(ActorCtrl *ctrl) {
+    ACTOR_AUX(ctrl, ActorAuxParam)->sub_param = 0x32;
     ctrl->on_hit_a = effect_burst_trigger;
     ctrl->on_hit_b = effect_burst_trigger;
     entity_w31_d_queue_step_handler(ctrl, enemy_stalker_patrol);
 }
 
-void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, ModelInstance *target) {
+void enemy_stalker_patrol(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
-        ctrl->wait_limit = entity_rand_range(0x384, 0x5DC);
+        ctrl->wait_timer = entity_rand_range(0x384, 0x5DC);
         ctrl->step_state += 1;
     }
 
@@ -117,18 +117,18 @@ void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, ModelInstance *target) {
         return;
     }
 
-    if ((entity_ctrl_dist_xz_to_target(ctrl) <= ctrl->aim_threshold) &&
+    if ((entity_ctrl_dist_xz_to_target(ctrl) <= ctrl->target_range.thresholds[3]) &&
             (entity_ctrl_abs_target_angle(ctrl, target->pos) <= ((20.0f * PI) / 180.0f))) {
-        if (--ctrl->wait_limit < 0) {
+        if (--ctrl->wait_timer < 0) {
             ctrl->sub_flag_b = 1;
             entity_w31_d_queue_step_handler(ctrl, enemy_stalker_die_fade);
         }
     } else {
-        ctrl->wait_limit = entity_rand_range(0x384, 0x5DC);
+        ctrl->wait_timer = entity_rand_range(0x384, 0x5DC);
     }
 }
 
-void enemy_stalker_wait(EnemyBehavCtrl *ctrl) {
+void enemy_stalker_wait(ActorCtrl *ctrl) {
     if (entity_w41_b_set_band_step_handler(ctrl, NULL, enemy_stalker_patrol, enemy_stalker_patrol,
                 enemy_stalker_patrol, enemy_stalker_patrol) != 0) {
         return;
@@ -136,11 +136,11 @@ void enemy_stalker_wait(EnemyBehavCtrl *ctrl) {
 
     if (ctrl->step_state == 0) {
         entity_rand_range(0xB4, 0x12C);
-        ctrl->action_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
         ctrl->step_state += 1;
     }
 
-    if (--ctrl->action_timer < 0) {
+    if (--ACTOR_WORK(ctrl, ActorWorkAim)->action_timer < 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w46_a_stalker_die_step);
     }
 }

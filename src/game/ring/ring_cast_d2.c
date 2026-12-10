@@ -13,7 +13,7 @@ s32 ring_cast_d_init_target_ground_pos(RingCastDSpell *spell) {
     }
 
     spell_pos = spell->pos;
-    Vector_Copy(spell_pos, spell->target_actor->actor->position);
+    Vector_Copy(spell_pos, spell->target_actor->actor->pos);
     ring_cast_d_snap_pos_to_ground(spell_pos);
     spell->pos[1] -= 5120.0f;
 

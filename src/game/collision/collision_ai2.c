@@ -13,52 +13,52 @@ extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void func_00144520(HoverEntityCtrl *ctrl, ModelInstance *actor);
+extern void func_00144520(ActorCtrl *ctrl, ModelInstance *actor);
 
-void hover_entity_update(HoverEntityCtrl *ctrl, ModelInstance *actor) {
+void hover_entity_update(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);
-    actor->rot[0] = ctrl->pitch;
-    actor->bones[1].rot[2] = ctrl->roll;
-    if ((ctrl->active != 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_death)) {
+    actor->rot[0] = ACTOR_WORK(ctrl, ActorWorkAnchor)->aim_pos[1];
+    actor->bones[1].rot[2] = ACTOR_WORK(ctrl, ActorWorkAnchor)->aim_pos[2];
+    if ((ctrl->active != 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_damage)) {
         entity_alloc_voice(ctrl, 4, 0x7F, ctrl->actor->pos, 2000.0f);
         func_00144DE0(ctrl, actor);
     }
 }
 
-void hover_entity_free_voice(HoverEntityCtrl *ctrl) {
+void hover_entity_free_voice(ActorCtrl *ctrl) {
     entity_free_voice(ctrl, 1);
 }
 
-void hover_entity_on_hit(HoverEntityCtrl *ctrl, ModelInstance *actor) {
-    ctrl->push_vel[1] += 0.1f;
+void hover_entity_on_hit(ActorCtrl *ctrl, ModelInstance *actor) {
+    ctrl->velocity[1] += 0.1f;
     if (effect_sfx_motion_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00144520);
     }
 
-    ctrl->move_speed *= 0.999f;
+    ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed *= 0.999f;
     hover_entity_apply_velocity(ctrl, actor);
 }
 
-void hover_entity_on_alert_rise(HoverEntityCtrl *ctrl, ModelInstance *actor) {
+void hover_entity_on_alert_rise(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel;
 
     if (ctrl->step_state == 0) {
         func_0012F9C0(ctrl, 2);
-        ctrl->rise_vel = 0.0f;
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist = 0.0f;
     }
 
     if (effect_motion_mask_primary(ctrl, 8) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00144520);
     }
 
-    ctrl->move_speed *= 0.999f;
+    ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed *= 0.999f;
     hover_entity_apply_velocity(ctrl, actor);
-    next_vel = ctrl->rise_vel + 0.2f;
-    ctrl->rise_vel = next_vel;
+    next_vel = ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist + 0.2f;
+    ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist = next_vel;
     actor->pos[1] += next_vel;
 }
 
-void hover_entity_on_death(HoverEntityCtrl *ctrl, ModelInstance *actor) {
+void hover_entity_on_death(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         hover_entity_release_trail_fx(ctrl);
     }

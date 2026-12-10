@@ -4,25 +4,19 @@
 
 #include "common.h"
 #include "core/game.h"
-
-typedef struct {
-    u8 pad_00[0x2C]; /* 0x00 */
-    f32 *target_pos; /* 0x2C */
-    u8 pad_30[0x2A]; /* 0x30 */
-    u8 flags; /* 0x5A */
-} EffectEmitEOwner;
+#include "actor.h"
 
 typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
-    EffectEmitEOwner *owner; /* 0x08 */
+    ActorCtrl *owner; /* 0x08 */
     u32 flags; /* 0x0C */
     s32 max_timer; /* 0x10 */
     s32 sub_timer; /* 0x14 */
     s32 state; /* 0x18 */
     s32 phase_timer; /* 0x1C */
-    ActiveActorSlot *target_actor; /* 0x20 */
+    ActorCtrl *target_actor; /* 0x20 */
     u8 pad_24[0x2C]; /* 0x24 */
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */

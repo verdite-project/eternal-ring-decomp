@@ -5,57 +5,16 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct CollisionActBCtrl CollisionActBCtrl;
-
-struct CollisionActBCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u16 slot_type; /* 0x004 */
-    u8 pad_06; /* 0x006 */
-    u8 flag_07; /* 0x007 */
-    u8 pad_08[0x07]; /* 0x008 */
-    s8 track_flag; /* 0x00F */
-    s32 idle_timer; /* 0x010 */
-    u8 pad_14[0x1C]; /* 0x014 */
-    f32 aim_pos[3]; /* 0x030 */
-    f32 aim_z_offset; /* 0x03C */
-    f32 aim_y_offset; /* 0x040 */
-    u8 pad_44[0x16]; /* 0x044 */
-    u8 flags_5a; /* 0x05A */
-    u8 pad_5b[0x11]; /* 0x05B */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x20]; /* 0x070 */
-    f32 velocity[4]; /* 0x090 */
-    u8 pad_a0[0x10]; /* 0x0A0 */
-    f32 fall_accel; /* 0x0B0 */
-    u8 pad_b4[0x0C]; /* 0x0B4 */
-    void *on_spawn; /* 0x0C0 */
-    void *on_damage; /* 0x0C4 */
-    void *on_die; /* 0x0C8 */
-    void *on_step; /* 0x0CC */
-    u8 pad_d0[0x18]; /* 0x0D0 */
-    CollisionActBCtrl *parent; /* 0x0E8 */
-    CollisionActBCtrl *child; /* 0x0EC */
-    u8 pad_f0[0x08]; /* 0x0F0 */
-    void *on_hit; /* 0x0F8 */
-    u8 pad_fc[0x04]; /* 0x0FC */
-    s16 part_vals[16]; /* 0x100 */
-    u8 pad_120[0x10]; /* 0x120 */
-    f32 *target_pos; /* 0x130 */
-    u8 pad_134[0x30]; /* 0x134 */
-    void *on_sync; /* 0x164 */
-};
-
-void collision_act_b_idle_nop(CollisionActBCtrl *ctrl);
-void collision_act_b_on_die(CollisionActBCtrl *ctrl);
-void collision_act_b_on_hit(CollisionActBCtrl *ctrl);
-void collision_act_b_sync_parent_flag(CollisionActBCtrl *ctrl);
-void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, ModelInstance *actor);
-void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor);
-void collision_act_b_boss_release(CollisionActBCtrl *ctrl);
-void collision_act_b_boss_sync_parts(CollisionActBCtrl *ctrl, u16 flags);
-void collision_act_b_sync_part_hp(CollisionActBCtrl *dst, CollisionActBCtrl *src, s32 idx);
-void collision_act_b_boss_on_die(CollisionActBCtrl *ctrl, ModelInstance *actor);
+void collision_act_b_idle_nop(ActorCtrl *ctrl);
+void collision_act_b_on_die(ActorCtrl *ctrl);
+void collision_act_b_on_hit(ActorCtrl *ctrl);
+void collision_act_b_sync_parent_flag(ActorCtrl *ctrl);
+void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_act_b_boss_attack(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_act_b_boss_release(ActorCtrl *ctrl);
+void collision_act_b_boss_sync_parts(ActorCtrl *ctrl, u16 flags);
+void collision_act_b_sync_part_hp(ActorCtrl *dst, ActorCtrl *src, s32 idx);
+void collision_act_b_boss_on_die(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0032FEA0[];
 extern f32 D_0032FEB0[];

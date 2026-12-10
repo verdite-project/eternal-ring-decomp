@@ -9,10 +9,10 @@ extern s32 effect_burst_run(void *ctrl, void *target);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller passes 2 args ignored by map_w31_j_stalker_get_chase_fn
-extern void *map_w31_j_stalker_get_chase_fn(PlayerBehavCtrl *ctrl, void *target);
-extern void map_w31_j_stalker_clear_orb(PlayerBehavCtrl *ctrl);
+extern void *map_w31_j_stalker_get_chase_fn(ActorCtrl *ctrl, void *target);
+extern void map_w31_j_stalker_clear_orb(ActorCtrl *ctrl);
 
-void player_stalker_calc_leap_vel(PlayerBehavCtrl *ctrl) {
+void player_stalker_calc_leap_vel(ActorCtrl *ctrl) {
     f32 init_vel_y;
     f32 flight_frames;
     f32 *target_pos;
@@ -21,31 +21,31 @@ void player_stalker_calc_leap_vel(PlayerBehavCtrl *ctrl) {
     init_vel_y = -D_0035BC0C;
     ctrl->gravity = D_0035BC10;
     ctrl->velocity[1] = init_vel_y;
-    flight_frames = (f32)entity_w48_a_calc_jump_frames(
-            ctrl->actor->pos[1], ctrl->jump_height, init_vel_y, D_0035BC10);
+    flight_frames = (f32)entity_w48_a_calc_jump_frames(ctrl->actor->pos[1],
+            ACTOR_WORK(ctrl, ActorWorkAim)->max_height, init_vel_y, D_0035BC10);
     target_pos = ctrl->target_pos;
     actor = ctrl->actor;
     ctrl->velocity[0] = (target_pos[0] - actor->pos[0]) / flight_frames;
     ctrl->velocity[2] = (target_pos[2] - actor->pos[2]) / flight_frames;
 }
 
-void player_stalker_on_die_fx(PlayerBehavCtrl *ctrl) {
+void player_stalker_on_die_fx(ActorCtrl *ctrl) {
     map_w31_j_stalker_clear_orb(ctrl);
 }
 
-void player_stalker_on_hit(PlayerBehavCtrl *ctrl, ModelInstance *target) {
+void player_stalker_on_hit(ActorCtrl *ctrl, ModelInstance *target) {
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w31_j_stalker_get_chase_fn(ctrl, target));
     }
 }
 
-void player_stalker_on_event(PlayerBehavCtrl *ctrl, ModelInstance *target) {
+void player_stalker_on_event(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_w31_d_get_step_handler(ctrl) == player_stalker_idle) {
         entity_w31_d_queue_step_handler(ctrl, map_w31_j_stalker_get_chase_fn(ctrl, target));
     }
 }
 
-void player_stalker_on_die(PlayerBehavCtrl *ctrl, void *target) {
+void player_stalker_on_die(ActorCtrl *ctrl, void *target) {
     if (ctrl->step_state == 0) {
         map_w31_j_stalker_clear_orb(ctrl);
     }

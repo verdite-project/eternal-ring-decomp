@@ -6,15 +6,15 @@
 #include "actor.h"
 #include "game/math.h"
 
-extern f32 entity_ctrl_add_local_velocity(EntityW31DCtrl *ctrl, f32 *local_delta, f32 max_speed);
-extern f32 entity_ctrl_add_forward_xz_vel(EntityW31DCtrl *ctrl, f32 speed, f32 max_speed);
+extern f32 entity_ctrl_add_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed);
+extern f32 entity_ctrl_add_forward_xz_vel(ActorCtrl *ctrl, f32 speed, f32 max_speed);
 extern f32 entity_ctrl_add_strafe_xz_vel(
-        EntityW31DCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
+        ActorCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
 // match: caller reads return value in $f0; entity_util4.c defines return type as void
-extern f32 entity_turn_toward_pos(EntityW31DCtrl *ctrl, f32 *target_pos, f32 turn_rate);
+extern f32 entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate);
 extern f64 fabs(f64 value);
 
-f32 entity_w31_d_move_local_velocity(EntityW31DCtrl *ctrl, f32 *local_delta, f32 max_speed) {
+f32 entity_w31_d_move_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed) {
     f32 speed;
     f32 *actor_pos;
 
@@ -25,7 +25,7 @@ f32 entity_w31_d_move_local_velocity(EntityW31DCtrl *ctrl, f32 *local_delta, f32
     return speed;
 }
 
-f32 entity_w31_d_move_forward_xz_velocity(EntityW31DCtrl *ctrl, f32 speed, f32 max_speed) {
+f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 speed, f32 max_speed) {
     f32 xz_speed;
     f32 *actor_pos;
 
@@ -37,7 +37,7 @@ f32 entity_w31_d_move_forward_xz_velocity(EntityW31DCtrl *ctrl, f32 speed, f32 m
 }
 
 f32 entity_w31_d_move_strafe_xz_velocity(
-        EntityW31DCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
+        ActorCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
     f32 xz_speed;
     ModelInstance *actor;
 
@@ -49,7 +49,7 @@ f32 entity_w31_d_move_strafe_xz_velocity(
     return xz_speed;
 }
 
-f32 entity_w31_d_scale_velocity_and_move(EntityW31DCtrl *ctrl, f32 scale) {
+f32 entity_w31_d_scale_velocity_and_move(ActorCtrl *ctrl, f32 scale) {
     f32 xz_speed;
     f32 *velocity;
     f32 *actor_pos;
@@ -63,7 +63,7 @@ f32 entity_w31_d_scale_velocity_and_move(EntityW31DCtrl *ctrl, f32 scale) {
     return xz_speed;
 }
 
-f32 entity_w31_d_scale_xz_velocity_and_move(EntityW31DCtrl *ctrl, f32 scale) {
+f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 scale) {
     f32 xz_speed;
     ModelInstance *actor;
 
@@ -77,14 +77,14 @@ f32 entity_w31_d_scale_xz_velocity_and_move(EntityW31DCtrl *ctrl, f32 scale) {
     return xz_speed;
 }
 
-f32 entity_w31_d_abs_turn_toward_pos(EntityW31DCtrl *ctrl, f32 *target_pos, f32 turn_rate) {
+f32 entity_w31_d_abs_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate) {
     return (f32)fabs((f64)entity_turn_toward_pos(ctrl, target_pos, turn_rate));
 }
 
-f32 entity_w31_d_turn_toward_target(EntityW31DCtrl *ctrl, f32 turn_rate) {
+f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate) {
     return entity_turn_toward_pos(ctrl, ctrl->target_pos, turn_rate);
 }
 
-f32 entity_w31_d_abs_turn_toward_target(EntityW31DCtrl *ctrl, f32 turn_rate) {
+f32 entity_w31_d_abs_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate) {
     return (f32)fabs((f64)entity_turn_toward_pos(ctrl, ctrl->target_pos, turn_rate));
 }

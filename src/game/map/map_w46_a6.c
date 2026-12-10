@@ -4,18 +4,18 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern void entity_act_e_deactivate(MapW46ACtrl *ctrl);
-extern void entity_free_voice(MapW46ACtrl *ctrl, s32 stop_flag);
+extern void entity_act_e_deactivate(ActorCtrl *ctrl);
+extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 extern s32 entity_motion_op_b890(
-        MapW46ACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern f32 entity_w31_d_scale_velocity_and_move(MapW46ACtrl *ctrl, f32 scale);
-extern void *func_0012C360(MapW46ACtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern f32 entity_w31_d_scale_velocity_and_move(ActorCtrl *ctrl, f32 scale);
+extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern void map_beholder_set_hover_params(
-        MapW46ACtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
-extern void map_beholder_set_voice(MapW46ACtrl *ctrl, s32 slot, f32 volume);
-extern void map_beholder_spawn_beam(MapW46ACtrl *ctrl, ModelInstance *actor, s32 play_sfx);
+        ActorCtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
+extern void map_beholder_set_voice(ActorCtrl *ctrl, s32 slot, f32 volume);
+extern void map_beholder_spawn_beam(ActorCtrl *ctrl, ModelInstance *actor, s32 play_sfx);
 
-void map_w46_a_beholder_die_step(MapW46ACtrl *ctrl, ModelInstance *actor) {
+void map_w46_a_beholder_die_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 scale;
     f32 pulse;
     ActorInfo *info;
@@ -29,8 +29,8 @@ void map_w46_a_beholder_die_step(MapW46ACtrl *ctrl, ModelInstance *actor) {
     case 1:
         scale = 0.9f;
         entity_w31_d_scale_velocity_and_move(ctrl, scale);
-        ctrl->hover_vel_x *= scale;
-        ctrl->hover_vel_y *= scale;
+        ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] *= scale;
+        ACTOR_WORK(ctrl, ActorWorkAim)->move_speed *= scale;
         if ((entity_motion_op_b890(ctrl, 2, ctrl->step_timer, 0x1E, 1, 0.4f) != 0) &&
                 (ctrl->step_timer >= 0x5B)) {
             ctrl->step_state += 1;
@@ -58,8 +58,8 @@ void map_w46_a_beholder_die_step(MapW46ACtrl *ctrl, ModelInstance *actor) {
     case 4:
         scale = 0.8f;
         entity_w31_d_scale_velocity_and_move(ctrl, scale);
-        ctrl->hover_vel_x *= scale;
-        ctrl->hover_vel_y *= scale;
+        ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] *= scale;
+        ACTOR_WORK(ctrl, ActorWorkAim)->move_speed *= scale;
         if (ctrl->step_timer < 0xA) {
             pulse = entity_act_d_sin_quarter_turn(ctrl->step_timer, 0xA) + 1.0f;
             info = actor->info;

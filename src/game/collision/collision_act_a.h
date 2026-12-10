@@ -5,46 +5,14 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct CollisionActACtrl CollisionActACtrl;
-
-struct CollisionActACtrl {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad04[0x04]; /* 0x004 */
-    s8 hit_flag; /* 0x008 */
-    u8 pad09[0x04]; /* 0x009 */
-    s8 voice_active; /* 0x00D */
-    u8 pad0E; /* 0x00E */
-    s8 track_flag; /* 0x00F */
-    u8 pad10[0x10]; /* 0x010 */
-    s32 wing_angle_a; /* 0x020 */
-    s32 wing_angle_b; /* 0x024 */
-    s32 wing_dir_a; /* 0x028 */
-    s32 wing_dir_b; /* 0x02C */
-    u8 pad30[0x10]; /* 0x030 */
-    f32 aim_pos[3]; /* 0x040 */
-    f32 move_yaw; /* 0x04C */
-    u8 pad50[0x1C]; /* 0x050 */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad70[0x10]; /* 0x070 */
-    f32 spawn_pos[4]; /* 0x080 */
-    f32 velocity[4]; /* 0x090 */
-    u8 padA0[0x48]; /* 0x0A0 */
-    CollisionActACtrl *parent; /* 0x0E8 */
-    CollisionActACtrl *child; /* 0x0EC */
-    CollisionActACtrl *sibling; /* 0x0F0 */
-    u8 padF4[0x3C]; /* 0x0F4 */
-    f32 *target_pos; /* 0x130 */
-};
-
-void collision_act_a_wing_flap_update(CollisionActACtrl *ctrl, ModelInstance *actor);
-void collision_act_a_free_voice(CollisionActACtrl *ctrl);
-void collision_act_a_alloc_voice(CollisionActACtrl *ctrl);
-void collision_act_a_sync_spawn_pos(CollisionActACtrl *ctrl);
-s32 collision_act_a_has_active_track(CollisionActACtrl *ctrl);
-void collision_act_a_steer_approach(CollisionActACtrl *ctrl, ModelInstance *actor);
-void collision_act_a_attack(CollisionActACtrl *ctrl, ModelInstance *actor);
-void collision_act_a_push_recover(CollisionActACtrl *ctrl);
+void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_act_a_free_voice(ActorCtrl *ctrl);
+void collision_act_a_alloc_voice(ActorCtrl *ctrl);
+void collision_act_a_sync_spawn_pos(ActorCtrl *ctrl);
+s32 collision_act_a_has_active_track(ActorCtrl *ctrl);
+void collision_act_a_steer_approach(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_act_a_attack(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_act_a_push_recover(ActorCtrl *ctrl);
 
 extern f32 D_0035BB0C;
 extern f32 D_0035BB14;
@@ -52,5 +20,5 @@ extern f32 D_0035BB18;
 extern f32 D_0035BB1C;
 extern f32 D_0035BB20;
 
-void func_0013EBA8(CollisionActACtrl *ctrl, ModelInstance *actor);
+void func_0013EBA8(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

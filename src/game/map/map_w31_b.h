@@ -5,35 +5,17 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct MapW31BCtrl MapW31BCtrl;
-typedef void (*MapW31BActionFn)(MapW31BCtrl *ctrl, ModelInstance *actor);
+typedef void (*MapW31BActionFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
-struct MapW31BCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x0A]; /* 0x004 */
-    s8 sub_state; /* 0x00E */
-    s8 track_target; /* 0x00F */
-    u8 pad_10[0x18]; /* 0x010 */
-    s32 phase_timer; /* 0x028 */
-    u8 pad_2C[0x18]; /* 0x02C */
-    MapW31BActionFn wing_action_fn; /* 0x044 */
-    u8 pad_48[0x24]; /* 0x048 */
-    s16 step_timer; /* 0x06C */
-    u8 pad_6E[0x22]; /* 0x06E */
-    f32 velocity[4]; /* 0x090 */
-    u8 pad_A0[0x90]; /* 0x0A0 */
-    f32 *target_pos; /* 0x130 */
-};
-
-void map_w31_b_idle_step(MapW31BCtrl *ctrl);
-void map_w31_b_move_forward_step(MapW31BCtrl *ctrl, ModelInstance *actor);
-void map_w31_b_rise_step(MapW31BCtrl *ctrl, ModelInstance *actor);
-void map_w31_b_descend_step(MapW31BCtrl *ctrl, ModelInstance *actor);
-s32 map_w31_b_select_action(MapW31BCtrl *ctrl);
-void map_w31_b_set_action(MapW31BCtrl *ctrl, MapW31BActionFn action_fn);
-void map_w31_b_set_action_if_changed(MapW31BCtrl *ctrl, MapW31BActionFn action_fn);
-f32 map_w31_b_get_target_height_diff(MapW31BCtrl *ctrl);
-void map_w31_b_approach_step(MapW31BCtrl *ctrl, ModelInstance *actor);
+void map_w31_b_idle_step(ActorCtrl *ctrl);
+void map_w31_b_move_forward_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w31_b_rise_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w31_b_descend_step(ActorCtrl *ctrl, ModelInstance *actor);
+s32 map_w31_b_select_action(ActorCtrl *ctrl);
+void map_w31_b_set_action(ActorCtrl *ctrl, MapW31BActionFn action_fn);
+void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, MapW31BActionFn action_fn);
+f32 map_w31_b_get_target_height_diff(ActorCtrl *ctrl);
+void map_w31_b_approach_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BE4C;
 extern f32 D_0035BE50;

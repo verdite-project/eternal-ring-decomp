@@ -3,6 +3,7 @@
 #include "ring/ring_cast_i.h"
 #include "game/sound.h"
 #include "game/ui.h"
+#include "actor.h"
 
 void ring_cast_i_spell_a_update(RingCastISpell *spell) {
     D_0034C720[spell->state](spell);
@@ -15,7 +16,7 @@ void ring_cast_i_spell_a_seek(RingCastISpell *spell) {
     f32 dist;
     void *prev_target;
     u32 mode;
-    RingCastIOwner *owner;
+    ActorCtrl *owner;
 
     prev_target = spell->target;
     mode = (spell->flags & 0x300) >> 8;

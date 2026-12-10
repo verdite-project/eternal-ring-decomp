@@ -7,13 +7,13 @@
 
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 
-f32 hover_entity_apply_velocity(HoverEntityCtrl *ctrl, ModelInstance *actor) {
+f32 hover_entity_apply_velocity(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 speed;
 
-    speed = ctrl->move_speed * D_0035BC50;
-    ctrl->move_speed = speed;
+    speed = ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed * D_0035BC50;
+    ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed = speed;
     entity_w44_e_set_forward_velocity(ctrl, speed);
-    Vector_Add(actor->pos, actor->pos, ctrl->push_vel);
+    Vector_Add(actor->pos, actor->pos, ctrl->velocity);
 
-    return ctrl->move_speed;
+    return ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed;
 }

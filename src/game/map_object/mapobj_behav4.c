@@ -6,19 +6,19 @@
 #include "game/entity.h"
 #include "game/map_object.h"
 
-extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
-        s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
-extern s32 entity_w31_d_queue_step_handler(MapObjBehavCtrl *ctrl, void *handler);
-extern void map_w38_j_drake_update(MapObjBehavCtrl *ctrl, ModelInstance *actor);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern void map_w38_j_drake_update(ActorCtrl *ctrl, ModelInstance *actor);
 
-void mapobj_flyer_start_death(MapObjBehavCtrl *ctrl) {
+void mapobj_flyer_start_death(ActorCtrl *ctrl) {
     ctrl->flags |= 0x40;
     entity_w31_d_queue_step_handler(ctrl, mapobj_flyer_on_die);
 }
 
-s32 mapobj_flyer_get_variant_idx(MapObjBehavCtrl *ctrl) {
+s32 mapobj_flyer_get_variant_idx(ActorCtrl *ctrl) {
     switch (ctrl->entity_id) {
     case 0x34:
         return 0;
@@ -37,27 +37,27 @@ s32 mapobj_flyer_get_variant_idx(MapObjBehavCtrl *ctrl) {
     }
 }
 
-void mapobj_drake_enter_init(MapObjBehavCtrl *ctrl) {
+void mapobj_drake_enter_init(ActorCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, mapobj_drake_init);
 }
 
-void mapobj_drake_init(MapObjBehavCtrl *ctrl, void *init_arg) {
+void mapobj_drake_init(ActorCtrl *ctrl, void *init_arg) {
     func_0012B0D0(init_arg);
-    ctrl->aim_active = 0;
-    ctrl->track_active = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
     mapobj_drake_set_aim_target(ctrl, 0.0f);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 4, 8, 2);
     ctrl->on_update = map_w38_j_drake_update;
-    ctrl->on_free_voice = effect_free_voice_cb;
-    ctrl->status.status_bits |= ((u64)0x8000 << 34);
+    ctrl->unk_E0 = effect_free_voice_cb;
+    ACTOR_ACTION_BITS(ctrl) |= ((u64)0x8000 << 34);
     ctrl->flags |= 0xA;
     entity_w31_d_queue_step_handler(ctrl, mapobj_drake_idle);
 }
 
-void mapobj_drake_idle(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
+void mapobj_drake_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     mapobj_drake_set_aim_target(ctrl, 0.0f);
     if (ctrl->step_state == 0) {
-        ctrl->status.wait.wait_limit = entity_rand_range(0x96, 0xF0);
+        ctrl->wait_timer = entity_rand_range(0x96, 0xF0);
         ctrl->step_state += 1;
     }
 

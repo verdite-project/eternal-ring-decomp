@@ -6,101 +6,28 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct SentryMasterCtrl SentryMasterCtrl;
-typedef void (*SentryMasterFn)(SentryMasterCtrl *master, void *target);
+typedef void (*SentryMasterFn)(ActorCtrl *master, void *target);
+typedef void (*SentryScoutFn)(ActorCtrl *ctrl, void *target);
+typedef void (*ColossusActionFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
-struct SentryMasterCtrl {
-    ModelInstance *actor; /* 0x00 */
-    u8 pad04[0x60]; /* 0x04 */
-    s16 health; /* 0x64 */
-    u16 hit_count; /* 0x66 */
-    u8 pad68[0x60]; /* 0x68 */
-    SentryMasterFn on_alert; /* 0xC8 */
-    SentryMasterFn on_death; /* 0xCC */
-};
-
-typedef struct SentryScoutCtrl SentryScoutCtrl;
-typedef void (*SentryScoutFn)(SentryScoutCtrl *ctrl, void *target);
-
-struct SentryScoutCtrl {
-    ModelInstance *actor; /* 0x00 */
-    u16 slot_type; /* 0x04 */
-    u8 pad06[0x09]; /* 0x06 */
-    s8 track_target; /* 0x0F */
-    u8 pad10[0x1C]; /* 0x10 */
-    s32 cooldown; /* 0x2C */
-    u8 pad30[0x10]; /* 0x30 */
-    SentryScoutFn on_attack; /* 0x40 */
-    SentryScoutFn on_defend; /* 0x44 */
-    f32 vel_x; /* 0x48 */
-    f32 vel_z; /* 0x4C */
-    u8 pad50[0x1C]; /* 0x50 */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-    u8 pad70[0x04]; /* 0x70 */
-    u16 wait_timer; /* 0x74 */
-    u8 pad76[0x1A]; /* 0x76 */
-    f32 push_x; /* 0x90 */
-    u8 pad94[0x04]; /* 0x94 */
-    f32 push_z; /* 0x98 */
-    u8 pad9C[0x50]; /* 0x9C */
-    SentryMasterCtrl *master; /* 0xEC */
-};
-
-typedef struct ColossusCtrl ColossusCtrl;
-typedef void (*ColossusActionFn)(ColossusCtrl *ctrl, ModelInstance *actor);
-
-struct ColossusCtrl {
-    ModelInstance *actor; /* 0x00 */
-    u8 pad04[4]; /* 0x04 */
-    s8 hit_flag; /* 0x08 */
-    u8 pad09[7]; /* 0x09 */
-    s32 action_timer; /* 0x10 */
-    s32 shot_timer; /* 0x14 */
-    u8 pad18[0x0C]; /* 0x18 */
-    s32 work_timer; /* 0x24 */
-    s32 fx_timer_b; /* 0x28 */
-    s32 fx_timer_a; /* 0x2C */
-    f32 aim_yaw; /* 0x30 */
-    u8 pad34[0x14]; /* 0x34 */
-    f32 vel_x; /* 0x48 */
-    f32 vel_z; /* 0x4C */
-    u8 pad50[0x1C]; /* 0x50 */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-    u8 pad70[4]; /* 0x70 */
-    u16 wait_timer; /* 0x74 */
-    u8 pad76[0x4A]; /* 0x76 */
-    ColossusActionFn on_update; /* 0xC0 */
-    ColossusActionFn on_push_a; /* 0xC4 */
-    ColossusActionFn on_push_b; /* 0xC8 */
-    ColossusActionFn on_death; /* 0xCC */
-    u8 padD0[0x10]; /* 0xD0 */
-    void (*on_die_fx)(void); /* 0xE0 */
-    u8 padE4[0x14]; /* 0xE4 */
-    void (*on_wake)(ColossusCtrl *ctrl); /* 0xF8 */
-    u8 padFC[0x34]; /* 0xFC */
-    f32 *target_pos; /* 0x130 */
-};
-
-void sentry_scout_idle(SentryScoutCtrl *ctrl);
-void sentry_scout_attack_a(SentryScoutCtrl *ctrl, ModelInstance *actor);
-void sentry_scout_attack_b(SentryScoutCtrl *ctrl);
-void sentry_scout_wait(SentryScoutCtrl *ctrl);
-void sentry_scout_update(SentryScoutCtrl *ctrl, void *target);
-void sentry_scout_on_death(SentryScoutCtrl *ctrl, void *target);
-void sentry_scout_set_cooldown(SentryScoutCtrl *ctrl, s32 min_val, s32 max_val);
-s32 sentry_scout_cooldown_ready(SentryScoutCtrl *ctrl);
-void colossus_idle_sleep(ColossusCtrl *ctrl);
-void colossus_walk_alert(ColossusCtrl *ctrl);
-void colossus_patrol_step(ColossusCtrl *ctrl, ModelInstance *actor);
-void colossus_select_attack(ColossusCtrl *ctrl, ModelInstance *actor);
-void colossus_hover_track(ColossusCtrl *ctrl);
-void colossus_update(ColossusCtrl *ctrl, ModelInstance *actor);
-void colossus_on_push(ColossusCtrl *ctrl, ModelInstance *actor);
-void colossus_on_wake(ColossusCtrl *ctrl);
-void colossus_on_death(ColossusCtrl *ctrl, ModelInstance *actor);
-void colossus_update_bone_fx(ColossusCtrl *ctrl, ModelInstance *actor);
+void sentry_scout_idle(ActorCtrl *ctrl);
+void sentry_scout_attack_a(ActorCtrl *ctrl, ModelInstance *actor);
+void sentry_scout_attack_b(ActorCtrl *ctrl);
+void sentry_scout_wait(ActorCtrl *ctrl);
+void sentry_scout_update(ActorCtrl *ctrl, void *target);
+void sentry_scout_on_death(ActorCtrl *ctrl, void *target);
+void sentry_scout_set_cooldown(ActorCtrl *ctrl, s32 min_val, s32 max_val);
+s32 sentry_scout_cooldown_ready(ActorCtrl *ctrl);
+void colossus_idle_sleep(ActorCtrl *ctrl);
+void colossus_walk_alert(ActorCtrl *ctrl);
+void colossus_patrol_step(ActorCtrl *ctrl, ModelInstance *actor);
+void colossus_select_attack(ActorCtrl *ctrl, ModelInstance *actor);
+void colossus_hover_track(ActorCtrl *ctrl);
+void colossus_update(ActorCtrl *ctrl, ModelInstance *actor);
+void colossus_on_push(ActorCtrl *ctrl, ModelInstance *actor);
+void colossus_on_wake(ActorCtrl *ctrl);
+void colossus_on_death(ActorCtrl *ctrl, ModelInstance *actor);
+void colossus_update_bone_fx(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BC2C;
 extern f32 D_0035BC28;

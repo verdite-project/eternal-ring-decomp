@@ -11,7 +11,7 @@
 extern void func_0012EBB0(f32 *out, sceVu0FMATRIX mat);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 
-s32 collision_act_c_ease_tail_pitch_zero(CollisionActCCtrl *ctrl, ModelInstance *actor, f32 rate) {
+s32 collision_act_c_ease_tail_pitch_zero(ActorCtrl *ctrl, ModelInstance *actor, f32 rate) {
     f32 angles[4];
     sceVu0FMATRIX unused_mat;
     sceVu0FMATRIX bone_mat;
@@ -37,7 +37,7 @@ s32 collision_act_c_ease_tail_pitch_zero(CollisionActCCtrl *ctrl, ModelInstance 
     return 1;
 }
 
-void collision_act_c_calc_head_target(f32 *out_pos, CollisionActCCtrl *ctrl, ModelInstance *actor) {
+void collision_act_c_calc_head_target(f32 *out_pos, ActorCtrl *ctrl, ModelInstance *actor) {
     f32 offset[4];
 
     offset[0] = 0.0f;
@@ -58,7 +58,7 @@ void collision_act_c_calc_head_target(f32 *out_pos, CollisionActCCtrl *ctrl, Mod
     }
 }
 
-void collision_act_c_debug_move_head(f32 *out_pos, CollisionActCCtrl *ctrl, ModelInstance *actor) {
+void collision_act_c_debug_move_head(f32 *out_pos, ActorCtrl *ctrl, ModelInstance *actor) {
     f32 local_delta[4];
     f32 min_val;
     f32 max_val;

@@ -5,6 +5,7 @@
 #include "common.h"
 #include "input/pad.h"
 #include "game_work.h"
+#include "actor.h"
 
 typedef union {
     u32 raw;
@@ -37,28 +38,11 @@ typedef struct {
     u32 pad15C[9]; /* 0x15C */
 } EntityModelSlot;
 
-typedef struct {
-    u16 pad00; /* 0x00 */
-    u16 flags; /* 0x02 */
-    u8 pad04[0x6C]; /* 0x04 */
-    s16 *scores; /* 0x70 */
-    u8 pad74[0x1C]; /* 0x74 */
-    f32 position[4]; /* 0x90 */
-} ActorState;
-
-typedef struct {
-    ActorState *actor; /* 0x000 */
-    u8 pad04[0x60]; /* 0x004 */
-    s16 health; /* 0x064 */
-    u8 pad66[0x11A]; /* 0x066 */
-} ActiveActorSlot;
-
 extern PadReport pad_report;
 extern u32 game_clock_state[];
 extern RenderWorkState player_render_work;
 extern GameWork game_work_state;
 extern EntityModelSlot entity_model_slots[0x100];
-extern ActiveActorSlot active_actor_slots[0x40];
 extern u32 game_frame_counter;
 extern SplitWord pad_buttons_held;
 extern char *tex_table_base_ptr;

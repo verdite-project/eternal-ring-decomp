@@ -5,7 +5,7 @@
 #include "game/entity.h"
 #include "sdk/math.h"
 
-void map_w46_f_calc_swoop_arc(MapW46FCtrl *ctrl) {
+void map_w46_f_calc_swoop_arc(ActorCtrl *ctrl) {
     f32 goal[4];
     f32 init_vel_y;
     f32 flight_frames;
@@ -16,10 +16,10 @@ void map_w46_f_calc_swoop_arc(MapW46FCtrl *ctrl) {
     goal[2] = ctrl->target_pos[2] + (D_0035BD18 * sinf(HALF_PI - ctrl->target_rot[1]));
     init_vel_y = -D_0035BD14;
     ctrl->gravity = D_0035BD1C;
-    ctrl->vel[1] = init_vel_y;
-    flight_frames = (f32)entity_w48_a_calc_jump_frames(
-            ctrl->actor->pos[1], ctrl->jump_height, init_vel_y, D_0035BD1C);
+    ctrl->velocity[1] = init_vel_y;
+    flight_frames = (f32)entity_w48_a_calc_jump_frames(ctrl->actor->pos[1],
+            ACTOR_WORK(ctrl, ActorWorkAim)->max_height, init_vel_y, D_0035BD1C);
     actor = ctrl->actor;
-    ctrl->vel[0] = (goal[0] - actor->pos[0]) / flight_frames;
-    ctrl->vel[2] = (goal[2] - actor->pos[2]) / flight_frames;
+    ctrl->velocity[0] = (goal[0] - actor->pos[0]) / flight_frames;
+    ctrl->velocity[2] = (goal[2] - actor->pos[2]) / flight_frames;
 }

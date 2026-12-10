@@ -7,45 +7,45 @@
 #include "game/math.h"
 
 extern s32 entity_act_c_blend_channels(
-        MapW30FCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern s32 entity_ctrl_get_target_band(MapW30FCtrl *ctrl);
+        ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
+extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern void guardian_entity_step(MapW30FCtrl *ctrl);
-extern s32 map_zone_b_dispatch_enter_a(MapW30FCtrl *ctrl);
+extern void guardian_entity_step(ActorCtrl *ctrl);
+extern s32 map_zone_b_dispatch_enter_a(ActorCtrl *ctrl);
 // match: map_zone_b.h omits unused 2nd actor parameter
-extern s32 map_zone_b_play_idle_motion(MapW30FCtrl *ctrl, ModelInstance *actor);
-extern void map_zone_b_set_jump_params(MapW30FCtrl *ctrl, f32 speed, f32 min_dist, s32 use_alt);
-extern f32 entity_w31_a_calc_target_yaw_diff(MapW30FCtrl *ctrl, f32 *pos);
+extern s32 map_zone_b_play_idle_motion(ActorCtrl *ctrl, ModelInstance *actor);
+extern void map_zone_b_set_jump_params(ActorCtrl *ctrl, f32 speed, f32 min_dist, s32 use_alt);
+extern f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *pos);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(MapW30FCtrl *ctrl, s32 channel);
-extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, MapW30FCtrl *ctrl, f32 *pos);
-extern void entity_w44_e_set_forward_velocity(MapW30FCtrl *ctrl, f32 speed);
-extern f32 entity_w31_d_scale_xz_velocity_and_move(MapW30FCtrl *ctrl, f32 dist);
-extern s32 entity_w31_d_queue_step_handler(MapW30FCtrl *ctrl, void *handler);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, ActorCtrl *ctrl, f32 *pos);
+extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
+extern f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 dist);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void map_w35_j_leap_attack(void *ctrl, void *actor);
 
 void map_w30_f_idle_nop(void) {}
 
-void map_w30_f_patrol_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
+void map_w30_f_patrol_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 turn_dir;
     s32 use_alt;
     s32 next_timer;
 
     switch (ctrl->step_state) {
     case 0:
-        ctrl->active_flag = 1;
-        ctrl->action_timer = 0;
-        ctrl->cooldown_timer = entity_rand_range(0xA, 0x3C);
+        ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer = entity_rand_range(0xA, 0x3C);
         ctrl->step_state = 1;
     /* fallthrough */
     case 1:
         turn_dir = map_w30_f_choose_turn_dir(ctrl, actor);
-        use_alt = (u32)ctrl->cooldown_timer >> 31;
+        use_alt = (u32)ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer >> 31;
         if (use_alt != 0) {
-            ctrl->cooldown_timer = entity_rand_range(0x78, 0x12C);
+            ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer = entity_rand_range(0x78, 0x12C);
         }
 
-        map_zone_b_set_jump_params(ctrl, turn_dir, ctrl->jump_dist, use_alt);
+        map_zone_b_set_jump_params(ctrl, turn_dir, ctrl->target_range.thresholds[3], use_alt);
         ctrl->step_state = 2;
     /* fallthrough */
     case 2:
@@ -63,8 +63,8 @@ void map_w30_f_patrol_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (entity_ctrl_get_target_band(ctrl) == 4) {
-            next_timer = ctrl->action_timer + 1;
-            ctrl->action_timer = next_timer;
+            next_timer = ACTOR_WORK(ctrl, ActorWorkAim)->action_timer + 1;
+            ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = next_timer;
             if (next_timer >= 0x3D) {
                 entity_w31_d_queue_step_handler(ctrl, guardian_entity_step);
 
@@ -74,13 +74,13 @@ void map_w30_f_patrol_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
             break;
         }
 
-        if (ctrl->target_flag != 0) {
+        if (ACTOR_WORK(ctrl, ActorWorkAim)->track_target != 0) {
             entity_w31_d_queue_step_handler(ctrl, map_w30_f_attack_step);
 
             return;
         }
 
-        ctrl->action_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
         if (ctrl->step_timer > ctrl->wait_timer) {
             ctrl->step_state = 1;
         }
@@ -88,15 +88,15 @@ void map_w30_f_patrol_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
         break;
     }
 
-    ctrl->cooldown_timer -= 1;
+    ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer -= 1;
 }
 
-f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, ModelInstance *actor) {
+f32 map_w30_f_choose_turn_dir(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 delta[4];
     f32 base_dir;
 
     if (entity_w46_h_clamp_and_check_pos(NULL, ctrl, actor->pos) != 0) {
-        Vector_Subtract(delta, ctrl->home_pos, actor->pos);
+        Vector_Subtract(delta, ctrl->anchor_pos, actor->pos);
 
         return (((delta[0] * actor->world_mat[0][0]) + (delta[2] * actor->world_mat[0][2])) >= 0.0f)
                        ? -1.0f
@@ -111,7 +111,7 @@ f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, ModelInstance *actor) {
     return (entity_act_d_rand_percent() < 0x1F) ? base_dir : -base_dir;
 }
 
-void map_w30_f_alert_dispatch(MapW30FCtrl *ctrl) {
+void map_w30_f_alert_dispatch(ActorCtrl *ctrl) {
     if (entity_ctrl_get_target_band(ctrl) == 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w35_j_leap_attack);
 
@@ -121,22 +121,22 @@ void map_w30_f_alert_dispatch(MapW30FCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, map_w35_j_leap_attack);
 }
 
-void map_w30_f_attack_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
+void map_w30_f_attack_step(ActorCtrl *ctrl, ModelInstance *actor) {
     u16 bone_state;
 
     switch (ctrl->step_state) {
     case 0:
-        ctrl->active_flag = 0;
-        ctrl->action_timer = entity_rand_range(2, 4);
+        ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = entity_rand_range(2, 4);
         ctrl->step_state = 1;
     /* fallthrough */
     case 1:
         func_0012F9C0(ctrl, 3);
         entity_w44_e_set_forward_velocity(ctrl, 0.0f);
         ctrl->step_timer = 0;
-        ctrl->move_accel = D_0035BCE0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = D_0035BCE0;
         ctrl->step_state = 2;
-        ctrl->move_flag = 1;
+        ACTOR_WORK(ctrl, ActorWorkAim)->phase = 1;
         map_zone_b_play_idle_motion(ctrl, actor);
     /* fallthrough */
     case 2:
@@ -149,24 +149,25 @@ void map_w30_f_attack_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
             if (bone_state == 0x19) {
                 func_0012F9C0(ctrl, 4);
                 entity_w44_e_set_forward_velocity(ctrl, -D_0035BCE4);
-                ctrl->move_accel = D_0035BCE8;
+                ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = D_0035BCE8;
             }
 
             if (entity_motion_op_ba30(actor, 0xF) != 0) {
                 func_0012F9C0(ctrl, 4);
-                ctrl->action_timer -= 1;
-                ctrl->move_accel = D_0035BCEC;
+                ACTOR_WORK(ctrl, ActorWorkAim)->action_timer -= 1;
+                ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = D_0035BCEC;
                 ctrl->wait_timer = 0xA;
-                ctrl->active_flag = 1;
+                ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;
                 ctrl->step_state = 3;
                 ctrl->step_timer = 0;
-                ctrl->move_flag = 0;
+                ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
             }
         }
 
         break;
     case 3:
-        if ((ctrl->target_flag != 0) && (ctrl->action_timer != 0)) {
+        if ((ACTOR_WORK(ctrl, ActorWorkAim)->track_target != 0) &&
+                (ACTOR_WORK(ctrl, ActorWorkAim)->action_timer != 0)) {
             ctrl->step_state = 1;
             ctrl->step_timer = 0;
         } else if (ctrl->step_timer > ctrl->wait_timer) {
@@ -177,5 +178,5 @@ void map_w30_f_attack_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
         break;
     }
 
-    entity_w31_d_scale_xz_velocity_and_move(ctrl, ctrl->move_accel);
+    entity_w31_d_scale_xz_velocity_and_move(ctrl, ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0]);
 }

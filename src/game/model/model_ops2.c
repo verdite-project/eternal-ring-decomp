@@ -5,38 +5,38 @@
 #include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(
-        ModelCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 // match: retail caller passes speed before flags and trailing f32 in $f12
 extern s32 entity_act_c_step_blend_and_play(
-        ModelCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 flags);
-extern s32 func_0012F9C0(ModelCtrl *ctrl, s32 channel);
-extern s32 entity_ctrl_get_target_band(ModelCtrl *ctrl);
-extern void entity_w44_e_set_forward_velocity(ModelCtrl *ctrl, f32 param);
-extern f32 entity_w31_d_turn_toward_target(ModelCtrl *ctrl, f32 speed);
-extern s32 entity_w31_d_call_step_handler(ModelCtrl *ctrl, void *handler);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 flags);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
+extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 param);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
+extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
-        ModelCtrl *ctrl, s32 chance, void *handler, void *alt_handler);
-extern void *entity_w41_b_set_band_step_handler(ModelCtrl *ctrl, void *branch_a, void *branch_b,
+        ActorCtrl *ctrl, s32 chance, void *handler, void *alt_handler);
+extern void *entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, void *branch_a, void *branch_b,
         void *branch_c, void *branch_d, void *branch_e);
-extern void model_w48_d_charge_attack(ModelCtrl *ctrl, ModelInstance *target);
-extern s32 model_w48_d_can_dodge_or_turn(ModelCtrl *ctrl, ModelInstance *target, s32 flags);
-extern s32 model_behav_try_dodge(ModelCtrl *ctrl);
+extern void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target);
+extern s32 model_w48_d_can_dodge_or_turn(ActorCtrl *ctrl, ModelInstance *target, s32 flags);
+extern s32 model_behav_try_dodge(ActorCtrl *ctrl);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 
-void model_combat_idle(ModelCtrl *ctrl) {
+void model_combat_idle(ActorCtrl *ctrl) {
     model_combat_play_idle(ctrl, 0x14);
     entity_w41_b_set_band_step_handler(ctrl, model_combat_turn_to_attack, model_combat_wait_attack,
             model_combat_decide_near, model_combat_decide_mid, model_combat_decide_far);
 }
 
-void model_combat_turn_to_attack(ModelCtrl *ctrl) {
+void model_combat_turn_to_attack(ActorCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 15.0f);
     model_combat_play_idle(ctrl, 0x14);
     entity_w31_d_queue_step_handler(ctrl, model_combat_slash);
 }
 
-void model_combat_wait_attack(ModelCtrl *ctrl) {
+void model_combat_wait_attack(ActorCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 15.0f);
     if ((player_combat_flag[0] != 0) && ((rand() % 100) < 0x15) &&
             (model_behav_try_dodge(ctrl) != 0)) {
@@ -47,7 +47,7 @@ void model_combat_wait_attack(ModelCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, model_combat_slash);
 }
 
-void model_combat_decide_near(ModelCtrl *ctrl) {
+void model_combat_decide_near(ActorCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 15.0f);
     model_combat_play_idle(ctrl, 0x14);
     if (entity_w41_b_set_band_step_handler(ctrl, model_combat_turn_to_attack,
@@ -68,7 +68,7 @@ void model_combat_decide_near(ModelCtrl *ctrl) {
     entity_w31_d_pick_step_handler(ctrl, 5, model_combat_dodge_back, NULL);
 }
 
-void model_combat_decide_mid(ModelCtrl *ctrl) {
+void model_combat_decide_mid(ActorCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 15.0f);
     if (entity_w41_b_set_band_step_handler(ctrl, model_combat_turn_to_attack,
                 model_combat_wait_attack, model_combat_decide_near, NULL,
@@ -88,7 +88,7 @@ void model_combat_decide_mid(ModelCtrl *ctrl) {
     entity_w31_d_pick_step_handler(ctrl, 0x1E, model_combat_approach, NULL);
 }
 
-void model_combat_decide_far(ModelCtrl *ctrl) {
+void model_combat_decide_far(ActorCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 15.0f);
     if (entity_w41_b_set_band_step_handler(ctrl, model_combat_turn_to_attack,
                 model_combat_wait_attack, model_combat_decide_near, model_combat_decide_mid,
@@ -108,7 +108,7 @@ void model_combat_decide_far(ModelCtrl *ctrl) {
     entity_w31_d_pick_step_handler(ctrl, 0x14, func_00136760, NULL);
 }
 
-void model_combat_approach(ModelCtrl *ctrl, ModelInstance *target) {
+void model_combat_approach(ActorCtrl *ctrl, ModelInstance *target) {
     f32 speed;
 
     if (ctrl->step_state == 0) {
@@ -162,9 +162,9 @@ void model_combat_approach(ModelCtrl *ctrl, ModelInstance *target) {
     }
 }
 
-void model_combat_dodge_back(ModelCtrl *ctrl, ModelInstance *target) {
+void model_combat_dodge_back(ActorCtrl *ctrl, ModelInstance *target) {
     if (func_00137028(ctrl, target, D_0032FD20) != 0) {
-        if (ctrl->prev_action == model_combat_combo_slash) {
+        if (ctrl->prev_step_fn == model_combat_combo_slash) {
             entity_w31_d_queue_step_handler(ctrl, model_combat_lunge);
         } else {
             entity_w31_d_call_step_handler(ctrl, model_combat_idle);
@@ -172,19 +172,19 @@ void model_combat_dodge_back(ModelCtrl *ctrl, ModelInstance *target) {
     }
 }
 
-void model_combat_dodge_right(ModelCtrl *ctrl, ModelInstance *target) {
+void model_combat_dodge_right(ActorCtrl *ctrl, ModelInstance *target) {
     if (func_00137028(ctrl, target, D_0032FD40) != 0) {
         entity_w31_d_call_step_handler(ctrl, model_combat_idle);
     }
 }
 
-void model_combat_dodge_left(ModelCtrl *ctrl, ModelInstance *target) {
+void model_combat_dodge_left(ActorCtrl *ctrl, ModelInstance *target) {
     if (func_00137028(ctrl, target, D_0032FD60) != 0) {
         entity_w31_d_call_step_handler(ctrl, model_combat_idle);
     }
 }
 
-void model_combat_lunge(ModelCtrl *ctrl, ModelInstance *target) {
+void model_combat_lunge(ActorCtrl *ctrl, ModelInstance *target) {
     f32 speed = 0.1f;
 
     entity_act_c_blend_or_play(ctrl, 0, 0xF, ctrl->step_timer, 0xA, speed, 1);

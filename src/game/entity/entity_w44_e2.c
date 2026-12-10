@@ -5,7 +5,7 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-void entity_w44_e_set_local_velocity(EntityW44ECtrl *ctrl, f32 *local_vel) {
+void entity_w44_e_set_local_velocity(ActorCtrl *ctrl, f32 *local_vel) {
     f32 neg_vel[4];
     f32 *velocity;
     ModelInstance *actor;
@@ -20,7 +20,7 @@ void entity_w44_e_set_local_velocity(EntityW44ECtrl *ctrl, f32 *local_vel) {
     Vector_ApplyMatrix(velocity, actor->world_mat, neg_vel);
 }
 
-void entity_w44_e_set_forward_velocity(EntityW44ECtrl *ctrl, f32 speed) {
+void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed) {
     f32 local_vel[4];
     f32 neg_vel[4];
     f32 *velocity;
@@ -40,7 +40,7 @@ void entity_w44_e_set_forward_velocity(EntityW44ECtrl *ctrl, f32 speed) {
     Vector_ApplyMatrix(velocity, actor->world_mat, neg_vel);
 }
 
-void entity_w44_e_set_strafe_velocity(EntityW44ECtrl *ctrl, f32 vel_x, f32 vel_z) {
+void entity_w44_e_set_strafe_velocity(ActorCtrl *ctrl, f32 vel_x, f32 vel_z) {
     f32 local_vel[4];
     f32 neg_vel[4];
     ModelInstance *actor;

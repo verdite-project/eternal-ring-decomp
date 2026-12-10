@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_w46_c.h"
 #include "game/collision.h"
+#include "actor.h"
 
 extern s32 entity_act_d_has_parent_id(void *ctrl, s32 entity_id);
 extern void entity_act_e_deactivate(void *ctrl);
@@ -12,20 +13,20 @@ extern void collision_act_b_boss_sync_parts(void *ctrl, u16 flags);
 extern void collision_act_c_part_update(void *ctrl, void *actor);
 extern void collision_act_c_part_on_hit(void *ctrl);
 
-void collision_w46_c_init_boss_part(CollisionW46CCtrl *ctrl) {
+void collision_w46_c_init_boss_part(ActorCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x13) == 0) {
         entity_act_e_deactivate(ctrl);
 
         return;
     }
 
-    ctrl->state_flags |= 4;
-    ctrl->on_spawn = collision_act_c_part_update;
-    ctrl->on_sync = collision_act_b_boss_sync_parts;
-    ctrl->on_die = ctrl->on_damage = collision_act_c_part_on_hit;
-    ctrl->on_step = func_00140A20;
-    ctrl->on_hit_check = player_behav_check_owner_hit;
-    ctrl->life_timer = 0x7530;
+    ctrl->flags |= 4;
+    ctrl->on_update = collision_act_c_part_update;
+    ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = collision_act_b_boss_sync_parts;
+    ctrl->on_hit_b = ctrl->on_hit_a = collision_act_c_part_on_hit;
+    ctrl->on_damage = func_00140A20;
+    ctrl->on_check_guard = player_behav_check_owner_hit;
+    ctrl->health = 0x7530;
     player_behav_copy_parent_bone(ctrl, ctrl->actor);
     entity_w31_d_queue_step_handler(ctrl, collision_act_c_part_idle);
 }

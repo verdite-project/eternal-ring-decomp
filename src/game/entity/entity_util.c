@@ -15,8 +15,7 @@ s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTarget
     f32 dist;
     s32 band;
 
-    Vector_Subtract(
-            delta, ((EntityUtilCtrl *)actor->ctrl)->target_pos, actor->bones[bone_idx].mat[3]);
+    Vector_Subtract(delta, actor->ctrl->target_pos, actor->bones[bone_idx].mat[3]);
     entity_w31_a_bone_offset_to_local(local_pos, actor, bone_idx, delta);
     if (fabs((f64)local_pos[1]) > range->max_y) {
         return 4;

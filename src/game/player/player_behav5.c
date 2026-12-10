@@ -10,10 +10,10 @@ extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void entity_act_e_deactivate(void *ctrl);
-extern void collision_w46_c_flyer_chase(PlayerBehavCtrl *ctrl, ModelInstance *target);
+extern void collision_w46_c_flyer_chase(ActorCtrl *ctrl, ModelInstance *target);
 
-void player_flyer_on_hit(PlayerBehavCtrl *ctrl) {
-    ctrl->sub_phase = 0;
+void player_flyer_on_hit(ActorCtrl *ctrl) {
+    ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
     ctrl->velocity[1] += 0.03f;
     effect_push_step_primary(ctrl, 3);
     if (ctrl->step_timer >= 0x15) {
@@ -21,11 +21,11 @@ void player_flyer_on_hit(PlayerBehavCtrl *ctrl) {
     }
 }
 
-void player_flyer_on_die(PlayerBehavCtrl *ctrl) {
+void player_flyer_on_die(ActorCtrl *ctrl) {
     f32 next_vel_y;
 
     if (ctrl->step_state == 0) {
-        ctrl->sub_phase = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
         entity_w44_e_set_forward_velocity(ctrl, 0.0f);
         ctrl->step_state += 1;
     }

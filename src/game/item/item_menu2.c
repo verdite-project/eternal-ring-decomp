@@ -2,16 +2,16 @@
 #include "common.h"
 #include "item/item_menu.h"
 #include "game/libdev.h"
+#include "actor.h"
 
 // match: caller passes s32 amount while definition takes u16
-extern void entity_w43_j_dispatch_event(MenuActorSlot *actor_slot, s32 amount);
+extern void entity_w43_j_dispatch_event(ActorCtrl *actor_slot, s32 amount);
 // match: caller passes s32 spell kind in $a0 while definition reads f32 *pos
-extern void effect_w29_b_init_actor_target(s32 kind, void *buf, MenuActorSlot *actor_slot);
+extern void effect_w29_b_init_actor_target(s32 kind, void *buf, ActorCtrl *actor_slot);
 // match: caller passes s32 spell kind in $a0 while definition reads f32 *pos
 extern void effect_w29_b_init_player_target(s32 kind, void *buf);
 
-s32 menu_spell_apply_actor_damage(
-        MenuSpellSlot *spell, MenuActorSlot *actor_slot, f32 power_scale) {
+s32 menu_spell_apply_actor_damage(MenuSpellSlot *spell, ActorCtrl *actor_slot, f32 power_scale) {
     s32 spell_faction;
     s32 is_player_cast;
     s32 damage;
@@ -45,8 +45,7 @@ s32 menu_spell_apply_player_damage(MenuSpellSlot *spell, s32 kind, f32 power_sca
     if (spell_faction == 1) {
         effect_w29_b_init_player_target(spell->kind, spell_damage_attacker_buf);
     } else if (spell_faction == 2) {
-        effect_w29_b_init_actor_target(
-                spell->kind, spell_damage_attacker_buf, (MenuActorSlot *)kind);
+        effect_w29_b_init_actor_target(spell->kind, spell_damage_attacker_buf, (ActorCtrl *)kind);
     }
 
     effect_w29_b_init_player_target(spell->kind, D_00202A50);

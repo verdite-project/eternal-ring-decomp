@@ -6,6 +6,7 @@
 #include "core/game.h"
 #include "math/vu0.h"
 #include "sdk/stdlib.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x02]; /* 0x000 */
@@ -19,11 +20,6 @@ typedef struct {
     u8 pad_1A2[0x4A]; /* 0x1A2 */
     s16 hit_points; /* 0x1EC */
 } FieldActorRecord;
-
-typedef struct {
-    FieldActorRecord *actor; /* 0x00 */
-    u8 pad_04[0xDC]; /* 0x04 */
-} FieldActorSlot;
 
 typedef struct {
     s16 damage; /* 0x00 */
@@ -40,6 +36,6 @@ extern f32 game_camera[];
 extern CraftPreviewResult craft_preview_result;
 extern ScriptVmContext script_vm_contexts[24];
 
-s32 actor_update_range_flag(FieldActorSlot *slot);
+s32 actor_update_range_flag(ActorCtrl *slot);
 void player_award_enemy_exp(FieldActorRecord *actor);
 #endif

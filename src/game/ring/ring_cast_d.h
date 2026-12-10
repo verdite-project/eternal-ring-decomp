@@ -8,10 +8,11 @@
 #include "math/vu0.h"
 #include "math/vec_math.h"
 #include "particle.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x20]; /* 0x00 */
-    ActiveActorSlot *target_actor; /* 0x20 */
+    ActorCtrl *target_actor; /* 0x20 */
     u8 pad_24[0x2C]; /* 0x24 */
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */

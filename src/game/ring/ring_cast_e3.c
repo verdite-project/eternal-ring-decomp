@@ -6,6 +6,7 @@
 #include "game/sound.h"
 #include "game/effect.h"
 #include "game/math.h"
+#include "actor.h"
 
 void ring_cast_e_detonate_target(RingCastESpell *spell) {
     f32 rot[4];
@@ -35,7 +36,7 @@ void ring_cast_e_orbit_follow_b(RingCastESpell *spell, s32 mode) {
     f32 target_pos[4];
     f32 center_pos[4];
     RingCastETarget *target;
-    RingCastEOwner *owner;
+    ActorCtrl *owner;
     s32 pitch_idx;
     s32 yaw_idx;
     f32 horiz;

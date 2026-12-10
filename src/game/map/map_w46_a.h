@@ -6,54 +6,14 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x04]; /* 0x004 */
-    s8 anim_sub; /* 0x008 */
-    u8 pad_09[0x05]; /* 0x009 */
-    s8 phase_a; /* 0x00E */
-    u8 pad_0F[0x19]; /* 0x00F */
-    s32 move_mode; /* 0x028 */
-    s32 move_timer; /* 0x02C */
-    u8 pad_30[0x08]; /* 0x030 */
-    f32 hover_accel_x; /* 0x038 */
-    f32 hover_lift; /* 0x03C */
-    f32 hover_accel_y; /* 0x040 */
-    f32 hover_turn_limit; /* 0x044 */
-    f32 hover_vel_x; /* 0x048 */
-    f32 hover_vel_y; /* 0x04C */
-    u8 pad_50[0x0A]; /* 0x050 */
-    u8 flags; /* 0x05A */
-    u8 pad_5B[0x11]; /* 0x05B */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x04]; /* 0x070 */
-    s16 wait_limit; /* 0x074 */
-    u8 pad_76[0x1A]; /* 0x076 */
-    f32 velocity[4]; /* 0x090 */
-    u8 pad_A0[0x20]; /* 0x0A0 */
-    void *on_update; /* 0x0C0 */
-    void *on_hit_a; /* 0x0C4 */
-    void *on_hit_b; /* 0x0C8 */
-    void *on_damage; /* 0x0CC */
-    u8 pad_D0[0x10]; /* 0x0D0 */
-    void *on_die_fx; /* 0x0E0 */
-    u8 pad_E4[0x14]; /* 0x0E4 */
-    void *on_wake; /* 0x0F8 */
-    u8 pad_FC[0x34]; /* 0x0FC */
-    f32 *target_pos; /* 0x130 */
-    u8 pad_134[0x20]; /* 0x134 */
-    s8 sub_param; /* 0x154 */
-} MapW46ACtrl;
-
-f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist);
-void map_w46_a_flyer_init(MapW46ACtrl *ctrl);
-void map_w46_a_stalker_die_step(MapW46ACtrl *ctrl, ModelInstance *actor);
-void map_w46_a_beholder_init(MapW46ACtrl *ctrl);
-void map_w46_a_beholder_hover_step(MapW46ACtrl *ctrl, ModelInstance *actor);
-void map_w46_a_beholder_beam_step(MapW46ACtrl *ctrl, ModelInstance *actor);
-void map_w46_a_beholder_die_step(MapW46ACtrl *ctrl, ModelInstance *actor);
-void map_w46_a_sentry_init(MapW46ACtrl *ctrl);
+f32 map_w46_a_strafe_orbit_step(ActorCtrl *ctrl, f32 max_dist);
+void map_w46_a_flyer_init(ActorCtrl *ctrl);
+void map_w46_a_stalker_die_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w46_a_beholder_init(ActorCtrl *ctrl);
+void map_w46_a_beholder_hover_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w46_a_beholder_beam_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w46_a_beholder_die_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w46_a_sentry_init(ActorCtrl *ctrl);
 
 extern sceVu0FMATRIX identity_matrix;
 extern f32 D_0035BD30;
@@ -70,5 +30,5 @@ extern f32 D_0035BDAC;
 extern f32 D_0035BDB0;
 extern f32 D_0035BDB4;
 
-void func_00149700(MapW46ACtrl *ctrl, ModelInstance *actor);
+void func_00149700(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

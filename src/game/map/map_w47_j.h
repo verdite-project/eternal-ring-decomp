@@ -16,25 +16,12 @@ typedef struct {
     MapW47JFxPos *pos_ref; /* 0x18 */
 } MapW47JFxHandle;
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x3C]; /* 0x004 */
-    f32 pitch; /* 0x040 */
-    u8 pad_44[0x08]; /* 0x044 */
-    f32 move_speed; /* 0x04C */
-    u8 pad_50[0x1C]; /* 0x050 */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x04]; /* 0x070 */
-    u16 wait_timer; /* 0x074 */
-} MapW47JCtrl;
-
-void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, ModelInstance *actor);
+void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w47_j_colossus_update_bone_fx(
         ModelInstance *actor, MapW47JFxHandle **fx_slot, s32 bone_index, f32 *offset);
-f32 map_w47_j_hover_knockback_step(MapW47JCtrl *ctrl, ModelInstance *actor);
-void map_w47_j_hover_ease_pitch(MapW47JCtrl *ctrl, f32 target_y, f32 rate);
-void map_w47_j_sentry_action_attack(MapW47JCtrl *ctrl, ModelInstance *actor);
+f32 map_w47_j_hover_knockback_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w47_j_hover_ease_pitch(ActorCtrl *ctrl, f32 target_y, f32 rate);
+void map_w47_j_sentry_action_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern ParticleParams effect_particle_params;
 extern f32 D_0035BC54;

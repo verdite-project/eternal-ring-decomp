@@ -46,24 +46,6 @@ typedef struct {
 } EnemyDebugTuneData;
 
 typedef struct {
-    f32 x;
-    f32 angle;
-    f32 z;
-    f32 rot_x;
-    f32 rot_y;
-    f32 rot_z;
-} EnemyDebugTransform;
-
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    s16 state; /* 0x004 */
-    u8 pad06[0x74]; /* 0x006 */
-    u16 hit_state; /* 0x07A */
-    u8 pad7C[0xBC]; /* 0x07C */
-    EnemyDebugTransform transform; /* 0x138 */
-} EnemyDebugCtrl;
-
-typedef struct {
     s8 active_id; /* 0x00 */
     s8 type; /* 0x01 */
     u8 pad02[2]; /* 0x02 */
@@ -99,15 +81,14 @@ typedef struct {
 
 typedef void (*ParticleCallback)(ParticleEffect *particle);
 
-void enemy_debug_menu_edit_flags(
-        EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl, EnemyDebugFlags *flags);
+void enemy_debug_menu_edit_flags(EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugFlags *flags);
 void enemy_debug_menu_edit_params(
-        EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl, EnemyDebugParamTable *params);
+        EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugParamTable *params);
 void enemy_debug_menu_edit_scale(
-        EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl, EnemyDebugTuneData *tune_data);
-void enemy_debug_menu_edit_transform(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl);
-void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl);
-void enemy_debug_menu_reset_pose(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl);
+        EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugTuneData *tune_data);
+void enemy_debug_menu_edit_transform(EnemyDebugPanel *panel, ActorCtrl *ctrl);
+void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, ActorCtrl *ctrl);
+void enemy_debug_menu_reset_pose(EnemyDebugPanel *panel, ActorCtrl *ctrl);
 void shockwave_init_expand_3d(ShockwaveEffect *wave);
 void shockwave_init_ring_rise(ShockwaveEffect *wave);
 void shockwave_init_ring_fade(ShockwaveEffect *wave);
@@ -127,7 +108,7 @@ extern s32 pad_debug_buttons_pressed;
 extern s32 D_0035C1B8[];
 extern TunerF32Field D_00330638[];
 extern TunerF32Field D_00330660[];
-extern EnemyDebugTransform enemy_debug_transform;
+extern ActorTargetRange enemy_debug_transform;
 extern ShockwaveEffect D_00205B70[32];
 extern ShockwaveCallback D_003306E8[];
 extern f32 game_camera[];

@@ -4,10 +4,10 @@
 #include "actor.h"
 #include "game/math.h"
 
-s32 player_behav_check_owner_hit(PlayerBehavCtrl *ctrl, PlayerBehavHitInfo *hit) {
+s32 player_behav_check_owner_hit(ActorCtrl *ctrl, PlayerBehavHitInfo *hit) {
     return hit->owner != ctrl->parent;
 }
 
-void player_behav_copy_parent_bone(PlayerBehavCtrl *ctrl, ModelInstance *target) {
+void player_behav_copy_parent_bone(ActorCtrl *ctrl, ModelInstance *target) {
     Vector_Copy(target->pos, ctrl->parent->actor->bones[21].mat[3]);
 }

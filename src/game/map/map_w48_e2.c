@@ -4,6 +4,7 @@
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "game/math.h"
+#include "actor.h"
 
 extern void entity_actor_world_to_local_delta(f32 *out_delta, void *actor, f32 *local_delta);
 /* retail calls it without a prototype (with the prototype the call compiles differently) */
@@ -18,7 +19,7 @@ extern s32 mapobj_flyer_play_anim_a(void *ctrl, s8 anim_id, s32 blend, s32 flags
 extern void mapobj_flyer_set_goal_pos(void *ctrl, f32 pos_x, f32 pos_y, f32 pos_z);
 
 void map_w48_e_flyer_evade_check(
-        MapW48EFlyerCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info) {
+        ActorCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info) {
     f32 local_pos[4];
     f32 delta[4];
     f32 local_offset[4];
@@ -68,7 +69,7 @@ void map_w48_e_flyer_evade_check(
         roll_angle = -0.69813174f;
     }
 
-    ctrl->roll_angle = roll_angle;
+    ACTOR_WORK(ctrl, ActorWorkAim)->aim_z_offset = roll_angle;
     entity_ctrl_add_strafe_xz_vel(ctrl, strafe_speed, 0, D_0035BEE4);
     sceVu0RotMatrixZ(rot_mat, identity_matrix, roll_angle);
     Matrix_Multiply(rot_mat, rot_mat, ctrl->actor->world_mat);

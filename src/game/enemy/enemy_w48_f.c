@@ -3,13 +3,13 @@
 #include "enemy/enemy_w48_f.h"
 #include "actor.h"
 
-s32 enemy_w48_f_set_linked_progress(EnemyW48FCtrl *ctrl, f32 value) {
-    BoneFxHandle *link = ctrl->orb_link;
+s32 enemy_w48_f_set_linked_progress(ActorCtrl *ctrl, f32 value) {
+    BoneFxHandle *link = ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action;
 
     if (link != NULL) {
         link->unk_4C = value;
         if (1.0f <= value) {
-            ctrl->orb_link = NULL;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action = NULL;
 
             return 1;
         }

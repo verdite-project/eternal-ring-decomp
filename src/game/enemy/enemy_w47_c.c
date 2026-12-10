@@ -2,8 +2,9 @@
 #include "common.h"
 #include "enemy/enemy_w47_c.h"
 #include "game/entity.h"
+#include "actor.h"
 
-void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, EnemyW47CCtrl *ctrl) {
+void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, ActorCtrl *ctrl) {
     s32 selected;
     s32 sub_selected;
 
@@ -22,11 +23,11 @@ void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, EnemyW47CCtrl *c
     panel->selected = selected;
     panel->sub_selected = sub_selected;
     if (sub_selected == 0) {
-        entity_w46_h_step_u8_range(
-                pad_debug_buttons_held, 0x20, 0x80, &ctrl->sfx_params[selected][0], 1, 0, 0x7F, 0);
+        entity_w46_h_step_u8_range(pad_debug_buttons_held, 0x20, 0x80,
+                &ACTOR_AUX(ctrl, ActorAuxSfx)->sfx_params[selected][0], 1, 0, 0x7F, 0);
     } else {
-        entity_w46_h_step_u8_range(
-                pad_debug_buttons_held, 0x20, 0x80, &ctrl->sfx_params[selected][1], 1, 1, 0x7F, 0);
+        entity_w46_h_step_u8_range(pad_debug_buttons_held, 0x20, 0x80,
+                &ACTOR_AUX(ctrl, ActorAuxSfx)->sfx_params[selected][1], 1, 1, 0x7F, 0);
     }
 
     if (pad_debug_buttons_held & pad_debug_buttons_pressed & 0x2000) {

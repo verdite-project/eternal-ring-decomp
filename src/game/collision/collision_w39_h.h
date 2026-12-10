@@ -5,21 +5,8 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x20]; /* 0x004 */
-    s32 action_timer; /* 0x024 */
-    u8 pad_28[0x20]; /* 0x028 */
-    f32 turn_rate; /* 0x048 */
-    u8 pad_4C[0x20]; /* 0x04C */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x04]; /* 0x070 */
-    s16 wait_timer; /* 0x074 */
-} CollisionW39HCtrl;
-
-void collision_w39_h_wing_attack(CollisionW39HCtrl *ctrl, ModelInstance *actor);
-void collision_w39_h_flyer_update(CollisionW39HCtrl *ctrl, ModelInstance *actor);
+void collision_w39_h_wing_attack(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_w39_h_flyer_update(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BA7C;
 extern f32 D_0035BA8C;

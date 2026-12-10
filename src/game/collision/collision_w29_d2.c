@@ -4,12 +4,12 @@
 #include "actor.h"
 
 // match: caller passes s8 sub_mode to preserve callsite argument widening
-extern void collision_w31_f_set_sub_mode(CollisionW29DCtrl *ctrl, s8 track_flag);
+extern void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s8 track_flag);
 
-void collision_w29_d_sub_step_1(CollisionW29DCtrl *ctrl, ModelInstance *actor) {
+void collision_w29_d_sub_step_1(ActorCtrl *ctrl, ModelInstance *actor) {
     s8 track;
 
-    track = ctrl->track_flag;
+    track = ACTOR_WORK(ctrl, ActorWorkAim)->track_target;
     if (track != 1) {
         collision_w31_f_set_sub_mode(ctrl, track);
     }

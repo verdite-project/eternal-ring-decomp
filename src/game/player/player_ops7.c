@@ -6,18 +6,18 @@
 #include "game/entity.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void entity_w46_b_combat_wander(PlayerCtrl *ctrl, ModelInstance *actor);
+extern void entity_w46_b_combat_wander(ActorCtrl *ctrl, ModelInstance *actor);
 
-void player_init_combat(PlayerCtrl *ctrl) {
+void player_init_combat(ActorCtrl *ctrl) {
     ModelInstance *actor;
 
-    ctrl->sub_phase = 0;
-    ctrl->phase = 0;
-    ctrl->on_enter = player_combat_pause;
-    ctrl->on_update_a = player_combat_check_reset;
-    ctrl->on_update_b = player_combat_check_reset;
-    ctrl->on_event = player_combat_on_event;
-    ctrl->on_damage = model_combat_on_damage;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 0;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->phase = 0;
+    ctrl->on_update = player_combat_pause;
+    ctrl->on_hit_a = player_combat_check_reset;
+    ctrl->on_hit_b = player_combat_check_reset;
+    ctrl->unk_F8 = player_combat_on_event;
+    ctrl->on_default_mode = model_combat_on_damage;
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0xE, 0x1C, 2);
     actor = ctrl->actor;
     if (actor->clip_dist == 0.0f) {

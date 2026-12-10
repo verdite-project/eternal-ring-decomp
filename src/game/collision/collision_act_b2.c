@@ -1,17 +1,18 @@
 /* Parent collision flag synchronization helper (part 2: 0x0013F468 - 0x0013F4BF). */
 #include "common.h"
 #include "collision/collision_act_b.h"
+#include "actor.h"
 
 extern s32 entity_act_d_has_parent_id(void *ctrl, s32 entity_id);
 
-void collision_act_b_sync_parent_flag(CollisionActBCtrl *ctrl) {
-    CollisionActBCtrl *parent;
+void collision_act_b_sync_parent_flag(ActorCtrl *ctrl) {
+    ActorCtrl *parent;
 
     if (entity_act_d_has_parent_id(ctrl, 0x10) != 0) {
         parent = ctrl->parent;
-        if (parent->flag_07 == 0) {
-            parent->flag_07 = 1;
-            ctrl->parent->flags_5a &= ~4;
+        if (parent->active == 0) {
+            parent->active = 1;
+            ctrl->parent->flags &= ~4;
         }
     }
 }

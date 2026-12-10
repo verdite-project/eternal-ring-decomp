@@ -4,18 +4,20 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 entity_play_sfx_1c4(MapBehavCtrl *ctrl);
-extern s32 effect_push_step_primary(MapBehavCtrl *ctrl, s32 anim_base);
-extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
-extern void map_w46_a_beholder_hover_step(MapBehavCtrl *ctrl, ModelInstance *actor);
+extern s32 entity_play_sfx_1c4(ActorCtrl *ctrl);
+extern s32 effect_push_step_primary(ActorCtrl *ctrl, s32 anim_base);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern void map_w46_a_beholder_hover_step(ActorCtrl *ctrl, ModelInstance *actor);
 
-void map_beholder_on_hit(MapBehavCtrl *ctrl) {
+void map_beholder_on_hit(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
-        ctrl->hover_vel_x += entity_act_h_rand_signed_range_f32(D_0035BDB8, D_0035BDBC);
-        ctrl->hover_vel_y += entity_act_h_rand_signed_range_f32(D_0035BDB8, D_0035BDBC);
+        ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] +=
+                entity_act_h_rand_signed_range_f32(D_0035BDB8, D_0035BDBC);
+        ACTOR_WORK(ctrl, ActorWorkAim)->move_speed +=
+                entity_act_h_rand_signed_range_f32(D_0035BDB8, D_0035BDBC);
     } else {
-        ctrl->hover_vel_x *= D_0035BDC0;
-        ctrl->hover_vel_y *= D_0035BDC0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] *= D_0035BDC0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->move_speed *= D_0035BDC0;
     }
 
     if (effect_push_step_primary(ctrl, 3) != 0) {
@@ -23,6 +25,6 @@ void map_beholder_on_hit(MapBehavCtrl *ctrl) {
     }
 }
 
-void map_beholder_on_extra(MapBehavCtrl *ctrl) {
+void map_beholder_on_extra(ActorCtrl *ctrl) {
     entity_play_sfx_1c4(ctrl);
 }

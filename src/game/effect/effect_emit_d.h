@@ -4,17 +4,13 @@
 
 #include "common.h"
 #include "particle.h"
-
-typedef struct {
-    u8 pad_00[0x5A]; /* 0x00 */
-    u8 flags; /* 0x5A */
-} EffectEmitDOwner;
+#include "actor.h"
 
 typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
-    EffectEmitDOwner *owner; /* 0x08 */
+    ActorCtrl *owner; /* 0x08 */
     s32 flags; /* 0x0C */
     s32 max_timer; /* 0x10 */
     s32 sub_timer; /* 0x14 */

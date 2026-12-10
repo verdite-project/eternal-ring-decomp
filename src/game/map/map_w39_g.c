@@ -3,6 +3,7 @@
 #include "map/map_w39_g.h"
 #include "game/entity.h"
 #include "game/enemy.h"
+#include "actor.h"
 
 extern void enemy_behav_recover_push(void *ctrl);
 extern void enemy_behav_step_sub(void *ctrl, void *target);
@@ -14,17 +15,17 @@ extern s32 entity_motion_op_b890(
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
-void map_w39_g_init_behav(MapW39GCtrl *ctrl, void *on_damage) {
+void map_w39_g_init_behav(ActorCtrl *ctrl, void *on_damage) {
     ctrl->on_damage = on_damage;
-    ctrl->active_flag = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
     ctrl->on_hit_a = enemy_behav_recover_push;
     ctrl->on_hit_b = enemy_behav_recover_push;
     ctrl->on_update = enemy_behav_step_sub;
     entity_w31_d_queue_step_handler(ctrl, map_w39_g_idle_step);
 }
 
-s32 map_w39_g_idle_step(MapW39GCtrl *ctrl, MapW39GActor *actor) {
-    if (ctrl->kind == 0x1F) {
+s32 map_w39_g_idle_step(ActorCtrl *ctrl, MapW39GActor *actor) {
+    if (ctrl->entity_id == 0x1F) {
         if (entity_w41_b_set_band_step_handler(
                     ctrl, NULL, func_00147100, func_00147100, func_00147100, func_00147100) == 0) {
             if (entity_w47_d_project_check_bounds(actor->pos, 0x50, 0x96) != 0) {

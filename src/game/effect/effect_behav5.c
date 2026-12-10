@@ -4,20 +4,20 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 entity_ctrl_get_target_band(EffectBehavCtrl *ctrl);
+extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void map_w39_e_orb_sweep_attack(EffectBehavCtrl *ctrl, ModelInstance *actor);
+extern void map_w39_e_orb_sweep_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
-void effect_orb_idle_wait(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_orb_idle_wait(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
-        ctrl->wait_limit = entity_rand_range(0x78, 0x12C);
+        ctrl->wait_timer = entity_rand_range(0x78, 0x12C);
         ctrl->step_state++;
     }
 
     effect_orb_steer_hover(ctrl, actor);
     if (entity_ctrl_get_target_band(ctrl) < 2) {
         entity_w31_d_queue_step_handler(ctrl, func_00152B88);
-    } else if (ctrl->step_timer > ctrl->wait_limit) {
+    } else if (ctrl->step_timer > ctrl->wait_timer) {
         entity_w31_d_queue_step_handler(ctrl, map_w39_e_orb_sweep_attack);
     }
 }

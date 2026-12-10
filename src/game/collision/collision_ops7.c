@@ -17,14 +17,14 @@ extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void func_00143480(ColossusCtrl *ctrl, ModelInstance *actor);
+extern void func_00143480(ActorCtrl *ctrl, ModelInstance *actor);
 extern void map_w47_j_colossus_update_bone_fx(void *actor, s32 *timer, s32 bone_idx, f32 *offset);
 // match: caller forwards implicit $a0 ctrl into bone_fx_release_all
 extern void bone_fx_release_all(void);
 
-void colossus_update(ColossusCtrl *ctrl, ModelInstance *actor) {
+void colossus_update(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);
-    if (entity_w31_d_get_step_handler(ctrl) != ctrl->on_death) {
+    if (entity_w31_d_get_step_handler(ctrl) != ctrl->on_damage) {
         colossus_update_bone_fx(ctrl, actor);
     }
 }
@@ -33,21 +33,21 @@ void colossus_on_die_fx(void) {
     bone_fx_release_all();
 }
 
-void colossus_on_push(ColossusCtrl *ctrl, ModelInstance *actor) {
+void colossus_on_push(ActorCtrl *ctrl, ModelInstance *actor) {
     colossus_set_core_visible(actor, 1);
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00143480);
     }
 }
 
-void colossus_on_wake(ColossusCtrl *ctrl) {
+void colossus_on_wake(ActorCtrl *ctrl) {
     if (entity_w31_d_get_step_handler(ctrl) == colossus_idle_sleep) {
         entity_play_sfx_1c4(ctrl);
         entity_w31_d_queue_step_handler(ctrl, func_00143480);
     }
 }
 
-void colossus_on_death(ColossusCtrl *ctrl, ModelInstance *actor) {
+void colossus_on_death(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         bone_fx_release_all();
     }
@@ -70,8 +70,10 @@ void colossus_aim_core_bone(ModelInstance *actor, f32 yaw) {
     func_0012EEB0(actor->bones[13].rot, rot_mat);
 }
 
-void colossus_update_bone_fx(ColossusCtrl *ctrl, ModelInstance *actor) {
+void colossus_update_bone_fx(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
-    map_w47_j_colossus_update_bone_fx(actor, &ctrl->fx_timer_a, 9, D_0032FEE0);
-    map_w47_j_colossus_update_bone_fx(actor, &ctrl->fx_timer_b, 0x13, D_0032FEF0);
+    map_w47_j_colossus_update_bone_fx(
+            actor, &ACTOR_WORK(ctrl, ActorWorkAim)->move_timer, 9, D_0032FEE0);
+    map_w47_j_colossus_update_bone_fx(
+            actor, &ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer, 0x13, D_0032FEF0);
 }

@@ -7,7 +7,7 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-f32 entity_ctrl_add_forward_xz_vel(EntityUtilCtrl *ctrl, f32 speed, f32 max_speed) {
+f32 entity_ctrl_add_forward_xz_vel(ActorCtrl *ctrl, f32 speed, f32 max_speed) {
     f32 world_delta[4];
     f32 local_delta[4];
     f32 flipped[4];
@@ -38,7 +38,7 @@ f32 entity_ctrl_add_forward_xz_vel(EntityUtilCtrl *ctrl, f32 speed, f32 max_spee
 }
 
 f32 entity_ctrl_add_strafe_xz_vel(
-        EntityUtilCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
+        ActorCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
     f32 world_delta[4];
     f32 local_delta[4];
     f32 flipped[4];
@@ -69,17 +69,17 @@ f32 entity_ctrl_add_strafe_xz_vel(
     return xz_speed;
 }
 
-s32 entity_ctrl_apply_vertical_step(EntityUtilCtrl *ctrl, f32 delta_y) {
+s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y) {
     ModelInstance *actor;
 
     actor = ctrl->actor;
     ctrl->flags &= 0xFD;
     ctrl->reset_flag = 0;
     actor->pos[1] += delta_y;
-    ctrl->height_offset += delta_y;
+    ACTOR_WORK(ctrl, ActorWorkAim)->height_offset += delta_y;
     if (delta_y >= 0.0f) {
-        if (ctrl->max_height <= actor->pos[1]) {
-            actor->pos[1] = ctrl->max_height;
+        if (ACTOR_WORK(ctrl, ActorWorkAim)->max_height <= actor->pos[1]) {
+            actor->pos[1] = ACTOR_WORK(ctrl, ActorWorkAim)->max_height;
 
             return 1;
         }

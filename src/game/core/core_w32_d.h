@@ -34,15 +34,10 @@ typedef struct {
     u8 *primary_base; /* 0x04 */
 } CoreW32DMemoryArena;
 
-typedef struct {
-    u8 pad_00[0x180]; /* 0x000 */
-} CoreW32DActorSlot;
-
 typedef void (*CoreW32DStageInitFunc)(void);
 
 extern Camera game_camera;
 extern CoreW32DRenderWork player_render_work;
-extern CoreW32DActorSlot active_actor_slots[];
 extern CoreW32DStageInitFunc stage_init_table[];
 extern s32 current_stage_id;
 extern CoreW32DMemoryArena *memory_arena;

@@ -6,13 +6,14 @@
 #include "sdk/libvu0.h"
 #include "core/game.h"
 #include "math/vu0.h"
+#include "actor.h"
 
 typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
     u8 pad_08[0x18]; /* 0x08 */
-    ActiveActorSlot *target_actor; /* 0x20 */
+    ActorCtrl *target_actor; /* 0x20 */
     u8 pad_24[0x2C]; /* 0x24 */
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */

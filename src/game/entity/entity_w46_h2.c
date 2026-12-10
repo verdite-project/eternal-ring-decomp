@@ -1,8 +1,9 @@
 /* Entity position clamp and check wrapper (0x0012FB90). */
 #include "common.h"
 #include "entity/entity_w46_h.h"
+#include "actor.h"
 
-s32 entity_w46_h_clamp_and_check_pos(f32 *out_pos, EntityW46HCtrl *ctrl, f32 *target_pos) {
+s32 entity_w46_h_clamp_and_check_pos(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos) {
     f32 clamped_pos[4];
     s32 clamped;
 

@@ -13,28 +13,28 @@ extern void map_w35_j_check_target_in_sight(void *ctrl, void *hit);
 extern void map_zone_b_on_die(void *ctrl, void *target);
 extern void map_zone_b_on_hit(void *ctrl);
 
-void map_w46_g_guardian_init(MapW46GCtrl *ctrl) {
+void map_w46_g_guardian_init(ActorCtrl *ctrl) {
     ModelInstance *actor;
 
-    ctrl->active_flag = 0;
-    ctrl->move_flag = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 2, 8, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x1C, 0x20, 2);
     actor = ctrl->actor;
-    ctrl->sight_range_sq = D_0035BCD8 * D_0035BCD8;
-    ctrl->on_post_step = func_00145D08;
+    ctrl->sight_range = D_0035BCD8 * D_0035BCD8;
+    ctrl->on_update = func_00145D08;
     ctrl->on_hit_b = ctrl->on_hit_a = map_zone_b_on_hit;
-    ctrl->on_die = map_zone_b_on_die;
-    ctrl->can_react_a = map_w35_j_can_react_a;
-    ctrl->can_react_b = map_w35_j_can_react_b;
-    ctrl->check_sight = map_w35_j_check_target_in_sight;
+    ctrl->on_damage = map_zone_b_on_die;
+    ctrl->on_default_mode = map_w35_j_can_react_a;
+    ctrl->on_check_guard = map_w35_j_can_react_b;
+    ctrl->on_alert = map_w35_j_check_target_in_sight;
     if (actor->clip_dist == 0.0f) {
         actor->clip_dist = 1500.0f;
     }
 
-    ctrl->channel_mask_a = 0x3A;
-    ctrl->channel_mask_b = 0x3A;
-    ctrl->channel_mask_c = 0x3A;
-    ctrl->channel_mask_d = 0x3A;
+    ACTOR_AUX(ctrl, ActorAuxSfx)->sfx_params[0][1] = 0x3A;
+    ACTOR_AUX(ctrl, ActorAuxSfx)->sfx_params[1][1] = 0x3A;
+    ACTOR_AUX(ctrl, ActorAuxSfx)->sfx_params[2][1] = 0x3A;
+    ACTOR_AUX(ctrl, ActorAuxSfx)->sfx_params[5][1] = 0x3A;
     entity_w31_d_queue_step_handler(ctrl, guardian_entity_step);
 }

@@ -8,9 +8,9 @@ extern s32 entity_motion_op_b890(
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
-void player_flyer_perch_wait(PlayerBehavCtrl *ctrl, ModelInstance *target) {
-    ctrl->sub_phase = 0;
-    ctrl->hover_height = target->pos[1];
+void player_flyer_perch_wait(ActorCtrl *ctrl, ModelInstance *target) {
+    ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = target->pos[1];
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x78, 1, 0.05f);
     target->rot[0] = -HALF_PI;
     if (ctrl->step_timer >= 0x3D) {

@@ -4,30 +4,30 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern void entity_free_voice(EffectBehavCtrl *ctrl, s32 stop_flag);
+extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 extern s32 entity_motion_op_b890(
-        EffectBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_ctrl_apply_vertical_step(EffectBehavCtrl *ctrl, f32 delta_y);
-extern void entity_act_c_step_ctrl(EffectBehavCtrl *ctrl, ModelInstance *actor);
+        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y);
+extern void entity_act_c_step_ctrl(ActorCtrl *ctrl, ModelInstance *actor);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
-extern f32 func_0012CE88(EffectBehavCtrl *ctrl, s32 param);
-extern s32 entity_w46_h_clamp_and_check_pos(f32 *param, EffectBehavCtrl *ctrl, f32 *pos);
-extern void entity_w44_e_set_strafe_velocity(EffectBehavCtrl *ctrl, f32 vel_x, f32 vel_z);
-extern f32 entity_w31_d_turn_toward_target(EffectBehavCtrl *ctrl, f32 speed);
+extern f32 func_0012CE88(ActorCtrl *ctrl, s32 param);
+extern s32 entity_w46_h_clamp_and_check_pos(f32 *param, ActorCtrl *ctrl, f32 *pos);
+extern void entity_w44_e_set_strafe_velocity(ActorCtrl *ctrl, f32 vel_x, f32 vel_z);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(
         void *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-extern s32 entity_w41_b_has_entity_id(EffectBehavCtrl *ctrl, s32 entity_id);
-extern s32 enemy_w48_f_set_linked_progress(EffectBehavCtrl *ctrl, f32 scale);
-extern s32 enemy_w44_i_count_active_spawns(EffectBehavCtrl *ctrl);
-extern void enemy_w44_i_deactivate_spawns(EffectBehavCtrl *ctrl);
+extern s32 entity_w41_b_has_entity_id(ActorCtrl *ctrl, s32 entity_id);
+extern s32 enemy_w48_f_set_linked_progress(ActorCtrl *ctrl, f32 scale);
+extern s32 enemy_w44_i_count_active_spawns(ActorCtrl *ctrl);
+extern void enemy_w44_i_deactivate_spawns(ActorCtrl *ctrl);
 
-void effect_orb_update(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_orb_update(ActorCtrl *ctrl, ModelInstance *actor) {
     if (entity_w31_d_get_step_handler(ctrl) != effect_orb_idle_wait) {
-        ctrl->offset_x *= D_0035C038;
-        ctrl->offset_y *= D_0035C038;
+        ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_x *= D_0035C038;
+        ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_y *= D_0035C038;
     }
 
     entity_act_c_step_ctrl(ctrl, actor);
@@ -40,8 +40,8 @@ void effect_orb_update(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     effect_orb_update_child_rings(ctrl);
 }
 
-s32 effect_orb_check_child_hit(EffectBehavCtrl *ctrl, EffectBehavHitInfo *hit) {
-    EffectBehavCtrl *node = ctrl->child;
+s32 effect_orb_check_child_hit(ActorCtrl *ctrl, EffectBehavHitInfo *hit) {
+    ActorCtrl *node = ctrl->child;
 
     while (node != NULL) {
         if (entity_w41_b_has_entity_id(node, 0x30) != 0 && hit->owner == node) {
@@ -54,7 +54,7 @@ s32 effect_orb_check_child_hit(EffectBehavCtrl *ctrl, EffectBehavHitInfo *hit) {
     return 1;
 }
 
-void effect_orb_on_hit(EffectBehavCtrl *ctrl) {
+void effect_orb_on_hit(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         enemy_w48_f_set_linked_progress(ctrl, 0.0f);
         ctrl->step_state++;
@@ -65,7 +65,7 @@ void effect_orb_on_hit(EffectBehavCtrl *ctrl) {
     }
 }
 
-void effect_orb_on_damage(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_orb_on_damage(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         entity_free_voice(ctrl, 0);
@@ -89,7 +89,7 @@ void effect_orb_on_damage(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void effect_orb_steer_hover(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_orb_steer_hover(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 target_vec[4];
     f32 target_vel[4];
 
@@ -102,9 +102,12 @@ void effect_orb_steer_hover(EffectBehavCtrl *ctrl, ModelInstance *actor) {
         target_vel[2] = -target_vel[2];
     }
 
-    entity_act_h_add_clamped_f32(&ctrl->offset_x, target_vel[0], D_0035C024);
-    entity_act_h_add_clamped_f32(&ctrl->offset_y, target_vel[2], D_0035C02C);
-    entity_w44_e_set_strafe_velocity(ctrl, ctrl->offset_x, ctrl->offset_y);
+    entity_act_h_add_clamped_f32(
+            &ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_x, target_vel[0], D_0035C024);
+    entity_act_h_add_clamped_f32(
+            &ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_y, target_vel[2], D_0035C02C);
+    entity_w44_e_set_strafe_velocity(ctrl, ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_x,
+            ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_y);
     target_vel[1] = (target_vec[1] < 0.0f) ? -D_0035C01C : D_0035C01C;
     entity_act_h_add_clamped_f32(&ctrl->velocity[1], target_vel[1], D_0035C028);
     actor->pos[0] += ctrl->velocity[0];
@@ -113,7 +116,7 @@ void effect_orb_steer_hover(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     entity_act_h_ease_f32_clamped(&actor->pos[1], ctrl->target_pos[1], D_0035C030, D_0035C034);
 }
 
-void effect_orb_choose_mode(EffectBehavCtrl *ctrl) {
+void effect_orb_choose_mode(ActorCtrl *ctrl) {
     if (ctrl->health < 1000 && enemy_w44_i_count_active_spawns(ctrl) == 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00152D58);
     } else {

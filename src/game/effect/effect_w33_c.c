@@ -5,6 +5,7 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 #include "game/math.h"
+#include "actor.h"
 
 void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha) {
     f32 pos[4];
@@ -38,7 +39,7 @@ void effect_w33_c_copy_camera_ground_pos(void) {
 }
 
 void effect_w33_c_find_spell_target(EffectW33CSpell *spell) {
-    EffectW33CActorSlot *target;
+    ActorCtrl *target;
     f32 hit_pos[4];
 
     if (((spell->flags & 0x300) >> 8) == 1) {

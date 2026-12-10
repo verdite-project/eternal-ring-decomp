@@ -45,7 +45,7 @@ void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point) {
 }
 
 s32 ring_act_check_target_timeout(RingActSpell *spell) {
-    ActiveActorSlot *target_slot;
+    ActorCtrl *target_slot;
     ModelInstance *actor;
 
     target_slot = spell->target_actor;
@@ -53,7 +53,7 @@ s32 ring_act_check_target_timeout(RingActSpell *spell) {
         return 0;
     }
 
-    actor = (ModelInstance *)target_slot->actor;
+    actor = target_slot->actor;
 
     return (D_001FF8B8[0] - ((RingActTargetStats *)actor->data)->timer_val) >= 0x32;
 }

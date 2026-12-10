@@ -2,10 +2,11 @@
 #include "common.h"
 #include "player/player_w49_h.h"
 #include "game/effect.h"
+#include "actor.h"
 
 void player_w49_h_spell_g_init(PlayerW49HSpell *spell) {
     f32 dist;
-    ActiveActorSlot *target_actor;
+    ActorCtrl *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
             (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||

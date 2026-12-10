@@ -13,10 +13,10 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern s32 model_combat_can_attack(void *ctrl, void *target);
-extern void func_00134BB0(EntityW37ECtrl *ctrl, ModelInstance *actor);
-extern void entity_w46_b_combat_attack_step(EntityW37ECtrl *ctrl, ModelInstance *actor);
+extern void func_00134BB0(ActorCtrl *ctrl, ModelInstance *actor);
+extern void entity_w46_b_combat_attack_step(ActorCtrl *ctrl, ModelInstance *actor);
 
-void entity_w37_e_combat_advance(EntityW37ECtrl *ctrl, ModelInstance *actor) {
+void entity_w37_e_combat_advance(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;
 
     switch (ctrl->step_state) {
@@ -24,7 +24,7 @@ void entity_w37_e_combat_advance(EntityW37ECtrl *ctrl, ModelInstance *actor) {
         entity_act_c_try_play_anim(ctrl, 0, 0xC, 1, 0.5f);
         entity_act_c_step_blend_and_play(ctrl, 1, 0, ctrl->step_timer, 0xF, 0.1f, 1);
         if (entity_w31_d_abs_turn_toward_target(ctrl, 5.0f) <= 0.08726647f) {
-            ctrl->phase = 1;
+            ACTOR_WORK(ctrl, ActorWorkAim)->phase = 1;
             ctrl->step_state++;
             ctrl->velocity[0] = 0.0f;
             ctrl->velocity[1] = 0.0f;
@@ -32,7 +32,7 @@ void entity_w37_e_combat_advance(EntityW37ECtrl *ctrl, ModelInstance *actor) {
             ctrl->velocity[3] = 0.0f;
             ctrl->step_timer = 0;
         } else {
-            ctrl->phase = 0;
+            ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
         }
 
         entity_w41_b_set_band_step_handler(

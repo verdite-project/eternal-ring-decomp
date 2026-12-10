@@ -5,11 +5,11 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-extern f32 entity_w31_d_turn_toward_target(MapW31BCtrl *ctrl, f32 speed);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 
 void map_w31_b_nop_init(void) {}
 
-void map_w31_b_approach_step(MapW31BCtrl *ctrl, ModelInstance *actor) {
+void map_w31_b_approach_step(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, 40.0f);
     entity_actor_move_forward(actor, 0.1f);
 }

@@ -5,25 +5,9 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x00 */
-    u8 pad04[4]; /* 0x04 */
-    s8 hit_flag; /* 0x08 */
-    u8 pad09[7]; /* 0x09 */
-    s32 action_timer; /* 0x10 */
-    s32 shot_timer; /* 0x14 */
-    u8 pad18[0x18]; /* 0x18 */
-    f32 aim_yaw; /* 0x30 */
-    u8 pad34[0x38]; /* 0x34 */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-    u8 pad70[4]; /* 0x70 */
-    u16 wait_timer; /* 0x74 */
-} MapW37DCtrl;
-
-void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
-void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
-void map_w37_d_colossus_hover_wait(MapW37DCtrl *ctrl);
+void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w37_d_colossus_beam_attack(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w37_d_colossus_hover_wait(ActorCtrl *ctrl);
 
 extern f32 D_0035BC48;
 #endif

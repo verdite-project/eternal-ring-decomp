@@ -1,10 +1,11 @@
 /* Player target spell initialization (0x00194440 - 0x001944E7). */
 #include "common.h"
 #include "player/player_w38_f.h"
+#include "actor.h"
 
 void player_w38_f_target_spell_init(PlayerW38FSpell *spell) {
     f32 dist;
-    PlayerW38FActorSlot *target_actor;
+    ActorCtrl *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
             (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||

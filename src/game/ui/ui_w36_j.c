@@ -21,7 +21,7 @@ s32 ui_w36_j_spell_spawn_impact(UiW36JSpell *spell) {
 }
 
 s32 ui_w36_j_spell_align_to_target(UiW36JSpell *spell) {
-    UiW36JTargetSlot *target;
+    ActorCtrl *target;
     ModelInstance *actor;
     s32 pitch_idx;
     s32 yaw_idx;

@@ -10,53 +10,18 @@ typedef struct {
     s16 model_id; /* 0x1CA */
 } ModelActAModel;
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u16 state_flags; /* 0x004 */
-    u8 pad06[0x02]; /* 0x006 */
-    s8 hit_flag; /* 0x008 */
-    u8 pad09[0x06]; /* 0x009 */
-    s8 sub_phase; /* 0x00F */
-    s32 turn_steps; /* 0x010 */
-    u8 pad14[0x10]; /* 0x014 */
-    s32 work_24; /* 0x024 */
-    s32 dash_count; /* 0x028 */
-    f32 *orbit_target; /* 0x02C */
-    f32 saved_yaw; /* 0x030 */
-    f32 target_delta; /* 0x034 */
-    u8 pad38[0x10]; /* 0x038 */
-    f32 turn_rate; /* 0x048 */
-    f32 move_speed; /* 0x04C */
-    u8 pad50[0x0A]; /* 0x050 */
-    u8 ctrl_flags; /* 0x05A */
-    u8 pad5B[0x11]; /* 0x05B */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad70[0x04]; /* 0x070 */
-    s16 wait_timer; /* 0x074 */
-    u8 pad76[0x1A]; /* 0x076 */
-    f32 push_vec[4]; /* 0x090 */
-    u8 padA0[0x20]; /* 0x0A0 */
-    void *on_update; /* 0x0C0 */
-    void *on_damage_a; /* 0x0C4 */
-    void *on_damage_b; /* 0x0C8 */
-    void *on_death; /* 0x0CC */
-    u8 padD0[0x28]; /* 0x0D0 */
-    void *on_alert; /* 0x0F8 */
-} ModelActACtrl;
-
-void model_act_a_init_handlers(ModelActACtrl *ctrl);
-void model_act_a_idle_anim(ModelActACtrl *ctrl);
-void model_act_a_patrol_turn(ModelActACtrl *ctrl, ModelInstance *target);
-void model_act_a_check_alert(ModelActACtrl *ctrl);
-void model_act_a_attack_step(ModelActACtrl *ctrl, ModelInstance *target);
-void model_act_a_on_update(ModelActACtrl *ctrl, ModelInstance *target);
-void model_act_a_on_damage(ModelActACtrl *ctrl);
-void model_act_a_on_alert(ModelActACtrl *ctrl);
-void model_act_a_on_death(ModelActACtrl *ctrl, ModelInstance *target);
-s32 model_act_a_step_turn_anim(ModelActACtrl *ctrl);
-void model_act_a_init_flyer(ModelActACtrl *ctrl);
-void model_act_a_flyer_move(ModelActACtrl *ctrl);
+void model_act_a_init_handlers(ActorCtrl *ctrl);
+void model_act_a_idle_anim(ActorCtrl *ctrl);
+void model_act_a_patrol_turn(ActorCtrl *ctrl, ModelInstance *target);
+void model_act_a_check_alert(ActorCtrl *ctrl);
+void model_act_a_attack_step(ActorCtrl *ctrl, ModelInstance *target);
+void model_act_a_on_update(ActorCtrl *ctrl, ModelInstance *target);
+void model_act_a_on_damage(ActorCtrl *ctrl);
+void model_act_a_on_alert(ActorCtrl *ctrl);
+void model_act_a_on_death(ActorCtrl *ctrl, ModelInstance *target);
+s32 model_act_a_step_turn_anim(ActorCtrl *ctrl);
+void model_act_a_init_flyer(ActorCtrl *ctrl);
+void model_act_a_flyer_move(ActorCtrl *ctrl);
 
 extern f32 D_0035BA68;
 extern f32 D_0035BA6C;

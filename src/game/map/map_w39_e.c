@@ -4,28 +4,30 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern void effect_orb_choose_mode(MapW39ECtrl *ctrl);
-extern void effect_orb_set_linked_param(MapW39ECtrl *ctrl, f32 value);
-extern void effect_orb_steer_hover(MapW39ECtrl *ctrl, ModelInstance *actor);
-extern void *func_0012C360(MapW39ECtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
-extern s32 enemy_w48_f_set_linked_progress(MapW39ECtrl *ctrl, f32 scale);
+extern void effect_orb_choose_mode(ActorCtrl *ctrl);
+extern void effect_orb_set_linked_param(ActorCtrl *ctrl, f32 value);
+extern void effect_orb_steer_hover(ActorCtrl *ctrl, ModelInstance *actor);
+extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
+extern s32 enemy_w48_f_set_linked_progress(ActorCtrl *ctrl, f32 scale);
 
-void map_w39_e_orb_sweep_attack(MapW39ECtrl *ctrl, ModelInstance *actor) {
+void map_w39_e_orb_sweep_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     effect_orb_steer_hover(ctrl, actor);
     switch (ctrl->step_state) {
     case 0:
-        ctrl->linked = func_0012C360(ctrl, 0xA9, 0, actor->pos, actor->rot);
-        if (ctrl->linked == NULL) {
+        ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action =
+                func_0012C360(ctrl, 0xA9, 0, actor->pos, actor->rot);
+        if (ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action == NULL) {
             return;
         }
 
-        ctrl->action_timer = entity_rand_range(0x96, 0xB4);
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = entity_rand_range(0x96, 0xB4);
         ctrl->step_state++;
     /* fallthrough */
     case 1:
         effect_orb_set_linked_param(ctrl, actor->rot[1]);
-        if (enemy_w48_f_set_linked_progress(ctrl,
-                    entity_act_d_sin_quarter_turn(ctrl->step_timer, ctrl->action_timer)) != 0) {
+        if (enemy_w48_f_set_linked_progress(
+                    ctrl, entity_act_d_sin_quarter_turn(ctrl->step_timer,
+                                  ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0])) != 0) {
             effect_orb_choose_mode(ctrl);
         }
 

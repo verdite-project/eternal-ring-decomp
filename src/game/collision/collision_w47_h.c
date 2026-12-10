@@ -21,7 +21,7 @@ extern s32 func_0012C208(void *slot, s32 mode);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 
-void collision_w47_h_flyer_attack(CollisionW47HCtrl *ctrl, ModelInstance *actor) {
+void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 unused[4];
     f32 hit_start[4];
     f32 hit_end[4];
@@ -31,7 +31,7 @@ void collision_w47_h_flyer_attack(CollisionW47HCtrl *ctrl, ModelInstance *actor)
 
     switch (ctrl->step_state) {
     case 0:
-        ctrl->anim_id = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
         effect_set_origin(ctrl, actor->pos);
         ctrl->step_state++;
         break;
@@ -59,7 +59,7 @@ void collision_w47_h_flyer_attack(CollisionW47HCtrl *ctrl, ModelInstance *actor)
             entity_w31_d_queue_step_handler(ctrl, func_0013DF90);
         }
 
-        if (ctrl->anim_id == 0) {
+        if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {
             ctrl_pos = ctrl->velocity;
             Vector_Copy(hit_start, ctrl->target_pos);
             hit_start[1] = player_render_work.eye_height;
@@ -73,7 +73,7 @@ void collision_w47_h_flyer_attack(CollisionW47HCtrl *ctrl, ModelInstance *actor)
                     player_render_work.height, speed);
             if (COLLISION_W47_H_COLLISION->hit != 0) {
                 func_0012C208(ctrl, 0);
-                ctrl->anim_id = 1;
+                ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 1;
             }
         }
 

@@ -5,38 +5,15 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct MapW31ICtrl MapW31ICtrl;
-typedef void (*MapW31ICallbackFn)(MapW31ICtrl *ctrl, ModelInstance *actor);
+typedef void (*MapW31ICallbackFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
-struct MapW31ICtrl {
-    ModelInstance *actor; /* 0x00 */
-    u8 pad_04[0x04]; /* 0x04 */
-    s8 state_a; /* 0x08 */
-    s8 state_b; /* 0x09 */
-    s8 move_state; /* 0x0A */
-    u8 pad_0B[0x19]; /* 0x0B */
-    s32 move_timer; /* 0x24 */
-    s32 timer_b; /* 0x28 */
-    s32 timer_a; /* 0x2C */
-    s32 timer_c; /* 0x30 */
-    u8 pad_34[0x04]; /* 0x34 */
-    MapW31ICallbackFn cb_a; /* 0x38 */
-    MapW31ICallbackFn cb_b; /* 0x3C */
-    MapW31ICallbackFn cb_c; /* 0x40 */
-    f32 pitch_speed; /* 0x44 */
-    f32 yaw_speed; /* 0x48 */
-    f32 move_speed; /* 0x4C */
-    u8 pad_50[0x7C]; /* 0x50 */
-    void *on_die; /* 0xCC */
-};
-
-void map_w31_i_step_move_speed(MapW31ICtrl *ctrl);
-void map_w31_i_ease_move_speed(MapW31ICtrl *ctrl);
-void map_w31_i_set_cb_b(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
-void map_w31_i_set_cb_a(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
-void map_w31_i_set_cb_c(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
-void map_w31_i_set_cb_c_if_changed(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
-void map_w31_i_update_flyer(MapW31ICtrl *ctrl, ModelInstance *actor);
+void map_w31_i_step_move_speed(ActorCtrl *ctrl);
+void map_w31_i_ease_move_speed(ActorCtrl *ctrl);
+void map_w31_i_set_cb_b(ActorCtrl *ctrl, MapW31ICallbackFn callback);
+void map_w31_i_set_cb_a(ActorCtrl *ctrl, MapW31ICallbackFn callback);
+void map_w31_i_set_cb_c(ActorCtrl *ctrl, MapW31ICallbackFn callback);
+void map_w31_i_set_cb_c_if_changed(ActorCtrl *ctrl, MapW31ICallbackFn callback);
+void map_w31_i_update_flyer(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern u32 game_frame_counter;
 extern f32 D_0035BEA8;
@@ -48,5 +25,5 @@ extern s32 D_0035BEBC;
 extern u32 D_0035BEC0;
 extern f32 D_0035BEC4;
 
-void func_0014E258(MapW31ICtrl *ctrl, ModelInstance *actor);
+void func_0014E258(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

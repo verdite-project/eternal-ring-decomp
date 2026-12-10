@@ -4,14 +4,15 @@
 #include "actor.h"
 #include "game/math.h"
 
-void enemy_w46_d_wyvern_spawn_breath(EnemyW46DCtrl *ctrl, ModelInstance *actor) {
+void enemy_w46_d_wyvern_spawn_breath(ActorCtrl *ctrl, ModelInstance *actor) {
     sceVu0FMATRIX rot_mat;
     f32 local_offset[4];
     f32 spawn_pos[4];
     f32 dir[4];
 
     entity_act_h_rot_matrix_x(rot_mat, actor->bones[40].mat,
-            ((D_0035C0E8 * PI) / 180.0f) * ctrl->speed_scale * D_0035C0EC);
+            ((D_0035C0E8 * PI) / 180.0f) * ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1] *
+                    D_0035C0EC);
     local_offset[0] = 0.0f;
     local_offset[1] = D_0035C0F0;
     local_offset[2] = -D_0035C0F4;

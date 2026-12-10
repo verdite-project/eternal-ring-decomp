@@ -4,10 +4,11 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/math.h"
+#include "actor.h"
 
 void ring_cast_f_place_target_a(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
-    ActiveActorSlot *target_slot;
-    ActorState *actor;
+    ActorCtrl *target_slot;
+    ModelInstance *actor;
     f32 xz_dist;
     f32 zero;
 
@@ -20,16 +21,16 @@ void ring_cast_f_place_target_a(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
                 (game_camera[2] - 1024.0f) + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 2048.0f;
         ring_cast_f_snap_to_ground_a(spell, out_pos);
     } else if (dist < 1024.0f) {
-        Vector_Copy(out_pos, target_slot->actor->position);
-        Vector_Copy(spell->pos, target_slot->actor->position);
+        Vector_Copy(out_pos, target_slot->actor->pos);
+        Vector_Copy(spell->pos, target_slot->actor->pos);
         out_pos[1] += 125.0f;
         spell->pos[1] = (spell->pos[1] + 125.0f) - 1536.0f;
     } else {
-        xz_dist = Vec_DistanceXZ(target_slot->actor->position, game_camera);
+        xz_dist = Vec_DistanceXZ(target_slot->actor->pos, game_camera);
         actor = target_slot->actor;
-        out_pos[0] = game_camera[0] + ((actor->position[0] - game_camera[0]) * 1024.0f) / xz_dist;
-        out_pos[1] = actor->position[1];
-        out_pos[2] = game_camera[2] + ((actor->position[2] - game_camera[2]) * 1024.0f) / xz_dist;
+        out_pos[0] = game_camera[0] + ((actor->pos[0] - game_camera[0]) * 1024.0f) / xz_dist;
+        out_pos[1] = actor->pos[1];
+        out_pos[2] = game_camera[2] + ((actor->pos[2] - game_camera[2]) * 1024.0f) / xz_dist;
         ring_cast_f_snap_to_ground_a(spell, out_pos);
     }
 

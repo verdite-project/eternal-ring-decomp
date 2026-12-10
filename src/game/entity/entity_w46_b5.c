@@ -4,19 +4,19 @@
 #include "actor.h"
 #include "game/entity.h"
 
-void entity_w46_b_combat_wander(EntityW46BCtrl *ctrl, ModelInstance *actor) {
+void entity_w46_b_combat_wander(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;
     f32 yaw_offset;
     f64 angle_diff;
     // match: volatile prevents CSE from caching root->parent in $v1 across the loop
-    volatile EntityW46BCtrl *root;
+    volatile ActorCtrl *root;
 
-    ctrl->phase = 0;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->phase = 0;
     if (ctrl->step_state == 0) {
         ctrl->wait_timer = entity_rand_range(0x78, 0x12C);
         yaw_offset = ((f32)entity_rand_signed_range(0xA, 0x2D) * PI) / 180.0f;
         ctrl->step_state++;
-        ctrl->turn_start_yaw = actor->rot[1] + yaw_offset;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw = actor->rot[1] + yaw_offset;
     }
 
     anim_speed = 0.1f;
@@ -25,8 +25,8 @@ void entity_w46_b_combat_wander(EntityW46BCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->wait_timer < 0) {
         ctrl->wait_timer = 0;
         entity_act_c_try_play_anim(ctrl, 0, 0xC, 0.5f, 0);
-        angle_diff =
-                (f64)entity_act_h_ease_angle_toward(&actor->rot[1], ctrl->turn_start_yaw, 10.0f);
+        angle_diff = (f64)entity_act_h_ease_angle_toward(
+                &actor->rot[1], ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw, 10.0f);
         if (angle_diff < 0.0) {
             angle_diff = -angle_diff;
         }
@@ -40,7 +40,7 @@ void entity_w46_b_combat_wander(EntityW46BCtrl *ctrl, ModelInstance *actor) {
 
     if (entity_w41_b_set_band_step_handler(ctrl, func_00134BB0, func_00134BB0,
                 entity_w37_e_combat_advance, entity_w37_e_combat_advance, NULL) != NULL) {
-        ctrl->phase = 1;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->phase = 1;
 
         return;
     }
@@ -50,7 +50,7 @@ void entity_w46_b_combat_wander(EntityW46BCtrl *ctrl, ModelInstance *actor) {
         root = root->parent;
     }
 
-    if (player_find_alert_node((EntityW46BCtrl *)root) != NULL) {
+    if (player_find_alert_node((ActorCtrl *)root) != NULL) {
         entity_set_step_state(ctrl, player_combat_alert_turn, entity_rand_range(0x14, 0x3C));
     }
 }

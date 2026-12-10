@@ -4,11 +4,11 @@
 #include "actor.h"
 #include "game/entity.h"
 
-void enemy_w48_f_caster_decide(EnemyW48FCtrl *ctrl, ModelInstance *actor) {
+void enemy_w48_f_caster_decide(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_caster_ensure_summon(ctrl);
     switch (ctrl->step_state) {
     case 0:
-        ctrl->life_timer = entity_rand_range(0x78, 0x12C);
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = entity_rand_range(0x78, 0x12C);
         ctrl->step_state++;
     /* fallthrough */
     case 1:
@@ -26,7 +26,7 @@ void enemy_w48_f_caster_decide(EnemyW48FCtrl *ctrl, ModelInstance *actor) {
             return;
         }
 
-        if (ctrl->step_timer > ctrl->life_timer) {
+        if (ctrl->step_timer > ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0]) {
             entity_w31_d_queue_step_handler(ctrl, enemy_w48_f_caster_spell);
         }
 

@@ -3,6 +3,7 @@
 #define ER_ENTITY_ENTITY_W30_E_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     f32 mat[4][4]; /* 0x00 */
@@ -28,24 +29,15 @@ typedef struct {
     EntityW30EActorMeta *meta; /* 0x11C */
 } EntityW30EActor;
 
-typedef struct {
-    EntityW30EActor *actor; /* 0x000 */
-    u8 pad_04[0x7C]; /* 0x004 */
-    f32 anchor_pos[4]; /* 0x080 */
-    u8 pad_90[0xA0]; /* 0x090 */
-    f32 *target_pos; /* 0x130 */
-    f32 *target_rot; /* 0x134 */
-} EntityW30ECtrl;
-
-extern s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW30ECtrl *ctrl, f32 *target_pos);
-extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EntityW30ECtrl *ctrl, f32 *pos);
-extern void *func_0012C360(EntityW30ECtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
+extern s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
+extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
+extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
 s32 entity_w30_e_is_point_in_front(EntityW30EActor *actor, f32 *point);
-s32 entity_w30_e_is_target_visible(EntityW30ECtrl *ctrl);
+s32 entity_w30_e_is_target_visible(ActorCtrl *ctrl);
 s32 entity_w30_e_has_bone_state_in_range(
         EntityW30EActor *actor, u32 tag_kind, s32 min_state, s32 max_state);
-void *entity_w30_e_spawn_aimed_spell_at_offset(EntityW30ECtrl *ctrl, u16 effect_id, s32 attack_idx,
+void *entity_w30_e_spawn_aimed_spell_at_offset(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx,
         f32 *spawn_pos, f32 offset_y, f32 offset_xz);
 void *entity_w30_e_spawn_spell_dir(
-        EntityW30ECtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir);
+        ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir);
 #endif

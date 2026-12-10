@@ -3,9 +3,10 @@
 #include "enemy/enemy_w30_a.h"
 #include "game/enemy.h"
 #include "game/math.h"
+#include "actor.h"
 
-f32 enemy_w30_a_linked_dist_xz(EnemyW30ACtrl *ctrl) {
-    EnemyW30ACtrl *linked = ctrl->linked_ctrl;
+f32 enemy_w30_a_linked_dist_xz(ActorCtrl *ctrl) {
+    ActorCtrl *linked = ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl;
 
     if (linked == NULL) {
         return 0.0f;
@@ -18,7 +19,7 @@ void enemy_w30_a_nop_a(void) {}
 
 void enemy_w30_a_nop_b(void) {}
 
-s32 enemy_w30_a_dispatch_by_band(EnemyW30ACtrl *ctrl, void *mid_handler, void *far_handler) {
+s32 enemy_w30_a_dispatch_by_band(ActorCtrl *ctrl, void *mid_handler, void *far_handler) {
     switch (entity_ctrl_get_target_band(ctrl)) {
     case 0:
         return entity_w31_d_queue_step_handler(ctrl, enemy_act_c_lunge);
@@ -33,6 +34,6 @@ s32 enemy_w30_a_dispatch_by_band(EnemyW30ACtrl *ctrl, void *mid_handler, void *f
     }
 }
 
-void enemy_w30_a_enter_wyvern_init(EnemyW30ACtrl *ctrl) {
+void enemy_w30_a_enter_wyvern_init(ActorCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, func_00155CA8);
 }

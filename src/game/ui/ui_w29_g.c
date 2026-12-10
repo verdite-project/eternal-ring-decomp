@@ -3,7 +3,7 @@
 #include "ui/ui_w29_g.h"
 #include "actor.h"
 
-s32 ui_w29_g_sync_actor_model_flag(UiW29GActorSlot *slot) {
+s32 ui_w29_g_sync_actor_model_flag(ActorCtrl *slot) {
     f32 unused_vec[4];
     ModelInstance *actor;
 

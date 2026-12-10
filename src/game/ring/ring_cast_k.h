@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "core/game.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE8]; /* 0x00 */
@@ -25,7 +26,7 @@ typedef struct {
     s32 sub_timer; /* 0x14 */
     s32 state; /* 0x18 */
     s32 phase_timer; /* 0x1C */
-    ActiveActorSlot *target_actor; /* 0x20 */
+    ActorCtrl *target_actor; /* 0x20 */
     RingCastKTargetSlot *active_slot; /* 0x24 */
     u8 pad_28[0x28]; /* 0x28 */
     f32 pos[4]; /* 0x50 */

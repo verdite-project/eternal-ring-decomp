@@ -4,8 +4,9 @@
 
 #include "common.h"
 #include "core/game.h"
+#include "actor.h"
 
-s32 Actor_SelectBestSlot(ActorState *actor);
+s32 Actor_SelectBestSlot(ModelInstance *actor);
 
 extern u8 world_view_matrix[];
 extern f32 D_0035B94C[];

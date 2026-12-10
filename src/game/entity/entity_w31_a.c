@@ -7,7 +7,7 @@
 #include "game/math.h"
 
 void *entity_w31_a_spawn_aimed_bone_spell(
-        EntityW31ACtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx, f32 *local_offset) {
+        ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx, f32 *local_offset) {
     f32 spawn_pos[4];
     f32 aim_angles[4];
     f32 wrapped_yaw;

@@ -12,7 +12,7 @@ typedef struct {
     u8 anim_b; /* 0x15 */
 } ModelBehavDodgeCfg;
 
-typedef struct {
+typedef struct ModelBehavBeam {
     u8 pad00[0x4C]; /* 0x00 */
     f32 alpha; /* 0x4C */
     f32 pos[4]; /* 0x50 */
@@ -20,86 +20,30 @@ typedef struct {
     f32 yaw; /* 0x64 */
 } ModelBehavBeam;
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u16 state_flags; /* 0x004 */
-    u8 pad06[0x02]; /* 0x006 */
-    s8 hit_flag; /* 0x008 */
-    u8 pad09[0x05]; /* 0x009 */
-    s8 turn_side; /* 0x00E */
-    s8 sub_phase; /* 0x00F */
-    s32 turn_steps; /* 0x010 */
-    s32 idle_frames; /* 0x014 */
-    s32 move_anim; /* 0x018 */
-    u8 pad1C[0x0C]; /* 0x01C */
-    s32 dash_count; /* 0x028 */
-    s32 attack_cycles; /* 0x02C */
-    f32 saved_vec[4]; /* 0x030 */
-    u8 pad40[0x08]; /* 0x040 */
-    union {
-        f32 move_speed;
-        ModelBehavBeam *beam;
-        s32 raw;
-    } work48; /* 0x048 */
-    union {
-        f32 target_yaw;
-        s32 raw;
-    } work4C; /* 0x04C */
-    u8 pad50[0x0A]; /* 0x050 */
-    u8 ctrl_flags; /* 0x05A */
-    u8 pad5B; /* 0x05B */
-    s16 reset_5c; /* 0x05C */
-    u8 pad5E[0x0E]; /* 0x05E */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad70[0x04]; /* 0x070 */
-    s16 wait_timer; /* 0x074 */
-    u8 pad76[0x0A]; /* 0x076 */
-    f32 aim_pos[4]; /* 0x080 */
-    f32 push_vec[4]; /* 0x090 */
-    u8 padA0[0x10]; /* 0x0A0 */
-    f32 step_height; /* 0x0B0 */
-    f32 push_scale; /* 0x0B4 */
-    u8 padB8[0x08]; /* 0x0B8 */
-    void *on_update; /* 0x0C0 */
-    void *on_damage_a; /* 0x0C4 */
-    void *on_damage_b; /* 0x0C8 */
-    void *on_death; /* 0x0CC */
-    u8 padD0[0x10]; /* 0x0D0 */
-    void *on_evade; /* 0x0E0 */
-    u8 padE4[0x14]; /* 0x0E4 */
-    void *on_alert; /* 0x0F8 */
-    u8 padFC[0x34]; /* 0x0FC */
-    f32 *target_pos; /* 0x130 */
-    u8 pad134[0x14]; /* 0x134 */
-    f32 range_min; /* 0x148 */
-    f32 range_max; /* 0x14C */
-} ModelBehavCtrl;
-
-void model_behav_arena_effect(ModelBehavCtrl *ctrl, f32 *pos);
-s32 model_behav_try_dodge(ModelBehavCtrl *ctrl);
-s32 model_behav_can_dodge_dir(ModelBehavCtrl *ctrl, f32 dir_x, f32 dir_z);
-void model_behav_stalk_approach(ModelBehavCtrl *ctrl);
-void model_behav_stalk_wait(ModelBehavCtrl *ctrl);
-void model_behav_stalk_retreat(ModelBehavCtrl *ctrl);
-void model_behav_stalk_attack(ModelBehavCtrl *ctrl, ModelInstance *target);
-void model_behav_stalk_on_damage(ModelBehavCtrl *ctrl);
-void model_behav_stalk_update(ModelBehavCtrl *ctrl, ModelInstance *target);
-void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target);
-void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelInstance *target);
-void model_behav_sentinel_clear_beam(ModelBehavCtrl *ctrl);
-void model_behav_sentinel_on_damage(ModelBehavCtrl *ctrl);
-void model_behav_sentinel_on_death(ModelBehavCtrl *ctrl, ModelInstance *target);
-void model_behav_update_beam_pos(ModelBehavCtrl *ctrl);
-f32 model_behav_get_beam_alpha(ModelBehavCtrl *ctrl);
-s32 model_behav_step_wing_flap(ModelBehavCtrl *ctrl);
+void model_behav_arena_effect(ActorCtrl *ctrl, f32 *pos);
+s32 model_behav_try_dodge(ActorCtrl *ctrl);
+s32 model_behav_can_dodge_dir(ActorCtrl *ctrl, f32 dir_x, f32 dir_z);
+void model_behav_stalk_approach(ActorCtrl *ctrl);
+void model_behav_stalk_wait(ActorCtrl *ctrl);
+void model_behav_stalk_retreat(ActorCtrl *ctrl);
+void model_behav_stalk_attack(ActorCtrl *ctrl, ModelInstance *target);
+void model_behav_stalk_on_damage(ActorCtrl *ctrl);
+void model_behav_stalk_update(ActorCtrl *ctrl, ModelInstance *target);
+void model_behav_sentinel_idle(ActorCtrl *ctrl, ModelInstance *target);
+void model_behav_sentinel_update(ActorCtrl *ctrl, ModelInstance *target);
+void model_behav_sentinel_clear_beam(ActorCtrl *ctrl);
+void model_behav_sentinel_on_damage(ActorCtrl *ctrl);
+void model_behav_sentinel_on_death(ActorCtrl *ctrl, ModelInstance *target);
+void model_behav_update_beam_pos(ActorCtrl *ctrl);
+f32 model_behav_get_beam_alpha(ActorCtrl *ctrl);
+s32 model_behav_step_wing_flap(ActorCtrl *ctrl);
 
 extern f32 arena_center_pos[];
 extern f32 D_0032FE30[];
 extern f32 D_0032FE58[];
 
-void func_00137428(ModelBehavCtrl *ctrl);
-void func_001374C8(ModelBehavCtrl *ctrl, ModelInstance *target);
-void func_001378D8(ModelBehavCtrl *ctrl, f32 target_dist);
-void func_001381D0(ModelBehavCtrl *ctrl, ModelInstance *target);
+void func_00137428(ActorCtrl *ctrl);
+void func_001374C8(ActorCtrl *ctrl, ModelInstance *target);
+void func_001378D8(ActorCtrl *ctrl, f32 target_dist);
+void func_001381D0(ActorCtrl *ctrl, ModelInstance *target);
 #endif

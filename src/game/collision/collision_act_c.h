@@ -6,38 +6,11 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct CollisionActCCtrl CollisionActCCtrl;
-
-struct CollisionActCCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x54]; /* 0x004 */
-    union {
-        u64 raw;
-        struct {
-            u16 pad_58;
-            u8 state_flags; /* 0x05A */
-        } bytes;
-    } status_flags; /* 0x058 */
-    u8 hit_active; /* 0x060 */
-    u8 pad_61[0x03]; /* 0x061 */
-    s16 life_timer; /* 0x064 */
-    s16 hit_damage; /* 0x066 */
-    u8 pad_68[0x58]; /* 0x068 */
-    void *on_spawn; /* 0x0C0 */
-    void *on_damage; /* 0x0C4 */
-    void *on_die; /* 0x0C8 */
-    void *on_step; /* 0x0CC */
-    u8 pad_D0[0x18]; /* 0x0D0 */
-    CollisionActCCtrl *parent; /* 0x0E8 */
-    u8 pad_EC[0x44]; /* 0x0EC */
-    f32 *target_pos; /* 0x130 */
-};
-
-s32 collision_act_c_ease_tail_pitch_zero(CollisionActCCtrl *ctrl, ModelInstance *actor, f32 rate);
-void collision_act_c_calc_head_target(f32 *out_pos, CollisionActCCtrl *ctrl, ModelInstance *actor);
-void collision_act_c_debug_move_head(f32 *out_pos, CollisionActCCtrl *ctrl, ModelInstance *actor);
-void collision_act_c_part_update(CollisionActCCtrl *ctrl, ModelInstance *actor);
-void collision_act_c_part_on_hit(CollisionActCCtrl *ctrl);
+s32 collision_act_c_ease_tail_pitch_zero(ActorCtrl *ctrl, ModelInstance *actor, f32 rate);
+void collision_act_c_calc_head_target(f32 *out_pos, ActorCtrl *ctrl, ModelInstance *actor);
+void collision_act_c_debug_move_head(f32 *out_pos, ActorCtrl *ctrl, ModelInstance *actor);
+void collision_act_c_part_update(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_act_c_part_on_hit(ActorCtrl *ctrl);
 
 extern sceVu0FMATRIX identity_matrix;
 extern s32 pad_debug_buttons_held;

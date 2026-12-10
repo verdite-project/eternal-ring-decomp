@@ -1,12 +1,13 @@
 /* Entity target-band dispatchers (0x00131090 - 0x001313A8). */
 #include "common.h"
 #include "entity/entity_w41_b.h"
+#include "actor.h"
 
-extern s32 func_0012D138(EntityW41BCtrl *ctrl, EntityW41BTargetRange *range);
-extern s32 entity_set_step_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn handler, s32 call_now);
+extern s32 func_0012D138(ActorCtrl *ctrl, ActorTargetRange *range);
+extern s32 entity_set_step_handler(ActorCtrl *ctrl, EntityW41BStepFn handler, s32 call_now);
 
 s32 entity_w41_b_pick_band_value(
-        EntityW41BCtrl *ctrl, s32 val0, s32 val1, s32 val2, s32 val3, s32 val4) {
+        ActorCtrl *ctrl, s32 val0, s32 val1, s32 val2, s32 val3, s32 val4) {
     switch (func_0012D138(ctrl, &ctrl->target_range)) {
     case 0:
         return val0;
@@ -23,7 +24,7 @@ s32 entity_w41_b_pick_band_value(
     }
 }
 
-EntityW41BStepFn entity_w41_b_set_band_step_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0,
+EntityW41BStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
         EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
     EntityW41BStepFn selected;
 
@@ -53,7 +54,7 @@ EntityW41BStepFn entity_w41_b_set_band_step_handler(EntityW41BCtrl *ctrl, Entity
     return selected;
 }
 
-EntityW41BStepFn entity_w41_b_call_band_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0,
+EntityW41BStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
         EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
     EntityW41BStepFn selected;
 
@@ -85,7 +86,7 @@ EntityW41BStepFn entity_w41_b_call_band_handler(EntityW41BCtrl *ctrl, EntityW41B
     return selected;
 }
 
-EntityW41BStepFn entity_w41_b_change_band_step_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0,
+EntityW41BStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, EntityW41BStepFn fn0,
         EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
     EntityW41BStepFn selected;
 

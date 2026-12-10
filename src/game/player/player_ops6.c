@@ -5,9 +5,9 @@
 extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
-void player_enter_debug_move(PlayerCtrl *ctrl) {
-    ctrl->action_flags.raw |= (u64)0x8000 << 34;
-    ctrl->status_flags |= 2;
+void player_enter_debug_move(ActorCtrl *ctrl) {
+    ACTOR_ACTION_BITS(ctrl) |= (u64)0x8000 << 34;
+    ctrl->flags |= 2;
     entity_motion_op_b540(ctrl->actor, 0, 1);
     entity_w31_d_queue_step_handler(ctrl, func_00134790);
 }

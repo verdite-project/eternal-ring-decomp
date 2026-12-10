@@ -8,20 +8,20 @@
 extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern s32 entity_motion_op_b890(
-        MapZoneBCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_w31_d_queue_step_handler(MapZoneBCtrl *ctrl, void *handler);
+        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
-        MapZoneBCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(
-        MapZoneBCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
+        ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 extern void map_w30_f_patrol_step(void *ctrl, void *actor);
-extern void map_w46_f_patrol_swoop(MapZoneBCtrl *ctrl, ModelInstance *actor);
-extern void func_001469B8(MapZoneBCtrl *ctrl, ModelInstance *actor);
-extern void map_w31_c_recover_push(MapZoneBCtrl *ctrl);
-extern void map_w31_c_on_wake(MapZoneBCtrl *ctrl);
+extern void map_w46_f_patrol_swoop(ActorCtrl *ctrl, ModelInstance *actor);
+extern void func_001469B8(ActorCtrl *ctrl, ModelInstance *actor);
+extern void map_w31_c_recover_push(ActorCtrl *ctrl);
+extern void map_w31_c_on_wake(ActorCtrl *ctrl);
 
-void map_zone_b_aim_head_bones(MapZoneBCtrl *ctrl, ModelInstance *actor) {
+void map_zone_b_aim_head_bones(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
     entity_aim_bone_clamped_deg(actor, 9, 2, ctrl->target_pos, D_0032FF20, D_0035BC94);
     entity_w31_a_update_actor_matrices(actor);
@@ -29,20 +29,20 @@ void map_zone_b_aim_head_bones(MapZoneBCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
 }
 
-s32 map_zone_b_dispatch_enter_a(MapZoneBCtrl *ctrl) {
+s32 map_zone_b_dispatch_enter_a(ActorCtrl *ctrl) {
     return entity_w41_b_change_band_step_handler(ctrl, guardian_entity_enter_a,
             map_w30_f_patrol_step, map_w30_f_patrol_step, map_w30_f_patrol_step,
             map_w30_f_patrol_step);
 }
 
-void map_zone_b_init_b(MapZoneBCtrl *ctrl) {
-    ctrl->on_cleanup = func_00146EF0;
+void map_zone_b_init_b(ActorCtrl *ctrl) {
+    ctrl->on_update = func_00146EF0;
     ctrl->on_hit_b = ctrl->on_hit_a = map_w31_c_recover_push;
-    ctrl->on_extra = map_w31_c_on_wake;
+    ctrl->unk_F8 = map_w31_c_on_wake;
     entity_w31_d_queue_step_handler(ctrl, map_zone_b_action_idle_b);
 }
 
-void map_zone_b_action_idle_b(MapZoneBCtrl *ctrl) {
+void map_zone_b_action_idle_b(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ctrl->wait_timer = entity_rand_range(0x1E, 0x96);
         ctrl->step_state += 1;

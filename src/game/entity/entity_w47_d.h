@@ -6,11 +6,5 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x7C]; /* 0x004 */
-    sceVu0FVECTOR anchor_pos; /* 0x080 */
-} EntityW47DCtrl;
-
-s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, EntityW47DCtrl *ctrl, f32 *target_pos);
+s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
 #endif

@@ -7,7 +7,7 @@
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
-f32 effect_behav_calc_flap_wave(EffectBehavCtrl *ctrl) {
+f32 effect_behav_calc_flap_wave(ActorCtrl *ctrl) {
     ModelInstance *actor = ctrl->actor;
     Bone *model = actor->bones;
     u8 anim_phase = model[40].anim_id;
@@ -21,6 +21,6 @@ f32 effect_behav_calc_flap_wave(EffectBehavCtrl *ctrl) {
     return sinf((((f32)state_id * -3.1415927f) / (f32)period) * 0.5f);
 }
 
-void effect_orb_enter(EffectBehavCtrl *ctrl) {
+void effect_orb_enter(ActorCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, func_00152980);
 }

@@ -1,13 +1,14 @@
 /* Wyvern boss takeoff action callback (0x00156D18 - 0x00156E03). */
 #include "common.h"
 #include "enemy/enemy_w46_d.h"
+#include "actor.h"
 
-void enemy_w46_d_wyvern_action_takeoff(EnemyW46DCtrl *ctrl) {
+void enemy_w46_d_wyvern_action_takeoff(ActorCtrl *ctrl) {
     s8 phase;
     s32 timer;
 
-    phase = ctrl->phase;
-    timer = ctrl->phase_timer;
+    phase = ACTOR_WORK(ctrl, ActorWorkAim)->phase;
+    timer = ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer;
     switch (phase) {
     case 0:
         func_0012FA18(ctrl, 5, 10000.0f);
@@ -30,6 +31,6 @@ void enemy_w46_d_wyvern_action_takeoff(EnemyW46DCtrl *ctrl) {
         break;
     }
 
-    ctrl->phase = phase;
-    ctrl->phase_timer = timer;
+    ACTOR_WORK(ctrl, ActorWorkAim)->phase = phase;
+    ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = timer;
 }

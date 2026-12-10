@@ -2,13 +2,14 @@
 #include "common.h"
 #include "save/save_menu.h"
 #include "game/item.h"
+#include "actor.h"
 
 void script_op_stop_actor_se(ScriptMenuCmd *cmd) {
-    SaveMenuActorSlot *slot = &active_actor_slots[cmd->slots[0].value.as_s32];
+    ActorCtrl *slot = &active_actor_slots[cmd->slots[0].value.as_s32];
 
-    if (slot->se_slot < 0x50U) {
-        Sound_StopOrFadeSeSlot(slot->se_slot, 1);
-        slot->se_slot = 0x50U;
+    if (slot->voice_id < 0x50U) {
+        Sound_StopOrFadeSeSlot(slot->voice_id, 1);
+        slot->voice_id = 0x50U;
     }
 
     cmd->active = 0;

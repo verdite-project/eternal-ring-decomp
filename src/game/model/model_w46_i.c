@@ -7,24 +7,24 @@
 
 extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
 extern s32 entity_motion_op_b890(
-        ModelW46ICtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern f32 entity_w31_d_turn_toward_target(ModelW46ICtrl *ctrl, f32 speed);
-extern s32 entity_w31_d_queue_step_handler(ModelW46ICtrl *ctrl, void *handler);
-extern void *func_0012C360(ModelW46ICtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(ModelW46ICtrl *ctrl, s32 channel);
-extern void model_behav_sentinel_idle(ModelW46ICtrl *ctrl, ModelInstance *target);
-extern f32 model_behav_get_beam_alpha(ModelW46ICtrl *ctrl);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern void model_behav_sentinel_idle(ActorCtrl *ctrl, ModelInstance *target);
+extern f32 model_behav_get_beam_alpha(ActorCtrl *ctrl);
 
-void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelInstance *target) {
+void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target) {
     f32 beam_pos[4];
     f32 beam_rot[4];
     f32 alpha;
 
     switch (ctrl->step_state) {
     case 0:
-        ctrl->sub_phase = 1;
+        ACTOR_WORK(ctrl, ActorWorkOrb)->sub_phase = 1;
         func_0012F9C0(ctrl, 1);
         ctrl->step_state += 1;
     /* fall through */
@@ -35,7 +35,8 @@ void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelInstance *target) {
             beam_rot[0] = 0.0f;
             beam_rot[1] = target->rot[1];
             beam_rot[2] = 0.0f;
-            ctrl->beam = func_0012C360(ctrl, 0x82, 1, beam_pos, beam_rot);
+            ACTOR_WORK(ctrl, ActorWorkOrb)->orb_fx =
+                    func_0012C360(ctrl, 0x82, 1, beam_pos, beam_rot);
             ctrl->step_state += 1;
         }
 
@@ -60,8 +61,8 @@ void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelInstance *target) {
         }
 
         if (entity_motion_op_ba30(ctrl->actor, 0x12) != 0) {
-            ctrl->sub_phase = 0;
-            ctrl->turn_side = 0;
+            ACTOR_WORK(ctrl, ActorWorkOrb)->sub_phase = 0;
+            ACTOR_WORK(ctrl, ActorWorkOrb)->turn_side = 0;
             entity_w31_d_queue_step_handler(ctrl, model_behav_sentinel_idle);
         }
 

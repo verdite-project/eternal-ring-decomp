@@ -23,24 +23,23 @@ void entity_act_c_set_bone_channel_mask_range(
     }
 }
 
-void entity_act_c_advance_ctrl_masked(
-        EntityActCController *ctrl, s32 channel_mask, s32 step_delta) {
+void entity_act_c_advance_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask, s32 step_delta) {
     ModelInstance *actor = ctrl->actor;
 
-    func_0012B240(actor, actor->anim_flags & channel_mask, step_delta, ctrl->anim_speed);
+    func_0012B240(actor, actor->anim_flags & channel_mask, step_delta, ctrl->push_scale);
 }
 
-void entity_act_c_advance_ctrl(EntityActCController *ctrl, s32 step_delta) {
+void entity_act_c_advance_ctrl(ActorCtrl *ctrl, s32 step_delta) {
     entity_act_c_advance_ctrl_masked(ctrl, 0xFF, step_delta);
 }
 
-void entity_act_c_step_ctrl_masked(EntityActCController *ctrl, s32 channel_mask) {
+void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask) {
     ModelInstance *actor = ctrl->actor;
 
-    func_0012B240(actor, actor->anim_flags & channel_mask, 1, ctrl->anim_speed);
+    func_0012B240(actor, actor->anim_flags & channel_mask, 1, ctrl->push_scale);
 }
 
-void entity_act_c_step_ctrl(EntityActCController *ctrl, void *actor) {
+void entity_act_c_step_ctrl(ActorCtrl *ctrl, void *actor) {
     (void)actor;
     entity_act_c_step_ctrl_masked(ctrl, 0xFF);
 }

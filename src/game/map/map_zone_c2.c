@@ -4,20 +4,20 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern void effect_beam_set_mode(MapZoneCCtrl *ctrl, s32 mode);
-extern void effect_beam_play_voice(MapZoneCCtrl *ctrl, s32 index, s32 param_a);
-extern void effect_beam_recover(MapZoneCCtrl *ctrl);
+extern void effect_beam_set_mode(ActorCtrl *ctrl, s32 mode);
+extern void effect_beam_play_voice(ActorCtrl *ctrl, s32 index, s32 param_a);
+extern void effect_beam_recover(ActorCtrl *ctrl);
 extern s32 entity_act_c_blend_or_play(
-        MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_ctrl_get_target_band(MapZoneCCtrl *ctrl);
-extern void entity_free_voice(MapZoneCCtrl *ctrl, s32 stop_flag);
+extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
+extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void *entity_w30_e_spawn_aimed_spell_at_offset(
-        MapZoneCCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk4, f32 unk5);
-extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
+        ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk4, f32 unk5);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 
-void map_zone_c_beam_attack(MapZoneCCtrl *ctrl, ModelInstance *actor) {
+void map_zone_c_beam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;
 
     switch (ctrl->step_state) {
@@ -28,7 +28,7 @@ void map_zone_c_beam_attack(MapZoneCCtrl *ctrl, ModelInstance *actor) {
     case 1:
         blend_speed = 0.3f;
         if (entity_act_c_blend_or_play(ctrl, 2, 8, ctrl->step_timer, 0xA, blend_speed, 0) != 0) {
-            ctrl->track_target = 1;
+            ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 1;
         }
 
         if ((entity_act_c_blend_or_play(ctrl, 0, 8, ctrl->step_timer, 0x14, blend_speed, 0) != 0) &&
@@ -40,7 +40,8 @@ void map_zone_c_beam_attack(MapZoneCCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 2:
-        ctrl->move_speed = entity_act_d_sin_quarter_turn(ctrl->step_timer, 0x28);
+        ACTOR_WORK(ctrl, ActorWorkAim)->move_speed =
+                entity_act_d_sin_quarter_turn(ctrl->step_timer, 0x28);
         if (entity_act_c_blend_or_play(ctrl, 2, 0xA, ctrl->step_timer, 0x28, 0.1f, 0) != 0) {
             effect_beam_play_voice(ctrl, 3, ((s32)D_0035BF24 << 16) | 0x7F);
             ctrl->step_state += 1;

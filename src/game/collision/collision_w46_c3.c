@@ -9,7 +9,7 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_0012EBB0(f32 *out, f32 *mat);
 extern void player_flyer_perch_wait(void *ctrl, void *target);
 
-void collision_w46_c_flyer_turn_back(CollisionW46CCtrl *ctrl, ModelInstance *actor) {
+void collision_w46_c_flyer_turn_back(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 cross_vec[4];
     f32 up_vec[4];
     f32 dir_vec[4];
@@ -24,8 +24,8 @@ void collision_w46_c_flyer_turn_back(CollisionW46CCtrl *ctrl, ModelInstance *act
         up_vec[3] = 0.0f;
         Vector_Cross(cross_vec, up_vec, dir_vec);
         func_0012EBB0(angles, cross_vec);
-        ctrl->start_yaw = actor->rot[1];
-        ctrl->target_yaw = angles[1];
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = actor->rot[1];
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1] = angles[1];
         actor->rot[1] = angles[1];
         ctrl->step_state++;
     }

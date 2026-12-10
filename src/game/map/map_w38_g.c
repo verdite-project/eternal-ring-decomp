@@ -16,25 +16,25 @@ extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern void func_00144520(void *ctrl, void *actor);
 
-void map_w38_g_hover_guard_drop_step(MapW38GCtrl *ctrl, ModelInstance *actor) {
+void map_w38_g_hover_guard_drop_step(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
-        ctrl->motion_flags &= ~4;
-        actor->pos[1] = ctrl->spawn_pos[1] + 150.0f;
+        ctrl->flags &= ~4;
+        actor->pos[1] = ctrl->anchor_pos[1] + 150.0f;
         entity_w31_d_turn_toward_target(ctrl, 1.0f);
         entity_motion_op_b540(actor, 0xC, 0);
-        ctrl->push_vel[0] = 0.0f;
-        ctrl->push_vel[1] = -D_0035BC88;
-        ctrl->push_vel[2] = 0.0f;
-        ctrl->push_vel[3] = 0.0f;
+        ctrl->velocity[0] = 0.0f;
+        ctrl->velocity[1] = -D_0035BC88;
+        ctrl->velocity[2] = 0.0f;
+        ctrl->velocity[3] = 0.0f;
         func_0012F9C0(ctrl, 5);
         ctrl->step_state += 1;
         break;
     case 1:
-        Vector_Add(actor->pos, actor->pos, ctrl->push_vel);
-        ctrl->push_vel[1] += D_0035BC8C;
+        Vector_Add(actor->pos, actor->pos, ctrl->velocity);
+        ctrl->velocity[1] += D_0035BC8C;
         if (entity_motion_op_ba30(actor, 0xC) != 0) {
-            ctrl->state_flags &= ~0x0002000000000000ULL;
+            ACTOR_ACTION_BITS(ctrl) &= ~0x0002000000000000ULL;
             entity_w31_d_queue_step_handler(ctrl, func_00144520);
         }
 
@@ -48,7 +48,7 @@ void map_w38_g_hover_guard_drop_step(MapW38GCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void map_w38_g_hover_guard_idle_step(MapW38GCtrl *ctrl) {
+void map_w38_g_hover_guard_idle_step(ActorCtrl *ctrl) {
     entity_w31_d_turn_toward_target(ctrl, 20.0f);
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0xF, 1, 0.2f);
     if ((*(volatile u32 *)&pad_buttons_held.raw & *(volatile s32 *)&pad_buttons_pressed & 0x1000) !=

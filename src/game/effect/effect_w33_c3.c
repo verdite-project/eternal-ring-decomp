@@ -2,9 +2,10 @@
 #include "common.h"
 #include "effect/effect_w33_c.h"
 #include "game/math.h"
+#include "actor.h"
 
 s32 effect_w33_c_follow_target_center(EffectW33CSpell *spell) {
-    EffectW33CActorSlot *target = spell->target;
+    ActorCtrl *target = spell->target;
 
     if (target == NULL) {
         return -1;

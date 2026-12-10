@@ -3,11 +3,7 @@
 #define ER_ENEMY_ENEMY_W47_C_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x150]; /* 0x000 */
-    u8 sfx_params[11][2]; /* 0x150 */
-} EnemyW47CCtrl;
+#include "actor.h"
 
 typedef struct EnemyW47CDebugMenu EnemyW47CDebugMenu;
 typedef void (*EnemyW47CDebugMenuFn)(EnemyW47CDebugMenu *menu);
@@ -21,12 +17,12 @@ struct EnemyW47CDebugMenu {
 };
 
 extern void enemy_debug_menu_set_state(EnemyW47CDebugMenu *menu, EnemyW47CDebugMenuFn handler);
-extern void entity_free_voice(EnemyW47CCtrl *ctrl, s32 stop_flag);
-extern s32 func_0012F9C0(EnemyW47CCtrl *ctrl, s32 channel);
+extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 extern void func_00157B60(EnemyW47CDebugMenu *menu);
 
 extern s32 pad_debug_buttons_held;
 extern s32 pad_debug_buttons_pressed;
 
-void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, EnemyW47CCtrl *ctrl);
+void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, ActorCtrl *ctrl);
 #endif

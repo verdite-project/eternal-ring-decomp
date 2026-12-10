@@ -17,7 +17,7 @@ s32 ring_cast_a_probe_max_height(RingCastASpell *spell, f32 *out_max) {
 }
 
 s32 ring_cast_a_check_target_timeout(RingCastASpell *spell) {
-    ActiveActorSlot *target_slot;
+    ActorCtrl *target_slot;
     ModelInstance *actor;
 
     target_slot = spell->target_actor;
@@ -25,7 +25,7 @@ s32 ring_cast_a_check_target_timeout(RingCastASpell *spell) {
         return 0;
     }
 
-    actor = (ModelInstance *)target_slot->actor;
+    actor = target_slot->actor;
 
     return (D_001FF8B8[1] - ((RingCastATargetStats *)actor->data)->timer_val) >= 0x32;
 }

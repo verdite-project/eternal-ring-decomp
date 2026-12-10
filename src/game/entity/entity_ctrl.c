@@ -8,17 +8,17 @@
 
 // match: caller passes f32 *local_pos in $a1 instead of s32 bone_idx matching retail callsite
 extern void func_00113C30(ModelInstance *actor, f32 *in_pos, f32 *out_pos);
-extern void *func_0012C360(EntityCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 // match: caller declares s32 effect_id to match callsite argument promotion
 extern void *entity_w30_e_spawn_spell_dir(
-        EntityCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *dir);
+        ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *dir);
 // match: caller omits trailing s32 arg to match callsite register allocation
 extern void entity_w31_a_get_bone_pos_and_angles(f32 *out_pos, f32 *out_rot, ModelInstance *actor);
 // match: caller passes s32 args while definition takes s16/u32
 extern EntityEffectNode *effect_w29_b_spawn_spell(
         s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
 
-void *entity_ctrl_spawn_effect_at_actor(EntityCtrl *ctrl, u16 effect_id, s32 flag) {
+void *entity_ctrl_spawn_effect_at_actor(ActorCtrl *ctrl, u16 effect_id, s32 flag) {
     f32 pos[4];
     f32 rot[4];
 
@@ -27,7 +27,7 @@ void *entity_ctrl_spawn_effect_at_actor(EntityCtrl *ctrl, u16 effect_id, s32 fla
     return func_0012C360(ctrl, effect_id, flag, pos, rot);
 }
 
-void *entity_ctrl_spawn_bone_back_fx(EntityCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx) {
+void *entity_ctrl_spawn_bone_back_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx) {
     f32 dir[4];
 
     dir[0] = -ctrl->actor->bones[bone_idx].mat[2][0];
@@ -39,7 +39,7 @@ void *entity_ctrl_spawn_bone_back_fx(EntityCtrl *ctrl, u16 effect_id, s32 flag, 
             ctrl, effect_id, flag, ctrl->actor->bones[bone_idx].mat[3], dir);
 }
 
-void entity_ctrl_spawn_bone_offset_fx(EntityCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx,
+void entity_ctrl_spawn_bone_offset_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx,
         f32 *dir, f32 offset_y, f32 offset_z) {
     f32 pos[4];
 
@@ -48,7 +48,7 @@ void entity_ctrl_spawn_bone_offset_fx(EntityCtrl *ctrl, u16 effect_id, s32 flag,
     entity_w30_e_spawn_spell_dir(ctrl, effect_id, flag, pos, dir);
 }
 
-void *entity_ctrl_spawn_bone_up_fx(EntityCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx) {
+void *entity_ctrl_spawn_bone_up_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx) {
     Bone *bone;
 
     bone = &ctrl->actor->bones[bone_idx];
@@ -57,7 +57,7 @@ void *entity_ctrl_spawn_bone_up_fx(EntityCtrl *ctrl, u16 effect_id, s32 flag, s3
 }
 
 void *entity_ctrl_spawn_local_effect(
-        EntityCtrl *ctrl, u16 effect_id, s32 flag, f32 *local_pos, f32 *rot) {
+        ActorCtrl *ctrl, u16 effect_id, s32 flag, f32 *local_pos, f32 *rot) {
     f32 world_pos[4];
 
     func_00113C30(ctrl->actor, local_pos, world_pos);

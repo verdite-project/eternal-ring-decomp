@@ -1,9 +1,10 @@
 /* Enemy child-spawn helpers and hop-step state machine (0x001534D8 - 0x0015369B). */
 #include "common.h"
 #include "enemy/enemy_w44_i.h"
+#include "actor.h"
 
-s32 enemy_w44_i_count_active_spawns(EnemyW44ICtrl *ctrl) {
-    EnemyW44ICtrl *child;
+s32 enemy_w44_i_count_active_spawns(ActorCtrl *ctrl) {
+    ActorCtrl *child;
     s32 count;
 
     child = ctrl->child;
@@ -23,8 +24,8 @@ s32 enemy_w44_i_count_active_spawns(EnemyW44ICtrl *ctrl) {
     return count;
 }
 
-void enemy_w44_i_deactivate_spawns(EnemyW44ICtrl *ctrl) {
-    EnemyW44ICtrl *child;
+void enemy_w44_i_deactivate_spawns(ActorCtrl *ctrl) {
+    ActorCtrl *child;
 
     for (child = ctrl->child; child != NULL; child = child->sibling) {
         if ((entity_w41_b_has_entity_id(child, 0x30) != 0) && !(child->flags & 0x80)) {
@@ -34,7 +35,7 @@ void enemy_w44_i_deactivate_spawns(EnemyW44ICtrl *ctrl) {
     }
 }
 
-void enemy_w44_i_hop_step(EnemyW44ICtrl *ctrl) {
+void enemy_w44_i_hop_step(ActorCtrl *ctrl) {
     f32 next_vel_y;
 
     switch (ctrl->step_state) {

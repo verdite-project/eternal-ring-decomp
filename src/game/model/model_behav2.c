@@ -5,13 +5,13 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern f32 entity_w31_a_calc_target_yaw_diff(ModelBehavCtrl *ctrl, f32 *pos);
+extern f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *pos);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void model_combat_dodge_back(ModelBehavCtrl *ctrl, ModelInstance *target);
-extern void model_combat_dodge_left(ModelBehavCtrl *ctrl, ModelInstance *target);
-extern void model_combat_dodge_right(ModelBehavCtrl *ctrl, ModelInstance *target);
+extern void model_combat_dodge_back(ActorCtrl *ctrl, ModelInstance *target);
+extern void model_combat_dodge_left(ActorCtrl *ctrl, ModelInstance *target);
+extern void model_combat_dodge_right(ActorCtrl *ctrl, ModelInstance *target);
 
-s32 model_behav_try_dodge(ModelBehavCtrl *ctrl) {
+s32 model_behav_try_dodge(ActorCtrl *ctrl) {
     f32 angle = entity_w31_a_calc_target_yaw_diff(ctrl, ctrl->actor->pos);
     f64 abs_angle = angle;
 
@@ -44,7 +44,7 @@ s32 model_behav_try_dodge(ModelBehavCtrl *ctrl) {
     return 0;
 }
 
-s32 model_behav_can_dodge_dir(ModelBehavCtrl *ctrl, f32 dir_x, f32 dir_z) {
+s32 model_behav_can_dodge_dir(ActorCtrl *ctrl, f32 dir_x, f32 dir_z) {
     f32 from_center[4];
     f32 step_world[4];
     f32 next_pos[4];

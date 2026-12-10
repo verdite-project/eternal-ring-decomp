@@ -7,12 +7,12 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern f32 entity_ctrl_dist_xz_to_target(EnemyDebugCtrl *ctrl);
-extern void entity_act_e_dispatch_actor_action(EnemyDebugCtrl *ctrl);
+extern f32 entity_ctrl_dist_xz_to_target(ActorCtrl *ctrl);
+extern void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl);
 extern void func_00157B60(EnemyDebugMenu *menu);
 
 void enemy_debug_menu_edit_scale(
-        EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl, EnemyDebugTuneData *tune_data) {
+        EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugTuneData *tune_data) {
     f32 *target;
 
     target = &tune_data->tune_scale;
@@ -25,19 +25,19 @@ void enemy_debug_menu_edit_scale(
     }
 }
 
-void enemy_debug_menu_edit_transform(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl) {
-    enemy_debug_transform = ctrl->transform;
-    enemy_debug_transform.angle = (enemy_debug_transform.angle * 180.0f) / PI;
+void enemy_debug_menu_edit_transform(EnemyDebugPanel *panel, ActorCtrl *ctrl) {
+    enemy_debug_transform = ctrl->target_range;
+    enemy_debug_transform.max_angle = (enemy_debug_transform.max_angle * 180.0f) / PI;
     entity_ctrl_dist_xz_to_target(ctrl);
     debug_tune_f32_default(D_00330660, 6);
-    ctrl->transform = enemy_debug_transform;
-    ctrl->transform.angle = (enemy_debug_transform.angle * PI) / 180.0f;
+    ctrl->target_range = enemy_debug_transform;
+    ctrl->target_range.max_angle = (enemy_debug_transform.max_angle * PI) / 180.0f;
     if (pad_debug_buttons_held & pad_debug_buttons_pressed & 0x4000) {
         enemy_debug_menu_set_state(&panel->base, (EnemyDebugMenuFn)func_00157B60);
     }
 }
 
-void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl) {
+void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, ActorCtrl *ctrl) {
     if (panel->base.initialized == 0) {
         panel->base.selected = 0;
         panel->base.initialized = 1;
@@ -46,10 +46,10 @@ void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, EnemyDebugCtrl *ctr
     debug_adjust_s32(pad_debug_buttons_held & pad_debug_buttons_pressed, 0x20, 0x80,
             &panel->base.selected, 1, 0, 0xA, 1);
     if (panel->base.selected < panel->base.counter && panel->base.selected != 0xA) {
-        ctrl->hit_state = 0;
+        ctrl->spell_mark = 0;
         panel->base.counter = 0;
     } else {
-        ctrl->hit_state = 0xFFFF;
+        ctrl->spell_mark = 0xFFFF;
     }
 
     if (pad_debug_buttons_held & pad_debug_buttons_pressed & 0x4000) {
@@ -57,10 +57,10 @@ void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, EnemyDebugCtrl *ctr
     }
 }
 
-void enemy_debug_menu_reset_pose(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl) {
+void enemy_debug_menu_reset_pose(EnemyDebugPanel *panel, ActorCtrl *ctrl) {
     ModelInstance *actor;
 
-    ctrl->state = 0x17;
+    ctrl->entity_id = 0x17;
     actor = ctrl->actor;
     Vector_Copy(((f32(*)[4])actor->info)[0], actor->pos);
     actor = ctrl->actor;

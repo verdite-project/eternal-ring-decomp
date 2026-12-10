@@ -11,16 +11,16 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, void *ctrl, f32 *pos);
 extern f32 model_combat_apply_push(void *ctrl, void *target, f32 scale);
 extern void player_combat_alert_turn(void *ctrl);
-extern void entity_w46_b_combat_face_target(EntityW37ECtrl *ctrl, ModelInstance *actor);
+extern void entity_w46_b_combat_face_target(ActorCtrl *ctrl, ModelInstance *actor);
 
-void entity_w37_e_recover_push(EntityW37ECtrl *ctrl, ModelInstance *actor) {
+void entity_w37_e_recover_push(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 push_len;
 
     if (ctrl->step_state == 0) {
         ctrl->step_state++;
     }
 
-    ctrl->phase = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
     entity_w31_d_turn_toward_target(ctrl, 40.0f);
     push_len = model_combat_apply_push(ctrl, actor, 0.95f);
     if (2.5f < push_len) {

@@ -6,45 +6,17 @@
 #include "actor.h"
 
 typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x09]; /* 0x004 */
-    s8 active_flag; /* 0x00D */
-    s8 anim_mode; /* 0x00E */
-    s8 track_target; /* 0x00F */
-    u8 pad_10[0x14]; /* 0x010 */
-    s32 attack_cooldown; /* 0x024 */
-    s32 mode; /* 0x028 */
-    s32 mode_timer; /* 0x02C */
-    u8 pad_30[0x10]; /* 0x030 */
-    f32 origin_x; /* 0x040 */
-    f32 origin_y; /* 0x044 */
-    f32 aim_pitch; /* 0x048 */
-    f32 move_speed; /* 0x04C */
-    u8 pad_50[0x0A]; /* 0x050 */
-    u8 state_flags; /* 0x05A */
-    u8 pad_5B[0x11]; /* 0x05B */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x50]; /* 0x070 */
-    void *on_update; /* 0x0C0 */
-    void *on_hit_a; /* 0x0C4 */
-    void *on_hit_b; /* 0x0C8 */
-    u8 pad_CC[0x64]; /* 0x0CC */
-    f32 *target_pos; /* 0x130 */
-} MapW47ACtrl;
-
-typedef struct {
     f32 pitch_min; /* 0x00 */
     f32 pitch_max; /* 0x04 */
     f32 yaw_min; /* 0x08 */
     f32 yaw_max; /* 0x0C */
 } MapW47AAimLimits;
 
-void map_w47_a_guardian_aim_update(MapW47ACtrl *ctrl, ModelInstance *actor);
-void map_w47_a_guardian_init(MapW47ACtrl *ctrl);
-void map_w47_a_guardian_attack_a(MapW47ACtrl *ctrl, ModelInstance *actor);
-s32 map_w47_a_is_target_in_aim_cone(MapW47ACtrl *ctrl);
-void map_w47_a_spawn_splash_fx(MapW47ACtrl *ctrl, ModelInstance *actor);
+void map_w47_a_guardian_aim_update(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w47_a_guardian_init(ActorCtrl *ctrl);
+void map_w47_a_guardian_attack_a(ActorCtrl *ctrl, ModelInstance *actor);
+s32 map_w47_a_is_target_in_aim_cone(ActorCtrl *ctrl);
+void map_w47_a_spawn_splash_fx(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern MapW47AAimLimits D_00330190[];
 extern f32 D_003301F0[];

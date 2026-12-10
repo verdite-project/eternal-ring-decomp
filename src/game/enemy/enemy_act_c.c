@@ -4,11 +4,11 @@
 #include "actor.h"
 #include "game/entity.h"
 
-void enemy_act_c_init(EnemyActCCtrl *ctrl) {
-    ctrl->track_target = 0;
+void enemy_act_c_init(ActorCtrl *ctrl) {
+    ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 0;
     entity_act_c_blend_channels(ctrl, 3, 0, ctrl->step_timer, 0x5A, 1, 0.1f);
     if (enemy_w30_a_dispatch_by_band(ctrl, enemy_act_c_wait_step, 0) != 0) {
-        ctrl->track_target = 1;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 1;
 
         return;
     }
@@ -18,7 +18,7 @@ void enemy_act_c_init(EnemyActCCtrl *ctrl) {
     }
 }
 
-void enemy_act_c_wait_step(EnemyActCCtrl *ctrl, ModelInstance *actor) {
+void enemy_act_c_wait_step(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         func_0012F9C0(ctrl, 3);
         ctrl->step_state++;
@@ -36,14 +36,14 @@ void enemy_act_c_wait_step(EnemyActCCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void enemy_act_c_idle_turn(EnemyActCCtrl *ctrl, ModelInstance *actor) {
+void enemy_act_c_idle_turn(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 raw_yaw;
     f32 delta_yaw;
 
     if (ctrl->step_state == 0) {
         ctrl->step_state++;
-        ctrl->start_yaw = actor->rot[1];
-        ctrl->action_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw = actor->rot[1];
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = 0;
     }
 
     if (entity_w41_b_set_band_step_handler(
@@ -56,11 +56,12 @@ void enemy_act_c_idle_turn(EnemyActCCtrl *ctrl, ModelInstance *actor) {
     }
 
     raw_yaw = entity_calc_xz_yaw(actor->pos, ctrl->target_pos) + TWO_PI;
-    delta_yaw = entity_act_h_wrap_angle_diff(
-            (raw_yaw - (f32)(s32)(raw_yaw / TWO_PI) * TWO_PI) - PI, ctrl->start_yaw);
-    ctrl->delta_yaw = delta_yaw;
-    ctrl->action_timer++;
-    if (entity_lerp_actor_yaw(ctrl, ctrl->action_timer, 0x28, ctrl->start_yaw, delta_yaw) != 0) {
+    delta_yaw = entity_act_h_wrap_angle_diff((raw_yaw - (f32)(s32)(raw_yaw / TWO_PI) * TWO_PI) - PI,
+            ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw);
+    ACTOR_WORK(ctrl, ActorWorkLinked)->turn_yaw_diff = delta_yaw;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0]++;
+    if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0], 0x28,
+                ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw, delta_yaw) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00154DD8);
     }
 }

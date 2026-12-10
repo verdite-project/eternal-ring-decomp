@@ -8,7 +8,7 @@
 #include "game/math.h"
 
 f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell) {
-    PlayerW33DTarget *target;
+    ActorCtrl *target;
     s16 max_hp;
 
     target = spell->target;
@@ -16,12 +16,12 @@ f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell) {
         return 0.0f;
     }
 
-    max_hp = D_0035B8D4[target->enemy_id].max_hp;
+    max_hp = D_0035B8D4[target->entity_id].max_hp;
     if (max_hp <= 0) {
         return 0.0f;
     }
 
-    return (f32)target->cur_hp / (f32)max_hp;
+    return (f32)target->health / (f32)max_hp;
 }
 
 void player_w33_d_emit_target_aura(PlayerW33DSpell *spell, f32 scale_factor) {
@@ -50,7 +50,7 @@ void player_w33_d_emit_target_aura(PlayerW33DSpell *spell, f32 scale_factor) {
 }
 
 f32 player_w33_d_get_target_scale(PlayerW33DSpell *spell) {
-    PlayerW33DTarget *target;
+    ActorCtrl *target;
     ModelInstance *actor;
     f32 radius;
     f32 half_height;
@@ -69,7 +69,7 @@ f32 player_w33_d_get_target_scale(PlayerW33DSpell *spell) {
 }
 
 s32 player_w33_d_snap_to_target_center(PlayerW33DSpell *spell) {
-    PlayerW33DTarget *target;
+    ActorCtrl *target;
 
     target = spell->target;
     if (target == NULL) {

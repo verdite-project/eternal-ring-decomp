@@ -5,19 +5,5 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct CollisionW36BCtrl CollisionW36BCtrl;
-
-struct CollisionW36BCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x0A]; /* 0x004 */
-    s8 patrol_mode; /* 0x00E */
-    u8 pad_0F[0x71]; /* 0x00F */
-    f32 spawn_pos[4]; /* 0x080 */
-    u8 pad_90[0x58]; /* 0x090 */
-    CollisionW36BCtrl *parent; /* 0x0E8 */
-    u8 pad_EC[0x44]; /* 0x0EC */
-    f32 *target_pos; /* 0x130 */
-};
-
-s32 collision_w36_b_should_engage_target(CollisionW36BCtrl *ctrl);
+s32 collision_w36_b_should_engage_target(ActorCtrl *ctrl);
 #endif

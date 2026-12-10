@@ -9,7 +9,7 @@ extern void entity_act_e_deactivate(void *ctrl);
 extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
 extern s32 entity_play_sfx_1c6(void *slot);
 
-void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, ModelInstance *actor) {
+void collision_w47_b_serpent_fall_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel_y;
 
     if (ctrl->step_state >= 2) {
@@ -19,14 +19,16 @@ void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, ModelInstance *a
     if (ctrl->step_state == 0) {
         entity_play_sfx_1c6(ctrl);
         collision_act_b_sync_parent_flag(ctrl);
-        ctrl->aim_pos[0] = entity_act_h_rand_signed_range_f32(0.34906587f, HALF_PI);
-        ctrl->fall_accel = 0.7f;
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] =
+                entity_act_h_rand_signed_range_f32(0.34906587f, HALF_PI);
+        ctrl->gravity = 0.7f;
         ctrl->step_state += 1;
         ctrl->velocity[1] = 0.0f;
     }
 
-    entity_act_h_ease_angle_toward(&actor->rot[0], ctrl->aim_pos[0], 15.0f);
-    next_vel_y = ctrl->velocity[1] + ctrl->fall_accel;
+    entity_act_h_ease_angle_toward(
+            &actor->rot[0], ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], 15.0f);
+    next_vel_y = ctrl->velocity[1] + ctrl->gravity;
     ctrl->velocity[1] = next_vel_y;
     if (entity_ctrl_apply_vertical_step(ctrl, next_vel_y) != 0) {
         entity_act_e_deactivate(ctrl);

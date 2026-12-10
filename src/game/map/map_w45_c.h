@@ -5,16 +5,7 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x08]; /* 0x00 */
-    s8 turn_state; /* 0x08 */
-    u8 pad_09[0x3F]; /* 0x09 */
-    f32 turn_speed; /* 0x48 */
-    u8 pad_4C[0x34]; /* 0x4C */
-    f32 origin_pos[4]; /* 0x80 */
-} MapW45CFlyerCtrl;
-
-void map_w45_c_flyer_yaw_step(MapW45CFlyerCtrl *ctrl, ModelInstance *actor);
+void map_w45_c_flyer_yaw_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BE90;
 extern f32 D_0035BE9C;

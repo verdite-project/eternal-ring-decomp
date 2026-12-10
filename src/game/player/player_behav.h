@@ -5,61 +5,32 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct PlayerBehavCtrl PlayerBehavCtrl;
-
-struct PlayerBehavCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x0A]; /* 0x004 */
-    s8 phase; /* 0x00E */
-    s8 sub_phase; /* 0x00F */
-    s32 action_timer; /* 0x010 */
-    s32 sub_timer; /* 0x014 */
-    u8 pad_18[0x30]; /* 0x018 */
-    f32 hover_height; /* 0x048 */
-    u8 pad_4C[0x08]; /* 0x04C */
-    f32 jump_height; /* 0x054 */
-    u8 pad_58[0x14]; /* 0x058 */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x04]; /* 0x070 */
-    u16 wait_timer; /* 0x074 */
-    u8 pad_76[0x0A]; /* 0x076 */
-    f32 anchor_pos[4]; /* 0x080 */
-    f32 velocity[4]; /* 0x090 */
-    u8 pad_A0[0x10]; /* 0x0A0 */
-    f32 gravity; /* 0x0B0 */
-    u8 pad_B4[0x34]; /* 0x0B4 */
-    PlayerBehavCtrl *parent; /* 0x0E8 */
-    u8 pad_EC[0x44]; /* 0x0EC */
-    f32 *target_pos; /* 0x130 */
-};
-
 typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
-    PlayerBehavCtrl *owner; /* 0x08 */
+    ActorCtrl *owner; /* 0x08 */
 } PlayerBehavHitInfo;
 
-s32 player_behav_check_owner_hit(PlayerBehavCtrl *ctrl, PlayerBehavHitInfo *hit);
-void player_behav_copy_parent_bone(PlayerBehavCtrl *ctrl, ModelInstance *target);
-void player_flyer_perch_wait(PlayerBehavCtrl *ctrl, ModelInstance *target);
-void player_flyer_dispatch(PlayerBehavCtrl *ctrl);
-void player_flyer_return_anchor(PlayerBehavCtrl *ctrl, ModelInstance *target);
-void player_flyer_hover_attack(PlayerBehavCtrl *ctrl, ModelInstance *target);
-void player_flyer_on_hit(PlayerBehavCtrl *ctrl);
-void player_flyer_on_die(PlayerBehavCtrl *ctrl);
-void player_stalker_idle(PlayerBehavCtrl *ctrl);
-void player_stalker_hover_pause(PlayerBehavCtrl *ctrl);
-void player_stalker_calc_leap_vel(PlayerBehavCtrl *ctrl);
-void player_stalker_on_die_fx(PlayerBehavCtrl *ctrl);
-void player_stalker_on_hit(PlayerBehavCtrl *ctrl, ModelInstance *target);
-void player_stalker_on_event(PlayerBehavCtrl *ctrl, ModelInstance *target);
-void player_stalker_on_die(PlayerBehavCtrl *ctrl, void *target);
+s32 player_behav_check_owner_hit(ActorCtrl *ctrl, PlayerBehavHitInfo *hit);
+void player_behav_copy_parent_bone(ActorCtrl *ctrl, ModelInstance *target);
+void player_flyer_perch_wait(ActorCtrl *ctrl, ModelInstance *target);
+void player_flyer_dispatch(ActorCtrl *ctrl);
+void player_flyer_return_anchor(ActorCtrl *ctrl, ModelInstance *target);
+void player_flyer_hover_attack(ActorCtrl *ctrl, ModelInstance *target);
+void player_flyer_on_hit(ActorCtrl *ctrl);
+void player_flyer_on_die(ActorCtrl *ctrl);
+void player_stalker_idle(ActorCtrl *ctrl);
+void player_stalker_hover_pause(ActorCtrl *ctrl);
+void player_stalker_calc_leap_vel(ActorCtrl *ctrl);
+void player_stalker_on_die_fx(ActorCtrl *ctrl);
+void player_stalker_on_hit(ActorCtrl *ctrl, ModelInstance *target);
+void player_stalker_on_event(ActorCtrl *ctrl, ModelInstance *target);
+void player_stalker_on_die(ActorCtrl *ctrl, void *target);
 
 extern f32 D_0035BB8C;
 extern f32 D_0035BB90;
 extern f32 D_0035BC0C;
 extern f32 D_0035BC10;
 
-void func_00140C18(PlayerBehavCtrl *ctrl, ModelInstance *target);
-void func_001417E8(PlayerBehavCtrl *ctrl);
+void func_00140C18(ActorCtrl *ctrl, ModelInstance *target);
+void func_001417E8(ActorCtrl *ctrl);
 #endif

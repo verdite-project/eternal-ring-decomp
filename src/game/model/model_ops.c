@@ -6,24 +6,24 @@
 #include "game/math.h"
 
 // match: caller passes 0 (NULL) as s32 for optional f32 * out-vector
-extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ModelCtrl *ctrl, f32 *pos);
-extern s32 func_0012F9C0(ModelCtrl *ctrl, s32 channel);
-extern f32 entity_ctrl_abs_target_angle(ModelCtrl *ctrl, f32 *pos);
-extern f32 entity_w31_d_move_forward_xz_velocity(ModelCtrl *ctrl, f32 min_dist, f32 max_dist);
-extern f32 entity_w31_d_abs_turn_toward_target(ModelCtrl *ctrl, f32 speed);
+extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern f32 entity_ctrl_abs_target_angle(ActorCtrl *ctrl, f32 *pos);
+extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 min_dist, f32 max_dist);
+extern f32 entity_w31_d_abs_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void entity_w48_i_player_alert_push(ModelCtrl *ctrl, ModelInstance *target);
+extern void entity_w48_i_player_alert_push(ActorCtrl *ctrl, ModelInstance *target);
 
-s32 model_combat_on_damage(ModelCtrl *ctrl, ModelDamageInfo *damage) {
+s32 model_combat_on_damage(ActorCtrl *ctrl, ModelDamageInfo *damage) {
     f32 push_dir[4];
 
-    if (ctrl->sub_phase == 0) {
+    if (ACTOR_WORK(ctrl, ActorWorkAim)->track_target == 0) {
         return 1;
     }
 
     if (entity_ctrl_abs_target_angle(ctrl, ctrl->actor->pos) > 572.95776f) {
-        ctrl->sub_phase = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
 
         return 1;
     }
@@ -34,14 +34,14 @@ s32 model_combat_on_damage(ModelCtrl *ctrl, ModelDamageInfo *damage) {
 
     Vector_Subtract(push_dir, damage->hit_pos, damage->attacker_pos);
     push_dir[1] = 0.0f;
-    Vector_Scale(ctrl->push_vec, push_dir, 3.0f);
+    Vector_Scale(ctrl->velocity, push_dir, 3.0f);
     func_0012F9C0(ctrl, 3);
     entity_w31_d_queue_step_handler(ctrl, entity_w48_i_player_alert_push);
 
     return 2;
 }
 
-s32 model_combat_can_attack(ModelCtrl *ctrl, ModelInstance *target) {
+s32 model_combat_can_attack(ActorCtrl *ctrl, ModelInstance *target) {
     f32 delta[4];
     f32 yaw_diff;
     f32 *target_pos;
@@ -61,19 +61,19 @@ s32 model_combat_can_attack(ModelCtrl *ctrl, ModelInstance *target) {
     delta[0] = target_pos[0] - target->pos[0];
     delta[2] = target_pos[2] - target->pos[2];
 
-    return (delta[0] * ctrl->push_vec[0] + delta[2] * ctrl->push_vec[2]) >= 0.0f;
+    return (delta[0] * ctrl->velocity[0] + delta[2] * ctrl->velocity[2]) >= 0.0f;
 }
 
-f32 model_combat_apply_push(ModelCtrl *ctrl, ModelInstance *target, f32 scale) {
+f32 model_combat_apply_push(ActorCtrl *ctrl, ModelInstance *target, f32 scale) {
     f32 push_len = model_combat_step_push(ctrl, scale);
 
-    Vector_Add(target->pos, target->pos, ctrl->push_vec);
+    Vector_Add(target->pos, target->pos, ctrl->velocity);
 
     return push_len;
 }
 
-f32 model_combat_step_push(ModelCtrl *ctrl, f32 scale) {
-    Vector_Scale(ctrl->push_vec, ctrl->push_vec, scale);
+f32 model_combat_step_push(ActorCtrl *ctrl, f32 scale) {
+    Vector_Scale(ctrl->velocity, ctrl->velocity, scale);
 
-    return sqrtf(ctrl->push_vec[0] * ctrl->push_vec[0] + ctrl->push_vec[2] * ctrl->push_vec[2]);
+    return sqrtf(ctrl->velocity[0] * ctrl->velocity[0] + ctrl->velocity[2] * ctrl->velocity[2]);
 }

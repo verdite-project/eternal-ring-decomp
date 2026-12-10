@@ -5,20 +5,8 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x5A]; /* 0x00 */
-    u8 motion_flags; /* 0x5A */
-    u8 pad_5B[0x11]; /* 0x5B */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-    u64 state_flags; /* 0x70 */
-    u8 pad_78[0x08]; /* 0x78 */
-    f32 spawn_pos[4]; /* 0x80 */
-    f32 push_vel[4]; /* 0x90 */
-} MapW38GCtrl;
-
-void map_w38_g_hover_guard_drop_step(MapW38GCtrl *ctrl, ModelInstance *actor);
-void map_w38_g_hover_guard_idle_step(MapW38GCtrl *ctrl);
+void map_w38_g_hover_guard_drop_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w38_g_hover_guard_idle_step(ActorCtrl *ctrl);
 
 extern s32 pad_buttons_pressed;
 extern f32 D_0035BC88;

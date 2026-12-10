@@ -5,39 +5,11 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor;
-    u8 pad_04[0x0A];
-    s8 phase;
-    s8 track_target;
-    u8 pad_10[0x1C];
-    s32 spawn_slot;
-    u8 pad_30[0x2A];
-    u8 flags;
-    u8 pad_5B[0x11];
-    s16 step_timer;
-    s16 step_state;
-    union {
-        u64 flags;
-        struct {
-            u8 pad_00[0x04];
-            s16 wait_limit;
-            u8 pad_06[0x02];
-        } wait;
-    } mode;
-    u8 pad_78[0x3C];
-    f32 param_b4;
-    u8 pad_B8[0x08];
-    void *on_update;
-    u8 pad_C4[0x08];
-    void *on_damage;
-} MapW30DCtrl;
-
-void map_w30_d_enter(MapW30DCtrl *ctrl);
-void map_w30_d_init(MapW30DCtrl *ctrl, ModelInstance *init_arg);
-void map_w30_d_dive_reset(MapW30DCtrl *ctrl, ModelInstance *actor);
-void map_w30_d_idle_choose(MapW30DCtrl *ctrl, ModelInstance *actor);
-void map_w30_d_swoop_step(MapW30DCtrl *ctrl, ModelInstance *actor);
+void map_w30_d_enter(ActorCtrl *ctrl);
+void map_w30_d_init(ActorCtrl *ctrl, ModelInstance *init_arg);
+void map_w30_d_dive_reset(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w30_d_idle_choose(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w30_d_swoop_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BF94;
 extern f32 D_0035BFD4;

@@ -16,26 +16,6 @@ typedef struct {
 } EntityActEHitInfo;
 
 typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u16 entity_id; /* 0x004 */
-    u8 pad_06[2]; /* 0x006 */
-    s8 play_flag; /* 0x008 */
-    u8 pad_09[7]; /* 0x009 */
-    s32 sound_index; /* 0x010 */
-    u8 pad_14[0x46]; /* 0x014 */
-    u8 flags; /* 0x05A */
-    u8 pad_5B[9]; /* 0x05B */
-    s16 health; /* 0x064 */
-    u8 pad_66[8]; /* 0x066 */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0xA0]; /* 0x070 */
-    f32 target_a[4]; /* 0x110 */
-    f32 target_b[4]; /* 0x120 */
-    f32 *target_a_ptr; /* 0x130 */
-    f32 *target_b_ptr; /* 0x134 */
-} EntityActECtrl;
-
-typedef struct {
     s32 field_id; /* 0x00 */
     s32 *target; /* 0x04 */
     s32 step; /* 0x08 */
@@ -67,19 +47,19 @@ extern f32 D_0035C498;
 
 extern void debug_tune_f32_default(EntityActETuneField *entries, s32 count);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_00131930(EntityActECtrl *ctrl, ModelInstance *actor, u16 entity_id);
-extern void func_00132278(EntityActECtrl *ctrl);
-extern void func_001325E8(EntityActECtrl *ctrl, ModelInstance *actor);
-extern s32 func_00132938(EntityActECtrl *ctrl);
-extern void func_00132A08(EntityActECtrl *ctrl, ModelInstance *actor);
-void entity_act_e_init_targets(EntityActECtrl *ctrl);
-void entity_act_e_dispatch_actor_action(EntityActECtrl *ctrl);
-void entity_act_e_deactivate(EntityActECtrl *ctrl);
-void entity_act_e_init_health(EntityActECtrl *ctrl);
-void entity_act_e_debug_motion_stub(EntityActECtrl *ctrl, ModelInstance *actor);
-void entity_act_e_debug_sound_test(EntityActECtrl *ctrl);
-void entity_act_e_debug_transform_tuner(EntityActECtrl *ctrl, ModelInstance *actor);
-s32 entity_act_e_debug_enter_cam(EntityActECtrl *ctrl);
-s32 entity_act_e_debug_enter_menu(EntityActECtrl *ctrl, EntityActEHitInfo *hit);
-void entity_act_e_sync_entity_id(EntityActECtrl *ctrl, ModelInstance *actor);
+extern void func_00131930(ActorCtrl *ctrl, ModelInstance *actor, u16 entity_id);
+extern void func_00132278(ActorCtrl *ctrl);
+extern void func_001325E8(ActorCtrl *ctrl, ModelInstance *actor);
+extern s32 func_00132938(ActorCtrl *ctrl);
+extern void func_00132A08(ActorCtrl *ctrl, ModelInstance *actor);
+void entity_act_e_init_targets(ActorCtrl *ctrl);
+void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl);
+void entity_act_e_deactivate(ActorCtrl *ctrl);
+void entity_act_e_init_health(ActorCtrl *ctrl);
+void entity_act_e_debug_motion_stub(ActorCtrl *ctrl, ModelInstance *actor);
+void entity_act_e_debug_sound_test(ActorCtrl *ctrl);
+void entity_act_e_debug_transform_tuner(ActorCtrl *ctrl, ModelInstance *actor);
+s32 entity_act_e_debug_enter_cam(ActorCtrl *ctrl);
+s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, EntityActEHitInfo *hit);
+void entity_act_e_sync_entity_id(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

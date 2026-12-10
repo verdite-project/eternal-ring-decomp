@@ -6,39 +6,7 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct EntityUtilCtrl EntityUtilCtrl;
-typedef void (*EntityUtilStepFn)(EntityUtilCtrl *ctrl, ModelInstance *actor);
-
-struct EntityUtilCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u16 entity_id; /* 0x004 */
-    u8 pad_06[0x4A]; /* 0x006 */
-    f32 height_offset; /* 0x050 */
-    f32 max_height; /* 0x054 */
-    u16 pad_58; /* 0x058 */
-    u8 flags; /* 0x05A */
-    u8 sub_flag; /* 0x05B */
-    s16 reset_flag; /* 0x05C */
-    u8 pad_5E[6]; /* 0x05E */
-    s16 health; /* 0x064 */
-    u8 pad_66[6]; /* 0x066 */
-    u16 step_timer; /* 0x06C */
-    u16 step_state; /* 0x06E */
-    u16 prev_step_timer; /* 0x070 */
-    u16 prev_step_state; /* 0x072 */
-    s16 wait_limit; /* 0x074 */
-    u8 pad_76[0x1A]; /* 0x076 */
-    f32 velocity[4]; /* 0x090 */
-    u8 pad_A0[0x18]; /* 0x0A0 */
-    EntityUtilStepFn step_fn; /* 0x0B8 */
-    EntityUtilStepFn prev_step_fn; /* 0x0BC */
-    u8 pad_C0[0x28]; /* 0x0C0 */
-    EntityUtilCtrl *parent; /* 0x0E8 */
-    EntityUtilCtrl *child; /* 0x0EC */
-    EntityUtilCtrl *sibling; /* 0x0F0 */
-    u8 pad_F4[0x3C]; /* 0x0F4 */
-    f32 *target_pos; /* 0x130 */
-};
+typedef void (*EntityUtilStepFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
 typedef struct {
     f32 max_y; /* 0x00 */
@@ -60,25 +28,23 @@ typedef struct {
 } EntityTurnRates;
 
 s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTargetRange *range);
-f32 entity_set_velocity_toward(EntityUtilCtrl *ctrl, f32 *target_pos, f32 speed);
-f32 entity_ctrl_add_local_velocity(EntityUtilCtrl *ctrl, f32 *local_delta, f32 max_speed);
-f32 entity_ctrl_add_forward_xz_vel(EntityUtilCtrl *ctrl, f32 speed, f32 max_speed);
+f32 entity_set_velocity_toward(ActorCtrl *ctrl, f32 *target_pos, f32 speed);
+f32 entity_ctrl_add_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed);
+f32 entity_ctrl_add_forward_xz_vel(ActorCtrl *ctrl, f32 speed, f32 max_speed);
 f32 entity_ctrl_add_strafe_xz_vel(
-        EntityUtilCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
-s32 entity_ctrl_apply_vertical_step(EntityUtilCtrl *ctrl, f32 delta_y);
-s32 entity_lerp_actor_yaw(
-        EntityUtilCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
-void entity_turn_toward_pos(EntityUtilCtrl *ctrl, f32 *target_pos, f32 turn_rate);
+        ActorCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
+s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y);
+s32 entity_lerp_actor_yaw(ActorCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
+void entity_turn_toward_pos(ActorCtrl *ctrl, f32 *target_pos, f32 turn_rate);
 void entity_aim_bone_euler(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         EntityTurnRates *rates);
 void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate);
 void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos,
         EntityAimLimits *limits);
-void entity_set_step_state(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit);
-s32 entity_set_step_handler(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s32 call_now);
-EntityUtilCtrl *entity_find_nearest_peer_node(
-        EntityUtilCtrl *ctrl, EntityUtilCtrl *node, f32 *best_dist);
+void entity_set_step_state(ActorCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit);
+s32 entity_set_step_handler(ActorCtrl *ctrl, EntityUtilStepFn handler, s32 call_now);
+ActorCtrl *entity_find_nearest_peer_node(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist);
 
 extern f32 game_camera[];
 extern sceVu0FVECTOR D_0032F530;

@@ -6,74 +6,78 @@
 #include "game/map.h"
 
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
-extern u8 entity_alloc_voice(MapW31ICtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern void *entity_w31_d_get_step_handler(MapW31ICtrl *ctrl);
+extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
+extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 
-void map_w31_i_step_move_speed(MapW31ICtrl *ctrl) {
+void map_w31_i_step_move_speed(ActorCtrl *ctrl) {
     s32 next_timer;
 
-    switch (ctrl->move_state) {
+    switch (ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_state) {
     case 0:
-        ctrl->move_timer = entity_rand_range(0x1E, 0xB4);
-        ctrl->move_state = entity_rand_range(1, 3);
+        ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_timer = entity_rand_range(0x1E, 0xB4);
+        ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_state = entity_rand_range(1, 3);
         break;
     case 1:
         break;
     case 2:
-        entity_act_h_ease_f32_clamped(&ctrl->move_speed, D_0035BEA8, 0.01f, D_0035BEB0[0]);
+        entity_act_h_ease_f32_clamped(&ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_speed, D_0035BEA8,
+                0.01f, D_0035BEB0[0]);
         break;
     case 3:
-        entity_act_h_ease_f32_clamped(&ctrl->move_speed, D_0035BEAC, 0.01f, D_0035BEB0[0]);
+        entity_act_h_ease_f32_clamped(&ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_speed, D_0035BEAC,
+                0.01f, D_0035BEB0[0]);
         break;
     }
 
-    next_timer = ctrl->move_timer - 1;
-    ctrl->move_timer = next_timer;
+    next_timer = ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_timer - 1;
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_timer = next_timer;
     if (next_timer < 0) {
-        ctrl->move_state = 0;
+        ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_state = 0;
     }
 }
 
-void map_w31_i_ease_move_speed(MapW31ICtrl *ctrl) {
-    entity_act_h_ease_f32_clamped(&ctrl->move_speed, D_0035BEA8, 0.01f, D_0035BEB4[0]);
+void map_w31_i_ease_move_speed(ActorCtrl *ctrl) {
+    entity_act_h_ease_f32_clamped(
+            &ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_speed, D_0035BEA8, 0.01f, D_0035BEB4[0]);
 }
 
-void map_w31_i_set_cb_b(MapW31ICtrl *ctrl, MapW31ICallbackFn callback) {
-    ctrl->cb_b = callback;
-    ctrl->timer_b = 0;
-    ctrl->state_b = 0;
+void map_w31_i_set_cb_b(ActorCtrl *ctrl, MapW31ICallbackFn callback) {
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_b = callback;
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_b = 0;
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->state_b = 0;
 }
 
-void map_w31_i_set_cb_a(MapW31ICtrl *ctrl, MapW31ICallbackFn callback) {
-    ctrl->cb_a = callback;
-    ctrl->timer_a = 0;
-    ctrl->state_a = 0;
+void map_w31_i_set_cb_a(ActorCtrl *ctrl, MapW31ICallbackFn callback) {
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_a = callback;
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_a = 0;
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->state_a = 0;
 }
 
-void map_w31_i_set_cb_c(MapW31ICtrl *ctrl, MapW31ICallbackFn callback) {
-    ctrl->cb_c = callback;
-    ctrl->timer_c = 0;
-    ctrl->move_state = 0;
+void map_w31_i_set_cb_c(ActorCtrl *ctrl, MapW31ICallbackFn callback) {
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_c = callback;
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_c = 0;
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_state = 0;
 }
 
-void map_w31_i_set_cb_c_if_changed(MapW31ICtrl *ctrl, MapW31ICallbackFn callback) {
-    if (ctrl->cb_c != callback) {
+void map_w31_i_set_cb_c_if_changed(ActorCtrl *ctrl, MapW31ICallbackFn callback) {
+    if (ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_c != callback) {
         map_w31_i_set_cb_c(ctrl, callback);
     }
 }
 
-void map_w31_i_update_flyer(MapW31ICtrl *ctrl, ModelInstance *actor) {
+void map_w31_i_update_flyer(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 pitch;
     f64 abs_pitch;
 
-    ctrl->timer_b += 1;
-    ctrl->cb_b(ctrl, actor);
-    ctrl->timer_a += 1;
-    ctrl->cb_a(ctrl, actor);
-    ctrl->timer_c += 1;
-    ctrl->cb_c(ctrl, actor);
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_b += 1;
+    ((MapW31ICallbackFn)ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_b)(ctrl, actor);
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_a += 1;
+    ((MapW31ICallbackFn)ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_a)(ctrl, actor);
+    ACTOR_WORK(ctrl, ActorWorkCallbacks)->timer_c += 1;
+    ((MapW31ICallbackFn)ACTOR_WORK(ctrl, ActorWorkCallbacks)->cb_c)(ctrl, actor);
     map_w31_i_update_wings(actor);
-    pitch = entity_act_d_wrap_angle_add(actor->rot[0], ctrl->pitch_speed);
+    pitch = entity_act_d_wrap_angle_add(
+            actor->rot[0], ACTOR_WORK(ctrl, ActorWorkCallbacks)->pitch_speed);
     actor->rot[0] = pitch;
     abs_pitch = (f64)pitch;
     if (abs_pitch < 0.0) {
@@ -86,12 +90,13 @@ void map_w31_i_update_flyer(MapW31ICtrl *ctrl, ModelInstance *actor) {
                         ? ((-40.0f * PI) / 180.0f)
                         : ((actor->rot[0] > ((40.0f * PI) / 180.0f)) ? ((40.0f * PI) / 180.0f)
                                                                      : actor->rot[0]);
-        ctrl->pitch_speed *= 0.5f;
+        ACTOR_WORK(ctrl, ActorWorkCallbacks)->pitch_speed *= 0.5f;
     }
 
-    actor->rot[1] = entity_act_d_wrap_angle_add(actor->rot[1], ctrl->yaw_speed);
-    entity_actor_move_forward(actor, ctrl->move_speed);
-    if (entity_w31_d_get_step_handler(ctrl) != ctrl->on_die) {
+    actor->rot[1] = entity_act_d_wrap_angle_add(
+            actor->rot[1], ACTOR_WORK(ctrl, ActorWorkCallbacks)->yaw_speed);
+    entity_actor_move_forward(actor, ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_speed);
+    if (entity_w31_d_get_step_handler(ctrl) != ctrl->on_damage) {
         func_0014E258(ctrl, actor);
         entity_alloc_voice(ctrl, 2, 0x7F, ctrl->actor->pos, 1200.0f);
     }

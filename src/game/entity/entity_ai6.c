@@ -3,19 +3,19 @@
 #include "entity/entity_ai.h"
 #include "actor.h"
 
-extern EntityAiSummon *func_0012C360(
-        EntityAiCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+extern EntityAiSummon *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 
-void entity_caster_ensure_summon(EntityAiCtrl *ctrl) {
+void entity_caster_ensure_summon(ActorCtrl *ctrl) {
     ModelInstance *actor;
 
-    if (func_00154800(ctrl, ctrl->linked_entity) == 0) {
+    if (func_00154800(ctrl, ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl) == 0) {
         actor = ctrl->actor;
-        ctrl->linked_entity = func_0012C360(ctrl, 0xAE, 2, actor->bones[11].mat[3], actor->rot);
+        ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl =
+                func_0012C360(ctrl, 0xAE, 2, actor->bones[11].mat[3], actor->rot);
     }
 }
 
-void entity_ai_reset_sub_timers(EntityAiCtrl *ctrl) {
-    ctrl->action_timer = 0;
-    ctrl->phase_timer = 0;
+void entity_ai_reset_sub_timers(ActorCtrl *ctrl) {
+    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[5] = 0;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[6] = 0;
 }

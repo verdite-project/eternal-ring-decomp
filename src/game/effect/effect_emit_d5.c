@@ -5,6 +5,7 @@
 #include "math/vu0.h"
 #include "sdk/string.h"
 #include "game/math.h"
+#include "actor.h"
 
 void effect_emit_d_beam_init(EffectEmitDSpell *spell) {
     spell->active_flag = 0;
@@ -13,7 +14,7 @@ void effect_emit_d_beam_init(EffectEmitDSpell *spell) {
 
 void effect_emit_d_beam_update(EffectEmitDSpell *spell) {
     f32 pos[4];
-    EffectEmitDOwner *owner;
+    ActorCtrl *owner;
 
     memset(pos, 0, sizeof(pos));
     owner = spell->owner;

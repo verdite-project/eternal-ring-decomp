@@ -4,16 +4,17 @@
 #include "sdk/string.h"
 #include "game/ring.h"
 #include "game/math.h"
+#include "actor.h"
 
 s32 ring_cast_b_sync_target_pos(RingCastBSpell *spell) {
-    ActiveActorSlot *target_actor;
+    ActorCtrl *target_actor;
 
     target_actor = spell->target_actor;
     if (target_actor == NULL) {
         return -1;
     }
 
-    Vector_Copy(spell->pos, target_actor->actor->position);
+    Vector_Copy(spell->pos, target_actor->actor->pos);
 
     return 0;
 }

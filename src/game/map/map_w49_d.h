@@ -5,29 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x0B]; /* 0x004 */
-    s8 alt_flag; /* 0x00F */
-    u8 pad_10[0x18]; /* 0x010 */
-    s32 swim_step; /* 0x028 */
-    s32 swim_timer; /* 0x02C */
-    u8 pad_30[0x3C]; /* 0x030 */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x50]; /* 0x070 */
-    void *on_cleanup; /* 0x0C0 */
-    void *on_hit_a; /* 0x0C4 */
-    void *on_hit_b; /* 0x0C8 */
-    void *on_die; /* 0x0CC */
-    u8 pad_D0[0x86]; /* 0x0D0 */
-    s8 move_slot; /* 0x156 */
-} MapW49DCtrl;
-
-void map_w49_d_lurker_spit(MapW49DCtrl *ctrl, ModelInstance *actor);
-void map_w49_d_stalker_init(MapW49DCtrl *ctrl);
-s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, ModelInstance *actor, s32 sync_sub);
-void map_w49_d_guardian_init(MapW49DCtrl *ctrl);
+void map_w49_d_lurker_spit(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w49_d_stalker_init(ActorCtrl *ctrl);
+s32 map_w49_d_stalker_swim_step(ActorCtrl *ctrl, ModelInstance *actor, s32 sync_sub);
+void map_w49_d_guardian_init(ActorCtrl *ctrl);
 
 extern f32 D_0035BDD8;
 extern f32 D_0035BDDC;

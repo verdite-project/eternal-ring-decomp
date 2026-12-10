@@ -4,9 +4,10 @@
 #include "sdk/string.h"
 #include "game/ring.h"
 #include "game/math.h"
+#include "actor.h"
 
 s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell) {
-    ActiveActorSlot *target_actor;
+    ActorCtrl *target_actor;
     f32 *spell_pos;
 
     target_actor = spell->target_actor;
@@ -15,7 +16,7 @@ s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell) {
     }
 
     spell_pos = spell->pos;
-    Vector_Copy(spell_pos, target_actor->actor->position);
+    Vector_Copy(spell_pos, target_actor->actor->pos);
 
     return (ring_cast_c_snap_pos_to_ground(spell_pos) == 0) ? 0 : -1;
 }

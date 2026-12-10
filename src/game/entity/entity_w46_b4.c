@@ -3,8 +3,8 @@
 #include "entity/entity_w46_b.h"
 #include "actor.h"
 
-void entity_w46_b_on_hit_reset_hp(EntityW46BCtrl *ctrl, ModelInstance *actor) {
-    ctrl->status_flags = 0;
+void entity_w46_b_on_hit_reset_hp(ActorCtrl *ctrl, ModelInstance *actor) {
+    ctrl->flags = 0;
     ctrl->health = ((EntityW46BActorData *)actor->data)->init_hp;
     entity_act_e_dispatch_actor_action(ctrl);
 }

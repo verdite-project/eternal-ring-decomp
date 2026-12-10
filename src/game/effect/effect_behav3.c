@@ -12,20 +12,20 @@ extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
-extern f32 entity_w31_d_turn_toward_target(EffectBehavCtrl *ctrl, f32 speed);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 
 s32 effect_behav_rand_slot(void) {
     return entity_rand_range(0, 2);
 }
 
-void effect_behav_init_slot(EffectBehavCtrl *ctrl, ModelInstance *actor, s32 slot_idx) {
-    ctrl->sub.spawn_slot = slot_idx;
+void effect_behav_init_slot(ActorCtrl *ctrl, ModelInstance *actor, s32 slot_idx) {
+    ACTOR_WORK(ctrl, ActorWorkSpawn)->sub.spawn_slot = slot_idx;
     effect_behav_copy_spawn_pos(actor->pos, ctrl, slot_idx);
     actor->rot[0] = 0.0f;
     entity_w31_d_turn_toward_target(ctrl, 1.0f);
 }
 
-void effect_behav_copy_spawn_pos(f32 *out_pos, EffectBehavCtrl *ctrl, s32 slot_idx) {
+void effect_behav_copy_spawn_pos(f32 *out_pos, ActorCtrl *ctrl, s32 slot_idx) {
     Vector_Copy(out_pos, D_00330240[slot_idx]);
 }
 
@@ -35,7 +35,7 @@ void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible) {
     actor->bones[33].skip_anim = visible;
 }
 
-void effect_behav_aim_neck_bones(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_behav_aim_neck_bones(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
     entity_aim_bone_clamped_deg(actor, 0x21, 0x14, ctrl->target_pos, D_00330228, D_0035BFC8);
     entity_w31_a_update_actor_matrices(actor);

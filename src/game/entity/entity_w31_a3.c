@@ -29,7 +29,7 @@ f32 entity_w31_a_calc_bone_aim_yaw_wrapped(ModelInstance *actor, s32 bone_idx, f
     return yaw;
 }
 
-f32 entity_w31_a_calc_target_yaw_diff(EntityW31ACtrl *ctrl, f32 *from_pos) {
+f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *from_pos) {
     f32 target_yaw;
     f32 wrapped_rot;
 

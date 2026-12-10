@@ -8,12 +8,6 @@
 
 typedef struct {
     ModelInstance *actor; /* 0x00 */
-    u8 pad_04[0x56]; /* 0x04 */
-    u8 flags; /* 0x5A */
-} RingCastIOwner;
-
-typedef struct {
-    ModelInstance *actor; /* 0x00 */
 } RingCastITarget;
 
 typedef struct {
@@ -25,7 +19,7 @@ typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
-    RingCastIOwner *owner; /* 0x08 */
+    ActorCtrl *owner; /* 0x08 */
     u32 flags; /* 0x0C */
     s32 max_timer; /* 0x10 */
     s32 sub_timer; /* 0x14 */

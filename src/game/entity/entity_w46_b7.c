@@ -3,7 +3,7 @@
 #include "entity/entity_w46_b.h"
 #include "actor.h"
 
-void entity_w46_b_combat_face_target(EntityW46BCtrl *ctrl, ModelInstance *actor) {
+void entity_w46_b_combat_face_target(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;
     f32 yaw_diff;
     f32 start_yaw;
@@ -31,9 +31,9 @@ void entity_w46_b_combat_face_target(EntityW46BCtrl *ctrl, ModelInstance *actor)
 
         if (abs_diff >= (f64)((10.0f * PI) / 180.0f)) {
             start_yaw = actor->rot[1];
-            ctrl->turn_yaw_diff = yaw_diff;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->turn_yaw_diff = yaw_diff;
             ctrl->step_state++;
-            ctrl->turn_start_yaw = start_yaw;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw = start_yaw;
             ctrl->step_timer = 0;
         } else if (player_combat_flag[0] != 0) {
             entity_w31_d_queue_step_handler(ctrl, entity_w48_i_player_alert_blend);
@@ -42,8 +42,9 @@ void entity_w46_b_combat_face_target(EntityW46BCtrl *ctrl, ModelInstance *actor)
         break;
     case 1:
         entity_act_c_blend_or_play(ctrl, 0, 0xC, ctrl->step_timer, 6, 0.3f, 0);
-        if (entity_lerp_actor_yaw(
-                    ctrl, ctrl->turn_start_yaw, ctrl->turn_yaw_diff, ctrl->step_timer, 0x14) != 0) {
+        if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw,
+                    ACTOR_WORK(ctrl, ActorWorkLinked)->turn_yaw_diff, ctrl->step_timer,
+                    0x14) != 0) {
             ctrl->step_state = 0;
             ctrl->step_timer = 0;
         }

@@ -3,18 +3,18 @@
 #include "entity/entity_w46_b.h"
 #include "actor.h"
 
-void entity_w46_b_combat_attack_step(EntityW46BCtrl *ctrl, ModelInstance *actor) {
+void entity_w46_b_combat_attack_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;
     s16 state;
 
     if (model_combat_can_attack(ctrl, actor) == 0) {
-        ctrl->phase = 0;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->phase = 0;
         entity_w31_d_queue_step_handler(ctrl, entity_w37_e_recover_push);
 
         return;
     }
 
-    ctrl->phase = 1;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->phase = 1;
     anim_speed = 0.1f;
     entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0xA, anim_speed, 1);
     state = ctrl->step_state;
@@ -34,7 +34,7 @@ void entity_w46_b_combat_attack_step(EntityW46BCtrl *ctrl, ModelInstance *actor)
             case 1:
                 func_0012B540(actor, 1, 9, 0);
                 func_0012F9C0(ctrl, 2);
-                ctrl->move_flag = 0;
+                ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub = 0;
                 ctrl->step_timer = 0;
                 ctrl->step_state++;
                 break;
@@ -46,8 +46,9 @@ void entity_w46_b_combat_attack_step(EntityW46BCtrl *ctrl, ModelInstance *actor)
 
         break;
     case 1:
-        if ((ctrl->move_flag == 0) && (func_0012FC38(ctrl, 0, 0xA, 0x28) != 0)) {
-            ctrl->move_flag = state;
+        if ((ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub == 0) &&
+                (func_0012FC38(ctrl, 0, 0xA, 0x28) != 0)) {
+            ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub = state;
         }
 
         if (entity_act_c_is_anim_finished(actor, 1, 9) != 0) {

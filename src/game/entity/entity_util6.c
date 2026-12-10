@@ -8,7 +8,7 @@
 
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
-extern void entity_act_d_set_mode(EntityUtilCtrl *ctrl, u8 flag);
+extern void entity_act_d_set_mode(ActorCtrl *ctrl, u8 flag);
 
 void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos,
         EntityAimLimits *limits) {
@@ -77,13 +77,13 @@ f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_de
     return ((f32)cur_angle * PI) / 180.0f;
 }
 
-void entity_set_step_state(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit) {
+void entity_set_step_state(ActorCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit) {
     ctrl->step_fn = handler;
-    ctrl->wait_limit = wait_limit;
+    ctrl->wait_timer = wait_limit;
     entity_act_d_set_mode(ctrl, 1);
 }
 
-s32 entity_set_step_handler(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s32 call_now) {
+s32 entity_set_step_handler(ActorCtrl *ctrl, EntityUtilStepFn handler, s32 call_now) {
     s32 applied;
 
     applied = 0;
@@ -92,7 +92,7 @@ s32 entity_set_step_handler(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s32 
         ctrl->prev_step_state = ctrl->step_state;
         ctrl->prev_step_timer = ctrl->step_timer;
         ctrl->step_fn = handler;
-        ctrl->sub_flag = 0;
+        ctrl->unk_5B = 0;
         ctrl->step_state = 0;
         ctrl->step_timer = 0;
         if (call_now != 0) {

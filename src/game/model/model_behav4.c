@@ -4,14 +4,14 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, ModelBehavCtrl *ctrl, f32 *pos);
+extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, ActorCtrl *ctrl, f32 *pos);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_00137CE0(ModelBehavCtrl *ctrl, ModelInstance *target);
-extern void model_w46_i_sentinel_beam(ModelBehavCtrl *ctrl, ModelInstance *target);
-extern void model_w41_d_sentinel_start_dash(ModelBehavCtrl *ctrl, s32 band);
+extern void func_00137CE0(ActorCtrl *ctrl, ModelInstance *target);
+extern void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target);
+extern void model_w41_d_sentinel_start_dash(ActorCtrl *ctrl, s32 band);
 
-void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target) {
+void model_behav_sentinel_idle(ActorCtrl *ctrl, ModelInstance *target) {
     s32 band;
     f32 raw_angle;
     f32 delta_yaw;
@@ -20,13 +20,13 @@ void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target) {
     switch (ctrl->step_state) {
     case 0:
         ctrl->wait_timer = entity_rand_range(0x1E, 0xF0);
-        ctrl->idle_frames = 0;
+        ACTOR_WORK(ctrl, ActorWorkBeam)->idle_frames = 0;
         ctrl->step_state += 1;
 
         return;
     case 1:
         model_behav_step_wing_flap(ctrl);
-        if (ctrl->sub_phase != 0) {
+        if (ACTOR_WORK(ctrl, ActorWorkBeam)->sub_phase != 0) {
             model_w41_d_sentinel_start_dash(ctrl, entity_ctrl_get_target_band(ctrl));
 
             return;
@@ -34,14 +34,14 @@ void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target) {
 
         band = entity_ctrl_get_target_band(ctrl);
         if (band == 4) {
-            ctrl->idle_frames = 0;
+            ACTOR_WORK(ctrl, ActorWorkBeam)->idle_frames = 0;
         } else {
-            ctrl->idle_frames += 1;
+            ACTOR_WORK(ctrl, ActorWorkBeam)->idle_frames += 1;
         }
 
         ctrl->wait_timer -= 1;
         if (ctrl->wait_timer <= 0) {
-            if (ctrl->idle_frames >= 0x79) {
+            if (ACTOR_WORK(ctrl, ActorWorkBeam)->idle_frames >= 0x79) {
                 if (band == 0) {
                     entity_w31_d_queue_step_handler(ctrl, func_001381D0);
                 } else {
@@ -52,7 +52,7 @@ void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target) {
             }
 
             if (entity_w46_h_clamp_and_check_pos(NULL, ctrl, target->pos) != 0) {
-                raw_angle = entity_calc_xz_yaw(target->pos, ctrl->aim_pos) + TWO_PI;
+                raw_angle = entity_calc_xz_yaw(target->pos, ctrl->anchor_pos) + TWO_PI;
                 raw_angle -= (f32)(s32)(raw_angle / TWO_PI) * TWO_PI;
                 delta_yaw = entity_act_h_wrap_angle_diff(raw_angle - PI, target->rot[1]);
                 delta_yaw = (delta_yaw < -HALF_PI) ? -HALF_PI
@@ -67,12 +67,12 @@ void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target) {
             }
 
             if (abs_yaw <= (f64)((5.0f * PI) / 180.0f)) {
-                ctrl->dash_count = entity_rand_range(1, 6);
-                ctrl->work4C.target_yaw = target->rot[1];
+                ACTOR_WORK(ctrl, ActorWorkBeam)->dash_count = entity_rand_range(1, 6);
+                ACTOR_WORK(ctrl, ActorWorkBeam)->target_yaw = target->rot[1];
                 entity_w31_d_queue_step_handler(ctrl, func_00137CE0);
             } else {
-                ctrl->dash_count = entity_rand_range(1, 6);
-                ctrl->work4C.target_yaw = target->rot[1] + delta_yaw;
+                ACTOR_WORK(ctrl, ActorWorkBeam)->dash_count = entity_rand_range(1, 6);
+                ACTOR_WORK(ctrl, ActorWorkBeam)->target_yaw = target->rot[1] + delta_yaw;
                 entity_w31_d_queue_step_handler(ctrl, func_00137CE0);
             }
         }

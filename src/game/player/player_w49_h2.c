@@ -2,12 +2,13 @@
 #include "common.h"
 #include "player/player_w49_h.h"
 #include "game/effect.h"
+#include "actor.h"
 
 void player_w49_h_spell_c_init(PlayerW49HSpell *spell) {
     Vec4 unused_scale;
     Vec4 unused_color;
     f32 dist;
-    ActiveActorSlot *target_actor;
+    ActorCtrl *target_actor;
 
     unused_scale = player_spell_scale_vec4;
     unused_color = effect_color_128_vec4;

@@ -4,7 +4,7 @@
 #include "actor.h"
 #include "game/entity.h"
 
-s32 map_w47_a_is_target_in_aim_cone(MapW47ACtrl *ctrl) {
+s32 map_w47_a_is_target_in_aim_cone(ActorCtrl *ctrl) {
     f32 angles[4];
     f32 limit;
 

@@ -2,11 +2,11 @@
 #include "common.h"
 #include "enemy/enemy_ai.h"
 #include "game/entity.h"
+#include "actor.h"
 
 extern void func_00157B60(EnemyDebugMenu *menu);
 
-void enemy_debug_menu_edit_flags(
-        EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl, EnemyDebugFlags *flags) {
+void enemy_debug_menu_edit_flags(EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugFlags *flags) {
     u32 index;
 
     for (index = 0; index < 8U; index++) {
@@ -20,7 +20,7 @@ void enemy_debug_menu_edit_flags(
 }
 
 void enemy_debug_menu_edit_params(
-        EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl, EnemyDebugParamTable *params) {
+        EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyDebugParamTable *params) {
     s32 selected;
     u32 index;
     EnemyDebugParamGroup *group;

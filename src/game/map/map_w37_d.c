@@ -21,14 +21,14 @@ extern void func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void colossus_idle_sleep(MapW37DCtrl *ctrl);
-extern void colossus_patrol_step(MapW37DCtrl *ctrl, ModelInstance *actor);
-extern void colossus_select_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
-extern void colossus_hover_track(MapW37DCtrl *ctrl);
-extern void func_00143480(MapW37DCtrl *ctrl, ModelInstance *actor);
-extern void map_w47_j_colossus_slam_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
+extern void colossus_idle_sleep(ActorCtrl *ctrl);
+extern void colossus_patrol_step(ActorCtrl *ctrl, ModelInstance *actor);
+extern void colossus_select_attack(ActorCtrl *ctrl, ModelInstance *actor);
+extern void colossus_hover_track(ActorCtrl *ctrl);
+extern void func_00143480(ActorCtrl *ctrl, ModelInstance *actor);
+extern void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
-void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
+void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s16 step_state;
     s32 bone_state;
 
@@ -38,7 +38,7 @@ void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
     case 0:
         ctrl->step_state = 1;
         ctrl->wait_timer = 0;
-        ctrl->hit_flag = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
     /* fallthrough */
     case 1:
         entity_w31_d_turn_toward_target(ctrl, 4.0f);
@@ -56,9 +56,9 @@ void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
                 ctrl->step_state = 3;
             }
         } else {
-            if (ctrl->hit_flag == 0) {
+            if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {
                 if (func_0012FC38(ctrl, 0, 0x2E, 0x3E7) != 0) {
-                    ctrl->hit_flag = 1;
+                    ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 1;
                 }
             }
 
@@ -83,7 +83,7 @@ void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
+void map_w37_d_colossus_beam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 yaw_diff;
     f32 max_yaw;
     f32 clamped_yaw;
@@ -98,8 +98,8 @@ void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
         if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x32, 0, 0.08f) != 0) {
             if (entity_motion_op_ba30(actor, 9) != 0) {
                 ctrl->wait_timer = 0;
-                ctrl->shot_timer = -1;
-                ctrl->aim_yaw = actor->rot[1];
+                ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer = -1;
+                ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = actor->rot[1];
                 colossus_set_core_visible(actor, 0);
                 ctrl->step_state = 2;
             }
@@ -119,19 +119,21 @@ void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
             }
         }
 
-        entity_act_h_ease_angle_toward(&ctrl->aim_yaw, actor->rot[1] + clamped_yaw, 20.0f);
-        colossus_aim_core_bone(actor, ctrl->aim_yaw);
+        entity_act_h_ease_angle_toward(
+                &ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], actor->rot[1] + clamped_yaw, 20.0f);
+        colossus_aim_core_bone(actor, ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0]);
         if ((fabs((f64)yaw_diff) <= (f64)((D_0035BC48 * PI) / 180.0f)) &&
-                (ctrl->shot_timer < 0xB5) && (entity_ctrl_get_target_band(ctrl) < 2)) {
+                (ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer < 0xB5) &&
+                (entity_ctrl_get_target_band(ctrl) < 2)) {
             break;
         }
 
-        ctrl->action_timer = entity_rand_range(0x14, 0x3C);
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = entity_rand_range(0x14, 0x3C);
         ctrl->step_state = 3;
         break;
     case 3:
-        next_timer = ctrl->action_timer - 1;
-        ctrl->action_timer = next_timer;
+        next_timer = ACTOR_WORK(ctrl, ActorWorkAim)->action_timer - 1;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = next_timer;
         if (next_timer < 0) {
             colossus_set_core_visible(actor, 1);
             entity_w31_d_queue_step_handler(ctrl, func_00143480);
@@ -141,12 +143,12 @@ void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
     }
 
     if ((u32)((u16)ctrl->step_state - 2) < 2U) {
-        ctrl->shot_timer += 1;
-        if ((ctrl->shot_timer & 0xF) == 0) {
+        ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer += 1;
+        if ((ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer & 0xF) == 0) {
             f32 beam_rot[4];
 
             beam_rot[0] = 0.0f;
-            beam_rot[1] = ctrl->aim_yaw;
+            beam_rot[1] = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0];
             beam_rot[2] = 0.0f;
             beam_rot[3] = 0.0f;
             func_0012C360(ctrl, 0x8D, 1, actor->bones[14].mat[3], beam_rot);
@@ -154,7 +156,7 @@ void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void map_w37_d_colossus_hover_wait(MapW37DCtrl *ctrl) {
+void map_w37_d_colossus_hover_wait(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ctrl->wait_timer = entity_rand_range(0x1E, 0xB4);
         ctrl->step_state += 1;

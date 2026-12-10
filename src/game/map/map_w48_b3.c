@@ -11,7 +11,7 @@ extern void *entity_w41_b_set_band_step_handler(
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern void func_00142A68(void *ctrl, void *target);
 
-void map_w48_b_sentry_track(MapW48BSentryCtrl *ctrl, ModelInstance *actor) {
+void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 local_pos[4];
     f32 dir_x;
     f32 next_x;
@@ -20,24 +20,24 @@ void map_w48_b_sentry_track(MapW48BSentryCtrl *ctrl, ModelInstance *actor) {
 
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
     entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x14, 1, 0.1f);
-    func_0012CB70(local_pos, actor, ctrl->master->actor->pos);
+    func_0012CB70(local_pos, actor, ctrl->child->actor->pos);
     dir_x = -1.0f;
     if (local_pos[0] >= 0.0f) {
         dir_x = 1.0f;
     }
 
-    next_x = ctrl->vel_x + (dir_x * D_0035BC18);
-    ctrl->vel_x = next_x;
-    ctrl->vel_x =
+    next_x = ACTOR_WORK(ctrl, ActorWorkCombat)->vel_x + (dir_x * D_0035BC18);
+    ACTOR_WORK(ctrl, ActorWorkCombat)->vel_x = next_x;
+    ACTOR_WORK(ctrl, ActorWorkCombat)->vel_x =
             (next_x < -D_0035BC38) ? -D_0035BC38 : ((next_x > D_0035BC38) ? D_0035BC38 : next_x);
     dir_z = -1.0f;
     if (local_pos[2] >= D_0035BC40) {
         dir_z = 1.0f;
     }
 
-    next_z = ctrl->vel_z + (dir_z * D_0035BC1C);
-    ctrl->vel_z = next_z;
-    ctrl->vel_z =
+    next_z = ACTOR_WORK(ctrl, ActorWorkCombat)->vel_z + (dir_z * D_0035BC1C);
+    ACTOR_WORK(ctrl, ActorWorkCombat)->vel_z = next_z;
+    ACTOR_WORK(ctrl, ActorWorkCombat)->vel_z =
             (next_z < -D_0035BC3C) ? -D_0035BC3C : ((next_z > D_0035BC3C) ? D_0035BC3C : next_z);
     entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68, NULL, NULL, NULL);
 }

@@ -5,50 +5,17 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct EnemyCtrl EnemyCtrl;
-typedef void (*EnemyActionFn)(EnemyCtrl *ctrl);
-
-struct EnemyCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad04[7]; /* 0x004 */
-    s8 anim_id; /* 0x00B */
-    s8 hit_flag; /* 0x00C */
-    s8 move_step; /* 0x00D */
-    s8 phase; /* 0x00E */
-    s8 track_target; /* 0x00F */
-    u8 pad10[0x10]; /* 0x010 */
-    s32 life_timer; /* 0x020 */
-    s32 move_timer; /* 0x024 */
-    s32 phase_timer; /* 0x028 */
-    s32 wait_limit; /* 0x02C */
-    u8 pad30[0x14]; /* 0x030 */
-    f32 speed_scale; /* 0x044 */
-    f32 aim_yaw_rate; /* 0x048 */
-    EnemyActionFn action_fn; /* 0x04C */
-    u8 pad50[0x1C]; /* 0x050 */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad70[0xC0]; /* 0x070 */
-    f32 *target_pos; /* 0x130 */
-};
+typedef void (*EnemyActionFn)(ActorCtrl *ctrl);
 
 typedef struct {
     u8 pad00[8]; /* 0x00 */
-    EnemyCtrl *owner; /* 0x08 */
+    ActorCtrl *owner; /* 0x08 */
 } EnemyHitInfo;
-
-typedef struct {
-    ModelInstance *actor; /* 0x00 */
-    u8 pad04[0x60]; /* 0x04 */
-    s16 health; /* 0x64 */
-    u8 pad66[0x1A]; /* 0x66 */
-    f32 spawn_pos[4]; /* 0x80 */
-} WindZoneCtrl;
 
 typedef struct EnemyDebugMenu EnemyDebugMenu;
 typedef void (*EnemyDebugMenuFn)(EnemyDebugMenu *menu);
 typedef void (*EnemyDebugRunFn)(
-        EnemyDebugMenu *menu, EnemyCtrl *ctrl, s32 user_data, ModelInstance *actor);
+        EnemyDebugMenu *menu, ActorCtrl *ctrl, s32 user_data, ModelInstance *actor);
 
 struct EnemyDebugMenu {
     EnemyDebugRunFn handler; /* 0x00 */
@@ -57,22 +24,22 @@ struct EnemyDebugMenu {
     s32 selected; /* 0x0C */
 };
 
-s32 enemy_wyvern_check_hit_range(EnemyCtrl *ctrl, f32 *target_pos);
-s32 enemy_wyvern_on_hit(EnemyCtrl *ctrl);
-void enemy_wyvern_update_death(EnemyCtrl *ctrl);
-void enemy_wyvern_on_collide(EnemyCtrl *ctrl, EnemyHitInfo *hit);
-void enemy_wyvern_action_idle(EnemyCtrl *ctrl);
-void enemy_wyvern_action_hover(EnemyCtrl *ctrl);
-void enemy_wyvern_action_descend(EnemyCtrl *ctrl);
-void enemy_wyvern_action_recoil(EnemyCtrl *ctrl);
-void enemy_wyvern_aim_wing(EnemyCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scale);
-void enemy_wyvern_reset_swim(EnemyCtrl *ctrl);
-s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub);
+s32 enemy_wyvern_check_hit_range(ActorCtrl *ctrl, f32 *target_pos);
+s32 enemy_wyvern_on_hit(ActorCtrl *ctrl);
+void enemy_wyvern_update_death(ActorCtrl *ctrl);
+void enemy_wyvern_on_collide(ActorCtrl *ctrl, EnemyHitInfo *hit);
+void enemy_wyvern_action_idle(ActorCtrl *ctrl);
+void enemy_wyvern_action_hover(ActorCtrl *ctrl);
+void enemy_wyvern_action_descend(ActorCtrl *ctrl);
+void enemy_wyvern_action_recoil(ActorCtrl *ctrl);
+void enemy_wyvern_aim_wing(ActorCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scale);
+void enemy_wyvern_reset_swim(ActorCtrl *ctrl);
+s32 enemy_wyvern_step_swim(ActorCtrl *ctrl, s32 unused, s32 sync_sub);
 void enemy_wyvern_nop(void);
-s32 enemy_wyvern_check_dead(EnemyCtrl *ctrl);
-void enemy_wyvern_set_action(EnemyCtrl *ctrl, EnemyActionFn action_fn);
-void wind_zone_setup(WindZoneCtrl *wind, ModelInstance *actor);
-void wind_zone_think(WindZoneCtrl *wind, ModelInstance *actor);
+s32 enemy_wyvern_check_dead(ActorCtrl *ctrl);
+void enemy_wyvern_set_action(ActorCtrl *ctrl, EnemyActionFn action_fn);
+void wind_zone_setup(ActorCtrl *wind, ModelInstance *actor);
+void wind_zone_think(ActorCtrl *wind, ModelInstance *actor);
 void enemy_debug_menu_set_state(EnemyDebugMenu *menu, EnemyDebugMenuFn handler);
 
 extern f32 D_0035C134;
@@ -85,5 +52,5 @@ extern s32 pad_debug_buttons_pressed;
 extern f32 D_0035C138;
 extern EnemyDebugMenu enemy_debug_menu;
 
-void func_001577C0(WindZoneCtrl *wind);
+void func_001577C0(ActorCtrl *wind);
 #endif

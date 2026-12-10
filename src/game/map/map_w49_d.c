@@ -4,19 +4,19 @@
 #include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(
-        MapW49DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern void entity_free_voice(MapW49DCtrl *ctrl, s32 stop_flag);
-extern f32 entity_w31_d_turn_toward_target(MapW49DCtrl *ctrl, f32 speed);
+extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern void *entity_w41_b_set_band_step_handler(
-        MapW49DCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void *func_0012C360(MapW49DCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern void func_00149EE8(MapW49DCtrl *ctrl, ModelInstance *actor);
-extern void func_0014A238(MapW49DCtrl *ctrl, ModelInstance *actor);
-extern void map_lurker_action_attack(MapW49DCtrl *ctrl, ModelInstance *actor);
-extern void map_lurker_action_step(MapW49DCtrl *ctrl, ModelInstance *actor);
+        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+extern void func_00149EE8(ActorCtrl *ctrl, ModelInstance *actor);
+extern void func_0014A238(ActorCtrl *ctrl, ModelInstance *actor);
+extern void map_lurker_action_attack(ActorCtrl *ctrl, ModelInstance *actor);
+extern void map_lurker_action_step(ActorCtrl *ctrl, ModelInstance *actor);
 
-void map_w49_d_lurker_spit(MapW49DCtrl *ctrl, ModelInstance *actor) {
+void map_w49_d_lurker_spit(ActorCtrl *ctrl, ModelInstance *actor) {
     Bone *model;
 
     switch (ctrl->step_state) {

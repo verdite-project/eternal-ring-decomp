@@ -5,44 +5,44 @@
 #include "game/entity.h"
 
 extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
-extern s32 effect_burst_run(MapBehavCtrl *ctrl, void *target);
-extern s32 effect_sfx_motion_primary(MapBehavCtrl *ctrl, s32 mode);
-extern void entity_act_c_step_ctrl(MapBehavCtrl *ctrl, ModelInstance *actor);
+extern s32 effect_burst_run(ActorCtrl *ctrl, void *target);
+extern s32 effect_sfx_motion_primary(ActorCtrl *ctrl, s32 mode);
+extern void entity_act_c_step_ctrl(ActorCtrl *ctrl, ModelInstance *actor);
 extern s32 entity_act_c_blend_or_play(
-        MapBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(MapBehavCtrl *ctrl, s32 channel);
-extern f32 entity_w31_d_turn_toward_target(MapBehavCtrl *ctrl, f32 speed);
-extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
-        MapBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00149EE8(MapBehavCtrl *ctrl, ModelInstance *actor);
-extern void func_0014A238(MapBehavCtrl *ctrl, ModelInstance *actor);
+        ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern void func_00149EE8(ActorCtrl *ctrl, ModelInstance *actor);
+extern void func_0014A238(ActorCtrl *ctrl, ModelInstance *actor);
 
-void map_sentry_cleanup(MapBehavCtrl *ctrl, ModelInstance *actor) {
+void map_sentry_cleanup(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);
 }
 
-void map_sentry_on_hit(MapBehavCtrl *ctrl) {
+void map_sentry_on_hit(ActorCtrl *ctrl) {
     if (effect_sfx_motion_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, map_sentry_action_idle);
     }
 }
 
-void map_sentry_on_die(MapBehavCtrl *ctrl, void *target) {
+void map_sentry_on_die(ActorCtrl *ctrl, void *target) {
     if (ctrl->step_state == 0) {
-        ctrl->state_flags &= ~1;
+        ctrl->flags &= ~1;
     }
 
     effect_burst_run(ctrl, target);
 }
 
-void map_lurker_init(MapBehavCtrl *ctrl) {
-    ctrl->on_cleanup = map_lurker_cleanup;
+void map_lurker_init(ActorCtrl *ctrl) {
+    ctrl->on_update = map_lurker_cleanup;
     ctrl->on_hit_b = ctrl->on_hit_a = map_lurker_on_hit;
-    ctrl->on_extra = map_lurker_on_extra;
-    ctrl->on_die = map_lurker_on_die;
+    ctrl->unk_F8 = map_lurker_on_extra;
+    ctrl->on_damage = map_lurker_on_die;
     entity_set_part_flag(ctrl->actor, 0xD, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0xA, 0xC, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 6, 9, 2);
@@ -54,7 +54,7 @@ void map_lurker_init(MapBehavCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, map_lurker_action_idle);
 }
 
-void map_lurker_action_idle(MapBehavCtrl *ctrl) {
+void map_lurker_action_idle(ActorCtrl *ctrl) {
     f32 speed;
 
     speed = 0.2f;
@@ -64,7 +64,7 @@ void map_lurker_action_idle(MapBehavCtrl *ctrl) {
             map_lurker_action_alert, map_lurker_action_alert, NULL);
 }
 
-void map_lurker_action_alert(MapBehavCtrl *ctrl, ModelInstance *actor) {
+void map_lurker_action_alert(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 speed;
 
     if (ctrl->step_state == 0) {

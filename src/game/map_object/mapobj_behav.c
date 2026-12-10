@@ -7,22 +7,21 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern f32 entity_ctrl_add_local_velocity(MapObjBehavCtrl *ctrl, f32 *local_delta, f32 max_speed);
+extern f32 entity_ctrl_add_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern MapObjBehavCtrl *entity_w31_a_spawn_aimed_bone_spell(
-        MapObjBehavCtrl *ctrl, u16 effect_id, s32 param1, s32 param2, void *cfg);
-extern s32 func_0012F9C0(MapObjBehavCtrl *ctrl, s32 channel);
-extern s32 func_0012FC38(MapObjBehavCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
+extern ActorCtrl *entity_w31_a_spawn_aimed_bone_spell(
+        ActorCtrl *ctrl, u16 effect_id, s32 param1, s32 param2, void *cfg);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_actor_world_to_local_delta(f32 *out_vec, ModelInstance *actor, f32 *origin);
-extern s32 entity_ctrl_get_target_band(MapObjBehavCtrl *ctrl);
-extern f32 entity_w31_d_move_strafe_xz_velocity(
-        MapObjBehavCtrl *ctrl, f32 dir_x, f32 dir_z, f32 speed);
-extern f32 entity_w31_d_scale_xz_velocity_and_move(MapObjBehavCtrl *ctrl, f32 dist);
-extern f32 entity_w31_d_turn_toward_target(MapObjBehavCtrl *ctrl, f32 speed);
-extern s32 entity_w31_d_queue_step_handler(MapObjBehavCtrl *ctrl, void *handler);
+extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
+extern f32 entity_w31_d_move_strafe_xz_velocity(ActorCtrl *ctrl, f32 dir_x, f32 dir_z, f32 speed);
+extern f32 entity_w31_d_scale_xz_velocity_and_move(ActorCtrl *ctrl, f32 dist);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void map_w41_h_flyer_hover(void *ctrl);
 
-void mapobj_flyer_land_or_recover(MapObjBehavCtrl *ctrl) {
+void mapobj_flyer_land_or_recover(ActorCtrl *ctrl) {
     mapobj_flyer_play_anim_a(ctrl, 0xB, 0xF, 0, 0.1f);
     mapobj_flyer_steer_to_goal(ctrl, 1);
     if (ctrl->step_timer >= 0x3D) {
@@ -30,7 +29,7 @@ void mapobj_flyer_land_or_recover(MapObjBehavCtrl *ctrl) {
     }
 }
 
-void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
+void mapobj_flyer_swoop_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 steer_result;
 
     mapobj_flyer_set_orbit_goal(ctrl, 0.0f, 0.0f, 50.0f);
@@ -49,8 +48,8 @@ void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
             if (steer_result != 0) {
                 entity_w31_d_queue_step_handler(ctrl, map_w41_h_flyer_hover);
             } else {
-                ctrl->anim_flag_a = 0;
-                ctrl->anim_flag_b = 0;
+                ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
+                ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag_b = 0;
                 ctrl->step_state += 1;
             }
         }
@@ -64,16 +63,16 @@ void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
             func_0012F9C0(ctrl, 4);
         }
 
-        flag_b = ctrl->anim_flag_b;
+        flag_b = ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag_b;
         if (flag_b == 0) {
-            if (ctrl->anim_flag_a == 0) {
+            if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {
                 if (func_0012FC38(ctrl, 0, 5, 0xE) != 0) {
-                    ctrl->anim_flag_a = 1;
+                    ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 1;
                 }
             }
 
             if (func_0012FC38(ctrl, 0, 0x12, 0x1C) != 0) {
-                ctrl->anim_flag_b = 1;
+                ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag_b = 1;
             }
         }
 
@@ -88,7 +87,7 @@ void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
     mapobj_flyer_steer_to_goal(ctrl, 1);
 }
 
-void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
+void mapobj_flyer_roost_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     mapobj_flyer_steer_to_goal(ctrl, 1);
     switch (ctrl->step_state) {
     case 0:
@@ -105,7 +104,7 @@ void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
 
             if (entity_act_c_is_anim_finished(actor, 0, 0xC) != 0) {
                 ctrl->step_timer = 0;
-                ctrl->action_timer = entity_rand_range(0x1E, 0xB4);
+                ACTOR_WORK(ctrl, ActorWorkAim)->action_timer_24 = entity_rand_range(0x1E, 0xB4);
                 ctrl->step_state += 1;
             }
         }
@@ -120,20 +119,20 @@ void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void mapobj_flyer_spawn_proj(MapObjBehavCtrl *ctrl) {
+void mapobj_flyer_spawn_proj(ActorCtrl *ctrl) {
     s32 variant = mapobj_flyer_get_variant_idx(ctrl);
 
     if (variant != 6) {
-        MapObjBehavCtrl *proj = entity_w31_a_spawn_aimed_bone_spell(
+        ActorCtrl *proj = entity_w31_a_spawn_aimed_bone_spell(
                 ctrl, (u16)(variant + 0x9B), 1, 0x14, D_0032FFF0);
 
         if (proj != NULL) {
-            proj->action_timer = variant;
+            ACTOR_WORK(proj, ActorWorkAim)->action_timer_24 = variant;
         }
     }
 }
 
-s32 mapobj_flyer_steer_to_goal(MapObjBehavCtrl *ctrl, s32 check_anim) {
+s32 mapobj_flyer_steer_to_goal(ActorCtrl *ctrl, s32 check_anim) {
     ModelInstance *actor = ctrl->actor;
     f32 delta[4];
     f32 local_vel[4];
@@ -141,14 +140,14 @@ s32 mapobj_flyer_steer_to_goal(MapObjBehavCtrl *ctrl, s32 check_anim) {
     s32 status;
 
     entity_w31_d_turn_toward_target(ctrl, 40.0f);
-    ctrl->descend_flag = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->attack_active = 0;
     status = mapobj_flyer_play_anim_b(ctrl, 1, 0xF, 1, 0.2f);
     if (status != 0) {
         f32 progress = func_0014F550(ctrl, check_anim);
 
-        delta[0] = ctrl->goal_pos[0] - actor->pos[0];
-        delta[1] = ctrl->goal_pos[1] - actor->pos[1];
-        delta[2] = ctrl->goal_pos[2] - actor->pos[2];
+        delta[0] = ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] - actor->pos[0];
+        delta[1] = ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1] - actor->pos[1];
+        delta[2] = ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] - actor->pos[2];
         delta[3] = 0.0f;
         entity_actor_world_to_local_delta(delta, actor, delta);
         if (progress < 0.0f) {
@@ -165,7 +164,7 @@ s32 mapobj_flyer_steer_to_goal(MapObjBehavCtrl *ctrl, s32 check_anim) {
         local_vel[2] = 0.0f;
         local_vel[3] = 0.0f;
         if ((delta[1] < 0.0f) && (progress < 0.0f)) {
-            ctrl->descend_flag = 1;
+            ACTOR_WORK(ctrl, ActorWorkAim)->attack_active = 1;
             local_vel[1] = -D_0035BED4;
         }
 

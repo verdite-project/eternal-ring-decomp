@@ -10,39 +10,11 @@ typedef struct {
     f32 rot[4]; /* 0x40 */
 } CollisionW37AKeyframe;
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x0B]; /* 0x004 */
-    s8 track_flag; /* 0x00F */
-    u8 pad_10[0x10]; /* 0x010 */
-    s32 wing_angle_a; /* 0x020 */
-    s32 wing_angle_b; /* 0x024 */
-    s32 wing_dir_a; /* 0x028 */
-    s32 wing_dir_b; /* 0x02C */
-    u8 pad_30[0x2A]; /* 0x030 */
-    u8 flags_5a; /* 0x05A */
-    u8 pad_5B; /* 0x05B */
-    s16 step_substate; /* 0x05C */
-    u8 pad_5E[0x0E]; /* 0x05E */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x20]; /* 0x070 */
-    f32 velocity[4]; /* 0x090 */
-    u8 pad_A0[0x10]; /* 0x0A0 */
-    f32 fall_accel; /* 0x0B0 */
-    u8 pad_B4[0x10]; /* 0x0B4 */
-    void *on_damage; /* 0x0C4 */
-    void *on_die; /* 0x0C8 */
-    void *on_step; /* 0x0CC */
-    u8 pad_D0[0x28]; /* 0x0D0 */
-    void *on_hit; /* 0x0F8 */
-} CollisionW37ACtrl;
-
-void collision_w37_a_fall_step(CollisionW37ACtrl *ctrl, ModelInstance *actor);
-void collision_w37_a_wing_flap_update(CollisionW37ACtrl *ctrl, ModelInstance *actor);
-void collision_w37_a_free_voice(CollisionW37ACtrl *ctrl);
-void collision_w37_a_alloc_voice(CollisionW37ACtrl *ctrl);
-void collision_w37_a_stop_voice(CollisionW37ACtrl *ctrl, s32 stop_flag);
-void collision_w37_a_set_wings_active(CollisionW37ACtrl *ctrl, s32 active);
-void collision_w37_a_init_serpent(CollisionW37ACtrl *ctrl);
+void collision_w37_a_fall_step(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_w37_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_w37_a_free_voice(ActorCtrl *ctrl);
+void collision_w37_a_alloc_voice(ActorCtrl *ctrl);
+void collision_w37_a_stop_voice(ActorCtrl *ctrl, s32 stop_flag);
+void collision_w37_a_set_wings_active(ActorCtrl *ctrl, s32 active);
+void collision_w37_a_init_serpent(ActorCtrl *ctrl);
 #endif

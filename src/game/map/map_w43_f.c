@@ -2,23 +2,24 @@
 #include "common.h"
 #include "map/map_w43_f.h"
 #include "game/entity.h"
+#include "actor.h"
 
-extern s32 entity_ctrl_get_target_band(MapW43FCtrl *ctrl);
+extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_motion_op_b890(
-        MapW43FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_w30_e_is_target_visible(MapW43FCtrl *ctrl);
+        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_w30_e_is_target_visible(ActorCtrl *ctrl);
 extern void *entity_w31_d_pick_step_handler(
-        MapW43FCtrl *ctrl, s32 chance, void *handler_a, void *handler_b);
-extern s32 entity_w31_d_queue_step_handler(MapW43FCtrl *ctrl, void *handler);
-extern f32 entity_w31_d_turn_toward_target(MapW43FCtrl *ctrl, f32 turn_rate);
+        ActorCtrl *ctrl, s32 chance, void *handler_a, void *handler_b);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 turn_rate);
 extern void enemy_leap_pursue(void *ctrl, void *target);
 extern void enemy_leap_slam(void *ctrl);
 extern void map_w31_c_state_ambush(void *ctrl);
 
-void map_w43_f_ambush_wait(MapW43FCtrl *ctrl) {
+void map_w43_f_ambush_wait(ActorCtrl *ctrl) {
     if ((ctrl->step_state == 0) &&
             (entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x3C, 1, 0.1f) != 0)) {
-        ctrl->wait_limit = entity_rand_range(0x3C, 0x96);
+        ctrl->wait_timer = entity_rand_range(0x3C, 0x96);
         ctrl->step_state += 1;
     }
 
@@ -29,7 +30,7 @@ void map_w43_f_ambush_wait(MapW43FCtrl *ctrl) {
         break;
     case 1:
     case 2:
-        if (ctrl->step_timer > ctrl->wait_limit) {
+        if (ctrl->step_timer > ctrl->wait_timer) {
             if (entity_w30_e_is_target_visible(ctrl) != 0) {
                 entity_w31_d_queue_step_handler(ctrl, map_w31_c_state_ambush);
             } else {

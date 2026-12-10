@@ -5,30 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x0D]; /* 0x00 */
-    s8 active_flag; /* 0x0D */
-    s8 move_flag; /* 0x0E */
-    s8 target_flag; /* 0x0F */
-    s32 action_timer; /* 0x10 */
-    s32 cooldown_timer; /* 0x14 */
-    u8 pad_18[0x18]; /* 0x18 */
-    f32 move_accel; /* 0x30 */
-    u8 pad_34[0x38]; /* 0x34 */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-    u8 pad_70[0x04]; /* 0x70 */
-    s16 wait_timer; /* 0x74 */
-    u8 pad_76[0x0A]; /* 0x76 */
-    f32 home_pos[4]; /* 0x80 */
-    u8 pad_90[0xBC]; /* 0x90 */
-    f32 jump_dist; /* 0x14C */
-} MapW30FCtrl;
-
-void map_w30_f_patrol_step(MapW30FCtrl *ctrl, ModelInstance *actor);
-f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, ModelInstance *actor);
-void map_w30_f_alert_dispatch(MapW30FCtrl *ctrl);
-void map_w30_f_attack_step(MapW30FCtrl *ctrl, ModelInstance *actor);
+void map_w30_f_patrol_step(ActorCtrl *ctrl, ModelInstance *actor);
+f32 map_w30_f_choose_turn_dir(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w30_f_alert_dispatch(ActorCtrl *ctrl);
+void map_w30_f_attack_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BCDC;
 extern f32 D_0035BCE0;
@@ -36,5 +16,5 @@ extern f32 D_0035BCE4;
 extern f32 D_0035BCE8;
 extern f32 D_0035BCEC;
 
-s32 func_00145FE8(MapW30FCtrl *ctrl, ModelInstance *actor);
+s32 func_00145FE8(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

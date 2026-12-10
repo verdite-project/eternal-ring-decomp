@@ -44,7 +44,7 @@ s32 entity_act_c_seek_anim(
 }
 
 s32 entity_act_c_try_play_anim(
-        EntityActCController *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed) {
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed) {
     ModelInstance *actor;
     s32 channel_bit;
 
@@ -71,8 +71,8 @@ s32 entity_act_c_try_play_anim(
     return 1;
 }
 
-s32 entity_act_c_blend_channels(EntityActCController *ctrl, u32 channel_mask, s32 anim_id,
-        s32 timer, s16 blend, s32 loop, f32 blend_speed) {
+s32 entity_act_c_blend_channels(ActorCtrl *ctrl, u32 channel_mask, s32 anim_id, s32 timer,
+        s16 blend, s32 loop, f32 blend_speed) {
     s32 result;
     s32 channel;
 
@@ -91,8 +91,8 @@ s32 entity_act_c_blend_channels(EntityActCController *ctrl, u32 channel_mask, s3
     return result;
 }
 
-s32 entity_act_c_blend_or_play(EntityActCController *ctrl, s32 channel, s32 anim_id, s32 timer,
-        s16 blend, f32 blend_speed, s32 loop) {
+s32 entity_act_c_blend_or_play(ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend,
+        f32 blend_speed, s32 loop) {
     ModelInstance *actor;
 
     anim_id &= 0xFF;
@@ -112,8 +112,8 @@ s32 entity_act_c_blend_or_play(EntityActCController *ctrl, s32 channel, s32 anim
     return 0;
 }
 
-s32 entity_act_c_step_blend_and_play(EntityActCController *ctrl, s32 channel, s32 anim_id,
-        s32 timer, s16 blend, s32 loop, f32 blend_speed) {
+s32 entity_act_c_step_blend_and_play(ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, s32 loop, f32 blend_speed) {
     ModelInstance *actor;
     s32 channel_bit;
 

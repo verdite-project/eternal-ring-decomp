@@ -6,6 +6,7 @@
 #include "game/player.h"
 #include "game/enemy.h"
 #include "game/item.h"
+#include "actor.h"
 
 void player_w33_d_emit_ring_burst(f32 *pos) {
     f32 work_vec[4];
@@ -33,7 +34,7 @@ void player_w33_d_emit_ring_burst(f32 *pos) {
 void player_w33_d_noop(void) {}
 
 s32 player_w33_d_snap_target_to_floor(PlayerW33DSpell *spell) {
-    PlayerW33DTarget *target;
+    ActorCtrl *target;
     f32 *spell_pos;
 
     target = spell->target;

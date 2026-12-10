@@ -5,35 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x04]; /* 0x004 */
-    s8 part_flag; /* 0x008 */
-    u8 pad_09[0x07]; /* 0x009 */
-    s32 action_timer; /* 0x010 */
-    u8 pad_14[0x1C]; /* 0x014 */
-    f32 move_rate; /* 0x030 */
-    u8 pad_34[0x20]; /* 0x034 */
-    f32 jump_height; /* 0x054 */
-    u8 pad_58[0x14]; /* 0x058 */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x10]; /* 0x070 */
-    f32 home_pos[4]; /* 0x080 */
-    f32 vel[4]; /* 0x090 */
-    u8 pad_A0[0x10]; /* 0x0A0 */
-    f32 gravity; /* 0x0B0 */
-    u8 pad_B4[0x08]; /* 0x0B4 */
-    void *step_handler; /* 0x0BC */
-    u8 pad_C0[0x70]; /* 0x0C0 */
-    f32 *target_pos; /* 0x130 */
-    f32 *target_rot; /* 0x134 */
-} MapW46FCtrl;
-
-void map_w46_f_patrol_swoop(MapW46FCtrl *ctrl, ModelInstance *actor);
-void map_w46_f_calc_swoop_arc(MapW46FCtrl *ctrl);
-void map_w46_f_leap_approach(MapW46FCtrl *ctrl, ModelInstance *actor);
-void map_w46_f_calc_leap_vel(MapW46FCtrl *ctrl);
+void map_w46_f_patrol_swoop(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w46_f_calc_swoop_arc(ActorCtrl *ctrl);
+void map_w46_f_leap_approach(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w46_f_calc_leap_vel(ActorCtrl *ctrl);
 
 extern f32 D_0035BCF8;
 extern f32 D_0035BD20;

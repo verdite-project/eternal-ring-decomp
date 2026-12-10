@@ -5,33 +5,16 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x0F]; /* 0x00 */
-    s8 track_target; /* 0x0F */
-    s32 action_timer; /* 0x10 */
-    s32 blend_frames; /* 0x14 */
-    s32 sweep_dir; /* 0x18 */
-    u8 pad_1C[4]; /* 0x1C */
-    s32 wait_timer; /* 0x20 */
-    u8 pad_24[0x1C]; /* 0x24 */
-    s32 turn_count; /* 0x40 */
-    f32 ease_val; /* 0x44 */
-    f32 turn_angle; /* 0x48 */
-    u8 pad_4C[0x20]; /* 0x4C */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-} EnemyW37JCtrl;
-
-extern s32 entity_act_c_blend_channels(EnemyW37JCtrl *ctrl, u32 channel_mask, s32 anim_id,
-        s32 timer, s16 blend, s32 loop, f32 blend_speed);
+extern s32 entity_act_c_blend_channels(ActorCtrl *ctrl, u32 channel_mask, s32 anim_id, s32 timer,
+        s16 blend, s32 loop, f32 blend_speed);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_w31_d_queue_step_handler(EnemyW37JCtrl *ctrl, void *handler);
-extern void enemy_w30_a_wyvern_alert(EnemyW37JCtrl *ctrl);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern void enemy_w30_a_wyvern_alert(ActorCtrl *ctrl);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(EnemyW37JCtrl *ctrl, s32 channel);
-extern void enemy_w46_d_wyvern_spawn_breath(EnemyW37JCtrl *ctrl, ModelInstance *actor);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern void enemy_w46_d_wyvern_spawn_breath(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035C0FC;
 
-void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, ModelInstance *actor);
+void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

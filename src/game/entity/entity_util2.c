@@ -47,7 +47,7 @@ void entity_actor_move_strafe(ModelInstance *actor, f32 strafe_speed, f32 forwar
     entity_actor_move_local(actor, delta);
 }
 
-f32 entity_set_velocity_toward(EntityUtilCtrl *ctrl, f32 *target_pos, f32 speed) {
+f32 entity_set_velocity_toward(ActorCtrl *ctrl, f32 *target_pos, f32 speed) {
     f32 delta[4];
     f32 yaw;
     f32 move_angle;
@@ -61,7 +61,7 @@ f32 entity_set_velocity_toward(EntityUtilCtrl *ctrl, f32 *target_pos, f32 speed)
     return yaw;
 }
 
-f32 entity_ctrl_add_local_velocity(EntityUtilCtrl *ctrl, f32 *local_delta, f32 max_speed) {
+f32 entity_ctrl_add_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed) {
     f32 world_delta[4];
     f32 flipped[4];
     ModelInstance *actor;

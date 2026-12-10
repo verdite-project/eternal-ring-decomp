@@ -10,36 +10,36 @@
 
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 extern s32 entity_act_c_blend_or_play(
-        ModelCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
-extern s32 func_0012F9C0(ModelCtrl *ctrl, s32 channel);
-extern s32 entity_w31_d_call_step_handler(ModelCtrl *ctrl, void *handler);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void entity_act_e_deactivate(ModelCtrl *ctrl);
-extern void entity_free_voice(ModelCtrl *ctrl, s32 stop_flag);
-extern s32 effect_push_step_primary(ModelCtrl *ctrl, s32 anim_base);
+extern void entity_act_e_deactivate(ActorCtrl *ctrl);
+extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
+extern s32 effect_push_step_primary(ActorCtrl *ctrl, s32 anim_base);
 
-void model_combat_pause(ModelCtrl *ctrl) {
+void model_combat_pause(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 2);
     entity_act_c_step_ctrl_masked(ctrl, 1);
     func_00136D88(ctrl);
 }
 
-void model_combat_update_a(ModelCtrl *ctrl) {
+void model_combat_update_a(ActorCtrl *ctrl) {
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, model_combat_idle);
     }
 }
 
-void model_combat_update_b(ModelCtrl *ctrl) {
+void model_combat_update_b(ActorCtrl *ctrl) {
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, model_combat_idle);
     }
 }
 
-void model_combat_on_hit(ModelCtrl *ctrl, ModelInstance *target) {
+void model_combat_on_hit(ActorCtrl *ctrl, ModelInstance *target) {
     f32 speed;
     f32 effect_pos[4];
     u16 bone_state;
@@ -47,7 +47,7 @@ void model_combat_on_hit(ModelCtrl *ctrl, ModelInstance *target) {
 
     if (ctrl->step_state == 0) {
         entity_free_voice(ctrl, 1);
-        ctrl->hit_counter = 0;
+        ctrl->wait_timer = 0;
         ctrl->step_state += 1;
     }
 
@@ -65,7 +65,7 @@ void model_combat_on_hit(ModelCtrl *ctrl, ModelInstance *target) {
                         effect_pos, target, D_0032FD90[i].offset_x, D_0032FD90[i].offset_z);
                 Vector_Add(effect_pos, target->pos, effect_pos);
                 if (i != 8) {
-                    model_behav_arena_effect((ModelBehavCtrl *)ctrl, effect_pos);
+                    model_behav_arena_effect(ctrl, effect_pos);
                 } else {
                     if (effect_is_within_arena(effect_pos) != 0) {
                         entity_spawn_effect_simple(0x17, effect_pos, target->rot);
@@ -77,14 +77,14 @@ void model_combat_on_hit(ModelCtrl *ctrl, ModelInstance *target) {
     }
 
     if (entity_act_c_is_anim_finished(target, 1, 2) != 0) {
-        ctrl->hit_counter += 1;
-        if (ctrl->hit_counter >= 0x5B) {
+        ctrl->wait_timer += 1;
+        if (ctrl->wait_timer >= 0x5B) {
             entity_act_e_deactivate(ctrl);
         }
     }
 }
 
-void model_combat_evade_check(ModelCtrl *ctrl, ModelHitPayload *hit) {
+void model_combat_evade_check(ActorCtrl *ctrl, ModelHitPayload *hit) {
     f32 local_pos[4];
     void *handler;
     f64 abs_x;
@@ -112,22 +112,22 @@ void model_combat_evade_check(ModelCtrl *ctrl, ModelHitPayload *hit) {
         return;
     }
 
-    if (entity_ctrl_dist_xz_to_target((EntityCtrl *)ctrl) <= D_0035B9F0) {
+    if (entity_ctrl_dist_xz_to_target(ctrl) <= D_0035B9F0) {
         return;
     }
 
     if (local_pos[0] >= 0.0f) {
-        if (model_behav_can_dodge_dir((ModelBehavCtrl *)ctrl, -1.0f, 0.0f) != 0) {
+        if (model_behav_can_dodge_dir(ctrl, -1.0f, 0.0f) != 0) {
             entity_w31_d_call_step_handler(ctrl, model_combat_dodge_left);
         }
     } else {
-        if (model_behav_can_dodge_dir((ModelBehavCtrl *)ctrl, 1.0f, 0.0f) != 0) {
+        if (model_behav_can_dodge_dir(ctrl, 1.0f, 0.0f) != 0) {
             entity_w31_d_call_step_handler(ctrl, model_combat_dodge_right);
         }
     }
 }
 
-void model_combat_play_idle(ModelCtrl *ctrl, s16 blend) {
+void model_combat_play_idle(ActorCtrl *ctrl, s16 blend) {
     f32 speed = 0.08f;
 
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, blend, speed, 1);

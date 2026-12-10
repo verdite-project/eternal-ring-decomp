@@ -9,7 +9,7 @@
 #include "sdk/math.h"
 
 s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
-    EffectW29BActorSlot *target = spell->target;
+    ActorCtrl *target = spell->target;
 
     if (target == NULL) {
         return -1;
@@ -21,7 +21,7 @@ s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
 }
 
 s32 effect_w29_b_copy_target_xz(EffectW29BSpell *spell) {
-    EffectW29BActorSlot *target = spell->target;
+    ActorCtrl *target = spell->target;
 
     if (target == NULL) {
         return -1;
@@ -47,14 +47,14 @@ s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y) {
 }
 
 void effect_w29_b_init_actor_target(
-        f32 *pos, EffectW29BDamageTarget *target, EffectW29BActorSlot *actor_slot) {
+        f32 *pos, EffectW29BDamageTarget *target, ActorCtrl *actor_slot) {
     if (actor_slot != NULL) {
         EffectW29BActorMeta *meta = ((EffectW29BActorMeta *)actor_slot->actor->data);
 
         target->pos = pos;
         target->resist_table = meta->resist_table;
         target->guard_rate = meta->guard_rate;
-        target->extra_data = actor_slot->extra_data;
+        target->extra_data = actor_slot->part_vals;
     }
 }
 
@@ -65,7 +65,7 @@ void effect_w29_b_init_player_target(f32 *pos, EffectW29BDamageTarget *target) {
     target->extra_data = D_001FF8B0.equip_data;
 }
 
-void effect_w29_b_max_actor_mark(EffectW29BActorSlot *actor_slot, s32 value) {
+void effect_w29_b_max_actor_mark(ActorCtrl *actor_slot, s32 value) {
     if (actor_slot != NULL && actor_slot->spell_mark <= value) {
         actor_slot->spell_mark = value;
     }
@@ -75,7 +75,7 @@ void effect_w29_b_set_active_actor_marks(s32 value) {
     s32 count = D_0035C370;
 
     if (count > 0) {
-        EffectW29BActorSlot **slot = D_0034C320;
+        ActorCtrl **slot = D_0034C320;
 
         do {
             count--;
@@ -85,19 +85,19 @@ void effect_w29_b_set_active_actor_marks(s32 value) {
     }
 }
 
-void effect_w29_b_max_actor_rank(EffectW29BActorSlot *actor_slot, s32 value) {
+void effect_w29_b_max_actor_rank(ActorCtrl *actor_slot, s32 value) {
     if (actor_slot != NULL && actor_slot->spell_rank <= value) {
         actor_slot->spell_rank = value;
     }
 }
 
-f32 effect_w29_b_get_actor_resist(EffectW29BActorSlot *actor_slot, s32 index) {
+f32 effect_w29_b_get_actor_resist(ActorCtrl *actor_slot, s32 index) {
     return ((EffectW29BActorMeta *)actor_slot->actor->data)->resist_table[index];
 }
 
 s32 effect_w29_b_get_target_bounds(
         EffectW29BSpell *spell, f32 *out_radius, f32 *out_half_height, f32 scale) {
-    EffectW29BActorSlot *target = spell->target;
+    ActorCtrl *target = spell->target;
     ModelInstance *actor;
     f32 half_height;
     f32 radius;

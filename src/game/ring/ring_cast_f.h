@@ -7,6 +7,7 @@
 #include "core/game.h"
 #include "math/vec_math.h"
 #include "math/vu0.h"
+#include "actor.h"
 
 typedef struct {
     u16 active; /* 0x00 */
@@ -18,7 +19,7 @@ typedef struct {
     s32 sub_timer; /* 0x14 */
     s32 state; /* 0x18 */
     s32 phase_timer; /* 0x1C */
-    ActiveActorSlot *target_actor; /* 0x20 */
+    ActorCtrl *target_actor; /* 0x20 */
     u8 pad_24[0x2C]; /* 0x24 */
     f32 pos[4]; /* 0x50 */
     f32 rot[4]; /* 0x60 */

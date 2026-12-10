@@ -6,11 +6,7 @@
 #include "sdk/libvu0.h"
 #include "core/game.h"
 #include "math/vu0.h"
-
-typedef struct {
-    u8 pad_00[0x5A]; /* 0x00 */
-    u8 flags; /* 0x5A */
-} SpellOwnerCtrl;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x2C]; /* 0x00 */
@@ -23,7 +19,7 @@ struct SpellProjectile {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
-    SpellOwnerCtrl *owner; /* 0x08 */
+    ActorCtrl *owner; /* 0x08 */
     u32 flags; /* 0x0C */
     s32 max_timer; /* 0x10 */
     s32 sub_timer; /* 0x14 */
@@ -31,7 +27,7 @@ struct SpellProjectile {
     u32 pad_1C; /* 0x1C */
     union {
         SpellProjectile *proj;
-        ActiveActorSlot *actor_slot;
+        ActorCtrl *actor_slot;
     } target; /* 0x20 */
     u32 pad_24; /* 0x24 */
     void *effect; /* 0x28 */

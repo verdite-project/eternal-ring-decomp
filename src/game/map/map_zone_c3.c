@@ -5,21 +5,21 @@
 #include "game/entity.h"
 
 extern s32 entity_act_c_blend_or_play(
-        MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
-extern void map_w47_a_guardian_attack_a(MapZoneCCtrl *ctrl, ModelInstance *actor);
-extern s32 func_00151330(MapZoneCCtrl *ctrl, s32 flag);
-extern void map_w35_i_set_eye_visible(MapZoneCCtrl *ctrl, s32 state);
-extern s32 map_w35_i_is_eye_visible(MapZoneCCtrl *ctrl);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern void map_w47_a_guardian_attack_a(ActorCtrl *ctrl, ModelInstance *actor);
+extern s32 func_00151330(ActorCtrl *ctrl, s32 flag);
+extern void map_w35_i_set_eye_visible(ActorCtrl *ctrl, s32 state);
+extern s32 map_w35_i_is_eye_visible(ActorCtrl *ctrl);
 
-void map_zone_c_guardian_wake(MapZoneCCtrl *ctrl, ModelInstance *actor) {
+void map_zone_c_guardian_wake(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;
 
     func_00151330(ctrl, 0);
     if (ctrl->step_state == 0) {
         blend_speed = 0.1f;
-        ctrl->active_flag = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
         entity_act_c_blend_or_play(ctrl, 3, 0xE, ctrl->step_timer, 0x14, blend_speed, 0);
         if (entity_act_c_blend_or_play(ctrl, 0, 0xE, ctrl->step_timer, 0x14, blend_speed, 0) != 0) {
             map_w35_i_set_eye_visible(ctrl, 1);
@@ -30,7 +30,7 @@ void map_zone_c_guardian_wake(MapZoneCCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void map_zone_c_guardian_idle(MapZoneCCtrl *ctrl) {
+void map_zone_c_guardian_idle(ActorCtrl *ctrl) {
     s32 target_band;
 
     target_band = func_00151330(ctrl, 0);
@@ -41,12 +41,12 @@ void map_zone_c_guardian_idle(MapZoneCCtrl *ctrl) {
             return;
         }
 
-        ctrl->active_flag = 1;
+        ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;
         ctrl->step_state += 1;
     }
 
     entity_act_c_blend_or_play(ctrl, 0, 0xF, ctrl->step_timer, 0x3E7, 0.08f, 0);
-    if ((target_band < 3) && (ctrl->attack_cooldown == 0) &&
+    if ((target_band < 3) && (ACTOR_WORK(ctrl, ActorWorkAim)->action_timer_24 == 0) &&
             ((target_band == 0) || (entity_act_d_rand_percent() < 0x14))) {
         entity_w31_d_queue_step_handler(ctrl, map_zone_c_guardian_attack_b);
     } else {

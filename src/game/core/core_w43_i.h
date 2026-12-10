@@ -8,13 +8,6 @@
 #include "game_work.h"
 
 typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x60]; /* 0x004 */
-    s16 health; /* 0x064 */
-    u8 pad_66[0x11A]; /* 0x066 */
-} CoreW43IActorSlot;
-
-typedef struct {
     sceVu0FMATRIX camera_matrix; /* 0x000 */
     u8 pad_40[0x40]; /* 0x040 */
     sceVu0FVECTOR cam_vec_a; /* 0x080 */
@@ -49,7 +42,6 @@ typedef struct {
 extern sceVu0FMATRIX identity_matrix;
 extern Camera game_camera;
 extern CoreW43IRenderWork player_render_work;
-extern CoreW43IActorSlot player_actor_slot;
 extern ModelInstance player_actor_data;
 extern GameWork game_work_state;
 

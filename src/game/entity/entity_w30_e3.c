@@ -4,8 +4,9 @@
 #include "sdk/math.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "actor.h"
 
-void *entity_w30_e_spawn_aimed_spell_at_offset(EntityW30ECtrl *ctrl, u16 effect_id, s32 attack_idx,
+void *entity_w30_e_spawn_aimed_spell_at_offset(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx,
         f32 *spawn_pos, f32 offset_y, f32 offset_xz) {
     f32 aim_pos[4];
     f32 rot[4];
@@ -23,7 +24,7 @@ void *entity_w30_e_spawn_aimed_spell_at_offset(EntityW30ECtrl *ctrl, u16 effect_
 }
 
 void *entity_w30_e_spawn_spell_dir(
-        EntityW30ECtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir) {
+        ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir) {
     f32 rot[4];
 
     entity_w45_e_dir_to_wrapped_angles(rot, dir);

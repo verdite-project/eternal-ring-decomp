@@ -11,25 +11,24 @@ extern f64 fabs(f64 value);
 extern void entity_aim_bone_euler(
         ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
 extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);
-extern void entity_act_c_step_ctrl_masked(CollisionActBCtrl *ctrl, s32 slot);
+extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 slot);
 extern s32 func_0012B540(ModelInstance *actor, s32 param_a, s32 param_b, s32 param_c);
-extern s32 entity_act_c_blend_or_play(CollisionActBCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
-        s16 blend, f32 speed, s32 unused);
-extern void *func_0012C360(CollisionActBCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+extern s32 entity_act_c_blend_or_play(
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
 extern void entity_act_e_init_targets(void *ctrl);
-extern void collision_act_c_calc_head_target(
-        f32 *out_pos, CollisionActBCtrl *ctrl, ModelInstance *actor);
-extern void func_001407F0(CollisionActBCtrl *ctrl_a, CollisionActBCtrl *ctrl_b);
+extern void collision_act_c_calc_head_target(f32 *out_pos, ActorCtrl *ctrl, ModelInstance *actor);
+extern void func_001407F0(ActorCtrl *ctrl_a, ActorCtrl *ctrl_b);
 
-void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, ModelInstance *actor) {
+void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 target_pos[4];
     f32 angle;
     f32 wrapped_yaw;
 
     if (ctrl->step_state == 0) {
-        ctrl->idle_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
         ctrl->step_state += 1;
     }
 
@@ -41,17 +40,18 @@ void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, ModelInstance *actor) {
     func_00130D68(actor, 0x18, 0x17, D_0032FEB0, 0.0f);
     if (Vec_DistanceXZ(actor->bones[24].mat[3], ctrl->target_pos) <= D_0035BB80) {
         angle = entity_w31_a_calc_bone_aim_yaw_wrapped(actor, 0x17, ctrl->target_pos) + TWO_PI;
-        ctrl->idle_timer += 1;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer += 1;
         wrapped_yaw = (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI;
-        if ((ctrl->idle_timer >= 0xB5) || (fabs((f64)wrapped_yaw) <= (f64)DEG_TO_RAD(3.0f))) {
+        if ((ACTOR_WORK(ctrl, ActorWorkAim)->action_timer >= 0xB5) ||
+                (fabs((f64)wrapped_yaw) <= (f64)DEG_TO_RAD(3.0f))) {
             entity_w31_d_queue_step_handler(ctrl, collision_act_b_boss_attack);
         }
     } else {
-        ctrl->idle_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
     }
 }
 
-void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor) {
+void collision_act_b_boss_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 world_pos[4];
     f32 offset_vec[4];
     f32 aim_pos[4];
@@ -63,15 +63,15 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor) 
     update_target = 1;
     switch (ctrl->step_state) {
     case 0:
-        ctrl->aim_y_offset = 0.0f;
-        ctrl->aim_z_offset = -D_0035BB70;
+        ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] = 0.0f;
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_z_offset = -D_0035BB70;
         func_0012B540(actor, 1, 2, 0);
         ctrl->step_state += 1;
     /* fall through */
     case 1:
-        ctrl->aim_z_offset *= D_0035BB74;
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_z_offset *= D_0035BB74;
         if (Vec_DistanceXZ(ctrl->target_pos, actor->bones[17].mat[3]) < D_0035BB50) {
-            ctrl->aim_z_offset = -D_0035BB40;
+            ACTOR_WORK(ctrl, ActorWorkAim)->aim_z_offset = -D_0035BB40;
         }
 
         entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x14, 0.1f, 0);
@@ -82,12 +82,12 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor) 
         if (ctrl->step_timer >= 0x3D) {
             f32 aim_y;
 
-            aim_y = ctrl->aim_pos[1] + 50.0f;
-            ctrl->aim_z_offset = 0.0f;
-            ctrl->aim_y_offset = D_0035BB78;
-            src_pos[0] = ctrl->aim_pos[0];
+            aim_y = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1] + 50.0f;
+            ACTOR_WORK(ctrl, ActorWorkAim)->aim_z_offset = 0.0f;
+            ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] = D_0035BB78;
+            src_pos[0] = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0];
             src_pos[1] = aim_y;
-            src_pos[2] = ctrl->aim_pos[2];
+            src_pos[2] = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[2];
             src_pos[3] = 0.0f;
             entity_calc_pitch_yaw_angles(angles, actor->bones[24].mat[3], src_pos);
             angle = angles[1] + TWO_PI;
@@ -99,7 +99,7 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor) 
 
         break;
     case 2:
-        ctrl->aim_y_offset *= D_0035BB7C;
+        ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] *= D_0035BB7C;
         if (entity_act_c_blend_or_play(ctrl, 1, 8, ctrl->step_timer, 0xA, 0.4f, 0) != 0) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
@@ -109,7 +109,7 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor) 
 
         break;
     case 3:
-        ctrl->aim_y_offset *= D_0035BB7C;
+        ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] *= D_0035BB7C;
         ctrl->step_timer += 1;
         if (ctrl->step_timer >= 0x3D) {
             entity_w31_d_queue_step_handler(ctrl, collision_act_b_boss_idle);
@@ -119,19 +119,19 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor) 
     }
 
     if (update_target != 0) {
-        ctrl->aim_pos[0] = ctrl->target_pos[0];
-        ctrl->aim_pos[1] = ctrl->target_pos[1];
-        ctrl->aim_pos[2] = ctrl->target_pos[2];
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = ctrl->target_pos[0];
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1] = ctrl->target_pos[1];
+        ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[2] = ctrl->target_pos[2];
     }
 
-    aim_pos[0] = ctrl->aim_pos[0];
-    aim_pos[1] = ctrl->aim_pos[1];
-    aim_pos[2] = ctrl->aim_pos[2];
+    aim_pos[0] = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0];
+    aim_pos[1] = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1];
+    aim_pos[2] = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[2];
     aim_pos[3] = 0.0f;
     entity_aim_bone_euler(actor, 0x17, 0x16, aim_pos, D_0032FEA0);
     offset_vec[0] = 0.0f;
-    offset_vec[1] = ctrl->aim_z_offset;
-    offset_vec[2] = -ctrl->aim_y_offset;
+    offset_vec[1] = ACTOR_WORK(ctrl, ActorWorkAim)->aim_z_offset;
+    offset_vec[2] = -ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0];
     offset_vec[3] = 0.0f;
     Vector_ApplyMatrix(world_pos, actor->bones[23].mat, offset_vec);
     Vector_Add(world_pos, world_pos, actor->bones[23].mat[3]);
@@ -139,20 +139,20 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor) 
     entity_aim_bone_euler(actor, 0x18, 0x17, aim_pos, D_0032FEB0);
 }
 
-void collision_act_b_boss_release(CollisionActBCtrl *ctrl) {
+void collision_act_b_boss_release(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);
     func_001407F0(ctrl, ctrl->child);
 }
 
-void collision_act_b_boss_sync_parts(CollisionActBCtrl *ctrl, u16 flags) {
-    CollisionActBCtrl *other;
+void collision_act_b_boss_sync_parts(ActorCtrl *ctrl, u16 flags) {
+    ActorCtrl *other;
     s32 other_type;
 
-    if (ctrl->slot_type == 0x13) {
+    if (ctrl->entity_id == 0x13) {
         other = ctrl->child;
         other_type = 0x20;
-    } else if (ctrl->slot_type == 0x20) {
+    } else if (ctrl->entity_id == 0x20) {
         other = ctrl->parent;
         other_type = 0x13;
     } else {
@@ -175,7 +175,7 @@ void collision_act_b_boss_sync_parts(CollisionActBCtrl *ctrl, u16 flags) {
     func_001407F0(ctrl, other);
 }
 
-void collision_act_b_sync_part_hp(CollisionActBCtrl *dst, CollisionActBCtrl *src, s32 idx) {
+void collision_act_b_sync_part_hp(ActorCtrl *dst, ActorCtrl *src, s32 idx) {
     if (dst->part_vals[idx] < src->part_vals[idx]) {
         dst->part_vals[idx] = src->part_vals[idx];
     } else {
@@ -183,7 +183,7 @@ void collision_act_b_sync_part_hp(CollisionActBCtrl *dst, CollisionActBCtrl *src
     }
 }
 
-void collision_act_b_boss_on_die(CollisionActBCtrl *ctrl, ModelInstance *actor) {
+void collision_act_b_boss_on_die(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 bone_pos[4];
     f32 aim_pos[4];
 

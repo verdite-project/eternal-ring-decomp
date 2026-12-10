@@ -5,22 +5,8 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad00[0x08]; /* 0x000 */
-    s8 hit_flag; /* 0x008 */
-    u8 pad09[0x07]; /* 0x009 */
-    s32 turn_steps; /* 0x010 */
-    u8 pad14[0x58]; /* 0x014 */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad70[0x20]; /* 0x070 */
-    f32 push_vec[4]; /* 0x090 */
-    u8 padA0[0x90]; /* 0x0A0 */
-    f32 *target_pos; /* 0x130 */
-} ModelW48DCtrl;
-
-void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelInstance *target);
-s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelInstance *target, s32 should_turn);
+void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target);
+s32 model_w48_d_can_dodge_or_turn(ActorCtrl *ctrl, ModelInstance *target, s32 should_turn);
 
 extern f32 D_001FF46C[];
 extern f32 D_0035B9F4;

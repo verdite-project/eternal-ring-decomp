@@ -2,8 +2,9 @@
 #include "common.h"
 #include "enemy/enemy_w41_e.h"
 #include "game/entity.h"
+#include "actor.h"
 
-void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
+void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, EnemyW41EActor *actor) {
     // match: preserves retail 0x10-byte stack frame slot at 0x0($sp) and epilogue layout
     f32 unused_pos[4];
     s32 attack_count;
@@ -12,18 +13,19 @@ void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
     switch (ctrl->step_state) {
     case 0:
         attack_count = entity_rand_range(1, 2);
-        saved_turns = ctrl->turn_count;
-        ctrl->action_timer = attack_count;
+        saved_turns = ACTOR_WORK(ctrl, ActorWorkLinked)->turn_count;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = attack_count;
         if (saved_turns > 0) {
-            ctrl->turn_count = 0;
-            ctrl->action_timer = attack_count + saved_turns;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->turn_count = 0;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = attack_count + saved_turns;
         }
 
-        ctrl->hit_count = 0;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[1] = 0;
         ctrl->step_state = 1;
     /* fall through */
     case 1:
-        if (ctrl->action_timer <= 0 || entity_ctrl_dist_xz_to_target(ctrl) > D_0035C11C ||
+        if (ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] <= 0 ||
+                entity_ctrl_dist_xz_to_target(ctrl) > D_0035C11C ||
                 entity_ctrl_abs_yaw_diff_to_target(ctrl) > (D_0035C118 * PI) / 180.0f) {
             ctrl->step_state = 5;
         } else {
@@ -35,10 +37,10 @@ void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
     case 2:
         entity_w31_d_turn_toward_target(ctrl, D_0035C124);
         if (ctrl->step_timer > (s32)D_0035C120) {
-            ctrl->track_target = 1;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 1;
             func_0012B540(actor, 1, 0x10, 0);
             func_0012B540(actor, 0, 0x10, 0);
-            ctrl->hit_applied = 0;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub = 0;
             ctrl->step_timer = 0;
             ctrl->step_state = 3;
             func_0012F9C0(ctrl, 3);
@@ -46,18 +48,18 @@ void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
 
         break;
     case 3:
-        if (ctrl->hit_applied == 0) {
+        if (ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub == 0) {
             if (entity_try_apply(ctrl, 0) != 0) {
-                ctrl->hit_applied = 1;
-                ctrl->hit_count++;
+                ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub = 1;
+                ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[1]++;
             }
         }
 
         if (entity_act_c_is_anim_finished(actor, 0, 0x10) != 0) {
             enemy_wyvern_nop(actor);
-            ctrl->action_timer--;
-            if (ctrl->hit_applied == 0) {
-                ctrl->miss_count++;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0]--;
+            if (ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub == 0) {
+                ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[2]++;
             }
 
             ctrl->step_state = 1;

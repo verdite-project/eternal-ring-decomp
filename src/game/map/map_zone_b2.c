@@ -4,10 +4,10 @@
 #include "actor.h"
 
 extern void *entity_ctrl_spawn_local_effect(
-        MapZoneBCtrl *ctrl, u16 effect_id, s32 flag, f32 *local_pos, f32 *rot);
-extern s32 func_0012F9C0(MapZoneBCtrl *ctrl, s32 channel);
+        ActorCtrl *ctrl, u16 effect_id, s32 flag, f32 *local_pos, f32 *rot);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
 
-void map_zone_b_spawn_jump_fx_a(MapZoneBCtrl *ctrl, ModelInstance *actor, s32 bone_state) {
+void map_zone_b_spawn_jump_fx_a(ActorCtrl *ctrl, ModelInstance *actor, s32 bone_state) {
     if (bone_state == 1) {
         func_0012F9C0(ctrl, 5);
     }

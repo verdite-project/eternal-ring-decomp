@@ -6,70 +6,31 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct MapObjCtrl MapObjCtrl;
-typedef void (*MapObjActionFn)(MapObjCtrl *ctrl, ModelInstance *actor);
-typedef void (*MapObjUpdateFn)(MapObjCtrl *ctrl, ModelInstance *actor);
-typedef void (*MapObjHitFn)(MapObjCtrl *ctrl);
-typedef void (*MapObjDamageFn)(MapObjCtrl *ctrl, s32 hit_info);
+typedef void (*MapObjActionFn)(ActorCtrl *ctrl, ModelInstance *actor);
+typedef void (*MapObjUpdateFn)(ActorCtrl *ctrl, ModelInstance *actor);
+typedef void (*MapObjHitFn)(ActorCtrl *ctrl);
+typedef void (*MapObjDamageFn)(ActorCtrl *ctrl, s32 hit_info);
 
-struct MapObjCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad04[9]; /* 0x004 */
-    s8 move_step; /* 0x00D */
-    s8 aim_enabled; /* 0x00E */
-    s8 track_target; /* 0x00F */
-    s32 action_param; /* 0x010 */
-    u8 pad14[0x10]; /* 0x014 */
-    s32 action_timer; /* 0x024 */
-    s32 phase_timer; /* 0x028 */
-    MapObjActionFn action_fn; /* 0x02C */
-    u8 pad30[0x10]; /* 0x030 */
-    s32 sub_mode; /* 0x040 */
-    MapObjActionFn wing_action_fn; /* 0x044 */
-    f32 aim_yaw; /* 0x048 */
-    f32 wing_tilt; /* 0x04C */
-    u8 pad50[0x0A]; /* 0x050 */
-    u8 flags; /* 0x05A */
-    u8 pad5B[0x11]; /* 0x05B */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad70[4]; /* 0x070 */
-    s16 wait_limit; /* 0x074 */
-    u8 pad76[0x0A]; /* 0x076 */
-    f32 hover_speed; /* 0x080 */
-    f32 move_speed; /* 0x084 */
-    f32 turn_speed; /* 0x088 */
-    u8 pad8C[4]; /* 0x08C */
-    f32 velocity[4]; /* 0x090 */
-    u8 padA0[0x20]; /* 0x0A0 */
-    MapObjUpdateFn on_update; /* 0x0C0 */
-    MapObjHitFn on_hit_a; /* 0x0C4 */
-    MapObjHitFn on_hit_b; /* 0x0C8 */
-    MapObjDamageFn on_damage; /* 0x0CC */
-    u8 padD0[0x60]; /* 0x0D0 */
-    f32 *target_pos; /* 0x130 */
-};
-
-void mapobj_step_idle_motion(MapObjCtrl *ctrl);
-void mapobj_step_chase_motion(MapObjCtrl *ctrl, ModelInstance *actor);
-void mapobj_update_primary(MapObjCtrl *ctrl, ModelInstance *actor);
-s32 mapobj_register_callbacks(MapObjCtrl *ctrl);
-void mapobj_trigger_death_fx(MapObjCtrl *ctrl);
-void mapobj_spawn_bone17_fx(MapObjCtrl *ctrl);
-s32 mapobj_blend_idle_anim(MapObjCtrl *ctrl, s32 timer);
-void mapobj_aim_upper_bones(MapObjCtrl *ctrl, ModelInstance *actor);
-void mapobj_set_action(MapObjCtrl *ctrl, MapObjActionFn action_fn);
-void mapobj_set_action_if_changed(MapObjCtrl *ctrl, MapObjActionFn action_fn);
-void mapobj_winged_hover_rise(MapObjCtrl *ctrl);
-void mapobj_winged_retreat(MapObjCtrl *ctrl);
-void mapobj_winged_finish_step(MapObjCtrl *ctrl);
-void mapobj_winged_turn_and_fly(MapObjCtrl *ctrl);
-void mapobj_winged_spawn_bone14_fx(MapObjCtrl *ctrl);
-s32 mapobj_winged_blend_idle(MapObjCtrl *ctrl, s32 timer);
-void mapobj_winged_update(MapObjCtrl *ctrl, ModelInstance *actor);
-void mapobj_winged_aim_bones(MapObjCtrl *ctrl, ModelInstance *actor);
-void mapobj_winged_on_hit(MapObjCtrl *ctrl);
-void mapobj_winged_on_damage(MapObjCtrl *ctrl, s32 hit_info);
+void mapobj_step_idle_motion(ActorCtrl *ctrl);
+void mapobj_step_chase_motion(ActorCtrl *ctrl, ModelInstance *actor);
+void mapobj_update_primary(ActorCtrl *ctrl, ModelInstance *actor);
+s32 mapobj_register_callbacks(ActorCtrl *ctrl);
+void mapobj_trigger_death_fx(ActorCtrl *ctrl);
+void mapobj_spawn_bone17_fx(ActorCtrl *ctrl);
+s32 mapobj_blend_idle_anim(ActorCtrl *ctrl, s32 timer);
+void mapobj_aim_upper_bones(ActorCtrl *ctrl, ModelInstance *actor);
+void mapobj_set_action(ActorCtrl *ctrl, MapObjActionFn action_fn);
+void mapobj_set_action_if_changed(ActorCtrl *ctrl, MapObjActionFn action_fn);
+void mapobj_winged_hover_rise(ActorCtrl *ctrl);
+void mapobj_winged_retreat(ActorCtrl *ctrl);
+void mapobj_winged_finish_step(ActorCtrl *ctrl);
+void mapobj_winged_turn_and_fly(ActorCtrl *ctrl);
+void mapobj_winged_spawn_bone14_fx(ActorCtrl *ctrl);
+s32 mapobj_winged_blend_idle(ActorCtrl *ctrl, s32 timer);
+void mapobj_winged_update(ActorCtrl *ctrl, ModelInstance *actor);
+void mapobj_winged_aim_bones(ActorCtrl *ctrl, ModelInstance *actor);
+void mapobj_winged_on_hit(ActorCtrl *ctrl);
+void mapobj_winged_on_damage(ActorCtrl *ctrl, s32 hit_info);
 
 extern f32 D_0035BE1C;
 extern f32 D_0035BE20;

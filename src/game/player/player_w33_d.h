@@ -13,13 +13,6 @@ typedef struct {
 } PlayerW33DCamera;
 
 typedef struct {
-    ModelInstance *actor; /* 0x00 */
-    u16 enemy_id; /* 0x04 */
-    u8 pad_06[0x5E]; /* 0x06 */
-    s16 cur_hp; /* 0x64 */
-} PlayerW33DTarget;
-
-typedef struct {
     u8 pad_00[0x1A2]; /* 0x000 */
     s16 max_hp; /* 0x1A2 */
     u8 pad_1A4[0x5C]; /* 0x1A4 */
@@ -29,7 +22,7 @@ typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u8 pad_04[0x1C]; /* 0x04 */
-    PlayerW33DTarget *target; /* 0x20 */
+    ActorCtrl *target; /* 0x20 */
     u8 pad_24[0x2C]; /* 0x24 */
     f32 pos[4]; /* 0x50 */
     f32 vel[4]; /* 0x60 */

@@ -8,16 +8,16 @@ extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00143480(ColossusCtrl *ctrl, ModelInstance *actor);
-extern void map_w37_d_colossus_hover_wait(ColossusCtrl *ctrl);
+extern void func_00143480(ActorCtrl *ctrl, ModelInstance *actor);
+extern void map_w37_d_colossus_hover_wait(ActorCtrl *ctrl);
 
-void colossus_idle_sleep(ColossusCtrl *ctrl) {
+void colossus_idle_sleep(ActorCtrl *ctrl) {
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 2, 1, 0.1f);
     entity_w41_b_set_band_step_handler(ctrl, colossus_select_attack, colossus_patrol_step,
             map_w37_d_colossus_hover_wait, colossus_hover_track, NULL);
 }
 
-void colossus_walk_alert(ColossusCtrl *ctrl) {
+void colossus_walk_alert(ActorCtrl *ctrl) {
     entity_motion_op_b6b0(ctrl, 0xC, 1, 0.06f);
     entity_w41_b_set_band_step_handler(ctrl, colossus_select_attack, colossus_patrol_step,
             map_w37_d_colossus_hover_wait, colossus_hover_track, func_00143480);

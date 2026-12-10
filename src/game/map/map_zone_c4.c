@@ -8,30 +8,30 @@
 #include "game/map.h"
 #include "game/math.h"
 
-extern s32 effect_sfx_and_step_motion(MapZoneCCtrl *ctrl, s32 anim_base, s32 part_mask);
+extern s32 effect_sfx_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 extern s32 entity_act_c_blend_or_play(
-        MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
-extern void entity_act_c_step_ctrl_masked(MapZoneCCtrl *ctrl, s32 channel_mask);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
+extern void entity_act_c_step_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask);
 // match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
-extern void entity_set_step_state(MapZoneCCtrl *ctrl, void *handler, s32 wait_limit);
+extern void entity_set_step_state(ActorCtrl *ctrl, void *handler, s32 wait_limit);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out_euler, sceVu0FMATRIX mat);
-extern s32 func_0012F9C0(MapZoneCCtrl *ctrl, s32 channel);
-extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
-extern s32 func_00151330(MapZoneCCtrl *ctrl, s32 flag);
-extern s32 map_w47_a_is_target_in_aim_cone(MapZoneCCtrl *ctrl);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern s32 func_00151330(ActorCtrl *ctrl, s32 flag);
+extern s32 map_w47_a_is_target_in_aim_cone(ActorCtrl *ctrl);
 // match: caller passes s32 param_b without u16 narrowing matching retail callsite
-extern void map_w35_i_fire_beam(MapZoneCCtrl *ctrl, s32 param_a, s32 param_b, s32 param_c);
+extern void map_w35_i_fire_beam(ActorCtrl *ctrl, s32 param_a, s32 param_b, s32 param_c);
 
-void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, ModelInstance *actor) {
+void map_zone_c_guardian_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 target_band;
     f32 blend_speed;
 
     target_band = func_00151330(ctrl, ctrl->step_state != 0);
     switch (ctrl->step_state) {
     case 0:
-        ctrl->active_flag = 1;
-        ctrl->action_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
     /* fallthrough */
     case 1:
         blend_speed = 0.1f;
@@ -48,13 +48,14 @@ void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (map_w47_a_is_target_in_aim_cone(ctrl) != 0) {
-            ctrl->action_timer++;
+            ACTOR_WORK(ctrl, ActorWorkAim)->action_timer++;
         } else {
-            ctrl->action_timer = 0;
+            ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
         }
 
         if (target_band < 3) {
-            if (((f32)ctrl->step_timer >= D_0035BF30) || (ctrl->action_timer >= (s32)D_0035BF2C)) {
+            if (((f32)ctrl->step_timer >= D_0035BF30) ||
+                    (ACTOR_WORK(ctrl, ActorWorkAim)->action_timer >= (s32)D_0035BF2C)) {
                 map_w35_i_fire_beam(ctrl, 0xB, 0x98, 1);
                 entity_set_step_state(
                         ctrl, map_zone_c_guardian_idle, entity_rand_range(0x28, 0x50));
@@ -65,24 +66,25 @@ void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, ModelInstance *actor) {
+void map_zone_c_guardian_update(ActorCtrl *ctrl, ModelInstance *actor) {
     ModelInstance *linked_actor;
     Bone *bones;
 
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);
     entity_act_c_step_ctrl_masked(ctrl, 4);
-    if (ctrl->active_flag != 0) {
+    if (ACTOR_WORK(ctrl, ActorWorkAim)->active_flag != 0) {
         Vec4 offset = D_00354A90;
 
         func_00130D68(actor, 5, 4, offset.vec, 0.0f);
     } else {
         entity_act_c_step_ctrl_masked(ctrl, 8);
-        ctrl->aim_pitch = 0.0f;
+        ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = 0.0f;
     }
 
-    entity_act_h_ease_angle_toward(actor->bones[3].rot, ctrl->aim_pitch, D_0035BF54);
-    map_zone_c_guardian_aim_head(actor, ctrl->move_speed);
+    entity_act_h_ease_angle_toward(
+            actor->bones[3].rot, ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2], D_0035BF54);
+    map_zone_c_guardian_aim_head(actor, ACTOR_WORK(ctrl, ActorWorkAim)->move_speed);
     if (actor->anim_flags & 4) {
         bones = actor->bones;
         if ((bones[8].anim_id == 0) && (bones[8].frame_timer == 0x15)) {
@@ -95,12 +97,12 @@ void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, ModelInstance *actor) {
         linked_actor->clip_dist = 500.0f;
     }
 
-    if (ctrl->attack_cooldown != 0) {
-        ctrl->attack_cooldown--;
+    if (ACTOR_WORK(ctrl, ActorWorkAim)->action_timer_24 != 0) {
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer_24--;
     }
 
-    ctrl->mode_timer++;
-    ctrl->mode++;
+    ACTOR_WORK(ctrl, ActorWorkAim)->move_timer++;
+    ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
 }
 
 void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad) {
@@ -133,12 +135,12 @@ void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad) {
     }
 }
 
-void map_zone_c_guardian_on_hit(MapZoneCCtrl *ctrl) {
+void map_zone_c_guardian_on_hit(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
-        ctrl->active_flag = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
     }
 
-    ctrl->vel[1] += 0.1f;
+    ctrl->velocity[1] += 0.1f;
     if (effect_sfx_and_step_motion(ctrl, 3, 0xB) != 0) {
         entity_w31_d_queue_step_handler(ctrl, map_zone_c_guardian_idle);
     }

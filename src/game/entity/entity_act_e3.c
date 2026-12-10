@@ -5,26 +5,26 @@
 #include "game/entity.h"
 #include "game/sound.h"
 
-void entity_act_e_debug_motion_stub(EntityActECtrl *ctrl, ModelInstance *actor) {
+void entity_act_e_debug_motion_stub(ActorCtrl *ctrl, ModelInstance *actor) {
     func_00132A08(ctrl, actor);
 }
 
-void entity_act_e_debug_sound_test(EntityActECtrl *ctrl) {
+void entity_act_e_debug_sound_test(ActorCtrl *ctrl) {
     s32 sound_idx;
     EntityActESoundField *field;
     u32 i;
     s32 buttons;
 
     if (ctrl->step_state == 0) {
-        ctrl->play_flag = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
         ctrl->step_state++;
-        ctrl->sound_index = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
     }
 
-    sound_idx = ctrl->sound_index;
+    sound_idx = ACTOR_WORK(ctrl, ActorWorkAim)->action_timer;
     debug_adjust_s32(
             pad_debug_buttons_held & pad_debug_buttons_pressed, 0x40, 0x10, &sound_idx, 1, 0, 5, 1);
-    ctrl->sound_index = sound_idx;
+    ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = sound_idx;
     field = &D_0032FB98[sound_idx];
     debug_adjust_s32(pad_debug_buttons_held, 0x20, 0x80, field->target, field->step, field->min_val,
             field->max_val, 1);
@@ -47,7 +47,7 @@ void entity_act_e_debug_sound_test(EntityActECtrl *ctrl) {
     }
 }
 
-void entity_act_e_debug_transform_tuner(EntityActECtrl *ctrl, ModelInstance *actor) {
+void entity_act_e_debug_transform_tuner(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 rad_scale = PI;
 
     entity_tuner_fields[0].target = &actor->pos[0];

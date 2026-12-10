@@ -6,6 +6,7 @@
 #include "game/gfx.h"
 #include "game/ring.h"
 #include "game/sound.h"
+#include "actor.h"
 
 void ring_spell_snare_hide_target(RingSpell *spell) {
     tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);
@@ -26,7 +27,7 @@ void ring_spell_snare_init(RingSpell *spell) {
     Vec4 unused_color;
     f32 dist;
     s32 hit_flag;
-    ActiveActorSlot *target_actor;
+    ActorCtrl *target_actor;
 
     memset(pos, 0, sizeof(pos));
     pos[3] = 1.0f;

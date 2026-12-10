@@ -5,38 +5,14 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct EntityActDCtrl EntityActDCtrl;
-
 typedef struct {
     u8 pad_00[0x19E]; /* 0x000 */
     s16 max_frame; /* 0x19E */
 } EntityActDAnimData;
 
-struct EntityActDActor {
-    u8 pad_00[0x11C]; /* 0x000 */
-    EntityActDAnimData *anim_data; /* 0x11C */
-    u8 pad_120[0x60]; /* 0x120 */
-}; /* 0x180 */
-
-struct EntityActDCtrl {
-    ModelInstance *actor; /* 0x000 */
-    u16 entity_id; /* 0x004 */
-    u8 pad_06[0x55]; /* 0x006 */
-    u8 mode; /* 0x05B */
-    u8 pad_5C[0x10]; /* 0x05C */
-    u16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x78]; /* 0x070 */
-    EntityActDCtrl *parent; /* 0x0E8 */
-    EntityActDCtrl *child; /* 0x0EC */
-    EntityActDCtrl *sibling; /* 0x0F0 */
-    u8 pad_F4[0x8C]; /* 0x0F4 */
-}; /* 0x180 */
-
-u16 entity_act_d_get_parent_id(EntityActDCtrl *ctrl);
-s32 entity_act_d_has_parent_id(EntityActDCtrl *ctrl, s32 target_id);
-void entity_act_d_set_mode(EntityActDCtrl *ctrl, u8 mode);
-s32 entity_act_d_is_past_anim_end(EntityActDCtrl *ctrl, s16 frame);
-EntityActDCtrl *entity_act_d_find_first_child(
-        EntityActDCtrl *parent, EntityActDCtrl *ctrls, s32 count);
+u16 entity_act_d_get_parent_id(ActorCtrl *ctrl);
+s32 entity_act_d_has_parent_id(ActorCtrl *ctrl, s32 target_id);
+void entity_act_d_set_mode(ActorCtrl *ctrl, u8 mode);
+s32 entity_act_d_is_past_anim_end(ActorCtrl *ctrl, s16 frame);
+ActorCtrl *entity_act_d_find_first_child(ActorCtrl *parent, ActorCtrl *ctrls, s32 count);
 #endif

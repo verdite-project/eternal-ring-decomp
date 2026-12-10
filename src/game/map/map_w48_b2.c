@@ -14,7 +14,7 @@ extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void func_00142118(void *ctrl, void *target);
 
-void map_w48_b_stalker_leap_attack(MapW48BStalkerCtrl *ctrl, ModelInstance *actor) {
+void map_w48_b_stalker_leap_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s16 step_state;
 
     step_state = ctrl->step_state;
@@ -23,14 +23,15 @@ void map_w48_b_stalker_leap_attack(MapW48BStalkerCtrl *ctrl, ModelInstance *acto
         entity_w31_d_turn_toward_target(ctrl, 4.0f);
         player_stalker_calc_leap_vel(ctrl);
         func_0012F9C0(ctrl, 2);
-        ctrl->hit_flag = 0;
+        ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
         ctrl->step_timer = 0;
         ctrl->step_state += 1;
         break;
     case 1:
         if ((entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0xC, 0, 0.3f) != 0) &&
-                (ctrl->hit_flag == 0) && (func_0012FC38(ctrl, 0, 1, 0x3E7) != 0)) {
-            ctrl->hit_flag = step_state;
+                (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) &&
+                (func_0012FC38(ctrl, 0, 1, 0x3E7) != 0)) {
+            ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = step_state;
         }
 
         actor->pos[0] += ctrl->velocity[0];

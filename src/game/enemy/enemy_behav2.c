@@ -14,20 +14,20 @@ extern s32 effect_burst_run(void *ctrl, void *target);
 extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void entity_act_e_deactivate(void *ctrl);
-extern s32 map_w39_g_idle_step(EnemyBehavCtrl *ctrl, void *actor);
+extern s32 map_w39_g_idle_step(ActorCtrl *ctrl, void *actor);
 
-void enemy_behav_step_sub(EnemyBehavCtrl *ctrl, ModelInstance *target) {
+void enemy_behav_step_sub(ActorCtrl *ctrl, ModelInstance *target) {
     entity_act_c_step_ctrl(ctrl, target);
 }
 
-void enemy_behav_recover_push(EnemyBehavCtrl *ctrl) {
+void enemy_behav_recover_push(ActorCtrl *ctrl) {
     ctrl->flags &= ~8;
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w39_g_idle_step);
     }
 }
 
-void enemy_behav_hit_react(EnemyBehavCtrl *ctrl, ModelInstance *target) {
+void enemy_behav_hit_react(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         ctrl->flags &= ~8;
         entity_play_sfx(ctrl, 0xBD2, 0x7F, 0, 2500.0f);
@@ -43,11 +43,11 @@ void enemy_behav_hit_react(EnemyBehavCtrl *ctrl, ModelInstance *target) {
     }
 }
 
-void enemy_behav_burst_die(EnemyBehavCtrl *ctrl, ModelInstance *target) {
+void enemy_behav_burst_die(ActorCtrl *ctrl, ModelInstance *target) {
     effect_burst_run(ctrl, target);
 }
 
-s32 enemy_check_strafe_input(EnemyBehavCtrl *ctrl) {
+s32 enemy_check_strafe_input(ActorCtrl *ctrl) {
     f32 dir;
 
     if (!(pad_buttons_held.raw & 0x20)) {
@@ -56,21 +56,21 @@ s32 enemy_check_strafe_input(EnemyBehavCtrl *ctrl) {
         dir = 1.0f;
     }
 
-    return (ctrl->turn_dir * dir) > 0.0f;
+    return (ACTOR_WORK(ctrl, ActorWorkAim)->move_speed * dir) > 0.0f;
 }
 
-void enemy_set_orbit_dir(EnemyBehavCtrl *ctrl, f32 dir) {
-    ctrl->move_mode = 0;
-    ctrl->move_timer = 0;
-    ctrl->turn_dir = dir;
+void enemy_set_orbit_dir(ActorCtrl *ctrl, f32 dir) {
+    ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->move_speed = dir;
     if (dir == 1.0f) {
-        ctrl->phase_a = 0xC;
-        ctrl->phase_b = 0xD;
+        ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0xC;
+        ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0xD;
     } else if (dir == -1.0f) {
-        ctrl->phase_a = 0xE;
-        ctrl->phase_b = 0xF;
+        ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0xE;
+        ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0xF;
     } else {
-        ctrl->phase_a = 1;
-        ctrl->phase_b = 0xD;
+        ACTOR_WORK(ctrl, ActorWorkAim)->phase = 1;
+        ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0xD;
     }
 }

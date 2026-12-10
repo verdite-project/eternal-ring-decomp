@@ -9,12 +9,6 @@
 #include "actor.h"
 
 typedef struct {
-    ModelInstance *actor; /* 0x00 */
-    u8 pad_04[0x56]; /* 0x04 */
-    u8 flags; /* 0x5A */
-} RingCastEOwner;
-
-typedef struct {
     u8 pad_00[0x2D]; /* 0x00 */
     u8 mp_cost; /* 0x2D */
 } RingCastEMeta;
@@ -40,7 +34,7 @@ typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
-    RingCastEOwner *owner; /* 0x08 */
+    ActorCtrl *owner; /* 0x08 */
     u32 flags; /* 0x0C */
     u8 pad_10[0x10]; /* 0x10 */
     void *target; /* 0x20 */

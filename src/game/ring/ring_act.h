@@ -7,6 +7,7 @@
 #include "core/game.h"
 #include "math/vu0.h"
 #include "math/vec_math.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE8];
@@ -45,7 +46,7 @@ typedef struct {
     s32 sub_timer;
     s32 state;
     s32 phase_timer;
-    ActiveActorSlot *target_actor;
+    ActorCtrl *target_actor;
     RingActTargetSlot *active_slot;
     u8 pad_28[0x08];
     f32 vel[4];
@@ -71,9 +72,9 @@ extern s16 D_001FF8B8[];
 extern RingActStateFunc D_0034C2F0[];
 extern RingActStateFunc D_0034C300[];
 
-extern ActiveActorSlot *func_0017C500(f32 *out_dist);
+extern ActorCtrl *func_0017C500(f32 *out_dist);
 extern RingActSpell *menu_spell_find_matching_slot(RingActSpell *spell);
-extern void effect_w29_b_max_actor_mark(ActiveActorSlot *target, s32 sfx_id);
+extern void effect_w29_b_max_actor_mark(ActorCtrl *target, s32 sfx_id);
 void ring_act_aura_init(RingActSpell *spell);
 void ring_act_aura_hold(RingActSpell *spell);
 void ring_act_bind_update(RingActSpell *spell);

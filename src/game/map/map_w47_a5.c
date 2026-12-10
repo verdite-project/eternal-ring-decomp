@@ -4,7 +4,7 @@
 #include "actor.h"
 #include "game/enemy.h"
 
-void map_w47_a_spawn_splash_fx(MapW47ACtrl *ctrl, ModelInstance *actor) {
+void map_w47_a_spawn_splash_fx(ActorCtrl *ctrl, ModelInstance *actor) {
     // match: preserves retail 0x10-byte stack frame slot at 0x0($sp) and jal epilogue
     f32 unused_pos[4];
 

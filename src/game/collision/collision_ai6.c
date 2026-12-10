@@ -10,10 +10,10 @@ extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 void sentinel_beacon_idle(void) {}
 
-void sentinel_beacon_update(SentinelBeaconCtrl *ctrl, ModelInstance *actor) {
-    if ((ctrl->linked->active == 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_death)) {
-        if (Vec_DistanceXZ(ctrl->spawn_pos, ctrl->target_pos) <= actor->engage_range) {
-            ctrl->linked->active = 1;
+void sentinel_beacon_update(ActorCtrl *ctrl, ModelInstance *actor) {
+    if ((ctrl->child->active == 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_damage)) {
+        if (Vec_DistanceXZ(ctrl->anchor_pos, ctrl->target_pos) <= actor->engage_range) {
+            ctrl->child->active = 1;
         }
     }
 }

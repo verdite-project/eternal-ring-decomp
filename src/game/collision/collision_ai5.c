@@ -3,12 +3,12 @@
 #include "collision/collision_ai.h"
 #include "actor.h"
 
-void hover_entity_release_trail_fx(HoverEntityCtrl *ctrl) {
+void hover_entity_release_trail_fx(ActorCtrl *ctrl) {
     BoneFxHandle *trail;
 
-    trail = ctrl->trail_fx;
+    trail = ACTOR_WORK(ctrl, ActorWorkAnchor)->anchor_pos;
     if (trail != NULL) {
-        ctrl->trail_fx = NULL;
+        ACTOR_WORK(ctrl, ActorWorkAnchor)->anchor_pos = NULL;
         trail->remove_flag = 1;
     }
 }

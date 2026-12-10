@@ -5,6 +5,7 @@
 #include "common.h"
 #include "math/vu0.h"
 #include "game_work.h"
+#include "actor.h"
 
 typedef union {
     s32 as_s32;
@@ -52,19 +53,12 @@ typedef struct {
     u8 pad_25[0x1B]; /* 0x25 */
 } SaveMenuCameraAnchor;
 
-typedef struct {
-    u8 pad_00[0x79]; /* 0x000 */
-    u8 se_slot; /* 0x079 */
-    u8 pad_7A[0x106]; /* 0x07A */
-} SaveMenuActorSlot;
-
 extern f32 D_001FF310[];
 extern SaveMenuRenderWork player_render_work;
 extern u8 player_combat_flag[];
 extern GameWork game_work_state;
 extern SaveMenuCameraAnchor save_camera_anchor;
 extern SaveMenuCameraAnchor save_camera_anchor_backup;
-extern SaveMenuActorSlot active_actor_slots[0x40];
 extern SaveMenuDisplayEnv *stage_control;
 
 extern void *effect_w29_b_spawn_spell(s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);

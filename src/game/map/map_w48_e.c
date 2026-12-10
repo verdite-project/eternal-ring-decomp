@@ -12,12 +12,12 @@ extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern void *entity_w30_e_spawn_aimed_spell_at_offset(
         void *ctrl, u16 effect_id, s32 attack_idx, f32 *spawn_pos, f32 offset_y, f32 offset_xz);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void map_w49_e_winged_hover(MapW48EWingCtrl *ctrl, ModelInstance *actor);
+extern void map_w49_e_winged_hover(ActorCtrl *ctrl, ModelInstance *actor);
 extern void map_w31_b_set_action_if_changed(void *ctrl, void *action_fn);
 extern void map_w44_a_wing_strafe_step(void *ctrl, void *actor);
 extern s32 mapobj_winged_blend_idle(void *ctrl, s32 timer);
 
-void map_w48_e_wing_strafe_shoot(MapW48EWingCtrl *ctrl) {
+void map_w48_e_wing_strafe_shoot(ActorCtrl *ctrl) {
     s16 step_state;
     s16 step_timer;
     s32 finished;
@@ -28,29 +28,32 @@ void map_w48_e_wing_strafe_shoot(MapW48EWingCtrl *ctrl) {
     case 0: {
         s32 anim_id;
 
-        ctrl->sub_mode = 0;
+        ACTOR_WORK(ctrl, ActorWorkHover)->sub_mode = 0;
         map_w31_b_set_action_if_changed(ctrl, map_w44_a_wing_strafe_step);
         anim_id = (entity_act_d_rand_percent() >= 0x33) ? 9 : 8;
         ctrl->step_state = 1;
-        ctrl->action_param = anim_id;
+        ACTOR_WORK(ctrl, ActorWorkHover)->action_param = anim_id;
     }
     /* fallthrough */
     case 1:
-        if (map_w48_e_winged_fire_spell(ctrl, ctrl->action_param, ctrl->step_timer) != 0) {
+        if (map_w48_e_winged_fire_spell(
+                    ctrl, ACTOR_WORK(ctrl, ActorWorkHover)->action_param, ctrl->step_timer) != 0) {
             finished = 1;
-            ctrl->action_param = mapobj_winged_toggle_shot_anim(ctrl->action_param);
+            ACTOR_WORK(ctrl, ActorWorkHover)->action_param =
+                    mapobj_winged_toggle_shot_anim(ACTOR_WORK(ctrl, ActorWorkHover)->action_param);
             ctrl->step_timer = 0;
-            ctrl->wait_limit = entity_rand_range(1, 0x5A);
+            ctrl->wait_timer = entity_rand_range(1, 0x5A);
             ctrl->step_state = 2;
         }
 
         break;
     case 2:
         step_timer = ctrl->step_timer;
-        if (ctrl->wait_limit < step_timer) {
-            if (map_w48_e_winged_fire_spell(ctrl, ctrl->action_param, step_timer) != 0) {
+        if (ctrl->wait_timer < step_timer) {
+            if (map_w48_e_winged_fire_spell(
+                        ctrl, ACTOR_WORK(ctrl, ActorWorkHover)->action_param, step_timer) != 0) {
                 ctrl->step_timer = 0;
-                ctrl->wait_limit = entity_rand_range(0x3C, 0x78);
+                ctrl->wait_timer = entity_rand_range(0x3C, 0x78);
                 ctrl->step_state = 3;
             }
         } else {
@@ -76,7 +79,7 @@ void map_w48_e_wing_strafe_shoot(MapW48EWingCtrl *ctrl) {
         case 2:
         case 3:
         case 4:
-            if ((ctrl->step_state == 3) && (ctrl->step_timer > ctrl->wait_limit)) {
+            if ((ctrl->step_state == 3) && (ctrl->step_timer > ctrl->wait_timer)) {
                 entity_w31_d_queue_step_handler(ctrl, map_w48_e_wing_strafe_shoot);
             }
 
@@ -85,7 +88,7 @@ void map_w48_e_wing_strafe_shoot(MapW48EWingCtrl *ctrl) {
     }
 }
 
-s32 map_w48_e_winged_fire_spell(MapW48EWingCtrl *ctrl, s32 anim_id, s32 step_timer) {
+s32 map_w48_e_winged_fire_spell(ActorCtrl *ctrl, s32 anim_id, s32 step_timer) {
     // match: preserves retail 0x10-byte stack frame slot at 0x0($sp)
     f32 unused_pos[4];
 

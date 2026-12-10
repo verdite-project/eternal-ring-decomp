@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "core/game.h"
+#include "actor.h"
 
 typedef struct {
     u16 active; /* 0x00 */
@@ -16,7 +17,7 @@ typedef struct {
     s32 sub_timer; /* 0x14 */
     s32 state; /* 0x18 */
     s32 phase_timer; /* 0x1C */
-    ActiveActorSlot *target_actor; /* 0x20 */
+    ActorCtrl *target_actor; /* 0x20 */
     void *active_slot; /* 0x24 */
     u8 pad_28[0x14]; /* 0x28 */
     f32 radius; /* 0x3C */
@@ -33,7 +34,7 @@ typedef struct {
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 player_spell_scale_vec4;
 
-extern ActiveActorSlot *func_0017C500(f32 *out_dist);
+extern ActorCtrl *func_0017C500(f32 *out_dist);
 extern void effect_w45_a_offset_pos_by_rot(PlayerW49HSpell *spell, f32 radius);
 extern void effect_w46_e_bind_spell_target(PlayerW49HSpell *spell);
 extern PlayerW49HSpell *menu_spell_find_matching_slot(PlayerW49HSpell *spell);

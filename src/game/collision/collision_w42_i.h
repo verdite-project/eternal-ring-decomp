@@ -5,18 +5,5 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x08]; /* 0x00 */
-    s8 hit_flag; /* 0x08 */
-    u8 pad_09[0x07]; /* 0x09 */
-    s32 state_timer; /* 0x10 */
-    s32 patrol_timer; /* 0x14 */
-    u8 pad_18[0x54]; /* 0x18 */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-    u8 pad_70[0x04]; /* 0x70 */
-    s16 recover_timer; /* 0x74 */
-} CollisionW42ICtrl;
-
-void collision_w42_i_boss_strike(CollisionW42ICtrl *ctrl, ModelInstance *actor);
+void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

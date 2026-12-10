@@ -9,14 +9,14 @@
 #include "game/math.h"
 
 extern f64 fabs(f64 value);
-extern f32 entity_w31_a_calc_target_yaw_diff(EntityCtrl *ctrl, f32 *pos);
-extern s32 func_0012D138(EntityCtrl *ctrl, EntityCtrlTargetRange *range);
+extern f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *pos);
+extern s32 func_0012D138(ActorCtrl *ctrl, ActorTargetRange *range);
 
-f32 entity_ctrl_abs_target_angle(EntityCtrl *ctrl, f32 *pos) {
+f32 entity_ctrl_abs_target_angle(ActorCtrl *ctrl, f32 *pos) {
     return (f32)fabs((f64)entity_w31_a_calc_target_yaw_diff(ctrl, pos));
 }
 
-f32 entity_ctrl_yaw_diff_to_target(EntityCtrl *ctrl) {
+f32 entity_ctrl_yaw_diff_to_target(ActorCtrl *ctrl) {
     ModelInstance *actor;
     f32 yaw;
     f32 angle;
@@ -28,7 +28,7 @@ f32 entity_ctrl_yaw_diff_to_target(EntityCtrl *ctrl) {
     return entity_act_h_wrap_angle_diff(yaw, (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI);
 }
 
-f32 entity_ctrl_abs_yaw_diff_to_target(EntityCtrl *ctrl) {
+f32 entity_ctrl_abs_yaw_diff_to_target(ActorCtrl *ctrl) {
     ModelInstance *actor;
     f32 yaw;
     f32 angle;
@@ -119,7 +119,7 @@ void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos) {
     out_angles[3] = 0.0f;
 }
 
-void entity_ctrl_calc_aim_angles(EntityCtrl *ctrl, f32 *out_angles, f32 *from_pos) {
+void entity_ctrl_calc_aim_angles(ActorCtrl *ctrl, f32 *out_angles, f32 *from_pos) {
     f32 diff[4];
     f32 xz_dist;
     f32 *target_pos;
@@ -133,19 +133,19 @@ void entity_ctrl_calc_aim_angles(EntityCtrl *ctrl, f32 *out_angles, f32 *from_po
     out_angles[3] = 0.0f;
 }
 
-f32 entity_ctrl_dist_3d_to_target(EntityCtrl *ctrl) {
+f32 entity_ctrl_dist_3d_to_target(ActorCtrl *ctrl) {
     return Vec_Distance3D(ctrl->actor->pos, ctrl->target_pos);
 }
 
-f32 entity_ctrl_abs_height_diff_ref(EntityCtrl *ctrl) {
+f32 entity_ctrl_abs_height_diff_ref(ActorCtrl *ctrl) {
     return (f32)fabs((f64)(player_eye_height_offset[0] - ctrl->actor->pos[1]));
 }
 
-f32 entity_ctrl_dist_xz_to_target(EntityCtrl *ctrl) {
+f32 entity_ctrl_dist_xz_to_target(ActorCtrl *ctrl) {
     return Vec_DistanceXZ(ctrl->actor->pos, ctrl->target_pos);
 }
 
-s32 entity_ctrl_get_target_band(EntityCtrl *ctrl) {
+s32 entity_ctrl_get_target_band(ActorCtrl *ctrl) {
     return func_0012D138(ctrl, &ctrl->target_range);
 }
 

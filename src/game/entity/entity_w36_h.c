@@ -2,8 +2,9 @@
 #include "common.h"
 #include "entity/entity_w36_h.h"
 #include "game/math.h"
+#include "actor.h"
 
-s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *target_pos) {
+s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos) {
     f32 clamped_pos[4];
     EntityW36HActor *actor;
     f32 limit;
@@ -13,7 +14,7 @@ s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *targe
 
     clamped = 0;
     clamped_pos[1] = target_pos[1];
-    actor = ctrl->actor;
+    actor = ((EntityW36HActor *)ctrl->actor);
     for (i = 0; i < 3; i += 2) {
         limit = actor->roam_bounds[i];
         delta = target_pos[i] - ctrl->anchor_pos[i];
@@ -39,14 +40,14 @@ s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *targe
     return clamped;
 }
 
-s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *target_pos) {
+s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos) {
     f32 clamped_pos[4];
     EntityW36HActor *actor;
     s32 clamped;
     f32 clamped_y;
     f32 dist_xz;
 
-    actor = ctrl->actor;
+    actor = ((EntityW36HActor *)ctrl->actor);
     clamped = 0;
     Vector_Copy(clamped_pos, target_pos);
     clamped_y = entity_w36_h_clamp_y(ctrl, target_pos[1]);
@@ -73,7 +74,7 @@ s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *tar
     return clamped;
 }
 
-f32 entity_w36_h_clamp_y(EntityW36HCtrl *ctrl, f32 target_y) {
+f32 entity_w36_h_clamp_y(ActorCtrl *ctrl, f32 target_y) {
     f32 min_y;
     f32 max_y;
 
@@ -81,7 +82,7 @@ f32 entity_w36_h_clamp_y(EntityW36HCtrl *ctrl, f32 target_y) {
     if (target_y < min_y) {
         target_y = min_y;
     } else {
-        max_y = min_y + ctrl->actor->roam_bounds[1];
+        max_y = min_y + ((EntityW36HActor *)ctrl->actor)->roam_bounds[1];
         if (max_y < target_y) {
             target_y = max_y;
         }

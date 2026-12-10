@@ -4,14 +4,14 @@
 #include "actor.h"
 
 extern s32 entity_motion_op_b890(
-        CollisionW39HCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+        ActorCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern s32 entity_w31_d_queue_step_handler(CollisionW39HCtrl *ctrl, void *handler);
-extern f32 entity_w31_d_turn_toward_target(CollisionW39HCtrl *ctrl, f32 speed);
-extern void *func_0012C360(CollisionW39HCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern void collision_w41_f_flyer_hover_step(CollisionW39HCtrl *ctrl, void *actor);
+extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
+extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+extern void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, void *actor);
 
-void collision_w39_h_wing_attack(CollisionW39HCtrl *ctrl, ModelInstance *actor) {
+void collision_w39_h_wing_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     Bone *model;
     s32 wing_state;
 

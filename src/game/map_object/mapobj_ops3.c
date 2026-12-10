@@ -1,12 +1,13 @@
 /* Winged map object hover rise state (0x0014C968). */
 #include "map_object/mapobj_ops.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(
-        MapObjCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
-extern s32 entity_ctrl_apply_vertical_step(MapObjCtrl *ctrl, f32 height);
-extern f32 entity_w31_d_turn_toward_target(MapObjCtrl *ctrl, f32 speed);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 height);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 
-void mapobj_winged_hover_rise(MapObjCtrl *ctrl) {
+void mapobj_winged_hover_rise(ActorCtrl *ctrl) {
     switch (ctrl->step_state) {
     case 0:
         ctrl->step_state += 1;

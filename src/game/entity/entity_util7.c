@@ -5,10 +5,10 @@
 #include "sdk/stdlib.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "actor.h"
 
-EntityUtilCtrl *entity_find_nearest_peer_node(
-        EntityUtilCtrl *ctrl, EntityUtilCtrl *node, f32 *best_dist) {
-    EntityUtilCtrl *best_node;
+ActorCtrl *entity_find_nearest_peer_node(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist) {
+    ActorCtrl *best_node;
     f32 dist;
 
     if (node == NULL) {

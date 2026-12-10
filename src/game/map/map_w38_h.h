@@ -5,24 +5,8 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x00 */
-    u8 pad_04[0x0C]; /* 0x04 */
-    s32 action_timer; /* 0x10 */
-    s32 sub_timer; /* 0x14 */
-    u8 pad_18[0x14]; /* 0x18 */
-    s32 move_timer; /* 0x2C */
-    u8 pad_30[0x3C]; /* 0x30 */
-    s16 step_timer; /* 0x6C */
-    s16 step_state; /* 0x6E */
-    u8 pad_70[0x20]; /* 0x70 */
-    f32 velocity[4]; /* 0x90 */
-    u8 pad_A0[0x10]; /* 0xA0 */
-    f32 gravity; /* 0xB0 */
-} MapW38HFlyerCtrl;
-
-void map_w38_h_flyer_takeoff(MapW38HFlyerCtrl *ctrl, ModelInstance *target);
-void map_w38_h_flyer_spit_attack(MapW38HFlyerCtrl *ctrl, ModelInstance *target);
+void map_w38_h_flyer_takeoff(ActorCtrl *ctrl, ModelInstance *target);
+void map_w38_h_flyer_spit_attack(ActorCtrl *ctrl, ModelInstance *target);
 
 extern f32 D_0035BD7C;
 extern f32 D_0035BD80;

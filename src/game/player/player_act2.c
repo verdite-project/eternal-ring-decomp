@@ -2,6 +2,7 @@
 #include "common.h"
 #include "player/player_act.h"
 #include "game/sound.h"
+#include "actor.h"
 
 extern SpellProjectile *menu_spell_find_matching_slot(SpellProjectile *spell);
 extern void effect_w45_a_offset_pos_by_rot(SpellProjectile *spell, f32 speed);
@@ -39,7 +40,7 @@ void player_spell_orb_update(SpellProjectile *spell) {
     u32 team;
     s32 step_result;
     s32 next_team;
-    SpellOwnerCtrl *owner;
+    ActorCtrl *owner;
 
     team = (spell->flags & 0x300) >> 8;
     step_result = player_w40_c_check_target_hit();

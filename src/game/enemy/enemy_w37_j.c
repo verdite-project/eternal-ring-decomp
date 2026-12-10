@@ -4,7 +4,7 @@
 #include "actor.h"
 #include "game/entity.h"
 
-void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, ModelInstance *actor) {
+void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 i;
     s32 dir;
     s32 blend_frames;
@@ -12,36 +12,36 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, ModelInstance *actor) {
 
     switch (ctrl->step_state) {
     case 0:
-        ctrl->track_target = 1;
-        ctrl->sweep_dir = 0x3E7;
-        ctrl->action_timer = entity_rand_range(3, 4);
+        ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 1;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[2] = 0x3E7;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = entity_rand_range(3, 4);
         blend_frames = entity_rand_range(0xE, 0x12);
-        saved_turns = ctrl->turn_count;
-        ctrl->blend_frames = blend_frames;
+        saved_turns = ACTOR_WORK(ctrl, ActorWorkLinked)->turn_count;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[1] = blend_frames;
         if (saved_turns > 0) {
-            ctrl->action_timer = saved_turns;
-            ctrl->blend_frames = blend_frames - 3;
-            ctrl->turn_count = 0;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = saved_turns;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[1] = blend_frames - 3;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->turn_count = 0;
         }
 
         ctrl->step_state = 1;
     /* fall through */
     case 1:
-        ctrl->action_timer--;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0]--;
         for (i = 0; i < 5; i++) {
             dir = entity_rand_range(0, 2) - 1;
-            if (dir != ctrl->sweep_dir) {
+            if (dir != ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[2]) {
                 break;
             }
         }
 
         ctrl->step_state = 2;
-        ctrl->sweep_dir = dir;
-        ctrl->turn_angle = ((D_0035C0FC * PI) / 180.0f) * (f32)dir;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[2] = dir;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->offset_y = ((D_0035C0FC * PI) / 180.0f) * (f32)dir;
     /* fall through */
     case 2:
-        if (entity_act_c_blend_channels(
-                    ctrl, 3, 0xA, ctrl->step_timer, (s16)ctrl->blend_frames, 0, 0.3f) != 0) {
+        if (entity_act_c_blend_channels(ctrl, 3, 0xA, ctrl->step_timer,
+                    (s16)ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[1], 0, 0.3f) != 0) {
             func_0012F9C0(ctrl, 4);
             ctrl->step_timer = 0;
             ctrl->step_state = 3;
@@ -54,17 +54,18 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (entity_act_c_is_anim_finished(actor, 1, 0xA) != 0) {
-            if (ctrl->action_timer > 0) {
+            if (ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] > 0) {
                 ctrl->step_state = 1;
                 ctrl->step_timer = 0;
             } else {
-                ctrl->turn_angle = 0.0f;
-                ctrl->wait_timer = entity_rand_range(0x1E, 0x3C);
+                ACTOR_WORK(ctrl, ActorWorkLinked)->offset_y = 0.0f;
+                ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[4] = entity_rand_range(0x1E, 0x3C);
                 entity_w31_d_queue_step_handler(ctrl, enemy_w30_a_wyvern_alert);
             }
         }
 
-        entity_act_h_ease_f32_clamped(&ctrl->ease_val, 1.0f, 0.4f, 1.0f);
+        entity_act_h_ease_f32_clamped(
+                &ACTOR_WORK(ctrl, ActorWorkLinked)->offset_x, 1.0f, 0.4f, 1.0f);
         break;
     }
 }

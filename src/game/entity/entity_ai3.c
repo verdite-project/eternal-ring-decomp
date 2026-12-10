@@ -7,17 +7,17 @@
 #include "game/math.h"
 
 extern s32 entity_act_c_blend_channels(
-        EntityAiCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern void entity_free_voice(EntityAiCtrl *ctrl, s32 stop_flag);
+        ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
+extern void entity_free_voice(ActorCtrl *ctrl, s32 stop_flag);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
-        EntityAiCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-extern s32 entity_w41_b_has_entity_id(EntityAiCtrl *ctrl, s32 entity_id);
-extern void entity_act_e_deactivate(EntityAiCtrl *ctrl);
-extern void enemy_w48_f_caster_decide(EntityAiCtrl *ctrl, ModelInstance *actor);
+        ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
+extern s32 entity_w41_b_has_entity_id(ActorCtrl *ctrl, s32 entity_id);
+extern void entity_act_e_deactivate(ActorCtrl *ctrl);
+extern void enemy_w48_f_caster_decide(ActorCtrl *ctrl, ModelInstance *actor);
 
-s32 entity_sentinel_check_owner_hit(EntityAiCtrl *ctrl, EntityAiHitInfo *hit) {
-    EntityAiCtrl *cur;
+s32 entity_sentinel_check_owner_hit(ActorCtrl *ctrl, EntityAiHitInfo *hit) {
+    ActorCtrl *cur;
 
     if (entity_w41_b_has_entity_id(ctrl->parent, 0x2E) == 0) {
         return 1;
@@ -39,19 +39,19 @@ s32 entity_sentinel_check_owner_hit(EntityAiCtrl *ctrl, EntityAiHitInfo *hit) {
     return 1;
 }
 
-void entity_sentinel_on_hit(EntityAiCtrl *ctrl) {
+void entity_sentinel_on_hit(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
-        ctrl->wait_limit = 0x1E;
+        ctrl->wait_timer = 0x1E;
         ctrl->step_state++;
     }
 
     ctrl->velocity[1] += 0.5f;
-    if (ctrl->step_timer > ctrl->wait_limit) {
+    if (ctrl->step_timer > ctrl->wait_timer) {
         entity_w31_d_queue_step_handler(ctrl, entity_sentinel_idle_or_attack);
     }
 }
 
-void entity_sentinel_on_die(EntityAiCtrl *ctrl, ModelInstance *actor) {
+void entity_sentinel_on_die(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 progress;
     f32 scale;
 
@@ -70,22 +70,22 @@ void entity_sentinel_on_die(EntityAiCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void entity_ai_set_sub_action(EntityAiCtrl *ctrl, EntityAiSubActionFn action_fn) {
-    ctrl->sub_action = action_fn;
-    ctrl->phase_timer = 0;
-    ctrl->action_timer = 0;
+void entity_ai_set_sub_action(ActorCtrl *ctrl, EntityAiSubActionFn action_fn) {
+    ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action = action_fn;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[6] = 0;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[5] = 0;
 }
 
-void entity_sentinel_advance_offset(EntityAiCtrl *ctrl) {
+void entity_sentinel_advance_offset(ActorCtrl *ctrl) {
     s32 idx;
 
-    idx = (ctrl->track_target + 1) & 3;
-    ctrl->track_target = idx;
-    ctrl->offset_x = D_003302F0[idx].x;
-    ctrl->offset_y = D_003302F0[idx].y;
+    idx = (ACTOR_WORK(ctrl, ActorWorkLinked)->track_target + 1) & 3;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = idx;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->offset_x = D_003302F0[idx].x;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->offset_y = D_003302F0[idx].y;
 }
 
-void entity_ai_aim_at_target(EntityAiCtrl *ctrl, ModelInstance *actor, f32 turn_rate) {
+void entity_ai_aim_at_target(ActorCtrl *ctrl, ModelInstance *actor, f32 turn_rate) {
     f32 mat[4][4];
     f32 offset[4];
     f32 world_pos[4];
@@ -93,8 +93,8 @@ void entity_ai_aim_at_target(EntityAiCtrl *ctrl, ModelInstance *actor, f32 turn_
     f32 yaw;
 
     entity_build_xz_basis(mat, ctrl->target_pos, actor->pos);
-    offset[0] = ctrl->offset_x;
-    offset[1] = ctrl->offset_y;
+    offset[0] = ACTOR_WORK(ctrl, ActorWorkLinked)->offset_x;
+    offset[1] = ACTOR_WORK(ctrl, ActorWorkLinked)->offset_y;
     offset[2] = 0.0f;
     offset[3] = 0.0f;
     Vector_ApplyMatrix(world_pos, mat, offset);
@@ -106,24 +106,24 @@ void entity_ai_aim_at_target(EntityAiCtrl *ctrl, ModelInstance *actor, f32 turn_
     entity_act_h_ease_angle_toward(&actor->rot[1], yaw - PI, turn_rate);
 }
 
-void entity_caster_init(EntityAiCtrl *ctrl) {
-    ctrl->phase = 0;
-    ctrl->track_target = 0;
-    ctrl->linked_entity = NULL;
+void entity_caster_init(ActorCtrl *ctrl) {
+    ACTOR_WORK(ctrl, ActorWorkLinked)->phase = 0;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 0;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl = NULL;
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 2, 8, 2);
     ctrl->on_update = entity_caster_update;
     ctrl->on_hit_b = ctrl->on_hit_a = entity_caster_on_hit;
     ctrl->on_damage = (EntityAiDamageFn)entity_caster_on_die;
-    ctrl->ai_kind = 0x31;
+    ACTOR_AUX(ctrl, ActorAuxEvent)->ai_kind = 0x31;
     entity_w31_d_queue_step_handler(ctrl, entity_caster_idle);
 }
 
-void entity_caster_idle(EntityAiCtrl *ctrl) {
-    ctrl->track_target = 0;
+void entity_caster_idle(ActorCtrl *ctrl) {
+    ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 0;
     entity_act_c_blend_channels(ctrl, 3, 0, ctrl->step_timer, 0x14, 1, 0.2f);
     if (entity_w41_b_set_band_step_handler(ctrl, enemy_w48_f_caster_decide,
                 enemy_w48_f_caster_decide, enemy_w48_f_caster_decide, enemy_w48_f_caster_decide,
                 NULL) != 0) {
-        ctrl->track_target = 1;
+        ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 1;
     }
 }

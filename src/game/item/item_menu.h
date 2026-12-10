@@ -15,14 +15,6 @@ typedef union {
 } MenuSplitWord;
 
 typedef struct {
-    ModelInstance *actor;
-    u8 pad_04[0x62];
-    u16 hit_damage;
-    u16 player_damage;
-    u8 pad_6A[0x116];
-} MenuActorSlot;
-
-typedef struct {
     u8 pad_00[0x18];
     f32 speed;
     u8 pad_1C[0x06];
@@ -37,7 +29,7 @@ typedef struct {
     u32 max_timer;
     s32 sub_timer;
     u8 pad_18[0x08];
-    MenuActorSlot *target;
+    ActorCtrl *target;
     u8 pad_24[0x0C];
     f32 move_speed;
     f32 vel_y;
@@ -70,7 +62,7 @@ extern MenuSpellSlot menu_spell_slots[0x200];
 s32 menu_spell_move_3d(MenuSpellSlot *spell);
 s32 menu_spell_move_ground(MenuSpellSlot *spell);
 s32 menu_spell_move_gravity(MenuSpellSlot *spell);
-s32 menu_spell_apply_actor_damage(MenuSpellSlot *spell, MenuActorSlot *actor_slot, f32 power_scale);
+s32 menu_spell_apply_actor_damage(MenuSpellSlot *spell, ActorCtrl *actor_slot, f32 power_scale);
 s32 menu_spell_apply_player_damage(MenuSpellSlot *spell, s32 kind, f32 power_scale);
 void menu_spell_clear_extra(MenuSpellSlot *spell);
 MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell);
@@ -81,7 +73,6 @@ extern u8 spell_damage_attacker_buf[];
 extern u8 D_00202A50[];
 extern MenuDamageResult craft_preview_result;
 extern MenuColorEntry D_0034BFB0[];
-extern MenuActorSlot active_actor_slots[0x40];
 
 s32 func_0017C3D8(MenuSpellSlot *spell);
 #endif

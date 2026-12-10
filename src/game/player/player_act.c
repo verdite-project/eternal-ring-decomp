@@ -4,6 +4,7 @@
 #include "game/player.h"
 #include "game/ring.h"
 #include "game/math.h"
+#include "actor.h"
 
 extern void player_w48_g_reflect_target_spell(SpellProjectile *spell);
 extern SpellProjectile *func_00193020(SpellProjectile *self, s32 team);
@@ -13,7 +14,7 @@ void player_spell_track_update(SpellProjectile *spell) {
     u32 team;
     s32 step_result;
     s32 next_team;
-    SpellOwnerCtrl *owner;
+    ActorCtrl *owner;
 
     team = (spell->flags & 0x300) >> 8;
     step_result = func_0019F898();

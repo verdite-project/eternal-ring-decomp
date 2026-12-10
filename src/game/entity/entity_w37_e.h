@@ -5,19 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    ModelInstance *actor; /* 0x000 */
-    u8 pad_04[0x0A]; /* 0x004 */
-    s8 phase; /* 0x00E */
-    u8 pad_0F[0x5D]; /* 0x00F */
-    s16 step_timer; /* 0x06C */
-    s16 step_state; /* 0x06E */
-    u8 pad_70[0x20]; /* 0x070 */
-    f32 velocity[4]; /* 0x090 */
-    u8 pad_A0[0x90]; /* 0x0A0 */
-    f32 *target_pos; /* 0x130 */
-} EntityW37ECtrl;
-
-void entity_w37_e_combat_advance(EntityW37ECtrl *ctrl, ModelInstance *actor);
-void entity_w37_e_recover_push(EntityW37ECtrl *ctrl, ModelInstance *actor);
+void entity_w37_e_combat_advance(ActorCtrl *ctrl, ModelInstance *actor);
+void entity_w37_e_recover_push(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

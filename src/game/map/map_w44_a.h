@@ -5,50 +5,15 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x0F]; /* 0x000 */
-    s8 track_target; /* 0x00F */
-    u8 pad_10[0x014]; /* 0x010 */
-    s32 work_timer; /* 0x024 */
-    s32 fx_timer_b; /* 0x028 */
-    void *action_fn; /* 0x02C */
-    u8 pad_30[0x060]; /* 0x030 */
-    f32 velocity[4]; /* 0x090 */
-    u8 pad_A0[0x090]; /* 0x0A0 */
-    f32 *target_pos; /* 0x130 */
-} MapW44AGuardianCtrl;
-
-typedef struct {
-    u8 pad_00[0x28]; /* 0x000 */
-    s32 phase_timer; /* 0x028 */
-    u8 pad_2C[0x14]; /* 0x02C */
-    f32 hover_dist; /* 0x040 */
-    u8 pad_44[0x08]; /* 0x044 */
-    f32 wing_pitch; /* 0x04C */
-    u8 pad_50[0x30]; /* 0x050 */
-    f32 origin_pos[4]; /* 0x080 */
-    u8 pad_90[0xA0]; /* 0x090 */
-    f32 *target_pos; /* 0x130 */
-} MapW44AWingCtrl;
-
-typedef struct {
-    u8 pad_00[0x09]; /* 0x00 */
-    s8 state_b; /* 0x09 */
-    u8 pad_0A[0x3A]; /* 0x0A */
-    f32 pitch_speed; /* 0x44 */
-    u8 pad_48[0x3C]; /* 0x48 */
-    f32 base_y; /* 0x84 */
-} MapW44AFlyerCtrl;
-
 typedef void (*MapW44AFlyerCb)(void *ctrl);
 
-void map_w44_a_reset_action(MapW44AGuardianCtrl *ctrl);
-void map_w44_a_reset_timers(MapW44AGuardianCtrl *ctrl);
-s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, ModelInstance *actor);
-void map_w44_a_wing_play_idle(MapW44AWingCtrl *ctrl);
-void map_w44_a_wing_strafe_step(MapW44AWingCtrl *ctrl, ModelInstance *actor);
-f32 map_w44_a_wing_calc_strafe_sign(MapW44AWingCtrl *ctrl, ModelInstance *actor);
-void map_w44_a_flyer_pitch_step(MapW44AFlyerCtrl *ctrl, ModelInstance *actor);
+void map_w44_a_reset_action(ActorCtrl *ctrl);
+void map_w44_a_reset_timers(ActorCtrl *ctrl);
+s32 map_w44_a_guardian_chase_step(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w44_a_wing_play_idle(ActorCtrl *ctrl);
+void map_w44_a_wing_strafe_step(ActorCtrl *ctrl, ModelInstance *actor);
+f32 map_w44_a_wing_calc_strafe_sign(ActorCtrl *ctrl, ModelInstance *actor);
+void map_w44_a_flyer_pitch_step(ActorCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BDF0;
 extern f32 D_0035BDF4;

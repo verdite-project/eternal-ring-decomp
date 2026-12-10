@@ -5,6 +5,7 @@
 #include "common.h"
 #include "math/vu0.h"
 #include "math/vec_math.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x50]; /* 0x000 */
@@ -14,14 +15,8 @@ typedef struct {
     f32 roam_bounds[4]; /* 0x120 */
 } EntityW36HActor;
 
-typedef struct {
-    EntityW36HActor *actor; /* 0x000 */
-    u8 pad_04[0x7C]; /* 0x004 */
-    f32 anchor_pos[4]; /* 0x080 */
-} EntityW36HCtrl;
-
-s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *target_pos);
-s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *target_pos);
-f32 entity_w36_h_clamp_y(EntityW36HCtrl *ctrl, f32 target_y);
-f32 entity_w36_h_anchor_side_sign(EntityW36HCtrl *ctrl);
+s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
+s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
+f32 entity_w36_h_clamp_y(ActorCtrl *ctrl, f32 target_y);
+f32 entity_w36_h_anchor_side_sign(ActorCtrl *ctrl);
 #endif

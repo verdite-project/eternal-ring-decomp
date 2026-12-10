@@ -7,18 +7,20 @@
 extern void entity_free_voice(void *slot, s32 stop_flag);
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 
-void collision_act_a_wing_flap_update(CollisionActACtrl *ctrl, ModelInstance *actor) {
+void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_a;
     s32 step_b;
     f32 angle_a;
     f32 angle_b;
     Bone *model;
 
-    if (ctrl->voice_active != 0) {
+    if (ACTOR_WORK(ctrl, ActorWorkAim)->active_flag != 0) {
         step_a = entity_rand_range(0x1E, 0x32);
         step_b = entity_rand_range(0x1E, 0x2D);
-        angle_a = entity_ping_pong_deg(&ctrl->wing_angle_a, &ctrl->wing_dir_a, step_a, -0xA, 0x3B);
-        angle_b = entity_ping_pong_deg(&ctrl->wing_angle_b, &ctrl->wing_dir_b, step_b, -0xA, 0x3B);
+        angle_a = entity_ping_pong_deg(&ACTOR_WORK(ctrl, ActorWorkAim)->wing_angle_a,
+                &ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer, step_a, -0xA, 0x3B);
+        angle_b = entity_ping_pong_deg(&ACTOR_WORK(ctrl, ActorWorkAim)->action_timer_24,
+                &ACTOR_WORK(ctrl, ActorWorkAim)->move_timer, step_b, -0xA, 0x3B);
         model = actor->bones;
         model[4].rot[1] = angle_b;
         model[14].rot[1] = -angle_a;
@@ -32,6 +34,6 @@ void collision_act_a_wing_flap_update(CollisionActACtrl *ctrl, ModelInstance *ac
     entity_act_c_step_ctrl_masked(ctrl, 1);
 }
 
-void collision_act_a_free_voice(CollisionActACtrl *ctrl) {
+void collision_act_a_free_voice(ActorCtrl *ctrl) {
     entity_free_voice(ctrl, 1);
 }

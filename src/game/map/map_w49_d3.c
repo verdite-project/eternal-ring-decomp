@@ -5,29 +5,29 @@
 #include "game/entity.h"
 
 extern s32 entity_act_c_blend_or_play(
-        MapW49DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_w30_e_is_target_visible(MapW49DCtrl *ctrl);
-extern f32 entity_w31_d_move_forward_xz_velocity(MapW49DCtrl *ctrl, f32 speed, f32 max_speed);
+extern s32 entity_w30_e_is_target_visible(ActorCtrl *ctrl);
+extern f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 speed, f32 max_speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern f32 entity_w31_d_turn_toward_target(MapW49DCtrl *ctrl, f32 speed);
-extern void entity_w44_e_set_forward_velocity(MapW49DCtrl *ctrl, f32 speed);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
+extern void entity_w44_e_set_forward_velocity(ActorCtrl *ctrl, f32 speed);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
-extern s32 func_0012F9C0(MapW49DCtrl *ctrl, s32 channel);
-extern void map_guardian_action_idle(MapW49DCtrl *ctrl);
-extern void map_guardian_cleanup(MapW49DCtrl *ctrl);
-extern void map_guardian_on_hit(MapW49DCtrl *ctrl);
+extern s32 func_0012F9C0(ActorCtrl *ctrl, s32 channel);
+extern void map_guardian_action_idle(ActorCtrl *ctrl);
+extern void map_guardian_cleanup(ActorCtrl *ctrl);
+extern void map_guardian_on_hit(ActorCtrl *ctrl);
 
-s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, ModelInstance *actor, s32 sync_sub) {
+s32 map_w49_d_stalker_swim_step(ActorCtrl *ctrl, ModelInstance *actor, s32 sync_sub) {
     s32 done;
     s32 anim_id;
     s32 step;
     s32 timer;
 
     done = 0;
-    step = ctrl->swim_step;
-    anim_id = (ctrl->alt_flag != 0) ? 0xA : 1;
-    timer = ctrl->swim_timer + 1;
+    step = ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer;
+    anim_id = (ACTOR_WORK(ctrl, ActorWorkAim)->track_target != 0) ? 0xA : 1;
+    timer = ACTOR_WORK(ctrl, ActorWorkAim)->move_timer + 1;
     switch (step) {
     case 0:
         if (entity_w30_e_is_target_visible(ctrl) == 0) {
@@ -61,24 +61,24 @@ s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, ModelInstance *actor, s32 syn
             step = 0;
             timer = 0;
             done = 1;
-            ctrl->alt_flag ^= 1;
+            ACTOR_WORK(ctrl, ActorWorkAim)->track_target ^= 1;
         }
 
         break;
     }
 
-    ctrl->swim_step = step;
-    ctrl->swim_timer = timer;
+    ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = step;
+    ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = timer;
 
     return done;
 }
 
-void map_w49_d_guardian_init(MapW49DCtrl *ctrl) {
-    ctrl->alt_flag = 0;
-    ctrl->swim_timer = 0;
+void map_w49_d_guardian_init(ActorCtrl *ctrl) {
+    ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
+    ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0xA, 0xE, 4);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 7, 0x19, 2);
     ctrl->on_hit_b = ctrl->on_hit_a = map_guardian_on_hit;
-    ctrl->on_cleanup = map_guardian_cleanup;
+    ctrl->on_update = map_guardian_cleanup;
     entity_w31_d_queue_step_handler(ctrl, map_guardian_action_idle);
 }

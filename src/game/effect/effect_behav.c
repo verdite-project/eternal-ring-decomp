@@ -6,19 +6,19 @@
 
 extern s32 func_0012B540(ModelInstance *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_act_c_blend_channels(
-        EffectBehavCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern s32 entity_act_c_blend_or_play(EffectBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
-        s16 blend, f32 speed, s32 unused);
+        ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
+extern s32 entity_act_c_blend_or_play(
+        ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
-extern f32 entity_w31_d_turn_toward_target(EffectBehavCtrl *ctrl, f32 speed);
+extern f32 entity_w31_d_turn_toward_target(ActorCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void map_w47_a_spawn_splash_fx(EffectBehavCtrl *ctrl, ModelInstance *actor);
+extern void map_w47_a_spawn_splash_fx(ActorCtrl *ctrl, ModelInstance *actor);
 
-void effect_behav_emerge_step(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_behav_emerge_step(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
-        ctrl->action_timer = entity_rand_range(3, 5);
+        ACTOR_WORK(ctrl, ActorWorkSpawn)->action_timer = entity_rand_range(3, 5);
         ctrl->step_state++;
     /* fallthrough */
     case 1:
@@ -38,7 +38,7 @@ void effect_behav_emerge_step(EffectBehavCtrl *ctrl, ModelInstance *actor) {
         break;
     case 3:
         if (entity_act_c_is_anim_finished(actor, 0, 9) != 0) {
-            if (--ctrl->action_timer > 0) {
+            if (--ACTOR_WORK(ctrl, ActorWorkSpawn)->action_timer > 0) {
                 ctrl->step_timer = 0;
                 ctrl->step_state = 1;
             } else {
@@ -60,12 +60,12 @@ void effect_behav_emerge_step(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, D_0035BFD4);
 }
 
-void effect_behav_raise_head(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor) {
     s16 state = ctrl->step_state;
 
     switch (state) {
     case 0:
-        ctrl->track_target = 0;
+        ACTOR_WORK(ctrl, ActorWorkSpawn)->track_target = 0;
         if (entity_act_c_blend_channels(ctrl, 5, 0xC, ctrl->step_timer, 0x1E, 0, 0.2f) != 0) {
             func_0012FA18(ctrl, 3, D_0035BF88);
             ctrl->step_timer = 0;
@@ -79,7 +79,7 @@ void effect_behav_raise_head(EffectBehavCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (entity_act_c_is_anim_finished(actor, 0, 0xC) != 0) {
-            ctrl->track_target = state;
+            ACTOR_WORK(ctrl, ActorWorkSpawn)->track_target = state;
             entity_w31_d_queue_step_handler(ctrl, effect_behav_hover_cycle);
         }
 
@@ -87,21 +87,21 @@ void effect_behav_raise_head(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void effect_behav_hover_cycle(EffectBehavCtrl *ctrl, ModelInstance *actor) {
+void effect_behav_hover_cycle(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 wave;
 
     switch (ctrl->step_state) {
     case 0:
         ctrl->velocity[1] = 0.0f;
         ctrl->step_state++;
-        ctrl->track_target = 0;
+        ACTOR_WORK(ctrl, ActorWorkSpawn)->track_target = 0;
     /* fallthrough */
     case 1:
         entity_act_c_blend_or_play(ctrl, 0, 0xA, ctrl->step_timer, 0xA, 0.2f, 0);
         if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0xA, 0.2f, 1) != 0) {
             ctrl->step_state++;
             ctrl->velocity[1] = D_0035BFA8;
-            ctrl->accel_y = D_0035BFB0;
+            ctrl->gravity = D_0035BFB0;
             ctrl->step_timer = 0;
         }
 

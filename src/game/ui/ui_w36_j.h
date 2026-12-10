@@ -6,16 +6,10 @@
 #include "actor.h"
 
 typedef struct {
-    ModelInstance *actor; /* 0x00 */
-    u8 pad_04[0x56]; /* 0x04 */
-    u8 flags; /* 0x5A */
-} UiW36JTargetSlot;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
-    UiW36JTargetSlot *target; /* 0x08 */
+    ActorCtrl *target; /* 0x08 */
     u32 flags; /* 0x0C */
     u8 pad_10[0x40]; /* 0x10 */
     f32 pos[4]; /* 0x50 */

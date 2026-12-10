@@ -3,7 +3,7 @@
 #include "entity/entity_act_e.h"
 #include "actor.h"
 
-void entity_act_e_sync_entity_id(EntityActECtrl *ctrl, ModelInstance *actor) {
+void entity_act_e_sync_entity_id(ActorCtrl *ctrl, ModelInstance *actor) {
     ctrl->entity_id = ((EntityActEActorData *)actor->data)->motion_id;
     entity_act_e_dispatch_actor_action(ctrl);
 }
