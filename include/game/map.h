@@ -4,6 +4,8 @@
 #include "common.h"
 #include "actor.h"
 
+extern const Vec4 D_003543B0;
+extern const Vec4 D_003543C0;
 extern f32 D_0035BC18;
 extern f32 guardian_leaper_spin_takeoff_blend;
 extern f32 guardian_leaper_spin_aim_offset_deg;
@@ -42,6 +44,9 @@ extern f32 D_0035BBFC;
 extern f32 D_0035BC00;
 extern f32 D_0035BC08;
 
+void Stage_SpinProps(void);
+void Stage_SpawnViewParticle(void);
+void func_001270E0(void);
 void map_w30_b_nop(void);
 void map_w30_c_nop_init(void);
 void map_w30_c_nop_hit(void);

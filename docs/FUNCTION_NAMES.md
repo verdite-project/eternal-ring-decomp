@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 139 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 361 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 140 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 362 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -660,6 +660,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00171AA8` | `func_00171AA8` - -> `RingMenu_UpdateEquipList` 2 | runs list menu 1 and leaves for the equipped-ring labels (RingMenu_FormatEquippedLabels) or the accessory name screen |
 | 2026-12-10 | `001741C8` | `func_001741C8` - -> `SoundMenu_Update` 3 | Draws the Sound Settings screen: stereo/mono output and the BGM and sound-effect volume bars. |
 | 2026-12-10 | `00173A20` | `func_00173A20` - -> `OptionsMenu_Update` 3 | Draws the Options screen: walk effect, vibration, analog buttons and sensitivity, ring display, gauge visibility. |
+| 2026-12-10 | `00126E40` | `func_00126E40` - -> `Stage_SpinProps` 3 | adds 0.005 to the yaw of stage props 0x35-0x44 each frame, wrapped to [-PI, PI]; a stage update table hook |
+| 2026-12-10 | `00126F00` | `func_00126F00` - -> `Stage_SpawnViewParticle` 2 | spawns particle 0x5D/0x3B at a random distance up to 800 along the camera view direction, jittered 1200 in x and z; a stage update table hook |
 
 ## Functions
 
@@ -834,7 +836,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00126968` | gfx_rotate_stage_gears | 0 | inherited from the handover, not reviewed |
 | `001269A0` | gfx_stage_nop_c | 0 | inherited from the handover, not reviewed |
 | `001269A8` | gfx_update_pendulum_stage | 0 | inherited from the handover, not reviewed |
+| `00126E40` | Stage_SpinProps | 3 | adds 0.005 to the yaw of stage props 0x35-0x44 each frame, wrapped to [-PI, PI]; a stage update table hook |
 | `00126EB0` | gfx_scroll_stage_slot_14700 | 0 | inherited from the handover, not reviewed |
+| `00126F00` | Stage_SpawnViewParticle | 2 | spawns particle 0x5D/0x3B at a random distance up to 800 along the camera view direction, jittered 1200 in x and z; a stage update table hook |
 | `00127180` | entity_act_a_set_boss_flag | 0 | inherited from the handover, not reviewed |
 | `00127658` | entity_act_a_scroll_tex_and_shift_vram | 0 | inherited from the handover, not reviewed |
 | `00128928` | entity_act_a_shift_vram_large | 0 | inherited from the handover, not reviewed |
