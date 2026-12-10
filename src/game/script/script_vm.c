@@ -173,7 +173,7 @@ s32 save_w41_a_step_vm(ScriptVm *script) {
             code += 1;
             break;
         case 0x192:
-            offset = func_001BD4C0(script, code);
+            offset = Script_EvalCondition(script, code);
             code = script->code;
             if (offset != 0) {
                 code += offset;
@@ -203,7 +203,93 @@ s32 save_w41_a_step_vm(ScriptVm *script) {
     return result;
 }
 
-INCLUDE_ASM(func_001BD4C0);
+s32 Script_EvalCondition(ScriptVm *script, u32 *code) {
+    s32 results[32];
+    ScriptArg lhs;
+    ScriptArg rhs;
+    s32 i;
+    u32 op;
+    s32 count;
+    s32 mode;
+    s32 offset;
+    s32 result;
+
+    i = 0;
+    count = SCRIPT_CODE_BYTE(code, 1);
+    mode = SCRIPT_CODE_BYTE(code, 0);
+    code++;
+    offset = *code;
+    code++;
+    for (; i < count; i++) {
+        Script_ReadOperand(script, code, &lhs);
+        code += 2;
+        op = *code;
+        code++;
+        Script_ReadOperand(script, code, &rhs);
+        code += 2;
+        if (lhs.type == 6 || rhs.type == 6) {
+            f32 a = lhs.value.as_f32;
+            f32 b = rhs.value.as_f32;
+
+            switch (op) {
+            case 0:
+                results[i] = a == b;
+                break;
+            case 1:
+                results[i] = a != b;
+                break;
+            case 2:
+                results[i] = a > b;
+                break;
+            case 3:
+                results[i] = a < b;
+                break;
+            case 4:
+                results[i] = a >= b;
+                break;
+            case 5:
+                results[i] = a <= b;
+                break;
+            }
+        } else {
+            switch (op) {
+            case 0:
+                results[i] = lhs.value.as_s32 == rhs.value.as_s32;
+                break;
+            case 1:
+                results[i] = lhs.value.as_s32 != rhs.value.as_s32;
+                break;
+            case 2:
+                results[i] = lhs.value.as_s32 > rhs.value.as_s32;
+                break;
+            case 3:
+                results[i] = lhs.value.as_s32 < rhs.value.as_s32;
+                break;
+            case 4:
+                results[i] = lhs.value.as_s32 >= rhs.value.as_s32;
+                break;
+            case 5:
+                results[i] = lhs.value.as_s32 <= rhs.value.as_s32;
+                break;
+            }
+        }
+    }
+    result = results[0];
+    if (count != 1) {
+        if (mode == 0) {
+            for (i = 1; i < count; i++) {
+                result = result || results[i];
+            }
+        } else {
+            for (i = 1; i < count; i++) {
+                result = result && results[i];
+            }
+        }
+    }
+    script->code = code;
+    return (result == 0) ? offset : 0;
+}
+
 INCLUDE_ASM(func_001BD790);
 
 void Script_ReadOperand(ScriptVm *vm, u32 *operand, ScriptArg *out) {

@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 122 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 123 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 332 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
@@ -613,6 +613,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BF038` | `func_001BF038` - -> `Script_SwingBone` 2 | holds bone args[2] of the target entity from animation (skip_anim), moves its rot[0] by 2*args[3]/args[4] down for half of args[4] frames and up for the rest, then restores the angle |
 | 2026-12-10 | `001BBD78` | `func_001BBD78` - -> `Stage_PushOverlayQueue` 2 | inserts kind + 1 at the front of GameWork.overlay_queue, moving it up if present, else shifting the others down; stage_shift_overlay_queue removes from the same queue |
 | 2026-12-10 | `001BBF40` | `func_001BBF40` - -> `Player_GainExp` 3 | adds exp (x1.2 with mode flag 0x400), levels up while the gain reaches next_exp (level_exp_table): max HP/MP and element levels grow, Level up! message once |
+| 2026-12-10 | `001BD4C0` | `func_001BD4C0` - -> `Script_EvalCondition` 3 | evaluates the count comparisons of a script condition (float when either operand has type 6), joins them with or (mode 0) or and, stores the code pointer and returns the jump offset when false |
 
 ## Functions
 
@@ -2659,6 +2660,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BCFB0` | script_vm_skip_op | 0 | inherited from the handover, not reviewed |
 | `001BD258` | save_w41_a_update_slots | 0 | inherited from the handover, not reviewed |
 | `001BD370` | save_w41_a_step_vm | 0 | inherited from the handover, not reviewed |
+| `001BD4C0` | Script_EvalCondition | 3 | evaluates the count comparisons of a script condition (float when either operand has type 6), joins them with or (mode 0) or and, stores the code pointer and returns the jump offset when false |
 | `001BDAC0` | Script_ReadOperand | 3 | decodes one operand word by its low byte: immediate, or a table/local/global variable read; sets the VM error flag otherwise |
 | `001BDB88` | save_w41_a_read_table_var | 0 | inherited from the handover, not reviewed |
 | `001BDC08` | save_w41_a_read_global_var | 0 | inherited from the handover, not reviewed |

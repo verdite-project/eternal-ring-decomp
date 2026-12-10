@@ -93,6 +93,7 @@ typedef struct ScriptWorkBoneSwing {
 typedef union ScriptCodeWord {
     u32 word;
     u16 half[2];
+    u8 byte[4];
 } ScriptCodeWord;
 
 /* The state of the camera aim commands (SCRIPT_CMD_WORK): the frame count, the pitch and yaw
@@ -159,6 +160,8 @@ typedef struct ScriptVm {
 #define SCRIPT_VAR(addr, type) (*(type *)(addr))
 /* One 16-bit half of a script code word: 0 the low half, 1 the high half. */
 #define SCRIPT_CODE_HALF(code, i) (((ScriptCodeWord *)(code))->half[i])
+/* One byte of a script code word: 0 the lowest. */
+#define SCRIPT_CODE_BYTE(code, i) (((ScriptCodeWord *)(code))->byte[i])
 
 extern s8 D_001FF990[];
 extern s8 D_001FF991[];
@@ -192,7 +195,7 @@ s32 func_001BD0C0(void);
 s32 func_001BD158(ScriptVm *vm);
 s32 save_w41_a_update_slots(ScriptVm *script);
 s32 save_w41_a_step_vm(ScriptVm *script);
-s32 func_001BD4C0(ScriptVm *script, u32 *code);
+s32 Script_EvalCondition(ScriptVm *script, u32 *code);
 u32 *func_001BD790(ScriptVm *script, u32 *code);
 void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset);
 void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset);
