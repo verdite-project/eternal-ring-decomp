@@ -226,7 +226,7 @@ void MovieStream_BeginPut(
 void MovieStream_EndPut(MovieStreamBuffer *stream, int size);
 s32 MovieStream_AddDma(MovieStreamBuffer *stream);
 int MovieStream_StopDma(MovieStreamBuffer *stream);
-int MovieStream_RestartDma(MovieStreamBuffer *stream);
+s32 MovieStream_RestartDma(MovieStreamBuffer *stream);
 int MovieStream_Delete(MovieStreamBuffer *stream);
 int MovieStream_IsActive(MovieStreamBuffer *stream);
 int MovieStream_GetCount(MovieStreamBuffer *stream);
