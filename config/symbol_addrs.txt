@@ -1380,6 +1380,7 @@ map_zone_b_init_b = 0x001464A8; // type:func
 map_zone_b_action_idle_b = 0x001464E0; // type:func
 map_w46_f_patrol_swoop = 0x00146598; // type:func
 map_zone_b_action_attack_b = 0x00146888; // type:func
+Swooper_Lunge = 0x001469B8; // type:func
 map_zone_b_action_swoop_b = 0x00146C20; // type:func
 map_w46_f_calc_swoop_arc = 0x00146DF8; // type:func
 Swooper_Update = 0x00146EF0; // type:func

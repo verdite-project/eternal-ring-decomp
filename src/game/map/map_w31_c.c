@@ -8,12 +8,11 @@
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void func_001469B8(void *ctrl, void *actor);
 
 void map_w31_c_recover_push(ActorCtrl *ctrl) {
     ctrl->flags &= ~8;
     if (effect_push_step_primary(ctrl, 3) != 0) {
-        entity_w31_d_queue_step_handler(ctrl, func_001469B8);
+        entity_w31_d_queue_step_handler(ctrl, Swooper_Lunge);
     }
 }
 
@@ -21,7 +20,7 @@ void map_w31_c_on_wake(ActorCtrl *ctrl) {
     void *state = entity_w31_d_get_step_handler(ctrl);
 
     if (state == map_zone_b_action_idle_b || state == map_w46_f_patrol_swoop) {
-        entity_w31_d_queue_step_handler(ctrl, func_001469B8);
+        entity_w31_d_queue_step_handler(ctrl, Swooper_Lunge);
     }
 }
 

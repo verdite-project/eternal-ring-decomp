@@ -2,11 +2,11 @@
 #include "common.h"
 #include "map/map_zone_b.h"
 #include "actor.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void func_001469B8(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_zone_b_action_swoop_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;
@@ -45,7 +45,7 @@ void map_zone_b_action_swoop_b(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_d_scale_velocity_and_move(ctrl, 0.97f);
         if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x3C, 0, 0.15f) != 0) {
             ctrl->flags &= ~8;
-            entity_w31_d_queue_step_handler(ctrl, func_001469B8);
+            entity_w31_d_queue_step_handler(ctrl, Swooper_Lunge);
         }
 
         break;

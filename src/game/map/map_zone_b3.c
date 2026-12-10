@@ -15,7 +15,6 @@ extern void *entity_w41_b_set_band_step_handler(
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(
         ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-extern void func_001469B8(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_zone_b_aim_head_bones(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
@@ -46,7 +45,7 @@ void map_zone_b_action_idle_b(ActorCtrl *ctrl) {
 
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x1E, 1, 0.08f);
     if (entity_w41_b_set_band_step_handler(ctrl, map_zone_b_action_swoop_b,
-                map_zone_b_action_swoop_b, func_001469B8, map_zone_b_action_attack_b, NULL) != 0) {
+                map_zone_b_action_swoop_b, Swooper_Lunge, map_zone_b_action_attack_b, NULL) != 0) {
         return;
     }
 

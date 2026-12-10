@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 83 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 84 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -199,6 +199,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0014A500` | `func_0014A500` - -> `Lurker_AimSpit` 2 | third band handler of map_lurker_action_step (also the strafe band of Lurker_TurnToTarget); faces the target (50 degrees a frame within 5 degrees, else turn anim 0xE and a 20-frame yaw lerp) and queues map_w49_d_lurker_spit after 120 frames |
 | 2026-12-10 | `00142A68` | `func_00142A68` - -> `SentryScout_StrafeFire` 2 | first two band handlers of the sentry scout (map_w31_j_sentry_action, sentry_scout_*); drifts sideways against the target's facing (vel_x, clamped) and backward, fires shot 0x8B, after a burst of 3-4 shots sets sentry_scout_set_cooldown, and after 60 frames re-picks the band |
 | 2026-12-10 | `0014F7F8` | `func_0014F7F8` - -> `Drake_BreathAttack` 2 | queued by mapobj_drake_idle; plays anim 2, raises the aim, allocates voice 4 at bone 8, emits breath through mapobj_drake_emit_breath until step_timer reaches 128, then returns to mapobj_drake_idle |
+| 2026-12-10 | `001469B8` | `func_001469B8` - -> `Swooper_Lunge` 2 | queued by map_zone_b_action_swoop_b and map_w31_c_recover_push and a band handler of map_zone_b_action_idle_b; adds forward xz velocity bursts on animation 8 and hands over to map_zone_b_action_attack_b once in place |
 
 ## Functions
 
@@ -907,6 +908,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001464E0` | map_zone_b_action_idle_b | 0 | inherited from the handover, not reviewed |
 | `00146598` | map_w46_f_patrol_swoop | 0 | inherited from the handover, not reviewed |
 | `00146888` | map_zone_b_action_attack_b | 0 | inherited from the handover, not reviewed |
+| `001469B8` | Swooper_Lunge | 2 | queued by map_zone_b_action_swoop_b and map_w31_c_recover_push and a band handler of map_zone_b_action_idle_b; adds forward xz velocity bursts on animation 8 and hands over to map_zone_b_action_attack_b once in place |
 | `00146C20` | map_zone_b_action_swoop_b | 0 | inherited from the handover, not reviewed |
 | `00146DF8` | map_w46_f_calc_swoop_arc | 0 | inherited from the handover, not reviewed |
 | `00146EF0` | Swooper_Update | 2 | Installed as on_update by map_zone_b_init_b; keeps the actor at or above ground height, clears the swoop height and steps its animation. |

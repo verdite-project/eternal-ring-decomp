@@ -10,7 +10,7 @@ extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_001469B8(void *ctrl, void *actor);
+extern void Swooper_Lunge(void *ctrl, void *actor);
 
 void map_w46_f_patrol_swoop(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 turn_rate;
@@ -20,9 +20,9 @@ void map_w46_f_patrol_swoop(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xF, 1, 0.2f);
     if (ctrl->step_timer >= 0x1F) {
         if (entity_w41_b_set_band_step_handler(ctrl, map_zone_b_action_swoop_b,
-                    map_zone_b_action_swoop_b, func_001469B8, map_zone_b_action_attack_b,
+                    map_zone_b_action_swoop_b, Swooper_Lunge, map_zone_b_action_attack_b,
                     NULL) != NULL) {
-            if (entity_w31_d_get_step_handler(ctrl) == func_001469B8) {
+            if (entity_w31_d_get_step_handler(ctrl) == Swooper_Lunge) {
                 func_0012F9C0(ctrl, 3);
             }
 
