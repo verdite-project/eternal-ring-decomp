@@ -52,7 +52,7 @@ typedef struct {
    leading bytes (unk_00 is also the spell's palette index), its name and description. */
 typedef struct {
     u8 unk_00;
-    u8 unk_01;
+    s8 unk_01;
     u8 pad_02[2];
     char name[0x18];
     char desc[0x64];

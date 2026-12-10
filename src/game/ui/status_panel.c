@@ -583,7 +583,8 @@ void func_0016C9A0(void) {
 
     D_0035C4D8 = 0;
     for (i = 0; i < ring_menu_buffer->name_list.item_count; i++) {
-        D_0035C4D8 += ring_menu_buffer->item_kinds[i] * ring_menu_buffer->flags[i];
+        D_0035C4D8 += ring_menu_buffer->name_list.item_kinds[i] *
+                      ring_menu_buffer->name_list.chosen_counts[i];
     }
 }
 
@@ -592,7 +593,7 @@ void func_0016C9F0(void) {
 
     D_0035C4DC = 0;
     for (i = 0; i < ring_menu_buffer->name_list.item_count; i++) {
-        D_0035C4DC += ring_menu_buffer->flags[i];
+        D_0035C4DC += ring_menu_buffer->name_list.chosen_counts[i];
     }
 }
 
@@ -1264,16 +1265,16 @@ void ItemsMenu_Update(void) {
         ring_menu_buffer->name_list.selected = 0;
         ring_menu_buffer->name_list.icon_id = 0;
         for (i = 0; i < ring_menu_entry_count; i++) {
-            strcpy(ring_menu_buffer->names[i],
+            strcpy(ring_menu_buffer->name_list.names[i],
                     item_info_table[(s8)ring_menu_list_entries[i].slot_id].name);
         }
 
         for (i = 0; i < ring_menu_entry_count; i++) {
-            ring_menu_buffer->icon_ids[i] = ring_menu_list_entries[i].quantity;
+            ring_menu_buffer->name_list.icon_ids[i] = ring_menu_list_entries[i].quantity;
         }
 
         for (i = 0; i < ring_menu_entry_count; i++) {
-            ring_menu_buffer->magic_ids[i] = ring_menu_list_entries[i].category;
+            ring_menu_buffer->name_list.magic_ids[i] = ring_menu_list_entries[i].category;
         }
 
         item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
@@ -1372,16 +1373,16 @@ void RingsMenu_Update(void) {
         ring_menu_buffer->name_list.selected = 0;
         ring_menu_buffer->name_list.icon_id = 1;
         for (i = 0; i < ring_menu_entry_count; i++) {
-            strcpy(ring_menu_buffer->names[i],
+            strcpy(ring_menu_buffer->name_list.names[i],
                     spell_entry_table[(s8)ring_menu_list_entries[i].slot_id].name);
         }
 
         for (i = 0; i < ring_menu_entry_count; i++) {
-            ring_menu_buffer->icon_ids[i] = ring_menu_list_entries[i].quantity;
+            ring_menu_buffer->name_list.icon_ids[i] = ring_menu_list_entries[i].quantity;
         }
 
         for (i = 0; i < ring_menu_entry_count; i++) {
-            ring_menu_buffer->magic_ids[i] = ring_menu_list_entries[i].category;
+            ring_menu_buffer->name_list.magic_ids[i] = ring_menu_list_entries[i].category;
         }
 
         item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
@@ -1443,16 +1444,16 @@ void MagGemMenu_Update(void) {
         ring_menu_buffer->name_list.selected = 0;
         ring_menu_buffer->name_list.icon_id = 2;
         for (i = 0; i < ring_menu_entry_count; i++) {
-            strcpy(ring_menu_buffer->names[i],
+            strcpy(ring_menu_buffer->name_list.names[i],
                     magic_info_table[(s8)ring_menu_list_entries[i].slot_id].name);
         }
 
         for (i = 0; i < ring_menu_entry_count; i++) {
-            ring_menu_buffer->icon_ids[i] = ring_menu_list_entries[i].quantity;
+            ring_menu_buffer->name_list.icon_ids[i] = ring_menu_list_entries[i].quantity;
         }
 
         for (i = 0; i < ring_menu_entry_count; i++) {
-            ring_menu_buffer->magic_ids[i] = ring_menu_list_entries[i].category;
+            ring_menu_buffer->name_list.magic_ids[i] = ring_menu_list_entries[i].category;
         }
 
         item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
@@ -1496,16 +1497,16 @@ void WeaponsMenu_Update(void) {
         ring_menu_buffer->name_list.selected = 0;
         ring_menu_buffer->name_list.icon_id = 3;
         for (i = 0; i < ring_menu_entry_count; i++) {
-            strcpy(ring_menu_buffer->names[i],
+            strcpy(ring_menu_buffer->name_list.names[i],
                     ring_info_table[(s8)ring_menu_list_entries[i].slot_id].name);
         }
 
         for (i = 0; i < ring_menu_entry_count; i++) {
-            ring_menu_buffer->icon_ids[i] = ring_menu_list_entries[i].quantity;
+            ring_menu_buffer->name_list.icon_ids[i] = ring_menu_list_entries[i].quantity;
         }
 
         for (i = 0; i < ring_menu_entry_count; i++) {
-            ring_menu_buffer->magic_ids[i] = ring_menu_list_entries[i].category;
+            ring_menu_buffer->name_list.magic_ids[i] = ring_menu_list_entries[i].category;
         }
 
         item_act_c_reset_list_menu(&ring_menu_buffer->name_list);

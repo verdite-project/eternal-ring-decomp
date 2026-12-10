@@ -153,7 +153,8 @@ typedef struct PlayerRenderWork {
     s32 aura_timer_b;
     s32 aura_timer_c;
     s32 aura_timer_d;
-    u8 pad_1A4[0xC];
+    s32 items_bought; /* the item and weapon quantities bought in the gem shop, summed */
+    u8 pad_1A8[8];
     u8 recoil_flag_a;
     u8 recoil_flag_b;
     s16 recoil_timer;

@@ -25,16 +25,7 @@ typedef struct {
     u8 pad_3A[70]; /* 0x3A */
 } RingPromptSlot;
 
-typedef struct {
-    s8 active; /* 0x00 */
-    s8 kind; /* 0x01 */
-    s16 item_id; /* 0x02 */
-    u8 count; /* 0x04 */
-    u8 pad_05[11]; /* 0x05 */
-} RingShopSlot;
-
 extern RingPromptSlot se_voice_slots[64];
-extern RingShopSlot shop_inventory_slots[][64];
 extern u8 D_00348140[];
 extern const s8 D_0035C1D8[];
 extern const s8 D_0035C1E0[];

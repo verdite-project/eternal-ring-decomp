@@ -12,8 +12,9 @@ typedef struct {
     u8 pad_03;
 } RingMenuListEntry;
 
-/* A scrolling list window of the ring/item menu (two of them in ring_menu_buffer): its step and
-   state, position and size, rows per page, entry count, selection and scroll. */
+/* A scrolling list window of the ring/item menu (ring_menu_buffer's name_list): its step and
+   state, position and size, rows per page, entry count, selection and scroll, then the per-row
+   names, counts, ids and prices the list functions read through it. */
 typedef struct {
     s32 flags;
     s16 step;
@@ -29,25 +30,27 @@ typedef struct {
     s16 scroll;
     s16 icon_id;
     s32 result;
+    char names[64][20];
+    u8 pad_520[0xF00];
+    s8 icon_ids[64];
+    u8 pad_1460[0xC0];
+    s8 magic_ids[64];
+    u8 pad_1560[0xC0];
+    s8 chosen_counts[64]; /* the quantity picked in each row (gem shop, gem craft) */
+    s8 slot_indices[64];
+    s8 item_kinds[64];
+    s8 entry_types[64];
+    s8 categories[64];
 } RingMenuList;
 
-/* The ring/item menu work buffer (ring_menu_buffer): the list window, list entries, names,
-   per-entry ids and flags, then the description text. */
+/* The ring/item menu work buffer (ring_menu_buffer): the element values the equip screens
+   preview and the bonus scratch they are summed from, the list entries, the list window, then
+   the description text. */
 typedef struct {
-    RingMenuList list;
+    s16 elem_power[8];
+    s16 elem_bonus[8];
     RingMenuListEntry list_items[128];
     RingMenuList name_list;
-    char names[64][20];
-    u8 pad_0740[0xF00];
-    u8 icon_ids[64];
-    u8 pad_1680[0xC0];
-    u8 magic_ids[64];
-    u8 pad_1780[0xC0];
-    s8 flags[64];
-    u8 slot_indices[64];
-    s8 item_kinds[64];
-    u8 entry_types[64];
-    u8 categories[64];
     u8 pad_1980[0x880];
     u8 desc_buf[0x8000];
 } RingMenuBuffer;
@@ -106,6 +109,19 @@ typedef struct {
     char desc[0xB0];
 } RingInfo;
 
+/* One entry of a shop's inventory (shop_inventory_slots[shop][64]): whether the slot is used,
+   item (0) or weapon (1), its id and price in gems, and in the gem shop's working copy
+   (D_01ADE990) the quantity bought. */
+typedef struct {
+    s8 active;
+    s8 kind;
+    s16 item_id;
+    u8 price;
+    u8 pad_05;
+    s16 count;
+    u8 pad_08[8];
+} RingShopSlot;
+
 /* A ring menu step, called once a frame for the current ring_menu_work.state. */
 typedef void (*RingMenuStateFn)(void);
 
@@ -117,6 +133,9 @@ extern s32 ring_menu_entry_count;
 extern RingDef *spell_entry_table;
 extern s8 ring_owned_counts[128];
 extern RingInfo *ring_info_table;
+extern RingShopSlot shop_inventory_slots[][64];
+/* the gem shop's copy of the open shop's inventory, with the quantity bought per slot */
+extern RingShopSlot D_01ADE990[64];
 /* The colours a cycling spell blends through, red, green, blue and red again. */
 extern Vec4 spell_color_cycle[];
 /* the equipped accessory's name, formatted for the status screen */
