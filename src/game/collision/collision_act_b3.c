@@ -26,8 +26,8 @@ void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x3C, 0.05f, 1);
     collision_act_c_calc_head_target(target_pos, ctrl, actor);
     func_00140250(actor, target_pos);
-    func_00130D68(actor, 0x17, 0x16, D_0032FEA0, 0.0f);
-    func_00130D68(actor, 0x18, 0x17, D_0032FEB0, 0.0f);
+    Actor_AimBoneAtTarget(actor, 0x17, 0x16, 0.0f, D_0032FEA0);
+    Actor_AimBoneAtTarget(actor, 0x18, 0x17, 0.0f, D_0032FEB0);
     if (Vec_DistanceXZ(actor->bones[24].mat[3], ctrl->target_pos) <= D_0035BB80) {
         angle = entity_w31_a_calc_bone_aim_yaw_wrapped(actor, 0x17, ctrl->target_pos) + TWO_PI;
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer += 1;

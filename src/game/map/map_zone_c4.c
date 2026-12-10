@@ -65,7 +65,7 @@ void map_zone_c_guardian_update(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ACTOR_WORK(ctrl, ActorWorkAim)->active_flag != 0) {
         Vec4 offset = D_00354A90;
 
-        func_00130D68(actor, 5, 4, offset.vec, 0.0f);
+        Actor_AimBoneAtTarget(actor, 5, 4, 0.0f, offset.vec);
     } else {
         entity_act_c_step_ctrl_masked(ctrl, 8);
         ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = 0.0f;

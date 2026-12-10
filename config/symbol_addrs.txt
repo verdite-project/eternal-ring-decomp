@@ -995,6 +995,7 @@ entity_w31_d_scale_xz_velocity_and_move = 0x00130BF8; // type:func
 entity_w31_d_abs_turn_toward_pos = 0x00130C80; // type:func
 entity_w31_d_turn_toward_target = 0x00130CE0; // type:func
 entity_w31_d_abs_turn_toward_target = 0x00130D00; // type:func
+Actor_AimBoneAtTarget = 0x00130D68; // type:func
 entity_w31_d_build_aim_basis = 0x00130DF0; // type:func
 entity_w31_d_wrap_and_clamp_angle = 0x00130F50; // type:func
 entity_w31_d_call_step_handler = 0x00130FE0; // type:func

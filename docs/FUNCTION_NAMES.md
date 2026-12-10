@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 147 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 148 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -268,6 +268,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001325E8` | `func_001325E8` - -> `ActorDebug_PlaceAtCamera` 2 | keeps the actor at a debug-pad adjustable offset (default 500 ahead) from the camera, rotated by the camera yaw, at eye height; returns to ActorDebug_RunMenu on confirm |
 | 2026-12-10 | `00131D40` | `func_00131D40` - -> `Actor_Update` 2 | per-frame controller update: spell mark countdown, death (on_damage) and hit (on_hit_a/b) dispatch, step_timer++, runs actor_step_modes[step_mode], wraps the model rotation to -pi..pi and calls on_update |
 | 2026-12-10 | `00137428` | `func_00137428` - -> `Stalker_Idle` 2 | stops, loops anim 0, turns to the target and picks the next step by distance band (Stalker_MeleeAttack, approach, wait, retreat); the step Stalker_Init queues |
+| 2026-12-10 | `00130D68` | `func_00130D68` - -> `Actor_AimBoneAtTarget` 2 | copies the controller target position, raises it by height and turns bone_idx (relative to parent_idx) toward it with entity_aim_bone_euler at the given per-axis rates |
 
 ## Functions
 
@@ -591,6 +592,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00130C80` | entity_w31_d_abs_turn_toward_pos | 0 | inherited from the handover, not reviewed |
 | `00130CE0` | entity_w31_d_turn_toward_target | 0 | inherited from the handover, not reviewed |
 | `00130D00` | entity_w31_d_abs_turn_toward_target | 0 | inherited from the handover, not reviewed |
+| `00130D68` | Actor_AimBoneAtTarget | 2 | copies the controller target position, raises it by height and turns bone_idx (relative to parent_idx) toward it with entity_aim_bone_euler at the given per-axis rates |
 | `00130DF0` | entity_w31_d_build_aim_basis | 0 | inherited from the handover, not reviewed |
 | `00130F50` | entity_w31_d_wrap_and_clamp_angle | 0 | inherited from the handover, not reviewed |
 | `00130FE0` | entity_w31_d_call_step_handler | 0 | inherited from the handover, not reviewed |

@@ -117,9 +117,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   ends in retail with `jal entity_w31_d_pick_step_handler` and then the epilogue: written as
   `if (set_band(...) != NULL) { return; } pick(...);` it matches, as a nested
   `if (set_band(...) == NULL) { pick(...); }` the call becomes `j` (17 of 75 instructions
-  differ). `func_00137428` (same unit) keeps `jal` + epilogue only as
-  `return entity_w41_b_set_band_step_handler(...)` from a non-void function, so it stays asm
-  (a non-void step handler cannot be passed as an `ActorStepFn` without a cast).
+  differ). `Stalker_Idle` (same unit) keeps `jal` + epilogue only as
+  `return entity_w41_b_set_band_step_handler(...)` from a function returning `ActorStepFn`; it
+  is passed as a step through `ACTOR_VALUE_STEP` (see the step-handler fact below).
   `DebugMode_Update` (`debug_mode.c`) is the same case and matches as `ActorStepFn` returning
   `entity_w31_d_get_step_handler(ctrl)` (it is only stored in the `void *` field `on_update`);
   as `void` the frame disappears and the call becomes a jump (5 instructions shorter).
@@ -264,7 +264,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   The two callers of `ActorCtrl.step_fn` (`entity_set_step_handler`, passing the controller and
   its model instance, and `entity_w43_j_run_step_and_check_changed`, passing the controller)
   never read `$v0` after the `jalr`. A `void` function ends with a jump to its last callee;
-  `map_w39_g_idle_step` and `func_00137428` keep the `jal`, the move of `$v0` and the epilogue,
+  `map_w39_g_idle_step` and `Stalker_Idle` keep the `jal`, the move of `$v0` and the epilogue,
   so they are written returning that call's value (`s32` and `ActorStepFn`) and passed through
   `ACTOR_VALUE_STEP` (`actor.h`). Written `void`, `map_w39_g_idle_step` differs in 41 of 63.
 - **A prototype order every caller agrees with is the real one.** `entity_act_c_try_play_anim`
@@ -280,7 +280,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   so `debug_adjust_f32` compiles the same with the `s32 wrap` before or after the `f32 step`.
   `ActorDebug_PlaceAtCamera` (`actor_debug_place.c`) loads `$f12` before `$8` only with the
   step first (otherwise 4 of 169 differ, a swapped delay slot in two calls); the other caller
-  matches either way.
+  matches either way. The callee's own register allocation can show it too:
+  `Actor_AimBoneAtTarget` (`actor_aim_bone.c`) gives `bone_idx` and `rates` retail's saved
+  registers only with `f32 height` declared before `f32 *rates` (4 of 33 differ otherwise; the
+  parameter order decides the tie between two equally used pseudos).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
