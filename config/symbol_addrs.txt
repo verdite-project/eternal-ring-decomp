@@ -2338,6 +2338,7 @@ ring_cast_k_snare_flash = 0x0019A288; // type:func
 ring_cast_k_snare_fade = 0x0019A300; // type:func
 ring_cast_k_hide_target = 0x0019A3D0; // type:func
 ring_cast_k_release_target = 0x0019A3E0; // type:func
+WaveSpell_Init = 0x0019A408; // type:func
 ring_cast_k_update_wave = 0x0019A470; // type:func
 ring_cast_k_wave_start = 0x0019A4A8; // type:func
 ring_act_aura_init = 0x0019B610; // type:func
