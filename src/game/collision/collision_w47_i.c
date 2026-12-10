@@ -5,6 +5,7 @@
 #include "game/effect.h"
 #include "game/map_object.h"
 #include "game/collision.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/script.h"
 
@@ -17,7 +18,7 @@ void collision_w47_i_boss_init(ActorCtrl *ctrl) {
     ctrl->on_hit_b = ctrl->on_hit_a = collision_w29_d_on_hit;
     ctrl->unk_F8 = collision_w29_d_on_damage;
     ctrl->on_update = collision_w29_d_update;
-    ctrl->on_damage = func_0013CE28;
+    ctrl->on_damage = PatrolBoss_Die;
     if (entity_act_d_has_parent_id(ctrl, 0x16) != 0) {
         ctrl->actor->info->spawn_mode = ctrl->parent->actor->info->spawn_mode;
         ctrl->target_range.max_angle = PI;

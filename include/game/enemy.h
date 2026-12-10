@@ -119,6 +119,7 @@ void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, voi
 void func_00144520(ActorCtrl *ctrl, ModelInstance *actor);
 void func_00144718(ActorCtrl *ctrl, ModelInstance *actor);
 void Ambusher_OrbitTarget(ActorCtrl *ctrl, ModelInstance *actor);
+void PatrolBoss_Die(ActorCtrl *ctrl, ModelInstance *actor);
 void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0013D088(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0013AFC8(ActorCtrl *ctrl);

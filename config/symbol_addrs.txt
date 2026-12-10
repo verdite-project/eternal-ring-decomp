@@ -1233,6 +1233,7 @@ collision_w29_d_on_alert = 0x0013CC68; // type:func
 collision_w29_d_check_guard = 0x0013CCE8; // type:func
 collision_w29_d_on_hit = 0x0013CD68; // type:func
 collision_w29_d_on_damage = 0x0013CDD0; // type:func
+PatrolBoss_Die = 0x0013CE28; // type:func
 PatrolBoss_Advance = 0x0013CF78; // type:func
 collision_w29_d_sub_step_1 = 0x0013D068; // type:func
 collision_w41_g_ease_bone_aim = 0x0013D378; // type:func

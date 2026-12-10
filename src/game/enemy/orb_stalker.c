@@ -1,5 +1,6 @@
 #include "common.h"
 #include "actor.h"
+#include "include_asm.h"
 #include "game/enemy.h"
 #include "game/entity.h"
 #include "game/player.h"
@@ -21,3 +22,5 @@ void OrbStalker_Alert(ActorCtrl *ctrl) {
                 player_stalker_idle, player_stalker_idle);
     }
 }
+
+INCLUDE_ASM(func_001418B8);

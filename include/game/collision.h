@@ -112,7 +112,6 @@ void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_h_fall_and_deactivate(ActorCtrl *ctrl, ModelInstance *actor);
 s32 collision_w47_h_all_parts_clear(ActorCtrl *ctrl);
 void collision_w47_i_boss_init(ActorCtrl *ctrl);
-void func_0013CE28(ActorCtrl *ctrl, ModelInstance *actor);
 s32 func_0013D838(ActorCtrl *ctrl);
 void collision_w47_i_part_idle(ActorCtrl *ctrl);
 s32 func_00120DA0(ActorCtrl *slot, s32 mode);
