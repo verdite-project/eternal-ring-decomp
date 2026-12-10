@@ -11,7 +11,7 @@ extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void model_behav_stalk_approach(ActorCtrl *ctrl) {
-    func_001378D8(ctrl, ctrl->target_range.thresholds[3]);
+    Stalker_KeepDistance(ctrl, ctrl->target_range.thresholds[3]);
     entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x5A, 1, 0.08f);
     entity_w41_b_set_band_step_handler(ctrl, Stalker_MeleeAttack, NULL, model_behav_stalk_wait,
             model_behav_stalk_retreat, func_00137428);
@@ -29,7 +29,7 @@ void model_behav_stalk_wait(ActorCtrl *ctrl) {
     }
 
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x5A, 1, 0.08f);
-    func_001378D8(ctrl, ctrl->target_range.thresholds[3] - 1.0f);
+    Stalker_KeepDistance(ctrl, ctrl->target_range.thresholds[3] - 1.0f);
     if (entity_w41_b_set_band_step_handler(ctrl, Stalker_MeleeAttack, model_behav_stalk_approach,
                 NULL, model_behav_stalk_retreat, func_00137428) == 0) {
         if (ctrl->step_timer >= ctrl->wait_timer) {
@@ -39,14 +39,14 @@ void model_behav_stalk_wait(ActorCtrl *ctrl) {
 }
 
 void model_behav_stalk_retreat(ActorCtrl *ctrl) {
-    func_001378D8(ctrl, ctrl->target_range.thresholds[2] - 1.0f);
+    Stalker_KeepDistance(ctrl, ctrl->target_range.thresholds[2] - 1.0f);
     entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x5A, 1, 0.08f);
     entity_w41_b_set_band_step_handler(ctrl, model_behav_stalk_approach, model_behav_stalk_approach,
             model_behav_stalk_wait, NULL, func_00137428);
 }
 
 void model_behav_stalk_attack(ActorCtrl *ctrl, ModelInstance *target) {
-    func_001378D8(ctrl, ctrl->target_range.thresholds[2]);
+    Stalker_KeepDistance(ctrl, ctrl->target_range.thresholds[2]);
     if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x14, 0, 0.1f) != 0) {
         if (target->bones[0].frame_timer == 0x12C) {
             entity_w44_e_spawn_aimed_bone_spell(ctrl, 0x81, 1, 0x1E);

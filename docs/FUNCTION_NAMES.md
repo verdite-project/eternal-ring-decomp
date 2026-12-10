@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 92 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 93 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -209,6 +209,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019B9B0` | `func_0019B9B0` - -> `RingBind_Init` 2 | spell init table entry: on a free slot with a target within 2048 it snaps to the target centre, marks it (0x120) and starts state 0, else ends in state 3; ring_act_bind_update, the next function, runs its states, as ring_act_seal_init precedes ring_act_seal_update |
 | 2026-12-10 | `001665C0` | `func_001665C0` - -> `Texture_UploadStagePage` 2 | uploads 256x256 8-bit page number page of the stage asset buffer (0x10000 bytes each after 0x800) to VRAM 0x2640 and its 16x16 palette (0x400 bytes each at the start) to 0x3C40, waiting for each transfer |
 | 2026-12-10 | `00169E80` | `func_00169E80` - -> `UiBorder_DrawVLine` 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
+| 2026-12-10 | `001378D8` | `func_001378D8` - -> `Stalker_KeepDistance` 2 | turns toward the target, damps the move speed when it points the wrong way, accelerates away (to -3) inside target_dist and toward (to 4) outside it, and moves forward; the stalker steps call it with their range thresholds and 210 |
 
 ## Functions
 
@@ -656,6 +657,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001377C8` | model_behav_stalk_attack | 0 | inherited from the handover, not reviewed |
 | `00137878` | model_behav_stalk_on_damage | 0 | inherited from the handover, not reviewed |
 | `001378D0` | model_behav_stalk_update | 0 | inherited from the handover, not reviewed |
+| `001378D8` | Stalker_KeepDistance | 2 | turns toward the target, damps the move speed when it points the wrong way, accelerates away (to -3) inside target_dist and toward (to 4) outside it, and moves forward; the stalker steps call it with their range thresholds and 210 |
 | `001379A0` | Sentinel_Init | 2 | installs the sentinel callbacks (model_behav_sentinel_update, _clear_beam, _on_damage, _on_death, model_w46_i_sentinel_on_alert), clears its beam and work state and queues model_behav_sentinel_idle |
 | `00137A10` | model_behav_sentinel_idle | 0 | inherited from the handover, not reviewed |
 | `00138370` | model_w46_i_sentinel_beam | 0 | inherited from the handover, not reviewed |

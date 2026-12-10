@@ -4,6 +4,9 @@
 #include "common.h"
 #include "actor.h"
 
+/* The factor a stalker keeps of its speed when it moves the wrong way for its distance. */
+extern f32 stalker_speed_damping;
+
 void model_behav_calc_beam_origin(f32 *out_pos, ModelInstance *actor);
 void model_act_a_init_handlers(ActorCtrl *ctrl);
 void model_act_a_idle_anim(ActorCtrl *ctrl);
@@ -21,7 +24,7 @@ void model_behav_arena_effect(ActorCtrl *ctrl, f32 *pos);
 void Stalker_Init(ActorCtrl *ctrl);
 void func_00137428(ActorCtrl *ctrl);
 void Stalker_MeleeAttack(ActorCtrl *ctrl, ModelInstance *target);
-void func_001378D8(ActorCtrl *ctrl, f32 target_dist);
+void Stalker_KeepDistance(ActorCtrl *ctrl, f32 target_dist);
 void func_001381D0(ActorCtrl *ctrl, ModelInstance *target);
 s32 model_behav_try_dodge(ActorCtrl *ctrl);
 s32 model_behav_can_dodge_dir(ActorCtrl *ctrl, f32 dir_x, f32 dir_z);

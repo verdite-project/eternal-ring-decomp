@@ -240,6 +240,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   literal `0x3C40` in the call the two swap (2 of 70 differ); with `s32 clut_vram = 0x3C40;`
   declared at the top and passed, it matches. The first call's order is the same either way
   (its address may be a literal or a local too).
+- **A clamp written as `MIN`/`MAX` (the macro, expression repeated) is what retail compiled.**
+  `Stalker_KeepDistance` (`stalker_spacing.c`) ends both arms of an `if` with a clamp, and
+  retail merges their tails (one `bc1fl` + `mov.s`, one store). `speed = MAX(speed - 0.02f,
+  -3.0f)` on the member matches; the same through a local with a ternary differs in 26 of 49
+  instructions, and through a local with `if (!(x > -3.0f)) x = -3.0f;` in 9 (registers).
+  `MIN` and `MAX` are in `common.h`.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 

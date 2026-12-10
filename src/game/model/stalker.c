@@ -25,7 +25,7 @@ void Stalker_MeleeAttack(ActorCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state++;
     }
 
-    func_001378D8(ctrl, 210.0f);
+    Stalker_KeepDistance(ctrl, 210.0f);
     if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, 0.1f) != 0) {
         if (actor->bones[0].frame_timer == 0x23) {
             Actor_PlaySfx(ctrl, 2);
