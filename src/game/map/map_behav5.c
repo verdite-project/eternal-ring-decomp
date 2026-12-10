@@ -6,13 +6,11 @@
 
 extern s32 entity_lerp_actor_yaw(
         MapBehavCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(MapBehavCtrl *ctrl);
 extern s32 entity_w31_d_call_step_handler(MapBehavCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         MapBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w47_j_sentry_action_attack(MapBehavCtrl *ctrl, ModelInstance *actor);

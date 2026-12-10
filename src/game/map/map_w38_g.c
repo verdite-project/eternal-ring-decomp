@@ -7,7 +7,6 @@
 #include "game/math.h"
 
 extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);

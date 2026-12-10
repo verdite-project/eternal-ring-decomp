@@ -6,7 +6,6 @@ extern s32 entity_act_c_blend_or_play(ScriptBehavCtrl *ctrl, s32 channel, s32 an
         s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_step_blend_and_play(ScriptBehavCtrl *ctrl, s32 channel, s32 anim_id,
         s32 timer, s16 blend, s32 flags, f32 speed);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         ScriptBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void collision_w42_i_boss_strike(void *ctrl, void *actor);

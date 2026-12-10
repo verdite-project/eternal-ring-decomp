@@ -10,7 +10,6 @@ extern s32 entity_act_c_step_blend_and_play(
         void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 extern f32 entity_w31_d_abs_turn_toward_target(void *ctrl, f32 turn_rate);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern s32 model_combat_can_attack(void *ctrl, void *target);

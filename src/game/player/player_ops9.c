@@ -8,7 +8,6 @@ extern s32 entity_act_c_blend_or_play(
 extern s32 entity_act_c_step_blend_and_play(
         void *slot, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_w31_d_abs_turn_toward_target(void *ctrl, f32 speed);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn1, void *fn2, void *fn3, void *fn4, void *fn5);
 extern void entity_w46_b_combat_wander(PlayerCtrl *ctrl, ModelInstance *actor);

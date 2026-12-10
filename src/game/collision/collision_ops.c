@@ -3,9 +3,7 @@
 #include "collision/collision_ops.h"
 #include "actor.h"
 
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b6b0(void *ctrl, s32 anim_id, s32 blend, f32 speed);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
@@ -13,10 +11,8 @@ extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-// match: caller declares s32/void* without module-private EntityW31DStepFn typedef
 extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w31_j_sentry_action(SentryScoutCtrl *ctrl);

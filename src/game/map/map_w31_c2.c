@@ -7,10 +7,8 @@ extern void enemy_set_orbit_dir(void *ctrl, f32 dir);
 extern void enemy_leap_slam(void *ctrl);
 extern void enemy_leap_pursue(void *ctrl, void *target);
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
-// match: caller declares s32/void* without module-private EntityW31DStepFn typedef
 extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w43_f_ambush_wait(void *ctrl);

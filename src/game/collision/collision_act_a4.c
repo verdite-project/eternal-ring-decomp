@@ -4,7 +4,6 @@
 #include "actor.h"
 
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);

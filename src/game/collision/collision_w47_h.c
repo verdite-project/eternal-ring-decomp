@@ -11,7 +11,6 @@
 extern void collision_act_a_steer_approach(void *ctrl, void *actor);
 extern void effect_set_origin(void *ctrl, f32 *pos);
 extern f32 entity_ctrl_add_forward_xz_vel(void *ctrl, f32 speed, f32 max_speed);
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);

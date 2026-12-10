@@ -6,13 +6,11 @@
 #include "game/entity.h"
 
 extern s32 entity_ctrl_apply_vertical_step(MapW35JCtrl *ctrl, f32 delta_y);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapW35JCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 func_0012FC38(MapW35JCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         MapW35JCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w30_f_attack_step(MapW35JCtrl *ctrl, ModelInstance *actor);

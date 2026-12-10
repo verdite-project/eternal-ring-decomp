@@ -3,7 +3,6 @@
 
 extern s32 entity_act_c_blend_or_play(EffectController *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         EffectController *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *user_data);
 extern void map_zone_c_guardian_wake(EffectController *ctrl, void *target);

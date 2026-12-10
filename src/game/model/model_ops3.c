@@ -4,7 +4,6 @@
 #include "sdk/stdlib.h"
 #include "actor.h"
 
-// match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(
         ModelCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 func_0012F9C0(ModelCtrl *ctrl, s32 channel);
@@ -13,7 +12,6 @@ extern s32 entity_ctrl_get_target_band(ModelCtrl *ctrl);
 extern f32 entity_w31_d_turn_toward_target(ModelCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ModelCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-// match: entity_w31_d_pick_step_handler returns s32 in retail
 extern void *entity_w31_d_pick_step_handler(
         ModelCtrl *ctrl, s32 chance, void *handler, void *alt_handler);
 extern s32 model_behav_try_dodge(ModelCtrl *ctrl);

@@ -10,7 +10,6 @@ extern s32 entity_act_c_blend_channels(
         EntityAiCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern void entity_free_voice(EntityAiCtrl *ctrl, s32 stop_flag);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         EntityAiCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 extern s32 entity_w41_b_has_entity_id(EntityAiCtrl *ctrl, s32 entity_id);

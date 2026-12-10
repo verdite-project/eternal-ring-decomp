@@ -22,7 +22,6 @@ struct EnemyW44ICtrl {
 extern void entity_act_e_deactivate(EnemyW44ICtrl *ctrl);
 extern s32 entity_ctrl_apply_vertical_step(EnemyW44ICtrl *ctrl, f32 delta_y);
 extern void entity_free_voice(EnemyW44ICtrl *ctrl, s32 stop_flag);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         EnemyW44ICtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_w31_d_turn_toward_target(EnemyW44ICtrl *ctrl, f32 speed);

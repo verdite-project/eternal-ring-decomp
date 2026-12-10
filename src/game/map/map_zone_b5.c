@@ -4,7 +4,6 @@
 #include "actor.h"
 
 extern s32 entity_ctrl_apply_vertical_step(MapZoneBCtrl *ctrl, f32 delta_y);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapZoneBCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation

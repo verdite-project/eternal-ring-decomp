@@ -4,7 +4,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
@@ -16,7 +15,6 @@ extern f32 entity_w31_d_move_forward_xz_velocity(ScriptBehavCtrl *ctrl, f32 min_
 extern f32 entity_w31_d_turn_toward_target(ScriptBehavCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ScriptBehavCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ScriptBehavCtrl *ctrl, void *handler);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         ScriptBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 

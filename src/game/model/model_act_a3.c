@@ -5,9 +5,7 @@
 #include "game/math.h"
 #include "game/sound.h"
 
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b6b0
 extern s32 entity_motion_op_b6b0(ModelActACtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ModelActACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void entity_w44_e_set_forward_velocity(ModelActACtrl *ctrl, f32 param);

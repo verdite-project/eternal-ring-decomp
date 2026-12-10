@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "sdk/math.h"
 
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);

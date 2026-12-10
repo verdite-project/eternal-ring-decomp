@@ -18,7 +18,6 @@ extern s32 entity_play_sfx_1c4(CollisionW29DCtrl *ctrl);
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void collision_w42_i_boss_strike(void *ctrl, void *actor);

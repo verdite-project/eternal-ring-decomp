@@ -9,7 +9,6 @@
 #include "game/math.h"
 
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
-// match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(
         ModelCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);

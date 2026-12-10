@@ -3,13 +3,11 @@
 #include "model/model_w43_e.h"
 #include "actor.h"
 
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ModelW43ECtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void entity_w44_e_set_forward_velocity(ModelW43ECtrl *ctrl, f32 speed);
 extern f32 entity_w31_d_move_forward_xz_velocity(ModelW43ECtrl *ctrl, f32 min_dist, f32 max_dist);
 extern f32 entity_w31_d_turn_toward_target(ModelW43ECtrl *ctrl, f32 speed);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         ModelW43ECtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void model_act_a_attack_step(ModelW43ECtrl *ctrl, ModelInstance *target);

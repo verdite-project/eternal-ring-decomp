@@ -77,12 +77,9 @@ extern void effect_free_voice_cb(void *ctrl);
 extern s32 entity_ctrl_get_target_band(EntityActFCtrl *ctrl);
 extern f32 entity_ctrl_dist_xz_to_target(EntityActFCtrl *ctrl);
 extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b6b0(EntityActFCtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         EntityActFCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b930(
         EntityActFCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);

@@ -17,7 +17,6 @@ extern f32 entity_w31_d_move_forward_xz_velocity(ModelW48DCtrl *ctrl, f32 speed,
 extern s32 entity_w31_d_queue_step_handler(ModelW48DCtrl *ctrl, void *handler);
 extern f32 entity_w31_d_scale_velocity_and_move(ModelW48DCtrl *ctrl, f32 scale);
 extern void entity_w44_e_set_forward_velocity(ModelW48DCtrl *ctrl, f32 speed);
-// match: s32 return preserves caller register allocation ($v1)
 extern s32 func_0012C208(ModelW48DCtrl *ctrl, s32 mode);
 extern void model_combat_idle(ModelW48DCtrl *ctrl);
 

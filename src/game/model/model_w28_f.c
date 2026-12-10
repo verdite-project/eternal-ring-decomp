@@ -14,7 +14,6 @@ extern s32 entity_act_c_try_play_anim(
 extern f32 entity_ctrl_abs_yaw_diff_to_target(ModelW28FCtrl *ctrl);
 extern s32 entity_ctrl_apply_vertical_step(ModelW28FCtrl *ctrl, f32 delta_y);
 extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ModelW28FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
@@ -27,7 +26,6 @@ extern void *entity_w30_e_spawn_aimed_spell_at_offset(
 extern s32 func_0012F9C0(ModelW28FCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ModelW28FCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_w44_e_set_forward_velocity(ModelW28FCtrl *ctrl, f32 param);
-// match: entity_w31_d_move_forward_xz_velocity returns f32 in retail, affecting caller register allocation
 extern f32 entity_w31_d_move_forward_xz_velocity(ModelW28FCtrl *ctrl, f32 min_dist, f32 max_dist);
 extern f32 entity_w31_d_scale_xz_velocity_and_move(ModelW28FCtrl *ctrl, f32 dist);
 extern f32 entity_w31_d_turn_toward_target(ModelW28FCtrl *ctrl, f32 speed);
@@ -39,7 +37,6 @@ extern void model_w32_a_reset_turn(ModelW28FCtrl *ctrl);
 extern s32 model_w32_a_step_turn_cycle(ModelW28FCtrl *ctrl, ModelInstance *target);
 extern void model_w32_a_aim_head(ModelW28FCtrl *ctrl, ModelInstance *target);
 extern void model_w32_a_aim_jaw(ModelW28FCtrl *ctrl, ModelInstance *target);
-// match: caller uses s32 return without module-private ModelW43HStepFn typedef
 extern void *model_w43_h_queue_band_step_handler(
         ModelW28FCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void model_w32_a_play_step_sfx_on_frames(ModelW28FCtrl *ctrl, s32 frame_a, s32 frame_b);

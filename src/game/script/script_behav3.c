@@ -7,7 +7,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 func_0012F9C0(ScriptBehavCtrl *ctrl, s32 channel);
@@ -16,10 +15,8 @@ extern s32 entity_ctrl_get_target_band(ScriptBehavCtrl *ctrl);
 extern f32 entity_w31_d_turn_toward_target(ScriptBehavCtrl *ctrl, f32 speed);
 extern f32 entity_w31_d_abs_turn_toward_target(ScriptBehavCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ScriptBehavCtrl *ctrl, void *handler);
-// match: caller declares s32/void* without module-private EntityW31DStepFn typedef
 extern void *entity_w31_d_pick_step_handler(
         ScriptBehavCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         ScriptBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 

@@ -5,7 +5,6 @@
 
 extern void collision_w39_h_wing_attack(CollisionW41FCtrl *ctrl, CollisionW41FActor *actor);
 extern s32 entity_ctrl_get_target_band(CollisionW41FCtrl *ctrl);
-// match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         CollisionW41FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void *entity_w31_d_pick_step_handler(

@@ -5,7 +5,6 @@
 #include "actor.h"
 #include "game/math.h"
 
-// match: caller receives void * without entity_ctrl.h EntityEffectNode typedef
 extern void *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
 
 void map_w47_j_colossus_update_bone_fx(

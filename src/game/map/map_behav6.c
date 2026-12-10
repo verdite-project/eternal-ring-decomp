@@ -8,7 +8,6 @@ extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 effect_burst_run(MapBehavCtrl *ctrl, void *target);
 extern s32 effect_sfx_motion_primary(MapBehavCtrl *ctrl, s32 mode);
 extern void entity_act_c_step_ctrl(MapBehavCtrl *ctrl, ModelInstance *actor);
-// match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(
         MapBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
@@ -16,7 +15,6 @@ extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 
 extern s32 func_0012F9C0(MapBehavCtrl *ctrl, s32 channel);
 extern f32 entity_w31_d_turn_toward_target(MapBehavCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         MapBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void func_00149EE8(MapBehavCtrl *ctrl, ModelInstance *actor);

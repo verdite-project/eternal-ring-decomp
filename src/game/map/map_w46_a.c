@@ -8,7 +8,6 @@
 #include "game/math.h"
 
 extern f32 entity_ctrl_dist_xz_to_target(MapW46ACtrl *ctrl);
-// match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapW46ACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_w31_d_scale_velocity_and_move(MapW46ACtrl *ctrl, f32 scale);

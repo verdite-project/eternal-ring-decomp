@@ -12,7 +12,6 @@ extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern s32 func_0012F9C0(EntityAiCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(EntityAiCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 entity_w31_d_turn_toward_target(EntityAiCtrl *ctrl, f32 speed);
-// match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern void *entity_w41_b_set_band_step_handler(
         EntityAiCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 extern void enemy_w48_f_caster_decide(EntityAiCtrl *ctrl, ModelInstance *actor);
