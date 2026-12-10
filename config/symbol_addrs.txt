@@ -2227,6 +2227,7 @@ GroundTrailSpell_Charge = 0x0018EE70; // type:func
 effect_emit_b_orb_init = 0x0018F170; // type:func
 effect_emit_b_orb_update = 0x0018F1C8; // type:func
 LatchSpell_Charge = 0x0018F200; // type:func
+LatchSpell_Cling = 0x0018F6D0; // type:func
 effect_emit_b_ground_init = 0x0018FC10; // type:func
 player_w50_h_burst_spell_init = 0x001901A0; // type:func
 player_w30_g_spell_update = 0x001901F0; // type:func

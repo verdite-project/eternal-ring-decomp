@@ -153,6 +153,7 @@ void Spell_EmitGyroRings(Spell *spell);
 void TrapSpell_Charge(Spell *spell);
 void GroundTrailSpell_Charge(Spell *spell);
 void LatchSpell_Charge(Spell *spell);
+void LatchSpell_Cling(Spell *spell);
 void WhirlSpell_Charge(Spell *spell);
 void WhirlSpell_Fly(Spell *spell);
 void GroundRushSpell_Charge(Spell *spell);
