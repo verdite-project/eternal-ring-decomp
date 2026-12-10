@@ -149,6 +149,7 @@ void OrbSpell_SpawnRing(Spell *spell);
 Spell *TrackSpell_FindNearestSpell(Spell *self, s32 team);
 Spell *OrbSpell_FindNearestSpell(Spell *self, s32 team);
 void func_00193300(f32 *from, f32 *to);
+void Spell_EmitGyroRings(Spell *spell);
 void HealOrbSpell_Sparkle(Spell *spell);
 void CureSpell_Update(Spell *spell);
 void CureSpell_SpawnGlow(void);

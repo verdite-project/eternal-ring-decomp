@@ -2382,6 +2382,7 @@ ring_cast_f_place_target_b = 0x0019E870; // type:func
 ring_cast_e_snap_ground_pos = 0x0019EA50; // type:func
 ring_cast_e_check_ground_hit = 0x0019EAD8; // type:func
 ring_cast_e_get_target_scale = 0x0019EB60; // type:func
+Spell_EmitGyroRings = 0x0019EBC0; // type:func
 ring_cast_e_emit_core_glow = 0x0019EFC0; // type:func
 ring_cast_e_orbit_follow_a = 0x0019F158; // type:func
 TrackSpell_CheckTargetHit = 0x0019F898; // type:func
