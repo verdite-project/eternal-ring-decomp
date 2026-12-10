@@ -23,6 +23,12 @@ extern s32 menu_cursor_y;
 extern s32 menu_cursor_drawn_x;
 extern s32 menu_cursor_drawn_y;
 extern s32 D_0035C4E8;
+/* The player's stock (signed counts, capped at 99 by Inventory_AddItem): items 0..199 and
+   rings 200..299 by id; ring_owned_counts (game/ring.h) holds 300..499. The names are historical. */
+extern s8 ring_icon_flags[16];
+extern s8 item_icon_flags[128];
+
+void Inventory_AddItem(s32 item_id, s32 count);
 
 /* One entry of the icon image table loaded with the font data: a 32x32 8-bit image and its
    16x16 32-bit palette. */

@@ -3,7 +3,7 @@
 #define ER_SOUND_SOUND_W49_A_H
 
 #include "common.h"
+#include "game/item.h"
 #include "game_work.h"
 
-extern u32 ring_icon_flags[];
 #endif

@@ -849,6 +849,7 @@ entity_act_b_nop_b = 0x001298F8; // type:func
 entity_act_b_clear_owner_particles = 0x00129ED8; // type:func
 entity_act_b_clear_particle_pool_b = 0x00129F18; // type:func
 entity_act_b_set_light_colors = 0x0012A140; // type:func
+Inventory_AddItem = 0x0012A8C8; // type:func
 entity_w41_c_add_hp = 0x0012B020; // type:func
 entity_w41_c_add_mp = 0x0012B058; // type:func
 entity_w41_c_add_element_exp = 0x0012B090; // type:func

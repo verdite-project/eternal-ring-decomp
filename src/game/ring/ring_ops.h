@@ -3,6 +3,7 @@
 #define ER_RING_RING_OPS_H
 
 #include "common.h"
+#include "game/item.h"
 #include "core/game.h"
 
 typedef struct {
@@ -33,8 +34,6 @@ typedef struct {
 } RingShopSlot;
 
 extern RingPromptSlot se_voice_slots[64];
-extern u32 ring_icon_flags[];
-extern u32 item_icon_flags[];
 extern RingShopSlot shop_inventory_slots[][64];
 extern u8 D_00348140[];
 extern const s8 D_0035C1D8[];

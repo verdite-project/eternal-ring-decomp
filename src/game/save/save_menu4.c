@@ -6,7 +6,7 @@
 #include "game/entity.h"
 
 void script_op_trigger_event_12a8c8(ScriptMenuCmd *cmd) {
-    func_0012A8C8(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
+    Inventory_AddItem(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
     cmd->active = 0;
 }
 

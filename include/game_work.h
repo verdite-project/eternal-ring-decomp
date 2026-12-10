@@ -22,7 +22,9 @@ typedef struct {
     u8 pad_1E[2];
     s16 unk_20[8];
     s16 elem_levels[8];
-    u8 pad_40[0x31];
+    u8 pad_40[0x20];
+    u32 ring_seen_bits[4]; /* a bit per ring id from 300, set when one is gained */
+    u8 pad_70;
     s8 rumble_enabled;
     u8 pad_72;
     s8 pressure_mode;
@@ -51,7 +53,9 @@ typedef struct {
     u8 pad_21F[0x43];
     u8 equipped_rings[10];
     s8 unk_26C;
-    u8 pad_26D[5];
+    u8 pad_26D;
+    s16 active_item; /* the selected item id; cleared when its count drops to zero */
+    u8 pad_270[2];
     s16 unk_272[4];
     u8 pad_27A[0xA];
     s8 dialog_trigger;

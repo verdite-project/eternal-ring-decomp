@@ -3,6 +3,7 @@
 #define ER_CORE_SYSTEM_INIT_H
 
 #include "common.h"
+#include "game/item.h"
 #include "particle.h"
 #include "actor.h"
 
@@ -14,8 +15,6 @@ extern u32 stage_actor_placements[];
 extern u32 D_00210370[];
 extern u32 D_00210F30[];
 extern u32 D_00212730[];
-extern u32 ring_icon_flags[];
-extern u32 item_icon_flags[];
 extern u32 memory_work_buf_primary[];
 extern s32 D_0035B8E4;
 #endif

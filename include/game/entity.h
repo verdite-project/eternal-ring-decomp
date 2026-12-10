@@ -124,7 +124,6 @@ f32 Actor_CalcBoneTargetAngles(
         f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 Spell *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 void Actor_WorldToLocalPos(f32 *out, ModelInstance *actor, f32 *pos);
-void func_0012A8C8(s32 param0, s32 param1);
 void entity_act_c_set_bone_channel_mask_range(
         ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 void entity_actor_calc_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);

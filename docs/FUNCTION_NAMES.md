@@ -344,6 +344,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012DF90` | `func_0012DF90` - -> `Bone_AimAtPointDeg` 2 | As Bone_AimAtPoint with the limits given in degrees and a pitch offset in degrees applied to the basis (entity_act_h_rot_matrix_x) before easing. |
 | 2026-12-10 | `0012EEB0` | `func_0012EEB0` - -> `Matrix_ToEulerYZX` 2 | Copies a matrix without its translation, takes the Y angle from the rotated X axis (atan2f), the Z angle from its height, undoes both (sceVu0RotMatrixY/Z) and takes the X angle from the Z axis; all three wrapped to -PI..PI. |
 | 2026-12-10 | `0012EBB0` | `func_0012EBB0` - -> `Matrix_ToEulerZYX` 2 | As Matrix_ToEulerYZX with the Z angle taken first (atan2f of the X axis in the XY plane) and the Y angle second; when the X axis points backwards the angles are flipped by PI. |
+| 2026-12-10 | `0012A8C8` | `func_0012A8C8` - -> `Inventory_AddItem` 2 | script op passes item id and count; adds count to the item, ring, ring-stock or magic table by id range and clamps 0..99 |
 
 ## Functions
 
@@ -521,6 +522,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00129ED8` | entity_act_b_clear_owner_particles | 0 | inherited from the handover, not reviewed |
 | `00129F18` | entity_act_b_clear_particle_pool_b | 0 | inherited from the handover, not reviewed |
 | `0012A140` | entity_act_b_set_light_colors | 0 | inherited from the handover, not reviewed |
+| `0012A8C8` | Inventory_AddItem | 2 | script op passes item id and count; adds count to the item, ring, ring-stock or magic table by id range and clamps 0..99 |
 | `0012B020` | entity_w41_c_add_hp | 0 | inherited from the handover, not reviewed |
 | `0012B058` | entity_w41_c_add_mp | 0 | inherited from the handover, not reviewed |
 | `0012B090` | entity_w41_c_add_element_exp | 0 | inherited from the handover, not reviewed |

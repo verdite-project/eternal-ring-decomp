@@ -3,6 +3,7 @@
 #define SAVE_SAVE_OPS_H
 
 #include "common.h"
+#include "game/item.h"
 #include "gfx/movie.h"
 
 typedef struct {
@@ -60,8 +61,6 @@ extern u32 stage_entity_spawn_flags[];
 extern SaveCameraAnchor save_camera_anchor;
 extern u32 stage_prop_placements[];
 extern u32 stage_actor_placements[];
-extern u32 ring_icon_flags[];
-extern u32 item_icon_flags[];
 extern MovieArenaBounds movie_arena_bounds;
 extern MovieWorkBuffers movie_work_buffers;
 extern s8 D_00356940[];
