@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 274 |
-| 1 | subsystem clear, exact role guessed | 73 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 275 |
+| 1 | subsystem clear, exact role guessed | 74 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -484,6 +484,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00189810` | `func_00189810` - -> `LobSpell_AimArc` 2 | solves the projectile launch angle asin(g*d/v^2)/2 (capped at 45 degrees) for the distance to effect_camera_spawn_pos and splits the speed into forward and vertical parts; called by kind 0x1D state 0 at launch |
 | 2026-12-10 | `0018BEC0` | `func_0018BEC0` - -> `GlowPillarSpell_FadeIn` 1 | kind 0x27 state 0 (D_0034C1A8, the legacy pillar kind): draws the pillar sprite with its brightness rising over the 240 frames of the timer, then starts state 1 with a 520-frame timer and zero scale |
 | 2026-12-10 | `0018C550` | `func_0018C550` - -> `RadialBurstSpell_Update` 1 | kind 0x29 update (D_0034BD68): turns the spell to six angles round a 160-unit circle and spawns 16 particles of kind 2 at each, with random fade and spread |
+| 2026-12-10 | `0018A4D8` | `func_0018A4D8` - -> `BlastBoltSpell_Update` 1 | kind 0x21 update (D_0034BD68): flies with a looping sound and trail sprites and on a hit spawns a kind 0x22 spell (the blast) with its parameters |
+| 2026-12-10 | `0018A8B0` | `func_0018A8B0` - -> `BlastBoltSpell_PickTrailPoint` 2 | picks a random angle round the reverse of the spell rot, wraps it, and returns that rot and the point 32 units along it from the spell; BlastBoltSpell_Update spawns a trail sprite there |
 
 ## Functions
 
@@ -2012,6 +2014,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018A478` | effect_emit_e_orb_cleanup_b | 0 | inherited from the handover, not reviewed |
 | `0018A480` | effect_emit_e_orb_noop_b | 0 | inherited from the handover, not reviewed |
 | `0018A488` | effect_w40_j_spell_init | 0 | inherited from the handover, not reviewed |
+| `0018A4D8` | BlastBoltSpell_Update | 1 | kind 0x21 update (D_0034BD68): flies with a looping sound and trail sprites and on a hit spawns a kind 0x22 spell (the blast) with its parameters |
+| `0018A8B0` | BlastBoltSpell_PickTrailPoint | 2 | picks a random angle round the reverse of the spell rot, wraps it, and returns that rot and the point 32 units along it from the spell; BlastBoltSpell_Update spawns a trail sprite there |
 | `0018AAB8` | effect_emit_e_blast_init | 0 | inherited from the handover, not reviewed |
 | `0018AFD8` | effect_emit_e_beam_init | 0 | inherited from the handover, not reviewed |
 | `0018B198` | effect_emit_e_target_orb_init | 0 | inherited from the handover, not reviewed |
