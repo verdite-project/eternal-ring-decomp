@@ -123,4 +123,84 @@ void GroundRushSpell_Run(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_00190D78);
+void func_00190D78(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 size;
+    s32 i;
+    s32 r;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    Sound_StopOrFadeSeSlot(spell->se_slot, 0);
+    sound_ops_a_play_se_3d(0x1FF, 0x3C006C, spell->pos, 2560.0f);
+    for (i = 0; i < 4; i++) {
+        s32 n = rand() % 32 + 0x30;
+
+        effect_particle_params.ctrl = 0;
+        effect_particle_extra.unk_10 = 0.0f;
+        scale.vec[0] = 0.0f;
+        effect_particle_params.life = n;
+        effect_particle_params.fade = n - 4;
+        scale.vec[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 6.0 + 6.0;
+        Vector_Copy(pos, spell->pos);
+        pos[0] -= 96.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 192.0f;
+        pos[1] -= (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 96.0f + 64.0;
+        pos[2] -= 96.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 192.0f;
+        menu_spell_get_palette_color(color.vec, 4, 0.0f);
+        menu_spell_get_palette_color(effect_particle_extra.color, 4,
+                (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.5f + 0.5f);
+        rot[2] = 0.0f;
+        rot[1] = 0.0f;
+        rot[0] = 0.0f;
+        Particle_Spawn(0xC, 0x10, pos, rot, &scale, &color);
+    }
+
+    effect_particle_params.ctrl = 0;
+    effect_particle_params.unk_0C = spell->pos[1];
+    effect_particle_params.life = 0x3C;
+    effect_particle_params.fade = 0xF;
+    PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 0x10;
+    effect_particle_params.unk_08 = 0;
+    for (i = 0; i < 8; i++) {
+        effect_particle_extra.unk_00 = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 6.0f + 4.0f;
+        rot[0] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 4.0f) + PI / 8.0f;
+        rot[1] = spell->rot[1] - PI / 4.0f + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * HALF_PI;
+        rot[1] -= (rot[1] > PI) ? TWO_PI : ((rot[1] < -PI) ? -TWO_PI : 0.0f);
+        pos[0] = spell->pos[0] + (32.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f);
+        pos[1] = spell->pos[1] - 25.0f;
+        pos[2] = spell->pos[2] + (32.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f);
+        r = rand() % 2;
+        size = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) + 1.5f;
+        color.vec[0] = color.vec[1] = color.vec[2] = 128.0f;
+        effect_particle_extra.color[0] = effect_particle_extra.color[1] = effect_particle_extra.color[2] = 0.0f;
+        effect_particle_extra.unk_10 = 0.0f;
+        scale.vec[2] = scale.vec[1] = scale.vec[0] = size;
+        Particle_Spawn(r + 0x66, 0x21, pos, rot, &scale, &color);
+    }
+
+    effect_particle_params.life = 0x20;
+    effect_particle_params.fade = 8;
+    effect_particle_params.unk_08 = 0;
+    effect_particle_params.ctrl = 0;
+    effect_particle_params.unk_0C = spell->pos[1];
+    effect_particle_extra.unk_10 = 0.0f;
+    menu_spell_get_palette_color(color.vec, 4, 0.75f);
+    menu_spell_get_palette_color(effect_particle_extra.color, 4, 0.02f);
+    for (i = 0; i < 20; i++) {
+        effect_particle_extra.unk_00 = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 4.0f + 6.0f;
+        pos[0] = spell->pos[0] + (32.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f);
+        pos[1] = spell->pos[1] - 25.0f;
+        pos[2] = spell->pos[2] + (32.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 64.0f);
+        rot[0] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 4.0f) + PI / 8.0f;
+        rot[1] = spell->rot[1] - PI / 4.0f + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * HALF_PI;
+        rot[2] = 0.0f;
+        Particle_Spawn(0x57, 0x20, spell->pos, rot, &scale, &color);
+    }
+}
