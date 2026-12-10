@@ -2,12 +2,12 @@
    names itself fssnd_Remote). Commands go over SIF RPC (SoundDriver_Remote); voices (a header and its
    samples, the samples sent on to sound memory), sequences, notes queued into a command list that is sent
    once a frame, streams, and reverb settings. */
-#include "sound/sound.h"
 #include "sdk/eeregs.h"
 #include "sdk/eekernel.h"
 #include "sdk/sifrpc.h"
 #include "sdk/sifdev.h"
 #include "sdk/string.h"
+#include "sdk/stdarg.h"
 #include "game/sound.h"
 
 /* SoundDriver_SetNoteControl's kind: the note control change it queues */
@@ -18,36 +18,30 @@
 /* SoundDmaRequest.mode: the SIF DMA attribute word, none set */
 #define SOUND_DMA_ATTR_NONE 0
 
-/* EE EABI varargs: the register save area a1..a7 is spilled to, as in libsdr.c */
-typedef char *va_list;
-
-#define va_start(ap, last) ((ap) = (char *)__builtin_next_arg(last) - 0x38)
-#define va_arg(ap, type) (*(type *)((ap += 8) - 8))
-
 static void SoundDriver_DisableOutput(void);
-static int SoundDriver_GetFileSize(char *name);
-static int SoundDriver_LoadIopFile(char *name, void *addr);
+static s32 SoundDriver_GetFileSize(char *name);
+static s32 SoundDriver_LoadIopFile(char *name, void *addr);
 
-static SoundState *sound_state; /* points at sound_state_storage (.sbss 0x0035C554) */
+static SoundState *sound_state; /* points at sound_state_storage */
 
-static int sound_command_list[256]
-        __attribute__((aligned(64))); /* 0x01B73440 commands sent by SoundDriver_FlushCommands */
+static s32 sound_command_list[256]
+        __attribute__((aligned(64))); /* DMA source: SoundDriver_FlushCommands sends it */
 
-static SoundRpcRequest sound_rpc_buffer; /* 0x01B73840 */
-static SoundState sound_state_storage; /* 0x01B73940 */
-static SoundDmaRequest sound_dma; /* 0x01B73E20 */
-static SoundUpload sound_upload; /* 0x01B73E30 */
-static sceSifRpcClientData sound_rpc_client; /* 0x01B73E50 the driver's RPC service */
-static SoundDmaRequest sound_command_dma; /* 0x01B73E78 sends sound_command_list */
+static SoundRpcRequest sound_rpc_buffer;
+static SoundState sound_state_storage;
+static SoundDmaRequest sound_dma;
+static SoundUpload sound_upload;
+static sceSifRpcClientData sound_rpc_client; /* the driver's RPC service */
+static SoundDmaRequest sound_command_dma; /* sends sound_command_list */
 
 /* Starts the sound driver: binds its RPC service on the IOP, then resets the driver state,
    every voice, sequence and reverb slot. Returns 0. */
-int SoundDriver_Init(void) {
+s32 SoundDriver_Init(void) {
     SoundVoice *voice;
     SoundBank *bank;
     SoundEffectFields *effect;
     s8 *entry;
-    int i;
+    s32 i;
 
     do {
         if (sceSifBindRpc(&sound_rpc_client, 0x1010, 0) < 0) {
@@ -66,10 +60,9 @@ int SoundDriver_Init(void) {
     SoundDriver_Remote(1, 0x30, 0x3FFF, 0x3FFF);
     sound_state->load_addr = NULL;
     sound_state->iop_buffer = SoundDriver_Remote(1, 0xA0);
-    // match: retail stores these three as pointers (the header has them as integers)
-    *(int **)&sound_state->dma_dest = sound_command_list;
+    sound_state->dma_dest = sound_command_list;
     sound_command_list[0] = 0;
-    // match: as above
+    /* retail stores these two through pointer types; as integers the code differs */
     *(char **)&sound_state->sample_area_start = *(char **)&sound_state->spu_used_end =
             (char *)0x5010;
     sound_state->stereo = 1;
@@ -115,7 +108,7 @@ int SoundDriver_Init(void) {
 void SoundDriver_ReleaseAll(void) {
     SoundBank *bank;
     SoundVoice *voice;
-    int i;
+    s32 i;
 
     SoundDriver_DisableOutput();
     SoundDriver_Remote(1, 0x3030, 0);
@@ -145,19 +138,19 @@ void SoundDriver_ReleaseAll(void) {
 /* Sends a command and its arguments to the sound driver on the IOP (fssnd_Remote) and returns the
    driver's answer. Commands with 0x80000 send the record and take the reply into a buffer; those with
    0x40000 send a buffer. */
-int SoundDriver_Remote(int blocking, ...) {
+s32 SoundDriver_Remote(s32 blocking, ...) {
     va_list arg_list;
-    int command;
-    int no_wait;
-    int result;
-    int i;
+    s32 command;
+    s32 no_wait;
+    s32 result;
+    s32 i;
 
     va_start(arg_list, blocking);
     sound_rpc_buffer.self = &sound_rpc_buffer;
-    command = va_arg(arg_list, int);
-    // match: copies eight words although the save area only holds six more
+    command = va_arg(arg_list, s32);
+    /* copies eight words although the save area only holds six more */
     for (i = 0; i < 8; i++) {
-        sound_rpc_buffer.args[i] = va_arg(arg_list, int);
+        sound_rpc_buffer.args[i] = va_arg(arg_list, s32);
     }
 
     no_wait = FALSE;
@@ -171,22 +164,23 @@ int SoundDriver_Remote(int blocking, ...) {
     } else if (command & SOUND_COMMAND_SENDS_BUFFER) {
         sceSifCallRpc(&sound_rpc_client, command, no_wait, (void *)sound_rpc_buffer.args[0], 0x40,
                 &sound_rpc_buffer, 0x10, 0, sound_rpc_buffer.self);
-        result = (int)sound_rpc_buffer.self;
+        result = (s32)sound_rpc_buffer.self;
     } else {
         sceSifCallRpc(&sound_rpc_client, command, no_wait, &sound_rpc_buffer, 0x40,
                 &sound_rpc_buffer, 0x10, 0, &sound_rpc_buffer);
-        result = (int)sound_rpc_buffer.self;
+        result = (s32)sound_rpc_buffer.self;
     }
 
+    /* retail leaves result unset for a command with a reply */
     return result;
 }
 
 /* Starts sending size bytes at src to dest in IOP memory, 0x4000 bytes at a time (SoundDriver_StepUpload
    sends the rest). Returns 0, or -1 if the DMA could not be queued. */
-int SoundDriver_StartUpload(int dest, int src, u32 size) {
+s32 SoundDriver_StartUpload(s32 dest, s32 src, u32 size) {
     SoundDmaRequest *dma;
-    int iop_buffer;
-    int dma_id;
+    s32 iop_buffer;
+    s32 dma_id;
 
     sound_upload.src = src;
     sound_upload.dest = dest;
@@ -219,10 +213,10 @@ int SoundDriver_StartUpload(int dest, int src, u32 size) {
 
 /* Keeps the upload SoundDriver_StartUpload started going: once the piece in flight has arrived it is
    written to IOP memory and the next one is sent. Returns 1 when nothing is left to send. */
-int SoundDriver_StepUpload(void) {
+s32 SoundDriver_StepUpload(void) {
     SoundDmaRequest *dma;
-    int iop_buffer;
-    int dma_id;
+    s32 iop_buffer;
+    s32 dma_id;
 
     if (sound_upload.active == 0) {
         return 1;
@@ -288,7 +282,7 @@ static void SoundDriver_DisableOutput(void) {
 void SoundDriver_SetMono(void) {
     SoundVoice *voice;
     SoundBank *bank;
-    int i;
+    s32 i;
 
     if (sound_state->active != 0) {
         SoundDriver_Remote(1, 0x50);
@@ -313,7 +307,7 @@ void SoundDriver_SetMono(void) {
 
         SoundDriver_Remote(1, 0x1010, voice->driver_voice_id, voice->sample_spu_addr,
                 voice->mono_header_block, voice->voice_flags);
-        voice++; // match: retail only steps to the next voice after a reload
+        voice++; /* retail only steps to the next voice after a reload */
     }
 
     bank = sound_state->banks;
@@ -329,7 +323,7 @@ void SoundDriver_SetMono(void) {
         voice = &sound_state->voices[bank->voice];
         SoundDriver_Remote(1, 0x2070, bank->sequence_id, voice->sample_spu_addr,
                 voice->mono_header_block, voice->voice_flags, 0);
-        bank++; // match: as above
+        bank++; /* retail only steps to the next voice after a reload */
     }
 
     if (sound_state->active != 0) {
@@ -342,7 +336,7 @@ void SoundDriver_SetMono(void) {
 void SoundDriver_SetStereo(void) {
     SoundVoice *voice;
     SoundBank *bank;
-    int i;
+    s32 i;
 
     if (sound_state->active != 0) {
         SoundDriver_Remote(1, 0x50);
@@ -367,7 +361,7 @@ void SoundDriver_SetStereo(void) {
 
         SoundDriver_Remote(1, 0x1010, voice->driver_voice_id, voice->sample_spu_addr,
                 voice->stereo_header_block, voice->voice_flags);
-        voice++; // match: retail only steps to the next voice after a reload
+        voice++; /* retail only steps to the next voice after a reload */
     }
 
     bank = sound_state->banks;
@@ -383,7 +377,7 @@ void SoundDriver_SetStereo(void) {
         voice = &sound_state->voices[bank->voice];
         SoundDriver_Remote(1, 0x2070, bank->sequence_id, voice->sample_spu_addr,
                 voice->stereo_header_block, voice->voice_flags, 1);
-        bank++; // match: as above
+        bank++; /* retail only steps to the next voice after a reload */
     }
 
     if (sound_state->active != 0) {
@@ -392,9 +386,9 @@ void SoundDriver_SetStereo(void) {
 }
 
 /* The index of the first free voice, or -1 when all 16 are taken. */
-int SoundDriver_FindFreeVoice(void) {
+s32 SoundDriver_FindFreeVoice(void) {
     SoundVoice *voice = sound_state->voices;
-    int i;
+    s32 i;
 
     for (i = 0; i < 16; i++, voice++) {
         if (voice->stereo_header_block == 0) {
@@ -411,13 +405,13 @@ int SoundDriver_FindFreeVoice(void) {
 
 /* Loads a voice from files: the header file to its two IOP blocks and, if one is named, the
    sample file. Returns the voice, -2 when none is free, -1 on failure. */
-int SoundDriver_LoadVoiceFiles(
-        int voice_id, char *header_name, char *sample_name, int voice_flags) {
+s32 SoundDriver_LoadVoiceFiles(
+        s32 voice_id, char *header_name, char *sample_name, s32 voice_flags) {
     SoundVoice *voice = sound_state->voices;
-    int voice_index;
-    int block;
-    int size;
-    int i;
+    s32 voice_index;
+    s32 block;
+    s32 size;
+    s32 i;
 
     for (i = 0; i < 16; i++, voice++) {
         if (voice->stereo_header_block == 0) {
@@ -453,7 +447,7 @@ int SoundDriver_LoadVoiceFiles(
     }
 
     if (SoundDriver_LoadIopFile(header_name, (void *)voice->stereo_header_block) != 0) {
-        return -1; // match: the voice is not released here (the other loaders call SoundDriver_FreeVoice first)
+        return -1; /* the voice is not released here (the other loaders call SoundDriver_FreeVoice first) */
     }
 
     SoundDriver_Remote(1, 0x1070, voice->mono_header_block, voice->stereo_header_block, size);
@@ -516,12 +510,12 @@ int SoundDriver_LoadVoiceFiles(
 
 /* Loads a voice from memory: header data to its two IOP blocks, sample data to sound memory.
    Returns the voice, -2 when none is free, -1 on failure. */
-int SoundDriver_LoadVoice(int voice_id, int header_data, int header_size, int sample_data,
-        int sample_size, int voice_flags) {
+s32 SoundDriver_LoadVoice(s32 voice_id, s32 header_data, s32 header_size, s32 sample_data,
+        s32 sample_size, s32 voice_flags) {
     SoundVoice *voice = sound_state->voices;
-    int voice_index;
-    int block;
-    int i;
+    s32 voice_index;
+    s32 block;
+    s32 i;
 
     for (i = 0; i < 16; i++, voice++) {
         if (voice->stereo_header_block == 0) {
@@ -614,18 +608,18 @@ int SoundDriver_LoadVoice(int voice_id, int header_data, int header_size, int sa
 /* Loads a voice from memory like SoundDriver_LoadVoice, but sends the sample data through a temporary
    IOP block, as large as the heap allows, a piece at a time.
    Returns the voice, -2 when none is free, -1 on failure. */
-int SoundDriver_LoadVoiceBuffered(int voice_id, int header_data, int header_size, int sample_data,
-        int sample_size, int voice_flags) {
+s32 SoundDriver_LoadVoiceBuffered(s32 voice_id, s32 header_data, s32 header_size, s32 sample_data,
+        s32 sample_size, s32 voice_flags) {
     SoundVoice *voice = sound_state->voices;
     u32 heap_size = 0x100000;
-    int voice_index;
-    int block;
-    int i;
-    int remaining;
-    int dest;
-    int heap;
-    int sent;
-    int padded_size;
+    s32 voice_index;
+    s32 block;
+    s32 i;
+    s32 remaining;
+    s32 dest;
+    s32 heap;
+    s32 sent;
+    s32 padded_size;
 
     for (i = 0; i < 16; i++, voice++) {
         if (voice->stereo_header_block == 0) {
@@ -681,8 +675,7 @@ int SoundDriver_LoadVoiceBuffered(int voice_id, int header_data, int header_size
         padded_size = voice->sample_size;
         sound_state->spu_used_end = voice->sample_spu_addr + padded_size;
     } else {
-        padded_size =
-                voice->sample_size; // match: read in both arms, so one load serves the test below
+        padded_size = voice->sample_size; /* read in both arms, so one load serves the test below */
     }
 
     dest = voice->sample_spu_addr;
@@ -709,7 +702,7 @@ int SoundDriver_LoadVoiceBuffered(int voice_id, int header_data, int header_size
             sound_dma.mode = SOUND_DMA_ATTR_NONE;
             SoundDriver_Remote(1, 0x80, voice->dma_channel, 1);
             i = sceSifSetDma((struct sceSifDmaData *)&sound_dma,
-                    1); // match: the loop counter doubles as the DMA id
+                    1); /* the loop counter doubles as the DMA id */
             if (i == 0) {
                 sceSifFreeIopHeap(heap);
                 SoundDriver_FreeVoice(voice_index);
@@ -756,12 +749,12 @@ int SoundDriver_LoadVoiceBuffered(int voice_id, int header_data, int header_size
 
 /* Sets up a free voice from data that is already on the IOP: its first header block and its
    sample block. Returns the voice, -2 when none is free, -1 on failure. */
-int SoundDriver_BindIopVoice(int voice_id, int header_block, int header_size, int sample_block,
-        int sample_size, int voice_flags) {
+s32 SoundDriver_BindIopVoice(s32 voice_id, s32 header_block, s32 header_size, s32 sample_block,
+        s32 sample_size, s32 voice_flags) {
     SoundVoice *voice = sound_state->voices;
-    int voice_index;
-    int block;
-    int i;
+    s32 voice_index;
+    s32 block;
+    s32 i;
 
     for (i = 0; i < 16; i++, voice++) {
         if (voice->stereo_header_block == 0) {
@@ -790,11 +783,11 @@ int SoundDriver_BindIopVoice(int voice_id, int header_block, int header_size, in
 
     voice->mono_header_block = sceSifAllocIopHeap(header_size);
     if (voice->mono_header_block == 0) {
-        return -1; // match: the voice is not released here (the other loaders call SoundDriver_FreeVoice first)
+        return -1; /* the voice is not released here (the other loaders call SoundDriver_FreeVoice first) */
     }
 
     if ((u32)(voice->mono_header_block + voice->header_size) > 0x1FFFFF) {
-        return -1; // match: the voice is not released here (the other loaders call SoundDriver_FreeVoice first)
+        return -1; /* the voice is not released here (the other loaders call SoundDriver_FreeVoice first) */
     }
 
     SoundDriver_Remote(
@@ -810,11 +803,11 @@ int SoundDriver_BindIopVoice(int voice_id, int header_block, int header_size, in
     }
 
     if (voice->iop_heap == 0) {
-        return -1; // match: the voice is not released here (the other loaders call SoundDriver_FreeVoice first)
+        return -1; /* the voice is not released here (the other loaders call SoundDriver_FreeVoice first) */
     }
 
     if (0x1E7FBF - voice->sample_spu_addr < voice->sample_size) {
-        return -1; // match: the voice is not released here (the other loaders call SoundDriver_FreeVoice first)
+        return -1; /* the voice is not released here (the other loaders call SoundDriver_FreeVoice first) */
     }
 
     if (voice->stereo_selected != 0) {
@@ -825,7 +818,7 @@ int SoundDriver_BindIopVoice(int voice_id, int header_block, int header_size, in
 
     if (SoundDriver_Remote(1, 0x1010, voice->driver_voice_id, voice->sample_spu_addr, block,
                 voice->voice_flags) != 0) {
-        return -1; // match: the voice is not released here (the other loaders call SoundDriver_FreeVoice first)
+        return -1; /* the voice is not released here (the other loaders call SoundDriver_FreeVoice first) */
     }
 
     FlushCache(0);
@@ -835,7 +828,7 @@ int SoundDriver_BindIopVoice(int voice_id, int header_block, int header_size, in
 
 /* Sets a voice's transfer channel and sends its samples from the IOP copy to sound memory again;
    0 on success, -1 if the driver sent less. */
-int SoundDriver_ResendVoiceSamples(int voice_index, int channel) {
+s32 SoundDriver_ResendVoiceSamples(s32 voice_index, s32 channel) {
     SoundVoice *voice;
 
     voice = &sound_state->voices[voice_index];
@@ -850,9 +843,9 @@ int SoundDriver_ResendVoiceSamples(int voice_index, int channel) {
 
 /* Moves a voice's samples to spu_addr in sound memory (sent again from the IOP copy over channel) and
    rebinds the voice; 0 on success, -1 on failure. */
-int SoundDriver_MoveVoiceSamples(int voice_index, char channel, u32 spu_addr) {
+s32 SoundDriver_MoveVoiceSamples(s32 voice_index, char channel, u32 spu_addr) {
     SoundVoice *voice;
-    int sent;
+    s32 sent;
     u32 end_addr;
 
     voice = &sound_state->voices[voice_index];
@@ -887,24 +880,24 @@ int SoundDriver_MoveVoiceSamples(int voice_index, char channel, u32 spu_addr) {
 
 /* Asks the driver (command 0x80 without waiting) whether the sample transfer on a channel has finished;
    nonzero once it has. Command 0x80 with 1 waits for it instead. */
-int SoundDriver_IsTransferDone(int channel) {
+s32 SoundDriver_IsTransferDone(s32 channel) {
     return SoundDriver_Remote(1, 0x80, channel, 0);
 }
 
 /* Frees a voice: its IOP sample copy and both header copies, then finds the end of the used sound memory
    again from the voices left. 0, or -1 for a bad index or a failed free. */
-int SoundDriver_FreeVoice(u32 voice_index) {
+s32 SoundDriver_FreeVoice(u32 voice_index) {
     SoundVoice *voice;
     u32 used_end;
-    int block_base;
-    int voices_left;
+    s32 block_base;
+    s32 voices_left;
 
     if (voice_index >= 0x10U) {
         return -1;
     }
 
     voice = &sound_state->voices[voice_index];
-    if (sound_state->spu_used_end == voice->sample_spu_addr + voice->sample_size) {
+    if (sound_state->spu_used_end == (u32)(voice->sample_spu_addr + voice->sample_size)) {
         sound_state->spu_used_end = voice->sample_spu_addr;
     }
 
@@ -954,7 +947,7 @@ int SoundDriver_FreeVoice(u32 voice_index) {
 
 /* Frees the IOP copy of a voice's samples, which is no longer needed once they are in sound memory;
    0, or -1 if none was held or the free failed. */
-int SoundDriver_FreeSampleBuffer(int voice_index) {
+s32 SoundDriver_FreeSampleBuffer(s32 voice_index) {
     SoundVoice *voice;
 
     voice = &sound_state->voices[voice_index];
@@ -974,19 +967,19 @@ int SoundDriver_FreeSampleBuffer(int voice_index) {
 
 /* Packs sound memory: sorts the voices by where their sample data sits, moves each one down
    to close the gaps, then rebinds every voice and bank. Returns -1 on failure. */
-int SoundDriver_CompactMemory(void) {
+s32 SoundDriver_CompactMemory(void) {
     SoundVoice *sorted[16];
-    char moved[16]; // match: cleared and never read
+    char moved[16]; /* cleared and never read */
     SoundVoice *voice;
     SoundVoice *swap;
     SoundBank *bank;
     u32 next_addr;
-    int block;
-    int sent;
-    int gap;
-    int i;
-    int start;
-    int k;
+    s32 block;
+    s32 sent;
+    s32 gap;
+    s32 i;
+    s32 start;
+    s32 k;
 
     for (i = 15; i != -1; i--) {
         sorted[i] = &sound_state->voices[i];
@@ -1077,7 +1070,7 @@ int SoundDriver_CompactMemory(void) {
 }
 
 /* Sets where in sound memory a voice's data goes. */
-int SoundDriver_SetVoiceAddress(u32 voice_index, int address) {
+s32 SoundDriver_SetVoiceAddress(u32 voice_index, s32 address) {
     if (voice_index >= 16) {
         return -1;
     }
@@ -1088,17 +1081,17 @@ int SoundDriver_SetVoiceAddress(u32 voice_index, int address) {
 }
 
 /* Sets the priority of a voice's synth port (command 0x1040). */
-void SoundDriver_SetVoicePriority(int voice_index, u8 priority) {
+void SoundDriver_SetVoicePriority(s32 voice_index, u8 priority) {
     SoundDriver_Remote(1, 0x1040, sound_state->voices[voice_index].driver_voice_id, priority);
 }
 
 /* Sets how many SPU2 voices a voice's synth port may sound at once (command 0x1050). */
-void SoundDriver_SetVoiceMaxPolyphony(int voice_index, u8 max_voices) {
+void SoundDriver_SetVoiceMaxPolyphony(s32 voice_index, u8 max_voices) {
     SoundDriver_Remote(1, 0x1050, sound_state->voices[voice_index].driver_voice_id, max_voices);
 }
 
 /* Sets a voice's volume (command 0x1060). 0, or -1 for a bad index or a free voice. */
-int SoundDriver_SetVoiceVolume(u32 voice_index, s16 value) {
+s32 SoundDriver_SetVoiceVolume(u32 voice_index, s16 value) {
     SoundVoice *voice;
 
     if (voice_index >= 0x11U) {
@@ -1117,11 +1110,11 @@ int SoundDriver_SetVoiceVolume(u32 voice_index, s16 value) {
 
 /* SoundDriver_SetMono for one voice and the sequences that play it: output off while the voice is
    rebound to its mono header copy. 0, or -1 if the driver refused. */
-int SoundDriver_SetVoiceMono(int voice_index) {
+s32 SoundDriver_SetVoiceMono(s32 voice_index) {
     SoundVoice *voice;
     SoundBank *bank;
-    int banks_left;
-    int result;
+    s32 banks_left;
+    s32 result;
 
     voice = &sound_state->voices[voice_index];
     voice->stereo_selected = 0;
@@ -1154,11 +1147,11 @@ int SoundDriver_SetVoiceMono(int voice_index) {
 }
 
 /* SoundDriver_SetStereo for one voice and the sequences that play it. 0, or -1 if the driver refused. */
-int SoundDriver_SetVoiceStereo(int voice_index) {
+s32 SoundDriver_SetVoiceStereo(s32 voice_index) {
     SoundVoice *voice = &sound_state->voices[voice_index];
     SoundBank *bank = sound_state->banks;
-    int result = 0;
-    int i;
+    s32 result = 0;
+    s32 i;
 
     voice->stereo_selected = 1;
     if (sound_state->active != 0) {
@@ -1189,13 +1182,13 @@ int SoundDriver_SetVoiceStereo(int voice_index) {
 
 /* Loads a sequence file to the IOP and hands it to the driver with the voice it plays (commands 0x1010,
    0x2000). Returns the sequence slot, -2 when none is free, -1 on failure. */
-int SoundDriver_LoadSequenceFile(int bank_id, int voice_index, char *name) {
+s32 SoundDriver_LoadSequenceFile(s32 bank_id, s32 voice_index, char *name) {
     SoundBank *bank = sound_state->banks;
     SoundVoice *voice;
-    int bank_index;
-    int block;
-    int size;
-    int i;
+    s32 bank_index;
+    s32 block;
+    s32 size;
+    s32 i;
 
     for (i = 0; i < 4; i++, bank++) {
         if (bank->iop_heap == 0) {
@@ -1259,14 +1252,14 @@ int SoundDriver_LoadSequenceFile(int bank_id, int voice_index, char *name) {
 /* Loads a sequence from memory into the first free of the four sequence slots: allocates IOP memory for
    it, sends the data there (waiting until the transfer is done) and hands sequence and voice to the driver.
    Returns the slot, -2 when all four are taken, -1 on any other failure. */
-int SoundDriver_LoadSequence(int bank_id, int voice_index, int data, int size) {
+s32 SoundDriver_LoadSequence(s32 bank_id, s32 voice_index, s32 data, s32 size) {
     SoundState *state = sound_state;
     SoundBank *bank;
     SoundVoice *voice;
-    int index;
-    int free_index;
-    int heap_src;
-    int iop_heap;
+    s32 index;
+    s32 free_index;
+    s32 heap_src;
+    s32 iop_heap;
 
     bank = state->banks;
     for (index = 0; index < 4; index++) {
@@ -1329,13 +1322,13 @@ int SoundDriver_LoadSequence(int bank_id, int voice_index, int data, int size) {
 
 /* Takes the first free sequence slot for sequence data already in IOP memory and hands it and its voice
    to the driver. Returns the slot, -2 when all four are taken, -1 on any other failure. */
-int SoundDriver_BindIopSequence(int bank_id, int voice_index, int iop_heap, int size) {
+s32 SoundDriver_BindIopSequence(s32 bank_id, s32 voice_index, s32 iop_heap, s32 size) {
     SoundState *state = sound_state;
     SoundBank *bank;
     SoundVoice *voice;
-    int index;
-    int free_index;
-    int heap_src;
+    s32 index;
+    s32 free_index;
+    s32 heap_src;
 
     bank = state->banks;
     for (index = 0; index < 4; index++) {
@@ -1387,7 +1380,7 @@ int SoundDriver_BindIopSequence(int bank_id, int voice_index, int iop_heap, int 
 }
 
 /* Frees a sequence's IOP memory; 0, or -1 if it held none or the free failed. */
-int SoundDriver_FreeSequence(int bank_index) {
+s32 SoundDriver_FreeSequence(s32 bank_index) {
     SoundBank *bank = &sound_state->banks[bank_index];
 
     if (bank->iop_heap == 0) {
@@ -1405,7 +1398,7 @@ int SoundDriver_FreeSequence(int bank_index) {
 }
 
 /* Starts a sequence playing (command 0x2030). 0, or -1 with the output off, a bad index or an empty slot. */
-int SoundDriver_PlaySequence(u32 bank_index, int value) {
+s32 SoundDriver_PlaySequence(u32 bank_index, s32 value) {
     SoundBank *bank;
 
     if (sound_state->active == 0) {
@@ -1425,7 +1418,7 @@ int SoundDriver_PlaySequence(u32 bank_index, int value) {
 }
 
 /* Whether a sequence is playing (command 0x2010); -1 for a bad index. */
-int SoundDriver_IsSequencePlaying(u32 bank_index) {
+s32 SoundDriver_IsSequencePlaying(u32 bank_index) {
     SoundBank *bank;
 
     if (bank_index >= 5U) {
@@ -1438,7 +1431,7 @@ int SoundDriver_IsSequencePlaying(u32 bank_index) {
 }
 
 /* Stops a sequence (command 0x2040). 0, or -1 for a bad index or an empty slot. */
-int SoundDriver_StopSequence(u32 bank_index) {
+s32 SoundDriver_StopSequence(u32 bank_index) {
     SoundBank *bank;
 
     if (bank_index >= 5) {
@@ -1454,7 +1447,7 @@ int SoundDriver_StopSequence(u32 bank_index) {
 }
 
 /* Pauses a sequence (command 0x2050). 0, or -1 for a bad index, an empty slot or a refusal. */
-int SoundDriver_PauseSequence(u32 bank_index) {
+s32 SoundDriver_PauseSequence(u32 bank_index) {
     SoundBank *bank;
 
     if (bank_index >= 5U) {
@@ -1470,7 +1463,7 @@ int SoundDriver_PauseSequence(u32 bank_index) {
 }
 
 /* Resumes a paused sequence (command 0x2060). 0, or -1 with the output off, a bad index, an empty slot or a refusal. */
-int SoundDriver_ResumeSequence(u32 bank_index) {
+s32 SoundDriver_ResumeSequence(u32 bank_index) {
     SoundBank *bank;
 
     if (sound_state->active == 0) {
@@ -1490,20 +1483,20 @@ int SoundDriver_ResumeSequence(u32 bank_index) {
 }
 
 /* Sets a sequence's volume (command 0x1060). */
-int SoundDriver_SetSequenceVolume(int bank_index, s16 value) {
+s32 SoundDriver_SetSequenceVolume(s32 bank_index, s16 value) {
     return SoundDriver_Remote(1, 0x1060, sound_state->banks[bank_index].sequence_id, value);
 }
 
 /* Starts a note in slot `slot` on a voice: queues, in the command list SoundDriver_FlushCommands sends,
    an optional program change, the pan (0x3F, centre, with mono output), the bend as two 7-bit halves,
    the volume and the note itself. Returns the slot; -1: output off or bad slot, -2: the list is full. */
-int SoundDriver_NoteOn(u32 slot, int voice_index, char channel, char program, char note,
+s32 SoundDriver_NoteOn(u32 slot, s32 voice_index, char channel, char program, char note,
         char volume, s16 bend, char pan) {
     SoundState *state = sound_state;
-    int *queue_size;
-    int queued;
-    int offset;
-    int length;
+    s32 *queue_size;
+    s32 queued;
+    s32 offset;
+    s32 length;
     u8 *out;
     SoundKey *key;
     SoundVoice *voice;
@@ -1512,7 +1505,7 @@ int SoundDriver_NoteOn(u32 slot, int voice_index, char channel, char program, ch
         return -1;
     }
 
-    queue_size = (int *)(state->dma_dest | EE_UNCACHED_ALIAS);
+    queue_size = (s32 *)((uptr)state->dma_dest | EE_UNCACHED_ALIAS);
     length = 0x19;
     if (program != -1) {
         length = 0x1B;
@@ -1524,7 +1517,7 @@ int SoundDriver_NoteOn(u32 slot, int voice_index, char channel, char program, ch
     }
 
     offset = queued + 4;
-    out = (u8 *)(((int)queue_size + offset) | EE_UNCACHED_ALIAS);
+    out = (u8 *)(((s32)queue_size + offset) | EE_UNCACHED_ALIAS);
     voice = &state->voices[voice_index];
     if (slot >= 0x7E) {
         return -1;
@@ -1556,7 +1549,7 @@ int SoundDriver_NoteOn(u32 slot, int voice_index, char channel, char program, ch
     *out++ = 2;
     *out++ = channel;
     *out++ = bend & MIDI_DATA_MASK;
-    *out++ = ((bend >> 7) + 0x40) & MIDI_DATA_MASK;
+    *out++ = ((bend >> 7) + 64) & MIDI_DATA_MASK;
     *out++ = 0xF9;
     *out++ = 0;
     *out++ = channel;
@@ -1576,12 +1569,12 @@ int SoundDriver_NoteOn(u32 slot, int voice_index, char channel, char program, ch
 
 /* Ends the note in a slot: queues its note command with velocity 0 and marks the slot stopped.
    0; -1: output off or bad slot, -2: the list is full. */
-int SoundDriver_NoteOff(u32 key_index) {
+s32 SoundDriver_NoteOff(u32 key_index) {
     u8 *write_ptr;
-    int *command_list;
+    s32 *command_list;
     SoundKey *key;
-    int list_used;
-    int write_offset;
+    s32 list_used;
+    s32 write_offset;
 
     if (sound_state->active == 0) {
         return -1;
@@ -1591,17 +1584,17 @@ int SoundDriver_NoteOff(u32 key_index) {
         return -1;
     }
 
-    command_list = (int *)(sound_state->dma_dest | EE_UNCACHED_ALIAS);
+    command_list = (s32 *)((uptr)sound_state->dma_dest | EE_UNCACHED_ALIAS);
     list_used = *command_list;
-    if ((u32)(list_used + 0xA) >= 0x3FC) {
+    if ((u32)(list_used + 10) >= 0x3FC) {
         return -2;
     }
 
     write_offset = list_used + 4;
-    write_ptr = (u8 *)(((int)command_list + write_offset) | EE_UNCACHED_ALIAS);
+    write_ptr = (u8 *)(((s32)command_list + write_offset) | EE_UNCACHED_ALIAS);
     key = (SoundKey *)sound_state->note_keys[key_index];
     *write_ptr++ = 0xFF;
-    // match: byte 0x18 of the voice (low byte of driver_voice_id), read as a byte
+    /* byte 0x18 of the voice (low byte of driver_voice_id), read as a byte */
     *write_ptr++ = (u8)sound_state->voices[key->voice].driver_voice_id;
     *write_ptr++ = 7;
     *write_ptr++ = 0xFD;
@@ -1618,11 +1611,11 @@ int SoundDriver_NoteOff(u32 key_index) {
 
 /* Changes the note in slot `slot`: queues a 10-byte command, kind 0 its volume, 1 its pan (0x3F with mono
    output), 2 its bend (as two 7-bit halves). 0; -1: output off or bad slot, -2: the list is full. */
-int SoundDriver_SetNoteControl(int kind, u32 slot, int value) {
+s32 SoundDriver_SetNoteControl(s32 kind, u32 slot, s32 value) {
     SoundState *state = sound_state;
-    int *queue_size;
-    int queued;
-    int offset;
+    s32 *queue_size;
+    s32 queued;
+    s32 offset;
     u8 *out;
     SoundKey *key;
     SoundVoice *voice;
@@ -1635,14 +1628,14 @@ int SoundDriver_SetNoteControl(int kind, u32 slot, int value) {
         return -1;
     }
 
-    queue_size = (int *)(state->dma_dest | EE_UNCACHED_ALIAS);
+    queue_size = (s32 *)((uptr)state->dma_dest | EE_UNCACHED_ALIAS);
     queued = *queue_size;
-    if ((u32)(queued + 0xA) >= 0x3FC) {
+    if ((u32)(queued + 10) >= 0x3FC) {
         return -2;
     }
 
     offset = queued + 4;
-    out = (u8 *)(((int)queue_size + offset) | EE_UNCACHED_ALIAS);
+    out = (u8 *)(((s32)queue_size + offset) | EE_UNCACHED_ALIAS);
     key = (SoundKey *)state->note_keys[slot];
     voice = &state->voices[key->voice];
     *out++ = 0xFF;
@@ -1678,7 +1671,7 @@ int SoundDriver_SetNoteControl(int kind, u32 slot, int value) {
         *out++ = key->note;
         *out++ = slot;
         out[0] = value & MIDI_DATA_MASK;
-        out[1] = ((value >> 7) + 0x40) & MIDI_DATA_MASK;
+        out[1] = ((value >> 7) + 64) & MIDI_DATA_MASK;
         break;
     }
 
@@ -1688,24 +1681,24 @@ int SoundDriver_SetNoteControl(int kind, u32 slot, int value) {
 }
 
 /* Queues a program change (0xC0 + channel, program) for a voice. 0; -1: output off, -2: the list is full. */
-int SoundDriver_ProgramChange(int voice_index, char first_value, char second_value) {
-    int *command_list;
-    int list_used;
-    int write_offset;
+s32 SoundDriver_ProgramChange(s32 voice_index, char first_value, char second_value) {
+    s32 *command_list;
+    s32 list_used;
+    s32 write_offset;
     u8 *write_ptr;
 
     if (sound_state->active == 0) {
         return -1;
     }
 
-    command_list = (int *)(sound_state->dma_dest | EE_UNCACHED_ALIAS);
+    command_list = (s32 *)((uptr)sound_state->dma_dest | EE_UNCACHED_ALIAS);
     list_used = *command_list;
     if ((u32)(list_used + 5) >= 0x3FC) {
         return -2;
     }
 
     write_offset = list_used + 4;
-    write_ptr = (u8 *)(((int)command_list + write_offset) | EE_UNCACHED_ALIAS);
+    write_ptr = (u8 *)(((s32)command_list + write_offset) | EE_UNCACHED_ALIAS);
     *write_ptr++ = 0xFF;
     *write_ptr++ = (u8)sound_state->voices[voice_index].driver_voice_id;
     *write_ptr++ = 2;
@@ -1719,23 +1712,23 @@ int SoundDriver_ProgramChange(int voice_index, char first_value, char second_val
 /* Sends the queued note commands (sound_command_list, its byte count first) to the driver's buffer on the
    IOP, waits for the DMA, empties the list and has the driver run it (command 0x1080). Once a frame.
    0, or -1 with the output off or when the DMA could not start. */
-int SoundDriver_FlushCommands(void) {
-    int *flag;
-    int size;
-    int transfer_id;
-    int dest;
+s32 SoundDriver_FlushCommands(void) {
+    s32 *flag;
+    s32 size;
+    s32 transfer_id;
+    s32 dest;
 
     if (sound_state->active == 0) {
         return -1;
     }
 
-    flag = (int *)(sound_state->dma_dest | EE_UNCACHED_ALIAS);
+    flag = (s32 *)((uptr)sound_state->dma_dest | EE_UNCACHED_ALIAS);
     size = *flag + 4;
     while (size & 0xF) {
         size++;
     }
 
-    dest = sound_state->dma_dest;
+    dest = (s32)sound_state->dma_dest;
     sound_command_dma.dest = sound_state->dma_src;
     sound_command_dma.src = dest;
     sound_command_dma.size = size;
@@ -1756,7 +1749,7 @@ int SoundDriver_FlushCommands(void) {
 
 /* Opens a file as stream `stream & 1` (command 0x3000 with the file name), then gives the stream its
    buffer (0x3040); stops it (0x3030) if that fails. Returns the stream, or -1. */
-int SoundDriver_OpenStreamFile(int stream, char *file_name, int value) {
+s32 SoundDriver_OpenStreamFile(s32 stream, char *file_name, s32 value) {
     strcpy(sound_rpc_file_name, file_name);
     stream &= 1;
     sceSifCallRpc(&sound_rpc_client, stream | SOUND_STREAM_OPEN_CMD, 0, sound_rpc_file_name, 0x100,
@@ -1776,7 +1769,7 @@ int SoundDriver_OpenStreamFile(int stream, char *file_name, int value) {
 
 /* Starts a stream (command 0x3040) and sends it the name of the file to play (command 0x30A0 + stream);
    stops it again (0x3030) if either fails. Returns the stream, or -1. */
-int SoundDriver_PlayStreamFile(int stream, char *file_name, int value) {
+s32 SoundDriver_PlayStreamFile(s32 stream, char *file_name, s32 value) {
     if (SoundDriver_Remote(1, 0x3040, stream, value) != 0) {
         SoundDriver_Remote(1, 0x3030, stream);
 
@@ -1796,17 +1789,17 @@ int SoundDriver_PlayStreamFile(int stream, char *file_name, int value) {
 }
 
 /* Sets a stream to play straight from the disc (command 0x30C0). Returns the stream, or -1 on failure. */
-int SoundDriver_SetStreamSector(int stream, int sector, int buffer_size) {
+s32 SoundDriver_SetStreamSector(s32 stream, s32 sector, s32 buffer_size) {
     return (SoundDriver_Remote(1, 0x30C0, stream, sector, buffer_size) == 0) ? stream : -1;
 }
 
 /* Stores reverb settings (mode, depths, delay, feedback) for SPU2 core 1 in the first free of the four
    slots; returns the slot, or -2 when all are taken. */
-int SoundDriver_AddReverb(int effect_flags, s16 depth_l, s16 depth_r, s16 delay, s16 feedback,
+s32 SoundDriver_AddReverb(s32 effect_flags, s16 depth_l, s16 depth_r, s16 delay, s16 feedback,
         s16 aux_level_l, s16 aux_level_r) {
     SoundEffectFields *effect;
-    int i;
-    int slot;
+    s32 i;
+    s32 slot;
 
     for (effect = (SoundEffectFields *)sound_state->effects, i = 0; i < 4; i++, effect++) {
         if (effect->core != -1) {
@@ -1835,7 +1828,7 @@ int SoundDriver_AddReverb(int effect_flags, s16 depth_l, s16 depth_r, s16 delay,
 }
 
 /* Frees a reverb slot; 0, or -1 for a bad index or a free slot. */
-int SoundDriver_FreeReverb(u32 effect_index) {
+s32 SoundDriver_FreeReverb(u32 effect_index) {
     SoundEffectFields *effect;
 
     if (effect_index >= 5U) {
@@ -1862,9 +1855,9 @@ void SoundDriver_ApplyReverb(u32 effect_index) {
 }
 
 /* Opens the file (retrying until it works), takes its size, and rounds it up to a multiple of 64. */
-static int SoundDriver_GetFileSize(char *name) {
-    int handle;
-    int size;
+static s32 SoundDriver_GetFileSize(char *name) {
+    s32 handle;
+    s32 size;
 
     do {
         do {
@@ -1886,7 +1879,7 @@ static int SoundDriver_GetFileSize(char *name) {
 
 /* Loads a file into IOP memory at addr (sceSifLoadIopHeap, retried until it works) and remembers the
    first address it loaded to. Returns 0. */
-static int SoundDriver_LoadIopFile(char *name, void *addr) {
+static s32 SoundDriver_LoadIopFile(char *name, void *addr) {
     if (sound_state->load_addr == NULL) {
         sound_state->load_addr = addr;
     }

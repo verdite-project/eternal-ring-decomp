@@ -2,7 +2,7 @@
 #define ER_ITEM_ITEM_W29_C_H
 
 #include "common.h"
-#include "sound/sound.h"
+#include "game/sound.h"
 
 typedef struct {
     u8 pad_00[0xB0]; /* 0x00 */

@@ -4,7 +4,7 @@
 #include "common.h"
 #include "core/display.h"
 #include "core/game.h"
-#include "sound/sound.h"
+#include "game/sound.h"
 
 typedef struct {
     s32 slot_active[4]; /* 0x00 */

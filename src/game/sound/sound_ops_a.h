@@ -2,7 +2,7 @@
 #define ER_SOUND_SOUND_OPS_A_H
 
 #include "common.h"
-#include "sound/sound.h"
+#include "game/sound.h"
 
 typedef struct {
     s8 active; /* 0x00 */

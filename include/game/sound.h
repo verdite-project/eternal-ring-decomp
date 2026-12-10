@@ -3,6 +3,116 @@
 
 #include "common.h"
 
+/* SoundDriver_Remote command bits: the reply is taken into a buffer; a buffer is sent with the command */
+#define SOUND_COMMAND_REPLY 0x80000
+#define SOUND_COMMAND_SENDS_BUFFER 0x40000
+/* stream commands: the stream number (0 or 1) is added to the base */
+#define SOUND_STREAM_OPEN_CMD 0x3000 /* opens the file named in the RPC buffer as the stream */
+#define SOUND_STREAM_FILE_NAME_CMD 0x30A0 /* sends the stream the name of the file to play */
+/* SoundEffectFields.mode bit: the reverb clears its work area */
+#define SOUND_REVERB_MODE_CLEAR_WORK 0x100
+
+/* a MIDI data byte: 7 bits, the low half of a 14-bit bend or value */
+#define MIDI_DATA_MASK 0x7F
+
+/* one of the 16 voices, SoundState.voices[n]: a header (two copies on the IOP) and its sample data
+   (an IOP copy at iop_heap, sent on to sound memory at sample_spu_addr) */
+typedef struct {
+    s32 stereo_header_block; /* IOP block of the header, the stereo copy; 0 when free */
+    s32 mono_header_block; /* IOP block of the mono copy (driver command 0x1070 makes it) */
+    s32 iop_heap; /* IOP copy of the samples, 0 when freed */
+    s32 sample_spu_addr; /* where the samples are in sound memory */
+    s32 header_size; /* size of each header copy */
+    s32 sample_size; /* size of the block at iop_heap */
+    s16 driver_voice_id; /* the driver's id for the voice */
+    s8 dma_channel; /* the transfer channel of the samples (commands 0x80, 0x90) */
+    s8 voice_flags; /* flag sent with the voice load commands */
+    s32 stereo_selected; /* 1: the stereo copy is in use, 0: the mono one */
+} SoundVoice;
+
+/* SoundState.banks[4]: a sequence (the .sq data of a BGM, on the IOP) and the voice it plays */
+typedef struct {
+    s32 iop_heap; /* IOP memory, 0 when freed */
+    s32 iop_size; /* the size of the data at iop_heap */
+    s32 voice;
+    s32 sequence_id; /* the driver's id for the sequence */
+} SoundBank;
+
+/* 0x18 bytes of reverb settings, copied whole (byte-aligned) */
+typedef struct {
+    s8 bytes[0x18];
+} SoundEffectParams;
+
+/* SoundEffectParams field by field: the reverb settings SoundDriver_AddReverb stores (the layout of
+   sceSdEffectAttr: core, mode, depth, delay, feedback) */
+typedef struct {
+    s32 core; /* the SPU2 core; -1 when the slot is free */
+    s32 mode; /* the reverb mode, with 0x100 (clear the work area) added */
+    s16 depth_l; /* the left depth */
+    s16 depth_r; /* the right depth */
+    s32 delay; /* the reverb delay */
+    s32 feedback; /* the reverb feedback */
+    s16 aux_level_l; /* fifth reverb parameter, stored */
+    s16 aux_level_r; /* sixth reverb parameter, stored */
+} SoundEffectFields;
+
+/* sound_rpc_buffer: the record SoundDriver_Remote sends the sound driver; the reply lands on it */
+typedef struct {
+    void *self; /* the record itself, then the driver's answer */
+    s32 args[63];
+} SoundRpcRequest;
+
+/* sound_upload: a block being sent to the IOP in pieces of 0x4000 bytes (SoundDriver_StartUpload, SoundDriver_StepUpload) */
+typedef struct {
+    s32 dest;
+    s32 src;
+    s32 remaining;
+    s32 padded_size; /* the piece's size rounded up to 16 */
+    s32 piece_size;
+    s32 dma_id;
+    s32 active;
+} SoundUpload;
+
+/* sound_dma, sound_command_dma: the DMA descriptor handed to sceSifSetDma */
+typedef struct {
+    s32 src;
+    s32 dest;
+    s32 size;
+    s32 mode;
+} SoundDmaRequest;
+
+/* SoundState.note_keys[n] with its signs: the note sounding in slot n (SoundDriver_NoteOn fills it) */
+typedef struct {
+    s8 voice; /* index into SoundState.voices */
+    u8 channel; /* the MIDI channel of the note */
+    u8 note; /* the note number */
+    s8 sounding; /* 1 while it sounds, -1 once stopped */
+} SoundKey;
+
+/* the sound driver state (sound_state_storage in sound/sound.c) */
+typedef struct {
+    SoundVoice voices[16];
+    SoundBank banks[4];
+    s8 note_keys[126]
+                [4]; /* the note slots, 4 bytes each (SoundKey): all -1 after SoundDriver_Init */
+    u8 pad_438[0x08];
+    SoundEffectParams effects[4]; /* stored reverb settings */
+    SoundEffectParams effect; /* the one sent to the driver last */
+    void *load_addr; /* first IOP heap load's address */
+    s32 sample_area_start; /* where the samples start in sound memory */
+    u32 spu_used_end; /* end of the used sound memory */
+    s32 dma_src;
+    s32 iop_buffer; /* the IOP buffer the streams are read into */
+    s32 *dma_dest;
+    s32 volume; /* the volume the driver was last given */
+    u16 stereo; /* 1 when stereo output is on (0 mutes the voices) */
+    u16 active;
+    u8 pad_4D8[0x08]; /* the block in .bss is 0x4E0 bytes */
+} SoundState;
+
+/* shared COMMON filename buffer (0x01B7B900) */
+extern char sound_rpc_file_name[];
+
 s32 SoundDriver_Init(void);
 void SoundDriver_ReleaseAll(void);
 s32 SoundDriver_Remote(s32 blocking, ...);

@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 59 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 3 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 68 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 43 |
 | 1 | subsystem clear, exact role guessed | 1 |
-| 0 | best guess | 1868 |
+| 0 | best guess | 1819 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -99,6 +99,55 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001CA078` | `Vector_Cross` 0 -> `Vector_Cross` 3 | vopmula/vopmsub: the cross product of the two vectors. |
 | 2026-12-10 | `001CA090` | `Vector_WeightedSum4` 0 -> `Vector_WeightedSum4` 3 | vmulax/vmadday/vmaddaz/vmaddw.xyz of four vectors by the four components of weights. |
 | 2026-12-10 | `001CA0C0` | `Vector_Normalize` 0 -> `Vector_Normalize` 3 | Squared length, vsqrt, then 1 / length with vdiv and a multiply: the x, y, z of src scaled to length 1. |
+| 2026-12-10 | `001CB528` | `SoundDriver_Init` 0 -> `SoundDriver_Init` 3 | body (SDK calls and driver command ids): Starts the sound driver: binds its RPC service on the IOP, then resets the driver state, |
+| 2026-12-10 | `001CB750` | `SoundDriver_ReleaseAll` 0 -> `SoundDriver_ReleaseAll` 2 | body (SDK calls and driver command ids): Turns the sound output off, stops both streams (command 0x3030), frees every sequence and voice and |
+| 2026-12-10 | `001CB808` | `SoundDriver_Remote` 0 -> `SoundDriver_Remote` 3 | body (SDK calls and driver command ids): Sends a command and its arguments to the sound driver on the IOP (fssnd_Remote) and returns the |
+| 2026-12-10 | `001CB918` | `SoundDriver_StartUpload` 0 -> `SoundDriver_StartUpload` 3 | body (SDK calls and driver command ids): Starts sending size bytes at src to dest in IOP memory, 0x4000 bytes at a time (SoundDriver_StepUpload |
+| 2026-12-10 | `001CBA08` | `SoundDriver_StepUpload` 0 -> `SoundDriver_StepUpload` 3 | body (SDK calls and driver command ids): Keeps the upload SoundDriver_StartUpload started going: once the piece in flight has arrived it is |
+| 2026-12-10 | `001CBB48` | `SoundDriver_EnableOutput` 0 -> `SoundDriver_EnableOutput` 3 | body (SDK calls and driver command ids): Turns the sound output on, once. |
+| 2026-12-10 | `001CBB88` | `SoundDriver_DisableOutput` 0 -> `SoundDriver_DisableOutput` 3 | body (SDK calls and driver command ids): Turns the sound output off if it is on. |
+| 2026-12-10 | `001CBBC0` | `SoundDriver_SetMono` 0 -> `SoundDriver_SetMono` 2 | body (SDK calls and driver command ids): Mono output (the sound option): tells the driver (command 0xC0, 0) and switches every loaded voice |
+| 2026-12-10 | `001CBD00` | `SoundDriver_SetStereo` 0 -> `SoundDriver_SetStereo` 2 | body (SDK calls and driver command ids): Stereo output (the sound option): tells the driver (command 0xC0, 1) and switches every loaded voice |
+| 2026-12-10 | `001CBE48` | `SoundDriver_FindFreeVoice` 0 -> `SoundDriver_FindFreeVoice` 3 | body (SDK calls and driver command ids): The index of the first free voice, or -1 when all 16 are taken. |
+| 2026-12-10 | `001CC0C8` | `SoundDriver_LoadVoice` 0 -> `SoundDriver_LoadVoice` 2 | body (SDK calls and driver command ids): Loads a voice from memory: header data to its two IOP blocks, sample data to sound memory. |
+| 2026-12-10 | `001CC348` | `SoundDriver_LoadVoiceBuffered` 0 -> `SoundDriver_LoadVoiceBuffered` 2 | body (SDK calls and driver command ids): Loads a voice from memory like SoundDriver_LoadVoice, but sends the sample data through a temporary |
+| 2026-12-10 | `001CC6A0` | `SoundDriver_BindIopVoice` 0 -> `SoundDriver_BindIopVoice` 2 | body (SDK calls and driver command ids): Sets up a free voice from data that is already on the IOP: its first header block and its |
+| 2026-12-10 | `001CC848` | `SoundDriver_ResendVoiceSamples` 0 -> `SoundDriver_ResendVoiceSamples` 2 | body (SDK calls and driver command ids): Sets a voice's transfer channel and sends its samples from the IOP copy to sound memory again; |
+| 2026-12-10 | `001CC8B0` | `SoundDriver_MoveVoiceSamples` 0 -> `SoundDriver_MoveVoiceSamples` 2 | body (SDK calls and driver command ids): Moves a voice's samples to spu_addr in sound memory (sent again from the IOP copy over channel) and |
+| 2026-12-10 | `001CC988` | `SoundDriver_IsTransferDone` 0 -> `SoundDriver_IsTransferDone` 2 | body (SDK calls and driver command ids): Asks the driver (command 0x80 without waiting) whether the sample transfer on a channel has finished; |
+| 2026-12-10 | `001CC9B0` | `SoundDriver_FreeVoice` 0 -> `SoundDriver_FreeVoice` 2 | body (SDK calls and driver command ids): Frees a voice: its IOP sample copy and both header copies, then finds the end of the used sound memory |
+| 2026-12-10 | `001CCAB0` | `SoundDriver_FreeSampleBuffer` 0 -> `SoundDriver_FreeSampleBuffer` 2 | body (SDK calls and driver command ids): Frees the IOP copy of a voice's samples, which is no longer needed once they are in sound memory; |
+| 2026-12-10 | `001CCB08` | `SoundDriver_CompactMemory` 0 -> `SoundDriver_CompactMemory` 2 | body (SDK calls and driver command ids): Packs sound memory: sorts the voices by where their sample data sits, moves each one down |
+| 2026-12-10 | `001CCD98` | `SoundDriver_SetVoiceAddress` 0 -> `SoundDriver_SetVoiceAddress` 2 | body (SDK calls and driver command ids): Sets where in sound memory a voice's data goes. |
+| 2026-12-10 | `001CCDC0` | `SoundDriver_SetVoicePriority` 0 -> `SoundDriver_SetVoicePriority` 2 | body (SDK calls and driver command ids): Sets the priority of a voice's synth port (command 0x1040). |
+| 2026-12-10 | `001CCDE0` | `SoundDriver_SetVoiceMaxPolyphony` 0 -> `SoundDriver_SetVoiceMaxPolyphony` 2 | body (SDK calls and driver command ids): Sets how many SPU2 voices a voice's synth port may sound at once (command 0x1050). |
+| 2026-12-10 | `001CCE00` | `SoundDriver_SetVoiceVolume` 0 -> `SoundDriver_SetVoiceVolume` 2 | body (SDK calls and driver command ids): Sets a voice's volume (command 0x1060). 0, or -1 for a bad index or a free voice. |
+| 2026-12-10 | `001CCE58` | `SoundDriver_SetVoiceMono` 0 -> `SoundDriver_SetVoiceMono` 2 | body (SDK calls and driver command ids): SoundDriver_SetMono for one voice and the sequences that play it: output off while the voice is |
+| 2026-12-10 | `001CCF60` | `SoundDriver_SetVoiceStereo` 0 -> `SoundDriver_SetVoiceStereo` 2 | body (SDK calls and driver command ids): SoundDriver_SetStereo for one voice and the sequences that play it. 0, or -1 if the driver refused. |
+| 2026-12-10 | `001CD068` | `SoundDriver_LoadSequenceFile` 0 -> `SoundDriver_LoadSequenceFile` 2 | body (SDK calls and driver command ids): Loads a sequence file to the IOP and hands it to the driver with the voice it plays (commands 0x1010, |
+| 2026-12-10 | `001CD1D0` | `SoundDriver_LoadSequence` 0 -> `SoundDriver_LoadSequence` 2 | body (SDK calls and driver command ids): Loads a sequence from memory into the first free of the four sequence slots: allocates IOP memory for |
+| 2026-12-10 | `001CD360` | `SoundDriver_BindIopSequence` 0 -> `SoundDriver_BindIopSequence` 2 | body (SDK calls and driver command ids): Takes the first free sequence slot for sequence data already in IOP memory and hands it and its voice |
+| 2026-12-10 | `001CD468` | `SoundDriver_FreeSequence` 0 -> `SoundDriver_FreeSequence` 2 | body (SDK calls and driver command ids): Frees a sequence's IOP memory; 0, or -1 if it held none or the free failed. |
+| 2026-12-10 | `001CD4C8` | `SoundDriver_PlaySequence` 0 -> `SoundDriver_PlaySequence` 2 | body (SDK calls and driver command ids): Starts a sequence playing (command 0x2030). 0, or -1 with the output off, a bad index or an empty slot. |
+| 2026-12-10 | `001CD530` | `SoundDriver_IsSequencePlaying` 0 -> `SoundDriver_IsSequencePlaying` 2 | body (SDK calls and driver command ids): Whether a sequence is playing (command 0x2010); -1 for a bad index. |
+| 2026-12-10 | `001CD570` | `SoundDriver_StopSequence` 0 -> `SoundDriver_StopSequence` 2 | body (SDK calls and driver command ids): Stops a sequence (command 0x2040). 0, or -1 for a bad index or an empty slot. |
+| 2026-12-10 | `001CD5C8` | `SoundDriver_PauseSequence` 0 -> `SoundDriver_PauseSequence` 2 | body (SDK calls and driver command ids): Pauses a sequence (command 0x2050). 0, or -1 for a bad index, an empty slot or a refusal. |
+| 2026-12-10 | `001CD620` | `SoundDriver_ResumeSequence` 0 -> `SoundDriver_ResumeSequence` 2 | body (SDK calls and driver command ids): Resumes a paused sequence (command 0x2060). 0, or -1 with the output off, a bad index, an empty slot or a refusal. |
+| 2026-12-10 | `001CD680` | `SoundDriver_SetSequenceVolume` 0 -> `SoundDriver_SetSequenceVolume` 2 | body (SDK calls and driver command ids): Sets a sequence's volume (command 0x1060). |
+| 2026-12-10 | `001CD6B8` | `SoundDriver_NoteOn` 0 -> `SoundDriver_NoteOn` 2 | body (SDK calls and driver command ids): Starts a note in slot `slot` on a voice: queues, in the command list SoundDriver_FlushCommands sends, |
+| 2026-12-10 | `001CD8D8` | `SoundDriver_NoteOff` 0 -> `SoundDriver_NoteOff` 2 | body (SDK calls and driver command ids): Ends the note in a slot: queues its note command with velocity 0 and marks the slot stopped. |
+| 2026-12-10 | `001CD9C8` | `SoundDriver_SetNoteControl` 0 -> `SoundDriver_SetNoteControl` 2 | body (SDK calls and driver command ids): Changes the note in slot `slot`: queues a 10-byte command, kind 0 its volume, 1 its pan (0x3F with mono |
+| 2026-12-10 | `001CDB60` | `SoundDriver_ProgramChange` 0 -> `SoundDriver_ProgramChange` 2 | body (SDK calls and driver command ids): Queues a program change (0xC0 + channel, program) for a voice. 0; -1: output off, -2: the list is full. |
+| 2026-12-10 | `001CDC08` | `SoundDriver_FlushCommands` 0 -> `SoundDriver_FlushCommands` 2 | body (SDK calls and driver command ids): Sends the queued note commands (sound_command_list, its byte count first) to the driver's buffer on the |
+| 2026-12-10 | `001CDCE0` | `SoundDriver_OpenStreamFile` 0 -> `SoundDriver_OpenStreamFile` 2 | body (SDK calls and driver command ids): Opens a file as stream `stream & 1` (command 0x3000 with the file name), then gives the stream its |
+| 2026-12-10 | `001CDDA0` | `SoundDriver_PlayStreamFile` 0 -> `SoundDriver_PlayStreamFile` 2 | body (SDK calls and driver command ids): Starts a stream (command 0x3040) and sends it the name of the file to play (command 0x30A0 + stream); |
+| 2026-12-10 | `001CDE58` | `SoundDriver_SetStreamSector` 0 -> `SoundDriver_SetStreamSector` 2 | body (SDK calls and driver command ids): Sets a stream to play straight from the disc (command 0x30C0). Returns the stream, or -1 on failure. |
+| 2026-12-10 | `001CDEA0` | `SoundDriver_AddReverb` 0 -> `SoundDriver_AddReverb` 2 | body (SDK calls and driver command ids): Stores reverb settings (mode, depths, delay, feedback) for SPU2 core 1 in the first free of the four |
+| 2026-12-10 | `001CDF78` | `SoundDriver_FreeReverb` 0 -> `SoundDriver_FreeReverb` 2 | body (SDK calls and driver command ids): Frees a reverb slot; 0, or -1 for a bad index or a free slot. |
+| 2026-12-10 | `001CDFD0` | `SoundDriver_ApplyReverb` 0 -> `SoundDriver_ApplyReverb` 2 | body (SDK calls and driver command ids): Sends the settings of a reverb slot to the driver (command 0x40070), waiting for the call. |
+| 2026-12-10 | `001CE038` | `SoundDriver_GetFileSize` 0 -> `SoundDriver_GetFileSize` 3 | body (SDK calls and driver command ids): Opens the file (retrying until it works), takes its size, and rounds it up to a multiple of 64. |
+| 2026-12-10 | `001CE0D8` | `SoundDriver_LoadIopFile` 0 -> `SoundDriver_LoadIopFile` 3 | body (SDK calls and driver command ids): Loads a file into IOP memory at addr (sceSifLoadIopHeap, retried until it works) and remembers the |
+| 2026-12-10 | `001CBE90` | `SoundDriver_LoadVoiceFiles` 0 -> `SoundDriver_LoadVoiceFiles` 2 | body (SDK calls and driver command ids): Loads a voice from files: the header file to its two IOP blocks and, if one is named, the sample file. |
 
 ## Functions
 
@@ -1986,52 +2035,52 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001CB478` | Pad_RequestAnalog | 3 | When the pad can switch modes, sets its requested mode to analog with the lock flag and returns TRUE. |
 | `001CB4C0` | Pad_RequestPressure | 3 | When the pad has pressure-sensitive buttons, sets its requested mode to pressure and returns TRUE. |
 | `001CB500` | Pad_GetMode | 3 | Returns the slot's current mode. |
-| `001CB528` | SoundDriver_Init | 0 | inherited from the handover, not reviewed (handover note: binds fssnd IOP RPC service and resets all sound driver slots) |
-| `001CB750` | SoundDriver_ReleaseAll | 0 | inherited from the handover, not reviewed (handover note: stops output and frees all loaded sequences, voices, and driver resources) |
-| `001CB808` | SoundDriver_Remote | 0 | inherited from the handover, not reviewed (handover note: sends varargs command packet to fssnd IOP server over SIF RPC) |
-| `001CB918` | SoundDriver_StartUpload | 0 | inherited from the handover, not reviewed (handover note: begins chunked SIF DMA upload of sound data to IOP memory) |
-| `001CBA08` | SoundDriver_StepUpload | 0 | inherited from the handover, not reviewed (handover note: advances active chunked SIF DMA upload to IOP memory) |
-| `001CBB48` | SoundDriver_EnableOutput | 0 | inherited from the handover, not reviewed (handover note: unmutes SPU2 master output volume via fssnd RPC) |
-| `001CBB88` | SoundDriver_DisableOutput | 0 | inherited from the handover, not reviewed (handover note: mutes SPU2 master output volume via fssnd RPC) |
-| `001CBBC0` | SoundDriver_SetMono | 0 | inherited from the handover, not reviewed (handover note: switches all loaded voices to mono output headers) |
-| `001CBD00` | SoundDriver_SetStereo | 0 | inherited from the handover, not reviewed (handover note: switches all loaded voices to stereo output headers) |
-| `001CBE48` | SoundDriver_FindFreeVoice | 0 | inherited from the handover, not reviewed (handover note: returns index of first unused voice slot or -1) |
-| `001CBE90` | SoundDriver_LoadVoiceFiles | 0 | inherited from the handover, not reviewed (handover note: loads HD/BD voice files directly from IOP filesystem into SPU2 memory) |
-| `001CC0C8` | SoundDriver_LoadVoice | 0 | inherited from the handover, not reviewed (handover note: uploads HD/BD voice buffers from EE memory into IOP and SPU2 memory) |
-| `001CC348` | SoundDriver_LoadVoiceBuffered | 0 | inherited from the handover, not reviewed (handover note: uploads HD/BD voice buffers using a temporary IOP streaming buffer) |
-| `001CC6A0` | SoundDriver_BindIopVoice | 0 | inherited from the handover, not reviewed (handover note: registers voice header and samples already resident in IOP memory) |
-| `001CC848` | SoundDriver_ResendVoiceSamples | 0 | inherited from the handover, not reviewed (handover note: re-transfers a voice slot sample buffer from IOP to SPU2 memory) |
-| `001CC8B0` | SoundDriver_MoveVoiceSamples | 0 | inherited from the handover, not reviewed (handover note: relocates a voice slot sample buffer to a new SPU2 address) |
-| `001CC988` | SoundDriver_IsTransferDone | 0 | inherited from the handover, not reviewed (handover note: queries whether SPU2 sample DMA transfer has completed) |
-| `001CC9B0` | SoundDriver_FreeVoice | 0 | inherited from the handover, not reviewed (handover note: frees IOP heap buffers for a voice slot and clears its state) |
-| `001CCAB0` | SoundDriver_FreeSampleBuffer | 0 | inherited from the handover, not reviewed (handover note: frees only the IOP sample buffer for a voice slot after SPU2 transfer) |
-| `001CCB08` | SoundDriver_CompactMemory | 0 | inherited from the handover, not reviewed (handover note: compacts remaining voice sample allocations down to SPU2 base address) |
-| `001CCD98` | SoundDriver_SetVoiceAddress | 0 | inherited from the handover, not reviewed (handover note: records a voice slot SPU2 sample base address) |
-| `001CCDC0` | SoundDriver_SetVoicePriority | 0 | inherited from the handover, not reviewed (handover note: sets playback priority for a voice slot) |
-| `001CCDE0` | SoundDriver_SetVoiceMaxPolyphony | 0 | inherited from the handover, not reviewed (handover note: sets maximum simultaneous polyphony for a voice slot) |
-| `001CCE00` | SoundDriver_SetVoiceVolume | 0 | inherited from the handover, not reviewed (handover note: sets playback volume for a voice slot via fssnd RPC) |
-| `001CCE58` | SoundDriver_SetVoiceMono | 0 | inherited from the handover, not reviewed (handover note: switches a single voice slot to mono header mode) |
-| `001CCF60` | SoundDriver_SetVoiceStereo | 0 | inherited from the handover, not reviewed (handover note: switches a single voice slot to stereo header mode) |
-| `001CD068` | SoundDriver_LoadSequenceFile | 0 | inherited from the handover, not reviewed (handover note: loads an SQ sequence file from IOP filesystem and binds it to a voice) |
-| `001CD1D0` | SoundDriver_LoadSequence | 0 | inherited from the handover, not reviewed (handover note: uploads an SQ sequence buffer from EE memory and binds it to a voice) |
-| `001CD360` | SoundDriver_BindIopSequence | 0 | inherited from the handover, not reviewed (handover note: binds an SQ sequence already resident in IOP memory to a voice) |
-| `001CD468` | SoundDriver_FreeSequence | 0 | inherited from the handover, not reviewed (handover note: frees IOP heap memory for a sequence slot and clears it) |
-| `001CD4C8` | SoundDriver_PlaySequence | 0 | inherited from the handover, not reviewed (handover note: starts playback of a loaded sequence slot via fssnd RPC) |
-| `001CD530` | SoundDriver_IsSequencePlaying | 0 | inherited from the handover, not reviewed (handover note: queries whether a sequence slot is currently playing) |
-| `001CD570` | SoundDriver_StopSequence | 0 | inherited from the handover, not reviewed (handover note: stops playback of a sequence slot via fssnd RPC) |
-| `001CD5C8` | SoundDriver_PauseSequence | 0 | inherited from the handover, not reviewed (handover note: pauses playback of a sequence slot via fssnd RPC) |
-| `001CD620` | SoundDriver_ResumeSequence | 0 | inherited from the handover, not reviewed (handover note: resumes playback of a paused sequence slot via fssnd RPC) |
-| `001CD680` | SoundDriver_SetSequenceVolume | 0 | inherited from the handover, not reviewed (handover note: sets playback volume for a sequence slot via fssnd RPC) |
-| `001CD6B8` | SoundDriver_NoteOn | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI note-on command into the per-frame sound command list) |
-| `001CD8D8` | SoundDriver_NoteOff | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI note-off command for an active note slot) |
-| `001CD9C8` | SoundDriver_SetNoteControl | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI volume, pan, or pitch-bend change for an active note slot) |
-| `001CDB60` | SoundDriver_ProgramChange | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI program-change command for a voice slot and channel) |
-| `001CDC08` | SoundDriver_FlushCommands | 0 | inherited from the handover, not reviewed (handover note: DMAs queued MIDI commands to IOP and triggers fssnd processing) |
-| `001CDCE0` | SoundDriver_OpenStreamFile | 0 | inherited from the handover, not reviewed (handover note: opens an ADS stream file on IOP and allocates its stream buffer) |
-| `001CDDA0` | SoundDriver_PlayStreamFile | 0 | inherited from the handover, not reviewed (handover note: allocates a stream buffer and starts ADS stream playback from filename) |
-| `001CDE58` | SoundDriver_SetStreamSector | 0 | inherited from the handover, not reviewed (handover note: configures an ADS stream to read directly from a disc sector) |
-| `001CDEA0` | SoundDriver_AddReverb | 0 | inherited from the handover, not reviewed (handover note: stores SPU2 reverb parameters into the first free effect slot) |
-| `001CDF78` | SoundDriver_FreeReverb | 0 | inherited from the handover, not reviewed (handover note: releases a reverb effect slot) |
-| `001CDFD0` | SoundDriver_ApplyReverb | 0 | inherited from the handover, not reviewed (handover note: uploads a reverb effect slot to SPU2 via fssnd RPC) |
-| `001CE038` | SoundDriver_GetFileSize | 0 | inherited from the handover, not reviewed (handover note: opens an IOP file, measures its size, and rounds up to 64 bytes) |
-| `001CE0D8` | SoundDriver_LoadIopFile | 0 | inherited from the handover, not reviewed (handover note: loads a file into an IOP heap address via sceSifLoadIopHeap with retry) |
+| `001CB528` | SoundDriver_Init | 3 | body (SDK calls and driver command ids): Starts the sound driver: binds its RPC service on the IOP, then resets the driver state, |
+| `001CB750` | SoundDriver_ReleaseAll | 2 | body (SDK calls and driver command ids): Turns the sound output off, stops both streams (command 0x3030), frees every sequence and voice and |
+| `001CB808` | SoundDriver_Remote | 3 | body (SDK calls and driver command ids): Sends a command and its arguments to the sound driver on the IOP (fssnd_Remote) and returns the |
+| `001CB918` | SoundDriver_StartUpload | 3 | body (SDK calls and driver command ids): Starts sending size bytes at src to dest in IOP memory, 0x4000 bytes at a time (SoundDriver_StepUpload |
+| `001CBA08` | SoundDriver_StepUpload | 3 | body (SDK calls and driver command ids): Keeps the upload SoundDriver_StartUpload started going: once the piece in flight has arrived it is |
+| `001CBB48` | SoundDriver_EnableOutput | 3 | body (SDK calls and driver command ids): Turns the sound output on, once. |
+| `001CBB88` | SoundDriver_DisableOutput | 3 | body (SDK calls and driver command ids): Turns the sound output off if it is on. |
+| `001CBBC0` | SoundDriver_SetMono | 2 | body (SDK calls and driver command ids): Mono output (the sound option): tells the driver (command 0xC0, 0) and switches every loaded voice |
+| `001CBD00` | SoundDriver_SetStereo | 2 | body (SDK calls and driver command ids): Stereo output (the sound option): tells the driver (command 0xC0, 1) and switches every loaded voice |
+| `001CBE48` | SoundDriver_FindFreeVoice | 3 | body (SDK calls and driver command ids): The index of the first free voice, or -1 when all 16 are taken. |
+| `001CBE90` | SoundDriver_LoadVoiceFiles | 2 | body (SDK calls and driver command ids): Loads a voice from files: the header file to its two IOP blocks and, if one is named, the sample file. |
+| `001CC0C8` | SoundDriver_LoadVoice | 2 | body (SDK calls and driver command ids): Loads a voice from memory: header data to its two IOP blocks, sample data to sound memory. |
+| `001CC348` | SoundDriver_LoadVoiceBuffered | 2 | body (SDK calls and driver command ids): Loads a voice from memory like SoundDriver_LoadVoice, but sends the sample data through a temporary |
+| `001CC6A0` | SoundDriver_BindIopVoice | 2 | body (SDK calls and driver command ids): Sets up a free voice from data that is already on the IOP: its first header block and its |
+| `001CC848` | SoundDriver_ResendVoiceSamples | 2 | body (SDK calls and driver command ids): Sets a voice's transfer channel and sends its samples from the IOP copy to sound memory again; |
+| `001CC8B0` | SoundDriver_MoveVoiceSamples | 2 | body (SDK calls and driver command ids): Moves a voice's samples to spu_addr in sound memory (sent again from the IOP copy over channel) and |
+| `001CC988` | SoundDriver_IsTransferDone | 2 | body (SDK calls and driver command ids): Asks the driver (command 0x80 without waiting) whether the sample transfer on a channel has finished; |
+| `001CC9B0` | SoundDriver_FreeVoice | 2 | body (SDK calls and driver command ids): Frees a voice: its IOP sample copy and both header copies, then finds the end of the used sound memory |
+| `001CCAB0` | SoundDriver_FreeSampleBuffer | 2 | body (SDK calls and driver command ids): Frees the IOP copy of a voice's samples, which is no longer needed once they are in sound memory; |
+| `001CCB08` | SoundDriver_CompactMemory | 2 | body (SDK calls and driver command ids): Packs sound memory: sorts the voices by where their sample data sits, moves each one down |
+| `001CCD98` | SoundDriver_SetVoiceAddress | 2 | body (SDK calls and driver command ids): Sets where in sound memory a voice's data goes. |
+| `001CCDC0` | SoundDriver_SetVoicePriority | 2 | body (SDK calls and driver command ids): Sets the priority of a voice's synth port (command 0x1040). |
+| `001CCDE0` | SoundDriver_SetVoiceMaxPolyphony | 2 | body (SDK calls and driver command ids): Sets how many SPU2 voices a voice's synth port may sound at once (command 0x1050). |
+| `001CCE00` | SoundDriver_SetVoiceVolume | 2 | body (SDK calls and driver command ids): Sets a voice's volume (command 0x1060). 0, or -1 for a bad index or a free voice. |
+| `001CCE58` | SoundDriver_SetVoiceMono | 2 | body (SDK calls and driver command ids): SoundDriver_SetMono for one voice and the sequences that play it: output off while the voice is |
+| `001CCF60` | SoundDriver_SetVoiceStereo | 2 | body (SDK calls and driver command ids): SoundDriver_SetStereo for one voice and the sequences that play it. 0, or -1 if the driver refused. |
+| `001CD068` | SoundDriver_LoadSequenceFile | 2 | body (SDK calls and driver command ids): Loads a sequence file to the IOP and hands it to the driver with the voice it plays (commands 0x1010, |
+| `001CD1D0` | SoundDriver_LoadSequence | 2 | body (SDK calls and driver command ids): Loads a sequence from memory into the first free of the four sequence slots: allocates IOP memory for |
+| `001CD360` | SoundDriver_BindIopSequence | 2 | body (SDK calls and driver command ids): Takes the first free sequence slot for sequence data already in IOP memory and hands it and its voice |
+| `001CD468` | SoundDriver_FreeSequence | 2 | body (SDK calls and driver command ids): Frees a sequence's IOP memory; 0, or -1 if it held none or the free failed. |
+| `001CD4C8` | SoundDriver_PlaySequence | 2 | body (SDK calls and driver command ids): Starts a sequence playing (command 0x2030). 0, or -1 with the output off, a bad index or an empty slot. |
+| `001CD530` | SoundDriver_IsSequencePlaying | 2 | body (SDK calls and driver command ids): Whether a sequence is playing (command 0x2010); -1 for a bad index. |
+| `001CD570` | SoundDriver_StopSequence | 2 | body (SDK calls and driver command ids): Stops a sequence (command 0x2040). 0, or -1 for a bad index or an empty slot. |
+| `001CD5C8` | SoundDriver_PauseSequence | 2 | body (SDK calls and driver command ids): Pauses a sequence (command 0x2050). 0, or -1 for a bad index, an empty slot or a refusal. |
+| `001CD620` | SoundDriver_ResumeSequence | 2 | body (SDK calls and driver command ids): Resumes a paused sequence (command 0x2060). 0, or -1 with the output off, a bad index, an empty slot or a refusal. |
+| `001CD680` | SoundDriver_SetSequenceVolume | 2 | body (SDK calls and driver command ids): Sets a sequence's volume (command 0x1060). |
+| `001CD6B8` | SoundDriver_NoteOn | 2 | body (SDK calls and driver command ids): Starts a note in slot `slot` on a voice: queues, in the command list SoundDriver_FlushCommands sends, |
+| `001CD8D8` | SoundDriver_NoteOff | 2 | body (SDK calls and driver command ids): Ends the note in a slot: queues its note command with velocity 0 and marks the slot stopped. |
+| `001CD9C8` | SoundDriver_SetNoteControl | 2 | body (SDK calls and driver command ids): Changes the note in slot `slot`: queues a 10-byte command, kind 0 its volume, 1 its pan (0x3F with mono |
+| `001CDB60` | SoundDriver_ProgramChange | 2 | body (SDK calls and driver command ids): Queues a program change (0xC0 + channel, program) for a voice. 0; -1: output off, -2: the list is full. |
+| `001CDC08` | SoundDriver_FlushCommands | 2 | body (SDK calls and driver command ids): Sends the queued note commands (sound_command_list, its byte count first) to the driver's buffer on the |
+| `001CDCE0` | SoundDriver_OpenStreamFile | 2 | body (SDK calls and driver command ids): Opens a file as stream `stream & 1` (command 0x3000 with the file name), then gives the stream its |
+| `001CDDA0` | SoundDriver_PlayStreamFile | 2 | body (SDK calls and driver command ids): Starts a stream (command 0x3040) and sends it the name of the file to play (command 0x30A0 + stream); |
+| `001CDE58` | SoundDriver_SetStreamSector | 2 | body (SDK calls and driver command ids): Sets a stream to play straight from the disc (command 0x30C0). Returns the stream, or -1 on failure. |
+| `001CDEA0` | SoundDriver_AddReverb | 2 | body (SDK calls and driver command ids): Stores reverb settings (mode, depths, delay, feedback) for SPU2 core 1 in the first free of the four |
+| `001CDF78` | SoundDriver_FreeReverb | 2 | body (SDK calls and driver command ids): Frees a reverb slot; 0, or -1 for a bad index or a free slot. |
+| `001CDFD0` | SoundDriver_ApplyReverb | 2 | body (SDK calls and driver command ids): Sends the settings of a reverb slot to the driver (command 0x40070), waiting for the call. |
+| `001CE038` | SoundDriver_GetFileSize | 3 | body (SDK calls and driver command ids): Opens the file (retrying until it works), takes its size, and rounds it up to a multiple of 64. |
+| `001CE0D8` | SoundDriver_LoadIopFile | 3 | body (SDK calls and driver command ids): Loads a file into IOP memory at addr (sceSifLoadIopHeap, retried until it works) and remembers the |
