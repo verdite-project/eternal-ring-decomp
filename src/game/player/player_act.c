@@ -13,7 +13,7 @@ void player_spell_track_update(Spell *spell) {
     ActorCtrl *owner;
 
     team = (spell->flags & 0x300) >> 8;
-    step_result = func_0019F898();
+    step_result = TrackSpell_CheckTargetHit(spell);
     ring_cast_e_orbit_follow_a(spell, step_result);
     if (step_result == 2) {
         player_w48_g_reflect_target_spell(spell);

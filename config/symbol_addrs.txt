@@ -2384,6 +2384,7 @@ ring_cast_e_check_ground_hit = 0x0019EAD8; // type:func
 ring_cast_e_get_target_scale = 0x0019EB60; // type:func
 ring_cast_e_emit_core_glow = 0x0019EFC0; // type:func
 ring_cast_e_orbit_follow_a = 0x0019F158; // type:func
+TrackSpell_CheckTargetHit = 0x0019F898; // type:func
 ring_cast_e_detonate_target = 0x0019F958; // type:func
 ring_cast_e_orbit_follow_b = 0x0019FA38; // type:func
 player_w40_c_check_target_hit = 0x001A0148; // type:func

@@ -119,7 +119,7 @@ void ring_upload_256x64_texture(s32 tex_vram, void *tex_data);
 void ring_load_category_desc(s32 category, s32 item_id);
 void ring_load_ring_desc(s32 ring_id, void *dst);
 void ring_load_magic_desc(s32 magic_id);
-s32 func_0019F898(void);
+s32 TrackSpell_CheckTargetHit(Spell *spell);
 void func_001A0330(Spell *spell, s32 elapsed, f32 scale);
 void func_001A04D8(Spell *spell, s32 elapsed);
 void func_001A0960(f32 *pos);
