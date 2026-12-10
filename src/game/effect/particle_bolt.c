@@ -35,7 +35,7 @@ s32 Particle_SteerBoltToTarget(Particle *particle, f32 *target_pos, f32 *rot) {
     step_vel[0] = bolt->target[0];
     step_vel[1] = bolt->target[1];
     step_vel[2] = bolt->target[2];
-    func_00162A40(target_pos, rot, step_vel, PI);
+    Effect_TurnToward(target_pos, rot, step_vel, PI);
     dist = Vec_Distance3D(step_vel, target_pos);
     if (bolt->speed <= 0.0f) {
         jitter = 0.0f;
