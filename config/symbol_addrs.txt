@@ -2341,6 +2341,7 @@ ring_cast_k_release_target = 0x0019A3E0; // type:func
 WaveSpell_Init = 0x0019A408; // type:func
 ring_cast_k_update_wave = 0x0019A470; // type:func
 ring_cast_k_wave_start = 0x0019A4A8; // type:func
+WaveSpell_Strike = 0x0019ACD8; // type:func
 ring_act_aura_init = 0x0019B610; // type:func
 ring_act_aura_hold = 0x0019B998; // type:func
 ring_act_aura_noop = 0x0019B9A8; // type:func

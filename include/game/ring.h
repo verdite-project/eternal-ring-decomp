@@ -304,4 +304,5 @@ void func_001A8F58(f32 *dst, f32 *src, f32 *scale, f32 size);
 void func_001A8B38(Spell *spell, f32 *from, f32 *to);
 void func_00198F08(Spell *spell);
 void WaveSpell_Init(Spell *spell);
+void WaveSpell_Strike(Spell *spell);
 #endif

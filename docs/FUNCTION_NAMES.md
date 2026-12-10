@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 228 |
-| 1 | subsystem clear, exact role guessed | 35 |
+| 1 | subsystem clear, exact role guessed | 36 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -397,6 +397,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00197F40` | `func_00197F40` - -> `CureWaveSpell_SpawnSprites` 1 | spawns kind-0x35 screen sprites at random screen points; called only by the cure wave update while its timer is 0x59-0x68 |
 | 2026-12-10 | `00197B28` | `func_00197B28` - -> `CureWaveSpell_SpawnCastSprites` 1 | screen sprite bursts (kind 0x35, two loops of 8 and 32) spawned once by ring_spell_cure_init when the cure spell is cast |
 | 2026-12-10 | `0019A408` | `func_0019A408` - -> `WaveSpell_Init` 1 | init entry of spell kind 0x56 in the init table D_0034BB30; its state table D_0034C2D8 runs the wave states (spin emitters func_001A8888) |
+| 2026-12-10 | `0019ACD8` | `func_0019ACD8` - -> `WaveSpell_Strike` 1 | state 3 of the wave spell (state table D_0034C2D8): at timer 0x3C it adds the target health as hit damage and bursts particles, at 0x2D a second burst |
 
 ## Functions
 
@@ -2066,6 +2067,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019A408` | WaveSpell_Init | 1 | init entry of spell kind 0x56 in the init table D_0034BB30; its state table D_0034C2D8 runs the wave states (spin emitters func_001A8888) |
 | `0019A470` | ring_cast_k_update_wave | 0 | inherited from the handover, not reviewed |
 | `0019A4A8` | ring_cast_k_wave_start | 0 | inherited from the handover, not reviewed |
+| `0019ACD8` | WaveSpell_Strike | 1 | state 3 of the wave spell (state table D_0034C2D8): at timer 0x3C it adds the target health as hit damage and bursts particles, at 0x2D a second burst |
 | `0019B610` | ring_act_aura_init | 0 | inherited from the handover, not reviewed |
 | `0019B998` | ring_act_aura_hold | 0 | inherited from the handover, not reviewed |
 | `0019B9A8` | ring_act_aura_noop | 0 | inherited from the handover, not reviewed |
