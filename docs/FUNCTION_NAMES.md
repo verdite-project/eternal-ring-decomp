@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 95 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 212 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 213 |
 | 1 | subsystem clear, exact role guessed | 13 |
 | 0 | best guess | 1815 |
 
@@ -358,6 +358,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001934E0` | `func_001934E0` - -> `OrbSpell_FindNearestSpell` 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_orb_init/update store it as the target spell |
 | 2026-12-10 | `00193B68` | `func_00193B68` - -> `StormSpell_Charge` 2 | state 0 of the storm spell (D_0034C218[0], dispatched by player_spell_storm_update): grows the ring wave over 0xB4 frames, starts the looping sound, then switches to state 1 |
 | 2026-12-10 | `00193F68` | `func_00193F68` - -> `StormSpell_FadeOut` 2 | state 2 of the storm spell (D_0034C218[2]): stops the looping sound at frame 40, shrinks the ring effect and fades the camera flash |
+| 2026-12-10 | `001941C8` | `func_001941C8` - -> `BarrierSpell_Init` 3 | init of spell kind 0x45: prints "barrier redo!!" when it replaces a running copy, sets the player aura timer to 600 frames |
+| 2026-12-10 | `001942C8` | `func_001942C8` - -> `BarrierSpell_Update` 2 | update of spell kind 0x45 (D_0034BD68), whose init is BarrierSpell_Init: keeps the spell at the camera and draws the aura particle, faded in and out over the aura timer |
 
 ## Functions
 
@@ -1934,6 +1936,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00193B68` | StormSpell_Charge | 2 | state 0 of the storm spell (D_0034C218[0], dispatched by player_spell_storm_update): grows the ring wave over 0xB4 frames, starts the looping sound, then switches to state 1 |
 | `00193F68` | StormSpell_FadeOut | 2 | state 2 of the storm spell (D_0034C218[2]): stops the looping sound at frame 40, shrinks the ring effect and fades the camera flash |
 | `001940F8` | player_spell_fade_color_a | 0 | inherited from the handover, not reviewed |
+| `001941C8` | BarrierSpell_Init | 3 | init of spell kind 0x45: prints "barrier redo!!" when it replaces a running copy, sets the player aura timer to 600 frames |
+| `001942C8` | BarrierSpell_Update | 2 | update of spell kind 0x45 (D_0034BD68), whose init is BarrierSpell_Init: keeps the spell at the camera and draws the aura particle, faded in and out over the aura timer |
 | `00194440` | player_w38_f_target_spell_init | 0 | inherited from the handover, not reviewed |
 | `001944E8` | player_spell_barrage_update | 0 | inherited from the handover, not reviewed |
 | `00194858` | player_spell_fade_color_b | 0 | inherited from the handover, not reviewed |

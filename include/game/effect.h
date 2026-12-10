@@ -24,6 +24,7 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 D_00355D80;
 extern const Vec4 D_00355D90;
+extern const Vec4 D_00355DD0;
 extern f32 effect_last_spawn_pos[];
 
 s32 effect_behav_rand_slot(void);

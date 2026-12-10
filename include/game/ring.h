@@ -134,6 +134,8 @@ void func_0019F440(Spell *spell);
 void func_0019FD10(Spell *spell);
 Spell *TrackSpell_FindNearestSpell(Spell *self, s32 team);
 Spell *OrbSpell_FindNearestSpell(Spell *self, s32 team);
+void BarrierSpell_Init(Spell *spell);
+void BarrierSpell_Update(Spell *spell);
 void StormSpell_Charge(Spell *spell);
 void StormSpell_FadeOut(Spell *spell);
 void ring_act_aura_init(Spell *spell);
