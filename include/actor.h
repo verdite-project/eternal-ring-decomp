@@ -378,6 +378,12 @@ typedef struct ActorWorkStalker {
     u8 pad_50[0x8];
 } ActorWorkStalker;
 
+typedef struct ActorWorkDodge {
+    u8 pad_00[0x30];
+    f32 start_pos[3];
+    u8 pad_3C[0x1C];
+} ActorWorkDodge;
+
 typedef struct ActorWorkEffect {
     u8 pad_00[0x14];
     struct Spell *effect;

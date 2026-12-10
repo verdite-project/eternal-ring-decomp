@@ -4,6 +4,18 @@
 #include "common.h"
 #include "actor.h"
 
+/* A combat dodge jump: its start velocity and gravity, the jump and landing animations. */
+typedef struct {
+    f32 velocity[4];
+    f32 gravity;
+    u8 jump_anim;
+    u8 land_anim;
+    u8 pad_16[0xA];
+} CombatDodge;
+
+extern CombatDodge combat_dodge_back;
+extern CombatDodge combat_dodge_right;
+extern CombatDodge combat_dodge_left;
 extern f32 D_0032FE00[4];
 extern f32 D_0032FE10[4];
 /* The factor a stalker keeps of its speed when it moves the wrong way for its distance. */
@@ -49,7 +61,7 @@ s32 model_behav_step_wing_flap(ActorCtrl *ctrl);
 s32 model_combat_can_attack(ActorCtrl *ctrl, ModelInstance *target);
 f32 model_combat_apply_push(ActorCtrl *ctrl, ModelInstance *target, f32 scale);
 f32 model_combat_step_push(ActorCtrl *ctrl, f32 scale);
-s32 func_00137028(ActorCtrl *ctrl, ModelInstance *target, f32 *params);
+s32 ModelCombat_DodgeJump(ActorCtrl *ctrl, ModelInstance *target, CombatDodge *dodge);
 void ModelCombat_TriggerArenaEffects(ActorCtrl *ctrl);
 void ModelCombat_Init(ActorCtrl *ctrl);
 void model_combat_idle(ActorCtrl *ctrl);

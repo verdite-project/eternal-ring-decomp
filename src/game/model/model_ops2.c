@@ -154,7 +154,7 @@ void model_combat_approach(ActorCtrl *ctrl, ModelInstance *target) {
 }
 
 void model_combat_dodge_back(ActorCtrl *ctrl, ModelInstance *target) {
-    if (func_00137028(ctrl, target, D_0032FD20) != 0) {
+    if (ModelCombat_DodgeJump(ctrl, target, &combat_dodge_back) != 0) {
         if (ctrl->prev_step_fn == model_combat_combo_slash) {
             entity_w31_d_queue_step_handler(ctrl, model_combat_lunge);
         } else {
@@ -164,13 +164,13 @@ void model_combat_dodge_back(ActorCtrl *ctrl, ModelInstance *target) {
 }
 
 void model_combat_dodge_right(ActorCtrl *ctrl, ModelInstance *target) {
-    if (func_00137028(ctrl, target, D_0032FD40) != 0) {
+    if (ModelCombat_DodgeJump(ctrl, target, &combat_dodge_right) != 0) {
         entity_w31_d_call_step_handler(ctrl, model_combat_idle);
     }
 }
 
 void model_combat_dodge_left(ActorCtrl *ctrl, ModelInstance *target) {
-    if (func_00137028(ctrl, target, D_0032FD60) != 0) {
+    if (ModelCombat_DodgeJump(ctrl, target, &combat_dodge_left) != 0) {
         entity_w31_d_call_step_handler(ctrl, model_combat_idle);
     }
 }

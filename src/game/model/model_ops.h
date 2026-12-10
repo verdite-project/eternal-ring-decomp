@@ -25,9 +25,6 @@ s32 model_combat_on_damage(ActorCtrl *ctrl, ModelDamageInfo *damage);
 void model_combat_evade_check(ActorCtrl *ctrl, ModelHitPayload *hit);
 
 extern u8 player_combat_flag[];
-extern f32 D_0032FD20[];
-extern f32 D_0032FD40[];
-extern f32 D_0032FD60[];
 extern ModelHitEffectEntry D_0032FD90[];
 extern f32 D_0035B9F0;
 extern f32 arena_center_pos[];

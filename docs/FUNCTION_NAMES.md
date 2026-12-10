@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 96 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 97 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -213,6 +213,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001318D8` | `func_001318D8` - -> `Actor_AttachChild` 2 | appends child to the end of the parent child/sibling chain unless it is already there (as a node or a node child); entity_w49_c_init_controllers links each controller to its parent with it |
 | 2026-12-10 | `00136D88` | `func_00136D88` - -> `ModelCombat_TriggerArenaEffects` 2 | while channel 0 plays animation 1 it calls model_combat_arena_push for bone 21 at its frame 10 and for bone 18 at its frame 40 (bone effect inside the arena, sound either way); model_combat_pause calls it each frame |
 | 2026-12-10 | `00134790` | `func_00134790` - -> `Player_DebugMove` 2 | debug-pad free move: steps the actor 50 units forward/back/sideways/up/down and turns it by one degree per button, saves its position to anchor_pos and restores it on a button press; player_enter_debug_move starts it |
+| 2026-12-10 | `00137028` | `func_00137028` - -> `ModelCombat_DodgeJump` 2 | records the start position, takes the velocity and gravity of the given CombatDodge, plays its jump animation while moving and falling until the ground step lands (arena effect), then its landing animation and returns 1 when done; model_combat_dodge_back/right/left call it with their records |
 
 ## Functions
 
@@ -653,6 +654,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00136E18` | model_combat_arena_push | 0 | inherited from the handover, not reviewed |
 | `00136EC0` | model_behav_arena_effect | 0 | inherited from the handover, not reviewed |
 | `00136F50` | model_w48_d_can_dodge_or_turn | 0 | inherited from the handover, not reviewed |
+| `00137028` | ModelCombat_DodgeJump | 2 | records the start position, takes the velocity and gravity of the given CombatDodge, plays its jump animation while moving and falling until the ground step lands (arena effect), then its landing animation and returns 1 when done; model_combat_dodge_back/right/left call it with their records |
 | `001371C0` | model_behav_try_dodge | 0 | inherited from the handover, not reviewed |
 | `001372E8` | model_behav_can_dodge_dir | 0 | inherited from the handover, not reviewed |
 | `001373E0` | Stalker_Init | 2 | sets the stalker update and damage callbacks (model_behav_stalk_update, model_behav_stalk_on_damage), push scale 0.2 and queues the stalker idle step |
