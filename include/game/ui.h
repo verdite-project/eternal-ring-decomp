@@ -108,7 +108,7 @@ s32 func_001B86C0(void);
 void ListMenu_Open(s32 menu_id, s32 selected);
 void func_0016AB80(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha);
 void func_0016ACF0(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha);
-void func_0016AE58(s32 lower_half, s32 pos_x, s32 pos_y, s32 alpha);
+void UiOption_DrawChoice(s32 lower_half, s32 pos_x, s32 pos_y, s32 alpha);
 void UiPanel_DrawBackground(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 alpha);
 s32 func_00166A60(s32 ring_id);
 void func_00175DD8(s32 x, s32 y, s32 color, s32 width, s32 style, s32 alpha);

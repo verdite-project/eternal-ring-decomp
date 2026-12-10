@@ -242,7 +242,7 @@ void func_0016ACF0(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha) {
     GS_WAIT_TRANSFER_IDLE();
 }
 
-void func_0016AE58(s32 lower_half, s32 pos_x, s32 pos_y, s32 alpha) {
+void UiOption_DrawChoice(s32 lower_half, s32 pos_x, s32 pos_y, s32 alpha) {
     s32 pos[2][4];
     s32 rgba[4];
     f32 tex_uv[4];

@@ -2002,6 +2002,7 @@ StatusPanel_DrawStats = 0x00169020; // type:func
 StatusPanel_PickStatColor = 0x00169480; // type:func
 UiBorder_DrawHLine = 0x00169D28; // type:func
 UiBorder_DrawVLine = 0x00169E80; // type:func
+UiOption_DrawChoice = 0x0016AE58; // type:func
 effect_emit_a_draw_element_icon = 0x0016B438; // type:func
 effect_emit_a_noop = 0x0016B5D8; // type:func
 ListMenu_Open = 0x0016B5E8; // type:func

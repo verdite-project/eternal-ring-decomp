@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 177 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 178 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1815 |
 
@@ -304,6 +304,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00169480` | `item_act_b_get_stat_color` 0 -> `StatusPanel_PickStatColor` 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; func_001694A0 colours each stat value with it |
 | 2026-12-10 | `00165B48` | `func_00165B48` - -> `RingMenu_BuildCategoryList` 2 | Fills ring_menu_list_entries with the owned rings whose RingDef.unk_06 equals the given category, the count reduced by the copies in game_work_state.equipped_rings when asked; same list layout as ring_build_owned_list |
 | 2026-12-10 | `00166260` | `func_00166260` - -> `RingMenu_FormatEquippedLabels` 3 | fills the labels of list menus 2 and 3 with the names of the ten equipped rings (game_work_state.equipped_rings, spell_entry_table names), empty when the slot is free |
+| 2026-12-10 | `0016AE58` | `func_0016AE58` - -> `UiOption_DrawChoice` 2 | draws the upper or lower half of UI image 0x34 (two stacked option words); func_00173A20 calls it in pairs at x 0x198/0x1F8 per option row, alpha 0x80 for the half matching the game_work_state option byte and 0x30 for the other |
 
 ## Functions
 
@@ -1634,6 +1635,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00169480` | StatusPanel_PickStatColor | 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; func_001694A0 colours each stat value with it |
 | `00169D28` | UiBorder_DrawHLine | 2 | Horizontal twin of UiBorder_DrawVLine: a strip of UI image 6 one pixel tall and width wide at (x, y); StatusPanel_DrawStats draws its separator lines with it |
 | `00169E80` | UiBorder_DrawVLine | 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
+| `0016AE58` | UiOption_DrawChoice | 2 | draws the upper or lower half of UI image 0x34 (two stacked option words); func_00173A20 calls it in pairs at x 0x198/0x1F8 per option row, alpha 0x80 for the half matching the game_work_state option byte and 0x30 for the other |
 | `0016B438` | effect_emit_a_draw_element_icon | 0 | inherited from the handover, not reviewed |
 | `0016B5D8` | effect_emit_a_noop | 0 | inherited from the handover, not reviewed |
 | `0016B5E8` | ListMenu_Open | 2 | Sets the list menu state to 1 with the given selection, resets every entry to the start position and sends the cursor to the selected entry; effect_emit_a_close_menu beside it sets the state back to 0 |
