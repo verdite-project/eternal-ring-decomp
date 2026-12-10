@@ -57,6 +57,7 @@ __asm__(".section .text\n"
         ".L00265A380024849C:\n"
         "    jr $31\n"
         "    nop\n"
+        "    jr $31\n"
         ".size sceSifWriteBackDCache, . - sceSifWriteBackDCache\n"
         "    .set reorder\n"
         "    .set at\n");
