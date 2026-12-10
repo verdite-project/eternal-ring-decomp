@@ -179,7 +179,8 @@ void GroundRushSpell_Burst(Spell *spell) {
         r = rand() % 2;
         size = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) + 1.5f;
         color.vec[0] = color.vec[1] = color.vec[2] = 128.0f;
-        effect_particle_extra.color[0] = effect_particle_extra.color[1] = effect_particle_extra.color[2] = 0.0f;
+        effect_particle_extra.color[0] = effect_particle_extra.color[1] =
+                effect_particle_extra.color[2] = 0.0f;
         effect_particle_extra.unk_10 = 0.0f;
         scale.vec[2] = scale.vec[1] = scale.vec[0] = size;
         Particle_Spawn(r + 0x66, 0x21, pos, rot, &scale, &color);

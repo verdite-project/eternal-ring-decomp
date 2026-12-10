@@ -130,6 +130,7 @@ void func_001A81B0(Spell *spell) {
         effect_particle_extra.unk_10 = size / (f32)effect_particle_params.life;
         Particle_Spawn(0x22, 0x20, pos, rot, scale.vec, color.vec);
     }
+
     effect_particle_params.life = 0x50;
     effect_particle_params.fade = 0xF;
     effect_particle_params.unk_0C = spell->pos[1];

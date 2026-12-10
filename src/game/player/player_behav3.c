@@ -6,7 +6,6 @@
 #include "game/player.h"
 #include "game/entity.h"
 
-
 void player_flyer_dispatch(ActorCtrl *ctrl) {
     entity_w41_b_set_band_step_handler(ctrl, player_flyer_hover_attack, collision_w46_c_flyer_chase,
             collision_w46_c_flyer_chase, collision_w46_c_flyer_chase, player_flyer_return_anchor);

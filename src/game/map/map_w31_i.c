@@ -6,7 +6,6 @@
 #include "game/map.h"
 #include "game/map_object.h"
 
-
 void map_w31_i_step_move_speed(ActorCtrl *ctrl) {
     s32 next_timer;
 

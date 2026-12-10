@@ -6,7 +6,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-
 s32 entity_lerp_actor_yaw(ActorCtrl *ctrl, f32 base_yaw, f32 delta_yaw, s32 elapsed, s32 duration) {
     f32 ratio;
     s32 finished;

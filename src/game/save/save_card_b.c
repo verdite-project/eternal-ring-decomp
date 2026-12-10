@@ -14,8 +14,10 @@ void save_card_b_rotate_entity_yaw(ScriptCmd *cmd) {
 
     if (entity == NULL) {
         cmd->opcode = 0;
+
         return;
     }
+
     if (!(cmd->step & 1)) {
         f32 target_rad;
         f32 delta_yaw;
@@ -35,16 +37,20 @@ void save_card_b_rotate_entity_yaw(ScriptCmd *cmd) {
         if (!(delta_yaw > 0.0f)) {
             step = -step;
         }
+
         SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->step_yaw = step;
         SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->timer = 0;
         if (cmd->args[3].value.as_s32 < 2) {
             cmd->args[3].value.as_s32 = 1;
         }
+
         cmd->step |= 1;
     }
+
     if (cmd->args[5].value.as_s32 & 0xF) {
         ModelAnim_StepActiveClip(entity);
     }
+
     prev_rem = SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->remaining_yaw;
     if (SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->timer < cmd->args[3].value.as_s32) {
         f32 ratio =
@@ -59,6 +65,7 @@ void save_card_b_rotate_entity_yaw(ScriptCmd *cmd) {
         SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->remaining_yaw -=
                 SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->step_yaw;
     }
+
     if ((prev_rem * SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->remaining_yaw) <= 0.0f) {
         cmd->opcode = 0;
         yaw = SCRIPT_CMD_WORK(cmd, ScriptWorkTurn)->target_yaw;
@@ -67,5 +74,6 @@ void save_card_b_rotate_entity_yaw(ScriptCmd *cmd) {
 
         yaw = cur_yaw + ((cur_yaw > PI) ? -TWO_PI : ((cur_yaw < -PI) ? TWO_PI : 0.0f));
     }
+
     entity->rot[1] = yaw;
 }

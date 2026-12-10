@@ -39,6 +39,7 @@ void script_op_set_entity_sub_flag(ScriptCmd *cmd) {
         entity->bones[sub_idx].hidden = cmd->args[3].value.as_u8;
         cmd->opcode = 0;
     }
+
     entity->bones[sub_idx].hidden = cmd->args[3].value.as_u8;
     cmd->opcode = 0;
 }

@@ -22,6 +22,7 @@ void save_card_b_get_entity_bone_pos(ScriptCmd *cmd) {
         CALL_UNPROTOTYPED(void, save_w32_j_write_target_f32, (ScriptArg *, f64))(
                 &cmd->args[6], pos[2]);
     }
+
     cmd->opcode = 0;
 }
 
@@ -51,7 +52,9 @@ s32 save_card_b_cd_search_file(const s8 *archive_path) {
     while (sceCdSearchFile((struct sceCdlFILE *)&cd_archive_state, (const char *)archive_path) ==
             0) {
     }
+
     FlushCache(0);
+
     return 1;
 }
 
@@ -72,7 +75,9 @@ s32 save_card_b_cd_read_header(s32 start_sector, void *header_buf) {
     FlushCache(0);
     while (sceCdRead(start_sector, 0x10, header_buf, D_001F6BB0) == 0) {
     }
+
     sceCdSync(0);
     FlushCache(0);
+
     return 0;
 }

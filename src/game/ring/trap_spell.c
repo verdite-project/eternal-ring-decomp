@@ -49,8 +49,10 @@ void TrapSpell_AwaitTrigger(Spell *spell) {
     if (spell->timer == 0x4B0) {
         if (ring_cast_e_check_ground_hit(spell) != 0) {
             spell->timer = 1;
+
             return;
         }
+
         sound_ops_a_play_se_3d(0x206, 0x3C006C, spell->pos, 2560.0f);
     }
 
@@ -65,14 +67,15 @@ void TrapSpell_AwaitTrigger(Spell *spell) {
         hit = func_0017C738(spell, 2, 1.2f);
         if (hit != 0) {
             switch (hit) {
-                case 1:
-                case 0x100:
-                case 0x200:
-                    spell->timer = 0x79;
-                    spell->state = 2;
-                    effect_w29_b_max_actor_mark(spell->target, 0x78);
-                    break;
+            case 1:
+            case 0x100:
+            case 0x200:
+                spell->timer = 0x79;
+                spell->state = 2;
+                effect_w29_b_max_actor_mark(spell->target, 0x78);
+                break;
             }
+
             return;
         }
     }
@@ -127,6 +130,7 @@ void TrapSpell_AwaitTrigger(Spell *spell) {
         Particle_Spawn(2, 0x14, pos, rot, &scale, &color);
     }
 }
+
 void TrapSpell_Spring(Spell *spell) {
     f32 pos[4];
     f32 rot[4];
@@ -205,7 +209,8 @@ void TrapSpell_Spring(Spell *spell) {
         effect_particle_params.ctrl = 0;
         scale.vec[2] = scale.vec[1] = scale.vec[0] = 0.0f;
         color.vec[0] = color.vec[1] = color.vec[2] = 64.0f;
-        effect_particle_extra.color[0] = effect_particle_extra.color[1] = effect_particle_extra.color[2] = 128.0f;
+        effect_particle_extra.color[0] = effect_particle_extra.color[1] =
+                effect_particle_extra.color[2] = 128.0f;
         PARTICLE_CTRL_BITS(&effect_particle_params)->top = 1;
         Particle_Spawn(0x27, 0x1B, spell->pos, rot, &scale, &color);
     }

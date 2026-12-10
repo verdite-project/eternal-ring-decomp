@@ -48,6 +48,7 @@ void func_001A53E8(f32 *pos) {
         effect_particle_extra.unk_10 = size / (f32)effect_particle_params.life;
         Particle_Spawn(0x57, 0x20, at, rot, scale.vec, color.vec);
     }
+
     effect_particle_params.ctrl = 0;
     effect_particle_params.life = 0x3C;
     PARTICLE_CTRL_BITS(&effect_particle_params)->byte2 |= 0x10;

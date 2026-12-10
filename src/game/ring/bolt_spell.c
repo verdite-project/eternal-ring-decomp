@@ -32,6 +32,7 @@ void BoltSpell_Fly(Spell *spell) {
     if (func_0017C738(spell, 2, 0.5f) != 0) {
         spell->timer = 2;
         spell->state = 1;
+
         return;
     }
 
@@ -49,7 +50,9 @@ void BoltSpell_Fly(Spell *spell) {
     color.vec[0] = 64.0f;
     color.vec[1] = 128.0f;
     color.vec[2] = 160.0f;
-    size = (sinf((f32)(game_frame_counter & 0xF) * 0.0625f * 6.2831855f + -3.1415927f) + 2.0f) * 0.25f + 1.0f;
+    size = (sinf((f32)(game_frame_counter & 0xF) * 0.0625f * 6.2831855f + -3.1415927f) + 2.0f) *
+                   0.25f +
+           1.0f;
     scale.vec[0] = scale.vec[1] = scale.vec[2] = size;
     Vector_Scale(&scale, &scale, grow);
     Particle_Spawn(0x21, 9, spell->pos, spell->rot, &scale, &color);
@@ -62,7 +65,9 @@ void BoltSpell_Fly(Spell *spell) {
     color.vec[0] = 64.0f;
     color.vec[1] = 128.0f;
     color.vec[2] = 160.0f;
-    size = (sinf((f32)(game_frame_counter & 0xF) * 0.0625f * 6.2831855f + -3.1415927f) + 2.0f) * 0.25f + 1.0f;
+    size = (sinf((f32)(game_frame_counter & 0xF) * 0.0625f * 6.2831855f + -3.1415927f) + 2.0f) *
+                   0.25f +
+           1.0f;
     scale.vec[0] = scale.vec[1] = scale.vec[2] = size;
     Vector_Scale(&scale, &scale, grow);
     Particle_Spawn(0x22, 9, spell->pos, spell->rot, &scale, &color);
@@ -102,7 +107,9 @@ void BoltSpell_Burst(Spell *spell) {
     menu_spell_get_palette_color(color.vec, 4, 1.5f);
     menu_spell_get_palette_color(effect_particle_extra.color, 4, alpha);
     for (i = 0; i < 6; i++) {
-        rot[2] = ((f32)i / 6.0f + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.5235988f) * 6.2831855f + -1.5707964f;
+        rot[2] = ((f32)i / 6.0f + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.5235988f) *
+                         6.2831855f +
+                 -1.5707964f;
         Particle_Spawn(0xC, 0xC, spell->pos, rot, &scale, &color);
     }
 }

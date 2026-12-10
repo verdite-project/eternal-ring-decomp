@@ -17,5 +17,4 @@ extern const Vec4 D_00355D90;
 extern const Vec4 D_00355DA0;
 extern const Vec4 D_00355E20;
 extern const Vec4 D_00355E30;
-
 #endif

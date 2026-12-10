@@ -10,5 +10,4 @@
 extern f32 effect_last_spawn_pos[];
 extern SpellStateFunc D_0034C1B8[];
 extern u32 game_frame_counter;
-
 #endif

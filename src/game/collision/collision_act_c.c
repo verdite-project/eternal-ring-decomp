@@ -8,7 +8,6 @@
 #include "game/gfx.h"
 #include "game/collision.h"
 
-
 s32 collision_act_c_ease_tail_pitch_zero(ActorCtrl *ctrl, ModelInstance *actor, f32 rate) {
     f32 angles[4];
     sceVu0FMATRIX unused_mat;

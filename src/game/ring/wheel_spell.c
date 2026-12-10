@@ -33,8 +33,10 @@ void func_001B1BC0(Spell *spell) {
         spell->state = 2;
         sound_ops_a_play_se_3d(0x200, 0x430050, spell->pos, 2560.0f);
         sound_ops_a_play_se_3d(0x201, 0x430050, spell->pos, 2560.0f);
+
         return;
     }
+
     effect_particle_params.life = 1;
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
@@ -66,6 +68,7 @@ void func_001B1EA0(Spell *spell) {
     if (game_frame_counter % 60 == 0) {
         menu_spell_clear_extra(spell);
     }
+
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     func_0017C738(spell, 4, 0.8f);
     if (spell->timer == 0x3C) {
@@ -84,6 +87,7 @@ void func_001B1EA0(Spell *spell) {
             scale.vec[1] = (rand() & 0xFFFF) * (1.0f / 65536.0f) * 4.0f + 4.0f;
             Particle_Spawn(0xC, 0x10, pos, spell->rot, scale.vec, color.vec);
         }
+
         for (i = 0; i < 24; i++) {
             effect_particle_params.life = 0x18;
             effect_particle_extra.unk_00 = 4.0f;

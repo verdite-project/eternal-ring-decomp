@@ -19,6 +19,7 @@ void func_001B22C8(Spell *spell) {
         effect_w29_b_spawn_spell(
                 0xC, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
     }
+
     if (spell->timer < 2) {
         sound_ops_a_play_se_3d(0x1779, 0x3C007F, spell->pos, 2560.0f);
         spell->timer = 0xC9;
@@ -47,11 +48,13 @@ void func_001B2358(Spell *spell) {
     } else {
         size = 1.0f;
     }
+
     if (spell->timer < 0x1E) {
         glow = (f32)spell->timer / 30.0f;
     } else {
         glow = 1.0f;
     }
+
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
     if (spell->timer > 0x1E && (hit = func_0017C738(spell, 2, 1.0f)) != 0) {
@@ -151,6 +154,7 @@ void func_001B2910(Spell *spell) {
             Particle_Spawn(0x29, 0x12, spell->pos, rot, scale.vec, color.vec);
         }
     }
+
     effect_particle_params.life = 0x60;
     effect_particle_params.fade = 0x20;
     effect_particle_params.unk_0C = 999999;

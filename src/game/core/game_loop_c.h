@@ -6,5 +6,4 @@
 #include "game_work.h"
 
 extern u8 D_001FF8AF[];
-
 #endif

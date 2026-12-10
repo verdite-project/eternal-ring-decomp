@@ -9,7 +9,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-
 void map_w35_j_leap_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;
 

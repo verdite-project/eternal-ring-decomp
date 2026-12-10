@@ -8,7 +8,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-
 extern f32 D_0035C0E8;
 extern f32 D_0035C0EC;
 extern f32 D_0035C0F0;

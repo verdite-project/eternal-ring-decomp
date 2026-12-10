@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-
 void map_lurker_action_step(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 speed;
     f32 angle;

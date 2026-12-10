@@ -7,7 +7,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-
 void sentry_scout_update(ActorCtrl *ctrl, void *target) {
     ModelInstance *actor;
     s32 next_cooldown;

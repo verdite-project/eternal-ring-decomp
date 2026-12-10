@@ -32,11 +32,14 @@ void Script_MoveCameraTo(ScriptCmd *cmd) {
             player_render_work.cam_path.turn_speed_min = fargs->args[6].value;
             player_render_work.cam_path.turn_accel = fargs->args[7].value;
         }
+
         player_render_work.cam_path.unk_03 = 0;
         player_render_work.cam_path.mode = cmd->args[9].value.as_u8;
         work->step++;
+
         return;
     }
+
     dx = game_camera.pos[0] - work->prev_pos[0];
     dx = (dx > 0.0f) ? dx : -dx;
     dz = game_camera.pos[2] - work->prev_pos[2];
@@ -44,11 +47,13 @@ void Script_MoveCameraTo(ScriptCmd *cmd) {
     if (dx < 2.0f || dz < 2.0f) {
         work->stuck++;
     }
+
     if (work->stuck >= 601) {
         player_render_work.cam_path.active = 0;
         player_render_work.cam_path.look_active = 0;
         cmd->opcode = 0;
     }
+
     dist = Vec_DistanceXZ(game_camera.pos, player_render_work.cam_path.target);
     n = iargs->args[5].value;
     if (dist < fargs->args[4].value * (f32)((n * n + n) / 2)) {
@@ -56,12 +61,15 @@ void Script_MoveCameraTo(ScriptCmd *cmd) {
             player_render_work.cam_path.speed -= fargs->args[4].value;
         }
     }
+
     if (work->step <= iargs->args[5].value) {
         player_render_work.cam_path.speed += fargs->args[4].value;
     }
+
     if (player_render_work.cam_path.speed < fargs->args[3].value) {
         player_render_work.cam_path.speed = fargs->args[3].value;
     }
+
     if (player_render_work.cam_path.look_active != 0) {
         yaw = Vec_AngleXZ(game_camera.pos, player_render_work.cam_path.look_at);
         pitch = Vec_AnglePitch(game_camera.pos, player_render_work.cam_path.look_at) -
@@ -70,6 +78,7 @@ void Script_MoveCameraTo(ScriptCmd *cmd) {
     } else {
         yaw = Vec_AngleXZ(game_camera.pos, player_render_work.cam_path.target);
     }
+
     yaw -= game_camera.rot[1];
     abs_diff = (yaw > 0.0f) ? yaw : -yaw;
     if (abs_diff >= PI) {
@@ -81,18 +90,22 @@ void Script_MoveCameraTo(ScriptCmd *cmd) {
     } else {
         turn = abs_diff;
     }
+
     n = player_render_work.cam_path.turn_ramp;
     if (turn < player_render_work.cam_path.turn_accel * (f32)((n * n + n) / 2)) {
         if (player_render_work.cam_path.turn_accel < player_render_work.cam_path.turn_speed) {
             player_render_work.cam_path.turn_speed -= player_render_work.cam_path.turn_accel;
         }
     }
+
     if (work->step <= player_render_work.cam_path.turn_ramp) {
         player_render_work.cam_path.turn_speed += player_render_work.cam_path.turn_accel;
     }
+
     if (player_render_work.cam_path.turn_speed < player_render_work.cam_path.turn_speed_min) {
         player_render_work.cam_path.turn_speed = player_render_work.cam_path.turn_speed_min;
     }
+
     work->prev_pos[0] = turn;
     work->step++;
     if (dist < 1.0f) {
@@ -106,6 +119,7 @@ void Script_MoveCameraTo(ScriptCmd *cmd) {
             cmd->opcode = 0;
         }
     }
+
     work->prev_pos[0] = game_camera.pos[0];
     work->prev_pos[1] = game_camera.pos[1];
     work->prev_pos[2] = game_camera.pos[2];

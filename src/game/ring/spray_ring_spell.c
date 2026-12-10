@@ -44,5 +44,6 @@ void func_001B7D70(Spell *spell) {
         effect_particle_extra.unk_10 = scale[0] / effect_particle_params.life;
         Particle_Spawn(2, 0x21, pos, rot, scale, color.vec);
     }
+
     effect_w29_b_set_spell_faction(spell, 0);
 }

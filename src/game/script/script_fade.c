@@ -12,6 +12,7 @@ void func_001BE8A8(ScriptCmd *cmd) {
         game_work_state.fade_speed = cmd->args[0].value.as_u8;
         cmd->step = 1;
     }
+
     if (game_work_state.fade_level >= 0xFF) {
         cmd->opcode = 0;
     }
@@ -24,6 +25,7 @@ void func_001BE8F8(ScriptCmd *cmd) {
         game_work_state.fade_speed = cmd->args[0].value.as_u8;
         cmd->step = 1;
     }
+
     if (game_work_state.fade_level >= 0xFF) {
         cmd->opcode = 0;
     }

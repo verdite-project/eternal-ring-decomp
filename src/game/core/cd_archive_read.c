@@ -21,13 +21,16 @@ s32 CdArchive_ReadEntry(s32 entry_index, void *dst_buf, s32 sector_count, s32 sy
                        cd_archive_entries[entry_index].sectors, dst_buf,
                        &cd_archive_state.read_mode) == 0) {
         }
+
         if (sync_wait) {
             sceCdSync(0);
             FlushCache(0);
             cd_archive_state.sector_count = 0;
             cd_archive_state.active_entry = 0;
         }
+
         result = 0;
     }
+
     return result;
 }

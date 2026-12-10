@@ -108,6 +108,7 @@ void func_001B1578(Spell *spell) {
             color.vec[2] = 224.0f;
             Particle_Spawn(0x22, 0x20, spell->pos, rot, scale.vec, color.vec);
         }
+
         for (i = 0; i < 4; i++) {
             Vector_Copy(pos, spell->pos);
             rot[0] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;

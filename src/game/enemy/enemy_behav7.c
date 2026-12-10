@@ -6,7 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-
 void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(ctrl, map_w46_a_beholder_beam_step,
                 map_w46_a_beholder_hover_step, map_w46_a_beholder_hover_step,

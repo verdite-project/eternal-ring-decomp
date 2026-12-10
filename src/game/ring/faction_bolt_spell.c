@@ -18,6 +18,7 @@ void func_001B2EC0(Spell *spell) {
         effect_w29_b_spawn_spell(
                 0xE, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
     }
+
     if (spell->timer < 2) {
         sound_ops_a_play_se_3d(0x1775, 0x3C006C, spell->pos, 2560.0f);
         spell->timer = 0xC9;
@@ -44,13 +45,16 @@ void func_001B2F50(Spell *spell) {
         spell->timer = 0x3D;
         spell->state = 2;
         sound_ops_a_play_se_3d(0x1776, 0x3C006C, spell->pos, 2560.0f);
+
         return;
     }
+
     if (spell->timer >= 0xBF) {
         scale.vec[2] = (f32)(0xC8 - spell->timer) / 10.0f;
     } else {
         scale.vec[2] = 1.0f;
     }
+
     effect_particle_params.life = 1;
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
@@ -74,6 +78,7 @@ void func_001B30D8(Spell *spell) {
     if (spell->timer == 0x3C) {
         effect_w29_b_set_spell_faction(spell, 0);
     }
+
     effect_particle_params.life = 0x3C;
     effect_particle_extra.unk_00 = 3.0f;
     effect_particle_extra.unk_10 = 0.01f;

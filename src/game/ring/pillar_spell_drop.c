@@ -25,8 +25,10 @@ void func_001B4570(Spell *spell) {
     Vector_Copy(pos, spell->pos);
     if (ui_menu_effect_is_above_ground(spell, pos) != 0) {
         spell->active = 0;
+
         return;
     }
+
     sound_ops_a_play_se_3d(0x1FC, 0x3C0048, spell->pos, 2560.0f);
     effect_particle_extra.unk_00 = Vec_Distance3D(spell->pos, pos);
     effect_particle_extra.unk_04 = spell->pos[0];
@@ -49,7 +51,6 @@ void func_001B4570(Spell *spell) {
     spell->state = 1;
     spell->pos[1] -= 125.0f;
 }
-
 
 void func_001B4730(Spell *spell) {
     f32 pos[4];

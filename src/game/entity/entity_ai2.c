@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-
 void entity_sentinel_spawn_wait(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_act_d_has_parent_id(ctrl, 0x2E) == 0 || ctrl->parent->active != 0) {
         ctrl->flags &= ~4;

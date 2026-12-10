@@ -29,6 +29,7 @@ void func_001A66D8(Spell *spell) {
     if (spell->timer < 60) {
         strength = (f32)spell->timer / 60.0f;
     }
+
     spin[0] = PI - (f32)(game_frame_counter & 0x7F) * (2 * PI) * (1.0f / 128.0f);
     spin[1] = PI - (f32)(game_frame_counter % 160) * (2 * PI) / 160.0f;
     effect_particle_params.life = 1;

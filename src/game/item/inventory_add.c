@@ -20,6 +20,7 @@ void Inventory_AddItem(s32 item_id, s32 count) {
                 game_work_state.active_item = 0;
             }
         }
+
         if (item_icon_flags[item_id] >= 99) {
             item_icon_flags[item_id] = 99;
         }
@@ -31,6 +32,7 @@ void Inventory_AddItem(s32 item_id, s32 count) {
                 player_render_work.unk_172 = 0;
             }
         }
+
         if (ring_icon_flags[slot] >= 99) {
             ring_icon_flags[item_id] = 99;
         }
@@ -41,6 +43,7 @@ void Inventory_AddItem(s32 item_id, s32 count) {
         if (ring_owned_counts[slot] <= 0) {
             ring_owned_counts[slot] = 0;
         }
+
         if (ring_owned_counts[slot] >= 99) {
             ring_owned_counts[item_id] = 99;
         }
@@ -50,6 +53,7 @@ void Inventory_AddItem(s32 item_id, s32 count) {
         if (magic_level_table[slot] <= 0) {
             magic_level_table[slot] = 0;
         }
+
         if (magic_level_table[slot] >= 99) {
             magic_level_table[slot] = 99;
         }

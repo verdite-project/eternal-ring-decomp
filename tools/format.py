@@ -680,25 +680,36 @@ def main():
     def work(f):
         with open(f, "rb") as fh:
             data = fh.read()
+        if b"\r" in data:
+            # The tokenizer takes LF sources only; report the file instead of failing on it.
+            return f, data, None
         return f, data, format_bytes(data, f, clang_format, uncrustify)
 
     bad = []
+    crlf = []
     with concurrent.futures.ThreadPoolExecutor(args.j) as ex:
         for f, old, new in ex.map(work, files):
-            if args.stdout:
+            if new is None:
+                crlf.append(f)
+                if args.check:
+                    bad.append(f)
+            elif args.stdout:
                 sys.stdout.buffer.write(new)
             elif old != new:
                 bad.append(f)
                 if not args.check:
                     with open(f, "wb") as fh:
                         fh.write(new)
+    for f in crlf:
+        print(f"format.py: {os.path.relpath(f)}: CR line endings, not formatted (convert to LF first)",
+              file=sys.stderr)
     if args.check:
         for f in bad:
             print(os.path.relpath(f), file=sys.stderr)
         if bad:
             print(f"{len(bad)} file(s) not formatted: run tools/format.py", file=sys.stderr)
             return 1
-    return 0
+    return 1 if crlf else 0
 
 
 if __name__ == "__main__":

@@ -10,5 +10,4 @@ extern f32 sin_cos_table[];
 extern SpellStateFunc D_0034C790[];
 extern SpellStateFunc D_0034C7A0[];
 extern SpellStateFunc D_0034C7A8[];
-
 #endif

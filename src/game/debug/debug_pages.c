@@ -24,11 +24,13 @@ void DebugPage_TuneLightMatrix(void) {
         for (i = 0; i < 4; i++) {
             row[i] = debug_tune_mask[0][i];
         }
+
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 4; j++) {
                 debug_tune_mask[i][j] = debug_tune_mask[i + 1][j];
             }
         }
+
         for (i = 0; i < 4; i++) {
             debug_tune_mask[3][i] = row[i];
         }
@@ -38,11 +40,13 @@ void DebugPage_TuneLightMatrix(void) {
         for (i = 0; i < 4; i++) {
             row[i] = debug_tune_mask[3][i];
         }
+
         for (i = 3; i > 0; i--) {
             for (j = 0; j < 4; j++) {
                 debug_tune_mask[i][j] = debug_tune_mask[i - 1][j];
             }
         }
+
         for (i = 0; i < 4; i++) {
             debug_tune_mask[0][i] = row[i];
         }
@@ -54,6 +58,7 @@ void DebugPage_TuneLightMatrix(void) {
             for (j = 3; j > 0; j--) {
                 debug_tune_mask[i][j] = debug_tune_mask[i][j - 1];
             }
+
             debug_tune_mask[i][0] = first;
         }
     }
@@ -64,6 +69,7 @@ void DebugPage_TuneLightMatrix(void) {
             for (j = 0; j < 3; j++) {
                 debug_tune_mask[i][j] = debug_tune_mask[i][j + 1];
             }
+
             debug_tune_mask[i][3] = first;
         }
     }

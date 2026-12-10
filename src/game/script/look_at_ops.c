@@ -24,6 +24,7 @@ void ScriptOp_AdvanceEntityAnim(ScriptCmd *cmd) {
             ints->args[2].value = frames;
         }
     }
+
     cmd->opcode = 0;
 }
 

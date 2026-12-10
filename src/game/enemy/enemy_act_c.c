@@ -47,8 +47,8 @@ void enemy_act_c_idle_turn(ActorCtrl *ctrl, ModelInstance *actor) {
         ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = 0;
     }
 
-    if (entity_w41_b_set_band_step_handler(
-                ctrl, enemy_act_c_lunge, Strafe_HopAroundTarget, Strafe_HopAroundTarget, Strafe_HopAroundTarget, NULL) != 0) {
+    if (entity_w41_b_set_band_step_handler(ctrl, enemy_act_c_lunge, Strafe_HopAroundTarget,
+                Strafe_HopAroundTarget, Strafe_HopAroundTarget, NULL) != 0) {
         return;
     }
 

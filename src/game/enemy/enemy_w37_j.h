@@ -7,5 +7,4 @@
 #include "game/entity.h"
 
 extern f32 D_0035C0FC;
-
 #endif

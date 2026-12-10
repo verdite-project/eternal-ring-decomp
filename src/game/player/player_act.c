@@ -23,7 +23,8 @@ void player_spell_track_update(Spell *spell) {
     switch (team) {
     case 1:
         next_team = 2;
-        SPELL_AS(spell, SpellTargetSpell)->target_spell = TrackSpell_FindNearestSpell(spell, next_team);
+        SPELL_AS(spell, SpellTargetSpell)->target_spell =
+                TrackSpell_FindNearestSpell(spell, next_team);
         break;
     case 2:
         owner = spell->owner;
@@ -33,7 +34,8 @@ void player_spell_track_update(Spell *spell) {
             spell->active = 0;
         } else {
             next_team = 1;
-            SPELL_AS(spell, SpellTargetSpell)->target_spell = TrackSpell_FindNearestSpell(spell, next_team);
+            SPELL_AS(spell, SpellTargetSpell)->target_spell =
+                    TrackSpell_FindNearestSpell(spell, next_team);
         }
 
         break;

@@ -19,12 +19,14 @@ void Script_SwingBone(ScriptCmd *cmd) {
     if (work->step == 0) {
         work->saved_rot = entity->bones[bone].rot[0];
     }
+
     delta = 2.0f * (fargs->args[3].value / iargs->args[4].value);
     if (work->step < iargs->args[4].value / 2) {
         entity->bones[bone].rot[0] -= delta;
     } else {
         entity->bones[bone].rot[0] += delta;
     }
+
     work->step++;
     if (work->step >= iargs->args[4].value) {
         entity->bones[bone].rot[0] = work->saved_rot;

@@ -11,6 +11,7 @@ void Script_ClearFadeColor(ScriptCmd *cmd) {
         work->from_a = game_work_state.unk_21D;
         work->from_b = game_work_state.unk_21E;
     }
+
     work->step++;
     game_work_state.unk_21D =
             (work->from_a * (cmd->args[0].value.as_s32 - work->step)) / cmd->args[0].value.as_s32;

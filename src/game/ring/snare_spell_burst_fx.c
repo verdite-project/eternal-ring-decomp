@@ -49,6 +49,7 @@ void func_001A4EA0(Spell *spell) {
         rot[2] = PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (2 * PI);
         Particle_Spawn(0xC, 0x14, spell->pos, rot, scale.vec, color.vec);
     }
+
     rot[0] = rot[2] = 0.0f;
     rot[1] = spell->rot[1] + PI;
     rot[1] -= (rot[1] > PI) ? 2 * PI : ((rot[1] < -PI) ? -2 * PI : 0.0f);

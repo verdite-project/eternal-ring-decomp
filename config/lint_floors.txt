@@ -40,6 +40,7 @@ stale_names                 0   # func_/D_XXXXXXXX in code where symbol_addrs.tx
 function_order              0   # functions of a .c file out of address order
 forbidden_files             0   # generated or disc-derived files committed
 file_modes                  0   # files under src/ or include/ committed executable (git mode 100755)
+line_endings                0   # files under src/ or include/ committed with CRLF line endings
 format                      0   # files tools/format.py --check (with uncrustify) would change
 period_warnings             0   # warnings from the period compiler on game units
 clang_errors                1   # modern clang errors (-fsyntax-only, 32-bit MIPS), each distinct one once

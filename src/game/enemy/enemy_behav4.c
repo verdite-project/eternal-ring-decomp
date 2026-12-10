@@ -6,7 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-
 void enemy_flyer_idle(ActorCtrl *ctrl) {
     f32 speed = 0.15f;
 

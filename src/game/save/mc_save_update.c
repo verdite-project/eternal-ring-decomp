@@ -40,6 +40,7 @@ s32 McSave_UpdateScreen(void) {
         } else {
             next = func_001C3118();
         }
+
         mc_save_work.pending_op = mc_save_work.current_op;
         break;
     case 100:
@@ -48,6 +49,7 @@ s32 McSave_UpdateScreen(void) {
         } else {
             next = McSave_AskFormat();
         }
+
         break;
     case 200:
         next = func_001C4118();
@@ -66,6 +68,7 @@ s32 McSave_UpdateScreen(void) {
         } else {
             result = (answer == -2) ? -1 : 0;
         }
+
         break;
     }
     case 2000:
@@ -95,23 +98,30 @@ s32 McSave_UpdateScreen(void) {
         } else {
             McSave_DrawPromptBox(" Save Data failed.", 100, 15);
         }
+
         if (pad_buttons_held & 0x2000) {
             result = (pad_buttons_pressed & 0x2000) ? -1 : 0;
         }
+
         break;
     }
+
     mc_save_work.current_op = next;
     if (mc_save_work.mc_state != 0 &&
             sceMcSync(1, &mc_save_work.sync_cmd, &mc_save_work.sync_result) == 1) {
         mc_save_work.sync_done = mc_save_work.sync_cmd;
     }
+
     if (mc_save_work.current_op == -1) {
         return -1;
     }
+
     if (mc_save_work.current_op == -2) {
         return 1;
     }
+
     mc_save_work.frame_counter++;
+
     return result;
 }
 
@@ -127,6 +137,7 @@ s32 McSave_CheckDirectory(void) {
     case 3:
         return 20000;
     }
+
     if (mc_save_work.info_checked == 0) {
         if (mc_save_work.mc_state == 0 && McSave_RequestDir() == 0) {
             mc_save_work.info_checked = 0;
@@ -134,6 +145,7 @@ s32 McSave_CheckDirectory(void) {
             mc_save_work.file_count = 0;
             mc_save_work.mc_state = 13;
         }
+
         if (mc_save_work.mc_state == 13 && mc_save_work.sync_done != 0) {
             s32 status = mc_save_work.sync_result;
 
@@ -160,6 +172,7 @@ s32 McSave_CheckDirectory(void) {
                         result = 2000;
                         mc_save_work.slot_has_data[mc_save_work.port] = 0;
                     }
+
                     break;
                 case -3:
                     result = 2000;
@@ -168,11 +181,13 @@ s32 McSave_CheckDirectory(void) {
                     if (status <= -11) {
                         result = 2000;
                     }
+
                     break;
                 }
             }
         }
     }
+
     return result;
 }
 

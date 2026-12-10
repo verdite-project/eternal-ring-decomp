@@ -28,8 +28,10 @@ void func_001B5EB0(Spell *spell) {
     color = D_003560D0;
     if (spell->max_timer != 0) {
         spell->timer = 1;
+
         return;
     }
+
     spell->timer = 2;
     if (game_frame_counter & 1) {
         effect_particle_params.life = 0x50;

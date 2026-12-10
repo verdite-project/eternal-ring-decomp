@@ -6,7 +6,6 @@
 #include "actor.h"
 #include "game/effect.h"
 
-
 s32 menu_spell_move_3d(Spell *spell) {
     s32 yaw_idx;
     s32 pitch_idx;

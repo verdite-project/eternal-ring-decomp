@@ -10,5 +10,4 @@
 #include "game/player.h"
 
 extern f32 sin_cos_table[];
-
 #endif

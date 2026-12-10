@@ -31,5 +31,4 @@ extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355DA0;
 extern u32 game_frame_counter;
-
 #endif

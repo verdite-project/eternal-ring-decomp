@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-
 void effect_guardian_spawn(ActorCtrl *ctrl) {
     f32 speed = 0.15f;
 

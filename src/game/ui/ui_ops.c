@@ -20,8 +20,8 @@ s32 CdArchive_UpdateRead(void) {
                 cd_archive_state.active_entry = 0;
                 FlushCache(0);
             } else {
-                while (CdArchive_ReadEntry(cd_archive_state.active_entry - 1, cd_archive_state.read_buf,
-                               cd_archive_state.sector_count, 0) == 0) {
+                while (CdArchive_ReadEntry(cd_archive_state.active_entry - 1,
+                               cd_archive_state.read_buf, cd_archive_state.sector_count, 0) == 0) {
                 }
             }
         }

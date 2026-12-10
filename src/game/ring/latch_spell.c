@@ -59,6 +59,7 @@ void LatchSpell_Fly(Spell *spell) {
         SPELL_WORK(spell, SpellWorkEmit)->radius_scale = ring_cast_e_get_target_scale(spell);
         effect_w29_b_max_actor_mark(spell->target, 0x12C);
         sound_ops_a_play_se_3d(0x209, 0x43006C, spell->pos, 2560.0f);
+
         return;
     }
 

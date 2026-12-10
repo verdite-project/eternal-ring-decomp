@@ -26,6 +26,7 @@ void Script_LoadBgmPack(ScriptCmd *cmd) {
         if (D_001F6BBC[0] != 0) {
             cmd->state++;
         }
+
         break;
     case 3:
         CALL_UNPROTOTYPED(s32, Sound_QueueBgmPack, (s32, void *))(cmd->args[0].value.as_s32, buf);
@@ -35,6 +36,7 @@ void Script_LoadBgmPack(ScriptCmd *cmd) {
         if (sound_w41_i_step_load_bgm_pack() != 0) {
             cmd->opcode = 0;
         }
+
         break;
     }
 }
@@ -51,6 +53,7 @@ void Script_LoadStageBgmPack(ScriptCmd *cmd) {
             CALL_UNPROTOTYPED(s32, Sound_FreeStageBgm, (void))();
             cmd->state++;
         }
+
         break;
     case 1:
         CdArchive_ReadEntry(kind + 0x708, buf, 1, 0);
@@ -60,6 +63,7 @@ void Script_LoadStageBgmPack(ScriptCmd *cmd) {
         if (D_001F6BBC[0] != 0) {
             cmd->state++;
         }
+
         break;
     case 3:
         CALL_UNPROTOTYPED(s32, Sound_QueueBgmPack, (s32, void *))(kind, buf);
@@ -69,6 +73,7 @@ void Script_LoadStageBgmPack(ScriptCmd *cmd) {
         if (sound_w41_i_step_load_bgm_pack() != 0) {
             cmd->opcode = 0;
         }
+
         break;
     }
 }
@@ -80,6 +85,7 @@ void Script_PlayStream(ScriptCmd *cmd) {
                 cmd->args[0].value.as_s32, cmd->args[1].value.as_s32, cmd->args[2].value.as_s32);
         cmd->step = 1;
     }
+
     if (sound_ops_a_remote_stream_cmd() != 0) {
         Sound_ResumeStream();
         cmd->opcode = 0;

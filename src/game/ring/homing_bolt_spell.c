@@ -20,8 +20,10 @@ void func_001B75F8(Spell *spell) {
     if (func_0017C738(spell, 2, 1.0f) != 0) {
         sound_ops_a_play_se_3d(0x1772, 0x3C006C, spell->pos, 2560.0f);
         spell->timer = 1;
+
         return;
     }
+
     effect_particle_params.ctrl = 0;
     PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 0x10;
     effect_particle_params.life = 1;

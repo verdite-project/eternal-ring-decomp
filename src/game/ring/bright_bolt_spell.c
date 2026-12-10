@@ -48,11 +48,13 @@ void func_001B6738(Spell *spell) {
     } else {
         size = 1.0f;
     }
+
     if (spell->timer < 0x1E) {
         glow = (f32)spell->timer / 30.0f;
     } else {
         glow = 1.0f;
     }
+
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
     if (spell->timer > 0x1E && (hit = func_0017C738(spell, 2, 1.0f)) != 0) {
@@ -149,6 +151,7 @@ void func_001B6CD8(Spell *spell) {
             Particle_Spawn(0x29, 0x12, spell->pos, rot, scale.vec, color.vec);
         }
     }
+
     effect_particle_params.ctrl = 0;
     PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 4;
     effect_particle_params.life = 0x40;
@@ -168,6 +171,7 @@ void func_001B6CD8(Spell *spell) {
         rot[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI + -PI;
         Particle_Spawn(2, 0x20, spell->pos, rot, scale.vec, color.vec);
     }
+
     if (spell->timer % 3 == 0) {
         scale.vec[0] = 0.0f;
         scale.vec[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 18.0f + 8.0f;

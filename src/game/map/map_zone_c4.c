@@ -9,7 +9,6 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 
-
 void map_zone_c_guardian_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 target_band;
     f32 blend_speed;

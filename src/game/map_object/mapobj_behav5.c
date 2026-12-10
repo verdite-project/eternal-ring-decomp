@@ -8,7 +8,6 @@
 #include "game/map_object.h"
 #include "game/math.h"
 
-
 void mapobj_drake_set_aim_target(ActorCtrl *ctrl, f32 y_offset) {
     f32 *target = ctrl->target_pos;
 

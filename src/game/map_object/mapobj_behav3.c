@@ -11,7 +11,6 @@
 #include "game/effect.h"
 #include "game/map.h"
 
-
 void mapobj_flyer_on_hit(ActorCtrl *ctrl) {
     ctrl->velocity[1] += D_0035BECC;
     if (ctrl->step_state == 0) {

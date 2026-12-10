@@ -29,5 +29,4 @@ extern u8 *stage_asset_buf_c;
 extern u8 memory_pool_storage[];
 extern u8 D_0185C700[];
 extern u8 D_018BC700[];
-
 #endif

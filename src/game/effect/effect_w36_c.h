@@ -6,5 +6,4 @@
 #include "actor.h"
 
 extern SpellStateFunc D_0034C190[];
-
 #endif

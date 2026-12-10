@@ -7,5 +7,4 @@
 #include "actor.h"
 
 extern s32 D_0035B81C;
-
 #endif

@@ -8,5 +8,4 @@
 extern SpellStateFunc D_0034C7B8[];
 extern SpellStateFunc D_0034C810[];
 extern SpellStateFunc D_0034C820[];
-
 #endif

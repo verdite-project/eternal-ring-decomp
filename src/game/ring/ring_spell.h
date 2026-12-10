@@ -20,5 +20,4 @@ extern SpellStateFunc D_0034C2A0[];
 extern SpellStateFunc D_0034C2B0[];
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355F00;
-
 #endif

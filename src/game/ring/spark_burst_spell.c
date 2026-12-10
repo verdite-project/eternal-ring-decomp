@@ -35,9 +35,11 @@ void func_001B3E80(Spell *spell) {
     } else {
         func_0017C738(spell, 4, 0.0f);
     }
+
     if (spell->timer == 0x5A) {
         sound_ops_a_play_se_3d(0x1778, 0x3C007F, spell->pos, 2560.0f);
     }
+
     if (spell->timer == 0x5A) {
         effect_particle_params.life = 0x1C;
         effect_particle_params.fade = 0x14;
@@ -56,6 +58,7 @@ void func_001B3E80(Spell *spell) {
             Particle_Spawn(0x29, 0x12, spell->pos, rot, scale.vec, color.vec);
         }
     }
+
     if (spell->timer >= 0x1F) {
         effect_particle_params.life = 0x40;
         effect_particle_params.fade = 0x18;
@@ -76,6 +79,7 @@ void func_001B3E80(Spell *spell) {
             Particle_Spawn(0x22, 0x20, spell->pos, rot, scale.vec, color.vec);
         }
     }
+
     if (spell->timer < 0x2D || (game_frame_counter & 3)) {
         if (spell->timer & 7) {
             Spell_EmitSpark(spell);
