@@ -2,6 +2,10 @@
 #include "common.h"
 #include "core/core_w32_d.h"
 #include "game/core.h"
+#include "game/collision.h"
+#include "game/entity.h"
+#include "game/script.h"
+#include "game/ui.h"
 
 void core_w32_d_reset_stage_and_spells(void) {
     s32 saved_timer;

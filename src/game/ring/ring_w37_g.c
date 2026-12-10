@@ -3,6 +3,7 @@
 #include "ring/ring_w37_g.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void ring_w37_g_spawn_floor_ripple(RingW37GSpell *spell) {
     f32 pos[4];

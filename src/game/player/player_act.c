@@ -2,12 +2,11 @@
 #include "common.h"
 #include "player/player_act.h"
 #include "game/player.h"
+#include "game/ring.h"
 
 extern void player_w48_g_reflect_target_spell(SpellProjectile *spell);
 extern SpellProjectile *func_00193020(SpellProjectile *self, s32 team);
 extern void ring_cast_e_orbit_follow_a(SpellProjectile *spell, s32 param);
-extern void func_0019F440(SpellProjectile *spell);
-extern s32 func_0019F898(void);
 
 void player_spell_track_update(SpellProjectile *spell) {
     u32 team;

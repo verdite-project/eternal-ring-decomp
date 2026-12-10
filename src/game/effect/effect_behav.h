@@ -133,4 +133,9 @@ extern f32 D_0035C034;
 extern f32 D_0035C038;
 extern f32 D_003302C0[];
 extern f32 D_0035BFE0;
+
+void func_001527B0(EffectBehavCtrl *ctrl, ModelInstance *actor);
+void func_00152980(EffectBehavCtrl *ctrl, ModelInstance *actor);
+void func_00152B88(EffectBehavCtrl *ctrl, ModelInstance *actor);
+void func_00152D58(EffectBehavCtrl *ctrl, ModelInstance *actor);
 #endif

@@ -65,4 +65,6 @@ extern f32 D_0035BDB8;
 extern f32 D_0035BDBC;
 extern f32 D_0035BDC0;
 extern u8 D_0032FF80[];
+
+void func_0014A500(MapBehavCtrl *ctrl, ModelInstance *actor);
 #endif

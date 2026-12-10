@@ -23,7 +23,6 @@ extern void entity_w44_e_set_forward_velocity(MapW30FCtrl *ctrl, f32 speed);
 extern f32 entity_w31_d_scale_xz_velocity_and_move(MapW30FCtrl *ctrl, f32 dist);
 extern s32 entity_w31_d_queue_step_handler(MapW30FCtrl *ctrl, void *handler);
 extern void map_w35_j_leap_attack(void *ctrl, void *actor);
-extern s32 func_00145FE8(MapW30FCtrl *ctrl, ModelInstance *actor);
 
 void map_w30_f_idle_nop(void) {}
 

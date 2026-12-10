@@ -184,9 +184,6 @@ void MovieAudio_Start(MovieAudio *audio);
 int MovieAudio_SendToIop(MovieAudio *audio);
 void MovieAudio_GetIopSpace(int *first, int *first_size, int *second, int *second_size,
         MovieAudio *audio, int play_pos);
-int MovieAudio_SendTwoAreas(u8 *first_dest, int first_dest_size, u8 *second_dest,
-        int second_dest_size, u8 *first_src, int first_src_size, u8 *second_src,
-        int second_src_size);
 void MovieDisplay_Init(MovieDisplay *display, s32 screen_x, s32 screen_y, s32 width, s32 height,
         s32 picture_width, s32 picture_height);
 void MovieDisplay_Delete(MovieDisplay *display);
@@ -198,8 +195,6 @@ int Movie_VideoCallback(
         sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer);
 int Movie_AudioCallback(
         sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer);
-int Movie_CopyTwoAreas(u8 *first_dest, int first_dest_size, u8 *second_dest, int second_dest_size,
-        u8 *first_src, int first_src_size, u8 *second_src, int second_src_size);
 
 typedef int (*GsPacketScissor32Fn)(s32, u32, u32, u32, u32);
 
@@ -261,8 +256,9 @@ int MovieVideo_Flush(MovieVideoDecoder *decoder);
 int MovieVideo_IsFlushed(MovieVideoDecoder *decoder);
 int MovieVideo_DecodeAll(MovieVideoDecoder *decoder);
 int Movie_OnMpegTimeStamp(sceMpeg *mpeg, MovieStampCallbackData *callback_data, void *user_data);
-int MovieVideo_CopyTwoAreas(u8 *dest0, s32 dest0_size, u8 *dest1, s32 dest1_size, u8 *source0,
-        s32 source0_size, u8 *source1, s32 source1_size);
 
 extern char movie_empty_arg[];
+
+s32 func_001C5188(MovieVideoDecoder *decoder, MovieReadBuffer *read_buf, s32 file_fd, s32 file_size,
+        s32 allow_skip);
 #endif

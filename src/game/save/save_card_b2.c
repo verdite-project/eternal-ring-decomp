@@ -3,6 +3,7 @@
 #include "save/save_card_b.h"
 #include "game/save.h"
 #include "game/script.h"
+#include "game/gfx.h"
 
 void save_card_b_get_entity_bone_pos(SaveCardBCmd *cmd) {
     f32 pos[4];

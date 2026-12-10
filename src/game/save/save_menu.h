@@ -67,9 +67,6 @@ extern SaveMenuCameraAnchor save_camera_anchor_backup;
 extern SaveMenuActorSlot active_actor_slots[0x40];
 extern SaveMenuDisplayEnv *stage_control;
 
-extern void func_00110C00(s32 param0, s32 param1, s32 param2);
-extern void func_00121720(void);
-extern void func_0012A8C8(s32 param0, s32 param1);
 extern void *effect_w29_b_spawn_spell(s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
 void script_op_set_fog_range(ScriptMenuCmd *cmd);
 void script_op_reset_fog_range(ScriptMenuCmd *cmd);

@@ -23,9 +23,7 @@ extern s32 entity_w31_d_pick_step_handler(
 extern s32 entity_w41_b_set_band_step_handler(ModelCtrl *ctrl, void *branch_a, void *branch_b,
         void *branch_c, void *branch_d, void *branch_e);
 extern void model_w48_d_charge_attack(ModelCtrl *ctrl, ModelInstance *target);
-extern void func_00136760(ModelCtrl *ctrl, ModelInstance *target);
 extern s32 model_w48_d_can_dodge_or_turn(ModelCtrl *ctrl, ModelInstance *target, s32 flags);
-extern s32 func_00137028(ModelCtrl *ctrl, ModelInstance *target, f32 *params);
 extern s32 model_behav_try_dodge(ModelCtrl *ctrl);
 extern s32 entity_motion_op_ba30(ModelCtrl *ctrl, s32 anim_id);
 

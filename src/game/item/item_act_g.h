@@ -57,9 +57,7 @@ extern const s8 D_003559B0[];
 extern ItemActGParticle *D_0035B8D8;
 extern ItemActGCdReq item_cd_req;
 
-extern void func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
-extern void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);
 extern void func_00178700(
         s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
 extern void func_001C16C0(s32 entry_index, s8 *dst_buf, s32 sector_count, s32 sync_wait);

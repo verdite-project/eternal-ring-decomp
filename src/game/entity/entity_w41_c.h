@@ -6,6 +6,4 @@
 #include "game_work.h"
 
 extern GameWork game_work_state;
-
-extern void func_001BB030(s16 *level_ptr);
 #endif

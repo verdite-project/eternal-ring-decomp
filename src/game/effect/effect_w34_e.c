@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w34_e.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void effect_w34_e_ring_burst_emit(EffectW34ESpell *spell) {
     f32 work_pos[4];

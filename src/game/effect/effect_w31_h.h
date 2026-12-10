@@ -38,7 +38,6 @@ extern ParticleParams effect_particle_params;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 D_00355BF0;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void item_w44_c_copy_block64(void *src, void *dst);
 extern void effect_w45_a_offset_pos_by_rot(EffectW31HSpell *spell, f32 radius);
 extern void effect_w46_e_bind_spell_target(EffectW31HSpell *spell);

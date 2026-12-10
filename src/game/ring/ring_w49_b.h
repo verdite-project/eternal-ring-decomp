@@ -28,6 +28,5 @@ extern ParticleExtra effect_particle_extra;
 extern const Vec4 D_00356020;
 extern const Vec4 D_003560D0;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 void ring_w49_b_burst_spell_update(RingW49BSpell *spell);
 #endif

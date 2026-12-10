@@ -63,7 +63,6 @@ extern const Vec4 D_00356020;
 extern const Vec4 D_003560D0;
 extern ModelInstance *stage_actor_model_slots;
 
-extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 extern s32 effect_w29_b_get_target_bounds(void *probe_pos, f32 *out_a, f32 *out_b, f32 radius);
 extern f32 acosf(f32 value);
 void ui_menu_effect_clear_active_flag(UiMenuSpell *spell);

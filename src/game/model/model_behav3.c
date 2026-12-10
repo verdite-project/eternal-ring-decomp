@@ -18,9 +18,6 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00137428(ModelBehavCtrl *ctrl);
-extern void func_001374C8(ModelBehavCtrl *ctrl, ModelInstance *target);
-extern void func_001378D8(ModelBehavCtrl *ctrl, f32 target_dist);
 
 void model_behav_stalk_approach(ModelBehavCtrl *ctrl) {
     func_001378D8(ctrl, ctrl->range_max);

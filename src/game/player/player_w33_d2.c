@@ -3,6 +3,7 @@
 #include "player/player_w33_d.h"
 #include "sdk/string.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell) {
     PlayerW33DTarget *target;

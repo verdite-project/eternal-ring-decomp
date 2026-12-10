@@ -1,6 +1,7 @@
 /* Ring spell cast charge ring effect helper. */
 #include "common.h"
 #include "ring/ring_cast_b.h"
+#include "game/enemy.h"
 
 void ring_cast_b_emit_charge_ring(RingCastBSpell *spell) {
     Vec4 scale;

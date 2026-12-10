@@ -54,4 +54,17 @@ void ui_w35_e_noop_k(void);
 void ui_w35_e_noop_l(void);
 void ui_w35_e_noop_m(void);
 void ui_w35_e_noop_n(void);
+u8 *func_001653E0(u8 *data);
+void func_001BAE58(void);
+void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);
+void func_001775B0(s32 tex_id, s32 mode);
+void func_00166CD0(void);
+void func_00169FC8(s32 x, s32 y);
+void func_0016A808(s32 x, s32 y, s32 height, s32 active);
+s32 func_0016B6F0(s32 mode, s32 param1);
+void func_00177858(s32 pos_x, s32 pos_y, s8 *text);
+void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
+s32 func_001B86C0(void);
+s32 func_00166A60(s32 ring_id);
+void func_00175DD8(s32 x, s32 y, s32 color, s32 width, s32 style, s32 alpha);
 #endif

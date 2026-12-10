@@ -21,7 +21,6 @@ extern f32 entity_w31_d_scale_xz_velocity_and_move(MapObjBehavCtrl *ctrl, f32 di
 extern f32 entity_w31_d_turn_toward_target(MapObjBehavCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(MapObjBehavCtrl *ctrl, void *handler);
 extern void map_w41_h_flyer_hover(void *ctrl);
-extern f32 func_0014F550(MapObjBehavCtrl *ctrl, s32 check_anim);
 
 void mapobj_flyer_land_or_recover(MapObjBehavCtrl *ctrl) {
     mapobj_flyer_play_anim_a(ctrl, 0xB, 0xF, 0, 0.1f);

@@ -64,4 +64,5 @@ void item_w44_h_clear_icon_flag(void);
 void item_w44_h_set_icon_flag(void);
 void item_w44_h_draw_footer_icons(s32 mode);
 void item_w44_h_update_particles(void);
+void func_00169020(s32 x, s32 y);
 #endif

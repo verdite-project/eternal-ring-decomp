@@ -61,4 +61,8 @@ void player_spell_homing_update(SpellProjectile *spell);
 
 extern f32 sin_cos_table[];
 extern sceVu0FMATRIX D_001FF180;
+
+void func_0019F440(SpellProjectile *spell);
+SpellProjectile *func_001934E0(SpellProjectile *self, s32 team);
+void func_0019FD10(SpellProjectile *spell);
 #endif

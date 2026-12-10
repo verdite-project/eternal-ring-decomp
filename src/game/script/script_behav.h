@@ -110,4 +110,6 @@ extern f32 D_0035BABC;
 extern f32 D_0035BAB0;
 extern f32 D_0035BAB4;
 extern f32 D_0035BAB8;
+
+void func_0013BD90(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 #endif

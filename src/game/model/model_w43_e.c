@@ -13,7 +13,6 @@ extern f32 entity_w31_d_turn_toward_target(ModelW43ECtrl *ctrl, f32 speed);
 extern s32 entity_w41_b_set_band_step_handler(
         ModelW43ECtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void model_act_a_attack_step(ModelW43ECtrl *ctrl, ModelInstance *target);
-extern void func_0013A050(ModelW43ECtrl *ctrl, ModelInstance *target);
 
 void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(

@@ -35,7 +35,6 @@ extern EffectW32BStateFunc D_0034C1A8[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 void effect_w32_b_pillar_init(EffectW32BSpell *spell);
 void effect_w32_b_pillar_update(EffectW32BSpell *spell);
 void effect_w32_b_pillar_active(EffectW32BSpell *spell);

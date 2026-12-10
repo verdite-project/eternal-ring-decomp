@@ -3,7 +3,6 @@
 #include "map/map_world.h"
 #include "game/gfx.h"
 
-extern void func_001132B0(s32 entity);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 extern void effect_w33_c_spawn_camera_flash(f32 *color, f32 intensity);
 

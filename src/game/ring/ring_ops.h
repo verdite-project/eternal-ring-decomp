@@ -92,7 +92,4 @@ extern u8 *stage_asset_buf_a;
 extern u8 *item_info_table;
 extern u8 *magic_info_table;
 extern u8 *ring_info_table;
-
-extern s32 func_00166A60(s32 ring_id);
-extern void func_00177858(s32 param0, s32 param1, s8 *name);
 #endif

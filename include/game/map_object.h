@@ -14,4 +14,5 @@ s32 mapobj_toggle_attack_anim(s32 anim_id);
 s32 mapobj_winged_toggle_shot_anim(s32 anim_id);
 void mapobj_winged_update_wings(ModelInstance *actor, f32 tilt);
 void mapobj_winged_nop(void);
+void func_0014F7F8(void);
 #endif

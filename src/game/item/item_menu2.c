@@ -1,6 +1,7 @@
 /* Spell damage application helpers for actors and player. */
 #include "common.h"
 #include "item/item_menu.h"
+#include "game/libdev.h"
 
 // match: caller passes s32 amount while definition takes u16
 extern void entity_w43_j_dispatch_event(MenuActorSlot *actor_slot, s32 amount);
@@ -8,8 +9,6 @@ extern void entity_w43_j_dispatch_event(MenuActorSlot *actor_slot, s32 amount);
 extern void effect_w29_b_init_actor_target(s32 kind, void *buf, MenuActorSlot *actor_slot);
 // match: caller passes s32 spell kind in $a0 while definition reads f32 *pos
 extern void effect_w29_b_init_player_target(s32 kind, void *buf);
-extern void func_001BB2C8(void);
-extern void func_001BB750(void);
 
 s32 menu_spell_apply_actor_damage(
         MenuSpellSlot *spell, MenuActorSlot *actor_slot, f32 power_scale) {

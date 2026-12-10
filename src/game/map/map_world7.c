@@ -6,9 +6,7 @@
 
 extern void ring_spell_snare_hide_target(MapSpellInstance *spell);
 extern void ring_spell_snare_release_target(MapSpellInstance *spell);
-extern void func_001A3FC8(MapSpellInstance *spell);
 extern void ring_cast_h_spawn_orb_a(MapSpellInstance *spell, f32 *color);
-extern void func_001A47B0(MapSpellInstance *spell);
 
 void map_spell_vortex_update(MapSpellInstance *spell) {
     D_0034C278[spell->state](spell);

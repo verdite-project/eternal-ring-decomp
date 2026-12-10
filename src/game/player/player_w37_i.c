@@ -2,6 +2,8 @@
 #include "common.h"
 #include "player/player_w37_i.h"
 #include "sdk/string.h"
+#include "game/ring.h"
+#include "game/sound.h"
 
 void player_w37_i_sky_charge(PlayerW37ISpell *spell) {
     f32 work_vec[4];

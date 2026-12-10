@@ -21,7 +21,6 @@ extern s32 entity_w41_b_change_band_step_handler(
 extern void map_w30_f_patrol_step(void *ctrl, void *actor);
 extern void map_w46_f_patrol_swoop(MapZoneBCtrl *ctrl, ModelInstance *actor);
 extern void func_001469B8(MapZoneBCtrl *ctrl, ModelInstance *actor);
-extern void func_00146EF0(MapZoneBCtrl *ctrl);
 extern void map_w31_c_recover_push(MapZoneBCtrl *ctrl);
 extern void map_w31_c_on_wake(MapZoneBCtrl *ctrl);
 

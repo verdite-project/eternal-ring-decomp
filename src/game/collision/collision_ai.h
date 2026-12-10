@@ -76,4 +76,6 @@ s32 sentinel_beacon_linked_active(SentinelBeaconCtrl *ctrl);
 void guardian_entity_step(GuardianEntityCtrl *ctrl);
 
 extern f32 D_0035BC50;
+
+void func_00144DE0(HoverEntityCtrl *ctrl, ModelInstance *actor);
 #endif

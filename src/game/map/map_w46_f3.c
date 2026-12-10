@@ -3,6 +3,7 @@
 #include "map/map_w46_f.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/enemy.h"
 
 extern void enemy_set_orbit_dir(void *ctrl, f32 dir);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(MapW46FCtrl *ctrl);
@@ -20,7 +21,6 @@ extern s32 func_0012F9C0(MapW46FCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(MapW46FCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 map_w46_a_strafe_orbit_step(void *ctrl, f32 param);
 extern void enemy_leap_slam(void *ctrl);
-extern void func_00147100(void *ctrl, void *actor);
 
 void map_w46_f_leap_approach(MapW46FCtrl *ctrl, ModelInstance *actor) {
     u16 bone_state;

@@ -17,7 +17,6 @@ extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *rot, void *scale, void *color);
 extern void effect_w46_e_scale_vectors_by_life(
         RingW37GSpell *spell, f32 *scale, f32 *color, f32 floor_y);
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);

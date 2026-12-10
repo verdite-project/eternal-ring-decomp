@@ -1,6 +1,7 @@
 /* Player healing ring spell initialization (0x00197390 - 0x001973F3). */
 #include "common.h"
 #include "player/player_w38_b.h"
+#include "game/player.h"
 
 void player_w38_b_heal_init(PlayerW38BSpell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

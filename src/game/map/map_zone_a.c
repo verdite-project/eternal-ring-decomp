@@ -1,6 +1,7 @@
 /* Map heal spell A initializer (0x00191440 - 0x001914A4). */
 #include "common.h"
 #include "map/map_zone_a.h"
+#include "game/map.h"
 
 void map_zone_a_heal_init_a(MapZoneASpell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

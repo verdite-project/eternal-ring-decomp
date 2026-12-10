@@ -10,4 +10,6 @@ void player_flyer_noop_b(void);
 void player_w33_d_emit_ring_burst(f32 *pos);
 void player_w33_d_noop(void);
 s32 player_w33_d_snap_pos_to_floor(f32 *pos);
+void func_00193828(void);
+void func_00197590(void);
 #endif

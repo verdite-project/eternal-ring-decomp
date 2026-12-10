@@ -16,4 +16,6 @@ void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelInstance *target);
 extern f32 D_0035BA5C;
 extern f32 D_0035BA60;
 extern f32 D_0035BA64;
+
+void func_0013A050(ModelW43ECtrl *ctrl, ModelInstance *target);
 #endif

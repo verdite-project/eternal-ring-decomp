@@ -2,6 +2,7 @@
 #include "common.h"
 #include "player/player_w40_d.h"
 #include "game/math.h"
+#include "game/enemy.h"
 
 void player_w40_d_emit_beam_hit(PlayerW40DSpell *spell, f32 *pos, f32 *target_pos) {
     Vec4 scale;

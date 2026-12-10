@@ -2,9 +2,8 @@
 #include "common.h"
 #include "item/item_menu.h"
 #include "game/item.h"
+#include "game/collision.h"
 
-extern s32 func_00121438(f32 *pos, f32 *out_y);
-extern s32 func_0017C3D8(MenuSpellSlot *spell);
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 
 s32 menu_spell_move_3d(MenuSpellSlot *spell) {

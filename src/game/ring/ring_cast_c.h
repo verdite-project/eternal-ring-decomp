@@ -39,7 +39,6 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355E60;
 extern const Vec4 D_00355ED0;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell);

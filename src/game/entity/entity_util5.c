@@ -2,9 +2,7 @@
 #include "common.h"
 #include "entity/entity_util.h"
 #include "actor.h"
-
-extern void func_0012DDA0(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
-        void *limits, f32 rate);
+#include "game/entity.h"
 
 void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate) {

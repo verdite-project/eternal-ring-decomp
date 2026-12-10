@@ -84,4 +84,6 @@ extern s32 pad_debug_buttons_held;
 extern s32 pad_debug_buttons_pressed;
 extern f32 D_0035C138;
 extern EnemyDebugMenu enemy_debug_menu;
+
+void func_001577C0(WindZoneCtrl *wind);
 #endif

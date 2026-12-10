@@ -24,4 +24,7 @@ void effect_w33_c_copy_camera_ground_pos(void);
 void effect_w35_c_beam_noop_a(void);
 void effect_w35_c_beam_noop_b(void);
 s32 effect_w45_a_is_special_spell(s32 spell_id);
+void func_00162A40(f32 *pos, f32 *rot, f32 *vel, f32 max_angle);
+void func_00162BF8(f32 *target_pos, f32 *src_pos, f32 *out_yaw, f32 *out_pitch);
+void func_0017BC40(void);
 #endif

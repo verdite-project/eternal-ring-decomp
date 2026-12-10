@@ -40,7 +40,6 @@ extern ParticleParams effect_particle_params;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355DE0;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void player_w35_b_emit_scatter_spark(PlayerW37FSpell *spell);
 void player_w37_f_burst_update(PlayerW37FSpell *spell);
 s32 player_w37_f_calc_target_dir(PlayerW37FSpell *spell);

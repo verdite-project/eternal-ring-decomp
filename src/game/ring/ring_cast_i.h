@@ -51,7 +51,6 @@ extern RingCastIStateFunc D_0034C740[];
 
 extern void *func_0017CD20(RingCastISpell *spell, f32 *pos, s32 mode, f32 *out_dist);
 extern void effect_w33_c_find_spell_target(void);
-extern s32 func_001B86C0(void);
 extern void func_001B8958(RingCastISpell *spell);
 s32 ring_cast_i_sync_target_pos(RingCastISpell *spell);
 void ring_cast_i_spell_a_update(RingCastISpell *spell);

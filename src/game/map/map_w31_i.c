@@ -9,7 +9,6 @@ extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(MapW31ICtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern void *entity_w31_d_get_step_handler(MapW31ICtrl *ctrl);
-extern void func_0014E258(MapW31ICtrl *ctrl, ModelInstance *actor);
 
 void map_w31_i_step_move_speed(MapW31ICtrl *ctrl) {
     s32 next_timer;

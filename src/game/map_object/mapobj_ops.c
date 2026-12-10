@@ -4,6 +4,7 @@
 #include "entity/entity_ctrl.h"
 #include "actor.h"
 #include "game/map_object.h"
+#include "game/map.h"
 
 extern void entity_act_c_step_ctrl_masked(MapObjCtrl *ctrl, s32 slot_mask);
 extern s32 entity_act_c_blend_or_play(
@@ -18,7 +19,6 @@ extern s32 entity_w41_b_change_band_step_handler(
         MapObjCtrl *ctrl, void *fn_a, void *fn_b, void *fn_c, void *fn_d, void *fn_e);
 // match: callback signature in mapobj_ops.c
 extern void map_w30_b_special_action(void);
-extern void func_0014C110(void);
 // match: callback signature in mapobj_ops.c
 extern void map_w30_b_attack_action(void);
 

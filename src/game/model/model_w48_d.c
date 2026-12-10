@@ -3,6 +3,7 @@
 #include "model/model_w48_d.h"
 #include "actor.h"
 #include "game/effect.h"
+#include "game/enemy.h"
 
 extern s32 entity_act_c_blend_or_play(ModelW48DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
@@ -18,7 +19,6 @@ extern f32 entity_w31_d_scale_velocity_and_move(ModelW48DCtrl *ctrl, f32 scale);
 extern void entity_w44_e_set_forward_velocity(ModelW48DCtrl *ctrl, f32 speed);
 // match: s32 return preserves caller register allocation ($v1)
 extern s32 func_0012C208(ModelW48DCtrl *ctrl, s32 mode);
-extern void *func_00158480(s32 kind, f32 *pos, f32 *rot, s32 param, f32 scale_a, f32 scale_b);
 extern void model_combat_idle(ModelW48DCtrl *ctrl);
 
 void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelInstance *target) {

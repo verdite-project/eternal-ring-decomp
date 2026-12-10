@@ -39,7 +39,6 @@ extern UiW32HStateFunc D_0034C838[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_00356030;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 func_0017C738(UiW32HSpell *spell, s32 param, f32 scale);
 extern void effect_w33_c_find_spell_target(void);
 void ui_w32_h_spell_update(UiW32HSpell *spell);

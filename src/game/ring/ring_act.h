@@ -90,4 +90,6 @@ void ring_act_set_xy_velocity(RingActSpell *spell);
 void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point);
 s32 ring_act_check_target_timeout(RingActSpell *spell);
 void ring_act_spawn_random_arc(RingActSpell *spell, f32 radius);
+void func_001AB1C8(RingActSpell *spell, u32 timer);
+void func_0019D090(RingActSpell *spell, f32 *pos, f32 *dst_pos, f32 radius);
 #endif

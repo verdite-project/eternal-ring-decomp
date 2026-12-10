@@ -16,7 +16,6 @@ extern s32 collision_w29_d_on_sight(CollisionW47ICtrl *ctrl);
 extern void collision_w29_d_on_alert(CollisionW47ICtrl *ctrl);
 extern s32 collision_w29_d_check_guard(
         CollisionW47ICtrl *ctrl, ModelInstance *actor, void *hit_span);
-extern void func_0013CE28(CollisionW47ICtrl *ctrl, ModelInstance *actor);
 extern void script_behav_boss_idle(CollisionW47ICtrl *ctrl);
 
 void collision_w47_i_boss_init(CollisionW47ICtrl *ctrl) {

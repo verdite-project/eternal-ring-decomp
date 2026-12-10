@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w41_c.h"
 #include "game/entity.h"
+#include "game/libdev.h"
 
 void entity_w41_c_add_hp(s32 amount) {
     game_work_state.cur_hp += amount;

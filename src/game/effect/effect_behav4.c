@@ -6,7 +6,6 @@
 #include "game/entity.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_00152980(EffectBehavCtrl *ctrl, ModelInstance *actor);
 
 f32 effect_behav_calc_flap_wave(EffectBehavCtrl *ctrl) {
     ModelInstance *actor = ctrl->actor;

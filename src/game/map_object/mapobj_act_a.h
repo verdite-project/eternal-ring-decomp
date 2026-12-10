@@ -48,8 +48,6 @@ extern ParticleExtra effect_particle_extra;
 extern MapObjActAStateFn D_00330928[];
 extern const Vec4 D_00354DB0;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
-extern void func_00162A40(f32 *pos, f32 *rot, f32 *vel, f32 max_angle);
 void mapobj_act_a_spawn_burst(MapObjActAEffect *effect);
 s32 mapobj_act_a_steer_toward(MapObjActAEffect *effect, f32 *target_pos, f32 *rot);
 void mapobj_act_a_offset_orbit_pos(MapObjActAEffect *effect, MapObjActATarget *target);

@@ -36,9 +36,4 @@ extern ModelInstance *stage_actor_model_slots;
 extern GfxStageControl *stage_control;
 
 extern u8 *func_001139C8();
-extern void func_001152D8(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
-extern void func_00115408(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
-extern void func_00115700(ModelInstance *slot, u8 *packet_end, Vec4 *color);
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
-extern void func_001BBD78(s32 sound_id);
 #endif

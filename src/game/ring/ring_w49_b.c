@@ -3,6 +3,7 @@
 #include "ring/ring_w49_b.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void ring_w49_b_burst_spell_update(RingW49BSpell *spell) {
     f32 rot_vec[4];

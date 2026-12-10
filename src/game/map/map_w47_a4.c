@@ -2,9 +2,7 @@
 #include "common.h"
 #include "map/map_w47_a.h"
 #include "actor.h"
-
-// match: preserves retail register allocation for limit calculation
-extern f32 func_0012CC68(f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
+#include "game/entity.h"
 
 s32 map_w47_a_is_target_in_aim_cone(MapW47ACtrl *ctrl) {
     f32 angles[4];

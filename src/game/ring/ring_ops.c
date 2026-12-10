@@ -2,6 +2,7 @@
 #include "ring/ring_ops.h"
 #include "sdk/stdio.h"
 #include "game/ring.h"
+#include "game/ui.h"
 
 void ring_update_prompt_param(s32 slot_idx, s32 item_id, f32 scale) {
     RingPromptSlot *slot;

@@ -83,4 +83,6 @@ extern u8 D_00202A50[];
 extern MenuDamageResult craft_preview_result;
 extern MenuColorEntry D_0034BFB0[];
 extern MenuActorSlot active_actor_slots[0x40];
+
+s32 func_0017C3D8(MenuSpellSlot *spell);
 #endif

@@ -5,6 +5,7 @@
 #include "actor.h"
 #include "game/effect.h"
 #include "game/math.h"
+#include "game/collision.h"
 
 s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
     EffectW29BActorSlot *target = spell->target;

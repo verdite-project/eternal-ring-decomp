@@ -1,5 +1,6 @@
 /* MPEG audio stream demux callback (pcmCallback). */
 #include "gfx/movie.h"
+#include "game/gfx.h"
 
 int Movie_AudioCallback(
         sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer) {

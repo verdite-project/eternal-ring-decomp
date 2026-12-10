@@ -3,6 +3,7 @@
 #include "player/player_w37_h.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void player_w37_h_emit_floor_ring(PlayerW37HSpell *spell) {
     f32 ring_pos[4];

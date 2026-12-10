@@ -4,7 +4,6 @@
 #include "game/gfx.h"
 #include "game/ring.h"
 
-extern void func_001132B0(s32 entity);
 extern s32 ring_cast_i_sync_target_pos(RingActSpell *spell);
 
 void ring_act_bind_hold(void) {}

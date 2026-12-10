@@ -3,6 +3,7 @@
 #include "player/player_w35_b.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void player_w35_b_emit_scatter_spark(PlayerW35BSpell *spell) {
     f32 spawn_pos[4];

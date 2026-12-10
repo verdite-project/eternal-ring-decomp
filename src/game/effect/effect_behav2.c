@@ -4,6 +4,7 @@
 #include "math/vu0.h"
 #include "actor.h"
 #include "game/effect.h"
+#include "game/enemy.h"
 
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(EffectBehavCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
@@ -19,8 +20,6 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void entity_act_e_deactivate(EffectBehavCtrl *ctrl);
 extern void map_w30_d_dive_reset(EffectBehavCtrl *ctrl, ModelInstance *actor);
-extern void func_001527B0(EffectBehavCtrl *ctrl, ModelInstance *actor);
-extern void *func_00158480(s32 kind, f32 *pos, f32 *rot, s32 param, f32 scale_a, f32 scale_b);
 
 void effect_behav_dive_finish(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     f32 pos[4];

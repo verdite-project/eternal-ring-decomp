@@ -99,8 +99,5 @@ extern u8 D_01B7BA00[];
 extern s32 item_w29_c_load_se_voice_bank(void);
 extern s32 func_001768F0(f32 *listener, f32 *source, f32 range, SeSpatialResult *out_spatial);
 extern void save_card_b_cd_seek_last(s32 offset);
-void func_00163CA8(void);
-void func_00164120(void);
 void Sound_QueueBgmPack(s32 bgm_id, BgmPackHeader *pack_header);
-void func_001649F8(void);
 #endif

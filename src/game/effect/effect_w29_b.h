@@ -92,7 +92,6 @@ extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern f32 asinf(f32 value);
 extern f32 atan2f(f32 y, f32 x);
-extern s32 func_00121438(f32 *pos, f32 *out_y);
 extern void effect_w45_a_offset_pos_by_rot(EffectW29BSpell *spell, f32 radius);
 extern EffectW29BSpell *func_0017D0B8(s32 *out_slot_id);
 extern void effect_w33_c_find_spell_target(void);

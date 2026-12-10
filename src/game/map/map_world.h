@@ -61,4 +61,8 @@ extern MapSpellStateFunc D_0034C268[];
 extern const Vec4 effect_color_128_vec4;
 extern MapSpellStateFunc D_0034C278[];
 extern const Vec4 D_00355E90;
+
+void func_001A3DD8(MapSpellInstance *spell);
+void func_001A3FC8(MapSpellInstance *spell);
+void func_001A47B0(MapSpellInstance *spell);
 #endif

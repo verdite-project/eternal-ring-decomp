@@ -38,4 +38,6 @@ struct CollisionW47ICtrl {
 
 void collision_w47_i_boss_init(CollisionW47ICtrl *ctrl);
 void collision_w47_i_part_idle(CollisionW47ICtrl *ctrl);
+void func_0013CE28(CollisionW47ICtrl *ctrl, ModelInstance *actor);
+s32 func_0013D838(CollisionW47ICtrl *ctrl);
 #endif

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_i.h"
 #include "game/sound.h"
+#include "game/ui.h"
 
 void ring_cast_i_spell_a_update(RingCastISpell *spell) {
     D_0034C720[spell->state](spell);

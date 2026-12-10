@@ -4,6 +4,7 @@
 #include "effect/effect_w28_e.h"
 #include "game/effect.h"
 #include "game/gfx.h"
+#include "game/ui.h"
 
 void effect_w28_e_draw_item_icon(
         s32 icon_id, s32 pos_x, s32 pos_y, s32 shade, s32 alpha, s32 mode) {

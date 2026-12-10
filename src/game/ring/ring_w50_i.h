@@ -33,6 +33,5 @@ extern ParticleParams effect_particle_params;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355D80;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 void ring_w50_i_spawn_cast_flash(RingW50ISpell *spell);
 #endif

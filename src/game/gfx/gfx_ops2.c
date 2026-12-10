@@ -4,6 +4,7 @@
 #include "core/memory.h"
 #include "actor.h"
 #include "game/gfx.h"
+#include "game/core.h"
 
 void gfx_trigger_scene_subflag_group(void) {
     GfxWorldFlags *world;

@@ -21,10 +21,4 @@ typedef struct {
 
 extern u8 D_001FF8AF[];
 extern ItemActEMenuWork ring_menu_work;
-
-extern void func_00166CD0(void);
-extern void func_00169020(s32 pos_x, s32 pos_y);
-extern void func_00169FC8(s32 pos_x, s32 pos_y);
-extern void func_0016A808(s32 pos_x, s32 pos_y, s32 width, s32 height);
-extern s32 func_0016B6F0(s32 menu_id, s32 mode);
 #endif

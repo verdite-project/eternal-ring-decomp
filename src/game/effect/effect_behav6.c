@@ -13,8 +13,6 @@ extern void entity_act_c_step_ctrl(EffectBehavCtrl *ctrl, ModelInstance *actor);
 extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern f32 func_0012CE88(EffectBehavCtrl *ctrl, s32 param);
-extern void func_0012DDA0(
-        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern s32 entity_w46_h_clamp_and_check_pos(f32 *param, EffectBehavCtrl *ctrl, f32 *pos);
 extern void entity_w44_e_set_strafe_velocity(EffectBehavCtrl *ctrl, f32 vel_x, f32 vel_z);
 extern f32 entity_w31_d_turn_toward_target(EffectBehavCtrl *ctrl, f32 speed);
@@ -24,7 +22,6 @@ extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern s32 entity_w41_b_change_band_step_handler(
         void *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 extern s32 entity_w41_b_has_entity_id(EffectBehavCtrl *ctrl, s32 entity_id);
-extern void func_00152D58(EffectBehavCtrl *ctrl, ModelInstance *actor);
 extern s32 enemy_w48_f_set_linked_progress(EffectBehavCtrl *ctrl, f32 scale);
 extern s32 enemy_w44_i_count_active_spawns(EffectBehavCtrl *ctrl);
 extern void enemy_w44_i_deactivate_spawns(EffectBehavCtrl *ctrl);

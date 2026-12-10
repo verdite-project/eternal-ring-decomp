@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_spell.h"
 #include "game/gfx.h"
+#include "game/enemy.h"
 
 void ring_spell_beam_init(RingSpell *spell) {
     Vec4 unused_vec;

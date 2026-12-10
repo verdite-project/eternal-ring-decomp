@@ -6,10 +6,6 @@
 #include "sdk/stdio.h"
 #include "game/save.h"
 
-extern s32 func_001C5188(MovieVideoDecoder *decoder, MovieReadBuffer *read_buf, s32 file_fd,
-        s32 file_size, s32 allow_skip);
-extern void func_001C53D8(s8 *file_path);
-
 void MovieAlloc_Init(u32 base, u32 size) {
     movie_arena_bounds.base = base;
     movie_arena_bounds.current = base;

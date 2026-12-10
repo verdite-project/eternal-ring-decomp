@@ -51,4 +51,6 @@ extern f32 D_0035BB14;
 extern f32 D_0035BB18;
 extern f32 D_0035BB1C;
 extern f32 D_0035BB20;
+
+void func_0013EBA8(CollisionActACtrl *ctrl, ModelInstance *actor);
 #endif

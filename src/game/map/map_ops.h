@@ -75,4 +75,6 @@ extern f32 D_0035BE04;
 extern f32 D_0035BE08;
 extern f32 D_0035BE0C;
 extern f32 D_0035BE10;
+
+void func_0014B528(MapEntityCtrl *ctrl, ModelInstance *actor);
 #endif

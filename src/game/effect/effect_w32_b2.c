@@ -3,6 +3,7 @@
 #include "effect/effect_w32_b.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void effect_w32_b_pillar_active(EffectW32BSpell *spell) {
     f32 work_vec[4];

@@ -2,11 +2,11 @@
 #include "common.h"
 #include "map/map_w46_g.h"
 #include "actor.h"
+#include "game/map.h"
 
 extern void entity_act_c_set_bone_channel_mask_range(
         void *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_00145D08(void *ctrl, void *actor);
 extern void guardian_entity_step(void *ctrl);
 extern s32 map_w35_j_can_react_a(void *ctrl);
 extern s32 map_w35_j_can_react_b(void *ctrl);

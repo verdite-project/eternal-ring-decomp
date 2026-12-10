@@ -57,8 +57,6 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 player_spell_scale_vec4;
 extern const Vec4 D_00355F00;
 
-extern void func_001132B0(s32 entity);
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
 extern ActiveActorSlot *func_0017C500(f32 *out_dist);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
@@ -67,7 +65,6 @@ extern void effect_w33_c_spawn_camera_flash(f32 *color, f32 intensity);
 extern void effect_w33_c_find_spell_target(void);
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 extern void effect_w29_b_set_spell_faction(RingSpell *spell, s32 param);
-extern void func_00197B28(void);
 extern void ring_cast_c_calc_front_pos(RingSpell *spell, f32 *out_pos);
 extern void ring_cast_c_spawn_charge_orb(RingSpell *spell, f32 scale);
 extern void func_001A6140(RingSpell *spell);

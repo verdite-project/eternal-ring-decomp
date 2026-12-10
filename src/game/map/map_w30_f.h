@@ -35,4 +35,6 @@ extern f32 D_0035BCE0;
 extern f32 D_0035BCE4;
 extern f32 D_0035BCE8;
 extern f32 D_0035BCEC;
+
+s32 func_00145FE8(MapW30FCtrl *ctrl, ModelInstance *actor);
 #endif

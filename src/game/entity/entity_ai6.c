@@ -5,7 +5,6 @@
 
 extern EntityAiSummon *func_0012C360(
         EntityAiCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern s32 func_00154800(EntityAiCtrl *ctrl, EntityAiSummon *summon);
 
 void entity_caster_ensure_summon(EntityAiCtrl *ctrl) {
     ModelInstance *actor;

@@ -36,4 +36,6 @@ s32 collision_w29_d_check_guard(
 void collision_w29_d_on_hit(CollisionW29DCtrl *ctrl, ModelInstance *actor);
 void collision_w29_d_on_damage(CollisionW29DCtrl *ctrl);
 void collision_w29_d_sub_step_1(CollisionW29DCtrl *ctrl, ModelInstance *actor);
+void func_0013CF78(CollisionW29DCtrl *ctrl, ModelInstance *actor);
+void func_0013D088(CollisionW29DCtrl *ctrl, ModelInstance *actor);
 #endif

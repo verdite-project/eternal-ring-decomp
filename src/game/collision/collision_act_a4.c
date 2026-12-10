@@ -12,7 +12,6 @@ extern void func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_0013EBA8(CollisionActACtrl *ctrl, ModelInstance *actor);
 extern void collision_w37_a_set_wings_active(void *ctrl, s32 flag);
 
 void collision_act_a_attack(CollisionActACtrl *ctrl, ModelInstance *actor) {

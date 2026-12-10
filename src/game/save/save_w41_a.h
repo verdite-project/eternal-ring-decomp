@@ -45,7 +45,6 @@ extern s32 func_001BCF68(SaveW41AScriptVm *script);
 extern s32 func_001BD4C0(SaveW41AScriptVm *script, u32 *code);
 extern u32 *func_001BD790(SaveW41AScriptVm *script, u32 *code);
 extern u32 *func_001BDEE8(SaveW41AScriptVm *script, u32 *code);
-extern u32 *func_001BDFA0(u32 *code, s32 param);
 s32 save_w41_a_update_slots(SaveW41AScriptVm *script);
 s32 save_w41_a_step_vm(SaveW41AScriptVm *script);
 void save_w41_a_read_table_var(SaveW41AValuePair *out, u32 packed, s32 offset);

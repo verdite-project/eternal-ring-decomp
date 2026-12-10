@@ -2,14 +2,13 @@
 #include "common.h"
 #include "collision/collision_w46_c.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void player_flyer_on_hit(void *ctrl);
 extern void player_flyer_on_die(void *ctrl);
 extern void player_flyer_perch_wait(void *ctrl, void *target);
-extern void func_001411E8(void);
-extern void func_001414A0(void);
 
 void collision_w46_c_flyer_init(CollisionW46CCtrl *ctrl) {
     ModelInstance *actor;

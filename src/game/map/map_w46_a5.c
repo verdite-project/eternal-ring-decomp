@@ -4,7 +4,6 @@
 #include "actor.h"
 
 extern void enemy_hover_orbit(MapW46ACtrl *ctrl, ModelInstance *target);
-extern void func_00149700(MapW46ACtrl *ctrl, ModelInstance *actor);
 extern void entity_aim_bone_euler(
         ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
 extern s32 entity_ctrl_get_target_band(MapW46ACtrl *ctrl);

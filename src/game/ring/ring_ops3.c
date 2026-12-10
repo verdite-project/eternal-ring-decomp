@@ -1,6 +1,7 @@
 /* Owned ring menu list builder. */
 #include "ring/ring_ops.h"
 #include "game/ring.h"
+#include "game/ui.h"
 
 void ring_build_owned_list(void) {
     s32 i;

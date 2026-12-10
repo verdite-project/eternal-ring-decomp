@@ -45,6 +45,5 @@ typedef struct {
 extern Camera game_camera;
 extern f32 player_eye_height_offset[];
 
-extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 s32 core_w33_i_check_spell_actor_hit(CoreW33IActorSlot *slot, CoreW33ISpell *spell, s32 mode);
 #endif

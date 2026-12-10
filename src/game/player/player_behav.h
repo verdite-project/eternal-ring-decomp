@@ -59,4 +59,7 @@ extern f32 D_0035BB8C;
 extern f32 D_0035BB90;
 extern f32 D_0035BC0C;
 extern f32 D_0035BC10;
+
+void func_00140C18(PlayerBehavCtrl *ctrl, ModelInstance *target);
+void func_001417E8(PlayerBehavCtrl *ctrl);
 #endif

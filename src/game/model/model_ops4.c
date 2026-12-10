@@ -20,7 +20,6 @@ extern s32 entity_w31_d_call_step_handler(ModelCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void entity_act_e_deactivate(ModelCtrl *ctrl);
-extern void func_00136D88(ModelCtrl *ctrl);
 extern void entity_free_voice(ModelCtrl *ctrl, s32 stop_flag);
 extern s32 effect_push_step_primary(ModelCtrl *ctrl, s32 anim_base);
 

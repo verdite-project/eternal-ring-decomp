@@ -4,8 +4,8 @@
 #include "effect/effect_ops.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/map_object.h"
 
-extern void func_0012B0D0(void *init_arg);
 extern void entity_act_c_set_bone_channel_mask_range(
         ModelInstance *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
@@ -13,7 +13,6 @@ extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 an
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(MapObjBehavCtrl *ctrl, void *handler);
-extern void func_0014F7F8(void);
 extern void map_w38_j_drake_update(MapObjBehavCtrl *ctrl, ModelInstance *actor);
 
 void mapobj_flyer_start_death(MapObjBehavCtrl *ctrl) {

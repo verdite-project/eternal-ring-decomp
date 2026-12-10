@@ -11,7 +11,6 @@ extern s32 player_behav_check_owner_hit(void *ctrl, void *hit);
 extern void collision_act_b_boss_sync_parts(void *ctrl, u16 flags);
 extern void collision_act_c_part_update(void *ctrl, void *actor);
 extern void collision_act_c_part_on_hit(void *ctrl);
-extern void func_00140A20(void *ctrl);
 
 void collision_w46_c_init_boss_part(CollisionW46CCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x13) == 0) {

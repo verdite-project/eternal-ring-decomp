@@ -134,4 +134,6 @@ extern f32 game_camera[];
 extern f32 sin_cos_table[];
 extern ParticleCallback D_00330738[];
 extern ParticleCallback D_00330830[];
+
+void func_0012F1D8(EnemyDebugEditField *entries, s32 count, s32 *selected, s32 wrap);
 #endif

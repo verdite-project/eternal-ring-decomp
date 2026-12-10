@@ -1,5 +1,7 @@
 #include "script/event_ops.h"
 #include "game/libdev.h"
+#include "game/effect.h"
+#include "game/script.h"
 
 void script_op_nop(ScriptOpContext *cmd) {}
 

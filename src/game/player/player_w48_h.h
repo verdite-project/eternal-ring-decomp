@@ -52,8 +52,6 @@ extern const Vec4 D_00355EF0;
 extern const Vec4 D_00355F00;
 extern u32 game_frame_counter;
 
-extern void func_001132B0(s32 entity);
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 func_0017C738(PlayerW48HSpell *spell, s32 param, f32 scale);
 extern void effect_w29_b_set_spell_faction(PlayerW48HSpell *spell, s32 faction);
 extern void ring_w50_g_update_orbit_pos(PlayerW48HSpell *spell, s32 timer);

@@ -4,6 +4,7 @@
 #include "sdk/stdio.h"
 #include "sdk/string.h"
 #include "game/item.h"
+#include "game/ui.h"
 
 s32 item_w44_h_poll_menu_choice(s32 mode) {
     s32 choice;

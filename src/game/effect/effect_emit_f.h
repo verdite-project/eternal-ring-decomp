@@ -38,7 +38,6 @@ extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355C30;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void item_w44_c_copy_block64(void *src, void *dst);
 extern s32 func_0017C738(EffectEmitFSpell *spell, s32 param, f32 scale);
 extern void effect_w45_a_offset_pos_by_rot(EffectEmitFSpell *spell, f32 radius);

@@ -4,6 +4,8 @@
 #include "item/item_w28_i.h"
 #include "game/item.h"
 #include "game/ring.h"
+#include "game/gfx.h"
+#include "game/ui.h"
 
 void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y) {
     s32 coords[2][4];

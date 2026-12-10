@@ -74,4 +74,8 @@ extern f32 D_0032FD60[];
 extern ModelHitEffectEntry D_0032FD90[];
 extern f32 D_0035B9F0;
 extern f32 arena_center_pos[];
+
+void func_00136760(ModelCtrl *ctrl, ModelInstance *target);
+s32 func_00137028(ModelCtrl *ctrl, ModelInstance *target, f32 *params);
+void func_00136D88(ModelCtrl *ctrl);
 #endif

@@ -42,7 +42,6 @@ extern ParticleParams effect_particle_params;
 extern s32 D_003306F8[4][4];
 extern const Vec4 D_00354DA0;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 func_001624A0(EffectFx *effect, f32 *pos, f32 *rot);
 extern void item_w44_c_copy_block64(s32 *params, ParticleParams *dst);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);

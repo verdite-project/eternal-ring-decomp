@@ -4,6 +4,8 @@
 #include "item/item_act_a.h"
 #include "game/effect.h"
 #include "game/item.h"
+#include "game/gfx.h"
+#include "game/ui.h"
 
 void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y) {
     s32 pos[8];

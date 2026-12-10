@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_w39_g.h"
 #include "game/entity.h"
+#include "game/enemy.h"
 
 extern void enemy_behav_recover_push(void *ctrl);
 extern void enemy_behav_step_sub(void *ctrl, void *target);
@@ -14,7 +15,6 @@ extern s32 entity_motion_op_b890(
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00147100(void *ctrl, void *actor);
 
 void map_w39_g_init_behav(MapW39GCtrl *ctrl, void *on_damage) {
     ctrl->on_damage = on_damage;

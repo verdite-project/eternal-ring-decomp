@@ -25,7 +25,6 @@ typedef struct {
     f32 anim_speed; /* 0xB4 */
 } EntityActCController;
 
-extern void func_0012B240(ModelInstance *actor, s32 channel_mask, s32 step_delta, f32 blend_alpha);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 void entity_act_c_set_bone_channel_mask_range(
         ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);

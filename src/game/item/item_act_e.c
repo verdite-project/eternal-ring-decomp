@@ -4,6 +4,7 @@
 #include "game/effect.h"
 #include "game/item.h"
 #include "game/ring.h"
+#include "game/ui.h"
 
 void item_act_e_menu_top(void) {
     s8 unused_buf[0x50];

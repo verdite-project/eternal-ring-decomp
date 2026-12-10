@@ -83,4 +83,13 @@ s32 entity_w46_h_step_u8_range(u16 flags, u16 inc_mask, u16 dec_mask, u8 *value,
         u8 min_val, u8 max_val, s32 wrap);
 s32 entity_w47_d_project_check_bounds(f32 *world_pos, s32 half_w, s32 half_h);
 s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 gravity);
+void func_00130D68(ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
+void func_0012A320(s32 stage_id);
+void func_0012DDA0(ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+void func_0012B240(ModelInstance *actor, s32 channel_mask, s32 step_delta, f32 blend_alpha);
+s32 func_0012D600(
+        f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
+void func_0012B0D0(void *init_arg);
+f32 func_0012CC68(f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
+void func_0012A8C8(s32 param0, s32 param1);
 #endif

@@ -8,7 +8,6 @@ extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_001417E8(PlayerBehavCtrl *ctrl);
 
 void player_stalker_idle(PlayerBehavCtrl *ctrl) {
     s32 next_timer;

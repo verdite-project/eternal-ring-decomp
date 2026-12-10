@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_cast_e.h"
 #include "sdk/string.h"
+#include "game/effect.h"
+#include "game/enemy.h"
 
 void ring_cast_e_emit_core_glow(RingCastESpell *spell) {
     Vec4 scale;

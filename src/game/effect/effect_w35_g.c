@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w35_g.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void effect_w35_g_flare_end(EffectW35GSpell *spell) {
     spell->active_flag = 0;

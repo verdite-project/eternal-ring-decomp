@@ -7,7 +7,6 @@
 extern s32 entity_ctrl_get_target_band(EffectBehavCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void map_w39_e_orb_sweep_attack(EffectBehavCtrl *ctrl, ModelInstance *actor);
-extern void func_00152B88(EffectBehavCtrl *ctrl, ModelInstance *actor);
 
 void effect_orb_idle_wait(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {

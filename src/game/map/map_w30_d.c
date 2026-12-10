@@ -13,7 +13,6 @@ extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern void *entity_ctrl_spawn_bone_back_fx(
         MapW30DCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx);
-extern void func_0012B0D0(void *init_arg);
 extern f32 entity_w31_d_turn_toward_target(MapW30DCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(MapW30DCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(MapW30DCtrl *ctrl, void *handler);

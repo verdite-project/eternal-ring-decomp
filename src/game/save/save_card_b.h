@@ -33,8 +33,6 @@ typedef struct {
 extern f32 sin_cos_table[];
 extern sceCdRMode D_001F6BB0[];
 
-extern void func_001132B0(s32 entity);
-extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd);
 void save_card_b_get_entity_bone_pos(SaveCardBCmd *cmd);
 void save_card_b_eval_sin(SaveCardBCmd *cmd);

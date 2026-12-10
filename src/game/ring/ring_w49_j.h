@@ -31,7 +31,6 @@ extern ParticleExtra effect_particle_extra;
 extern const Vec4 D_00356020;
 extern const Vec4 D_00356030;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void effect_w45_a_offset_pos_by_rot(RingW49JSpell *spell, f32 radius);
 extern void effect_w46_e_bind_spell_target(RingW49JSpell *spell);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);

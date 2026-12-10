@@ -103,4 +103,6 @@ extern f32 D_0035BECC;
 extern f32 D_0035BF0C;
 extern f32 D_0035BF14;
 extern f32 D_0035BF18;
+
+f32 func_0014F550(MapObjBehavCtrl *ctrl, s32 check_anim);
 #endif

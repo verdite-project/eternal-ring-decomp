@@ -23,4 +23,6 @@ s32 collision_w47_g_steer_from_front_peer(CollisionW47GCtrl *ctrl, ModelInstance
 
 extern f32 D_0035BA7C;
 extern f32 D_0035BA84;
+
+CollisionW47GCtrl *func_001313A8(CollisionW47GCtrl *ctrl);
 #endif

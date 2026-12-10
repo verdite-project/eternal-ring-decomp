@@ -28,7 +28,6 @@ extern ParticleParams effect_particle_params;
 extern ParticleExtra effect_particle_extra;
 extern const Vec4 D_003561A0;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void effect_w29_b_set_spell_faction(UiW35ESpell *spell, s32 param);
 void ui_w35_e_ring_b_init(UiW35ESpell *spell);
 void ui_w35_e_ring_b_update(UiW35ESpell *spell);

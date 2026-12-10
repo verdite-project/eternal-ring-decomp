@@ -14,7 +14,6 @@ extern s32 entity_w41_b_set_band_step_handler(
         MapBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void func_00149EE8(MapBehavCtrl *ctrl, ModelInstance *actor);
 extern void func_0014A238(MapBehavCtrl *ctrl, ModelInstance *actor);
-extern void func_0014A500(MapBehavCtrl *ctrl, ModelInstance *actor);
 
 void map_lurker_action_step(MapBehavCtrl *ctrl, ModelInstance *actor) {
     f32 speed;

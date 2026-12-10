@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w28_a.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 u8 *core_w28_a_bind_anim_pack_static(u8 *data, ModelInstance *model) {
     CoreW28AAnimPackHeader *pack;

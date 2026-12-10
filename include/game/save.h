@@ -27,4 +27,5 @@ void Movie_DebugPrint(char *message);
 s32 save_ui_a_calc_accel_frames(f32 step, f32 target_dist);
 s32 save_ui_a_signf(f32 value);
 f32 save_ui_a_deg_to_rad(f32 deg);
+void func_001C53D8(s8 *file_path);
 #endif

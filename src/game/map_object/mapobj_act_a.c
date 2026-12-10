@@ -7,6 +7,8 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/math.h"
+#include "game/effect.h"
+#include "game/enemy.h"
 
 void mapobj_act_a_spawn_burst(MapObjActAEffect *effect) {
     f32 pos[4];

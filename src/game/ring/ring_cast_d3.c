@@ -3,6 +3,7 @@
 #include "ring/ring_cast_d.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius) {
     f32 spawn_pos[4];

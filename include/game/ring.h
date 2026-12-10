@@ -29,4 +29,7 @@ void ring_upload_256x64_texture(s32 tex_vram, void *tex_data);
 void ring_load_category_desc(s32 category, s32 item_id);
 void ring_load_ring_desc(s32 ring_id, void *dst);
 void ring_load_magic_desc(s32 magic_id);
+s32 func_0019F898(void);
+void func_001A2528(f32 *pos, u32 timer, f32 scale);
+void func_00197B28(void);
 #endif

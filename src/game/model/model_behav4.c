@@ -8,7 +8,6 @@ extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, ModelBehavCtrl *ctrl, f32 
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_00137CE0(ModelBehavCtrl *ctrl, ModelInstance *target);
-extern void func_001381D0(ModelBehavCtrl *ctrl, ModelInstance *target);
 extern void model_w46_i_sentinel_beam(ModelBehavCtrl *ctrl, ModelInstance *target);
 extern void model_w41_d_sentinel_start_dash(ModelBehavCtrl *ctrl, s32 band);
 

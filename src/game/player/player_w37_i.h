@@ -25,8 +25,5 @@ extern const Vec4 D_00355DA0;
 extern const Vec4 D_00355DF0;
 
 extern void Vector_Copy(f32 *dst, f32 *src);
-extern s32 func_00165280(
-        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
-extern void func_001A2528(f32 *pos, u32 timer, f32 scale);
 void player_w37_i_sky_charge(PlayerW37ISpell *spell);
 #endif

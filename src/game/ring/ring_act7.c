@@ -4,8 +4,6 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 
-extern void func_0019D090(RingActSpell *spell, f32 *pos, f32 *dst_pos, f32 radius);
-
 void ring_act_spawn_random_arc(RingActSpell *spell, f32 radius) {
     f32 dst_pos[4];
     s32 pitch_idx;

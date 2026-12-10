@@ -69,4 +69,6 @@ extern f32 D_0035BDA8;
 extern f32 D_0035BDAC;
 extern f32 D_0035BDB0;
 extern f32 D_0035BDB4;
+
+void func_00149700(MapW46ACtrl *ctrl, ModelInstance *actor);
 #endif

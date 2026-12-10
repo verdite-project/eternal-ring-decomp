@@ -11,7 +11,6 @@ extern s32 entity_motion_op_b890(
         MapW46ACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_w31_d_scale_velocity_and_move(MapW46ACtrl *ctrl, f32 scale);
 extern void *func_0012C360(MapW46ACtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern void func_00149700(MapW46ACtrl *ctrl, ModelInstance *actor);
 extern void map_beholder_set_hover_params(
         MapW46ACtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
 extern void map_beholder_set_voice(MapW46ACtrl *ctrl, s32 slot, f32 volume);

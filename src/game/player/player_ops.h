@@ -76,4 +76,6 @@ void player_combat_alert_turn(PlayerCtrl *ctrl);
 void player_combat_pause(PlayerCtrl *ctrl);
 void player_combat_check_reset(PlayerCtrl *ctrl);
 void player_combat_on_event(PlayerCtrl *ctrl);
+void func_00134488(PlayerCtrl *ctrl, ModelInstance *actor);
+void func_00134790(PlayerCtrl *ctrl, ModelInstance *actor);
 #endif

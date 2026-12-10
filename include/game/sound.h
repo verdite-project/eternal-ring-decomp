@@ -62,4 +62,13 @@ s32 sound_w41_i_step_load_bgm_pack(void);
 void sound_w47_e_build_item_list(void);
 void sound_w49_a_build_ring_list(s32 mode);
 void sound_w49_i_draw_hline(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
+void func_00163CA8(void);
+void func_00164120(void);
+void func_001649F8(void);
+s32 func_00165280(
+        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
+void func_00164198(void);
+s32 func_00165218(
+        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
+s32 func_00164CA0(void);
 #endif

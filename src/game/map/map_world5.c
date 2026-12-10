@@ -4,7 +4,6 @@
 #include "game/sound.h"
 
 extern void ring_cast_h_spawn_glow_a(MapSpellInstance *spell, f32 scale);
-extern void func_001A3DD8(MapSpellInstance *spell);
 
 void map_spell_drop_update(MapSpellInstance *spell) {
     D_0034C268[spell->state](spell);

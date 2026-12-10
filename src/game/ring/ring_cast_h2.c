@@ -1,6 +1,7 @@
 /* Ring cast glow particle helper (part 2: 0x001A3D00 - 0x001A3DD8). */
 #include "common.h"
 #include "ring/ring_cast_h.h"
+#include "game/enemy.h"
 
 void ring_cast_h_spawn_glow_a(RingCastHSpell *spell, f32 color_scale) {
     Vec4 rot_vec;

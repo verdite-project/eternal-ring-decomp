@@ -4,6 +4,8 @@
 #include "item/item_act_b.h"
 #include "include_asm.h"
 #include "game/item.h"
+#include "game/gfx.h"
+#include "game/ui.h"
 
 void item_act_b_draw_element_badge(s32 elem_idx, s32 pos_x, s32 pos_y) {
     s32 pos[8];

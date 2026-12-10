@@ -56,10 +56,5 @@ extern ItemActDMenuState *item_tex_state;
 extern ItemActDRingMenuWork ring_menu_work;
 extern ItemActDSlot *D_01ADE978[];
 
-extern void func_00166CD0(void);
-extern void func_00169020(s32 x, s32 y);
-extern void func_00169FC8(s32 x, s32 y);
-extern void func_0016A808(s32 x, s32 y, s32 height, s32 active);
-extern s32 func_0016B6F0(s32 mode, s32 param1);
 extern void item_act_h_draw_text_fmt_b();
 #endif

@@ -23,8 +23,6 @@ extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void collision_w42_i_boss_strike(void *ctrl, void *actor);
-extern void func_0013CF78(CollisionW29DCtrl *ctrl, ModelInstance *actor);
-extern void func_0013D088(CollisionW29DCtrl *ctrl, ModelInstance *actor);
 extern void collision_w41_g_ease_bone_aim(CollisionW29DCtrl *ctrl, ModelInstance *actor);
 extern void collision_w31_f_set_track_flag(CollisionW29DCtrl *ctrl, s32 mode);
 extern void script_behav_boss_alert(CollisionW29DCtrl *ctrl);

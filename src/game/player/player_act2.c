@@ -6,10 +6,8 @@
 extern SpellProjectile *menu_spell_find_matching_slot(SpellProjectile *spell);
 extern void effect_w45_a_offset_pos_by_rot(SpellProjectile *spell, f32 speed);
 extern void effect_w46_e_bind_spell_target(SpellProjectile *spell);
-extern SpellProjectile *func_001934E0(SpellProjectile *self, s32 team);
 extern void ring_cast_e_detonate_target(SpellProjectile *spell);
 extern void ring_cast_e_orbit_follow_b(SpellProjectile *spell, s32 param);
-extern void func_0019FD10(SpellProjectile *spell);
 // match: caller omits SpellProjectile * arg, passing spell implicitly in $a0
 extern s32 player_w40_c_check_target_hit(void);
 

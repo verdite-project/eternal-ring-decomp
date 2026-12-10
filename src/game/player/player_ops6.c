@@ -4,7 +4,6 @@
 
 extern s32 entity_motion_op_b540(PlayerCtrl *ctrl, s32 anim_id, s32 flags);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_00134790(PlayerCtrl *ctrl, ModelInstance *actor);
 
 void player_enter_debug_move(PlayerCtrl *ctrl) {
     ctrl->action_flags.raw |= (u64)0x8000 << 34;

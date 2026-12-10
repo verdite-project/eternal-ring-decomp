@@ -22,8 +22,5 @@ extern void FlushCache(s32 mode);
 extern void LightMatrix_BuildScaled(void *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern s32 System_GuardCheckStubA();
-extern void func_0010CA48(ModelInstance *model);
-extern void func_00115CE8(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height,
-        s32 dbp, s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
 extern s32 printf(const s8 *fmt, ...);
 #endif

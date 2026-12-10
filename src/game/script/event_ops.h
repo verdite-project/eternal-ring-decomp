@@ -47,18 +47,7 @@ extern s32 D_0035B8AC;
 extern ScriptTargetRef *D_0035C380;
 
 extern s32 tex_ops_c_is_anim_finished(s32 entity);
-extern void func_001132B0(s32 entity);
-extern s32 func_00113460(s32 entity, u8 param, f32 amount);
-extern s32 func_00114450(s32 entity, s32 param);
-extern void func_00119458(s32 param);
-extern void func_00164198(void);
 extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
-extern s32 func_00165218(
-        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
-extern s32 func_00165280(
-        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
-extern void func_0017BC40(void);
-extern s32 func_001BCE20(s32 param0, s32 param1);
 extern void save_w32_j_write_target_s32(s32 *target, s32 value);
 void script_op_nop(ScriptOpContext *cmd);
 void script_op_wait(ScriptOpContext *cmd);

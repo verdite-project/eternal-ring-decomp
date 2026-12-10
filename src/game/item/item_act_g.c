@@ -3,6 +3,8 @@
 #include "sdk/eeregs.h"
 #include "item/item_act_g.h"
 #include "game/item.h"
+#include "game/gfx.h"
+#include "game/ui.h"
 
 void item_act_g_draw_element_icon(
         s32 elem_idx, s32 pos_x, s32 pos_y, s32 depth_z, s32 shade, s32 alpha) {

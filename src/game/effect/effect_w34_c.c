@@ -3,6 +3,7 @@
 #include "effect/effect_w34_c.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void effect_w34_c_spawn_mist_trail(EffectW34CSpell *spell) {
     f32 spawn_pos[4];

@@ -57,10 +57,8 @@ extern u8 D_0185C700[];
 extern u8 D_018BC700[];
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
-extern void Memory_ResetArenas(void);
 extern void item_w29_c_init_stage_model(void *model, u8 *buf, s32 stage_id);
 extern u8 *Texture_UploadTable(u8 *base, s32 upload);
 extern void func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
-extern void func_001122E8(void *buf, s32 slot_idx);
 extern void func_00108518(s32 *color, CoreW44BSpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
 #endif

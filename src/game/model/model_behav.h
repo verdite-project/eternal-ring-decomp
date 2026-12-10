@@ -97,4 +97,9 @@ s32 model_behav_step_wing_flap(ModelBehavCtrl *ctrl);
 extern f32 arena_center_pos[];
 extern f32 D_0032FE30[];
 extern f32 D_0032FE58[];
+
+void func_00137428(ModelBehavCtrl *ctrl);
+void func_001374C8(ModelBehavCtrl *ctrl, ModelInstance *target);
+void func_001378D8(ModelBehavCtrl *ctrl, f32 target_dist);
+void func_001381D0(ModelBehavCtrl *ctrl, ModelInstance *target);
 #endif

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "save/save_w41_a.h"
 #include "include_asm.h"
+#include "game/script.h"
 
 s32 save_w41_a_update_slots(SaveW41AScriptVm *script) {
     SaveW41ACmdSlot *slot;

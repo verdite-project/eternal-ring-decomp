@@ -58,4 +58,6 @@ extern u8 D_0032FF30[];
 extern f32 D_0035BC94;
 extern f32 D_0035BCD4;
 extern f32 D_0035BD10;
+
+void func_00146EF0(MapZoneBCtrl *ctrl);
 #endif

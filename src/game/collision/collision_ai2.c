@@ -14,7 +14,6 @@ extern void func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void func_00144520(HoverEntityCtrl *ctrl, ModelInstance *actor);
-extern void func_00144DE0(HoverEntityCtrl *ctrl, ModelInstance *actor);
 
 void hover_entity_update(HoverEntityCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);

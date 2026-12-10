@@ -47,4 +47,6 @@ extern s32 D_0035BEB8;
 extern s32 D_0035BEBC;
 extern u32 D_0035BEC0;
 extern f32 D_0035BEC4;
+
+void func_0014E258(MapW31ICtrl *ctrl, ModelInstance *actor);
 #endif

@@ -30,7 +30,6 @@ extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 void player_w50_d_emit_dual_burst(PlayerW50DSpell *spell);
 #endif

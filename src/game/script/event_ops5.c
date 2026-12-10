@@ -1,5 +1,6 @@
 #include "script/event_ops.h"
 #include "game/script.h"
+#include "game/gfx.h"
 
 void script_op_wait_entity_done(ScriptOpContext *cmd) {
     s32 entity = script_get_target_entity(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);

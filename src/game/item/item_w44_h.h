@@ -19,7 +19,4 @@ extern ItemW44HParticleUpdateFn D_00349680[];
 extern ItemW44HParticle *D_0035B8D8;
 extern const s8 D_0035C1E8[];
 extern s32 D_0035C4E8;
-
-extern void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
-extern s32 func_0016B6F0(s32 mode, s32 param1);
 #endif

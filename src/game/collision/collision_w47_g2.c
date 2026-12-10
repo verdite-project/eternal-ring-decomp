@@ -4,7 +4,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern CollisionW47GCtrl *func_001313A8(CollisionW47GCtrl *ctrl);
 extern CollisionW47GCtrl *script_behav_find_front_peer(
         CollisionW47GCtrl *ctrl, CollisionW47GCtrl *node, f32 *best_dist);
 

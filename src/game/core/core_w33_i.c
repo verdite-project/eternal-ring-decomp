@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w33_i.h"
 #include "game/core.h"
+#include "game/gfx.h"
 
 void core_w33_i_noop(void) {}
 

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w31_h.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void effect_w31_h_beam_emitter_init(EffectW31HSpell *spell) {
     Vec4 scale;

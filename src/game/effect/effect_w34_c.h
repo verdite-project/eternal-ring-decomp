@@ -33,7 +33,6 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355C70;
 extern u32 game_frame_counter;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 void effect_w34_c_spawn_mist_trail(EffectW34CSpell *spell);
 void effect_w34_c_wave_spell_init(EffectW34CSpell *spell);
 void effect_w34_c_cluster_spell_init(EffectW34CSpell *spell);

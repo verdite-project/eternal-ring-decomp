@@ -34,7 +34,6 @@ extern f32 sin_cos_table[];
 extern f32 game_camera[];
 extern ParticleExtra effect_particle_extra;
 
-extern void func_00162A40(f32 *pos, f32 *rot, f32 *vel, f32 max_angle);
 extern void func_00162E28(EnemyW39AEffect *effect);
 extern void func_00163158(EnemyW39AEffect *effect);
 void enemy_w39_a_activate_timer_a(EnemyW39AEffect *effect);

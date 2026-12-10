@@ -21,7 +21,6 @@ extern s32 entity_w31_d_pick_step_handler(
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         ScriptBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_0013BD90(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 
 ScriptBehavCtrl *script_behav_find_front_peer(
         ScriptBehavCtrl *ctrl, ScriptBehavCtrl *node, f32 *best_dist) {

@@ -62,4 +62,6 @@ extern ActiveActorSlot active_actor_slots[0x40];
 extern u32 game_frame_counter;
 extern SplitWord pad_buttons_held;
 extern char *tex_table_base_ptr;
+
+void func_00103F68(EntityModelSlot *slot);
 #endif

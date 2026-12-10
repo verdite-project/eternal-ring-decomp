@@ -3,10 +3,9 @@
 #include "save/save_ops.h"
 #include "game/item.h"
 #include "game/save.h"
+#include "game/ui.h"
 
-extern void func_00175DD8(s32 x, s32 y, s32 color, s32 width, s32 style, s32 alpha);
 extern void item_act_h_draw_text_fmt_a(); /* match: 3-arg wrapper leaves $a3 untouched */
-extern void func_00177858(s32 x, s32 y, s8 *text);
 
 void McSave_DrawPromptBox(const s8 *text, s32 text_y, s32 char_count) {
     s32 box_x = (0x1E - char_count) * 8;

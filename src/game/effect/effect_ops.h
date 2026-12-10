@@ -44,4 +44,6 @@ void effect_guardian_spawn(EffectController *ctrl);
 
 extern f32 arena_center_pos[];
 extern f32 D_0035BF20;
+
+s32 func_001500C8(EffectController *ctrl, s32 anim_base, s32 part_mask);
 #endif

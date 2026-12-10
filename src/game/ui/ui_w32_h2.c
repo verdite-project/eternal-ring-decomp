@@ -3,6 +3,7 @@
 #include "ui/ui_w32_h.h"
 #include "sdk/string.h"
 #include "game/sound.h"
+#include "game/enemy.h"
 
 void ui_w32_h_spell_fly(UiW32HSpell *spell) {
     f32 work_vec[4];

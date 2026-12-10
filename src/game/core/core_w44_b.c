@@ -3,6 +3,7 @@
 #include "core/core_w44_b.h"
 #include "game/core.h"
 #include "game/item.h"
+#include "game/gfx.h"
 
 void core_w44_b_init_stage_resources(void) {
     s32 slot_idx;

@@ -4,11 +4,11 @@
 #include "core/memory.h"
 #include "game/core.h"
 #include "game/item.h"
+#include "game/enemy.h"
+#include "game/ui.h"
 
-extern u8 *func_001589C0(u8 *pool_ptr);
 // match: s32 return preserves caller register allocation in Boot_InitSubsystems
 extern s32 item_w29_c_load_se_voice_bank(void);
-extern u8 *func_001653E0(u8 *data);
 // match: s32 return preserves caller register allocation ($v1) in Boot_LoadCommonArchive
 extern s32 item_act_h_init_font_data(u8 *data);
 extern void func_001C16C0(int guard_flag, char *base, int flags, int mode);

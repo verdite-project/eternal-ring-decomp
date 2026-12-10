@@ -21,5 +21,4 @@ extern u8 D_001FF8AF[];
 extern u32 memory_work_buf_primary[];
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
-extern void func_0010F768(void);
 #endif

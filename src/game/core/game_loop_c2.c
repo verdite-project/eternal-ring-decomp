@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/game_loop_c.h"
 #include "game/core.h"
+#include "game/gfx.h"
 
 void game_loop_c_noop_a(void) {}
 

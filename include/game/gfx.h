@@ -123,4 +123,23 @@ char *Texture_UploadTableGuarded(s32 guard_flag, char *base, s32 upload);
 void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
 void Vu1_UploadMicroprograms(void);
+u8 *func_00112E18(u8 *data, ModelInstance *model);
+void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
+void func_001122E8(void *buf, s32 slot_idx);
+void func_0010F768(void);
+void func_0010CA48(ModelInstance *model);
+void func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+u8 *func_00103598(u8 *data, ModelInstance *model, s32 skip_alloc);
+u8 *func_00103CD8(u8 *data, ModelInstance *model);
+u8 *func_00103EC8(u8 *data, ModelInstance *model);
+s32 MovieAudio_SendTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest,
+        s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
+        s32 second_src_size);
+s32 Movie_CopyTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest, s32 second_dest_size,
+        u8 *first_src, s32 first_src_size, u8 *second_src, s32 second_src_size);
+s32 MovieVideo_CopyTwoAreas(u8 *dest0, s32 dest0_size, u8 *dest1, s32 dest1_size, u8 *source0,
+        s32 source0_size, u8 *source1, s32 source1_size);
+s32 func_00114450(s32 entity, s32 param);
+void func_001132B0(s32 entity);
+s32 func_00113460(s32 entity, u8 param, f32 amount);
 #endif

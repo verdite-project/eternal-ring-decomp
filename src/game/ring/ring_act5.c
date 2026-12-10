@@ -5,7 +5,6 @@
 
 // match: ring_act_set_xy_velocity passes RingActSpell* implicitly in $a0
 extern f32 effect_w29_b_calc_launch_pitch();
-extern void func_001AB1C8(RingActSpell *spell, u32 timer);
 
 void ring_act_seal_hold(RingActSpell *spell) {
     func_001AB1C8(spell, spell->timer);

@@ -51,7 +51,6 @@ extern f32 effect_camera_spawn_pos[4];
 extern const Vec4 D_00355A50;
 
 extern EffectW33CActorSlot *func_00111348(f32 *pos, f32 *out_pos, f32 range);
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha);
 void effect_w33_c_find_spell_target(EffectW33CSpell *spell);
 s32 effect_w33_c_is_actor_hit(EffectW33CSpell *spell, EffectW33CActorSlot *actor_slot);

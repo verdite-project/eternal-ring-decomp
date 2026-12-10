@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern s32 func_0012D600(
-        f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 extern void entity_act_d_set_mode(EntityUtilCtrl *ctrl, u8 flag);

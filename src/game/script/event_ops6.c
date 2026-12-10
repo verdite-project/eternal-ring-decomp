@@ -1,6 +1,8 @@
 #include "script/event_ops.h"
 #include "actor.h"
 #include "game/script.h"
+#include "game/core.h"
+#include "game/gfx.h"
 
 void script_op_fade_color_lerp(ScriptOpContext *cmd) {
     game_work_state.unk_21C = 1;

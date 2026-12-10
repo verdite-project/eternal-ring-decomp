@@ -4,6 +4,8 @@
 #include "collision/collision_w47_h.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/collision.h"
+#include "game/core.h"
 
 extern f32 sqrtf(f32 value);
 extern void collision_act_a_steer_approach(void *ctrl, void *actor);
@@ -16,12 +18,9 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 turn_rate);
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
-extern void func_00123DF8(
-        f32 *start_pos, f32 *end_pos, f32 *dir, f32 radius, f32 height, f32 speed);
 extern void func_0012C208(void *slot, s32 mode);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(void *ctrl, s32 channel);
-extern void func_0013DF90(void *ctrl, void *actor);
 
 void collision_w47_h_flyer_attack(CollisionW47HCtrl *ctrl, ModelInstance *actor) {
     f32 unused[4];

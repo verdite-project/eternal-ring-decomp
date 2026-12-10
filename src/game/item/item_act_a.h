@@ -27,7 +27,5 @@ extern s32 D_0035C504;
 extern s32 D_0035C508;
 extern ItemActACursorInterp item_cursor_interp;
 
-extern void func_00110748(s32 param0, s32 param1, s32 param2, s32 param3, s32 param4, s32 param5);
-extern void func_00166410(s32 tex_id, s32 param1, s32 param2);
 extern void func_00178700(s32 *rgba, s32 *pos, u64 tex0, f32 *tex_uv, s32 prim_z, s32 count);
 #endif

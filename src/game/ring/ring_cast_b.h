@@ -23,7 +23,6 @@ extern f32 player_eye_height_offset[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 
-extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 void ring_cast_b_emit_charge_ring(RingCastBSpell *spell);
 s32 ring_cast_b_sync_target_pos(RingCastBSpell *spell);

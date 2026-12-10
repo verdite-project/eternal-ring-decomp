@@ -15,8 +15,5 @@ typedef struct {
 extern const char D_0035B918[];
 extern const char D_003540E0[];
 
-extern u8 *func_00103598(u8 *data, ModelInstance *model, s32 skip_alloc);
 extern u8 *func_001038F8(u8 *data, ModelInstance *model, s32 skip_alloc);
-extern u8 *func_00103CD8(u8 *data, ModelInstance *model);
-extern u8 *func_00103EC8(u8 *data, ModelInstance *model);
 #endif
