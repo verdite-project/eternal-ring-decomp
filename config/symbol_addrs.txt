@@ -1779,6 +1779,7 @@ enemy_w39_a_noop_d = 0x0015B8D0; // type:func
 Particle_InitScatter = 0x0015B8D8; // type:func
 enemy_w39_a_step_scatter = 0x0015BA28; // type:func
 Particle_InitChain = 0x0015BAA8; // type:func
+Particle_UpdateChain = 0x0015BAE0; // type:func
 Particle_PickChainTurn = 0x0015BE00; // type:func
 Particle_InitDrop = 0x0015C020; // type:func
 enemy_act_a_init_fall_fade = 0x0015C510; // type:func

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 71 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 64 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 65 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -175,6 +175,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015CB00` | `func_0015CB00` - -> `Particle_InitBounce` 2 | kind 33 init: clears the bounce count, launch velocity from speed, pitch and yaw, optional quarter turn |
 | 2026-12-10 | `0015CFA8` | `func_0015CFA8` - -> `Particle_InitArc` 2 | kind 34 init: velocity from speed and the sines and cosines of rot[0] and rot[1], timer |
 | 2026-12-10 | `0015B7F8` | `func_0015B7F8` - -> `Particle_CircleCamera` 2 | kind 25 update: adds the turn change to the turn and the turn to the angle, wraps the angle to -PI..PI and places the particle at radius around the camera on that angle |
+| 2026-12-10 | `0015BAE0` | `func_0015BAE0` - -> `Particle_UpdateChain` 2 | kind 28 update: on the last frame while segments_left > 0 it picks a turn, spawns kind 28 again one segment length further along pitch and yaw with segments_left - 1, sometimes twice; afterwards it fades the colour over the last 30 frames |
 
 ## Functions
 
@@ -1282,6 +1283,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015B8D8` | Particle_InitScatter | 2 | kind 27 init: start height, delayed timer, launch velocity from speed, pitch and yaw, colour step |
 | `0015BA28` | enemy_w39_a_step_scatter | 0 | inherited from the handover, not reviewed |
 | `0015BAA8` | Particle_InitChain | 2 | init callback of particle kind 28, whose update spawns kind 28 again one segment further along the stored pitch with segments_left - 1; it saves the pitch and sets the turn window |
+| `0015BAE0` | Particle_UpdateChain | 2 | kind 28 update: on the last frame while segments_left > 0 it picks a turn, spawns kind 28 again one segment length further along pitch and yaw with segments_left - 1, sometimes twice; afterwards it fades the colour over the last 30 frames |
 | `0015BE00` | Particle_PickChainTurn | 2 | draws the next segment pitch and yaw of a chain particle within the spread, wraps them to -PI..PI and pulls a turn inside the turn window halfway back to the previous angle; called by the chain update before it spawns the next segment |
 | `0015C020` | Particle_InitDrop | 2 | init callback of particle kind 29: clears the frame count and sets the horizontal velocity from speed, pitch and yaw; its update falls to the floor height and spawns the burst |
 | `0015C510` | enemy_act_a_init_fall_fade | 0 | inherited from the handover, not reviewed |
