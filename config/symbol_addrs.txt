@@ -1845,6 +1845,7 @@ mapobj_act_a_spawn_burst = 0x0015E118; // type:func
 mapobj_act_a_steer_toward = 0x0015E2C0; // type:func
 mapobj_act_a_offset_orbit_pos = 0x0015E4B8; // type:func
 mapobj_act_a_init_fade_on = 0x0015E628; // type:func
+Particle_UpdateSink = 0x0015E728; // type:func
 mapobj_act_a_update_height = 0x0015E968; // type:func
 mapobj_act_a_init_fade_off = 0x0015E988; // type:func
 mapobj_act_a_noop = 0x0015EA88; // type:func

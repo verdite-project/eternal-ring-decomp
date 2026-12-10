@@ -7,6 +7,7 @@
 #include "game/math.h"
 #include "game/effect.h"
 #include "game/enemy.h"
+#include "game/map_object.h"
 
 void mapobj_act_a_spawn_burst(MapObjActAEffect *effect) {
     f32 pos[4];
@@ -90,23 +91,25 @@ void mapobj_act_a_offset_orbit_pos(MapObjActAEffect *effect, MapObjActATarget *t
     target->pos[2] = effect->pos[2] - (half_dist * cosf(angle));
 }
 
-void mapobj_act_a_init_fade_on(MapObjActAEffect *effect) {
+void mapobj_act_a_init_fade_on(Particle *particle) {
+    ParticleWorkSink *sink;
     s32 duration;
     f32 start_scale;
     f32 fade_steps;
 
-    duration = effect->duration;
-    start_scale = effect->scale[0];
-    fade_steps = (f32)(duration - effect->hold_len);
-    effect->timer = duration;
-    effect->vel[2] = (effect->scale[1] - start_scale) / (f32)duration;
-    effect->scale[1] = start_scale;
-    effect->scale[2] = start_scale;
-    effect->scale[3] = 1.0f;
-    effect->base_x = (s32)((effect->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
-    effect->color_step[0] = (effect->color_step[0] - effect->color[0]) / fade_steps;
-    effect->color_step[1] = (effect->color_step[1] - effect->color[1]) / fade_steps;
-    effect->color_step[2] = (effect->color_step[2] - effect->color[2]) / fade_steps;
-    mapobj_act_a_update_height(effect);
-    effect->active = 1;
+    sink = PARTICLE_WORK(particle, ParticleWorkSink);
+    duration = particle->duration;
+    start_scale = particle->scale[0];
+    fade_steps = (f32)(duration - particle->fade_start);
+    particle->timer = duration;
+    sink->grow = (particle->scale[1] - start_scale) / (f32)duration;
+    particle->scale[1] = start_scale;
+    particle->scale[2] = start_scale;
+    particle->scale[3] = 1.0f;
+    particle->yaw_idx = (s32)((particle->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
+    sink->color_step[0] = (sink->color_step[0] - particle->color[0]) / fade_steps;
+    sink->color_step[1] = (sink->color_step[1] - particle->color[1]) / fade_steps;
+    sink->color_step[2] = (sink->color_step[2] - particle->color[2]) / fade_steps;
+    mapobj_act_a_update_height(particle);
+    particle->sub_state = 1;
 }

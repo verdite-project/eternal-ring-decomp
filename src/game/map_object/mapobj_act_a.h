@@ -49,9 +49,6 @@ extern const Vec4 D_00354DB0;
 void mapobj_act_a_spawn_burst(MapObjActAEffect *effect);
 s32 mapobj_act_a_steer_toward(MapObjActAEffect *effect, f32 *target_pos, f32 *rot);
 void mapobj_act_a_offset_orbit_pos(MapObjActAEffect *effect, MapObjActATarget *target);
-void mapobj_act_a_init_fade_on(MapObjActAEffect *effect);
-void mapobj_act_a_update_height(MapObjActAEffect *effect);
-void mapobj_act_a_init_fade_off(MapObjActAEffect *effect);
 void mapobj_act_a_update_vortex(MapObjActAEffect *effect);
 void mapobj_act_a_vortex_hover(MapObjActAEffect *effect);
 #endif

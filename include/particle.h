@@ -321,6 +321,23 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkGlide;
 
+/* Kinds that fly along yaw_idx and sink from a base height while they spin and grow: the base
+   height, the axis flags (bit 0: no colour fade, bits 1-3: do not grow scale
+   x, y, z), the speed and its change, the spin, the growth per frame, the sink and the colour
+   change per frame. */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 base_y;
+    u8 pad_5C[0x10];
+    u32 axis_flags;
+    f32 speed;
+    f32 accel;
+    f32 spin;
+    f32 grow;
+    f32 sink;
+    f32 color_step[3];
+} ParticleWorkSink;
+
 /* The vortex kind: the angle round its centre (index into sin_cos_table), the rise per frame
    and its change, the spin per frame and its change, and the radius. */
 typedef struct {

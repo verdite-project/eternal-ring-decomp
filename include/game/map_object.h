@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "particle.h"
 
 extern f32 D_0032FFE0[];
 extern f32 D_0035BED0;
@@ -14,6 +15,9 @@ extern f32 D_0035BF04;
 extern f32 D_0035BF08;
 extern f32 D_0035BF10;
 
+void mapobj_act_a_init_fade_on(Particle *particle);
+void mapobj_act_a_update_height(Particle *particle);
+void mapobj_act_a_init_fade_off(Particle *particle);
 void mapobj_act_a_noop(void);
 void mapobj_act_b_noop_a(void);
 void mapobj_act_b_noop_b(void);

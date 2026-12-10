@@ -173,6 +173,7 @@ void Particle_CircleCamera(Particle *particle);
 void Particle_UpdateJitterFall(Particle *particle);
 void Particle_InitScalePulse(Particle *particle);
 void Particle_UpdateScalePulse(Particle *particle);
+void Particle_UpdateSink(Particle *particle);
 void Particle_InitGlide(Particle *particle);
 void Particle_UpdateGlide(Particle *particle);
 void Particle_UpdateDriftFade(Particle *particle);
