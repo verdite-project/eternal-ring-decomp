@@ -232,7 +232,7 @@ void entity_w46_b_combat_attack_step(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_w46_b_combat_face_target(ActorCtrl *ctrl, ModelInstance *actor);
 s32 entity_w46_h_clamp_and_check_pos(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
 void entity_w48_i_init_debug_mode(ActorCtrl *ctrl);
-void func_00132CA0(ActorCtrl *ctrl, ModelInstance *actor);
+ActorStepFn DebugMode_Update(ActorCtrl *ctrl);
 void entity_w48_i_player_alert_blend(ActorCtrl *ctrl, ModelInstance *target);
 void entity_w48_i_player_alert_push(ActorCtrl *ctrl, ModelInstance *target);
 ActorCtrl *entity_w49_c_find_nearest_peer(ActorCtrl *ctrl, f32 max_dist);

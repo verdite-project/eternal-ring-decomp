@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 69 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 47 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 48 |
 | 1 | subsystem clear, exact role guessed | 1 |
 | 0 | best guess | 1819 |
 
@@ -153,6 +153,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001374C8` | `func_001374C8` - -> `Stalker_MeleeAttack` 2 | plays attack animation 9 once, its swing sound at frame 35 and applies one hit between frames 30 and 85 (hit_flag), then hands over to the distance-band step handlers |
 | 2026-12-10 | `001379A0` | `func_001379A0` - -> `Sentinel_Init` 2 | installs the sentinel callbacks (model_behav_sentinel_update, _clear_beam, _on_damage, _on_death, model_w46_i_sentinel_on_alert), clears its beam and work state and queues model_behav_sentinel_idle |
 | 2026-12-10 | `001359C0` | `func_001359C0` - -> `ModelCombat_Init` 2 | installs the model_combat callbacks (pause, update_a/b, on_hit, evade_check), sight range 5000 squared and push scale 0.4, sets bone channel mask 2 on bones 3-15 and queues model_combat_idle |
+| 2026-12-10 | `00132CA0` | `func_00132CA0` - -> `DebugMode_Update` 2 | on_update installed by entity_w48_i_init_debug_mode; keeps health at 30000 each frame, then runs the step handler |
 
 ## Functions
 
@@ -516,6 +517,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00132890` | entity_act_e_debug_enter_cam | 0 | inherited from the handover, not reviewed |
 | `001328D8` | entity_act_e_debug_enter_menu | 0 | inherited from the handover, not reviewed |
 | `001329F0` | entity_act_e_sync_entity_id | 0 | inherited from the handover, not reviewed |
+| `00132CA0` | DebugMode_Update | 2 | on_update installed by entity_w48_i_init_debug_mode; keeps health at 30000 each frame, then runs the step handler |
 | `00132CC0` | entity_act_f_setup_callbacks | 0 | inherited from the handover, not reviewed |
 | `00132CF8` | entity_w42_h_select_band_action | 0 | inherited from the handover, not reviewed |
 | `00132E80` | entity_act_f_idle_turn | 0 | inherited from the handover, not reviewed |

@@ -100,6 +100,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   differ). `func_00137428` (same unit) keeps `jal` + epilogue only as
   `return entity_w41_b_set_band_step_handler(...)` from a non-void function, so it stays asm
   (a non-void step handler cannot be passed as an `ActorStepFn` without a cast).
+  `DebugMode_Update` (`debug_mode.c`) is the same case and matches as `ActorStepFn` returning
+  `entity_w31_d_get_step_handler(ctrl)` (it is only stored in the `void *` field `on_update`);
+  as `void` the frame disappears and the call becomes a jump (5 instructions shorter).
 - **Retail inlines some calls into a later function of the same unit,** which places the two
   functions in one unit. `func_0012FC38` (`entity_ops5.c`) carries the body of
   `entity_try_apply`, the function before it, with its two separate `return 0` paths: a call to

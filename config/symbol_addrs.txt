@@ -1035,6 +1035,7 @@ entity_act_e_debug_transform_tuner = 0x00132480; // type:func
 entity_act_e_debug_enter_cam = 0x00132890; // type:func
 entity_act_e_debug_enter_menu = 0x001328D8; // type:func
 entity_act_e_sync_entity_id = 0x001329F0; // type:func
+DebugMode_Update = 0x00132CA0; // type:func
 entity_act_f_setup_callbacks = 0x00132CC0; // type:func
 entity_w42_h_select_band_action = 0x00132CF8; // type:func
 entity_act_f_idle_turn = 0x00132E80; // type:func

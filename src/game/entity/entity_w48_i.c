@@ -5,7 +5,7 @@
 #include "game/entity.h"
 
 void entity_w48_i_init_debug_mode(ActorCtrl *ctrl) {
-    ctrl->on_update = func_00132CA0;
+    ctrl->on_update = DebugMode_Update;
     ACTOR_ACTION_BITS(ctrl) &= ~((u64)0x40000 << 32);
     ctrl->on_default_mode = entity_act_e_debug_enter_cam;
     ctrl->on_check_guard = entity_act_e_debug_enter_menu;
