@@ -78,11 +78,17 @@ typedef struct {
 } PadSystem;
 
 extern PadReport pad_report;
+/* a second pad report; the boot loops copy its held buttons to pad_debug_buttons_held */
+extern PadReport pad_debug_report;
 extern s32 pad_enabled;
 extern u32 pad_buttons_held;
 
 /* the callers of the per-frame pad poll store pad_report.held with a halfword store */
 #define PAD_BUTTONS_HELD_LOW (*(u16 *)&pad_buttons_held)
+#define PAD_DEBUG_BUTTONS_HELD_LOW (*(u16 *)&pad_debug_buttons_held)
+/* a report's held buttons read through the member's address: in a loop the load then keeps the
+   offset in its symbol, as retail's frame loops do */
+#define PAD_REPORT_HELD(report) (*&(report).held)
 
 extern s32 pad_buttons_pressed;
 extern s32 pad_debug_buttons_held;

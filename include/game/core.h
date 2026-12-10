@@ -118,6 +118,7 @@ void Debug_ClearPadFlag(void);
 void Debug_PrintVector4(f32 *coords);
 void Display_SwapMainBuffer(void);
 void Display_SwapBuffers(void);
+s32 McSave_RunUnformatLoop(void);
 void GifDma_SendSprChain(u32 addr, u32 qwc);
 void GifDma_SendNormal(u32 addr, u32 qwc);
 void GifDma_SendChainWithTag(u32 addr, u32 qwc);

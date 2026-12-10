@@ -845,6 +845,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   in scope.** The float is promoted to double. `func_001198E8` calls
   `Model_IsBeyondRangeXZ` and `func_0010B188` this way, and
   `CALL_UNPROTOTYPED(s32, Model_IsBeyondRangeXZ, ())(...)` produces the `fptodp` call.
+- **A struct member read in a loop through its address keeps the offset in the symbol.**
+  The frame loops of `title_sequence.c` read `pad_report.held` every pass; retail hoists only
+  `lui %hi(pad_report+2)` and loads `lhu %lo(pad_report+2)`. Written `pad_report.held`, loop.c
+  hoists `&pad_report` (`lui` + `addiu`) and loads `2($reg)` (`McSave_RunUnformatLoop`, 6 of 69
+  differ); written `*&pad_report.held` (`PAD_REPORT_HELD`, `game/input.h`) it matches. Outside a
+  loop both spellings give the same code (`Movie_PlayStream`).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 

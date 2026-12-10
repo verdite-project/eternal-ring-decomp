@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 148 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 370 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 371 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -678,6 +678,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00117418` | `func_00117418` - -> `Stage_BeginPlay` 2 | Called by main after the stage load: points stage_control and the stage slot globals at the arrays memory_arena laid out, starts the script VMs on the stage script, places the camera at the saved camera anchor, links each model to its linked model and restores the saved prop and actor placements |
 | 2026-12-10 | `00118FF8` | `func_00118FF8` - -> `Stage_LoadLightAndFog` 2 | Called by Stage_BeginPlay: builds the four GS clear RGBAQ words and the colour matrix rows from the stage header, keeps the base light and colour matrices for the time-of-day blend, loads the light matrix rows and saves the clear colour, fog vector and fog colour that ScriptOp_RestoreStageColors restores. |
 | 2026-12-10 | `001014F8` | `func_001014F8` - -> `GamePad_Update` 3 | Each frame reads the pad mode, requests analog or pressure mode as the pressure option wants, copies the pad report (zeroed when no pad) and counts down the rumble |
+| 2026-12-10 | `001032D8` | `func_001032D8` - -> `McSave_RunUnformatLoop` 2 | Shows the memory card screen and steps McSave_UpdateUnformat every frame (pad poll, sound, GS sync, frame counter in mc_save_work) until it returns -1 |
 
 ## Functions
 
@@ -706,6 +707,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00101CC0` | Vram_SaveTexturePages | 0 | inherited from the handover, not reviewed (handover note: stores GS VRAM pages 0x2640 and 0x3C40 to EE RAM) |
 | `00101DC8` | Vram_RestoreTexturePages | 0 | inherited from the handover, not reviewed (handover note: restores GS VRAM pages 0x2640 and 0x3C40 from EE RAM) |
 | `00101ED0` | Texture_PreloadArea | 0 | inherited from the handover, not reviewed (handover note: runs mode-1 preload texture pass on preloaded area) |
+| `001032D8` | McSave_RunUnformatLoop | 2 | Shows the memory card screen and steps McSave_UpdateUnformat every frame (pad poll, sound, GS sync, frame counter in mc_save_work) until it returns -1 |
 | `001033F0` | Movie_PlayText0 | 0 | inherited from the handover, not reviewed (handover note: clears pad state, plays TEXT0.PSS, and uploads texture table) |
 | `00103470` | Movie_PlayEndingStaff | 0 | inherited from the handover, not reviewed (handover note: plays TEXT1.PSS and STAFF.PSS ending sequence movies) |
 | `00103510` | Movie_UnusedStub | 0 | inherited from the handover, not reviewed (handover note: no-op movie slot stub) |
