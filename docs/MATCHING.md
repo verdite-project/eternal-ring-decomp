@@ -616,6 +616,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   the loop.** `ArcBolt_Update` (`arc_bolt.c`) declares `Vec4 scale; Vec4 color;` in the loop
   body and assigns them there; retail's per-iteration `ld`/`sd` pairs come from copies of the
   globals at sp+0x20/0x30 set up before the loop.
+- **The function before can change a function's code: evidence that both are one unit.**
+  `Actor_ApplyHitDamage` (`libdev/actor_culling.c`, health minus the smaller of hit_damage and
+  health) matches only with `Ui_DrawGreyPulse` compiled in front of it in the same file; alone
+  (same source, same includes) it reloads `health` with `lhu` where retail reuses the value
+  already loaded (1 of 11 off). When a short function is one instruction off in a
+  one-function unit, try it together with its address neighbour.
+- **A frame with 16 unused bytes is a never-read local array.** `Actor_UpdateRangeCallbacks`
+  (`libdev/actor_range_pass.c`) needs `f32 unused[4]; (void)unused;` for retail's 0x40 frame,
+  like `ui_w29_g_sync_actor_model_flag`; its loop matched with the count read into a local
+  first and an up-counting `for` (gcc reverses it into retail's down-counter).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
