@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 180 |
-| 1 | subsystem clear, exact role guessed | 6 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 181 |
+| 1 | subsystem clear, exact role guessed | 7 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -308,6 +308,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013EB28` | `func_0013EB28` - -> `HoverFlyer_Init` 1 | AI kind 16 init (kind init table): sets the wing-flap update, fall and push-recover callbacks and queues the hover step that holds the flyer near its target height |
 | 2026-12-10 | `00140A20` | `func_00140A20` - -> `BossPart_KillParent` 2 | on_damage callback of a boss part (collision_w46_c init): marks the parent dying, queues the parent on_damage step and deactivates the part |
 | 2026-12-10 | `001407F0` | `func_001407F0` - -> `BossPart_SyncSpellMarks` 2 | for the paired entity ids 0x13/0x20 (boss and its part, callers pass parent or child) copies the higher spell_mark and spell_rank to the other controller |
+| 2026-12-10 | `0013F4C0` | `func_0013F4C0` - -> `PartBoss_Init` 1 | AI kind 19 init (kind init table): marks bones 17-24 as not animated, sets a part flag and installs the multi-part boss callbacks (collision_act_b_boss_*) before queueing the boss idle step |
+| 2026-12-10 | `001416B8` | `func_001416B8` - -> `OrbStalker_Init` 2 | AI kind 21 init (kind init table): clears the orb handle, spawns the orb (map_w31_j_stalker_update_orb) and installs the player_stalker callbacks and idle step |
 
 ## Functions
 
@@ -910,6 +912,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013F3A0` | collision_act_b_on_hit | 0 | inherited from the handover, not reviewed |
 | `0013F3B0` | collision_w47_b_serpent_fall_step | 0 | inherited from the handover, not reviewed |
 | `0013F468` | collision_act_b_sync_parent_flag | 0 | inherited from the handover, not reviewed |
+| `0013F4C0` | PartBoss_Init | 1 | AI kind 19 init (kind init table): marks bones 17-24 as not animated, sets a part flag and installs the multi-part boss callbacks (collision_act_b_boss_*) before queueing the boss idle step |
 | `0013F580` | collision_act_b_boss_idle | 0 | inherited from the handover, not reviewed |
 | `0013F748` | collision_act_b_boss_attack | 0 | inherited from the handover, not reviewed |
 | `0013FA88` | collision_act_b_boss_release | 0 | inherited from the handover, not reviewed |
@@ -939,6 +942,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00141410` | player_flyer_on_die | 0 | inherited from the handover, not reviewed |
 | `001416A8` | player_flyer_noop_a | 0 | inherited from the handover, not reviewed |
 | `001416B0` | player_flyer_noop_b | 0 | inherited from the handover, not reviewed |
+| `001416B8` | OrbStalker_Init | 2 | AI kind 21 init (kind init table): clears the orb handle, spawns the orb (map_w31_j_stalker_update_orb) and installs the player_stalker callbacks and idle step |
 | `00141748` | player_stalker_idle | 0 | inherited from the handover, not reviewed |
 | `00141E20` | player_stalker_hover_pause | 0 | inherited from the handover, not reviewed |
 | `00142058` | map_w48_b_stalker_spit_attack | 0 | inherited from the handover, not reviewed |
