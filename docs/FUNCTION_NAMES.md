@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 289 |
-| 1 | subsystem clear, exact role guessed | 102 |
+| 1 | subsystem clear, exact role guessed | 103 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -528,6 +528,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001833F0` | `func_001833F0` - -> `CastGlow_Update` 2 | Update of spell kind 0xE, which the charge states of the ring spells spawn (SpinSpell_Charge, MarkSpell_Charge, ...) with their palette in params.life (kept as max_timer by its init): glows in that palette every 4 frames, a grey puff at timer 0x14 |
 | 2026-12-10 | `00182F00` | `func_00182F00` - -> `CastRing_Update` 1 | Update of spell kind 0xC, the cast effect BoltStormSpell_Update spawns with its palette in params.life (kept as max_timer by effect_emit_d_spell_a_init): at timer 5 a spinning ring in that palette and a grey glow, at timer 1 a smaller grey glow |
 | 2026-12-10 | `00183170` | `func_00183170` - -> `SmallCastRing_Update` 1 | Update of spell kind 0xD (spawned by func_0017FCE8): CastRing_Update with a shorter, smaller palette ring at timer 5 and a blue glow at timer 1 |
+| 2026-12-10 | `001845B8` | `func_001845B8` - -> `DustRing_Update` 1 | Update of spell kind 0x14 (spawned by entity_w46_h_spawn_spell_params with count, life and speed; init effect_w34_c_wave_spell_init): spawns max_timer brown particles fanned round the spell at the floor height |
 
 ## Functions
 
@@ -2031,6 +2032,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00184328` | effect_emit_d_delay_init | 0 | inherited from the handover, not reviewed |
 | `00184338` | effect_w34_c_spawn_mist_trail | 0 | inherited from the handover, not reviewed |
 | `00184588` | effect_w34_c_wave_spell_init | 0 | inherited from the handover, not reviewed |
+| `001845B8` | DustRing_Update | 1 | Update of spell kind 0x14 (spawned by entity_w46_h_spawn_spell_params with count, life and speed; init effect_w34_c_wave_spell_init): spawns max_timer brown particles fanned round the spell at the floor height |
 | `00184820` | effect_w34_c_cluster_spell_init | 0 | inherited from the handover, not reviewed |
 | `00184830` | ClusterSpell_Update | 2 | Update of spell kind 0x15 (D_0034BD68), whose init is effect_w34_c_cluster_spell_init: hit test for five frames, then one of its bursts (D_0034C130) picked at random |
 | `00184930` | ClusterSpell_BurstGlow | 1 | Entry of the kind 0x15 burst table: a palette-0 glow, a yellow flash and two randomly turned palette-4 sprites at the given point |

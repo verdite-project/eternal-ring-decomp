@@ -2175,6 +2175,7 @@ effect_emit_d_arc_init = 0x00183E90; // type:func
 effect_emit_d_delay_init = 0x00184328; // type:func
 effect_w34_c_spawn_mist_trail = 0x00184338; // type:func
 effect_w34_c_wave_spell_init = 0x00184588; // type:func
+DustRing_Update = 0x001845B8; // type:func
 effect_w34_c_cluster_spell_init = 0x00184820; // type:func
 ClusterSpell_Update = 0x00184830; // type:func
 ClusterSpell_BurstGlow = 0x00184930; // type:func
