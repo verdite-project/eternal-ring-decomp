@@ -385,9 +385,11 @@ typedef struct {
    palette in the high nibble of mode, the speed and velocity, and the pitch the bolt was spawned
    with, before init turns rot[0] around. */
 typedef struct {
-    u8 pad_00[0x60];
+    u8 pad_00[0x58];
+    s32 row;
+    u8 pad_5C[4];
     s32 spawn_at;
-    u8 pad_64[4];
+    s32 branch_chance;
     s32 max_steps;
     u8 pad_6C[3];
     u8 mode;

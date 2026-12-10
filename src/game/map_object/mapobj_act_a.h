@@ -7,11 +7,6 @@
 #include "particle.h"
 
 typedef struct {
-    u8 pad_00[4]; /* 0x00 */
-    f32 pos[3]; /* 0x04 */
-} MapObjActATarget;
-
-typedef struct {
     u8 pad_00[2]; /* 0x00 */
     u8 active; /* 0x02 */
     u8 flags; /* 0x03 */
@@ -46,9 +41,6 @@ typedef void (*MapObjActAStateFn)(MapObjActAEffect *effect);
 extern MapObjActAStateFn D_00330928[];
 extern const Vec4 D_00354DB0;
 
-void mapobj_act_a_spawn_burst(MapObjActAEffect *effect);
-s32 mapobj_act_a_steer_toward(MapObjActAEffect *effect, f32 *target_pos, f32 *rot);
-void mapobj_act_a_offset_orbit_pos(MapObjActAEffect *effect, MapObjActATarget *target);
 void mapobj_act_a_update_vortex(MapObjActAEffect *effect);
 void mapobj_act_a_vortex_hover(MapObjActAEffect *effect);
 #endif

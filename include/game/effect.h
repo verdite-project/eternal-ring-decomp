@@ -185,6 +185,7 @@ void enemy_act_a_orient_from_vel(Particle *particle);
 void Particle_StepColorFade(Particle *particle);
 void Particle_InitArc(Particle *particle);
 void Particle_UpdateArc(Particle *particle);
+void Particle_UpdateArcBolt(Particle *particle);
 void Particle_CircleCamera(Particle *particle);
 void Particle_UpdateJitterFall(Particle *particle);
 void Particle_InitScalePulse(Particle *particle);

@@ -1916,6 +1916,7 @@ mapobj_act_b_spiral_rise_update_a = 0x0015D858; // type:func
 mapobj_act_b_spiral_rise_init_b = 0x0015DA68; // type:func
 Particle_UpdateSpiralRise = 0x0015DB38; // type:func
 mapobj_act_b_bounce_init = 0x0015DDB8; // type:func
+Particle_UpdateArcBolt = 0x0015DE00; // type:func
 mapobj_act_a_spawn_burst = 0x0015E118; // type:func
 mapobj_act_a_steer_toward = 0x0015E2C0; // type:func
 mapobj_act_a_offset_orbit_pos = 0x0015E4B8; // type:func

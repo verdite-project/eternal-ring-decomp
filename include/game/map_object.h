@@ -17,6 +17,9 @@ extern f32 D_0035BF04;
 extern f32 D_0035BF08;
 extern f32 D_0035BF10;
 
+void mapobj_act_a_spawn_burst(Particle *particle);
+s32 mapobj_act_a_steer_toward(Particle *particle, f32 *target_pos, f32 *rot);
+void mapobj_act_a_offset_orbit_pos(Particle *particle, ParticleExtra *extra);
 void mapobj_act_a_init_fade_on(Particle *particle);
 void mapobj_act_a_update_height(Particle *particle);
 void mapobj_act_a_init_fade_off(Particle *particle);

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 94 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 205 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 206 |
 | 1 | subsystem clear, exact role guessed | 12 |
 | 0 | best guess | 1815 |
 
@@ -349,6 +349,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012B240` | `func_0012B240` - -> `Actor_AdvanceAnim` 3 | Advances the frame timer of every bone in the channel mask by frame_step, eases the bone toward the Hermite-interpolated keyframe pose by blend, and loops or holds a clip that ran out. |
 | 2026-12-10 | `0012D138` | `func_0012D138` - -> `Actor_CalcTargetBand` 3 | Returns 4 when the target is beyond ActorTargetRange.max_y in height or max_angle in yaw, else the first of the four distance thresholds the XZ distance is within (4 if none); entity_ctrl_get_target_band returns it. |
 | 2026-12-10 | `00129F78` | `func_00129F78` - -> `Light_SetBrightnessMode` 2 | Sets the colour matrix diagonal to 1, 0.5, 0.48 or 0.35 and the GS clear colour by a mode switch. |
+| 2026-12-10 | `0015DE00` | `func_0015DE00` - -> `Particle_UpdateArcBolt` 2 | Kind 43 entry of the particle update table D_00330830; on the ParticleWorkArcBolt spawn frame it spawns the next bolt segment from the row table and possibly one branch |
 
 ## Functions
 
@@ -1593,6 +1594,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015DA68` | mapobj_act_b_spiral_rise_init_b | 0 | inherited from the handover, not reviewed |
 | `0015DB38` | Particle_UpdateSpiralRise | 2 | Update callback of particle kind 42 (init mapobj_act_b_spiral_rise_init_b): turns around a centre or the camera at a radius that grows, rises, fades the colour over the timer and steps the scale (in thousandths) before or after scale_delay |
 | `0015DDB8` | mapobj_act_b_bounce_init | 0 | inherited from the handover, not reviewed |
+| `0015DE00` | Particle_UpdateArcBolt | 2 | Kind 43 entry of the particle update table D_00330830; on the ParticleWorkArcBolt spawn frame it spawns the next bolt segment from the row table and possibly one branch |
 | `0015E118` | mapobj_act_a_spawn_burst | 0 | inherited from the handover, not reviewed |
 | `0015E2C0` | mapobj_act_a_steer_toward | 0 | inherited from the handover, not reviewed |
 | `0015E4B8` | mapobj_act_a_offset_orbit_pos | 0 | inherited from the handover, not reviewed |
