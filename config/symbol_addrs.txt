@@ -1069,6 +1069,7 @@ entity_w46_b_turn_bone_aim = 0x00134358; // type:func
 player_init_alert = 0x001343E8; // type:func
 entity_w46_b_is_parent_alert_type = 0x00134460; // type:func
 player_alert_noop = 0x00134480; // type:func
+Player_AlertParentNearby = 0x00134488; // type:func
 player_alert_parent = 0x00134618; // type:func
 player_enable_hit_handler = 0x00134690; // type:func
 player_record_hit = 0x001346D0; // type:func

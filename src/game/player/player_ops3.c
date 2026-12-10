@@ -9,8 +9,8 @@ void player_init_alert(ActorCtrl *ctrl) {
 
     ACTOR_ACTION_BITS(ctrl) |= flag;
     if (entity_w46_b_is_parent_alert_type(ctrl) != 0) {
-        ctrl->on_damage = func_00134488;
-        entity_w31_d_queue_step_handler(ctrl, func_00134488);
+        ctrl->on_damage = Player_AlertParentNearby;
+        entity_w31_d_queue_step_handler(ctrl, Player_AlertParentNearby);
     } else {
         ctrl->on_damage = player_alert_noop;
         entity_w31_d_queue_step_handler(ctrl, player_alert_noop);

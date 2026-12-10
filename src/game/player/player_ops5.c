@@ -5,7 +5,7 @@
 #include "game/math.h"
 #include "game/player.h"
 
-void player_alert_parent(ActorCtrl *ctrl, ModelInstance *target) {
+void player_alert_parent(ActorCtrl *ctrl, f32 *target_pos) {
     ActorCtrl *parent = ctrl->parent;
     void *handler;
 
@@ -18,8 +18,8 @@ void player_alert_parent(ActorCtrl *ctrl, ModelInstance *target) {
         return;
     }
 
-    if (ACTOR_WORK(parent, ActorWorkLinked)->sub_action != target) {
-        ACTOR_WORK(parent, ActorWorkLinked)->sub_action = target;
+    if (ACTOR_WORK(parent, ActorWorkLinked)->sub_action != target_pos) {
+        ACTOR_WORK(parent, ActorWorkLinked)->sub_action = target_pos;
         entity_w31_d_queue_step_handler(parent, player_idle_wait);
 
         return;
