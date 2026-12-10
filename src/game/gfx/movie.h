@@ -110,7 +110,7 @@ typedef struct {
 
 typedef struct {
     u8 *data;
-    void *tags;
+    MovieDmaTag *tags;
     s32 block_count;
     s32 dma_start;
     s32 dma_count;
@@ -224,7 +224,7 @@ int MovieStream_Reset(MovieStreamBuffer *stream);
 void MovieStream_BeginPut(
         MovieStreamBuffer *stream, u8 **first, int *first_size, u8 **second, int *second_size);
 void MovieStream_EndPut(MovieStreamBuffer *stream, int size);
-int MovieStream_AddDma(MovieStreamBuffer *stream);
+s32 MovieStream_AddDma(MovieStreamBuffer *stream);
 int MovieStream_StopDma(MovieStreamBuffer *stream);
 int MovieStream_RestartDma(MovieStreamBuffer *stream);
 int MovieStream_Delete(MovieStreamBuffer *stream);

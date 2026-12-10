@@ -3,6 +3,7 @@
 #include "sdk/eekernel.h"
 #include "sdk/eeregs.h"
 #include "game/gfx.h"
+#include "game/save.h"
 
 #define IS_IN_REGION(index, start, count, size) \
     (((index) + (size) - (start)) % (size) >= 0 && ((index) + (size) - (start)) % (size) < (count))
@@ -39,7 +40,7 @@ int MovieStream_Init(MovieStreamBuffer *stream, u8 *data, MovieDmaTag *tags, int
     int i;
 
     stream->data = data;
-    stream->tags = (void *)(((u32)tags & EE_PHYSICAL_ADDRESS_MASK) | EE_UNCACHED_ALIAS);
+    stream->tags = (MovieDmaTag *)(((u32)tags & EE_PHYSICAL_ADDRESS_MASK) | EE_UNCACHED_ALIAS);
     stream->block_count = block_count;
     stream->data_size = block_count * 0x800;
     stream->dma_start = 0;
@@ -86,11 +87,10 @@ int MovieStream_Reset(MovieStreamBuffer *stream) {
     stream->saved.d4_qwc = 0;
     stream->saved.d4_chcr = 0;
     for (i = 0; i < stream->block_count; i++) {
-        Movie_SetDmaTag((MovieDmaTag *)stream->tags + i, (u32)(stream->data + i * 0x800), 3, 0x80);
+        Movie_SetDmaTag(stream->tags + i, (u32)(stream->data + i * 0x800), 3, 0x80);
     }
 
-    Movie_SetDmaTag(
-            (MovieDmaTag *)stream->tags + i, (u32)stream->tags & EE_PHYSICAL_ADDRESS_MASK, 2, 0);
+    Movie_SetDmaTag(stream->tags + i, (u32)stream->tags & EE_PHYSICAL_ADDRESS_MASK, 2, 0);
     *D4_MADR = (u32)stream->data & EE_PHYSICAL_ADDRESS_MASK;
     *D4_TADR = (u32)stream->tags & EE_PHYSICAL_ADDRESS_MASK;
     Movie_SetD4Chcr(D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN);
@@ -131,4 +131,60 @@ void MovieStream_EndPut(MovieStreamBuffer *stream, int size) {
     stream->read_bytes += size;
     stream->total_bytes = size + stream->total_bytes;
     SignalSema(stream->sema);
+}
+
+s32 MovieStream_AddDma(MovieStreamBuffer *stream) {
+    s32 i;
+    s32 consumed;
+    s32 read_count;
+    s32 index;
+    s32 added = FALSE;
+    u32 d4_chcr;
+    s32 read_start;
+    s32 pos;
+
+    WaitSema(stream->sema);
+    if (!stream->is_active) {
+        Movie_DebugPrint("DMA ADD not active\n");
+
+        return FALSE;
+    }
+
+    Movie_SetD4Chcr(D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN);
+    d4_chcr = *D4_CHCR;
+    index = MovieStream_GetBlockIndex(stream, *D4_MADR);
+    consumed = (index + stream->block_count - stream->dma_start) % stream->block_count;
+    stream->dma_start = (stream->dma_start + consumed) % stream->block_count;
+    stream->dma_count -= consumed;
+    read_start = (stream->dma_start + stream->dma_count) % stream->block_count;
+    read_count = stream->read_bytes / 0x800;
+    stream->read_bytes -= read_count * 0x800;
+    if (read_count > 0) {
+        s32 last = (stream->dma_start + stream->dma_count - 1 + stream->block_count) %
+                   stream->block_count;
+
+        Movie_SetDmaTag(stream->tags + last, (u32)(stream->data + last * 0x800), 3, 0x80);
+        added = TRUE;
+    }
+
+    pos = read_start;
+    for (i = 0; i < read_count; i++) {
+        s32 tag_id = (i == read_count - 1) ? 0 : 3;
+
+        Movie_SetDmaTag(stream->tags + pos, (u32)(stream->data + pos * 0x800), tag_id, 0x80);
+        pos = (pos + 1) % stream->block_count;
+    }
+
+    stream->dma_count += read_count;
+    if (stream->dma_count != 0) {
+        if (added) {
+            d4_chcr = (d4_chcr & ~D_CHCR_TAG_ID_BITS) | DMA_TAG_ID_REF;
+        }
+
+        Movie_SetD4Chcr(d4_chcr | D_CHCR_STR);
+    }
+
+    SignalSema(stream->sema);
+
+    return TRUE;
 }
