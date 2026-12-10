@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 144 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 367 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 368 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -671,6 +671,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00110CB0` | `func_00110CB0` - -> `TimeOfDay_UpdateLight` 3 | splits the clock frames into hour, minute, second and day, then (stage flag 0x120) blends the hourly sky colour table into the entity colour matrix, the sun direction into the light matrix (D_001F5880), the fog near distance and fog/clear colours |
 | 2026-12-10 | `00119DF0` | `func_00119DF0` - -> `Ring_UpdateAccessoryFlags` 2 | Clears game_work_state.mode_flags and sets one bit per accessory ring id in equipped_rings[5..9]; the bits are read by the ring charge speed (0x100), the game clock (0x200) and the level-up code (0x400) |
 | 2026-12-10 | `00119458` | `func_00119458` - -> `Stage_SelectTextureTable` 2 | Uploads memory_arena tex_table (argument 1) or alt_tex_table (otherwise) with Texture_UploadTableAll, stores the VRAM texture pages and records which one is active in game_work_state; called from the script camera opcode |
+| 2026-12-10 | `001197B8` | `func_001197B8` - -> `Stage_CullModelsByArea` 2 | When game_work_state.cur_area changes, sets model flag 0x20 (the culled flag actor_culling.c tests) on every stage model whose spawn record area is neither the current area nor in the current area 0xFF-terminated visible list, and clears it on the others |
 
 ## Functions
 
@@ -809,6 +810,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001194B8` | stage_clear_effect_slots | 0 | inherited from the handover, not reviewed |
 | `00119510` | game_loop_c_clear_effect_slots | 0 | inherited from the handover, not reviewed |
 | `00119568` | core_w44_d_sync_slot_transforms | 0 | inherited from the handover, not reviewed |
+| `001197B8` | Stage_CullModelsByArea | 2 | When game_work_state.cur_area changes, sets model flag 0x20 (the culled flag actor_culling.c tests) on every stage model whose spawn record area is neither the current area nor in the current area 0xFF-terminated visible list, and clears it on the others |
 | `001198B0` | game_loop_c_noop_a | 0 | inherited from the handover, not reviewed |
 | `001198B8` | game_loop_c_noop_b | 0 | inherited from the handover, not reviewed |
 | `001198C0` | game_loop_c_call_stage_hook | 0 | inherited from the handover, not reviewed |

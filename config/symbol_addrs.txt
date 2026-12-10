@@ -810,6 +810,7 @@ Stage_SelectTextureTable = 0x00119458; // type:func
 stage_clear_effect_slots = 0x001194B8; // type:func
 game_loop_c_clear_effect_slots = 0x00119510; // type:func
 core_w44_d_sync_slot_transforms = 0x00119568; // type:func
+Stage_CullModelsByArea = 0x001197B8; // type:func
 game_loop_c_noop_a = 0x001198B0; // type:func
 game_loop_c_noop_b = 0x001198B8; // type:func
 game_loop_c_call_stage_hook = 0x001198C0; // type:func

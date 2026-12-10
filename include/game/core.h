@@ -172,6 +172,7 @@ void func_00115CE8(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, 
 void Memory_ConfigureArenas(s32 reset_defaults);
 void func_00110C00(s32 param0, s32 param1, s32 param2);
 void Stage_SelectTextureTable(s32 table);
+void Stage_CullModelsByArea(void);
 ActorCtrl *Actor_FindNearestInRange(f32 *pos, f32 *out_pos, f32 range);
 s32 CdArchive_ReadEntry(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 #endif

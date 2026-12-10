@@ -47,7 +47,8 @@ typedef struct {
     u8 boot_flags[4];
     u8 pad_20C[2];
     u16 unk_20E;
-    u8 pad_210[3];
+    s16 cur_area; /* the stage area the player is in */
+    u8 pad_212;
     s8 clock_pause_a;
     s8 clock_pause_b;
     s8 fade_mode; /* 0 none; 1, 2, 3: the full-screen fade func_00117FC0 draws */
@@ -68,7 +69,7 @@ typedef struct {
     s8 unk_26C;
     s8 menu_request; /* a menu screen the main loop runs until it closes (1 menu, 0xA shop) */
     s16 active_item; /* the selected item id; cleared when its count drops to zero */
-    u8 pad_270[2];
+    s16 unk_270;
     s16 status_timers[8]; /* per status effect (0 = poison); nonzero while it lasts */
     u8 pad_282[2];
     s8 dialog_trigger;
@@ -195,6 +196,8 @@ typedef struct StageControl {
     u8 unk_121;
     u8 pad_122[4];
     s8 unk_126;
+    u8 pad_127[0x74159];
+    u8 area_visible[256][32]; /* per area: the other areas whose models stay drawn, 0xFF ends */
 } StageControl;
 
 extern StageControl *stage_control;
