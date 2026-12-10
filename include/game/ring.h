@@ -145,6 +145,7 @@ void func_001A3DD8(Spell *spell);
 void func_001A3FC8(Spell *spell);
 void func_001A47B0(Spell *spell);
 void func_0019F440(Spell *spell);
+void func_001B9338(Spell *spell, f32 *color);
 void OrbSpell_SpawnRing(Spell *spell);
 Spell *TrackSpell_FindNearestSpell(Spell *self, s32 team);
 Spell *OrbSpell_FindNearestSpell(Spell *self, s32 team);
