@@ -57,19 +57,6 @@ typedef struct {
     u32 pad48[2]; /* 0x48 */
 } ModelPartDef; /* 0x50 */
 
-typedef struct {
-    u32 offset; /* 0x00 */
-    u32 pad04[3]; /* 0x04 */
-} ModelOmdSlot; /* 0x10 */
-
-typedef struct {
-    u32 group_count; /* 0x00 */
-    u8 *groups_ptr; /* 0x04 */
-    u8 *tail_ptr; /* 0x08 */
-    u32 tail_count; /* 0x0C */
-    u32 pad10[4]; /* 0x10 */
-} ModelHmdHeader; /* 0x20 */
-
 extern sceVu0FMATRIX D_001F57C0;
 extern sceVu0FMATRIX D_001FF100;
 extern sceVu0FMATRIX D_001FF140;

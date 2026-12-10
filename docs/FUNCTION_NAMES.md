@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 137 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 342 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 345 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -638,6 +638,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C3CF0` | `func_001C3CF0` - -> `McSave_AskFormat` 3 | Shows MEMORY CARD(PS2) is not formatted. Do you wish to format? with a Yes/No cursor; Yes returns state 200 (the format), No or cancel state 300 |
 | 2026-12-10 | `001C3EE8` | `func_001C3EE8` - -> `McSave_AskCheckAgain` 3 | Shows MEMORY CARD(PS2) must be formatted to save. Check MEMORY CARD(PS2) again? with a Yes/No cursor; Yes returns state 0 (the card check), No or cancel -1 (leave) |
 | 2026-12-10 | `001C92D0` | `func_001C92D0` - -> `DebugPage_TuneLightMatrix` 3 | pad arrows rotate the 4x4 debug_tune_mask; held 0x1000/0x4000 add/subtract 0.001 to each selected element of D_001F5880, the matrix LightMatrix_BuildScaled copies |
+| 2026-12-10 | `00115700` | `func_00115700` - -> `ModelPacket_SetColor` 2 | copies the given vector into the colour quadword of every vertex of every strip of the model packet; gfx_reset_all_model_colors passes its colour |
+| 2026-12-10 | `00115800` | `func_00115800` - -> `ModelPacket_SetMeshColor` 2 | ModelPacket_SetColor restricted to one mesh index, the other meshes only skipped |
+| 2026-12-10 | `00115968` | `func_00115968` - -> `ModelPacket_MirrorAxes` 2 | adds to every vertex position its product with 2*((0,0,0,1) - axis), negating the components whose axis entry is 1 |
 
 ## Functions
 
@@ -757,6 +760,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00115038` | stage_model_draw_alt_pass | 0 | inherited from the handover, not reviewed |
 | `001155C8` | core_w29_a_set_packet_tex0_context2 | 0 | inherited from the handover, not reviewed |
 | `00115670` | core_w29_a_set_packet_prim_bits | 0 | inherited from the handover, not reviewed |
+| `00115700` | ModelPacket_SetColor | 2 | copies the given vector into the colour quadword of every vertex of every strip of the model packet; gfx_reset_all_model_colors passes its colour |
+| `00115800` | ModelPacket_SetMeshColor | 2 | ModelPacket_SetColor restricted to one mesh index, the other meshes only skipped |
+| `00115968` | ModelPacket_MirrorAxes | 2 | adds to every vertex position its product with 2*((0,0,0,1) - axis), negating the components whose axis entry is 1 |
 | `00115E48` | gs_vram_shift_down | 0 | inherited from the handover, not reviewed |
 | `00115FE0` | gs_vram_shift_right | 0 | inherited from the handover, not reviewed |
 | `001163F8` | stage_debug_guard_log | 0 | inherited from the handover, not reviewed |

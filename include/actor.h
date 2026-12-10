@@ -32,6 +32,15 @@ typedef struct ActorData ActorData;
 typedef struct ActorCtrl ActorCtrl;
 typedef struct AnimBank AnimBank;
 
+/* One mesh of a model's OMD data (ModelInstance.omd_slots): its draw packet holds strip_count
+   triangle strips. */
+typedef struct ModelOmdSlot {
+    u32 offset;
+    u8 pad_04[6];
+    u16 strip_count;
+    u8 pad_0C[4];
+} ModelOmdSlot;
+
 /* One instance of a model in the world: an actor's body, a prop or a piece of the stage.
    entity_model_slots and the stage's model, prop and actor slot arrays hold them. */
 typedef struct ModelInstance {
@@ -54,7 +63,7 @@ typedef struct ModelInstance {
     u16 render_flags;
     u16 flags2;
     u8 *omd_packet_end;
-    void *omd_slots;
+    ModelOmdSlot *omd_slots;
     void *op2_extra;
     void *hmd_data;
     ActorInfo *info;

@@ -30,7 +30,7 @@ void gfx_reset_all_model_colors(void) {
     count = 0x181;
     slot = stage_model_slots;
     do {
-        func_00115700(slot, slot->omd_packet_end, &color);
+        ModelPacket_SetColor(slot, slot->omd_packet_end, &color);
         count -= 1;
         slot += 1;
     } while (count >= 0);

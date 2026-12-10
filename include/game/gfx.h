@@ -45,6 +45,54 @@ extern const Vec4 D_003543A0;
 
 void Light_SetBrightnessMode(s32 mode);
 
+/* A model's draw packet. Each mesh starts with three quadwords; each of its strips with a
+   ModelStripHead whose DMA tag gives the vertex count (its quadword count less five, over four),
+   then the ModelVertex records and one closing quadword. */
+typedef struct {
+    s32 dma_tag;
+    u8 pad_04[0x7C];
+} ModelStripHead;
+
+typedef struct {
+    f32 pos[4];
+    f32 unk_10[4];
+    f32 unk_20[4];
+    f32 color[4];
+} ModelVertex;
+
+/* A model's HMD data (ModelInstance.hmd_data): group_count ModelHmdGroup records, each followed
+   by its entries. An entry's target is a scratchpad quadword index until the loader relocates it. */
+typedef struct {
+    u32 target;
+    s32 color[3];
+} ModelHmdEntry;
+
+typedef struct {
+    u16 entry_count;
+    u8 pad_02[0x1E];
+    ModelHmdEntry entries[0];
+} ModelHmdGroup;
+
+typedef union {
+    ModelHmdGroup *group;
+    ModelHmdEntry *entry;
+} ModelHmdCursor;
+
+typedef struct {
+    u32 group_count;
+    ModelHmdGroup *groups;
+    u8 *tail;
+    u32 tail_count;
+    u8 pad_10[0x10];
+} ModelHmdHeader;
+
+/* A position in a model's draw packet, read as whatever record starts there. */
+typedef union {
+    u8 *byte;
+    ModelStripHead *head;
+    ModelVertex *vert;
+} ModelPacketCursor;
+
 /* A model pack: the models to bind into entity_model_slots, then their texture table. */
 typedef struct {
     s32 count;
@@ -208,6 +256,15 @@ void LightMatrix_BuildScaled(
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
 u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);
 void func_00103F68(ModelInstance *slot);
+void func_001152D8(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
+void func_00115408(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
+void ModelPacket_SetColor(ModelInstance *model, u8 *packet, Vec4 *color);
+void ModelPacket_SetMeshColor(ModelInstance *model, u8 *packet, s32 mesh, Vec4 *color);
+void ModelPacket_MirrorAxes(ModelInstance *model, u8 *packet, Vec4 *axis);
+void func_00115AC8(ModelInstance *model, u8 *packet);
+void func_00115B78(ModelInstance *model);
+void func_00115C08(ModelInstance *model);
+void func_00115C78(ModelInstance *model);
 
 /* Waits until the path-2 DMA and the GIF are idle after an image transfer (needs sdk/eeregs.h). */
 #define GS_WAIT_TRANSFER_IDLE()                                                     \

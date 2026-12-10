@@ -161,9 +161,6 @@ void Memory_ResetArenas(void);
 void func_00115CE8(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height, s32 dbp,
         s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
 void Memory_ConfigureArenas(s32 reset_defaults);
-void func_001152D8(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
-void func_00115408(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
-void func_00115700(ModelInstance *slot, u8 *packet_end, Vec4 *color);
 void func_00110C00(s32 param0, s32 param1, s32 param2);
 void func_00119458(s32 param);
 ActorCtrl *func_00111348(f32 *pos, f32 *out_pos, f32 range);

@@ -765,6 +765,23 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   order); with `msg = &hud_messages[i];` before the test gcc keeps one pointer (214 of 231 off),
   and with every access through `hud_messages[i]` it is further off (254).
 
+- **A byte packet walked through several record types is a union of record pointers.**
+  The model packet edits (`model_packet_edit.c`) read a strip head's DMA tag as `s32` and
+  the vertices behind it as `f32` records, stepping one cursor over both.
+  `ModelPacketCursor` (`u8 *`, `ModelStripHead *`, `ModelVertex *` in a union,
+  `game/gfx.h`) needs no pointer cast and compiles as retail; a union of the data itself
+  (`s32 word[4]` / `f32 vec[4]`) aliases every store, so `func_00115AC8` reloaded the
+  model's mesh count and OMD slot pointer in each pass (40 of 41 differ) where retail keeps them
+  in registers. Where retail keeps the vertex pointer in its own register a `ModelVertex *vert`
+  local is copied from the cursor (`ModelPacket_SetColor`); where it steps the cursor itself
+  there is none (`ModelPacket_MirrorAxes`, 22 of 87 differ with the local).
+- **`n--; while (n != -1)` and `while (n--)` differ.** Retail's vertex and group loops
+  subtract one first and compare with -1 both before the loop and at its end
+  (`ModelPacket_SetColor`, `func_00115C08`); `while (n--)` tests the old value with
+  `beqz` and a copy, and `for (j = 0; j < n; j++)` becomes a `blez`/`bnez`
+  down-counter. In `func_00115C08` the entry pointer is taken from the group
+  (`entry = p.group->entries;`) before the count is read, or two instructions swap.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
