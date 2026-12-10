@@ -5,6 +5,7 @@
 #include "include_asm.h"
 #include "game/script.h"
 #include "game/effect.h"
+#include "game/ui.h"
 
 static void Script_FillWords(void *dst, s32 count, s32 value) {
     s32 *word = dst;
@@ -25,6 +26,7 @@ void Script_InitVms(u32 *code) {
         Script_FillWords(script_vm_contexts[i].cmds, sizeof(ScriptCmd) / sizeof(s32), 0);
         script_vm_contexts[i].script_id = 0;
     }
+
     Script_BindModelTables();
 }
 
@@ -61,6 +63,7 @@ u32 *script_vm_skip_op(u32 *code) {
         code += arg * 2;
         break;
     }
+
     return code;
 }
 
@@ -82,6 +85,7 @@ s32 func_001BD028(void) {
             } while (save_w41_a_step_vm(vm) != 0);
         }
     }
+
     return D_0035C54C;
 }
 
@@ -103,6 +107,7 @@ s32 func_001BD0C0(void) {
             } while (save_w41_a_step_vm(vm) != 0);
         }
     }
+
     return D_0035C54C;
 }
 
@@ -134,12 +139,15 @@ s32 save_w41_a_update_slots(ScriptVm *script) {
                     D_0034CA10[opcode](slot);
                 }
             }
+
             D_0035C54C += 1;
         }
+
         slot++;
         i--;
         active_ptr += sizeof(ScriptCmd) / sizeof(s32);
     } while (i >= 0);
+
     return D_0035C54C;
 }
 
@@ -178,6 +186,7 @@ s32 save_w41_a_step_vm(ScriptVm *script) {
             if (offset != 0) {
                 code += offset;
             }
+
             break;
         case 0x197:
             code += 1;
@@ -199,7 +208,9 @@ s32 save_w41_a_step_vm(ScriptVm *script) {
             break;
         }
     } while (running);
+
     script->code = code;
+
     return result;
 }
 
@@ -274,6 +285,7 @@ s32 Script_EvalCondition(ScriptVm *script, u32 *code) {
             }
         }
     }
+
     result = results[0];
     if (count != 1) {
         if (mode == 0) {
@@ -286,7 +298,9 @@ s32 Script_EvalCondition(ScriptVm *script, u32 *code) {
             }
         }
     }
+
     script->code = code;
+
     return (result == 0) ? offset : 0;
 }
 
@@ -351,6 +365,7 @@ void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset) {
         out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
+
     out->type = type;
 }
 
@@ -361,6 +376,7 @@ void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset) {
     if (offset >= 0x3FD) {
         D_001FF99A[0] = 1;
     }
+
     switch (type) {
     case 0:
         out->value.as_s32 = SCRIPT_VAR(addr, s8);
@@ -380,6 +396,7 @@ void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset) {
         out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
+
     out->type = type;
 }
 
@@ -390,6 +407,7 @@ void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32
     if (offset >= 0x1FD) {
         D_001FF99B[0] = 1;
     }
+
     switch (type) {
     case 0:
         out->value.as_s32 = SCRIPT_VAR(addr, s8);
@@ -409,6 +427,7 @@ void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32
         out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
+
     out->type = type;
 }
 
@@ -441,6 +460,7 @@ void save_w41_a_write_global_var(ScriptArg *src, u32 packed, s32 offset) {
     if (offset >= 0x3FD) {
         D_001FF99A[0] = 1;
     }
+
     switch (type) {
     case 0:
     case 1:
@@ -465,6 +485,7 @@ void save_w41_a_write_cur_local_var(ScriptArg *src, u32 packed, s32 offset) {
     if (offset >= 0x1FD) {
         D_001FF99B[0] = 1;
     }
+
     switch (type) {
     case 0:
     case 1:
@@ -489,6 +510,7 @@ void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s3
     if (offset >= 0x1FD) {
         D_001FF99B[0] = 1;
     }
+
     switch (type) {
     case 0:
     case 1:
@@ -509,26 +531,27 @@ void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s3
 INCLUDE_ASM(func_001BDEE8);
 
 u32 *func_001BDFA0(u32 *code, s32 arg) {
-    ScriptExternalState *ext = &D_0034B6E0;
+    MessageWindow *ext = &message_window;
     u16 count;
     u32 *dst;
     s32 n;
 
     (void)arg;
     count = SCRIPT_CODE_HALF(code, 0);
-    ext->busy = count;
+    ext->entry_count = count;
     ext->state = (ext->state == 3) ? 3 : 1;
     code++;
-    ext->unk_08 = SCRIPT_CODE_HALF(code, 1);
-    ext->unk_0A = SCRIPT_CODE_HALF(code, 0);
+    ext->style = SCRIPT_CODE_HALF(code, 1);
+    ext->hold_frames = SCRIPT_CODE_HALF(code, 0);
     code++;
     if (count != 0) {
-        dst = ext->words;
+        dst = ext->entries;
         n = count;
         do {
             *dst++ = *code++;
         } while (--n != 0);
     }
+
     return code;
 }
 
@@ -610,18 +633,19 @@ void script_op_run_async_task(ScriptCmd *cmd) {
 }
 
 void script_op_reset_state(ScriptCmd *cmd) {
-    D_0034B6E0.state = 0;
-    D_0034B6E0.busy = 0;
+    message_window.state = 0;
+    message_window.entry_count = 0;
     func_0017BC40();
     cmd->opcode = 0;
 }
 
 void func_001BE218(ScriptCmd *cmd) {
-    if (D_0034B6E0.busy == 0) {
-        if (D_0034B6E0.state == 0) {
+    if (message_window.entry_count == 0) {
+        if (message_window.state == 0) {
             cmd->opcode = 0;
         }
-        if (D_0034B6E0.state == 3) {
+
+        if (message_window.state == 3) {
             cmd->opcode = 0;
         }
     }

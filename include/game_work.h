@@ -15,7 +15,9 @@ typedef struct {
     s16 cur_mp;
     s16 max_mp;
     s32 exp;
-    u8 pad_10[8];
+    u8 pad_10[4];
+    s16 ring_charge; /* the equipped ring's charge in percent, -1 while magic is sealed */
+    s16 ring_charge_frames; /* the frames the equipped ring takes to charge fully */
     s32 next_exp;
     u8 bgm_volume; /* the BGM volume option, 0 to 32 */
     u8 unk_1D;
@@ -32,7 +34,9 @@ typedef struct {
     u8 unk_74;
     u8 unk_75;
     u8 prev_pressure_mode;
-    u8 pad_77[0x19];
+    u8 pad_77[9];
+    u16 ring_charge_count; /* frames charged so far, up to ring_charge_frames */
+    u8 pad_82[0xE];
     s16 unk_90[8];
     u8 pad_A0[0xC4];
     u8 se_voice_load_failed; /* the stage sound effect voice failed to load */
@@ -57,7 +61,8 @@ typedef struct {
     u8 unk_21E;
     u8 pad_21F;
     ActorAttack player_attack;
-    u8 pad_250[0x12];
+    u8 pad_250[0x11];
+    u8 ring_slot; /* the selected slot of equipped_rings */
     u8 equipped_rings[10];
     s8 unk_26C;
     s8 menu_request; /* a menu screen the main loop runs until it closes (1 menu, 0xA shop) */

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 123 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 332 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 333 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -614,6 +614,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BBD78` | `func_001BBD78` - -> `Stage_PushOverlayQueue` 2 | inserts kind + 1 at the front of GameWork.overlay_queue, moving it up if present, else shifting the others down; stage_shift_overlay_queue removes from the same queue |
 | 2026-12-10 | `001BBF40` | `func_001BBF40` - -> `Player_GainExp` 3 | adds exp (x1.2 with mode flag 0x400), levels up while the gain reaches next_exp (level_exp_table): max HP/MP and element levels grow, Level up! message once |
 | 2026-12-10 | `001BD4C0` | `func_001BD4C0` - -> `Script_EvalCondition` 3 | evaluates the count comparisons of a script condition (float when either operand has type 6), joins them with or (mode 0) or and, stores the code pointer and returns the jump offset when false |
+| 2026-12-10 | `0017A298` | `func_0017A298` - -> `RingSelectBar_Show` 2 | Restarts ring_select_bar.timer (0xB4, or 0xA4 when already shown) and syncs its slot with the selected ring, clearing the charge on a change |
 
 ## Functions
 
@@ -2040,6 +2041,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00177788` | item_act_h_draw_text_fmt_c | 0 | inherited from the handover, not reviewed |
 | `001777F0` | item_act_h_draw_text_fmt_d | 0 | inherited from the handover, not reviewed |
 | `00179A78` | item_act_f_set_digit_uv | 0 | inherited from the handover, not reviewed |
+| `0017A298` | RingSelectBar_Show | 2 | Restarts ring_select_bar.timer (0xB4, or 0xA4 when already shown) and syncs its slot with the selected ring, clearing the charge on a change |
 | `0017A2E0` | item_act_f_close_quick_item_bar | 0 | inherited from the handover, not reviewed |
 | `0017A898` | effect_w28_e_draw_item_icon | 0 | inherited from the handover, not reviewed |
 | `0017C0C8` | menu_spell_move_3d | 0 | inherited from the handover, not reviewed |

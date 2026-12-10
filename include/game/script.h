@@ -133,15 +133,6 @@ typedef struct ScriptWorkSpinEntity {
     s32 frames_left;
 } ScriptWorkSpinEntity;
 
-typedef struct ScriptExternalState {
-    s32 state;
-    s32 busy;
-    s16 unk_08;
-    u16 unk_0A;
-    u8 pad_0C[0x34];
-    u32 words[0];
-} ScriptExternalState;
-
 typedef void (*ScriptOpFn)(ScriptCmd *cmd);
 
 /* One script VM: the script it runs, its code pointer, the entity it acts for, its running
@@ -179,7 +170,6 @@ extern s32 D_0035C54C;
 extern u32 *D_0035C550;
 extern u8 D_01B1EEB0[];
 extern ScriptVm script_vm_contexts[24];
-extern ScriptExternalState D_0034B6E0;
 /* never written: 0.0f, lui-addressed */
 extern f32 D_0035C384[];
 extern f32 D_0035BAC0;

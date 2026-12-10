@@ -41,7 +41,53 @@ typedef struct {
     s8 sfx_ids[8];
 } ListMenu;
 
+/* The ring select bar of the game screen: shown while `timer` counts down, naming the spell of
+   the equipped ring in `slot`. */
+typedef struct {
+    s32 timer;
+    s32 slot;
+    u8 pad_08[0x18];
+} RingSelectBar;
+
+/* One line of the game screen's message list (hud_messages[32]): shown while `timer` counts
+   down, fading in over 16 frames and out once `fading_out` is set; `color` is its text colour
+   (three hex digits of the font's colour escape). */
+typedef struct {
+    s32 active;
+    s32 timer;
+    s32 color;
+    s32 fade;
+    s32 fading_out;
+    u8 pad_14[0xC];
+    char text[0xE0];
+} HudMessage;
+
+/* The message window a script command opens: `state` 0 closed, 1 opening, 2 closing, 3 open;
+   `entries` holds `entry_count` commands (top half the kind, bottom half its value) that the
+   window steps through, `entry` the current one; `style` keeps the frame style in its top
+   byte and the advance mode in its bottom byte. */
+typedef struct {
+    s32 state;
+    s32 entry_count;
+    s16 style;
+    s16 hold_frames;
+    s16 entry;
+    s16 frames;
+    s16 wait;
+    s16 open_size;
+    s16 delay;
+    s16 speed;
+    s16 alpha;
+    s16 fade_state;
+    u8 pad_1C[0x24];
+    u32 entries[0x100];
+} MessageWindow;
+
 extern ListMenu effect_config_menus[];
+extern RingSelectBar ring_select_bar;
+extern HudMessage hud_messages[32];
+extern MessageWindow message_window;
+extern s32 hud_hp_flash_timer;
 extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
 
@@ -165,4 +211,6 @@ void StatusPanel_DrawStats(s32 pos_x, s32 pos_y);
 s32 StatusPanel_PickStatColor(s32 value);
 void UiBorder_DrawHLine(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
 void UiBorder_DrawVLine(s32 pos_x, s32 pos_y, s32 height);
+void func_00179AE8(s32 small);
+void RingSelectBar_Show(void);
 #endif
