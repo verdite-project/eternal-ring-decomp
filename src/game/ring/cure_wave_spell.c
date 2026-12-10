@@ -1,6 +1,5 @@
 /* The cure wave spell: its update, its screen flash and its screen sprites. */
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
 #include "sdk/stdlib.h"
@@ -11,7 +10,59 @@
 #include "game/item.h"
 #include "game/ring.h"
 
-INCLUDE_ASM(func_00197850);
+void func_00197850(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 alpha;
+    s32 i;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = D_00355D10;
+    /* retail sets up these spawn vectors and never uses them */
+    (void)scale;
+    if (spell->timer - 0x60 < 0x11U) {
+        alpha = (f32)(0x70 - spell->timer) * 0.0625f;
+        color.vec[0] = color.vec[1] = 0.0f;
+        color.vec[2] = 32.0f;
+        effect_w33_c_spawn_camera_flash(color.vec, alpha);
+    } else if (spell->timer - 0x40 < 0x20U) {
+        f32 blend;
+
+        blend = (f32)(spell->timer - 0x40) * 0.03125f;
+        color.vec[0] = 0.0f;
+        color.vec[1] = (1.0f - blend) * 24.0f;
+        color.vec[2] = (1.0f - blend) * 16.0f + blend * 32.0f;
+        effect_w33_c_spawn_camera_flash(color.vec, 1.0f);
+    } else if (spell->timer - 0x20 < 0x20U) {
+        f32 blend;
+
+        blend = (f32)(spell->timer - 0x20) * 0.03125f;
+        color.vec[0] = (1.0f - blend) * 32.0f;
+        color.vec[1] = (1.0f - blend) * 32.0f + blend * 24.0f;
+        color.vec[2] = (1.0f - blend) * 32.0f + blend * 16.0f;
+        effect_w33_c_spawn_camera_flash(color.vec, 1.0f);
+    } else {
+        alpha = (f32)spell->timer * 0.03125f;
+        color.vec[2] = color.vec[1] = color.vec[0] = 32.0f;
+        effect_w33_c_spawn_camera_flash(color.vec, alpha);
+    }
+
+    if (spell->timer - 0x59 < 0x10U) {
+        CureWaveSpell_SpawnSprites();
+    }
+
+    if (spell->timer == 0x20) {
+        for (i = 7; i >= 0; i--) {
+            game_work_state.unk_272[i] = 0;
+        }
+    }
+}
 
 void CureWaveSpell_SpawnCastSprites(void) {
     f32 pos[4];
