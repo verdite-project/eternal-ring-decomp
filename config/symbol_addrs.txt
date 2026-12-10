@@ -806,6 +806,7 @@ gs_vram_shift_down = 0x00115E48; // type:func
 gs_vram_shift_right = 0x00115FE0; // type:func
 stage_debug_guard_log = 0x001163F8; // type:func
 stage_shift_overlay_queue = 0x00117F88; // type:func
+Stage_SelectTextureTable = 0x00119458; // type:func
 stage_clear_effect_slots = 0x001194B8; // type:func
 game_loop_c_clear_effect_slots = 0x00119510; // type:func
 core_w44_d_sync_slot_transforms = 0x00119568; // type:func

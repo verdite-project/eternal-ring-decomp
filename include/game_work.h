@@ -53,7 +53,7 @@ typedef struct {
     s8 fade_mode; /* 0 none; 1, 2, 3: the full-screen fade func_00117FC0 draws */
     s16 fade_level; /* 0 to 0xFF, the fade quad colour (2: 0xFF minus it) */
     s8 fade_speed; /* added to fade_level each frame */
-    u8 pad_219;
+    s8 alt_tex_table_active; /* nonzero while alt_tex_table is the uploaded one */
     u8 cam_anchor_flag_a;
     u8 cam_anchor_flag_b;
     u8 unk_21C;

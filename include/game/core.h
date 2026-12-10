@@ -50,7 +50,9 @@ typedef struct MemoryArena {
     u8 *tail_base;
     u8 *primary_cursor;
     u8 *tail_cursor;
-    u32 pad_14[3];
+    u32 pad_14;
+    u8 *tex_table; /* the stage texture table, uploaded when the stage loads */
+    u8 *alt_tex_table; /* the stage texture table loaded but not uploaded with it */
     u8 *mid_base;
     u8 *vram_buf_b;
 } MemoryArena;
@@ -169,7 +171,7 @@ void func_00115CE8(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, 
         s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
 void Memory_ConfigureArenas(s32 reset_defaults);
 void func_00110C00(s32 param0, s32 param1, s32 param2);
-void func_00119458(s32 param);
+void Stage_SelectTextureTable(s32 table);
 ActorCtrl *Actor_FindNearestInRange(f32 *pos, f32 *out_pos, f32 range);
 s32 CdArchive_ReadEntry(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 #endif

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 144 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 366 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 367 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -670,6 +670,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001129B0` | `func_001129B0` - -> `ModelAnim_BindClipToNewBank` 3 | Allocates and zeroes an AnimBank from the arena cursor, then binds the clip as ModelAnim_BindClip does (keyframes always relocated) |
 | 2026-12-10 | `00110CB0` | `func_00110CB0` - -> `TimeOfDay_UpdateLight` 3 | splits the clock frames into hour, minute, second and day, then (stage flag 0x120) blends the hourly sky colour table into the entity colour matrix, the sun direction into the light matrix (D_001F5880), the fog near distance and fog/clear colours |
 | 2026-12-10 | `00119DF0` | `func_00119DF0` - -> `Ring_UpdateAccessoryFlags` 2 | Clears game_work_state.mode_flags and sets one bit per accessory ring id in equipped_rings[5..9]; the bits are read by the ring charge speed (0x100), the game clock (0x200) and the level-up code (0x400) |
+| 2026-12-10 | `00119458` | `func_00119458` - -> `Stage_SelectTextureTable` 2 | Uploads memory_arena tex_table (argument 1) or alt_tex_table (otherwise) with Texture_UploadTableAll, stores the VRAM texture pages and records which one is active in game_work_state; called from the script camera opcode |
 
 ## Functions
 
@@ -804,6 +805,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00115FE0` | gs_vram_shift_right | 0 | inherited from the handover, not reviewed |
 | `001163F8` | stage_debug_guard_log | 0 | inherited from the handover, not reviewed |
 | `00117F88` | stage_shift_overlay_queue | 0 | inherited from the handover, not reviewed |
+| `00119458` | Stage_SelectTextureTable | 2 | Uploads memory_arena tex_table (argument 1) or alt_tex_table (otherwise) with Texture_UploadTableAll, stores the VRAM texture pages and records which one is active in game_work_state; called from the script camera opcode |
 | `001194B8` | stage_clear_effect_slots | 0 | inherited from the handover, not reviewed |
 | `00119510` | game_loop_c_clear_effect_slots | 0 | inherited from the handover, not reviewed |
 | `00119568` | core_w44_d_sync_slot_transforms | 0 | inherited from the handover, not reviewed |

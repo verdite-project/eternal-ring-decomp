@@ -15,7 +15,7 @@ void script_op_fade_color_lerp(ScriptCmd *cmd) {
 }
 
 void script_op_set_camera_params(ScriptCmd *cmd) {
-    func_00119458(cmd->args[0].value.as_s32);
+    Stage_SelectTextureTable(cmd->args[0].value.as_s32);
     cmd->opcode = 0;
     game_camera.pos[0] = cmd->args[1].value.as_f32;
     game_camera.pos[1] = cmd->args[2].value.as_f32;
