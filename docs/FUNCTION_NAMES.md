@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 228 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 229 |
 | 1 | subsystem clear, exact role guessed | 37 |
 | 0 | best guess | 1815 |
 
@@ -399,6 +399,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019A408` | `func_0019A408` - -> `WaveSpell_Init` 1 | init entry of spell kind 0x56 in the init table D_0034BB30; its state table D_0034C2D8 runs the wave states (spin emitters func_001A8888) |
 | 2026-12-10 | `0019ACD8` | `func_0019ACD8` - -> `WaveSpell_Strike` 1 | state 3 of the wave spell (state table D_0034C2D8): at timer 0x3C it adds the target health as hit damage and bursts particles, at 0x2D a second burst |
 | 2026-12-10 | `001969F8` | `func_001969F8` - -> `VortexSpell_Shrink` 1 | state 2 of the vortex spell (state table D_0034C278): its ring sizes shrink each frame (unk_3C -= 32, unk_40 *= 0.95) while the orb fades |
+| 2026-12-10 | `00198F08` | `func_00198F08` - -> `BoltStormSpell_Update` 2 | update of spell kind 0x53 (update table D_0034BD68): charges until timer 0x40, then spawns 32 spells 0x54 (the bolt, BoltSpell_Init) with SPELL_DEF(0x2D) and plays 0x1FB three times |
 
 ## Functions
 
@@ -2056,6 +2057,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00198BB0` | ring_spell_beam_sustain | 0 | inherited from the handover, not reviewed |
 | `00198C98` | BeamSpell_Fade | 1 | State 2 of the kind whose states are player_w48_h_beam_charge_update and ring_spell_beam_sustain (state table D_0034C2B0): the beam glow fades with the timer over 60 frames, with a screen flash, and at timer 60 the spell releases its marks. |
 | `00198EA8` | player_w35_h_spell_init | 0 | inherited from the handover, not reviewed |
+| `00198F08` | BoltStormSpell_Update | 2 | update of spell kind 0x53 (update table D_0034BD68): charges until timer 0x40, then spawns 32 spells 0x54 (the bolt, BoltSpell_Init) with SPELL_DEF(0x2D) and plays 0x1FB three times |
 | `00199660` | BoltSpell_Init | 1 | Init of the kind whose update is ring_cast_k_update_bolt (init table D_0034BB30): binds the target and starts the spell 32 units back along its direction. |
 | `00199718` | ring_cast_k_update_bolt | 0 | inherited from the handover, not reviewed |
 | `00199D48` | player_w39_c_spell_init | 0 | inherited from the handover, not reviewed |

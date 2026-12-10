@@ -829,6 +829,8 @@ typedef struct Spell {
 
 /* A spell's per-kind init, update or state function. */
 typedef void (*SpellStateFunc)(Spell *spell);
+/* A spell's move step (menu_spell_move_3d, _ground, _gravity, ...): how the move ended. */
+typedef s32 (*SpellMoveFn)(Spell *spell);
 
 /* The hit report a spell's hit callbacks get with the spell (a scratchpad record built by
    func_0017C738): where the spell hit. */

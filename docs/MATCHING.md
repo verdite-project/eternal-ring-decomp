@@ -437,6 +437,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   4th argument, read from `Spell` +0x70 while `effect_particle_params.life` is stored, loads
   before the store only when read as the `SpellElemPower` pointer (as in
   `MissileSpell_Launch`); as `spell->kind` (s32) it stays after.
+- **The spell step table returns a value.** Called through `void (*)(Spell *)`,
+  `effect_spell_state_funcs[0](spell)` in `BoltStormSpell_Update` (`bolt_storm_spell.c`) loads
+  the pointer into `$3` and jumps through it; retail uses `$2` (3 differ). Declared as
+  `SpellMoveFn` (`s32 (*)(Spell *)`, the move steps' result) it matches, and no other unit
+  moved (gate).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
