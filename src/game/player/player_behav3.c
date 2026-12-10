@@ -4,7 +4,7 @@
 #include "actor.h"
 
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void collision_w46_c_flyer_chase(PlayerBehavCtrl *ctrl, ModelInstance *target);
 

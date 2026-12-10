@@ -6,7 +6,6 @@
 #include "game/math.h"
 #include "sdk/math.h"
 
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
 
 void collision_act_a_sync_spawn_pos(CollisionActACtrl *ctrl) {

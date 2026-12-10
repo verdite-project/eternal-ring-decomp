@@ -8,7 +8,7 @@
 extern s32 entity_motion_op_b890(
         ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern void func_0012F9C0(ScriptBehavCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(ScriptBehavCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ScriptBehavCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_ctrl_get_target_band(ScriptBehavCtrl *ctrl);
 extern void entity_w44_e_set_forward_velocity(ScriptBehavCtrl *ctrl, f32 speed);
@@ -17,7 +17,7 @@ extern f32 entity_w31_d_turn_toward_target(ScriptBehavCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ScriptBehavCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ScriptBehavCtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         ScriptBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
 void script_behav_guard_alert(ScriptBehavCtrl *ctrl, ModelInstance *actor) {

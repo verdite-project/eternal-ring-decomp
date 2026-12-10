@@ -39,7 +39,7 @@ extern u32 memory_main_pool_addr;
 extern u8 *D_0035B8CC;
 extern ItemW29CBgmDriverState *bgm_driver_state;
 
-extern void func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
+extern s32 func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 extern u8 *func_001038F8(u8 *data, void *model, s32 skip_alloc);
 extern u8 *core_w28_a_bind_anim_pack_static(u8 *data, void *model);
 extern u8 *Texture_UploadTable(u8 *base, s32 upload);

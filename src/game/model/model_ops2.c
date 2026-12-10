@@ -10,17 +10,17 @@ extern s32 entity_act_c_blend_or_play(
 // match: retail caller passes speed before flags and trailing f32 in $f12
 extern s32 entity_act_c_step_blend_and_play(
         ModelCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 flags);
-extern void func_0012F9C0(ModelCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(ModelCtrl *ctrl, s32 channel);
 extern s32 entity_ctrl_get_target_band(ModelCtrl *ctrl);
 extern void entity_w44_e_set_forward_velocity(ModelCtrl *ctrl, f32 param);
 extern f32 entity_w31_d_turn_toward_target(ModelCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ModelCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: entity_w31_d_pick_step_handler returns s32 in retail
-extern s32 entity_w31_d_pick_step_handler(
+extern void *entity_w31_d_pick_step_handler(
         ModelCtrl *ctrl, s32 chance, void *handler, void *alt_handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(ModelCtrl *ctrl, void *branch_a, void *branch_b,
+extern void *entity_w41_b_set_band_step_handler(ModelCtrl *ctrl, void *branch_a, void *branch_b,
         void *branch_c, void *branch_d, void *branch_e);
 extern void model_w48_d_charge_attack(ModelCtrl *ctrl, ModelInstance *target);
 extern s32 model_w48_d_can_dodge_or_turn(ModelCtrl *ctrl, ModelInstance *target, s32 flags);

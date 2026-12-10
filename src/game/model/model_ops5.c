@@ -7,7 +7,7 @@
 // match: caller declares s32 effect_id to match callsite argument promotion
 extern void entity_w31_a_spawn_bone_spell_simple(
         s32 effect_id, ModelInstance *actor, s32 bone_idx, f32 *offset);
-extern void func_0012F9C0(ModelCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(ModelCtrl *ctrl, s32 channel);
 
 void model_combat_arena_push(ModelCtrl *ctrl, s32 bone_idx, f32 *offset) {
     s32 inside = (Vec_DistanceXZ(arena_center_pos, ctrl->actor->pos) <= 1750.0f);

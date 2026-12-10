@@ -54,9 +54,8 @@ extern CoreW32DStageControl *stage_control;
 extern u32 D_01ADE260[];
 extern u32 D_01ADE2E0[];
 
-// match: s32 return preserves caller register allocation ($v1) in core_w32_d_reset_stage_and_spells
+/* retail callers here treat it as returning int (no prototype in scope); it returns nothing */
 extern s32 Memory_ZeroWords(void *dst, s32 word_count);
-extern u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);
 extern void entity_w49_c_init_controllers(
         u16 active_slots, void *actor_slots, ModelInstance *model_slots);
 extern void *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);

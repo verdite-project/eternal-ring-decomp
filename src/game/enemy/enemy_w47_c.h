@@ -22,7 +22,7 @@ struct EnemyW47CDebugMenu {
 
 extern void enemy_debug_menu_set_state(EnemyW47CDebugMenu *menu, EnemyW47CDebugMenuFn handler);
 extern void entity_free_voice(EnemyW47CCtrl *ctrl, s32 stop_flag);
-extern void func_0012F9C0(EnemyW47CCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(EnemyW47CCtrl *ctrl, s32 channel);
 extern void func_00157B60(EnemyW47CDebugMenu *menu);
 
 extern s32 pad_debug_buttons_held;

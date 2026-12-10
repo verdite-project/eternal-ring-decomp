@@ -42,7 +42,6 @@ extern void effect_w46_e_bind_spell_target(PlayerW31ESpell *spell);
 extern PlayerW31ESpell *func_00193020(PlayerW31ESpell *self, s32 team);
 extern void effect_w29_b_set_spell_faction(PlayerW31ESpell *spell, s32 faction);
 extern PlayerW31ESpell *menu_spell_find_matching_slot(PlayerW31ESpell *spell);
-extern s32 sound_ops_a_play_se_simple(s32 se_id, s32 packed_param);
 void player_w31_e_screen_flash_init(PlayerW31ESpell *spell);
 void player_w31_e_homing_spell_init(PlayerW31ESpell *spell);
 #endif

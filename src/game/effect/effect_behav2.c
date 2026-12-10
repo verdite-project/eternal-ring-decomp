@@ -14,7 +14,6 @@ extern void entity_free_voice(EffectBehavCtrl *ctrl, s32 stop_flag);
 extern void entity_act_c_step_ctrl_masked(EffectBehavCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
         EffectBehavCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 // match: non-void return avoids reusing $v0 for step_state increment
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);

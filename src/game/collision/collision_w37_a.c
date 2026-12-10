@@ -11,7 +11,6 @@ extern void collision_act_b_on_hit(void *ctrl);
 extern void collision_w47_b_serpent_fall_step(void *ctrl, void *actor);
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 channel_mask);
 extern void entity_act_e_deactivate(void *ctrl);
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 // match: entity_ops.h omits f32 *pos and trailing f32 volume passed in $f12
 extern u8 entity_alloc_voice(void *slot, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);

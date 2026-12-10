@@ -10,7 +10,7 @@ extern s32 entity_act_c_blend_or_play(MapW30BCtrl *ctrl, s32 channel, s32 anim_i
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
-extern void func_0012F9C0(MapW30BCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(MapW30BCtrl *ctrl, s32 channel);
 extern s32 mapobj_register_callbacks(MapW30BCtrl *ctrl);
 extern void mapobj_set_action(MapW30BCtrl *ctrl, MapW30BActionFn action_fn);
 extern void mapobj_step_chase_motion(MapW30BCtrl *ctrl, ModelInstance *actor);

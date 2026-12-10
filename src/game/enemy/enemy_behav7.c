@@ -9,7 +9,7 @@ extern s32 entity_motion_op_b890(
 // match: entity_ai2.c declares void return, but retail returns f32 in $f0
 extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w46_a_beholder_hover_step(EnemyBehavCtrl *ctrl, ModelInstance *target);
 extern void map_w46_a_beholder_beam_step(EnemyBehavCtrl *ctrl, ModelInstance *target);

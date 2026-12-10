@@ -13,7 +13,7 @@ extern s32 effect_push_step_primary(ModelActACtrl *ctrl, s32 anim_base);
 extern s32 effect_burst_run(ModelActACtrl *ctrl, ModelInstance *actor);
 extern void script_behav_set_handlers_b(ModelActACtrl *ctrl);
 extern void entity_act_c_step_ctrl(ModelActACtrl *ctrl, ModelInstance *actor);
-extern void func_0012F9C0(ModelActACtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(ModelActACtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ModelActACtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 entity_w31_d_turn_toward_target(ModelActACtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ModelActACtrl *ctrl, void *handler);

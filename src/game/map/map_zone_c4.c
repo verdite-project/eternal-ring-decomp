@@ -14,10 +14,9 @@ extern s32 entity_act_c_blend_or_play(
 extern void entity_act_c_step_ctrl_masked(MapZoneCCtrl *ctrl, s32 channel_mask);
 // match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
 extern void entity_set_step_state(MapZoneCCtrl *ctrl, void *handler, s32 wait_limit);
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out_euler, sceVu0FMATRIX mat);
-extern void func_0012F9C0(MapZoneCCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(MapZoneCCtrl *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
 extern s32 func_00151330(MapZoneCCtrl *ctrl, s32 flag);
 extern s32 map_w47_a_is_target_in_aim_cone(MapZoneCCtrl *ctrl);

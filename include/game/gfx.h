@@ -145,4 +145,5 @@ s32 func_00113460(s32 entity, u8 param, f32 amount);
 void LightMatrix_BuildScaled(
         ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
+u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);
 #endif

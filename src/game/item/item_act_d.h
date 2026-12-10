@@ -56,5 +56,6 @@ extern ItemActDMenuState *item_tex_state;
 extern ItemActDRingMenuWork ring_menu_work;
 extern ItemActDSlot *D_01ADE978[];
 
+/* retail calls it with three or four arguments and without a prototype */
 extern void item_act_h_draw_text_fmt_b();
 #endif

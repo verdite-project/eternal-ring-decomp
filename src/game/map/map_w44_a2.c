@@ -8,7 +8,6 @@
 
 extern s32 entity_act_c_blend_or_play(
         MapW44AWingCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern f32 entity_w31_a_calc_target_yaw_diff(MapW44AWingCtrl *ctrl, f32 *pos);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);

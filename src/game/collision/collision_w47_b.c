@@ -6,7 +6,6 @@
 
 extern void collision_act_b_sync_parent_flag(void *ctrl);
 extern void entity_act_e_deactivate(void *ctrl);
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
 extern s32 entity_play_sfx_1c6(void *slot);
 

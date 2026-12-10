@@ -3,8 +3,8 @@
 #include "map/map_w47_j.h"
 #include "actor.h"
 #include "sdk/math.h"
+#include "game/entity.h"
 
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
 
 void map_w47_j_hover_ease_pitch(MapW47JCtrl *ctrl, f32 target_y, f32 rate) {

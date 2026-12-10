@@ -97,4 +97,5 @@ void entity_act_c_set_bone_channel_mask_range(
 void entity_actor_calc_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);
 void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 void entity_w31_a_update_actor_matrices(ModelInstance *actor);
+f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 #endif

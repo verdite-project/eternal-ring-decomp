@@ -12,7 +12,7 @@ extern s32 entity_motion_op_b890(
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
 extern void func_00142A68(void *ctrl, void *target);

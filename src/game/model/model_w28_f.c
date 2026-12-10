@@ -11,7 +11,6 @@ extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 extern s32 entity_act_c_try_play_anim(
         ModelW28FCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(ModelW28FCtrl *ctrl);
 extern s32 entity_ctrl_apply_vertical_step(ModelW28FCtrl *ctrl, f32 delta_y);
 extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
@@ -23,9 +22,9 @@ extern f32 entity_set_velocity_toward(ModelW28FCtrl *ctrl, f32 *target_pos, f32 
 extern s32 effect_burst_run(ModelW28FCtrl *ctrl, void *target);
 extern s32 effect_push_step_primary(ModelW28FCtrl *ctrl, s32 anim_base);
 // match: caller passes s32 args and ignores return value to match original codegen
-extern void entity_w30_e_spawn_aimed_spell_at_offset(
+extern void *entity_w30_e_spawn_aimed_spell_at_offset(
         ModelW28FCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
-extern void func_0012F9C0(ModelW28FCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(ModelW28FCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ModelW28FCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_w44_e_set_forward_velocity(ModelW28FCtrl *ctrl, f32 param);
 // match: entity_w31_d_move_forward_xz_velocity returns f32 in retail, affecting caller register allocation
@@ -41,7 +40,7 @@ extern s32 model_w32_a_step_turn_cycle(ModelW28FCtrl *ctrl, ModelInstance *targe
 extern void model_w32_a_aim_head(ModelW28FCtrl *ctrl, ModelInstance *target);
 extern void model_w32_a_aim_jaw(ModelW28FCtrl *ctrl, ModelInstance *target);
 // match: caller uses s32 return without module-private ModelW43HStepFn typedef
-extern s32 model_w43_h_queue_band_step_handler(
+extern void *model_w43_h_queue_band_step_handler(
         ModelW28FCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void model_w32_a_play_step_sfx_on_frames(ModelW28FCtrl *ctrl, s32 frame_a, s32 frame_b);
 extern void model_w32_a_set_sub_handler(ModelW28FCtrl *ctrl, void *sub_handler);

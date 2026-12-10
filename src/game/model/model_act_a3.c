@@ -3,6 +3,7 @@
 #include "model/model_act_a.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/sound.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b6b0
 extern s32 entity_motion_op_b6b0(ModelActACtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
@@ -10,7 +11,6 @@ extern s32 entity_motion_op_b6b0(ModelActACtrl *ctrl, s32 anim_id, s32 blend, f3
 extern s32 entity_motion_op_b890(
         ModelActACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void entity_w44_e_set_forward_velocity(ModelActACtrl *ctrl, f32 param);
-extern s32 sound_ops_a_play_se_simple(s32 param0, s32 param1);
 
 void model_act_a_flyer_move(ModelActACtrl *ctrl) {
     ModelInstance *actor = ctrl->actor;

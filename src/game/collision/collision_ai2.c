@@ -10,7 +10,7 @@ extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);
 extern u8 entity_alloc_voice(void *slot, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern void entity_free_voice(void *slot, s32 stop_flag);
 extern void entity_act_c_step_ctrl(void *ctrl, void *target);
-extern void func_0012F9C0(void *ctrl, s32 channel);
+extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void func_00144520(HoverEntityCtrl *ctrl, ModelInstance *actor);

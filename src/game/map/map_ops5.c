@@ -6,7 +6,7 @@ extern void entity_act_c_step_ctrl_masked(MapEntityCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
         MapEntityCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern void func_0012F9C0(MapEntityCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(MapEntityCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(MapEntityCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 entity_w31_d_move_forward_xz_velocity(MapEntityCtrl *ctrl, f32 min_dist, f32 max_dist);
 extern f32 entity_w31_d_scale_xz_velocity_and_move(MapEntityCtrl *ctrl, f32 dist);

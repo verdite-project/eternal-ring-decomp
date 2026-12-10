@@ -10,7 +10,7 @@ extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 
 extern void entity_free_voice(MapW49DCtrl *ctrl, s32 stop_flag);
 extern f32 entity_w31_d_turn_toward_target(MapW49DCtrl *ctrl, f32 speed);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         MapW49DCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void *func_0012C360(MapW49DCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern void func_00149EE8(MapW49DCtrl *ctrl, ModelInstance *actor);

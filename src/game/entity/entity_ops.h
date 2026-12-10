@@ -36,11 +36,13 @@ s32 entity_motion_op_b540(EntitySlot *slot, s32 anim_id, s32 flags);
 s32 entity_motion_op_b5f8(EntitySlot *slot, s32 anim_id, s32 blend, s32 loop);
 s32 entity_motion_slot_b5f8(EntitySlot *slot, s32 idx, s32 blend);
 s32 entity_motion_primary_b5f8(EntitySlot *slot, s32 blend);
-s32 entity_motion_op_b6b0(EntitySlot *slot, s32 anim_id, s32 blend);
-s32 entity_motion_op_b890(EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags);
-s32 entity_motion_op_b930(EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags);
+s32 entity_motion_op_b6b0(EntitySlot *slot, s32 anim_id, s32 blend, f32 blend_speed);
+s32 entity_motion_op_b890(
+        EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 blend_speed);
+s32 entity_motion_op_b930(
+        EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 blend_speed);
 s32 entity_motion_op_ba30(EntitySlot *slot, s32 anim_id);
-s32 entity_motion_op_bae0(EntitySlot *slot, s32 anim_id);
+s32 entity_motion_op_bae0(EntitySlot *slot, s32 anim_id, f32 blend_speed);
 void entity_set_part_flag(EntitySlot *slot, s32 index, s8 flag);
 s32 entity_play_sfx(EntitySlot *slot, s32 sfx_id, s32 param_lo, s32 param_hi, f32 volume);
 s32 entity_play_sfx_1c4(EntitySlot *slot);
@@ -51,7 +53,7 @@ s32 entity_try_apply(EntitySlot *slot, s32 mode);
 void func_0012EEB0(f32 *out);
 void func_0012F418(TunerF32Field *entries, s32 count, void *unused, s32 wrap);
 s32 func_00120DA0(EntitySlot *slot, s32 mode);
-void func_0012C208(EntitySlot *slot, s32 mode);
+s32 func_0012C208(EntitySlot *slot, s32 mode);
 
 extern s32 D_0035B9A0[];
 #endif

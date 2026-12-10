@@ -2,8 +2,8 @@
 #include "common.h"
 #include "player/player_act.h"
 #include "game/player.h"
+#include "game/sound.h"
 
-extern s32 sound_ops_a_play_se_simple(s32 param0, s32 param1);
 extern void effect_w29_b_set_spell_faction(SpellProjectile *spell, s32 param);
 
 void player_spell_burst_init(SpellProjectile *spell) {

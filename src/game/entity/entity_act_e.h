@@ -66,13 +66,12 @@ extern f32 D_0035C494;
 extern f32 D_0035C498;
 
 extern void debug_tune_f32_default(EntityActETuneField *entries, s32 count);
-extern void entity_w31_d_queue_step_handler(void *ctrl, void *handler);
+extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_00131930(EntityActECtrl *ctrl, ModelInstance *actor, u16 entity_id);
 extern void func_00132278(EntityActECtrl *ctrl);
 extern void func_001325E8(EntityActECtrl *ctrl, ModelInstance *actor);
 extern s32 func_00132938(EntityActECtrl *ctrl);
 extern void func_00132A08(EntityActECtrl *ctrl, ModelInstance *actor);
-extern void sound_ops_a_play_se_simple(s32 sfx_id, s32 packed_param);
 void entity_act_e_init_targets(EntityActECtrl *ctrl);
 void entity_act_e_dispatch_actor_action(EntityActECtrl *ctrl);
 void entity_act_e_deactivate(EntityActECtrl *ctrl);

@@ -15,6 +15,5 @@ typedef struct {
 
 extern void effect_w29_b_set_spell_faction(PlayerW38BSpell *spell, s32 faction);
 extern PlayerW38BSpell *menu_spell_find_matching_slot(PlayerW38BSpell *spell);
-extern s32 sound_ops_a_play_se_simple(s32 se_id, s32 param);
 void player_w38_b_heal_init(PlayerW38BSpell *spell);
 #endif

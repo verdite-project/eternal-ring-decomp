@@ -7,7 +7,7 @@
 extern s32 entity_act_c_blend_or_play(
         MapBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern void func_0012F9C0(MapBehavCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(MapBehavCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(MapBehavCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 entity_w31_d_turn_toward_target(MapBehavCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);

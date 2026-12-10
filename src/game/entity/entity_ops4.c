@@ -3,7 +3,7 @@
 #include "game/item.h"
 #include "game/sound.h"
 
-// match: wrapper omits trailing pos/volume parameters passed implicitly by caller
+/* retail calls it without a prototype */
 extern s32 sound_ops_a_play_se_3d_loop();
 
 s32 entity_play_sfx_1c4(EntitySlot *slot) {

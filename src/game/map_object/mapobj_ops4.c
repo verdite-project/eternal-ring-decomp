@@ -1,9 +1,9 @@
 /* Winged map object retreat, finish step, and flight states (0x0014CC10 - 0x0014CCD0). */
 #include "map_object/mapobj_ops.h"
+#include "game/entity.h"
 
 extern s32 entity_act_c_blend_channels(
         MapObjCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 unused, f32 speed);
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void map_w44_a_wing_strafe_step(void *ctrl, void *actor);
 extern void map_w31_b_idle_step(void *ctrl);
 extern void map_w31_b_descend_step(void *ctrl, void *actor);

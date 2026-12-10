@@ -3,14 +3,11 @@
    (vf1-vf4 the projection matrix, vf5-vf7 the light directions, vf8-vf11 the light colors, vf12/vf13 the fog
    terms). */
 #include "math/vu0.h"
+#include "game/math.h"
 
 #ifndef __mips__
 #include "sdk/math.h"
 #include "sdk/string.h"
-#include "game/math.h"
-#include "game/math.h"
-#include "game/math.h"
-#include "game/math.h"
 
 static f32 s_vu0_vf[32][4] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },

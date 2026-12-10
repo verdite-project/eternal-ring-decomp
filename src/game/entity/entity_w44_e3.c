@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w44_e.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void entity_w44_e_death_fall(EntityW44ECtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {

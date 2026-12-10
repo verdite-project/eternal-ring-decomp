@@ -7,7 +7,7 @@ extern s32 entity_act_c_blend_or_play(
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-extern void func_0012F9C0(EnemyCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(EnemyCtrl *ctrl, s32 channel);
 // match: retail caller passes only ($a0, $f12), leaving $a1 from caller context
 extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 dist);
 extern f32 entity_w31_d_turn_toward_target(EnemyCtrl *ctrl, f32 speed);

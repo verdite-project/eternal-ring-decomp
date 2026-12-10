@@ -17,7 +17,7 @@ extern s32 entity_lerp_actor_yaw(
 extern f32 entity_w31_d_abs_turn_toward_target(ModelActACtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ModelActACtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         ModelActACtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void model_w43_e_approach_step(ModelActACtrl *ctrl, ModelInstance *target);
 

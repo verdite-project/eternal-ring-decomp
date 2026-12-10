@@ -4,7 +4,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern void *entity_w31_d_get_step_handler(CollisionW41GCtrl *ctrl);
 extern void script_behav_boss_idle(CollisionW41GCtrl *ctrl);
 

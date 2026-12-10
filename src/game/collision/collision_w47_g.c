@@ -2,9 +2,9 @@
 #include "common.h"
 #include "collision/collision_w47_g.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void entity_act_e_deactivate(CollisionW47GCtrl *ctrl);
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern s32 entity_ctrl_apply_vertical_step(CollisionW47GCtrl *ctrl, f32 delta_y);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(

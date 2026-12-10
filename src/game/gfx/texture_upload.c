@@ -9,7 +9,7 @@
 
 #define TEXFLUSH_TAG_QWC 2
 
-extern void func_001C16C0(int guard_flag, char *base, int flags, int mode);
+extern s32 func_001C16C0(int guard_flag, char *base, int flags, int mode);
 
 static u32 texflush_packet[0xC];
 

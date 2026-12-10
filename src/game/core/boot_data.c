@@ -7,11 +7,11 @@
 #include "game/enemy.h"
 #include "game/ui.h"
 
-// match: s32 return preserves caller register allocation in Boot_InitSubsystems
+/* retail calls it as returning int (no prototype in scope); it returns nothing */
 extern s32 item_w29_c_load_se_voice_bank(void);
-// match: s32 return preserves caller register allocation ($v1) in Boot_LoadCommonArchive
+/* retail calls it as returning int (no prototype in scope); it returns nothing */
 extern s32 item_act_h_init_font_data(u8 *data);
-extern void func_001C16C0(int guard_flag, char *base, int flags, int mode);
+extern s32 func_001C16C0(int guard_flag, char *base, int flags, int mode);
 
 void Boot_InitSubsystems(void) {
     Memory_InitArenas();

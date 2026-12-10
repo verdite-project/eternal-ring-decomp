@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_zone_a.h"
 #include "game/map.h"
+#include "game/sound.h"
 
 void map_zone_a_heal_init_b(MapZoneASpell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

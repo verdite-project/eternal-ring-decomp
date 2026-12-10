@@ -14,7 +14,7 @@ extern s32 entity_motion_op_b890(
 extern s32 entity_w31_d_queue_step_handler(MapW46ACtrl *ctrl, void *handler);
 extern f32 entity_w31_d_scale_velocity_and_move(MapW46ACtrl *ctrl, f32 scale);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         MapW46ACtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_beholder_set_hover_params(
         MapW46ACtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);

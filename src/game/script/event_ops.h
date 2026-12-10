@@ -47,7 +47,6 @@ extern s32 D_0035B8AC;
 extern ScriptTargetRef *D_0035C380;
 
 extern s32 tex_ops_c_is_anim_finished(s32 entity);
-extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
 extern void save_w32_j_write_target_s32(s32 *target, s32 value);
 void script_op_nop(ScriptOpContext *cmd);
 void script_op_wait(ScriptOpContext *cmd);

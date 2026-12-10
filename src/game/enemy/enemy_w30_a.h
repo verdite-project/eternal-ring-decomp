@@ -28,7 +28,7 @@ struct EnemyW30ACtrl {
     f32 *target_pos; /* 0x130 */
 };
 
-extern void entity_w31_d_call_step_handler(void *ctrl, void *handler);
+extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 // match: entity_w31_d_queue_step_handler returns s32 in retail, used as tail return in enemy_w30_a_dispatch_by_band
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_ctrl_get_target_band(EnemyW30ACtrl *ctrl);

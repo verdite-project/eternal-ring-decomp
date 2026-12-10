@@ -3,8 +3,8 @@
 #include "collision/collision_w46_c.h"
 #include "actor.h"
 #include "game/math.h"
+#include "game/entity.h"
 
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_0012EBB0(f32 *out, f32 *mat);
 extern void player_flyer_perch_wait(void *ctrl, void *target);

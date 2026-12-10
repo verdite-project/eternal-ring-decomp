@@ -17,7 +17,7 @@ extern s32 func_0012F9C0(MapBehavCtrl *ctrl, s32 channel);
 extern f32 entity_w31_d_turn_toward_target(MapBehavCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         MapBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void func_00149EE8(MapBehavCtrl *ctrl, ModelInstance *actor);
 extern void func_0014A238(MapBehavCtrl *ctrl, ModelInstance *actor);

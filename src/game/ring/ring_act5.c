@@ -5,7 +5,7 @@
 #include "game/effect.h"
 #include "game/item.h"
 
-// match: ring_act_set_xy_velocity passes RingActSpell* implicitly in $a0
+/* retail calls it without arguments and without a prototype */
 extern f32 effect_w29_b_calc_launch_pitch();
 
 void ring_act_seal_hold(RingActSpell *spell) {

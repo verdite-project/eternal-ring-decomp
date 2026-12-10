@@ -1,8 +1,8 @@
 /* Ring aura spell initialization. */
 #include "common.h"
 #include "ring/ring_act.h"
+#include "game/sound.h"
 
-extern s32 sound_ops_a_play_se_simple(s32 param0, s32 param1);
 extern void effect_w29_b_set_spell_faction(RingActSpell *spell, s32 param);
 
 void ring_act_aura_init(RingActSpell *spell) {

@@ -11,7 +11,7 @@ extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 entity_w31_d_queue_step_handler(ModelW41DCtrl *ctrl, void *handler);
 extern void func_00137CE0(ModelW41DCtrl *ctrl, ModelInstance *target);
 // match: caller uses s32 return without module-private ModelW43HStepFn typedef
-extern s32 model_w43_h_queue_band_step_handler(
+extern void *model_w43_h_queue_band_step_handler(
         ModelW41DCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void model_w28_f_walk_approach(ModelW41DCtrl *ctrl, ModelInstance *target);
 extern void model_w28_f_turn_to_target(ModelW41DCtrl *ctrl, ModelInstance *target);

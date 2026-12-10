@@ -19,7 +19,6 @@ typedef void (*MapZoneAStateFunc)(MapZoneASpell *spell);
 
 extern MapZoneAStateFunc D_0034C208[];
 
-extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
 extern void effect_w33_c_find_spell_target(void);
 extern void effect_w29_b_set_spell_faction(MapZoneASpell *spell, s32 param);
 extern MapZoneASpell *menu_spell_find_matching_slot(MapZoneASpell *spell);

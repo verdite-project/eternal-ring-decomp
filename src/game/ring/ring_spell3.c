@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_spell.h"
 #include "game/ring.h"
+#include "game/sound.h"
 
 void ring_spell_cure_init(RingSpell *spell) {
     effect_w29_b_set_spell_faction(spell, 0);

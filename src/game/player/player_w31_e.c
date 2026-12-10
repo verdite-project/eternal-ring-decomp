@@ -1,6 +1,7 @@
 /* Player screen flash spell initialization (0x001929F0 - 0x00192AAB). */
 #include "common.h"
 #include "player/player_w31_e.h"
+#include "game/sound.h"
 
 void player_w31_e_screen_flash_init(PlayerW31ESpell *spell) {
     PlayerW31ESpell *preset;

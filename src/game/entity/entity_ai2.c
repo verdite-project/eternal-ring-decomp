@@ -7,7 +7,7 @@
 #include "game/math.h"
 
 // match: caller passes s32 args and ignores return value to match original codegen
-extern void entity_w30_e_spawn_aimed_spell_at_offset(
+extern void *entity_w30_e_spawn_aimed_spell_at_offset(
         EntityAiCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 // match: caller passes target pos and volume ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(EntityAiCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);

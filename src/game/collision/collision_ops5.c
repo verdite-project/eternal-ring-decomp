@@ -12,9 +12,10 @@ extern f32 entity_ctrl_abs_target_angle(void *ctrl, f32 *pos);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 // match: caller declares s32/void* without module-private EntityW31DStepFn typedef
-extern s32 entity_w31_d_pick_step_handler(void *ctrl, s32 weight, void *handler_a, void *handler_b);
+extern void *entity_w31_d_pick_step_handler(
+        void *ctrl, s32 weight, void *handler_a, void *handler_b);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w37_d_colossus_melee_attack(ColossusCtrl *ctrl, ModelInstance *actor);
 extern void map_w37_d_colossus_beam_attack(ColossusCtrl *ctrl, ModelInstance *actor);

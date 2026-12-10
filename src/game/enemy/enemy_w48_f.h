@@ -40,7 +40,7 @@ extern f32 entity_w31_d_move_forward_xz_velocity(EnemyW48FCtrl *ctrl, f32 speed,
 extern s32 entity_w31_d_queue_step_handler(EnemyW48FCtrl *ctrl, void *handler);
 extern f32 entity_w31_d_scale_xz_velocity_and_move(EnemyW48FCtrl *ctrl, f32 scale);
 extern f32 entity_w31_d_turn_toward_target(EnemyW48FCtrl *ctrl, f32 turn_rate);
-extern EnemyW48FStepFn entity_w41_b_set_band_step_handler(EnemyW48FCtrl *ctrl, EnemyW48FStepFn fn0,
+extern void *entity_w41_b_set_band_step_handler(EnemyW48FCtrl *ctrl, EnemyW48FStepFn fn0,
         EnemyW48FStepFn fn1, EnemyW48FStepFn fn2, EnemyW48FStepFn fn3, EnemyW48FStepFn fn4);
 extern void entity_w44_e_set_forward_velocity(EnemyW48FCtrl *ctrl, f32 speed);
 extern void *entity_w44_e_spawn_aimed_bone_spell(

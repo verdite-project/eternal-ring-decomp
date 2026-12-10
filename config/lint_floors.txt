@@ -1,7 +1,7 @@
 # The most findings each tools/lint.py check may report (AGENTS.md, rules 13-28).
 # `tools/lint.py --update` lowers these to the current counts; it never raises one.
 # Raising a floor is a hand edit with a reason in the commit message.
-extern_in_c              1450   # `extern` declarations in a .c file
+extern_in_c              1421   # `extern` declarations in a .c file
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
 game_headers_in_src       287   # header files under src/game (they belong in include/game/<subsystem>.h)
@@ -21,9 +21,9 @@ preproc_if                 32   # #if/#ifdef/#ifndef/#elif in game code (include
 nonmatching                 0   # NONMATCHING anywhere
 comment_addr              524   # comments with an address (0x00XXXXXX)
 comment_m2c                 0   # comments mentioning m2c
-comment_match_word          9   # comments saying match/matches/matching/matched (other than `// match:`)
-comment_match_colon       267   # old-style `// match:` comments
-comment_regs               95   # comments naming CPU registers ($v0, a0, s1, ra ...)
+comment_match_word          5   # comments saying match/matches/matching/matched (other than `// match:`)
+comment_match_colon       259   # old-style `// match:` comments
+comment_regs               86   # comments naming CPU registers ($v0, a0, s1, ra ...)
 comment_offsets          4256   # offset comments on struct members (`s32 x; /* 0x1C */`)
 non_ascii                   0   # lines with non-ASCII bytes
 m2c_locals                  0   # m2c-style names in code (temp_, var_, phi_, spXX, argN)
@@ -31,7 +31,7 @@ hex_names                   0   # offset-style names (f1B4, s44, p0C)
 match_artifacts             0   # permuter leftovers (new_var, dummy)
 raw_types                 588   # raw C types in code (int, unsigned, short, long, float, double)
 inline_address              0   # raw addresses in code ((u32 *)0x1000B000, 0x7000xxxx) outside a #define
-proto_conflict            270   # a prototype that disagrees with the definition (or most declarations)
+proto_conflict            110   # a prototype that disagrees with the definition (or most declarations)
 data_conflict               2   # a global declared with another type/shape than its definition (or most declarations)
 symbol_table                0   # config/symbol_addrs.txt: a name twice, two names for one address, game section out of order
 stale_names                 0   # func_/D_XXXXXXXX in code where symbol_addrs.txt names the address

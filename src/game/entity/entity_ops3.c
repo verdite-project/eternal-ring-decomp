@@ -4,17 +4,14 @@
 
 extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 extern s32 entity_act_c_seek_anim(EntitySlot *slot, s32 channel, s32 anim_id, u32 blend, s32 loop);
-extern s32
-entity_act_c_try_play_anim(); /* match: wrapper omits unused $f12 speed parameter passed implicitly by caller */
-// match: wrapper omits unused $f12 speed parameter passed implicitly by caller
-extern s32 entity_act_c_blend_or_play(
-        EntitySlot *slot, s32 channel, u8 anim_id, s32 timer, s16 blend, s32 flags);
-// match: wrapper omits unused $f12 speed parameter passed implicitly by caller
-extern s32 entity_act_c_step_blend_and_play(
-        EntitySlot *slot, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags);
+extern s32 entity_act_c_try_play_anim(
+        EntitySlot *slot, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
+extern s32 entity_act_c_blend_or_play(EntitySlot *slot, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 blend_speed, s32 loop);
+extern s32 entity_act_c_step_blend_and_play(EntitySlot *slot, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, s32 loop, f32 blend_speed);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32
-entity_act_c_blend_pose(); /* match: wrapper omits unused $f12 speed parameter passed implicitly by caller */
+extern s32 entity_act_c_blend_pose(EntitySlot *slot, s32 channel, s32 anim_id, f32 blend_speed);
 
 s32 entity_motion_op_b540(EntitySlot *slot, s32 anim_id, s32 flags) {
     return func_0012B540(slot, 0, anim_id, flags);
@@ -33,24 +30,26 @@ s32 entity_motion_primary_b5f8(EntitySlot *slot, s32 blend) {
     return entity_act_c_seek_anim(slot, 0, slot->motion_ids[0], blend, slot->motion_mask & 1);
 }
 
-s32 entity_motion_op_b6b0(EntitySlot *slot, s32 anim_id, s32 blend) {
-    return entity_act_c_try_play_anim(slot, 0, anim_id, blend);
+s32 entity_motion_op_b6b0(EntitySlot *slot, s32 anim_id, s32 blend, f32 blend_speed) {
+    return entity_act_c_try_play_anim(slot, 0, anim_id, blend, blend_speed);
 }
 
-s32 entity_motion_op_b890(EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags) {
-    return entity_act_c_blend_or_play(slot, 0, anim_id, timer, blend, flags);
+s32 entity_motion_op_b890(
+        EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 blend_speed) {
+    return entity_act_c_blend_or_play(slot, 0, (u8)anim_id, timer, blend, blend_speed, flags);
 }
 
-s32 entity_motion_op_b930(EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags) {
-    return entity_act_c_step_blend_and_play(slot, 0, anim_id, timer, blend, flags);
+s32 entity_motion_op_b930(
+        EntitySlot *slot, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 blend_speed) {
+    return entity_act_c_step_blend_and_play(slot, 0, anim_id, timer, blend, flags, blend_speed);
 }
 
 s32 entity_motion_op_ba30(EntitySlot *slot, s32 anim_id) {
     return entity_act_c_is_anim_finished(slot, 0, anim_id);
 }
 
-s32 entity_motion_op_bae0(EntitySlot *slot, s32 anim_id) {
-    return entity_act_c_blend_pose(slot, 0, (u8)anim_id);
+s32 entity_motion_op_bae0(EntitySlot *slot, s32 anim_id, f32 blend_speed) {
+    return entity_act_c_blend_pose(slot, 0, (u8)anim_id, blend_speed);
 }
 
 void entity_set_part_flag(EntitySlot *slot, s32 index, s8 flag) {

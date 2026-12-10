@@ -7,7 +7,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern f32 entity_ctrl_dist_xz_to_target(MapW46ACtrl *ctrl);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(

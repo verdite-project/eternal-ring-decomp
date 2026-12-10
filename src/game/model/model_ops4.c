@@ -14,7 +14,7 @@ extern s32 entity_act_c_blend_or_play(
         ModelCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
-extern void func_0012F9C0(ModelCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(ModelCtrl *ctrl, s32 channel);
 extern s32 entity_w31_d_call_step_handler(ModelCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);

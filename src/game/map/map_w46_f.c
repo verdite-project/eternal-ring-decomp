@@ -12,7 +12,7 @@ extern void *entity_w31_d_get_step_handler(MapW46FCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(MapW46FCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(
         MapW46FCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_0012F9C0(MapW46FCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(MapW46FCtrl *ctrl, s32 channel);
 extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, MapW46FCtrl *ctrl, f32 *pos);
 extern void func_001469B8(void *ctrl, void *actor);
 extern void map_zone_b_action_attack_b(void *ctrl, void *actor);

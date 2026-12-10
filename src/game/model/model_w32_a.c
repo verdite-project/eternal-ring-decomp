@@ -5,7 +5,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ModelW32ACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);

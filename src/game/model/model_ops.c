@@ -7,7 +7,7 @@
 
 // match: caller passes 0 (NULL) as s32 for optional f32 * out-vector
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ModelCtrl *ctrl, f32 *pos);
-extern void func_0012F9C0(ModelCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(ModelCtrl *ctrl, s32 channel);
 extern f32 entity_ctrl_abs_target_angle(ModelCtrl *ctrl, f32 *pos);
 extern f32 entity_w31_d_move_forward_xz_velocity(ModelCtrl *ctrl, f32 min_dist, f32 max_dist);
 extern f32 entity_w31_d_abs_turn_toward_target(ModelCtrl *ctrl, f32 speed);

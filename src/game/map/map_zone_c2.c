@@ -13,7 +13,7 @@ extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 
 extern s32 entity_ctrl_get_target_band(MapZoneCCtrl *ctrl);
 extern void entity_free_voice(MapZoneCCtrl *ctrl, s32 stop_flag);
 // match: caller passes s32 args and ignores return value to match original codegen
-extern void entity_w30_e_spawn_aimed_spell_at_offset(
+extern void *entity_w30_e_spawn_aimed_spell_at_offset(
         MapZoneCCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk4, f32 unk5);
 extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
 

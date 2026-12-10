@@ -1,6 +1,7 @@
 /* Ring barrier spell initialization. */
 #include "common.h"
 #include "ring/ring_spell.h"
+#include "game/sound.h"
 
 void ring_spell_barrier_init(RingSpell *spell) {
     RingSpell *preset;

@@ -18,7 +18,6 @@ typedef struct {
 extern void entity_ctrl_calc_aim_angles(EntityW44ECtrl *ctrl, f32 *out_angles, f32 *from_pos);
 extern void entity_free_voice(EntityW44ECtrl *ctrl, s32 stop_flag);
 extern s32 entity_play_sfx_1c6(EntityW44ECtrl *ctrl);
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern s32 entity_ctrl_apply_vertical_step(EntityW44ECtrl *ctrl, f32 delta_y);
 extern void entity_act_e_deactivate(EntityW44ECtrl *ctrl);
 extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);

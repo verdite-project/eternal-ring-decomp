@@ -51,7 +51,6 @@ extern s32 entity_act_c_step_blend_and_play(
 extern s32 entity_act_c_try_play_anim(
         EntityW46BCtrl *ctrl, s32 channel, s32 anim_id, f32 speed, s32 loop);
 extern void entity_act_e_dispatch_actor_action(EntityW46BCtrl *ctrl);
-extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern s32 entity_ctrl_get_target_band(EntityW46BCtrl *ctrl);
 extern f32 entity_ctrl_yaw_diff_to_target(EntityW46BCtrl *ctrl);
 // match: retail caller passes f32 yaw args before s32 timer/duration

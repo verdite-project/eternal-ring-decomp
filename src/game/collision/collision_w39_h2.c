@@ -2,9 +2,9 @@
 #include "common.h"
 #include "collision/collision_w39_h.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void entity_act_c_step_ctrl(CollisionW39HCtrl *ctrl, ModelInstance *actor);
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 
 void collision_w39_h_flyer_update(CollisionW39HCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->action_timer != 0) {

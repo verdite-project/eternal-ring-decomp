@@ -71,4 +71,5 @@ void func_00164198(void);
 s32 func_00165218(
         s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
 s32 func_00164CA0(void);
+s32 sound_ops_a_play_se_simple(s32 se_id, s32 packed_param);
 #endif

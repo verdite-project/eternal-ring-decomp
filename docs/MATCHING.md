@@ -40,14 +40,40 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `func_0012F9C0` is declared to return `s32`; declared `void`, 3 of its 116 instructions
   differ (2 of 123 in `entity_caster_attack_a`, `entity_ai4.c`). `sentry_scout_idle`
   (`collision_ops.c`) calls the same function declared `void` and matches.
-- **Some retail callers pass an argument the callee does not take.** `entity_ops.h` declares
-  `entity_motion_op_b6b0` with three parameters, as it is defined, but retail
-  `sentry_scout_idle` loads a float into `$f12` before calling it. The file-local
-  declaration in `collision_ops.c` therefore takes a fourth `f32 speed`, and the call passes
-  `0.05f`; without them 38 of its 40 instructions differ. Most of the 276 `match:` comments
-  in game code record a disagreement of this kind (an extra trailing `f32`, `s32` against
-  `s16`, a return value); only this one has been rechecked. Rule 15 applies: find the real cause before keeping a file-local
-  declaration.
+  The effect is per call site, so check every caller: with `func_0012F9C0` declared `s32`
+  everywhere (it returns the value of its last call, `sound_ops_a_play_se_3d`) only
+  `map_w37_d_colossus_beam_attack` (`map_w37_d.c`) differs, while `void` everywhere changes
+  18 units. Many functions change no caller at all: `void` against `s32` for
+  `entity_w31_d_queue_step_handler` (137 declarations, no unit changes) and
+  `sceDevVu0Reset`/`sceSifInitIopHeap` (`Boot_InitHardware`, `hw_init.c`); `void` against
+  `f32` for `entity_w31_d_turn_toward_target` (63 declarations); `s32` against a pointer for
+  `entity_w41_b_set_band_step_handler` (44 callers).
+- **A caller that needs `s32` from a function that returns nothing called it without a
+  prototype** (implicit `int`). `Memory_ZeroWords` (`memory.c`) returns nothing, but
+  `core_w28_a_bind_anim_pack_static` and `core_w32_d_reset_stage_and_spells` differ when it is
+  declared `void`; `Boot_InitSubsystems` and `Boot_LoadCommonArchive` (`boot_data.c`) likewise
+  for `item_w29_c_load_se_voice_bank` and `item_act_h_init_font_data`. Those callers keep a
+  file-local `s32` declaration with that reason.
+- **Some retail callers call a function with fewer arguments than it takes,** which only works
+  without a prototype: `item_act_h_draw_text_fmt_a` takes four `s32`, `save_ops2.c` calls it
+  with three, `item_act_d.c` calls `item_act_h_draw_text_fmt_b` with three or four. An
+  unprototyped call and a prototyped one also differ in code for
+  `entity_ctrl_add_strafe_xz_vel` (float parameters; `map_w48_e_flyer_evade_check`) and
+  `entity_set_step_state` (an `s16` parameter; `enemy_act_c_init`), so retail called these
+  without a prototype too. They keep an unprototyped file-local declaration with that reason.
+- **A float parameter takes no integer argument slot.** Under this EABI floats go in `$f12`
+  upwards whatever their position among the integer parameters, so a wrapper forwards one
+  without a single instruction. `entity_motion_op_b890` (`entity_ops3.c`) takes a trailing
+  `f32 blend_speed` and passes it on to `entity_act_c_blend_or_play`, where it sits between
+  `s16 blend` and `s32 loop`; the wrapper's code is the same with and without that parameter
+  (retail never touches `$f12` in it). The same holds for `entity_motion_op_b6b0`, `_b930`
+  and `_bae0`. The callers that load a float into `$f12` before calling these wrappers (for
+  example `sentry_scout_idle`, `collision_ops.c`: without it 38 of its 40 instructions
+  differ) pass the blend speed the wrappers forward; the wrappers take it.
+- **An `andi 0xFF` before a call is a `(u8)` cast at the call, not a `u8` parameter of the
+  calling function.** `entity_motion_op_b890` zero-extends its `anim_id` before calling
+  `entity_act_c_blend_or_play` (which takes `s32`): writing `(u8)anim_id` in the call
+  reproduces it; declaring the wrapper's own `anim_id` `u8` instead changes its code.
 - **Pointer parameter types do not change the call.** Declaring
   `entity_w31_d_pick_step_handler`'s handler parameters as a function-pointer typedef instead
   of `void *` leaves `collision_ops.c` identical. The 52 `match:` comments that give a missing

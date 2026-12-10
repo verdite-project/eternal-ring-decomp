@@ -12,5 +12,5 @@ extern u32 cd_archive_state[];
 extern u8 cd_archive_entries[];
 
 extern s32 save_card_b_cd_search_file(const char *archive_path);
-extern void save_card_b_cd_read_header(u32 start_sector, void *header_buf);
+extern s32 save_card_b_cd_read_header(u32 start_sector, void *header_buf);
 #endif

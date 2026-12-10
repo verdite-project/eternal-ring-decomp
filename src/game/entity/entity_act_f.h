@@ -94,18 +94,17 @@ extern void entity_act_c_step_ctrl(EntityActFCtrl *ctrl, ModelInstance *actor);
 extern f32 entity_w36_h_clamp_y(EntityActFCtrl *ctrl, f32 target_y);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EntityActFCtrl *ctrl, f32 *pos);
 extern f32 entity_w31_a_calc_target_yaw_diff(EntityActFCtrl *ctrl, f32 *pos);
-extern void entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
-extern void func_0012F9C0(EntityActFCtrl *ctrl, s32 channel);
+extern s32 func_0012F9C0(EntityActFCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(EntityActFCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_w44_e_set_forward_velocity(EntityActFCtrl *ctrl, f32 speed);
-extern void entity_w31_d_move_forward_xz_velocity(EntityActFCtrl *ctrl, f32 min_dist, f32 max_dist);
-extern void entity_w31_d_turn_toward_target(EntityActFCtrl *ctrl, f32 speed);
+extern f32 entity_w31_d_move_forward_xz_velocity(EntityActFCtrl *ctrl, f32 min_dist, f32 max_dist);
+extern f32 entity_w31_d_turn_toward_target(EntityActFCtrl *ctrl, f32 speed);
 extern f32 entity_w31_d_abs_turn_toward_target(EntityActFCtrl *ctrl, f32 speed);
-extern void entity_w31_d_queue_step_handler(EntityActFCtrl *ctrl, void *handler);
-extern s32 entity_w31_d_pick_step_handler(
+extern s32 entity_w31_d_queue_step_handler(EntityActFCtrl *ctrl, void *handler);
+extern void *entity_w31_d_pick_step_handler(
         EntityActFCtrl *ctrl, s32 weight, void *handler_a, void *handler_b);
 extern void *entity_w31_d_get_step_handler(EntityActFCtrl *ctrl);
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         EntityActFCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void entity_w42_h_select_band_action(EntityActFCtrl *ctrl, ModelInstance *actor);
 extern void func_00133458(EntityActFCtrl *ctrl, ModelInstance *actor);

@@ -11,7 +11,7 @@ extern void entity_act_c_step_ctrl_masked(MapObjCtrl *ctrl, s32 slot_mask);
 extern s32 entity_act_c_blend_or_play(
         MapObjCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 // match: caller passes s32 args and ignores return value to match original codegen
-extern void entity_w30_e_spawn_aimed_spell_at_offset(
+extern void *entity_w30_e_spawn_aimed_spell_at_offset(
         MapObjCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 extern f32 entity_w31_d_turn_toward_target(MapObjCtrl *ctrl, f32 speed);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef

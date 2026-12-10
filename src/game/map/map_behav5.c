@@ -13,7 +13,7 @@ extern f32 entity_ctrl_abs_yaw_diff_to_target(MapBehavCtrl *ctrl);
 extern s32 entity_w31_d_call_step_handler(MapBehavCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(
+extern void *entity_w41_b_set_band_step_handler(
         MapBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w47_j_sentry_action_attack(MapBehavCtrl *ctrl, ModelInstance *actor);
 
