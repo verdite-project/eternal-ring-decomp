@@ -105,10 +105,9 @@ void ui_menu_effect_calc_radial_offset(s32 slot_index, s32 step, f32 *out_vec) {
     out_vec[2] = radius * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx + 0x400];
 }
 
-s32 ui_menu_effect_probe_bounds(void *probe_pos, UiMenuProbeBounds *bounds) {
-    if (effect_w29_b_get_target_bounds(probe_pos, &bounds->min_height, &bounds->probe_y, 0.04f) ==
-            0) {
-        bounds->out_height = bounds->min_height;
+s32 ui_menu_effect_probe_bounds(Spell *spell, f32 *out_scale) {
+    if (effect_w29_b_get_target_bounds(spell, &out_scale[0], &out_scale[1], 0.04f) == 0) {
+        out_scale[2] = out_scale[0];
 
         return 0;
     }

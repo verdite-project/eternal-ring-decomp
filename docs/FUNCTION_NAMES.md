@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 277 |
-| 1 | subsystem clear, exact role guessed | 79 |
+| 1 | subsystem clear, exact role guessed | 82 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -493,6 +493,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00187640` | `func_00187640` - -> `ArcBurstSpell_Strike` 2 | kind 0x1A state 3 (D_0034C150[3]); same body as WaveSpell_Strike (target damage at timer 0x3C, flashes, spark burst at 0x2D, sparks pulled in from a sphere) with palettes 4/8 |
 | 2026-12-10 | `00188AA8` | `func_00188AA8` - -> `MarkSpell_Hold` 1 | kind 0x1C state 2 (D_0034C170[2]), entered from state 1 on a hit (timer 0x78, effect_w29_b_max_actor_mark): looping se 0x1F6 and effect_w29_b_set_spell_faction at timer 0x60, sparkle sprites, at timer 1 stops the loop and bursts six sparks |
 | 2026-12-10 | `00189A00` | `func_00189A00` - -> `HoverOrbSpell_Hover` 1 | kind 0x1E state 1 (D_0034C190[1]): bobs pos[1] on a sine of the frame counter, turns two angles (0x48/0x4C) and draws a glow (0x22) and three ring sprites (0x1F); a hit (func_0017C738) starts state 2 (HoverOrbSpell_Land) with timer 0x3D |
+| 2026-12-10 | `001ADC70` | `func_001ADC70` - -> `LastingSpell_HoldTarget` 1 | State 2 of the lasting spell (D_0034C760): rings the target with eight particles from ui_menu_effect_calc_radial_offset while the timer runs, bursts sparks round the target at 0x348 and ends when effect_w33_c_follow_target_center loses it |
+| 2026-12-10 | `001AE078` | `func_001AE078` - -> `LastingSpell_Burst` 1 | State 3 of the lasting spell (D_0034C760): spawns its eight particle kinds fanned over a 2 x 4 grid of directions, sized to the target |
+| 2026-12-10 | `001AE2B0` | `func_001AE2B0` - -> `LastingSpell_TurnBack` 1 | State 4 of the lasting spell (D_0034C760), entered when the hit finds no target: turns the spell round (yaw + PI, pitch negated) and spawns a burst, as WhirlSpell_TurnBack |
 
 ## Functions
 
@@ -2344,6 +2347,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001AD948` | ring_cast_g_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `001AD980` | LastingSpell_Launch | 1 | State 0 of the spell that ring_cast_g_spell_a_init inits (state table D_0034C760; its hit state lasts 901 frames): spawns cast effect 0xE at timer 10, then sound 0x1FB and the 181-frame flight state. |
 | `001ADA10` | LastingSpell_Fly | 2 | State 1 of the lasting spell (state table D_0034C760): runs the move step, trail particles 0x5E and every 8 frames 0x5F; on a hit unless the target data has flag 0x80 or the spell already has a sibling it plays sound 0x1F5 and starts state 2 for 901 frames, otherwise state 4. |
+| `001ADC70` | LastingSpell_HoldTarget | 1 | State 2 of the lasting spell (D_0034C760): rings the target with eight particles from ui_menu_effect_calc_radial_offset while the timer runs, bursts sparks round the target at 0x348 and ends when effect_w33_c_follow_target_center loses it |
+| `001AE078` | LastingSpell_Burst | 1 | State 3 of the lasting spell (D_0034C760): spawns its eight particle kinds fanned over a 2 x 4 grid of directions, sized to the target |
+| `001AE2B0` | LastingSpell_TurnBack | 1 | State 4 of the lasting spell (D_0034C760), entered when the hit finds no target: turns the spell round (yaw + PI, pitch negated) and spawns a burst, as WhirlSpell_TurnBack |
 | `001AE440` | ring_cast_g_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `001AE490` | ring_cast_g_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `001AEC58` | ring_cast_g_spell_c_init | 0 | inherited from the handover, not reviewed |

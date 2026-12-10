@@ -52,6 +52,7 @@ s32 ui_menu_effect_probe_max_a(void *probe_pos, f32 *out_max);
 f32 ui_menu_effect_sin_acos_b(f32 value);
 s32 ui_menu_effect_probe_max_b(void *probe_pos, f32 *out_max);
 void ui_menu_effect_calc_radial_offset(s32 slot_index, s32 step, f32 *out_vec);
+s32 ui_menu_effect_probe_bounds(Spell *spell, f32 *out_scale);
 f32 ui_menu_effect_sin_acos_c(f32 value);
 s32 ui_menu_effect_probe_max_c(void *probe_pos, f32 *out_max);
 void ui_menu_effect_step_back_by_rot(f32 *pos, f32 *rot);
