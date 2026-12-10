@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 82 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 83 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 173 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1818 |
@@ -298,6 +298,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00152B88` | `func_00152B88` - -> `Orb_FireVolley` 2 | Orb step: after a random wait spawns spell 0xAA at a random distance around the orb, turning the aim each shot, for a random number of shots, then effect_orb_choose_mode. |
 | 2026-12-10 | `00152D58` | `func_00152D58` - -> `Orb_ChargeTarget` 2 | Orb step: after a random hover sets its velocity toward the target, steers at it and applies its hit (entity_try_apply mode 2) once while fast enough; heading away ends the charge. |
 | 2026-12-10 | `00151330` | `func_00151330` - -> `Guardian_StepAndAimHead` 2 | turns to the target, side-steps and steps forward/back by target band (entity_actor_move_strafe), holds height over the anchor, eases body yaw, and when asked clamps the head pitch toward the target; called by the zone C guardian attack steps |
+| 2026-12-10 | `00169020` | `func_00169020` - -> `StatusPanel_DrawStats` 3 | Draws the player name, ~LEVEL, H P, M P, EXP and NEXT labels with the values of game_work_state (level, cur/max hp and mp, exp, next_exp) in the status panel frame |
 
 ## Functions
 
@@ -1622,6 +1623,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00168328` | item_act_a_set_cursor_target | 0 | inherited from the handover, not reviewed |
 | `00168358` | item_act_a_move_cursor_to_slot | 0 | inherited from the handover, not reviewed |
 | `00168CD8` | item_act_b_draw_element_badge | 0 | inherited from the handover, not reviewed |
+| `00169020` | StatusPanel_DrawStats | 3 | Draws the player name, ~LEVEL, H P, M P, EXP and NEXT labels with the values of game_work_state (level, cur/max hp and mp, exp, next_exp) in the status panel frame |
 | `00169480` | item_act_b_get_stat_color | 0 | inherited from the handover, not reviewed |
 | `00169D28` | sound_w49_i_draw_hline | 0 | inherited from the handover, not reviewed |
 | `00169E80` | UiBorder_DrawVLine | 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |

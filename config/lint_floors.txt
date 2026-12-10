@@ -11,7 +11,7 @@ label_funcs               969   # game function names in symbol_addrs.txt with a
 label_files               683   # game .c file names with a work-batch label, fragment letter or fragment number
 d_refs                   1339   # references to D_XXXXXXXX placeholders
 raw_offset                 67   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
-ptr_casts                 286   # pointer casts (rough)
+ptr_casts                 284   # pointer casts (rough)
 fn_casts                    9   # casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)
 volatile                   37   # `volatile` without a comment on the same or the previous line
 aligned                    18   # `__attribute__((aligned` without a comment on the same or the previous line
@@ -42,4 +42,4 @@ forbidden_files             0   # generated or disc-derived files committed
 format                      0   # files tools/format.py --check (with uncrustify) would change
 period_warnings             0   # warnings from the period compiler on game units
 clang_errors                1   # modern clang errors (-fsyntax-only, 32-bit MIPS), each distinct one once
-clang_warnings            139   # modern clang warnings (-Wall -Wextra), each distinct one once
+clang_warnings            135   # modern clang warnings (-Wall -Wextra), each distinct one once

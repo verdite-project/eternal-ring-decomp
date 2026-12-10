@@ -102,7 +102,7 @@ void func_00166CD0(void);
 void func_00169FC8(s32 x, s32 y);
 void func_0016A808(s32 x, s32 y, s32 height, s32 active);
 s32 func_0016B6F0(s32 mode, s32 param1);
-void func_00177858(s32 pos_x, s32 pos_y, s8 *text);
+void func_00177858(s32 pos_x, s32 pos_y, const char *text);
 void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 s32 func_001B86C0(void);
 void ListMenu_Open(s32 menu_id, s32 selected);

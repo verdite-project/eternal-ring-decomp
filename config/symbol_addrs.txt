@@ -1996,6 +1996,7 @@ MenuCursor_Draw = 0x001680F0; // type:func
 item_act_a_set_cursor_target = 0x00168328; // type:func
 item_act_a_move_cursor_to_slot = 0x00168358; // type:func
 item_act_b_draw_element_badge = 0x00168CD8; // type:func
+StatusPanel_DrawStats = 0x00169020; // type:func
 item_act_b_get_stat_color = 0x00169480; // type:func
 sound_w49_i_draw_hline = 0x00169D28; // type:func
 UiBorder_DrawVLine = 0x00169E80; // type:func

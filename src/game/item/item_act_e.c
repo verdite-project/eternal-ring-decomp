@@ -16,7 +16,7 @@ void item_act_e_menu_top(void) {
     step = ring_menu_work.step;
     if (ring_menu_work.equip_slots[0] == 0) {
         func_00166CD0();
-        func_00169020(0x1C, 0x10);
+        StatusPanel_DrawStats(0x1C, 0x10);
         func_00169FC8(0x190, 0x14);
         func_0016A808(0x1A0, 0x6C, 0x90, 0);
         func_0016B6F0(0, -1);
@@ -43,7 +43,7 @@ void item_act_e_menu_top(void) {
     } else {
         func_00166CD0();
         slide = 0x10 - step;
-        func_00169020(0x1C, slide * 0xC - 0xB0);
+        StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
         func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
         func_0016A808(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         ring_menu_work.step++;
@@ -78,7 +78,7 @@ void item_act_e_menu_sub(void) {
     step = ring_menu_work.step;
     if (ring_menu_work.equip_slots[0] == 0) {
         func_00166CD0();
-        func_00169020(0x1C, 0x10);
+        StatusPanel_DrawStats(0x1C, 0x10);
         func_00169FC8(0x190, 0x14);
         func_0016A808(0x1A0, 0x6C, 0x90, 0);
         func_0016B6F0(0, -1);
@@ -105,7 +105,7 @@ void item_act_e_menu_sub(void) {
     } else {
         func_00166CD0();
         slide = 0x10 - step;
-        func_00169020(0x1C, slide * 0xC - 0xB0);
+        StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
         func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
         func_0016A808(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         ring_menu_work.step++;

@@ -50,7 +50,9 @@ typedef struct {
     u8 unk_21E;
     u8 pad_21F[0x4D];
     s8 unk_26C;
-    u8 pad_26D[0x17];
+    u8 pad_26D[5];
+    s16 unk_272[4];
+    u8 pad_27A[0xA];
     s8 dialog_trigger;
     u8 pad_285[3];
     u32 mode_flags;

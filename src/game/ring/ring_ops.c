@@ -22,8 +22,8 @@ void ring_update_prompt_param(s32 slot_idx, s32 item_id, f32 scale) {
 }
 
 void ring_format_item_code(s32 param0, s32 param1, s8 *suffix, s32 code_num) {
-    s8 code_buf[0x80];
+    char code_buf[0x80];
 
-    sprintf((void *)code_buf, (const void *)D_0035C1D8, code_num, suffix);
+    sprintf(code_buf, (const void *)D_0035C1D8, code_num, suffix);
     func_00177858(param0, param1, code_buf);
 }
