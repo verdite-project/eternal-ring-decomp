@@ -180,8 +180,10 @@ typedef struct StageFog {
     u32 blue;
 } StageFog;
 
-/* The stage's control record (stage_control): how many model, prop, active actor and item
-   slots it uses, its fog and fog colour, and whether the profiler display is on. */
+/* The loaded stage file's header, the stage's control record (stage_control and
+   memory_arena->stage_header): how many model, prop, active actor and item slots it uses, its fog
+   and fog colour, whether the profiler display is on, its sound banks and the areas each area
+   sees. */
 typedef struct StageControl {
     u16 slot_count;
     u16 prop_count;
@@ -194,9 +196,16 @@ typedef struct StageControl {
     u8 pad_E3[0x3D];
     u8 time_of_day_light; /* nonzero: the sky, lights and fog follow the game clock */
     u8 unk_121;
-    u8 pad_122[4];
+    u8 pad_122[2];
+    u8 bgm_mode; /* 1: four sequences (day and night), else one */
+    u8 bgm_kind;
     s8 unk_126;
-    u8 pad_127[0x74159];
+    u8 pad_127;
+    /* the sound banks: 0, 1 sound effect voice header and samples; 2, 3 BGM voice; 4-7
+       sequences */
+    s32 sound_data[8];
+    s32 sound_sizes[8];
+    u8 pad_168[0x74118];
     u8 area_visible[256][32]; /* per area: the other areas whose models stay drawn, 0xFF ends */
 } StageControl;
 

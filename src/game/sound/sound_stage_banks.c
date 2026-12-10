@@ -7,7 +7,7 @@
 #include "game/core.h"
 
 void Sound_LoadStageSeVoice(void) {
-    StageHeader *header = memory_arena->stage_header;
+    StageControl *header = memory_arena->stage_header;
 
     bgm_driver_state->stage_se_voice = SoundDriver_LoadVoice(5, header->sound_data[0],
             header->sound_sizes[0], header->sound_data[1], header->sound_sizes[1], 0);
@@ -32,7 +32,7 @@ void Sound_LoadStageSeVoice(void) {
 
 void Sound_LoadStageBgm(void) {
     BgmTag unused_tag = D_0035C1C0[0];
-    StageHeader *header = memory_arena->stage_header;
+    StageControl *header = memory_arena->stage_header;
     u8 kind = header->bgm_kind;
     s32 i;
 

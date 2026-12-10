@@ -33,19 +33,8 @@ extern u8 *stage_asset_buf_a;
 extern u8 *stage_asset_buf_c;
 extern u32 game_frame_counter;
 
-/* The loaded stage file's header: its sound banks are found through sound_data (0, 1: sound
-   effect voice header and samples; 2, 3: BGM voice; 4-7: sequences) and sound_sizes. */
-typedef struct StageHeader {
-    u8 pad_000[0x124];
-    u8 bgm_mode; /* 1: four sequences (day and night), else one */
-    u8 bgm_kind;
-    u8 pad_126[2];
-    s32 sound_data[8];
-    s32 sound_sizes[8];
-} StageHeader;
-
 typedef struct MemoryArena {
-    StageHeader *stage_header;
+    StageControl *stage_header; /* the loaded stage file, also stage_control */
     void *primary_base;
     u8 *tail_base;
     u8 *primary_cursor;
