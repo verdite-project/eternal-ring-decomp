@@ -131,7 +131,7 @@ void collision_act_b_boss_attack(ActorCtrl *ctrl, ModelInstance *actor) {
 void collision_act_b_boss_release(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);
-    func_001407F0(ctrl, ctrl->child);
+    BossPart_SyncSpellMarks(ctrl, ctrl->child);
 }
 
 void collision_act_b_boss_sync_parts(ActorCtrl *ctrl, u16 flags) {
@@ -161,7 +161,7 @@ void collision_act_b_boss_sync_parts(ActorCtrl *ctrl, u16 flags) {
     collision_act_b_sync_part_hp(other, ctrl, 5);
     collision_act_b_sync_part_hp(other, ctrl, 6);
     collision_act_b_sync_part_hp(other, ctrl, 7);
-    func_001407F0(ctrl, other);
+    BossPart_SyncSpellMarks(ctrl, other);
 }
 
 void collision_act_b_sync_part_hp(ActorCtrl *dst, ActorCtrl *src, s32 idx) {

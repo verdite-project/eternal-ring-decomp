@@ -80,6 +80,8 @@ extern f32 home_return_watch_time;
 void enemy_act_b_noop(void);
 void HoverFlyer_Init(ActorCtrl *ctrl);
 void func_0013EBA8(ActorCtrl *ctrl, ModelInstance *actor);
+void BossPart_SyncSpellMarks(ActorCtrl *ctrl_a, ActorCtrl *ctrl_b);
+void BossPart_KillParent(ActorCtrl *ctrl);
 void enemy_debug_menu_noop(void);
 void shockwave_update_all(void);
 void shockwave_init_none(void);

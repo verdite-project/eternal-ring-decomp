@@ -3,6 +3,7 @@
 #include "collision/collision_act_c.h"
 #include "actor.h"
 #include "game/collision.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/player.h"
 
@@ -15,7 +16,7 @@ void collision_act_c_part_update(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_act_e_deactivate(ctrl);
     }
 
-    func_001407F0(ctrl, ctrl->parent);
+    BossPart_SyncSpellMarks(ctrl, ctrl->parent);
 }
 
 void collision_act_c_part_on_hit(ActorCtrl *ctrl) {

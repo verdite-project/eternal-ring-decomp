@@ -3,6 +3,7 @@
 #include "collision/collision_w46_c.h"
 #include "game/collision.h"
 #include "actor.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/player.h"
 
@@ -19,7 +20,7 @@ void collision_w46_c_init_boss_part(ActorCtrl *ctrl) {
     ctrl->on_update = collision_act_c_part_update;
     ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = collision_act_b_boss_sync_parts;
     ctrl->on_hit_b = ctrl->on_hit_a = collision_act_c_part_on_hit;
-    ctrl->on_damage = func_00140A20;
+    ctrl->on_damage = BossPart_KillParent;
     ctrl->on_check_guard = player_behav_check_owner_hit;
     ctrl->health = 0x7530;
     player_behav_copy_parent_bone(ctrl, ctrl->actor);

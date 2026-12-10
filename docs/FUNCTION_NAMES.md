@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 178 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 180 |
 | 1 | subsystem clear, exact role guessed | 6 |
 | 0 | best guess | 1815 |
 
@@ -306,6 +306,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00166260` | `func_00166260` - -> `RingMenu_FormatEquippedLabels` 3 | fills the labels of list menus 2 and 3 with the names of the ten equipped rings (game_work_state.equipped_rings, spell_entry_table names), empty when the slot is free |
 | 2026-12-10 | `0016AE58` | `func_0016AE58` - -> `UiOption_DrawChoice` 2 | draws the upper or lower half of UI image 0x34 (two stacked option words); func_00173A20 calls it in pairs at x 0x198/0x1F8 per option row, alpha 0x80 for the half matching the game_work_state option byte and 0x30 for the other |
 | 2026-12-10 | `0013EB28` | `func_0013EB28` - -> `HoverFlyer_Init` 1 | AI kind 16 init (kind init table): sets the wing-flap update, fall and push-recover callbacks and queues the hover step that holds the flyer near its target height |
+| 2026-12-10 | `00140A20` | `func_00140A20` - -> `BossPart_KillParent` 2 | on_damage callback of a boss part (collision_w46_c init): marks the parent dying, queues the parent on_damage step and deactivates the part |
+| 2026-12-10 | `001407F0` | `func_001407F0` - -> `BossPart_SyncSpellMarks` 2 | for the paired entity ids 0x13/0x20 (boss and its part, callers pass parent or child) copies the higher spell_mark and spell_rank to the other controller |
 
 ## Functions
 
@@ -918,10 +920,12 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00140098` | collision_act_c_calc_head_target | 0 | inherited from the handover, not reviewed |
 | `00140160` | collision_act_c_debug_move_head | 0 | inherited from the handover, not reviewed |
 | `00140698` | collision_act_c_clamp_bone_euler | 0 | inherited from the handover, not reviewed |
+| `001407F0` | BossPart_SyncSpellMarks | 2 | for the paired entity ids 0x13/0x20 (boss and its part, callers pass parent or child) copies the higher spell_mark and spell_rank to the other controller |
 | `00140868` | collision_w46_c_init_boss_part | 0 | inherited from the handover, not reviewed |
 | `00140918` | collision_act_c_part_idle | 0 | inherited from the handover, not reviewed |
 | `00140920` | collision_act_c_part_update | 0 | inherited from the handover, not reviewed |
 | `00140978` | collision_act_c_part_on_hit | 0 | inherited from the handover, not reviewed |
+| `00140A20` | BossPart_KillParent | 2 | on_damage callback of a boss part (collision_w46_c init): marks the parent dying, queues the parent on_damage step and deactivates the part |
 | `00140A90` | player_behav_check_owner_hit | 0 | inherited from the handover, not reviewed |
 | `00140AA8` | player_behav_copy_parent_bone | 0 | inherited from the handover, not reviewed |
 | `00140AC0` | collision_w46_c_flyer_init | 0 | inherited from the handover, not reviewed |
