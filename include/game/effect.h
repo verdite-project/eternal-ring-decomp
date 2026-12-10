@@ -5,6 +5,10 @@
 #include "actor.h"
 #include "particle.h"
 
+extern s32 D_003306F8[4][4];
+extern const Vec4 D_00354DA0;
+extern const Vec4 D_00354DB0;
+
 s32 effect_behav_rand_slot(void);
 void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible);
 void effect_behav_aim_wing_bones(ModelInstance *actor, f32 tilt);
@@ -168,6 +172,9 @@ void Particle_UpdateScalePulse(Particle *particle);
 void Particle_UpdateGlowRise(Particle *particle);
 void Particle_InitMoveInOut(Particle *particle);
 void Particle_UpdateMoveInOut(Particle *particle);
+void Particle_InitBolt(Particle *particle);
+s32 Particle_SteerBoltToTarget(Particle *particle, f32 *target_pos, f32 *rot);
+void Particle_PickBoltBranchTarget(Particle *particle, ParticleExtra *extra);
 void func_0015D388(Particle *particle);
 void Particle_InitToss(Particle *particle);
 void Particle_UpdateToss(Particle *particle);

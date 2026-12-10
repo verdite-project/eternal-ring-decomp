@@ -254,6 +254,24 @@ typedef struct {
     u8 pad_80[0x10];
 } ParticleWorkInOut;
 
+/* Kinds that grow as a chain of segments toward a target, each spawning the next: the segments
+   made so far, the row of follow-up kinds to spawn, the segment limit (0: none), the mode (low
+   nibble: spawn the next segment; high nibble: palette), the speed, the target position and the
+   pitch the segment started with. */
+typedef struct {
+    u8 pad_00[0x54];
+    s32 segments;
+    s32 row;
+    u8 pad_5C[0xC];
+    s32 max_segments;
+    u8 pad_6C[3];
+    u8 mode;
+    f32 speed;
+    f32 target[3];
+    f32 pitch;
+    u8 pad_84[0xC];
+} ParticleWorkBolt;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */

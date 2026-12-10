@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 104 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 107 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -222,6 +222,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00161680` | `func_00161680` - -> `Particle_UpdateGlowRise` 2 | Update callback of particle kind 54 (init effect_fx_glow_b_init): jitters x around center_x, grows scale[0] by scale[1], raises the glow by an accumulating rise, keeps rot[0..1] as its far corner and fades the colour in until fade_start and out after unless flags bit 0 |
 | 2026-12-10 | `00160F28` | `func_00160F28` - -> `Particle_InitMoveInOut` 2 | Init callback of particle kind 51: speed per frame over duration, velocity along rot[0], the start moved out by duration frames of it, timer = 2 * duration + hold |
 | 2026-12-10 | `00161010` | `func_00161010` - -> `Particle_UpdateMoveInOut` 2 | Update callback of particle kind 51: moves back by the velocity while more than duration + hold frames are left and out again once fewer than duration are left |
+| 2026-12-10 | `001604C8` | `func_001604C8` - -> `Particle_InitBolt` 2 | Init callback of particle kind 50: keeps the starting pitch, negates rot[0], counts the segment, wraps the follow-up kind row to 0..2 and sets the timer to duration + 30 (the update spawns the next segment at timer - 30) |
+| 2026-12-10 | `00160AE8` | `func_00160AE8` - -> `Particle_SteerBoltToTarget` 2 | Called by the kind 50 update: turns rot toward the target by up to PI (func_00162A40), adds a random jitter that grows with the distance, and returns 1 (clearing the spawn bits of mode) once the target is within 50 * scale[2] or max_segments is passed |
+| 2026-12-10 | `00160CE0` | `func_00160CE0` - -> `Particle_PickBoltBranchTarget` 2 | Called by the kind 50 update before a branch segment: puts the spawn target in effect_particle_extra at 0.75 of the distance to the target, at a random yaw and a pitch redrawn until it lies between -135 and -45 degrees |
 
 ## Functions
 
@@ -1399,6 +1402,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015F868` | item_w44_g_init_orb_slot | 0 | inherited from the handover, not reviewed |
 | `0015F880` | effect_emit_c_orb_slot_update | 0 | inherited from the handover, not reviewed |
 | `001602A0` | effect_emit_c_beam_init | 0 | inherited from the handover, not reviewed |
+| `001604C8` | Particle_InitBolt | 2 | Init callback of particle kind 50: keeps the starting pitch, negates rot[0], counts the segment, wraps the follow-up kind row to 0..2 and sets the timer to duration + 30 (the update spawns the next segment at timer - 30) |
+| `00160AE8` | Particle_SteerBoltToTarget | 2 | Called by the kind 50 update: turns rot toward the target by up to PI (func_00162A40), adds a random jitter that grows with the distance, and returns 1 (clearing the spawn bits of mode) once the target is within 50 * scale[2] or max_segments is passed |
+| `00160CE0` | Particle_PickBoltBranchTarget | 2 | Called by the kind 50 update before a branch segment: puts the spawn target in effect_particle_extra at 0.75 of the distance to the target, at a random yaw and a pitch redrawn until it lies between -135 and -45 degrees |
 | `00160F28` | Particle_InitMoveInOut | 2 | Init callback of particle kind 51: speed per frame over duration, velocity along rot[0], the start moved out by duration frames of it, timer = 2 * duration + hold |
 | `00161010` | Particle_UpdateMoveInOut | 2 | Update callback of particle kind 51: moves back by the velocity while more than duration + hold frames are left and out again once fewer than duration are left |
 | `001610B0` | effect_emit_c_glow_init | 0 | inherited from the handover, not reviewed |
