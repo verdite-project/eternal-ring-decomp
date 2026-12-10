@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 119 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 120 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -238,6 +238,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015F000` | `func_0015F000` - -> `Particle_RaiseVortex` 2 | vortex state 0 (D_00330928[0], kind 47): flies in along the spawn angles while rising, slows above -250 and aims at the centre D_00354DD0 before setting state 1 |
 | 2026-12-10 | `0015ED58` | `func_0015ED58` - -> `Particle_InitVortex` 2 | kind 47 init (D_00330738[47]); the update mapobj_act_a_update_vortex runs the vortex states D_00330928 from duration 0, which it sets |
 | 2026-12-10 | `0015E728` | `func_0015E728` - -> `Particle_UpdateSink` 2 | kinds 44/45 update (D_00330830[44], [45]); moves along yaw_idx, calls mapobj_act_a_update_height (pos[1] = base_y - sink * scale[1]), spins, grows and fades |
+| 2026-12-10 | `0015A2A8` | `func_0015A2A8` - -> `Particle_UpdateSwell` 2 | kind 15 update (D_00330830[15]); grows scale[1] below 64 by an accelerating step, rolls rot[2] with the wrap, and fades the colour |
 
 ## Functions
 
@@ -1362,6 +1363,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00159E88` | Particle_InitFlyFade | 2 | kind 13 init: sets the sin_cos_table pitch and yaw indexes, flips rot[0], sets timer and the colour step over the fade span |
 | `0015A0F8` | enemy_act_b_part_track_init | 0 | inherited from the handover, not reviewed |
 | `0015A228` | enemy_act_b_spin_init | 0 | inherited from the handover, not reviewed |
+| `0015A2A8` | Particle_UpdateSwell | 2 | kind 15 update (D_00330830[15]); grows scale[1] below 64 by an accelerating step, rolls rot[2] with the wrap, and fades the colour |
 | `0015A440` | Particle_InitSpinGrow | 2 | kind 16 init: growth per frame from scale[0] to scale[1] over the duration, timer, colour step |
 | `0015A7F8` | enemy_act_b_noop | 0 | inherited from the handover, not reviewed |
 | `0015AB28` | enemy_act_b_ember_start | 0 | inherited from the handover, not reviewed |

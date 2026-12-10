@@ -131,6 +131,17 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkGrowSpin;
 
+/* Kinds that swell on y while they roll and fade: the growth of scale[1] per frame (stops at
+   64) and its change, the roll per frame of rot[2] and the colour change per frame. */
+typedef struct {
+    u8 pad_00[0x70];
+    f32 grow;
+    f32 grow_accel;
+    u8 pad_78[8];
+    f32 roll;
+    f32 color_step[3];
+} ParticleWorkSwell;
+
 /* Kinds that fly along pitch_idx and yaw_idx at a speed that changes by accel, roll and grow
    on the axes axis_flags leaves free, and fade by colour_step. */
 typedef struct {
