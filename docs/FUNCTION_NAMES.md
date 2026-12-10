@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 290 |
-| 1 | subsystem clear, exact role guessed | 106 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 291 |
+| 1 | subsystem clear, exact role guessed | 107 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -533,6 +533,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00181EF8` | `func_00181EF8` - -> `GreenOrbSpell_Linger` 1 | State 2 of spell kind 0xA (D_0034C110, init effect_emit_f_orb_c_init; state 0 spawns a ring of green particles): stays in place with a hit test every frame, at timer 60 bursts grey dust and 24 green sparks |
 | 2026-12-10 | `00183948` | `func_00183948` - -> `ImpactBurst_Update` 2 | Update of spell kind 0x10, which Spell_FallAndSpawnImpact spawns where a falling spell lands (init effect_emit_d_burst_init, 60 frames): a looping sound, and at timer 0x3C a flash, a spark and up to eight beams cast outward along the floor |
 | 2026-12-10 | `00183EE0` | `func_00183EE0` - -> `ArcBolt_Update` 1 | Update of spell kind 0x12 (init effect_emit_d_arc_init copies the spawn params over the record; spawned by effect_emit_d_beam_update): steps sub_timer segments a frame along its angles drawing one sprite each, and at random branches into a thinner kind 0x12 turned by ring_act_steer_target |
+| 2026-12-10 | `00185DB0` | `func_00185DB0` - -> `BurstOrbSpell_Update` 2 | Update of spell kind 0x18 (D_0034BD68): moves by the state table, glows for 400 frames (fading in over the first 60 and out over the last 60), every 32 frames sets off burst_orb_spell_bursts[0] at a random point 32-96 ahead of it and, 16 frames later, at itself |
+| 2026-12-10 | `00186258` | `func_00186258` - -> `BurstOrbSpell_Burst` 1 | burst_orb_spell_bursts[0], set off by BurstOrbSpell_Update: sound 0x202 at the orb, a flash, two spinning flares, a spark and two smoke puffs at the given point |
 
 ## Functions
 
@@ -2049,6 +2051,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00184E38` | effect_w45_a_drop_spell_a | 0 | inherited from the handover, not reviewed |
 | `001856C0` | effect_w45_a_drop_spell_b | 0 | inherited from the handover, not reviewed |
 | `00185D60` | effect_w35_c_beam_init | 0 | inherited from the handover, not reviewed |
+| `00185DB0` | BurstOrbSpell_Update | 2 | Update of spell kind 0x18 (D_0034BD68): moves by the state table, glows for 400 frames (fading in over the first 60 and out over the last 60), every 32 frames sets off burst_orb_spell_bursts[0] at a random point 32-96 ahead of it and, 16 frames later, at itself |
+| `00186258` | BurstOrbSpell_Burst | 1 | burst_orb_spell_bursts[0], set off by BurstOrbSpell_Update: sound 0x202 at the orb, a flash, two spinning flares, a spark and two smoke puffs at the given point |
 | `001866B8` | effect_w35_c_beam_noop_a | 0 | inherited from the handover, not reviewed |
 | `001866C0` | effect_w35_c_beam_noop_b | 0 | inherited from the handover, not reviewed |
 | `001866C8` | effect_w45_a_drop_spell_c | 0 | inherited from the handover, not reviewed |

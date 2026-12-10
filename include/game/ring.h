@@ -90,6 +90,8 @@ extern s32 D_0035C4D0;
 extern s32 D_0035C4D4;
 /* the bursts of the cluster spell (kind 0x15), one picked at random */
 extern SpellBurstFn cluster_spell_bursts[];
+/* the burst of the burst orb spell (kind 0x18), set off around the orb and at it */
+extern SpellBurstFn burst_orb_spell_bursts[];
 
 void ring_act_aura_noop(void);
 void ring_act_bind_hold(void);
@@ -172,6 +174,8 @@ void FloatOrbSpell_Fly(Spell *spell);
 void GreenOrbSpell_Linger(Spell *spell);
 void ImpactBurst_Update(Spell *spell);
 void ArcBolt_Update(Spell *spell);
+void BurstOrbSpell_Update(Spell *spell);
+void BurstOrbSpell_Burst(Spell *spell, f32 *pos);
 void LobSpell_AimArc(Spell *spell);
 void SpinSpell_Init(Spell *spell);
 void SpinSpell_Charge(Spell *spell);
