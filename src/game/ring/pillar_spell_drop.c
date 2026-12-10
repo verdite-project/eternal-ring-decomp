@@ -10,9 +10,46 @@
 #include "game/ring.h"
 #include "game/sound.h"
 #include "game/ui.h"
-#include "include_asm.h"
 
-INCLUDE_ASM(func_001B4570);
+void func_001B4570(Spell *spell) {
+    f32 pos[4];
+    Vec4 rot;
+    Vec4 scale;
+    Vec4 color;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    rot = D_00356160;
+    scale = D_00356020;
+    color = D_00356030;
+    Vector_Copy(pos, spell->pos);
+    if (ui_menu_effect_is_above_ground(spell, pos) != 0) {
+        spell->active = 0;
+        return;
+    }
+    sound_ops_a_play_se_3d(0x1FC, 0x3C0048, spell->pos, 2560.0f);
+    effect_particle_extra.unk_00 = Vec_Distance3D(spell->pos, pos);
+    effect_particle_extra.unk_04 = spell->pos[0];
+    effect_particle_extra.unk_08 = spell->pos[1];
+    effect_particle_params.ctrl = 0;
+    PARTICLE_CTRL_BITS(&effect_particle_params)->top |= 0x81;
+    effect_particle_params.life = 1;
+    effect_particle_extra.unk_0C = spell->pos[2];
+    effect_particle_params.unk_08 = 2;
+    effect_particle_params.unk_10 = 1;
+    effect_particle_params.unk_18 = 0;
+    effect_particle_params.unk_14 = 0x4B;
+    scale.vec[1] = 3.0f;
+    scale.vec[0] = 3.0f;
+    scale.vec[2] = 2.5f;
+    effect_particle_params.fade = 0;
+    menu_spell_get_palette_color(color.vec, 8, 1.0f);
+    Particle_Spawn(0xB, 0x32, pos, rot.vec, scale.vec, color.vec);
+    spell->timer = 2;
+    spell->state = 1;
+    spell->pos[1] -= 125.0f;
+}
+
 
 void func_001B4730(Spell *spell) {
     f32 pos[4];
