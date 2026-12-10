@@ -127,6 +127,7 @@ void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_hover_cycle(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_dive_finish(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0012A1A0(s32 power, f32 *pos, f32 *target);
+void func_00127E28(EffectOrbSlot *orb, s32 index);
 void func_00128478(EffectOrbSlot *orb, s32 index);
 void effect_behav_primary_update(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_retract_step(ActorCtrl *ctrl, ModelInstance *actor);
