@@ -5,8 +5,6 @@
 #include "game/map.h"
 #include "game/player.h"
 
-extern void func_00142118(void *ctrl, void *target);
-
 void map_w48_b_stalker_leap_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s16 step_state;
 
@@ -38,7 +36,7 @@ void map_w48_b_stalker_leap_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 2:
         if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 4, 0, 0.35f) != 0) {
-            entity_w31_d_queue_step_handler(ctrl, func_00142118);
+            entity_w31_d_queue_step_handler(ctrl, Stalker_ChaseTarget);
         }
 
         break;

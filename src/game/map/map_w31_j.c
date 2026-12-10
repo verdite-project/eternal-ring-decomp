@@ -5,8 +5,6 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-extern void func_00142118(ActorCtrl *ctrl, ModelInstance *actor);
-
 void map_w31_j_stalker_update(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);
     if (entity_w31_d_get_step_handler(ctrl) != ctrl->on_damage) {
@@ -17,5 +15,5 @@ void map_w31_j_stalker_update(ActorCtrl *ctrl, ModelInstance *actor) {
 void map_w31_j_stalker_nop(void) {}
 
 void *map_w31_j_stalker_get_chase_fn(void) {
-    return func_00142118;
+    return Stalker_ChaseTarget;
 }

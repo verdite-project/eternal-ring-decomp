@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 192 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 193 |
 | 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
@@ -325,6 +325,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001411E8` | `func_001411E8` - -> `PerchFlyer_EvadeSpell` 2 | on_alert of the perch flyer (set in collision_w46_c_flyer_init): while perched or chasing, if a spell passes within 200 across, 100 up/down and 800 ahead (and the target is over 400 away), drops the flyer and banks it away from the spell |
 | 2026-12-10 | `001414A0` | `func_001414A0` - -> `PerchFlyer_Update` 2 | on_update of the perch flyer (collision_w46_c_flyer_init): advances the flap anim, on each wingbeat sets the flap rate and lifts or drops it toward its goal height, eases bank angle back to 0, and turns back when flying away from its anchor |
 | 2026-12-10 | `0013FCF8` | `func_0013FCF8` - -> `PartBoss_Die` 2 | on_damage step of the part boss (PartBoss_Init): flags the child, lifts the head bone 23 by a decaying speed while easing its rotation to zero, then eases the tail pitch to zero and deactivates itself and its child |
+| 2026-12-10 | `00142118` | `func_00142118` - -> `Stalker_ChaseTarget` 2 | the stalker chase step (map_w31_j_stalker_get_chase_fn returns it): loops anim 8, steers its yaw speed toward the target after 0x79 frames, pulses forward speed on anim frames 1 and 12, and leaps (map_w48_b_stalker_leap_attack) when within 30 deg and 300 units |
 
 ## Functions
 
@@ -976,6 +977,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00141E20` | player_stalker_hover_pause | 0 | inherited from the handover, not reviewed |
 | `00141EE8` | OrbStalker_TurnToTarget | 2 | turns the orb stalker toward its target: picks turn anim 12/13/14 from entity_ctrl_yaw_diff_to_target (beyond 100 deg), then hands back to the spit attack/idle step band |
 | `00142058` | map_w48_b_stalker_spit_attack | 0 | inherited from the handover, not reviewed |
+| `00142118` | Stalker_ChaseTarget | 2 | the stalker chase step (map_w31_j_stalker_get_chase_fn returns it): loops anim 8, steers its yaw speed toward the target after 0x79 frames, pulses forward speed on anim frames 1 and 12, and leaps (map_w48_b_stalker_leap_attack) when within 30 deg and 300 units |
 | `001423E0` | map_w48_b_stalker_leap_attack | 0 | inherited from the handover, not reviewed |
 | `00142570` | player_stalker_calc_leap_vel | 0 | inherited from the handover, not reviewed |
 | `00142600` | player_stalker_on_die_fx | 0 | inherited from the handover, not reviewed |

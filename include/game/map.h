@@ -32,6 +32,15 @@ extern f32 guardian_pitch_min;
 extern f32 guardian_yaw_near;
 extern f32 guardian_yaw_mid;
 extern f32 guardian_yaw_far;
+extern f32 D_0035BBC0;
+extern f32 D_0035BBC4;
+extern f32 D_0035BBC8;
+extern f32 D_0035BBE4;
+extern f32 D_0035BBEC;
+extern f32 D_0035BBF8;
+extern f32 D_0035BBFC;
+extern f32 D_0035BC00;
+extern f32 D_0035BC08;
 
 void map_w30_b_nop(void);
 void map_w30_c_nop_init(void);
@@ -195,6 +204,9 @@ void map_w47_j_hover_ease_pitch(ActorCtrl *ctrl, f32 target_y, f32 rate);
 void map_w47_j_sentry_action_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w48_b_stalker_spit_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w48_b_stalker_leap_attack(ActorCtrl *ctrl, ModelInstance *actor);
+void Stalker_ChaseTarget(ActorCtrl *ctrl, ModelInstance *actor);
+f32 func_00142788(f32 *speed, f32 accel_deg, f32 max_deg);
+f32 func_001427F0(f32 *speed, f32 scale, f32 min_deg);
 void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w48_b_sentry_on_hit(ActorCtrl *ctrl);
 s32 map_w48_b_sentry_fire_shot(
