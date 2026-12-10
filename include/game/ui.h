@@ -165,6 +165,7 @@ void Ui_InitImageTable(UiImageBlock *block);
 void func_00166CD0(void);
 void func_00169FC8(s32 x, s32 y);
 void func_0016A808(s32 x, s32 y, s32 height, s32 active);
+void func_0016C760(s32 pos_x, s32 pos_y, s32 lit);
 void func_0016C9A0(void);
 void func_0016C9F0(void);
 void *func_0016E638(u8 *icon_tex_buf, void *buffer);

@@ -427,7 +427,62 @@ void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_
 }
 
 INCLUDE_ASM(func_0016C2D8);
-INCLUDE_ASM(func_0016C760);
+void func_0016C760(s32 pos_x, s32 pos_y, s32 lit) {
+    ItemCursorInterp bob;
+    s32 coords[2][4];
+    s32 rgba[4];
+    f32 tex_uv[4];
+    s32 period;
+    s32 phase;
+    s32 fade;
+
+    period = 24;
+    coords[0][3] = 0;
+    coords[0][2] = 0;
+    coords[1][3] = 0;
+    bob.target_y = 12;
+    coords[1][2] = 0;
+    bob.start_y = 0;
+    bob.step = ring_menu_work.frame_count % period + 1;
+    bob.duration = period;
+    item_act_g_interp_point(&bob);
+    phase = ring_menu_work.frame_count % 24;
+    fade = (phase < 12) ? phase : period - phase;
+    func_00110748(0, 1, 0, 1, 0, 1);
+    rgba[3] = fade * 8 + 32;
+    coords[0][3] = 0;
+    coords[0][2] = 0;
+    coords[1][3] = 0;
+    coords[1][2] = 0;
+    rgba[2] = 0x80;
+    rgba[1] = 0x80;
+    rgba[0] = 0x80;
+    func_00166410(0x13, 0, 0);
+    bob.cur_y = 0;
+    if (lit == 0) {
+        tex_uv[0] = 0.5f;
+        tex_uv[1] = 0.001f;
+        tex_uv[2] = 0.875f;
+        tex_uv[3] = 0.75f;
+        coords[0][0] = (pos_x + GS_SCREEN_ORIGIN_X) * 16;
+        coords[0][1] = (pos_y + bob.cur_y + GS_SCREEN_ORIGIN_Y) * 16;
+        coords[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 24) * 16;
+        coords[1][1] = (pos_y + bob.cur_y + GS_SCREEN_ORIGIN_Y + 12) * 16;
+    } else {
+        tex_uv[0] = 0.001f;
+        tex_uv[1] = 0.001f;
+        tex_uv[2] = 0.375f;
+        tex_uv[3] = 0.75f;
+        coords[0][0] = (pos_x + GS_SCREEN_ORIGIN_X) * 16;
+        coords[0][1] = (pos_y + bob.cur_y + GS_SCREEN_ORIGIN_Y) * 16;
+        coords[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 24) * 16;
+        coords[1][1] = (pos_y + bob.cur_y + GS_SCREEN_ORIGIN_Y + 12) * 16;
+    }
+
+    func_00178700(rgba, coords, 0x4007880559306640ULL, tex_uv, 0x302B4000, 1);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+}
 
 void func_0016C9A0(void) {
     s32 i;
