@@ -48,7 +48,7 @@ void player_spell_orb_update(Spell *spell) {
         ring_cast_e_detonate_target(spell);
     }
 
-    func_0019FD10(spell);
+    OrbSpell_SpawnRing(spell);
     switch (team) {
     case 1:
         next_team = 2;

@@ -17,6 +17,14 @@ typedef struct {
 extern EffectOrbSlot D_00210BB0[];
 extern s32 D_003306F8[4][4];
 extern f32 D_0034C310[4];
+
+/* Four particle kinds or palette indices, copied whole into a local. */
+typedef struct {
+    s32 v[4];
+} EffectIntQuad;
+
+extern const EffectIntQuad D_00355D60;
+extern const EffectIntQuad D_00355D70;
 extern const Vec4 D_00354DA0;
 extern const Vec4 D_00354DB0;
 extern const Vec4 D_00354DD0;

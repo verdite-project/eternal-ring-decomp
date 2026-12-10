@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 243 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 244 |
 | 1 | subsystem clear, exact role guessed | 40 |
 | 0 | best guess | 1815 |
 
@@ -420,6 +420,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A21B8` | `func_001A21B8` - -> `Spell_EmitGroundSpray` 2 | spawns 32 particles (kind 0x57) 16 units off the given point at random headings and upward pitches; SkySpell_Fall runs it at its ground point |
 | 2026-12-10 | `001A1880` | `func_001A1880` - -> `Spell_EmitGroundDust` 2 | spawns 2 particles (kind 0x58) at random points up to 128 round and 150 below the given point, then one particle (kind 0x89) at the point itself; SkySpell_Fall runs it at the spell position |
 | 2026-12-10 | `001A0960` | `func_001A0960` - -> `Spell_EmitFloorSplash` 2 | spawns 16 particles (kind 0x57) 16 units off the given point at random headings and upward pitches, clipped at the floor below the point (the floorless Spell_EmitGroundSpray spawns 32) |
+| 2026-12-10 | `0019FD10` | `func_0019FD10` - -> `OrbSpell_SpawnRing` 2 | update step of the orb spell (player_spell_orb_update): four particles (kinds 0x80-0x83) on a turning ring of the work radius round the spell, faded in over 60 frames and out after 0x2D0, each with a glow and a trail link (func_00193300) while it has a target |
 
 ## Functions
 
@@ -2135,6 +2136,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019F898` | TrackSpell_CheckTargetHit | 2 | Called by player_spell_track_update: 1 while the spell is outside frames 0x3D-0x2CF or its target spell is gone or unreachable, 2 when the two hit radii touch, else 0 (the body of player_w40_c_check_target_hit). |
 | `0019F958` | ring_cast_e_detonate_target | 0 | inherited from the handover, not reviewed |
 | `0019FA38` | ring_cast_e_orbit_follow_b | 0 | inherited from the handover, not reviewed |
+| `0019FD10` | OrbSpell_SpawnRing | 2 | update step of the orb spell (player_spell_orb_update): four particles (kinds 0x80-0x83) on a turning ring of the work radius round the spell, faded in over 60 frames and out after 0x2D0, each with a glow and a trail link (func_00193300) while it has a target |
 | `001A0148` | player_w40_c_check_target_hit | 0 | inherited from the handover, not reviewed |
 | `001A0208` | ring_cast_e_emit_ring_wave | 0 | inherited from the handover, not reviewed |
 | `001A0330` | Spell_EmitWaveRing | 2 | spawns a ground ring particle (kind 0x7E) at spell->pos whose radius grows with elapsed/180 and spins with the frame counter |

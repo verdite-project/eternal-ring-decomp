@@ -2387,6 +2387,7 @@ ring_cast_e_orbit_follow_a = 0x0019F158; // type:func
 TrackSpell_CheckTargetHit = 0x0019F898; // type:func
 ring_cast_e_detonate_target = 0x0019F958; // type:func
 ring_cast_e_orbit_follow_b = 0x0019FA38; // type:func
+OrbSpell_SpawnRing = 0x0019FD10; // type:func
 player_w40_c_check_target_hit = 0x001A0148; // type:func
 ring_cast_e_emit_ring_wave = 0x001A0208; // type:func
 Spell_EmitWaveRing = 0x001A0330; // type:func
