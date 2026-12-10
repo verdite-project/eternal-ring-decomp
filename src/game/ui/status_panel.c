@@ -8,6 +8,7 @@
 #include "sdk/stdio.h"
 #include "game/effect.h"
 #include "game/ring.h"
+#include "game/libdev.h"
 
 void StatusPanel_DrawStatBadge(s32 stat, s32 pos_x, s32 pos_y) {
     s32 pos[2][4];
@@ -424,8 +425,24 @@ void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_
 
 INCLUDE_ASM(func_0016C2D8);
 INCLUDE_ASM(func_0016C760);
-INCLUDE_ASM(func_0016C9A0);
-INCLUDE_ASM(func_0016C9F0);
+
+void func_0016C9A0(void) {
+    s32 i;
+
+    D_0035C4D8 = 0;
+    for (i = 0; i < ring_menu_buffer->name_list.item_count; i++) {
+        D_0035C4D8 += ring_menu_buffer->item_kinds[i] * ring_menu_buffer->flags[i];
+    }
+}
+
+void func_0016C9F0(void) {
+    s32 i;
+
+    D_0035C4DC = 0;
+    for (i = 0; i < ring_menu_buffer->name_list.item_count; i++) {
+        D_0035C4DC += ring_menu_buffer->flags[i];
+    }
+}
 
 void item_act_c_reset_list_menu(RingMenuList *list) {
     s32 cursor_off;
@@ -465,8 +482,8 @@ void item_act_c_clear_ring_slots(void) {
 }
 
 void item_act_d_reset_menu_slots(void) {
-    ItemMenuSlot **slot_ptr;
-    ItemMenuSlot *slot;
+    EffectOrbSlot **slot_ptr;
+    EffectOrbSlot *slot;
     s32 i;
 
     item_tex_state->unk_04 = 0;
@@ -475,7 +492,7 @@ void item_act_d_reset_menu_slots(void) {
     for (i = 5; i >= 0; i--) {
         slot = *slot_ptr++;
         slot->unk_30 = 0;
-        slot->active = 0;
+        slot->magic_id = 0;
     }
 }
 
@@ -512,8 +529,100 @@ void item_act_d_draw_page_tabs(s32 page, s32 show_all) {
     }
 }
 
-INCLUDE_ASM(func_0016E638);
-INCLUDE_ASM(func_0016E7C8);
+void *func_0016E638(u8 *icon_tex_buf, void *buffer) {
+    EffectOrbSlot *slot;
+    u8 *bytes;
+    s32 i;
+
+    ring_menu_work.step = 0;
+    ring_menu_work.result = 0;
+    menu_cursor_drawn_x = -0x80;
+    menu_cursor_drawn_y = ring_menu_work.page_index * 16 + 0x70;
+    menu_cursor_x = -0x80;
+    item_cursor_interp.duration = 0;
+    D_0035C4E8 = 1;
+    item_tex_state = &D_002103B0;
+    menu_cursor_y = ring_menu_work.page_index * 16 + 0x70;
+    ring_menu_work.frame_count = 0;
+    for (i = 5; i >= 0; i--) {
+        D_01ADE978[i] = &D_00210BB0[i];
+    }
+
+    item_tex_state->state = 0;
+    item_tex_state->icon_tex_buf = icon_tex_buf;
+    item_tex_state->slot_state = 0;
+    item_tex_state->frame_count = 0;
+    item_tex_state->unk_04 = 0;
+    item_tex_state->upload_active = 0;
+    item_tex_state->backdrop_alpha = 0;
+    for (i = 0; i < 6; i++) {
+        slot = D_01ADE978[i];
+        slot->unk_30 = 0;
+        slot->magic_id = 0;
+    }
+
+    item_act_c_clear_ring_slots();
+    item_act_d_reset_menu_slots();
+    D_0035C4D4 = 0;
+    for (i = 0; i < 64; i++) {
+        D_0035C4D4 += magic_level_table[i];
+    }
+
+    ring_menu_buffer = buffer;
+    bytes = buffer;
+    for (i = 0; (u32)i < sizeof(RingMenuBuffer); i++) {
+        *bytes++ = 0;
+    }
+
+    ring_menu_list_entries = ring_menu_buffer->list_items;
+    item_tex_state->magic_tex_buf = stage_asset_buf_a;
+    func_001BB030();
+    item_act_g_reset_cd_req();
+
+    return buffer + 0x20000;
+}
+
+s32 func_0016E7C8(void) {
+    s8 unused[0x50]; /* never read; gives retail's frame size */
+
+    (void)unused;
+    if (item_tex_state->backdrop_alpha != 0) {
+        UiPanel_DrawBackground(0, 0, 640, 224, item_tex_state->backdrop_alpha);
+    }
+
+    switch (item_tex_state->state) {
+    case 0:
+        if (item_tex_state->slot_state == 0) {
+            ListMenu_Open(20, 0);
+        }
+
+        func_0016E910();
+        break;
+    case 1:
+        func_0016EBF8();
+        break;
+    case 2:
+        func_0016FD70();
+        break;
+    case 10:
+        func_0016FB60();
+        break;
+    case 11:
+        func_00170AC0();
+        break;
+    case 3:
+        func_00170D18();
+        break;
+    case 999:
+        return -1;
+    }
+
+    ring_menu_work.frame_count++;
+    item_tex_state->frame_count++;
+
+    return 0;
+}
+
 INCLUDE_ASM(func_0016E910);
 INCLUDE_ASM(func_0016EBF8);
 INCLUDE_ASM(func_0016FB60);

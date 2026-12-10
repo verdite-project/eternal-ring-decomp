@@ -12,7 +12,7 @@ typedef struct {
     u8 pad_03;
 } RingMenuListEntry;
 
-/* The scrolling list window of the ring/item menu (the head of ring_menu_buffer): its step and
+/* A scrolling list window of the ring/item menu (two of them in ring_menu_buffer): its step and
    state, position and size, rows per page, entry count, selection and scroll. */
 typedef struct {
     u32 flags;
@@ -36,18 +36,16 @@ typedef struct {
 typedef struct {
     RingMenuList list;
     RingMenuListEntry list_items[128];
-    u8 pad_0220[0x12];
-    s16 menu_mode;
-    u8 pad_0234[0x0C];
+    RingMenuList name_list;
     s8 names[64][20];
     u8 pad_0740[0xF00];
     u8 icon_ids[64];
     u8 pad_1680[0xC0];
     u8 magic_ids[64];
     u8 pad_1780[0xC0];
-    u8 flags[64];
+    s8 flags[64];
     u8 slot_indices[64];
-    u8 item_kinds[64];
+    s8 item_kinds[64];
     u8 entry_types[64];
     u8 categories[64];
     u8 pad_1980[0x880];
@@ -113,6 +111,8 @@ extern char D_00344A60[];
 extern s8 magic_level_table[64];
 extern s32 D_0035C4D0;
 extern s32 D_0035C4D4;
+extern s32 D_0035C4D8;
+extern s32 D_0035C4DC;
 /* the bursts of the cluster spell (kind 0x15), one picked at random */
 extern SpellBurstFn cluster_spell_bursts[];
 /* the burst of the burst orb spell (kind 0x18), set off around the orb and at it */

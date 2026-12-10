@@ -6,7 +6,7 @@
 void ring_draw_menu_prompts(void) {
     s16 menu_mode;
 
-    menu_mode = ring_menu_buffer->menu_mode;
+    menu_mode = ring_menu_buffer->name_list.item_count;
     switch (ring_menu_work.state) {
     case 1:
         item_act_a_draw_item_icon(1, 0, 0x80, 0xCA);

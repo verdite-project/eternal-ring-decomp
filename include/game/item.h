@@ -66,7 +66,7 @@ typedef struct {
     s32 state;
     s16 unk_04;
     s16 slot_state;
-    s32 unk_08;
+    s32 frame_count;
     u8 *magic_tex_buf;
     s16 slots[8];
     s32 timer;
@@ -74,21 +74,12 @@ typedef struct {
     s32 unk_28;
     s32 slot_idx;
     s32 upload_active;
-    s32 unk_34;
+    s32 backdrop_alpha;
     u8 pad_38[0x7C8];
 } ItemTexState;
 
 extern ItemTexState *item_tex_state;
-
-/* One of the six item menu slot records D_01ADE978 points at. */
-typedef struct {
-    u8 pad_00[0x30];
-    s32 unk_30;
-    u8 active;
-    u8 pad_35[0x4B];
-} ItemMenuSlot;
-
-extern ItemMenuSlot *D_01ADE978[6];
+extern ItemTexState D_002103B0;
 
 /* An item dropped by a killed enemy: its model (a copy of the stage item model with the same
    id), frames alive, slot number + 1 while in use (0: free) and kind (1: falls to the floor,

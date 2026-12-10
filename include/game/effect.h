@@ -9,12 +9,15 @@
    (index into magic_info_table; 0: no orb). Orbs 0-2 gather on the left, 3-5 on the right. */
 typedef struct {
     f32 pos[4];
-    u8 pad_10[0x24];
+    u8 pad_10[0x20];
+    s32 unk_30;
     u8 magic_id;
     u8 pad_35[0x4B];
 } EffectOrbSlot;
 
 extern EffectOrbSlot D_00210BB0[];
+/* the six orb slots in use, each pointing into D_00210BB0 */
+extern EffectOrbSlot *D_01ADE978[6];
 extern s32 D_003306F8[4][4];
 extern f32 D_0034BFD0[4];
 extern f32 D_0034C310[4];
