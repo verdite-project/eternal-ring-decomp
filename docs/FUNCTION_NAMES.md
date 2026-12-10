@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 276 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 277 |
 | 1 | subsystem clear, exact role guessed | 77 |
 | 0 | best guess | 1815 |
 
@@ -490,6 +490,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018BBA0` | `func_0018BBA0` - -> `BurstEmitter_Update` 1 | kind 0x26 update (D_0034BD68): spawns four sprites of kind 0x20 at random pitch and size from the spell, then one of kind 0x1A on the floor height its legacy init stored in state |
 | 2026-12-10 | `0018AAE0` | `func_0018AAE0` - -> `BlastSpell_Update` 2 | kind 0x22 update (D_0034BD68), the blast BlastBoltSpell_Update spawns on a hit: each frame two blast sprites (0xA) round the reversed spell yaw and two sparks (0xE) |
 | 2026-12-10 | `0018B3E8` | `func_0018B3E8` - -> `TargetOrbSpell_Burst` 1 | kind 0x24 state 1 (D_0034C1A0[1]): follows the target, ends on func_0017C738 == 0x100, otherwise plays se 0x1FD and bursts a cross of ring sprites (0x17), a flash (0x22) and 32 sparks (2) |
+| 2026-12-10 | `00187640` | `func_00187640` - -> `ArcBurstSpell_Strike` 2 | kind 0x1A state 3 (D_0034C150[3]); same body as WaveSpell_Strike (target damage at timer 0x3C, flashes, spark burst at 0x2D, sparks pulled in from a sphere) with palettes 4/8 |
 
 ## Functions
 
@@ -1998,6 +1999,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001866C8` | effect_w45_a_drop_spell_c | 0 | inherited from the handover, not reviewed |
 | `00186DD8` | effect_w33_e_update | 0 | inherited from the handover, not reviewed |
 | `00186E10` | effect_w33_e_state_0 | 0 | inherited from the handover, not reviewed |
+| `00187640` | ArcBurstSpell_Strike | 2 | kind 0x1A state 3 (D_0034C150[3]); same body as WaveSpell_Strike (target damage at timer 0x3C, flashes, spark burst at 0x2D, sparks pulled in from a sphere) with palettes 4/8 |
 | `00187F78` | SpinSpell_Init | 2 | kind 0x1B init (D_0034BB30): places the spell 96 ahead, binds its target and starts state 0 with a 10-frame timer, as the other spell inits; the kind of SpinSpell_Charge/Fly |
 | `00187FD8` | effect_w31_g_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `00188020` | SpinSpell_Charge | 2 | kind 0x1B state 0 (D_0034C168): at timer 10 spawns the cast effect, below 2 plays the launch sound and enters state 1 for 45 frames, as the other spell charges |

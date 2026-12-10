@@ -164,6 +164,7 @@ void GlowPillarSpell_FadeIn(Spell *spell);
 void RadialBurstSpell_Update(Spell *spell);
 void BlastSpell_Update(Spell *spell);
 void TargetOrbSpell_Burst(Spell *spell);
+void ArcBurstSpell_Strike(Spell *spell);
 void BlastBoltSpell_Update(Spell *spell);
 void BlastBoltSpell_PickTrailPoint(Spell *spell, f32 *pos, f32 *rot);
 void TrapSpell_Charge(Spell *spell);
