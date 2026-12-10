@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 71 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 54 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 57 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -165,6 +165,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00158480` | `shockwave_spawn` 2 -> `Shockwave_Spawn` 2 | takes the first free entry of the 32-entry shockwave pool (D_00205B70, run by shockwave_update_all), fills type, position, direction, strength, radius and duration, calls the type init from D_003306D8 and returns the entry (NULL when full) |
 | 2026-12-10 | `001570F8` | `enemy_wyvern_aim_body_chain` 1 -> `Wyvern_AimBodyChain` 1 | the wyvern update (on_update set by func_00155CA8) fills seven points from bones 13-18 at ground height and passes them here; it aims bones 12-18 one after another, each from its parent bone, at the point mirrored through the bone, with per-bone limits and rates, rebuilding each bone matrix |
 | 2026-12-10 | `001313A8` | `func_001313A8` - -> `Actor_FindRoot` 3 | Returns NULL for NULL, otherwise follows ctrl->parent until an actor without a parent and returns that actor |
+| 2026-12-10 | `0015BAA8` | `func_0015BAA8` - -> `Particle_InitChain` 2 | init callback of particle kind 28, whose update spawns kind 28 again one segment further along the stored pitch with segments_left - 1; it saves the pitch and sets the turn window |
+| 2026-12-10 | `0015BE00` | `func_0015BE00` - -> `Particle_PickChainTurn` 2 | draws the next segment pitch and yaw of a chain particle within the spread, wraps them to -PI..PI and pulls a turn inside the turn window halfway back to the previous angle; called by the chain update before it spawns the next segment |
+| 2026-12-10 | `0015C020` | `func_0015C020` - -> `Particle_InitDrop` 2 | init callback of particle kind 29: clears the frame count and sets the horizontal velocity from speed, pitch and yaw; its update falls to the floor height and spawns the burst |
 
 ## Functions
 
@@ -1266,6 +1269,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015B8C8` | enemy_w39_a_noop_c | 0 | inherited from the handover, not reviewed |
 | `0015B8D0` | enemy_w39_a_noop_d | 0 | inherited from the handover, not reviewed |
 | `0015BA28` | enemy_w39_a_step_scatter | 0 | inherited from the handover, not reviewed |
+| `0015BAA8` | Particle_InitChain | 2 | init callback of particle kind 28, whose update spawns kind 28 again one segment further along the stored pitch with segments_left - 1; it saves the pitch and sets the turn window |
+| `0015BE00` | Particle_PickChainTurn | 2 | draws the next segment pitch and yaw of a chain particle within the spread, wraps them to -PI..PI and pulls a turn inside the turn window halfway back to the previous angle; called by the chain update before it spawns the next segment |
+| `0015C020` | Particle_InitDrop | 2 | init callback of particle kind 29: clears the frame count and sets the horizontal velocity from speed, pitch and yaw; its update falls to the floor height and spawns the burst |
 | `0015C510` | enemy_act_a_init_fall_fade | 0 | inherited from the handover, not reviewed |
 | `0015C5E0` | enemy_act_a_update_fall_fade | 0 | inherited from the handover, not reviewed |
 | `0015C6C0` | enemy_act_a_init_scale_pulse | 0 | inherited from the handover, not reviewed |

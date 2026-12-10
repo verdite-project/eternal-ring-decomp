@@ -46,6 +46,7 @@ double acos(double x); /* definition in sce/ */
 double atan(double x); /* definition in sce/ */
 double atan2(double y, double x); /* definition in sce/ */
 double cos(double x); /* definition in sce/ */
+double fabs(double x); /* gcc builtin: no definition in sce/ */
 double sin(double x); /* definition in sce/ */
 double sqrt(double x); /* definition in sce/ */
 

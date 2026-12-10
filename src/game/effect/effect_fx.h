@@ -41,7 +41,6 @@ extern s32 D_003306F8[4][4];
 extern const Vec4 D_00354DA0;
 
 extern s32 func_001624A0(EffectFx *effect, f32 *pos, f32 *rot);
-extern void item_w44_c_copy_block64(s32 *params, ParticleParams *dst);
 void effect_fx_sprite_expand_update(EffectFx *effect);
 void effect_fx_glow_b_init(EffectFx *effect);
 void effect_fx_orient_from_vel(EffectFx *effect);

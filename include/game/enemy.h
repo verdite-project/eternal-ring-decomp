@@ -5,6 +5,8 @@
 #include "actor.h"
 
 extern const Vec4 D_00354D70;
+extern const Vec4 D_00354D80;
+extern const Vec4 D_00354D90;
 extern f32 D_0035BF88;
 extern f32 D_0035BF8C;
 extern f32 D_0035BF90;

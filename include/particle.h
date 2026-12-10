@@ -44,7 +44,10 @@ typedef struct Particle {
     f32 color[4];
     s32 duration;
     s32 fade_start;
-    u8 pad_58[0x18];
+    u8 pad_58[0xC];
+    s32 pitch_idx;
+    s32 yaw_idx;
+    u8 pad_6C[4];
     u8 work[0x20];
 } Particle;
 
@@ -75,6 +78,36 @@ typedef struct {
     f32 goal[3];
     u8 pad_7C[0x14];
 } ParticleWorkGoal;
+
+/* Kinds that fall from a height to a floor and burst there: the frames since launch, the
+   floor height, the launch speed and the velocity it gives along pitch_idx and yaw_idx. */
+typedef struct {
+    u8 pad_00[0x5C];
+    s32 floor_y;
+    s32 frames;
+    u8 pad_64[0xC];
+    f32 speed;
+    f32 vel[3];
+    u8 pad_80[0x10];
+} ParticleWorkDrop;
+
+/* Kinds that grow as a chain of segments, each spawning the next one at a random turn from
+   pitch and rot[1]: the segments still to come, the angles of the previous segment, the segment
+   length per unit of scale[2], the random spread and the turn window [turn_min, turn_max]
+   (beyond it the new angle is pulled halfway back to the previous one). */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 segments_left;
+    u8 pad_5C[0x14];
+    f32 prev_pitch;
+    f32 prev_yaw;
+    f32 length;
+    u8 pad_7C[4];
+    f32 pitch;
+    f32 spread;
+    f32 turn_min;
+    f32 turn_max;
+} ParticleWorkChain;
 
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 

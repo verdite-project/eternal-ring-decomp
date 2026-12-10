@@ -57,6 +57,7 @@ s32 Sound_ScaleSeVolume(s32 volume);
 void Sound_StopOrFadeSeSlot(s32 slot_index, s32 fade);
 void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y);
 void item_w29_c_load_stage_data(void *dst_buf, s32 stage_id);
+void item_w44_c_copy_block64(void *src, void *dst);
 s32 item_w44_h_poll_menu_choice(s32 mode);
 void item_w44_h_set_label_text(s32 slot_idx, const s8 *text);
 void item_w44_h_format_label_text(s32 slot_idx, const s8 *text);
