@@ -27,7 +27,7 @@ void func_00191640(void);
 void func_001925D8(void);
 void func_00150350(ActorCtrl *ctrl);
 void map_beholder_update_eye(ActorCtrl *ctrl, ModelInstance *actor);
-void func_0014A500(ActorCtrl *ctrl, ModelInstance *actor);
+void Lurker_AimSpit(ActorCtrl *ctrl, ModelInstance *actor);
 void map_beholder_on_hit(ActorCtrl *ctrl);
 void map_beholder_on_extra(ActorCtrl *ctrl);
 void map_beholder_set_hover_params(
@@ -36,7 +36,7 @@ void map_beholder_spawn_beam(ActorCtrl *ctrl, ModelInstance *actor, s32 play_sfx
 void map_beholder_set_voice(ActorCtrl *ctrl, s32 slot, f32 volume);
 void map_sentry_action_idle(ActorCtrl *ctrl);
 void map_sentry_action_turn(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00149EE8(ActorCtrl *ctrl, ModelInstance *actor);
+void Lurker_TurnToTarget(ActorCtrl *ctrl, ModelInstance *actor);
 void Lurker_Strafe(ActorCtrl *ctrl, ModelInstance *actor);
 void map_sentry_cleanup(ActorCtrl *ctrl, ModelInstance *actor);
 void map_sentry_on_hit(ActorCtrl *ctrl);

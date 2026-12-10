@@ -33,6 +33,6 @@ void Lurker_Strafe(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_actor_move_strafe(actor, side * D_0035BDD0, -D_0035BDD4);
     if (entity_act_c_is_anim_finished(actor, 0, 0xB) != 0) {
         entity_w41_b_set_band_step_handler(ctrl, map_lurker_action_attack, map_w49_d_lurker_spit,
-                map_w49_d_lurker_spit, map_w49_d_lurker_spit, func_00149EE8);
+                map_w49_d_lurker_spit, map_w49_d_lurker_spit, Lurker_TurnToTarget);
     }
 }

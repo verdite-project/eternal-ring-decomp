@@ -35,7 +35,7 @@ void map_w49_d_lurker_spit(ActorCtrl *ctrl, ModelInstance *actor) {
     case 2:
         if (entity_act_c_is_anim_finished(actor, 1, 9) != 0) {
             entity_w41_b_set_band_step_handler(ctrl, map_lurker_action_attack, Lurker_Strafe,
-                    func_00149EE8, func_00149EE8, map_lurker_action_step);
+                    Lurker_TurnToTarget, Lurker_TurnToTarget, map_lurker_action_step);
         }
 
         break;

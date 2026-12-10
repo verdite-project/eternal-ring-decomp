@@ -68,7 +68,7 @@ void map_lurker_action_alert(ActorCtrl *ctrl, ModelInstance *actor) {
     if (entity_act_c_blend_or_play(ctrl, 0, 0xC, ctrl->step_timer, 0xA, speed, 0) != 0) {
         if (entity_act_c_is_anim_finished(actor, 0, 0xC) != 0) {
             entity_w41_b_set_band_step_handler(ctrl, map_lurker_action_attack, Lurker_Strafe,
-                    func_00149EE8, func_00149EE8, map_lurker_action_step);
+                    Lurker_TurnToTarget, Lurker_TurnToTarget, map_lurker_action_step);
         }
 
         if (actor->bones[0].frame_timer >= 0xA) {

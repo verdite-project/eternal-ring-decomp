@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 79 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 81 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -195,6 +195,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0014E258` | `func_0014E258` - -> `WingedFlyer_UpdateFx` 2 | map_w31_i_update_flyer (the on_update WingedFlyer_Init installs) calls it every frame; spawns effect 0x6C at the actor once, keeps the handle that map_w30_c_clear_effect releases, and moves the effect's particle to the actor |
 | 2026-12-10 | `0014A238` | `func_0014A238` - -> `Lurker_Strafe` 2 | second band handler of map_lurker_action_step; turns toward the target and moves the lurker sideways (side from entity_w36_h_anchor_side_sign inside its area, else func_0012CE88) while anim 0xB plays, then re-picks the band handler |
 | 2026-12-10 | `00145D08` | `func_00145D08` - -> `GuardianLeaper_Update` 2 | on_update installed by map_w46_g_guardian_init; aims the head bones while active, steps anim channels 2 and 1, wraps bone 2 pitch to -PI..PI while map_w30_f_attack_step runs and clears track_target each frame |
+| 2026-12-10 | `00149EE8` | `func_00149EE8` - -> `Lurker_TurnToTarget` 2 | fourth band handler of map_lurker_action_step; keeps turning toward the target at 10 degrees a frame while it is within 10 degrees, else plays turn anim 0xE and lerps the yaw toward the target over 20 frames; leaves for map_lurker_action_attack / func_0014A500 when the band changes |
+| 2026-12-10 | `0014A500` | `func_0014A500` - -> `Lurker_AimSpit` 2 | third band handler of map_lurker_action_step (also the strafe band of Lurker_TurnToTarget); faces the target (50 degrees a frame within 5 degrees, else turn anim 0xE and a 20-frame yaw lerp) and queues map_w49_d_lurker_spit after 120 frames |
 
 ## Functions
 
@@ -964,9 +966,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00149C80` | map_lurker_init | 0 | inherited from the handover, not reviewed |
 | `00149D50` | map_lurker_action_idle | 0 | inherited from the handover, not reviewed |
 | `00149DD8` | map_lurker_action_alert | 0 | inherited from the handover, not reviewed |
+| `00149EE8` | Lurker_TurnToTarget | 2 | fourth band handler of map_lurker_action_step; keeps turning toward the target at 10 degrees a frame while it is within 10 degrees, else plays turn anim 0xE and lerps the yaw toward the target over 20 frames; leaves for map_lurker_action_attack / func_0014A500 when the band changes |
 | `0014A0B8` | map_lurker_action_step | 0 | inherited from the handover, not reviewed |
 | `0014A238` | Lurker_Strafe | 2 | second band handler of map_lurker_action_step; turns toward the target and moves the lurker sideways (side from entity_w36_h_anchor_side_sign inside its area, else func_0012CE88) while anim 0xB plays, then re-picks the band handler |
 | `0014A3B0` | map_lurker_action_attack | 0 | inherited from the handover, not reviewed |
+| `0014A500` | Lurker_AimSpit | 2 | third band handler of map_lurker_action_step (also the strafe band of Lurker_TurnToTarget); faces the target (50 degrees a frame within 5 degrees, else turn anim 0xE and a 20-frame yaw lerp) and queues map_w49_d_lurker_spit after 120 frames |
 | `0014A708` | map_w49_d_lurker_spit | 0 | inherited from the handover, not reviewed |
 | `0014A880` | map_lurker_cleanup | 0 | inherited from the handover, not reviewed |
 | `0014A8B0` | map_lurker_on_hit | 0 | inherited from the handover, not reviewed |
