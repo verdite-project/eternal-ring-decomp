@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 121 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 331 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 332 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -611,6 +611,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BF290` | `func_001BF290` - -> `Script_SetFogColor` 2 | writes args[0..2] as the RGB of the four GS clear RGBAQ registers and StageFog red/green/blue |
 | 2026-12-10 | `001BEB18` | `func_001BEB18` - -> `Script_MoveCameraTo` 2 | sets PlayerRenderWork.cam_path (active, target args0-2, speeds), ramps the speed and turn speed by the distance and angle to the target, stops when the camera is within 1 of it (and facing the look-at point) or stuck for 600 frames |
 | 2026-12-10 | `001BF038` | `func_001BF038` - -> `Script_SwingBone` 2 | holds bone args[2] of the target entity from animation (skip_anim), moves its rot[0] by 2*args[3]/args[4] down for half of args[4] frames and up for the rest, then restores the angle |
+| 2026-12-10 | `001BBD78` | `func_001BBD78` - -> `Stage_PushOverlayQueue` 2 | inserts kind + 1 at the front of GameWork.overlay_queue, moving it up if present, else shifting the others down; stage_shift_overlay_queue removes from the same queue |
 
 ## Functions
 
@@ -2645,6 +2646,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BB1D8` | Ring_GetElemBonus | 3 | Fills seven s16 with half of the ring definition elem_power values of ring_id |
 | `001BB250` | Accessory_GetElemBonus | 3 | Fills seven s16 with half of ring_info_table[accessory_id].elem_power |
 | `001BBD40` | craft_clear_preview | 0 | inherited from the handover, not reviewed |
+| `001BBD78` | Stage_PushOverlayQueue | 2 | inserts kind + 1 at the front of GameWork.overlay_queue, moving it up if present, else shifting the others down; stage_shift_overlay_queue removes from the same queue |
 | `001BBEB8` | player_award_enemy_exp | 0 | inherited from the handover, not reviewed |
 | `001BCBF0` | craft_roll_variant | 0 | inherited from the handover, not reviewed |
 | `001BCCF8` | player_add_hp | 0 | inherited from the handover, not reviewed |

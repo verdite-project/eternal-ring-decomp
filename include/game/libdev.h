@@ -38,7 +38,7 @@ void Player_InitStats(void);
 void func_001BB030(void);
 void Ring_GetElemBonus(s32 ring_id, s16 *bonus);
 void Accessory_GetElemBonus(s32 accessory_id, s16 *bonus);
-void func_001BBD78(s32 sound_id);
+void Stage_PushOverlayQueue(s32 kind);
 void func_001BB2C8(void);
 void func_001BB750(void);
 void func_001BBF40(s32 exp_gain, s32 play_se);

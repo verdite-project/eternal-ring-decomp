@@ -17,7 +17,7 @@ void gfx_update_ambient_lightning(void) {
     if (D_001FF52C[0] == 0) {
         roll = rand();
         if (roll == (roll / 0x800) * 0x800) {
-            func_001BBD78(0);
+            Stage_PushOverlayQueue(0);
             D_001FFB02[0] = 0xE10;
         }
     }

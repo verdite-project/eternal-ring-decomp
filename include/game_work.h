@@ -71,7 +71,7 @@ typedef struct {
     u8 pad_28C[2];
     u16 dialog_id;
     u8 pad_290[4];
-    u8 overlay_queue[4];
+    s8 overlay_queue[4];
     u8 pad_298[0x268];
 } GameWork;
 

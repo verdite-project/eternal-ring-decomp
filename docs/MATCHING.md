@@ -485,6 +485,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   compound literal (17) or a plain `f32[4]` (60). When retail builds the vector after a
   `memset` of an earlier local, the declaration sits in an inner block after the `memset`
   (`func_001A3DD8`, `drop_spell_emerge_fx.c`; as a top-level declaration 52 of 56 differ).
+- **A `memset` of 8 bytes through the prototype is expanded inline** (one `sd $0`, no call).
+  Retail calls it in `Stage_PushOverlayQueue` (`overlay_queue.c`, `s8 old[8]`), so that call is
+  written `CALL_UNPROTOTYPED`; a larger array or a short count still expands inline.
 - **A chained float zero stays in an FPU register.** `rot[0] = rot[1] = 0.0f;` stores
   `swc1 $fN` of an `mtc1 $0` register; separate statements store `sw $0`.
 - **A value read back from a member just stored gives retail's store-then-reload.** In the trap

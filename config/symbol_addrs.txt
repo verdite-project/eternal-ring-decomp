@@ -2706,6 +2706,7 @@ Player_InitStats = 0x001BAF58; // type:func
 Ring_GetElemBonus = 0x001BB1D8; // type:func
 Accessory_GetElemBonus = 0x001BB250; // type:func
 craft_clear_preview = 0x001BBD40; // type:func
+Stage_PushOverlayQueue = 0x001BBD78; // type:func
 player_award_enemy_exp = 0x001BBEB8; // type:func
 craft_roll_variant = 0x001BCBF0; // type:func
 player_add_hp = 0x001BCCF8; // type:func
