@@ -536,6 +536,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   effect_particle_params.fade = 0;` gives retail's `sw` ctrl early, `sb` top, `sw` fade last
   (func_0018B010 in `beam_spell.c`, 2 -> 0); the same three stores as separate statements, as
   any other chain order or with `PARTICLE_CTRL_BYTE` stay 2-3 off under every statement order.
+  func_0012A1A0 (`power_beam.c`, 2 -> 0) needed the chain on the neighbouring zero stores
+  instead: `unk_18 = fade = 0; ctrl = 0; PARTICLE_CTRL_BITS(...)->top = 0;` puts the `sb` right
+  after `unk_10` and `fade`, `unk_18` last, as retail; through `PARTICLE_CTRL_BYTE` the same
+  source is 25 off. Generate every chain of the zero-stored members (both forms) and diff each.
 - **Search the tree for the same body before writing a large function.** func_00187640
   (`ArcBurstSpell_Strike`, 1,428 bytes) is `WaveSpell_Strike` with other palettes and sound
   parameters and matched at once from a copy; similar.json did not list it.

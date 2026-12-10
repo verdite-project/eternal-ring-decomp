@@ -23,8 +23,6 @@ extern s8 D_001FFAA9[];
 extern s16 D_001FFB02[];
 extern u32 stage_world_flags[];
 extern s32 D_0024889C[];
-extern const Vec4 D_00354390;
-extern const Vec4 D_003543A0;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
