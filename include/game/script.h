@@ -63,6 +63,14 @@ typedef struct ScriptWorkTurn {
     f32 target_yaw;
 } ScriptWorkTurn;
 
+/* The state of the colour fade-back command (SCRIPT_CMD_WORK): the colour it started from. */
+typedef struct ScriptWorkFadeColor {
+    u8 pad_00[0x84];
+    s32 step;
+    s32 from_a;
+    s32 from_b;
+} ScriptWorkFadeColor;
+
 /* A script code word, read whole or as its two 16-bit halves. */
 typedef union ScriptCodeWord {
     u32 word;

@@ -2760,6 +2760,7 @@ save_w32_i_eval_atan2 = 0x001BEF18; // type:func
 save_w32_i_project_screen = 0x001BEF68; // type:func
 save_w32_i_set_camera_anchor = 0x001BEFD8; // type:func
 save_w32_i_eval_rand_mod = 0x001BF150; // type:func
+Script_ClearFadeColor = 0x001BF198; // type:func
 save_w32_i_set_clock_pause = 0x001BF238; // type:func
 save_w45_f_set_fov_scale = 0x001BF260; // type:func
 ScriptOp_RestoreStageColors = 0x001BF418; // type:func
