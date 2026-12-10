@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 94 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 95 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -211,6 +211,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00169E80` | `func_00169E80` - -> `UiBorder_DrawVLine` 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
 | 2026-12-10 | `001378D8` | `func_001378D8` - -> `Stalker_KeepDistance` 2 | turns toward the target, damps the move speed when it points the wrong way, accelerates away (to -3) inside target_dist and toward (to 4) outside it, and moves forward; the stalker steps call it with their range thresholds and 210 |
 | 2026-12-10 | `001318D8` | `func_001318D8` - -> `Actor_AttachChild` 2 | appends child to the end of the parent child/sibling chain unless it is already there (as a node or a node child); entity_w49_c_init_controllers links each controller to its parent with it |
+| 2026-12-10 | `00136D88` | `func_00136D88` - -> `ModelCombat_TriggerArenaEffects` 2 | while channel 0 plays animation 1 it calls model_combat_arena_push for bone 21 at its frame 10 and for bone 18 at its frame 40 (bone effect inside the arena, sound either way); model_combat_pause calls it each frame |
 
 ## Functions
 
@@ -646,6 +647,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00136968` | model_combat_on_hit | 0 | inherited from the handover, not reviewed |
 | `00136B18` | model_combat_evade_check | 0 | inherited from the handover, not reviewed |
 | `00136D10` | model_combat_play_idle | 0 | inherited from the handover, not reviewed |
+| `00136D88` | ModelCombat_TriggerArenaEffects | 2 | while channel 0 plays animation 1 it calls model_combat_arena_push for bone 21 at its frame 10 and for bone 18 at its frame 40 (bone effect inside the arena, sound either way); model_combat_pause calls it each frame |
 | `00136E18` | model_combat_arena_push | 0 | inherited from the handover, not reviewed |
 | `00136EC0` | model_behav_arena_effect | 0 | inherited from the handover, not reviewed |
 | `00136F50` | model_w48_d_can_dodge_or_turn | 0 | inherited from the handover, not reviewed |

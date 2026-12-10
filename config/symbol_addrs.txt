@@ -1107,6 +1107,7 @@ model_combat_update_b = 0x00136920; // type:func
 model_combat_on_hit = 0x00136968; // type:func
 model_combat_evade_check = 0x00136B18; // type:func
 model_combat_play_idle = 0x00136D10; // type:func
+ModelCombat_TriggerArenaEffects = 0x00136D88; // type:func
 model_combat_arena_push = 0x00136E18; // type:func
 model_behav_arena_effect = 0x00136EC0; // type:func
 model_w48_d_can_dodge_or_turn = 0x00136F50; // type:func

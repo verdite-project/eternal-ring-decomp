@@ -15,7 +15,7 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 void model_combat_pause(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 2);
     entity_act_c_step_ctrl_masked(ctrl, 1);
-    func_00136D88(ctrl);
+    ModelCombat_TriggerArenaEffects(ctrl);
 }
 
 void model_combat_update_a(ActorCtrl *ctrl) {

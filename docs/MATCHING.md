@@ -123,6 +123,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `DebugMode_Update` (`debug_mode.c`) is the same case and matches as `ActorStepFn` returning
   `entity_w31_d_get_step_handler(ctrl)` (it is only stored in the `void *` field `on_update`);
   as `void` the frame disappears and the call becomes a jump (5 instructions shorter).
+  An early `return` at the top does the same for a call inside the last `if`:
+  `ModelCombat_TriggerArenaEffects` (`combat_push.c`) matches as `if (anim != 1) { return; }`
+  followed by two `if (...) push(...);`; with the body nested in `if (anim == 1) { ... }`, or
+  with the last test turned into `if (... != 40) { return; }`, the last call becomes `j` and the
+  epilogue is duplicated (12 of 37 differ).
 - **Retail inlines some calls into a later function of the same unit,** which places the two
   functions in one unit. `func_0012FC38` (`entity_ops5.c`) carries the body of
   `entity_try_apply`, the function before it, with its two separate `return 0` paths: a call to

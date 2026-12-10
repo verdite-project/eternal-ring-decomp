@@ -4,6 +4,8 @@
 #include "common.h"
 #include "actor.h"
 
+extern f32 D_0032FE00[4];
+extern f32 D_0032FE10[4];
 /* The factor a stalker keeps of its speed when it moves the wrong way for its distance. */
 extern f32 stalker_speed_damping;
 
@@ -48,7 +50,7 @@ s32 model_combat_can_attack(ActorCtrl *ctrl, ModelInstance *target);
 f32 model_combat_apply_push(ActorCtrl *ctrl, ModelInstance *target, f32 scale);
 f32 model_combat_step_push(ActorCtrl *ctrl, f32 scale);
 s32 func_00137028(ActorCtrl *ctrl, ModelInstance *target, f32 *params);
-void func_00136D88(ActorCtrl *ctrl);
+void ModelCombat_TriggerArenaEffects(ActorCtrl *ctrl);
 void ModelCombat_Init(ActorCtrl *ctrl);
 void model_combat_idle(ActorCtrl *ctrl);
 void model_combat_turn_to_attack(ActorCtrl *ctrl);
