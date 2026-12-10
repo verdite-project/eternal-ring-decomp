@@ -180,6 +180,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `entity_w30_e_spawn_aimed_spell_at_offset` with `u16`). Where an argument is a computed
   value it does change: `effect_w29_b_spawn_spell` with an `s16` id moves code in
   `script_op_spawn_effect` (`save_menu7.c`). Build each caller before choosing.
+- **A second counter in a loop is its own variable when retail keeps it in its own register.**
+  `enemy_wyvern_aim_body_chain` (`wyvern_chain_aim.c`) walks seven points with `i` and bones
+  12-18; retail holds the bone index in a register of its own (`addiu $21,$0,0xC`, `+1` per
+  pass). Writing `12 + i` folds it away (22 of 88 differ); `for (i = 0, bone = 12; ...;
+  i++, bone++)` matches, while `bone++` at the end of the body instead of in the `for` moves
+  the register allocation (20 differ).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
