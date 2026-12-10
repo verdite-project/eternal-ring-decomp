@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 121 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 330 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 331 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -610,6 +610,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BF198` | `func_001BF198` - -> `Script_ClearFadeColor` 2 | takes GameWork unk_21D/unk_21E from their values at the start down to zero over args[0] frames, then clears unk_21C: the reverse of script_op_fade_color_lerp |
 | 2026-12-10 | `001BF290` | `func_001BF290` - -> `Script_SetFogColor` 2 | writes args[0..2] as the RGB of the four GS clear RGBAQ registers and StageFog red/green/blue |
 | 2026-12-10 | `001BEB18` | `func_001BEB18` - -> `Script_MoveCameraTo` 2 | sets PlayerRenderWork.cam_path (active, target args0-2, speeds), ramps the speed and turn speed by the distance and angle to the target, stops when the camera is within 1 of it (and facing the look-at point) or stuck for 600 frames |
+| 2026-12-10 | `001BF038` | `func_001BF038` - -> `Script_SwingBone` 2 | holds bone args[2] of the target entity from animation (skip_anim), moves its rot[0] by 2*args[3]/args[4] down for half of args[4] frames and up for the rest, then restores the angle |
 
 ## Functions
 
@@ -2698,6 +2699,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BEF18` | save_w32_i_eval_atan2 | 0 | inherited from the handover, not reviewed |
 | `001BEF68` | save_w32_i_project_screen | 0 | inherited from the handover, not reviewed |
 | `001BEFD8` | save_w32_i_set_camera_anchor | 0 | inherited from the handover, not reviewed |
+| `001BF038` | Script_SwingBone | 2 | holds bone args[2] of the target entity from animation (skip_anim), moves its rot[0] by 2*args[3]/args[4] down for half of args[4] frames and up for the rest, then restores the angle |
 | `001BF150` | save_w32_i_eval_rand_mod | 0 | inherited from the handover, not reviewed |
 | `001BF198` | Script_ClearFadeColor | 2 | takes GameWork unk_21D/unk_21E from their values at the start down to zero over args[0] frames, then clears unk_21C: the reverse of script_op_fade_color_lerp |
 | `001BF238` | save_w32_i_set_clock_pause | 0 | inherited from the handover, not reviewed |

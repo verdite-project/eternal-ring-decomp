@@ -2760,6 +2760,7 @@ save_w32_i_clear_active = 0x001BEF10; // type:func
 save_w32_i_eval_atan2 = 0x001BEF18; // type:func
 save_w32_i_project_screen = 0x001BEF68; // type:func
 save_w32_i_set_camera_anchor = 0x001BEFD8; // type:func
+Script_SwingBone = 0x001BF038; // type:func
 save_w32_i_eval_rand_mod = 0x001BF150; // type:func
 Script_ClearFadeColor = 0x001BF198; // type:func
 save_w32_i_set_clock_pause = 0x001BF238; // type:func

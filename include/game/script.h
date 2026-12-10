@@ -81,6 +81,14 @@ typedef struct ScriptWorkCameraPath {
     f32 prev_pos[3];
 } ScriptWorkCameraPath;
 
+/* The state of the bone swing command (SCRIPT_CMD_WORK): the bone angle it restores. */
+typedef struct ScriptWorkBoneSwing {
+    u8 pad_00[0x84];
+    s32 step;
+    u8 pad_88[0xC];
+    f32 saved_rot;
+} ScriptWorkBoneSwing;
+
 /* A script code word, read whole or as its two 16-bit halves. */
 typedef union ScriptCodeWord {
     u32 word;
@@ -141,7 +149,7 @@ typedef struct ScriptVm {
     u16 script_id;
     u8 pad_02[2];
     u32 *code;
-    s32 target;
+    ModelInstance *target;
     ScriptCmd cmds[16];
     u8 local_vars[0x200];
 } ScriptVm;

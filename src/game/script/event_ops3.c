@@ -18,6 +18,6 @@ ModelInstance *script_get_target_entity(s32 kind, s32 index) {
     case 3:
         return &stage_item_model_slots[index];
     case -1:
-        return (ModelInstance *)script_vm_current->target;
+        return script_vm_current->target;
     }
 }
