@@ -60,10 +60,11 @@ author and the reviewer.
 15. If callers seem to need different prototypes, find the real cause first (argument/return
     width, signedness, float/int order, a missing prototype in retail) and record the finding in
     [`docs/MATCHING.md`](docs/MATCHING.md). A file-local declaration is the last resort and
-    carries a one-line reason. Where retail called a function with no prototype in scope (the
-    caller needs a return value the body does not have), keep the one true prototype and write
-    the call as `CALL_UNPROTOTYPED(s32, Fn, (params))(args)` (`include/common.h`); no other
-    function-pointer cast (lint `fn_casts`).
+    carries a one-line reason. Where retail called a function with no prototype in scope, the
+    caller keeps such a declaration (`extern s32 Fn(...);`, reason on the line above) if the true
+    prototype's header is not otherwise needed there; if it is, the call is written
+    `CALL_UNPROTOTYPED(s32, Fn, (params))(args)` (`include/common.h`) instead, since a second
+    declaration would conflict. No other function-pointer cast (lint `fn_casts`).
 16. SDK functions are declared once, with the SDK's real prototypes and records, in
     `include/sdk/*.h`. Never re-declare them in game code. Hardware registers go through register
     macros (`include/sdk/eeregs.h`; the `volatile` lives in the macro).

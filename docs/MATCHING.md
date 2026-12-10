@@ -74,8 +74,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `core_w28_a_bind_anim_pack_static` and `core_w32_d_reset_stage_and_spells` differ when it is
   declared `void`; `Boot_InitSubsystems` and `Boot_LoadCommonArchive` (`boot_data.c`) likewise
   for `item_w29_c_load_se_voice_bank` and `item_act_h_init_font_data`. Those callers keep a
-  file-local `s32` declaration with that reason; new code writes such a call with
-  `CALL_UNPROTOTYPED` instead (below).
+  file-local `s32` declaration with that reason (AGENTS.md rule 15); where the callee's header
+  must be in scope too, the call goes through `CALL_UNPROTOTYPED` (below).
 - **Some retail callers call a function with fewer arguments than it takes,** which only works
   without a prototype: `item_act_h_draw_text_fmt_a` takes four `s32`, `save_ops2.c` calls it
   with three, `item_act_d.c` calls `item_act_h_draw_text_fmt_b` with three or four. An
@@ -350,11 +350,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   and the callee's own body decides; the call goes through `CALL_UNPROTOTYPED`.**
   `Ui_InitImageTable` (`ring_menu.c`) matches only as a `void` function with no `return` (any
   `return` statement moves its registers, 10 of 17 differ), while `Boot_LoadCommonArchive`
-  (`boot_data.c`) differs in 4 of 57 when it calls the `void` prototype. Called as
-  `CALL_UNPROTOTYPED(s32, Ui_InitImageTable, (u8 *))(...)` it matches (a pointer return type
-  does too). Likewise `Sound_ClearSeVoiceSlots` returns nothing, but `Sound_InitAudioNoReverb`
-  (`sound_reinit.c`) and `Sound_FreeStageBanks` (`sound_stage_banks.c`) match only calling it
-  as `CALL_UNPROTOTYPED(s32, Sound_ClearSeVoiceSlots, (void))()`. The macro casts the function
+  (`boot_data.c`) differs in 4 of 57 when it calls the `void` prototype; it keeps a file-local
+  `s32` declaration (it needs nothing else from `ui.h`), and `CALL_UNPROTOTYPED(s32,
+  Ui_InitImageTable, (u8 *))(...)` gives the same code. `Sound_ClearSeVoiceSlots` returns
+  nothing, but `Sound_InitAudioNoReverb` (`sound_reinit.c`) and `Sound_FreeStageBanks`
+  (`sound_stage_banks.c`) match only calling it as `s32`; both need `game/item.h`, which holds
+  its `void` prototype, so they write `CALL_UNPROTOTYPED(s32, Sound_ClearSeVoiceSlots,
+  (void))()`. The macro casts the function
   to `ret (*)params` through `void (*)(void)`: ee-gcc still emits a direct `jal` and the same
   code as the implicit-`int` call, and clang `-Wall -Wextra` (`-Wcast-function-type-mismatch`)
   accepts it, which a direct cast from `void (*)(void *)` to `u8 *(*)(void *)` is not.

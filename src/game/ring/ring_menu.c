@@ -5,7 +5,7 @@
 #include "game/ui.h"
 #include "game/input.h"
 #include "game/sound.h"
-#include "core/game.h"
+#include "game/core.h"
 
 void Ui_InitImageTable(UiImageBlock *block) {
     s32 i;

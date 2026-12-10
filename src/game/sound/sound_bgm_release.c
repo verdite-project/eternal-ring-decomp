@@ -1,5 +1,5 @@
 #include "common.h"
-#include "core/game.h"
+#include "game/core.h"
 #include "game/sound.h"
 #include "sdk/eekernel.h"
 #include "sdk/libgraph.h"

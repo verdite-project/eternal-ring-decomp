@@ -482,8 +482,10 @@ def inline_address(s):
     return out
 
 
-# A call that retail made without a prototype goes through CALL_UNPROTOTYPED (include/common.h,
-# rule 15); any other cast to a function-pointer type is a finding.
+# The two function-pointer casts allowed (rule 15), each in the one macro that spells it:
+# CALL_UNPROTOTYPED (a call retail made without a prototype, where the true one is in scope) and
+# ACTOR_VALUE_STEP (a step handler that returns a value). Any other such cast is a finding.
+FN_CAST_MACROS = {("include/common.h", "#define CALL_UNPROTOTYPED"), ("include/actor.h", "#define ACTOR_VALUE_STEP")}
 FN_CAST = re.compile(r"\(\s*[A-Za-z_][\w\s*]*\(\s*\*\s*\)\s*\([^()]*\)\s*\)\s*[\w(&*]")
 
 
@@ -491,7 +493,7 @@ def fn_casts(s):
     out = []
     for m in FN_CAST.finditer(s.code):
         line = s.line_of(m.start())
-        if s.rel == "include/common.h" and "define CALL_UNPROTOTYPED(" in s.code_lines[line - 1]:
+        if (s.rel, s.code_lines[line - 1].split("(")[0].strip()) in FN_CAST_MACROS:
             continue
         out.append((line, m.group().strip()))
     return out
@@ -870,7 +872,7 @@ DESCRIPTIONS = {
     "d_refs": "references to D_XXXXXXXX placeholders",
     "raw_offset": "lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)",
     "ptr_casts": "pointer casts (rough)",
-    "fn_casts": "casts to a function-pointer type other than CALL_UNPROTOTYPED (rule 15)",
+    "fn_casts": "casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)",
     "volatile": "`volatile` without a comment on the same or the previous line",
     "aligned": "`__attribute__((aligned` without a comment on the same or the previous line",
     "section": "`__attribute__((section` without a comment on the same or the previous line",
