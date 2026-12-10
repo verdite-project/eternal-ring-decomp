@@ -177,6 +177,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   BoneFxHandle *linked; } sub` the store moves ahead of the handler stores (18 of 35 differ),
   through a plain `BoneFxHandle *linked` member of its own record (`ActorWorkLinkedFx`) it
   matches. Give each kind its own record instead of a union member.
+  Script operands too: `Script_SetFogColor` (`script_fog_color.c`) reads its three float
+  operands through `ScriptValue.as_f32` with 37 of 97 differing (each reload waits for the u64
+  clear-colour store before it); read as plain `f32` through `ScriptCmdFloats` it matches.
 - **An int member and a float member are not interchangeable, even for `= 0`.**
   `map_w49_e_winged_init` (`map_w49_e.c`) stores 0 to the word at 0x84 of its controller; with
   that member typed `f32` the store moves. In `map_w31_j_sentry_init` the same change (`vel_x`,

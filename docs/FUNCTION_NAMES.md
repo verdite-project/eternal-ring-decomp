@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 121 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 328 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 329 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -608,6 +608,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BE678` | `func_001BE678` - -> `Script_PlayStream` 2 | starts stream slot args[0]/args[1] once, then waits for the stream command and resumes the stream |
 | 2026-12-10 | `001BE770` | `func_001BE770` - -> `Script_BindModelTables` 2 | points script variable tables 1-4 at the stage, prop, actor and item model arrays; Script_InitVms calls it |
 | 2026-12-10 | `001BF198` | `func_001BF198` - -> `Script_ClearFadeColor` 2 | takes GameWork unk_21D/unk_21E from their values at the start down to zero over args[0] frames, then clears unk_21C: the reverse of script_op_fade_color_lerp |
+| 2026-12-10 | `001BF290` | `func_001BF290` - -> `Script_SetFogColor` 2 | writes args[0..2] as the RGB of the four GS clear RGBAQ registers and StageFog red/green/blue |
 
 ## Functions
 
@@ -2700,6 +2701,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BF238` | save_w32_i_set_clock_pause | 0 | inherited from the handover, not reviewed |
 | `001BF260` | save_w45_f_set_fov_scale | 0 | inherited from the handover, not reviewed |
 | `001BF418` | ScriptOp_RestoreStageColors | 2 | Copies stage_fog_color back into stage_control and rebuilds the four GS clear RGBAQ words from stage_clear_color, both filled at stage load by func_00118FF8. |
+| `001BF290` | Script_SetFogColor | 2 | writes args[0..2] as the RGB of the four GS clear RGBAQ registers and StageFog red/green/blue |
 | `001BF590` | script_op_set_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF5B0` | script_op_reset_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF688` | ScriptOp_GetCameraDistanceSq | 3 | Writes the squared XZ distance from game_camera to the point in its first and third arguments to its output argument. |

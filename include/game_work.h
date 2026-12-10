@@ -160,12 +160,15 @@ typedef struct PlayerRenderWork {
 extern PlayerRenderWork player_render_work;
 
 /* The fog block of StageControl (script_op_set_fog_range keeps a pointer to it): the vector
-   the VU code reads, with the near and far distances in its last two words. */
+   the VU code reads, with the near and far distances in its last two words, and the fog colour. */
 typedef struct StageFog {
     u8 pad_00[0x40];
     f32 fog_vec[2];
     f32 fog_near;
     f32 fog_far;
+    u32 red;
+    u32 green;
+    u32 blue;
 } StageFog;
 
 /* The stage's control record (stage_control): how many model, prop, active actor and item
@@ -177,9 +180,6 @@ typedef struct StageControl {
     u16 item_count;
     u8 pad_08[0x78];
     StageFog fog;
-    s32 fog_red;
-    s32 fog_green;
-    s32 fog_blue;
     u8 pad_DC[6];
     u8 profile_display;
     u8 pad_E3;

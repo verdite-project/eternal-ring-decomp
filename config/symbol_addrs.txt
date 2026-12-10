@@ -2763,6 +2763,7 @@ save_w32_i_eval_rand_mod = 0x001BF150; // type:func
 Script_ClearFadeColor = 0x001BF198; // type:func
 save_w32_i_set_clock_pause = 0x001BF238; // type:func
 save_w45_f_set_fov_scale = 0x001BF260; // type:func
+Script_SetFogColor = 0x001BF290; // type:func
 ScriptOp_RestoreStageColors = 0x001BF418; // type:func
 script_op_set_fog_range = 0x001BF590; // type:func
 script_op_reset_fog_range = 0x001BF5B0; // type:func

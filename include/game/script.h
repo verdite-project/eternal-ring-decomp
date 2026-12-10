@@ -113,6 +113,7 @@ typedef struct ScriptWorkSpinEntity {
     u8 pad_1C[4];
     s32 frames_left;
 } ScriptWorkSpinEntity;
+
 typedef struct ScriptExternalState {
     s32 state;
     s32 busy;

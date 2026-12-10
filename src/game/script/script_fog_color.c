@@ -1,0 +1,28 @@
+#include "common.h"
+#include "game_work.h"
+#include "game/gfx.h"
+#include "game/script.h"
+
+/* The script command that sets the fog colour: the GS clear colour of both frame buffers in both
+ * contexts and the stage fog colour. */
+
+void Script_SetFogColor(ScriptCmd *cmd) {
+    ScriptCmdFloats *op = SCRIPT_CMD_WORK(cmd, ScriptCmdFloats);
+    StageFog *fog = &stage_control->fog;
+
+    game_dbuff_clear_rgbaq[0] = (u64)op->args[0].value | ((u64)op->args[1].value << 8) |
+                                ((u64)op->args[2].value << 16) | ((u64)0x80 << 24) | ((u64)1 << 32);
+    game_dbuff_clear_rgbaq[DBUFF_CLEAR1_RGBAQ] =
+            (u64)op->args[0].value | ((u64)op->args[1].value << 8) |
+            ((u64)op->args[2].value << 16) | ((u64)0x80 << 24) | ((u64)1 << 32);
+    game_dbuff_context2_clear_rgbaq[0] = (u64)op->args[0].value | ((u64)op->args[1].value << 8) |
+                                         ((u64)op->args[2].value << 16) | ((u64)0x80 << 24) |
+                                         ((u64)1 << 32);
+    game_dbuff_context2_clear_rgbaq[DBUFF_CLEAR1_RGBAQ] =
+            (u64)op->args[0].value | ((u64)op->args[1].value << 8) |
+            ((u64)op->args[2].value << 16) | ((u64)0x80 << 24) | ((u64)1 << 32);
+    fog->red = op->args[0].value;
+    fog->green = op->args[1].value;
+    fog->blue = op->args[2].value;
+    cmd->opcode = 0;
+}
