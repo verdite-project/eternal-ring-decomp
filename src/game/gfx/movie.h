@@ -257,6 +257,6 @@ int Movie_OnMpegTimeStamp(sceMpeg *mpeg, MovieStampCallbackData *callback_data, 
 
 extern char movie_empty_arg[];
 
-s32 func_001C5188(MovieVideoDecoder *decoder, MovieReadBuffer *read_buf, s32 file_fd, s32 file_size,
+s32 Movie_PlayStream(MovieVideoDecoder *decoder, MovieReadBuffer *read_buf, s32 file_fd, s32 file_size,
         s32 allow_skip);
 #endif

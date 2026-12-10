@@ -2865,6 +2865,7 @@ MovieAlloc_Init = 0x001C4F68; // type:func
 MovieAlloc_Alloc = 0x001C4F88; // type:func
 Movie_PlayFile = 0x001C4FF0; // type:func
 Movie_RunStream = 0x001C5120; // type:func
+Movie_PlayStream = 0x001C5188; // type:func
 Movie_Yield = 0x001C53D0; // type:func (rotates EE ready thread queue for current priority)
 Movie_InitPlayback = 0x001C53D8; // type:func
 Movie_StopPlayback = 0x001C56F0; // type:func

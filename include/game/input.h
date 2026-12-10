@@ -80,6 +80,10 @@ typedef struct {
 extern PadReport pad_report;
 extern s32 pad_enabled;
 extern u32 pad_buttons_held;
+
+/* the callers of the per-frame pad poll store pad_report.held with a halfword store */
+#define PAD_BUTTONS_HELD_LOW (*(u16 *)&pad_buttons_held)
+
 extern s32 pad_buttons_pressed;
 extern s32 pad_debug_buttons_held;
 extern s32 pad_debug_buttons_pressed;
@@ -102,4 +106,5 @@ s32 Pad_RequestAnalog(s32 port, s32 slot, s32 lock);
 s32 Pad_RequestPressure(s32 port, s32 slot);
 s32 Pad_GetMode(s32 port, s32 slot);
 void GamePad_Init(void);
+void func_001014F8(void);
 #endif
