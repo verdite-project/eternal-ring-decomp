@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 140 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 141 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -261,6 +261,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00161CB8` | `func_00161CB8` - -> `Particle_UpdateFadingToss` 2 | the toss kind step (ParticleWorkToss): moves by vel, gravity on vel[1], shrinks the scale, orients to the velocity, then Particle_FadeColorInOut |
 | 2026-12-10 | `00161E00` | `effect_fx_orient_from_vel` 0 -> `Particle_OrientToVelocity` 2 | sets rot from the toss velocity (yaw atan2 x/z, pitch atan2 -y/xz) plus a quarter turn unless flag 0x100 |
 | 2026-12-10 | `00132278` | `func_00132278` - -> `ActorDebug_RunMenu` 2 | steps a cursor over the five-line actor_debug_menu table with the debug pad and starts the chosen line step handler on confirm |
+| 2026-12-10 | `00136760` | `func_00136760` - -> `ModelCombat_CastAimedSpell` 2 | turns to the target, plays anim 10, spawns aimed spell 0x83 from bone 10 at frame 26, back to model_combat_idle when the anim ends |
 
 ## Functions
 
@@ -692,6 +693,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001361B0` | model_w48_d_charge_attack | 0 | inherited from the handover, not reviewed |
 | `001363C0` | model_combat_slash | 0 | inherited from the handover, not reviewed |
 | `001365A0` | model_combat_combo_slash | 0 | inherited from the handover, not reviewed |
+| `00136760` | ModelCombat_CastAimedSpell | 2 | turns to the target, plays anim 10, spawns aimed spell 0x83 from bone 10 at frame 26, back to model_combat_idle when the anim ends |
 | `001368A0` | model_combat_pause | 0 | inherited from the handover, not reviewed |
 | `001368D8` | model_combat_update_a | 0 | inherited from the handover, not reviewed |
 | `00136920` | model_combat_update_b | 0 | inherited from the handover, not reviewed |

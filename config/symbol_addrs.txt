@@ -1103,6 +1103,7 @@ model_combat_lunge = 0x001360E8; // type:func
 model_w48_d_charge_attack = 0x001361B0; // type:func
 model_combat_slash = 0x001363C0; // type:func
 model_combat_combo_slash = 0x001365A0; // type:func
+ModelCombat_CastAimedSpell = 0x00136760; // type:func
 model_combat_pause = 0x001368A0; // type:func
 model_combat_update_a = 0x001368D8; // type:func
 model_combat_update_b = 0x00136920; // type:func

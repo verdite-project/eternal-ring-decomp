@@ -160,7 +160,6 @@ void SentryScout_StrafeFire(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Leaper_HopAside(ActorCtrl *ctrl, ModelInstance *actor);
 s32 func_00151330(ActorCtrl *ctrl, s32 aim_flag);
 void func_0013A490(ActorCtrl *ctrl);
-void func_00136760(ActorCtrl *ctrl, ModelInstance *target);
 s32 func_00154800(ActorCtrl *ctrl, Spell *summon);
 void Swooper_Update(ActorCtrl *ctrl, ModelInstance *actor);
 void Swooper_Lunge(ActorCtrl *ctrl, ModelInstance *actor);

@@ -65,6 +65,7 @@ s32 ModelCombat_DodgeJump(ActorCtrl *ctrl, ModelInstance *target, CombatDodge *d
 void ModelCombat_TriggerArenaEffects(ActorCtrl *ctrl);
 void ModelCombat_Init(ActorCtrl *ctrl);
 void model_combat_idle(ActorCtrl *ctrl);
+void ModelCombat_CastAimedSpell(ActorCtrl *ctrl, ModelInstance *actor);
 void model_combat_turn_to_attack(ActorCtrl *ctrl);
 void model_combat_wait_attack(ActorCtrl *ctrl);
 void model_combat_decide_near(ActorCtrl *ctrl);

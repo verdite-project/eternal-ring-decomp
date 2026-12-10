@@ -64,7 +64,7 @@ void model_combat_decide_mid(ActorCtrl *ctrl) {
         return;
     }
 
-    if (entity_w31_d_pick_step_handler(ctrl, 0x14, func_00136760, NULL) != 0) {
+    if (entity_w31_d_pick_step_handler(ctrl, 0x14, ModelCombat_CastAimedSpell, NULL) != 0) {
         return;
     }
 
@@ -88,7 +88,7 @@ void model_combat_decide_far(ActorCtrl *ctrl) {
         return;
     }
 
-    entity_w31_d_pick_step_handler(ctrl, 0x14, func_00136760, NULL);
+    entity_w31_d_pick_step_handler(ctrl, 0x14, ModelCombat_CastAimedSpell, NULL);
 }
 
 void model_combat_approach(ActorCtrl *ctrl, ModelInstance *target) {
