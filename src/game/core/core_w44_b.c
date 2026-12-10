@@ -9,9 +9,9 @@ void core_w44_b_init_stage_resources(void) {
     s32 slot_idx;
     CoreW44BSpellEntry *entry;
 
-    if (player_render_work.stage_id != 0) {
-        item_w29_c_load_stage_data(D_0035B864, player_render_work.stage_id);
-        item_w29_c_init_stage_model(D_00204360, D_0035B864, player_render_work.stage_id);
+    if (player_render_work.unk_172 != 0) {
+        item_w29_c_load_stage_data(D_0035B864, player_render_work.unk_172);
+        item_w29_c_init_stage_model(D_00204360, D_0035B864, player_render_work.unk_172);
     }
 
     Texture_UploadTable(tex_table_base_ptr, 1);

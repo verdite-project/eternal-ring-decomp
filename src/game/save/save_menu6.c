@@ -16,10 +16,10 @@ void script_op_stop_actor_se(ScriptMenuCmd *cmd) {
 }
 
 void script_op_clear_camera_offset(ScriptMenuCmd *cmd) {
-    player_render_work.cam_offset[0] = 0;
-    player_render_work.cam_offset[1] = 0;
-    player_render_work.cam_offset[2] = 0;
-    player_render_work.cam_offset[3] = 0;
+    player_render_work.aura_timer_a = 0;
+    player_render_work.aura_timer_b = 0;
+    player_render_work.aura_timer_c = 0;
+    player_render_work.aura_timer_d = 0;
     cmd->active = 0;
 }
 

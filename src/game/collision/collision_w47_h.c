@@ -55,7 +55,7 @@ void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {
             ctrl_pos = ctrl->velocity;
             Vector_Copy(hit_start, ctrl->target_pos);
-            hit_start[1] = player_render_work.eye_height;
+            hit_start[1] = player_render_work.unk_EC;
             Vector_Subtract(hit_end, actor->pos, ctrl_pos);
             hit_end[1] += 30.0f;
             Vector_Normalize(hit_dir, ctrl_pos);

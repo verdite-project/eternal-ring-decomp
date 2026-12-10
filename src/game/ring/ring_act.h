@@ -15,11 +15,6 @@ typedef struct {
     f32 pos_z;
 } RingActSteerPoint;
 
-typedef struct {
-    u8 pad_00[0x1A0];
-    s32 aura_timer;
-} RingActRenderView;
-
 typedef void (*RingActStateFunc)(Spell *spell);
 
 extern f32 sin_cos_table[];

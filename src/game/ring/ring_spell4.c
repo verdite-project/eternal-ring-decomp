@@ -3,10 +3,11 @@
 #include "ring/ring_spell.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game_work.h"
 
 void ring_spell_barrier_init(Spell *spell) {
     Spell *preset;
-    RenderWorkState *render_work;
+    PlayerRenderWork *render_work;
 
     effect_w29_b_set_spell_faction(spell, 0);
     sound_ops_a_play_se_simple(0x214, 0x370050);
@@ -14,7 +15,7 @@ void ring_spell_barrier_init(Spell *spell) {
     if (preset != NULL) {
         *spell = *preset;
         render_work = &player_render_work;
-        *(s32 *)&render_work->pad7C[0x120] = 0x6CC;
+        render_work->aura_timer_c = 0x6CC;
         spell->timer = 2;
         preset->active = 0;
 

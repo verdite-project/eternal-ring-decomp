@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libgraph.h"
 #include "actor.h"
+#include "game_work.h"
 
 #define CORE_W44_B_MEMORY_POOL_CLEAR_WORDS 0x540000
 #define CORE_W44_B_MEMORY_ARENA_SUB_OFFSET 0x30000
@@ -14,12 +15,6 @@
 #define CORE_W44_B_MEMORY_ARENA_TAIL_SIZE 0x280000
 #define CORE_W44_B_MEMORY_WORK_BUF_PRIMARY_WORDS 0x4800
 #define CORE_W44_B_MEMORY_WORK_BUF_SECONDARY_WORDS 0x6000
-
-typedef struct {
-    u8 pad_00[0x172]; /* 0x000 */
-    u8 stage_id; /* 0x172 */
-    u8 pad_173[0x4D]; /* 0x173 */
-} CoreW44BRenderWork;
 
 typedef struct {
     u8 entry_id; /* 0x00 */
@@ -35,7 +30,6 @@ typedef struct {
     s32 pad; /* 0x0C */
 } CoreW44BSpriteVertex;
 
-extern CoreW44BRenderWork player_render_work;
 extern u8 D_001FFAF2[];
 extern u8 D_00204360[];
 extern u32 memory_work_buf_primary[];

@@ -4,14 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
-
-typedef struct {
-    u8 pad_00[0x194]; /* 0x000 */
-    s32 aura_timer_a; /* 0x194 */
-    s32 aura_timer_b; /* 0x198 */
-    s32 aura_timer_c; /* 0x19C */
-    s32 aura_timer_d; /* 0x1A0 */
-} CoreW32DRenderWork;
+#include "game_work.h"
 
 typedef struct {
     u8 spell_table_idx; /* 0x00 */
@@ -31,7 +24,6 @@ typedef struct {
 
 typedef void (*CoreW32DStageInitFunc)(void);
 
-extern CoreW32DRenderWork player_render_work;
 extern CoreW32DStageInitFunc stage_init_table[];
 extern s32 current_stage_id;
 extern CoreW32DMemoryArena *memory_arena;

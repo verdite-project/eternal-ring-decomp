@@ -3,6 +3,7 @@
 #include "ring/ring_act.h"
 #include "game/sound.h"
 #include "actor.h"
+#include "game_work.h"
 
 extern void effect_w29_b_set_spell_faction(Spell *spell, s32 param);
 
@@ -14,7 +15,7 @@ void ring_act_aura_init(Spell *spell) {
     preset = menu_spell_find_matching_slot(spell);
     if (preset != NULL) {
         *spell = *preset;
-        ((RingActRenderView *)&player_render_work)->aura_timer = 0x23A;
+        player_render_work.aura_timer_d = 0x23A;
         spell->timer = 2;
         preset->active = 0;
 

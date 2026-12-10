@@ -4,13 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
-
-typedef struct {
-    u8 pad_00[0x198]; /* 0x000 */
-    s32 screen_fx_timer; /* 0x198 */
-} PlayerW31ERenderWork;
-
-extern PlayerW31ERenderWork player_render_work;
+#include "game_work.h"
 
 extern void effect_w45_a_offset_pos_by_rot(Spell *spell, f32 radius);
 extern void effect_w46_e_bind_spell_target(Spell *spell);

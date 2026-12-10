@@ -12,14 +12,14 @@ void player_w31_e_screen_flash_init(Spell *spell) {
     preset = menu_spell_find_matching_slot(spell);
     if (preset != NULL) {
         *spell = *preset;
-        player_render_work.screen_fx_timer = 0x1A4;
+        player_render_work.aura_timer_b = 0x1A4;
         spell->timer = 2;
         preset->active = 0;
 
         return;
     }
 
-    player_render_work.screen_fx_timer = 0x1E0;
+    player_render_work.aura_timer_b = 0x1E0;
     spell->timer = 2;
     spell->active_flag = 0;
 }

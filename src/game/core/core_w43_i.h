@@ -7,40 +7,7 @@
 #include "actor.h"
 #include "game_work.h"
 
-typedef struct {
-    sceVu0FMATRIX camera_matrix; /* 0x000 */
-    u8 pad_40[0x40]; /* 0x040 */
-    sceVu0FVECTOR cam_vec_a; /* 0x080 */
-    sceVu0FVECTOR cam_vec_b; /* 0x090 */
-    sceVu0FVECTOR cam_vec_c; /* 0x0A0 */
-    sceVu0FVECTOR cam_vec_d; /* 0x0B0 */
-    u8 pad_C0[0x03]; /* 0x0C0 */
-    u8 state_flag_c3; /* 0x0C3 */
-    u8 pad_C4[0x04]; /* 0x0C4 */
-    s16 state_flag_c8; /* 0x0C8 */
-    u8 pad_CA[0x02]; /* 0x0CA */
-    s16 state_flag_cc; /* 0x0CC */
-    s16 state_flag_ce; /* 0x0CE */
-    u8 pad_D0[0x08]; /* 0x0D0 */
-    ModelInstance *platform_actor; /* 0x0D8 */
-    f32 radius; /* 0x0DC */
-    f32 height; /* 0x0E0 */
-    f32 eye_height_offset; /* 0x0E4 */
-    s32 state_flag_e8; /* 0x0E8 */
-    f32 tilt_angle; /* 0x0EC */
-    u8 pad_F0[0x04]; /* 0x0F0 */
-    f32 cam_dist_f4; /* 0x0F4 */
-    u8 pad_F8[0x08]; /* 0x0F8 */
-    u8 state_block[0x40]; /* 0x100 */
-    u8 pad_140[0x26]; /* 0x140 */
-    s16 state_flag_166; /* 0x166 */
-    u8 pad_168[0x08]; /* 0x168 */
-    s16 state_flag_170; /* 0x170 */
-    u8 pad_172[0x8E]; /* 0x172 */
-} CoreW43IRenderWork;
-
 extern sceVu0FMATRIX identity_matrix;
-extern CoreW43IRenderWork player_render_work;
 extern ModelInstance player_actor_data;
 extern GameWork game_work_state;
 

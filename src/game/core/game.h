@@ -8,19 +8,6 @@
 #include "actor.h"
 
 typedef struct {
-    f32 camera_matrix[4][4]; /* 0x000 */
-    u8 pad40[0x30]; /* 0x040 */
-    f32 fog_scroll_delta[3]; /* 0x070 */
-    u8 pad7C[0x12C]; /* 0x07C */
-    s32 pad_mode; /* 0x1A8 */
-    u8 pad1AC[0x0C]; /* 0x1AC */
-    s16 rumble_power; /* 0x1B8 */
-    s16 rumble_timer; /* 0x1BA */
-    s16 overlay_timer; /* 0x1BC */
-    u16 pad1BE; /* 0x1BE */
-} RenderWorkState;
-
-typedef struct {
     u32 pad00; /* 0x000 */
     u16 part_count; /* 0x004 */
     u16 pad06; /* 0x006 */
@@ -31,7 +18,6 @@ typedef struct {
 } EntityModelSlot;
 
 extern u32 game_clock_state[];
-extern RenderWorkState player_render_work;
 extern GameWork game_work_state;
 extern EntityModelSlot entity_model_slots[0x100];
 extern u32 game_frame_counter;

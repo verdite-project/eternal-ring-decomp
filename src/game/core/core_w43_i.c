@@ -12,11 +12,11 @@ void core_w43_i_init_player_render(void) {
     player_render_work.radius = 100.0f;
     player_render_work.height = 150.0f;
     player_render_work.eye_height_offset = zero_val;
-    player_render_work.tilt_angle = zero_val;
-    player_render_work.state_flag_170 = 0;
-    player_render_work.state_flag_c3 = 0;
+    player_render_work.unk_EC = zero_val;
+    player_render_work.unk_170 = 0;
+    player_render_work.unk_C3 = 0;
     player_render_work.platform_actor = NULL;
-    player_render_work.state_flag_166 = 0;
+    player_render_work.unk_166 = 0;
     Memory_ZeroWords(player_render_work.state_block, 0x10);
     core_w43_i_reset_camera_vectors();
     sceVu0CopyMatrix(player_render_work.camera_matrix, identity_matrix);
@@ -42,10 +42,10 @@ void core_w43_i_reset_camera_vectors(void) {
     Vector_Copy(player_render_work.cam_vec_b, unit_pos);
     Vector_CopyQuadword(player_render_work.cam_vec_c, zero_vec);
     Vector_CopyQuadword(player_render_work.cam_vec_d, zero_vec);
-    player_render_work.cam_dist_f4 = 200.0f;
-    player_render_work.state_flag_e8 = 0;
+    player_render_work.cam_dist = 200.0f;
+    player_render_work.unk_E8 = 0;
     player_render_work.state_block[0] = 0;
-    player_render_work.state_flag_ce = 0;
-    player_render_work.state_flag_cc = 0;
-    player_render_work.state_flag_c8 = 0;
+    player_render_work.unk_CE = 0;
+    player_render_work.unk_CC = 0;
+    player_render_work.unk_C8 = 0;
 }

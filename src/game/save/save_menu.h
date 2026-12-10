@@ -38,14 +38,6 @@ typedef struct {
 } SaveMenuDisplayEnv;
 
 typedef struct {
-    u8 pad_00[0x194]; /* 0x000 */
-    s32 cam_offset[4]; /* 0x194 */
-    u8 pad_1A4[0x14]; /* 0x1A4 */
-    u16 rumble_power; /* 0x1B8 */
-    u16 rumble_timer; /* 0x1BA */
-} SaveMenuRenderWork;
-
-typedef struct {
     f32 vec0[4]; /* 0x00 */
     f32 vec1[4]; /* 0x10 */
     s32 active_flag; /* 0x20 */
@@ -54,7 +46,6 @@ typedef struct {
 } SaveMenuCameraAnchor;
 
 extern f32 D_001FF310[];
-extern SaveMenuRenderWork player_render_work;
 extern u8 player_combat_flag[];
 extern GameWork game_work_state;
 extern SaveMenuCameraAnchor save_camera_anchor;

@@ -8,7 +8,7 @@ void ring_format_accessory_name(void) {
     u8 accessory_id;
 
     (void)unused_buf;
-    accessory_id = player_render_work.pad7C[0xF6];
+    accessory_id = player_render_work.unk_172;
     if (accessory_id == 0) {
         sprintf((void *)D_00344A60, (const void *)D_0035C1E0);
     } else {

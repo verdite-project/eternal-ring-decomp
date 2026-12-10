@@ -20,7 +20,7 @@ void ModelXform_BuildInstanceMatrix(ModelInstance *inst) {
         sceVu0TransMatrix(inst->world_mat, inst->world_mat, inst->pos);
     } else {
         sceVu0RotMatrixZ(inst->world_mat, identity_matrix, WRAP_ANGLE(inst->rot[2]));
-        Matrix_Multiply(inst->world_mat, &player_render_work, inst->world_mat);
+        Matrix_Multiply(inst->world_mat, player_render_work.camera_matrix, inst->world_mat);
         sceVu0TransMatrix(inst->world_mat, inst->world_mat, inst->pos);
     }
 }

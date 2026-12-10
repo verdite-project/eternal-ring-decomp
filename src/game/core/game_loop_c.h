@@ -3,20 +3,8 @@
 #define ER_CORE_GAME_LOOP_C_H
 
 #include "common.h"
+#include "game_work.h"
 
-typedef struct {
-    u8 pad_00[0x174]; /* 0x000 */
-    s32 mask_174; /* 0x174 */
-    s32 mask_178; /* 0x178 */
-    s32 mask_17C; /* 0x17C */
-    s32 mask_180; /* 0x180 */
-    s32 mask_184; /* 0x184 */
-    s32 mask_188; /* 0x188 */
-    s32 mask_18C; /* 0x18C */
-    s32 mask_190; /* 0x190 */
-} GameLoopCRenderWork;
-
-extern GameLoopCRenderWork player_render_work;
 extern u8 D_001FF8AF[];
 extern u32 memory_work_buf_primary[];
 

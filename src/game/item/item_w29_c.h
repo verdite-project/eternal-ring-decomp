@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "game/sound.h"
+#include "game_work.h"
 
 typedef struct {
     u8 pad_00[0xB0]; /* 0x00 */
@@ -10,13 +11,6 @@ typedef struct {
     u8 pad_BC[0x30]; /* 0xBC */
     s32 tex_param; /* 0xEC */
 } ItemW29CModelInstance;
-
-typedef struct {
-    u8 pad_00[0xFC]; /* 0x000 */
-    u8 *model_data; /* 0x0FC */
-    u8 pad_100[0x72]; /* 0x100 */
-    s8 anim_slot; /* 0x172 */
-} ItemW29CRenderWork;
 
 typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
@@ -34,7 +28,6 @@ typedef struct {
     s32 current_slot; /* 0x60 */
 } ItemW29CBgmDriverState;
 
-extern ItemW29CRenderWork player_render_work;
 extern u32 memory_main_pool_addr;
 extern u8 *D_0035B8CC;
 extern ItemW29CBgmDriverState *bgm_driver_state;

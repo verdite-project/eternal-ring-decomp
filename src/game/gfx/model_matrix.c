@@ -79,7 +79,7 @@ void ModelXform_BuildWorldMatrixScaled(
         spr_mat[1][1] *= scale[1];
         spr_mat[2][2] *= scale[2];
         sceVu0RotMatrixZ(spr_mat, spr_mat, WRAP_ANGLE(inst->rot[2]));
-        Matrix_Multiply(spr_mat, &player_render_work, spr_mat);
+        Matrix_Multiply(spr_mat, player_render_work.camera_matrix, spr_mat);
         sceVu0TransMatrix(inst->world_mat, spr_mat, inst->pos);
     } else {
         sceVu0CopyMatrix(spr_mat, D_001F57C0);
@@ -101,7 +101,7 @@ void ModelXform_BuildBillboardViewMatrix(
     spr_mat[0][0] *= scale[0];
     spr_mat[1][1] *= scale[1];
     sceVu0RotMatrixZ(spr_mat, spr_mat, WRAP_ANGLE(rot[2]));
-    Matrix_Multiply(spr_mat, &player_render_work, spr_mat);
+    Matrix_Multiply(spr_mat, player_render_work.camera_matrix, spr_mat);
     sceVu0TransMatrix(inst->world_mat, spr_mat, pos);
     Matrix_Multiply(inst->view_mat, world_view_matrix, inst->world_mat);
 }

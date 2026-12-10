@@ -22,7 +22,7 @@ void item_w29_c_init_stage_model(ItemW29CModelInstance *model, u8 *model_buf, s3
     model->scale[2] = 1.0f;
     model->scale[1] = 1.0f;
     model->scale[0] = 1.0f;
-    player_render_work.anim_slot = (s8)anim_slot;
+    player_render_work.unk_172 = (s8)anim_slot;
     tex_ops_a_select_anim_slot((s32)model, 0);
     Texture_SendTexFlush();
 }

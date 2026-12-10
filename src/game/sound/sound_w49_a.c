@@ -21,7 +21,7 @@ void sound_w49_a_build_ring_list(s32 mode) {
         if (((s8 *)ring_icon_flags)[i] != 0) {
             equipped = 0;
             if (mode == 1) {
-                equipped = (player_render_work.equipped_slot == i) ? mode : 0;
+                equipped = (player_render_work.unk_172 == i) ? mode : 0;
             }
 
             if (equipped != ((s8 *)ring_icon_flags)[i]) {

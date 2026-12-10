@@ -2,6 +2,8 @@
 #define ER_GAME_WORK_H
 
 #include "common.h"
+#include "sdk/libvu0.h"
+#include "actor.h"
 
 /* The game's persistent state block (game_work_state): the player's stats, options and
    story flags. */
@@ -50,4 +52,66 @@ typedef struct {
     u8 overlay_queue[4];
     u8 pad_298[0x268];
 } GameWork;
+
+/* The player's view and body state (player_render_work, zeroed and saved as 0x80 words): the
+   camera matrix and vectors, the platform the player stands on, body radius and height, the
+   eye height, button masks, the four aura timers and the hit recoil and rumble state. */
+typedef struct PlayerRenderWork {
+    sceVu0FMATRIX camera_matrix;
+    f32 anchor_pos[4];
+    u8 pad_50[0x20];
+    f32 fog_scroll_delta[3];
+    u8 pad_7C[4];
+    sceVu0FVECTOR cam_vec_a;
+    sceVu0FVECTOR cam_vec_b;
+    sceVu0FVECTOR cam_vec_c;
+    sceVu0FVECTOR cam_vec_d;
+    u8 pad_C0[3];
+    u8 unk_C3;
+    u8 pad_C4[4];
+    s16 unk_C8;
+    u8 pad_CA[2];
+    s16 unk_CC;
+    s16 unk_CE;
+    u8 pad_D0[8];
+    ModelInstance *platform_actor;
+    f32 radius;
+    f32 height;
+    f32 eye_height_offset;
+    s32 unk_E8;
+    f32 unk_EC;
+    u8 pad_F0[4];
+    f32 cam_dist;
+    u8 pad_F8[4];
+    u8 *model_data;
+    u8 state_block[64];
+    u8 pad_140[0x26];
+    s16 unk_166;
+    u8 pad_168[8];
+    s16 unk_170;
+    u8 unk_172;
+    u8 pad_173;
+    s32 mask_174;
+    s32 mask_178;
+    s32 mask_17C;
+    s32 mask_180;
+    s32 mask_184;
+    s32 mask_188;
+    s32 mask_18C;
+    s32 mask_190;
+    s32 aura_timer_a;
+    s32 aura_timer_b;
+    s32 aura_timer_c;
+    s32 aura_timer_d;
+    u8 pad_1A4[0xC];
+    u8 recoil_flag_a;
+    u8 recoil_flag_b;
+    s16 recoil_timer;
+    u8 pad_1B4[4];
+    u16 rumble_power;
+    u16 rumble_timer;
+    u8 pad_1BC[0x44];
+} PlayerRenderWork;
+
+extern PlayerRenderWork player_render_work;
 #endif
