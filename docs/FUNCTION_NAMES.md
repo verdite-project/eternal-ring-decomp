@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 94 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 206 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 207 |
 | 1 | subsystem clear, exact role guessed | 12 |
 | 0 | best guess | 1815 |
 
@@ -350,6 +350,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012D138` | `func_0012D138` - -> `Actor_CalcTargetBand` 3 | Returns 4 when the target is beyond ActorTargetRange.max_y in height or max_angle in yaw, else the first of the four distance thresholds the XZ distance is within (4 if none); entity_ctrl_get_target_band returns it. |
 | 2026-12-10 | `00129F78` | `func_00129F78` - -> `Light_SetBrightnessMode` 2 | Sets the colour matrix diagonal to 1, 0.5, 0.48 or 0.35 and the GS clear colour by a mode switch. |
 | 2026-12-10 | `0015DE00` | `func_0015DE00` - -> `Particle_UpdateArcBolt` 2 | Kind 43 entry of the particle update table D_00330830; on the ParticleWorkArcBolt spawn frame it spawns the next bolt segment from the row table and possibly one branch |
+| 2026-12-10 | `00160518` | `func_00160518` - -> `Particle_UpdateBolt` 2 | Kind 50 entry of the particle update table D_00330830 (Particle_InitBolt is its init); fades the palette colour in its last 30 frames and on the ParticleWorkBolt spawn frame spawns the next segment and possibly one branch |
 
 ## Functions
 
@@ -1615,6 +1616,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001602A0` | effect_emit_c_beam_init | 0 | inherited from the handover, not reviewed |
 | `00160348` | Particle_UpdateBeamDrift | 1 | Update callback of particle kind 49 (init effect_emit_c_beam_init): the same body as Particle_UpdateDriftFade in a unit of its own |
 | `001604C8` | Particle_InitBolt | 2 | Init callback of particle kind 50: keeps the starting pitch, negates rot[0], counts the segment, wraps the follow-up kind row to 0..2 and sets the timer to duration + 30 (the update spawns the next segment at timer - 30) |
+| `00160518` | Particle_UpdateBolt | 2 | Kind 50 entry of the particle update table D_00330830 (Particle_InitBolt is its init); fades the palette colour in its last 30 frames and on the ParticleWorkBolt spawn frame spawns the next segment and possibly one branch |
 | `00160AE8` | Particle_SteerBoltToTarget | 2 | Called by the kind 50 update: turns rot toward the target by up to PI (func_00162A40), adds a random jitter that grows with the distance, and returns 1 (clearing the spawn bits of mode) once the target is within 50 * scale[2] or max_segments is passed |
 | `00160CE0` | Particle_PickBoltBranchTarget | 2 | Called by the kind 50 update before a branch segment: puts the spawn target in effect_particle_extra at 0.75 of the distance to the target, at a random yaw and a pitch redrawn until it lies between -135 and -45 degrees |
 | `00160F28` | Particle_InitMoveInOut | 2 | Init callback of particle kind 51: speed per frame over duration, velocity along rot[0], the start moved out by duration frames of it, timer = 2 * duration + hold |

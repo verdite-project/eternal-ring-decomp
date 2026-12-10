@@ -267,14 +267,17 @@ typedef struct {
 } ParticleWorkInOut;
 
 /* Kinds that grow as a chain of segments toward a target, each spawning the next: the segments
-   made so far, the row of follow-up kinds to spawn, the segment limit (0: none), the mode (low
-   nibble: spawn the next segment; high nibble: palette), the speed, the target position and the
-   pitch the segment started with. */
+   made so far, the row of follow-up kinds to spawn, the timer value 30 frames before the next
+   segment spawns, the chance in percent against a branch segment, the segment limit (0: none),
+   the mode (low nibble: spawn the next segment; high nibble: palette), the speed, the target
+   position and the pitch the segment started with. */
 typedef struct {
     u8 pad_00[0x54];
     s32 segments;
     s32 row;
-    u8 pad_5C[0xC];
+    u8 pad_5C[4];
+    s32 spawn_at;
+    s32 branch_chance;
     s32 max_segments;
     u8 pad_6C[3];
     u8 mode;
@@ -381,8 +384,10 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkFlyDrop;
 
-/* Arc bolt kinds: the timer value 4 frames before the next segment spawns, the most steps toward the target (fade_start counts them; 0: no limit), the
-   palette in the high nibble of mode, the speed and velocity, and the pitch the bolt was spawned
+/* Arc bolt kinds: the row of follow-up kinds (D_003306F8), the timer value at which (and 4 frames
+   after which) the next segment spawns, the chance in percent against a branch segment, the most
+   steps toward the target (fade_start counts them; 0: no limit), the palette in the high nibble
+   of mode, the speed and velocity, and the pitch the bolt was spawned
    with, before init turns rot[0] around. */
 typedef struct {
     u8 pad_00[0x58];

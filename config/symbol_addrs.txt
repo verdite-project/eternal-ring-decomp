@@ -1937,6 +1937,7 @@ effect_emit_c_orb_slot_update = 0x0015F880; // type:func
 effect_emit_c_beam_init = 0x001602A0; // type:func
 Particle_UpdateBeamDrift = 0x00160348; // type:func
 Particle_InitBolt = 0x001604C8; // type:func
+Particle_UpdateBolt = 0x00160518; // type:func
 Particle_SteerBoltToTarget = 0x00160AE8; // type:func
 Particle_PickBoltBranchTarget = 0x00160CE0; // type:func
 Particle_InitMoveInOut = 0x00160F28; // type:func

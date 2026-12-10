@@ -18,7 +18,92 @@ void Particle_InitBolt(Particle *particle) {
     PARTICLE_WORK(particle, ParticleWorkBolt)->row %= 3;
 }
 
-INCLUDE_ASM(func_00160518);
+void Particle_UpdateBolt(Particle *particle) {
+    ParticleWorkBolt *bolt;
+    f32 pos[4];
+    f32 rot[4];
+    f32 scale[4];
+    /* set up and never read, as in retail */
+    Vec4 color;
+    s32 branched;
+    s32 pitch_idx;
+    s32 yaw_idx;
+    s32 kind;
+    f32 length;
+    f32 reach;
+    f32 depth;
+    f32 fade;
+
+    bolt = PARTICLE_WORK(particle, ParticleWorkBolt);
+    branched = 0;
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    if (bolt->mode & 0xF) {
+        func_001608F0(particle);
+    }
+
+    if (particle->timer - 30 != (u32)bolt->spawn_at) {
+        if (particle->timer < 31) {
+            if (particle->timer >= 28) {
+                fade = 0.0f;
+            } else {
+                fade = ((f32)particle->timer / 27.0f) * 0.5f;
+            }
+
+            menu_spell_get_palette_color(particle->color, bolt->mode >> 4, fade);
+        }
+
+        return;
+    }
+
+again:
+    Vector_Copy(rot, particle->rot);
+    rot[0] = bolt->pitch;
+    pitch_idx = (s32)((rot[0] * 4096.0f) / TWO_PI) & 0xFFF;
+    yaw_idx = (s32)((rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
+    Vector_Copy(pos, particle->pos);
+    length = particle->scale[2] * 50.0f;
+    reach = length * sin_cos_table[pitch_idx + 0x400];
+    pos[0] -= reach * sin_cos_table[yaw_idx];
+    pos[1] -= length * sin_cos_table[pitch_idx];
+    pos[2] -= reach * sin_cos_table[yaw_idx + 0x400];
+    if (Particle_SteerBoltToTarget(particle, pos, rot) != 0) {
+        return;
+    }
+
+    memset(scale, 0, sizeof(scale));
+    scale[3] = 1.0f;
+    color = D_00354DA0;
+    item_w44_c_copy_block64(&particle->duration, &effect_particle_params);
+    kind = D_003306F8[bolt->row][rand() % 4];
+    Vector_Copy(scale, particle->scale);
+    if (branched) {
+        Particle_PickBoltBranchTarget(particle, &effect_particle_extra);
+        scale[0] *= 0.5f;
+        scale[1] *= 0.5f;
+        depth = scale[2];
+        if (0.25f < depth) {
+            depth *= 0.75f;
+        }
+
+        scale[2] = depth;
+        effect_particle_params.unk_14 = (effect_particle_params.unk_14 + 100) / 2;
+    }
+
+    func_00158AD8(kind, 0x32, pos, rot, scale, particle->color);
+    if (!branched) {
+        if ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) > (f32)bolt->branch_chance / 100.0f) {
+            branched = 1;
+            goto again;
+        }
+    }
+
+    bolt->mode &= 0xF0;
+    (void)color;
+}
+
 INCLUDE_ASM(func_001608F0);
 
 s32 Particle_SteerBoltToTarget(Particle *particle, f32 *target_pos, f32 *rot) {
