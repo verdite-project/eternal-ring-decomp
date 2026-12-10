@@ -2708,6 +2708,7 @@ Accessory_GetElemBonus = 0x001BB250; // type:func
 craft_clear_preview = 0x001BBD40; // type:func
 Stage_PushOverlayQueue = 0x001BBD78; // type:func
 player_award_enemy_exp = 0x001BBEB8; // type:func
+Player_GainExp = 0x001BBF40; // type:func
 craft_roll_variant = 0x001BCBF0; // type:func
 player_add_hp = 0x001BCCF8; // type:func
 player_add_mp = 0x001BCD30; // type:func

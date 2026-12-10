@@ -22,5 +22,5 @@ void player_award_enemy_exp(ActorData *data) {
         gained_exp = stats->next_exp;
     }
 
-    func_001BBF40(gained_exp, 1);
+    Player_GainExp(gained_exp, 1);
 }

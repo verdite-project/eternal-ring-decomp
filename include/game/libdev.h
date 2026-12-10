@@ -41,7 +41,7 @@ void Accessory_GetElemBonus(s32 accessory_id, s16 *bonus);
 void Stage_PushOverlayQueue(s32 kind);
 void func_001BB2C8(void);
 void func_001BB750(void);
-void func_001BBF40(s32 exp_gain, s32 play_se);
+void Player_GainExp(s32 exp_gain, s32 play_se);
 s32 actor_update_range_flag(ActorCtrl *slot);
 void Ui_DrawGreyPulse(s32 enabled);
 void Actor_ApplyHitDamage(ActorCtrl *ctrl);

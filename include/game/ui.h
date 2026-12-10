@@ -59,6 +59,8 @@ void ui_menu_effect_step_back_by_rot(f32 *pos, f32 *rot);
 s32 CdArchive_PollSync(void);
 s32 CdArchive_UpdateRead(void);
 void CdArchive_WaitAll(void);
+/* Puts text in a free slot of the 32 on-screen message slots. */
+void func_0017B708(char *text, s32 style);
 void McSave_InitWork(s32 port, s32 mode);
 s32 McSave_RequestCardInfo(void);
 s32 McSave_RequestDir(void);
