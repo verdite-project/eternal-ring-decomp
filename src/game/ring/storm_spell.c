@@ -9,7 +9,7 @@
 
 void StormSpell_Charge(Spell *spell) {
     ring_cast_e_emit_ring_wave(spell, 0xB4 - spell->timer);
-    func_001A0330(spell, 0xB4 - spell->timer, 1.0f);
+    Spell_EmitWaveRing(spell, 0xB4 - spell->timer, 1.0f);
     func_001A04D8(spell, 0xB4 - spell->timer);
     if (spell->timer == 0xB4) {
         spell->se_slot = sound_ops_a_play_se_3d_loop(0x210, 0x3C006C, spell->pos, 2560.0f);
@@ -33,7 +33,8 @@ void StormSpell_FadeOut(Spell *spell) {
     }
 
     if (spell->timer > 0x28) {
-        func_001A0330(spell, (0x50 - spell->timer) * 15 + 0xB4, (f32)(spell->timer - 0x28) / 40.0f);
+        Spell_EmitWaveRing(
+                spell, (0x50 - spell->timer) * 15 + 0xB4, (f32)(spell->timer - 0x28) / 40.0f);
     }
 
     if (spell->timer >= 0x3C) {

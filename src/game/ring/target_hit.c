@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
 #include "sdk/string.h"
@@ -11,8 +10,6 @@
 #include "game/player.h"
 #include "game/ring.h"
 #include "game/sound.h"
-
-INCLUDE_ASM(func_0019F440);
 
 s32 TrackSpell_CheckTargetHit(Spell *spell) {
     f32 work_vec[4];

@@ -30,12 +30,12 @@ void TargetBoltSpell_Fly(Spell *spell) {
         switch (hit) {
         case 1:
         case 0x200:
-            func_001A1490(spell);
+            Spell_EmitFloorSpray(spell);
             func_001A0E68(spell);
             sound_ops_a_play_se_3d(5, 0x3A0080, spell->pos, 2560.0f);
             break;
         case 0x100:
-            func_001A12C0(spell);
+            Spell_EmitFloorSpin(spell);
             spell->timer = 1;
             break;
         }

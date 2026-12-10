@@ -1,7 +1,7 @@
 # The most findings each tools/lint.py check may report (AGENTS.md, rules 13-28).
 # `tools/lint.py --update` lowers these to the current counts; it never raises one.
 # Raising a floor is a hand edit with a reason in the commit message.
-extern_in_c                60   # `extern` declarations in a .c file (a kept one, with its reason above, is info)
+extern_in_c                59   # `extern` declarations in a .c file (a kept one, with its reason above, is info)
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
 game_headers_in_src       276   # header files under src/game (they belong in include/game/<subsystem>.h)
@@ -9,9 +9,9 @@ legacy_include            842   # #include of a per-file header under src/game (
 label_types                94   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
 label_funcs               966   # game function names in symbol_addrs.txt with a work-batch or file label
 label_files               680   # game .c file names with a work-batch label, fragment letter or fragment number
-d_refs                   1306   # references to D_XXXXXXXX placeholders
+d_refs                   1304   # references to D_XXXXXXXX placeholders
 raw_offset                 54   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
-ptr_casts                 261   # pointer casts (rough)
+ptr_casts                 252   # pointer casts (rough)
 fn_casts                    9   # casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)
 volatile                   36   # `volatile` without a comment on the same or the previous line
 aligned                    14   # `__attribute__((aligned` without a comment on the same or the previous line
