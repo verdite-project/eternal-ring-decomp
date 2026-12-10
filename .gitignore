@@ -23,6 +23,8 @@ build.ninja
 objdiff.json
 .ninja_log
 .ninja_deps
+# tools/progress.py --write (generated from the local build's objdiff report)
+docs/progress/
 
 # --- splat output: disassembly and data carved from the base ELF ---
 asm/

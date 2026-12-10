@@ -12,7 +12,7 @@ here from the report's function names. The game readability measures
 (structs recovered, names of fields, globals and flag bits, and debt counts)
 come from build/readability.json, written by tools/readability_scan.py.
 
---write refreshes docs/progress/, which is committed: summary.json (no
+--write refreshes docs/progress/ (gitignored, not committed): summary.json (no
 per-function data), badge-*.json (shields.io endpoints), index.html, a
 static page with the summary and a unit map embedded, and report.json, the
 objdiff report itself (CI uploads it for decomp.dev). It also replaces the
