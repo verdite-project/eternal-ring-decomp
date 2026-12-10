@@ -82,10 +82,8 @@ src/game/core/core_w33_i.c
 src/game/core/core_w33_i.h
 src/game/core/core_w43_i.c
 src/game/core/core_w43_i.h
-src/game/core/core_w43_i2.c
 src/game/core/core_w44_b.c
 src/game/core/core_w44_b.h
-src/game/core/core_w44_b2.c
 src/game/core/core_w44_b3.c
 src/game/core/core_w44_d.c
 src/game/core/core_w44_d.h
@@ -136,7 +134,6 @@ src/game/core/timer.c
 src/game/core/timer.h
 src/game/core/timer_setup.c
 src/game/debug/text_log.c
-src/game/debug/text_log.h
 src/game/effect/effect_behav.c
 src/game/effect/effect_behav.h
 src/game/effect/effect_behav2.c
@@ -145,9 +142,6 @@ src/game/effect/effect_behav4.c
 src/game/effect/effect_behav5.c
 src/game/effect/effect_behav6.c
 src/game/effect/effect_behav7.c
-src/game/effect/effect_emit_a.c
-src/game/effect/effect_emit_a.h
-src/game/effect/effect_emit_a2.c
 src/game/effect/effect_emit_b.c
 src/game/effect/effect_emit_b.h
 src/game/effect/effect_emit_b2.c
@@ -512,22 +506,11 @@ src/game/gfx/vu0_matrix.c
 src/game/gfx/vu1_upload.c
 src/game/gfx/vu1_upload.h
 src/game/input/pad.c
-src/game/input/pad.h
 src/game/input/pad_game_init.c
 src/game/item/item_act_a.c
 src/game/item/item_act_a.h
 src/game/item/item_act_a2.c
 src/game/item/item_act_a3.c
-src/game/item/item_act_a4.c
-src/game/item/item_act_b2.c
-src/game/item/item_act_c.c
-src/game/item/item_act_c.h
-src/game/item/item_act_c2.c
-src/game/item/item_act_d.c
-src/game/item/item_act_d.h
-src/game/item/item_act_d2.c
-src/game/item/item_act_e.c
-src/game/item/item_act_e.h
 src/game/item/item_act_f.c
 src/game/item/item_act_f.h
 src/game/item/item_act_f2.c
@@ -555,8 +538,6 @@ src/game/item/item_ops6.c
 src/game/item/item_ops7.c
 src/game/item/item_ops8.c
 src/game/item/item_ops9.c
-src/game/item/item_w28_i.c
-src/game/item/item_w28_i.h
 src/game/item/item_w29_c.c
 src/game/item/item_w29_c.h
 src/game/item/item_w44_c.c
@@ -575,8 +556,6 @@ src/game/libdev/libdev_ops2.c
 src/game/libdev/libdev_ops3.c
 src/game/libdev/libdev_ops4.c
 src/game/libdev/libdev_ops5.c
-src/game/libdev/libdev_ops6.c
-src/game/libdev/libdev_ops7.c
 src/game/map/map_behav.c
 src/game/map/map_behav.h
 src/game/map/map_behav2.c
@@ -622,7 +601,6 @@ src/game/map/map_w35_i2.c
 src/game/map/map_w35_i3.c
 src/game/map/map_w35_j.c
 src/game/map/map_w35_j.h
-src/game/map/map_w35_j2.c
 src/game/map/map_w37_d.c
 src/game/map/map_w37_d.h
 src/game/map/map_w38_g.c
@@ -676,7 +654,6 @@ src/game/map/map_w47_j3.c
 src/game/map/map_w47_j4.c
 src/game/map/map_w47_j5.c
 src/game/map/map_w48_b.c
-src/game/map/map_w48_b.h
 src/game/map/map_w48_b2.c
 src/game/map/map_w48_b3.c
 src/game/map/map_w48_b4.c
@@ -742,9 +719,7 @@ src/game/map_object/mapobj_ops3.c
 src/game/map_object/mapobj_ops4.c
 src/game/map_object/mapobj_ops5.c
 src/game/math/vec_math.c
-src/game/math/vec_math.h
 src/game/math/vu0.c
-src/game/math/vu0.h
 src/game/model/model_act_a.c
 src/game/model/model_act_a.h
 src/game/model/model_act_a2.c
@@ -845,7 +820,6 @@ src/game/player/player_w40_a.h
 src/game/player/player_w40_c.c
 src/game/player/player_w40_c.h
 src/game/player/player_w40_d.c
-src/game/player/player_w40_d.h
 src/game/player/player_w48_g.c
 src/game/player/player_w48_g.h
 src/game/player/player_w48_h.c
@@ -971,14 +945,8 @@ src/game/save/save_w32_i.c
 src/game/save/save_w32_i.h
 src/game/save/save_w32_i2.c
 src/game/save/save_w32_i3.c
-src/game/save/save_w32_j.c
-src/game/save/save_w32_j.h
-src/game/save/save_w41_a.c
-src/game/save/save_w41_a.h
-src/game/save/save_w41_a2.c
 src/game/save/save_w45_f.c
 src/game/save/save_w45_f.h
-src/game/script/event_ops.c
 src/game/script/event_ops.h
 src/game/script/event_ops2.c
 src/game/script/event_ops3.c
@@ -993,7 +961,6 @@ src/game/script/script_behav4.c
 src/game/script/script_behav5.c
 src/game/script/script_behav6.c
 src/game/sound/sound.c
-src/game/sound/sound.h
 src/game/sound/sound_ops_a.c
 src/game/sound/sound_ops_a.h
 src/game/sound/sound_ops_a2.c
