@@ -89,6 +89,8 @@ extern HudMessage hud_messages[32];
 extern MessageWindow message_window;
 extern s32 hud_hp_flash_timer;
 extern char D_0035C340[];
+extern s32 menu_key_repeat_frames;
+extern s32 D_0035B844;
 extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
 
@@ -218,4 +220,8 @@ void HudMessage_AddPrefixed(const char *text, s32 color);
 void Hud_Reset(void);
 void Hud_ClearOverlays(void);
 void RingCharge_Update(void);
+s32 func_001765B0(s32 delay);
+void func_001789C8(s32 pos_x, s32 pos_y, s32 frame);
+void func_00179B30(s32 style);
+s32 MessageWindow_Update(void);
 #endif

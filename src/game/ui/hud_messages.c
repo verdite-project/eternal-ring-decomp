@@ -3,10 +3,13 @@
 #include "sdk/stdio.h"
 #include "sdk/string.h"
 #include "game/core.h"
+#include "game/input.h"
 #include "game/ui.h"
 
 /* retail calls it as returning int (no prototype in scope); it returns nothing */
 extern s32 item_act_f_close_quick_item_bar(void);
+/* func_001789C8 is called the same way here (as int), through CALL_UNPROTOTYPED since ui.h
+   declares it */
 INCLUDE_ASM(func_0017AA60);
 INCLUDE_ASM(func_0017AB90);
 INCLUDE_ASM(func_0017ADC0);
@@ -82,4 +85,154 @@ void Hud_ClearOverlays(void) {
     }
 }
 
-INCLUDE_ASM(func_0017BCB8);
+s32 MessageWindow_Update(void) {
+    s32 drawn;
+    u32 cmd;
+    s32 value;
+    u32 kind;
+
+    drawn = 0;
+    if (message_window.state == 0) {
+        return 0;
+    }
+
+    if (message_window.entry == 0 && message_window.state == 1) {
+        if (message_window.open_size == 0) {
+            message_window.fade_state = 1;
+            message_window.alpha = 0;
+        }
+
+        message_window.open_size += 8;
+        CALL_UNPROTOTYPED(s32, func_001789C8, (s32, s32, s32))(
+                0x48, 0x98, message_window.open_size | (message_window.style & 0xFF00));
+        drawn = 1;
+        if (message_window.open_size < 0x40) {
+            goto opening;
+        }
+    }
+
+    if (message_window.state == 3 && message_window.entry == 0 && message_window.entry_count != 0) {
+        message_window.state = 1;
+        message_window.open_size = 0x40;
+    }
+
+    if (message_window.state == 2) {
+        message_window.open_size -= 8;
+        CALL_UNPROTOTYPED(s32, func_001789C8, (s32, s32, s32))(
+                0x48, 0x98, message_window.open_size | (message_window.style & 0xFF00));
+        if (message_window.open_size >= 8) {
+opening:
+
+            return 1;
+        }
+
+        message_window.state = 0;
+
+        return 0;
+    }
+
+    if (message_window.state == 3) {
+        CALL_UNPROTOTYPED(s32, func_001789C8, (s32, s32, s32))(
+                0x48, 0x98, (message_window.style & 0xFF00) | 0x40);
+
+        return message_window.state;
+    }
+
+    switch ((u8)message_window.style) {
+    case 0:
+    case 0x10:
+        if ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000)) {
+            if (message_window.entry != message_window.entry_count) {
+                message_window.entry = message_window.entry_count;
+            } else {
+                message_window.entry_count = 0;
+                message_window.entry = 0;
+                message_window.state = (message_window.style & 0x10) ? 2 : 3;
+            }
+        }
+
+        break;
+    case 1:
+    case 0x11:
+        if (message_window.entry != message_window.entry_count) {
+            message_window.frames = 0;
+        } else {
+            if (message_window.hold_frames < message_window.frames + 0x10 &&
+                    message_window.fade_state == 1) {
+                message_window.fade_state = 2;
+            }
+
+            if (message_window.hold_frames < message_window.frames++) {
+                message_window.entry_count = 0;
+                message_window.frames = 0;
+                message_window.entry = 0;
+                message_window.state = (message_window.style & 0x10) ? 2 : 3;
+            }
+        }
+
+        break;
+    }
+
+    if (message_window.fade_state == 1) {
+        message_window.alpha += 8;
+        if (message_window.alpha >= 0x80) {
+            message_window.alpha = 0x80;
+        }
+    }
+
+    if (message_window.fade_state == 2) {
+        message_window.alpha -= 8;
+        if (message_window.alpha <= 0) {
+            message_window.alpha = 0;
+        }
+    }
+
+    cmd = message_window.entries[message_window.entry];
+    kind = cmd >> 16;
+    value = cmd & 0xFFFF;
+    if (message_window.delay > 0) {
+        message_window.delay--;
+    } else if (message_window.wait == 0) {
+        switch (kind) {
+        case 0:
+            if (D_0035B844 == 0) {
+                message_window.entry++;
+            }
+
+            message_window.delay = message_window.speed;
+            break;
+        case 1:
+        case 2:
+        case 4:
+        case 6:
+            message_window.entry++;
+            break;
+        case 3:
+            message_window.wait = value;
+            break;
+        case 5:
+            message_window.speed = value;
+            message_window.entry++;
+            break;
+        }
+
+        if (message_window.entry >= message_window.entry_count) {
+            message_window.entry = message_window.entry_count;
+        }
+    } else {
+        message_window.wait = message_window.wait - 1;
+        if (message_window.wait <= 0) {
+            message_window.wait = 0;
+            message_window.entry++;
+        }
+    }
+
+    if (drawn == 0) {
+        CALL_UNPROTOTYPED(s32, func_001789C8, (s32, s32, s32))(
+                0x48, 0x98, (message_window.style & 0xFF00) | 0x40);
+    }
+
+    func_00179B30(message_window.style);
+
+    return message_window.state;
+}

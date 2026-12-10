@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 125 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 126 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 336 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
@@ -620,6 +620,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017BBB8` | `func_0017BBB8` - -> `Hud_Reset` 2 | Closes the message window and ring select bar, clears every message line, the ring charge and the regeneration frame count; called from main |
 | 2026-12-10 | `0017BC40` | `func_0017BC40` - -> `Hud_ClearOverlays` 2 | Closes the message window and ring select bar and clears every message line; the script reset command calls it |
 | 2026-12-10 | `00176A98` | `func_00176A98` - -> `RingCharge_Update` 3 | Counts the equipped ring charge up to its charge time (from the ring definition, scaled by mode flag 0x100) and keeps game_work ring_charge in percent; -1 while status 2 lasts |
+| 2026-12-10 | `0017BCB8` | `func_0017BCB8` - -> `MessageWindow_Update` 3 | Opens, closes and fades message_window, advances its entries by button or timer, steps the command kinds (text, wait, speed) and draws the frame and text each frame |
 
 ## Functions
 
@@ -2054,6 +2055,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017B788` | HudMessage_AddPrefixed | 2 | Like HudMessage_Add but formats the text behind the font control byte 1 and shows it 0x80 frames |
 | `0017BBB8` | Hud_Reset | 2 | Closes the message window and ring select bar, clears every message line, the ring charge and the regeneration frame count; called from main |
 | `0017BC40` | Hud_ClearOverlays | 2 | Closes the message window and ring select bar and clears every message line; the script reset command calls it |
+| `0017BCB8` | MessageWindow_Update | 3 | Opens, closes and fades message_window, advances its entries by button or timer, steps the command kinds (text, wait, speed) and draws the frame and text each frame |
 | `0017C0C8` | menu_spell_move_3d | 0 | inherited from the handover, not reviewed |
 | `0017C1D0` | menu_spell_move_ground | 0 | inherited from the handover, not reviewed |
 | `0017C2C0` | menu_spell_move_gravity | 0 | inherited from the handover, not reviewed |
