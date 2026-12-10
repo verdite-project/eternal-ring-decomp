@@ -62,7 +62,7 @@ void ring_build_magic_menu_entries(void) {
     }
 
     entry_count = 0;
-    magic_levels = (s8 *)magic_level_table;
+    magic_levels = magic_level_table;
     for (i = 0; i < 0x40; i++) {
         if (magic_levels[i] != 0) {
             strcpy((void *)ring_menu_buffer->names[entry_count],

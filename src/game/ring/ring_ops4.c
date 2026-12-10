@@ -16,7 +16,7 @@ void ring_build_magic_list(void) {
     }
 
     entry_count = 0;
-    magic_levels = (s8 *)magic_level_table;
+    magic_levels = magic_level_table;
     for (i = 0; i < 0x40; i++) {
         if (magic_levels[i] != 0) {
             ring_menu_list_entries[entry_count].slot_id = i;

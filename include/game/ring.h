@@ -48,13 +48,19 @@ typedef struct {
     u8 pad_018[0x78];
     s16 equip_slots[64];
     s16 pending_slot;
-    u8 pad_112[0x42];
+    u8 pad_112[0x26];
 } RingMenuWork;
 
 extern RingMenuWork ring_menu_work;
 extern RingMenuBuffer *ring_menu_buffer;
 extern RingMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
+/* the level of each magic spell learned, 0 = not learned */
+extern s8 magic_level_table[64];
+extern s32 D_0035C4D0;
+extern s32 D_0035C4D4;
+extern s32 D_0035C50C;
+extern s32 D_0035C510;
 
 void ring_act_aura_noop(void);
 void ring_act_bind_hold(void);
@@ -70,6 +76,7 @@ s32 ring_cast_h_snap_pos_to_ground_a(f32 *pos);
 void ring_cast_h_snap_pos_to_ground_b(f32 *pos);
 void ring_update_prompt_param(s32 slot_idx, s32 item_id, f32 scale);
 void ring_format_item_code(s32 param0, s32 param1, s8 *suffix, s32 code_num);
+void RingMenu_Init(s32 mode, void *buffer);
 void ring_draw_menu_prompts(void);
 void ring_build_owned_list(void);
 void ring_build_magic_list(void);

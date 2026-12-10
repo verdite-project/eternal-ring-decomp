@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 162 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 163 |
 | 1 | subsystem clear, exact role guessed | 4 |
 | 0 | best guess | 1818 |
 
@@ -284,6 +284,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00163A58` | `func_00163A58` - -> `Sound_FreeStageBanks` 2 | Frees the BGM sequences, the BGM and stage sound effect voice banks that Sound_LoadStageBgm and Sound_LoadStageSeVoice of the same unit load, and resets the BGM state |
 | 2026-12-10 | `00164240` | `func_00164240` - -> `Sound_FreeStageBgm` 2 | Frees the BGM sequences and BGM voice bank and resets the BGM state; both callers then queue and load a new BGM pack |
 | 2026-12-10 | `00164068` | `func_00164068` - -> `Sound_InitAudioNoReverb` 1 | Initialises the sound driver, sound effect slots and BGM state like Sound_InitAudioSystem but adds no reverb; no direct callers |
+| 2026-12-10 | `00165420` | `func_00165420` - -> `RingMenu_Init` 2 | Sets ring_menu_work to the start state of the given mode, resets the menu cursor, sums the learned magic levels, clears the equip slots and the ring menu buffer it is given and points ring_menu_list_entries into it |
 
 ## Functions
 
@@ -1571,6 +1572,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00165340` | ring_update_prompt_param | 0 | inherited from the handover, not reviewed |
 | `00165388` | ring_format_item_code | 0 | inherited from the handover, not reviewed |
 | `001653E0` | Ui_InitImageTable | 2 | Points the 128 UI image header pointers at common archive entry 1 and the image data pointer past them; func_00166410 uploads image N and its CLUT from those offsets |
+| `00165420` | RingMenu_Init | 2 | Sets ring_menu_work to the start state of the given mode, resets the menu cursor, sums the learned magic levels, clears the equip slots and the ring menu buffer it is given and points ring_menu_list_entries into it |
 | `00165670` | ring_draw_menu_prompts | 0 | inherited from the handover, not reviewed |
 | `00165CA0` | ring_build_owned_list | 0 | inherited from the handover, not reviewed |
 | `00165D68` | sound_w47_e_build_item_list | 0 | inherited from the handover, not reviewed |

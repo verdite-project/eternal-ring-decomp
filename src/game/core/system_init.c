@@ -4,6 +4,7 @@
 #include "game/core.h"
 #include "game/libdev.h"
 #include "game/gfx.h"
+#include "game/ring.h"
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
 static void System_UnusedStub(void);

@@ -12,7 +12,7 @@ void player_add_mp(s32 amount);
 s32 script_vm_is_active(s32 slot_idx);
 u32 *script_vm_skip_op(u32 *code_ptr);
 void func_001BAF58(void);
-void func_001BB030(s16 *level_ptr);
+void func_001BB030(void);
 void func_001BBD78(s32 sound_id);
 void func_001BB2C8(void);
 void func_001BB750(void);

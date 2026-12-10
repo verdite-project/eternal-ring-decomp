@@ -5,6 +5,23 @@
 #include "actor.h"
 #include "particle.h"
 
+/* The item menu cursor's move from a start to a target position over a duration. */
+typedef struct {
+    s32 start_x;
+    s32 start_y;
+    s32 target_x;
+    s32 target_y;
+    s32 cur_x;
+    s32 cur_y;
+    s32 step;
+    s32 duration;
+} ItemCursorInterp;
+
+extern ItemCursorInterp item_cursor_interp;
+extern s32 D_0035C504;
+extern s32 D_0035C508;
+extern s32 D_0035C4E8;
+
 /* One entry of the icon image table loaded with the font data: a 32x32 8-bit image and its
    16x16 32-bit palette. */
 typedef struct {

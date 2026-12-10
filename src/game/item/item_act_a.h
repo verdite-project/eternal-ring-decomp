@@ -5,17 +5,6 @@
 #include "common.h"
 
 typedef struct {
-    s32 start_x; /* 0x00 */
-    s32 start_y; /* 0x04 */
-    s32 target_x; /* 0x08 */
-    s32 target_y; /* 0x0C */
-    s32 cur_x; /* 0x10 */
-    s32 cur_y; /* 0x14 */
-    s32 step; /* 0x18 */
-    s32 duration; /* 0x1C */
-} ItemActACursorInterp;
-
-typedef struct {
     u8 pad_00[0x08];
     s16 pos_x;
     s16 pos_y;
@@ -23,7 +12,4 @@ typedef struct {
 } ItemActAMenuSlot;
 
 extern ItemActAMenuSlot effect_config_menus[];
-extern s32 D_0035C504;
-extern s32 D_0035C508;
-extern ItemActACursorInterp item_cursor_interp;
 #endif

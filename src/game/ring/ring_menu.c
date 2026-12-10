@@ -1,5 +1,7 @@
 #include "common.h"
-#include "include_asm.h"
+#include "game/item.h"
+#include "game/libdev.h"
+#include "game/ring.h"
 #include "game/ui.h"
 
 void Ui_InitImageTable(UiImageBlock *block) {
@@ -12,4 +14,56 @@ void Ui_InitImageTable(UiImageBlock *block) {
     ui_image_data = block->data;
 }
 
-INCLUDE_ASM(func_00165420);
+void RingMenu_Init(s32 mode, void *buffer) {
+    u8 *bytes;
+    s32 i;
+    u32 n;
+
+    D_0035C4D0 = mode;
+    D_0035C4E8 = 1;
+    if (mode == 0) {
+        ring_menu_work.state = 1;
+        ring_menu_work.frame_count = 0;
+        ring_menu_work.step = 0;
+        ring_menu_work.result = 0;
+    }
+
+    if (mode == 1) {
+        ring_menu_work.state = 0x16;
+        ring_menu_work.frame_count = 0;
+        ring_menu_work.step = 0;
+        ring_menu_work.result = 0;
+    }
+
+    if (mode == 2) {
+        ring_menu_work.state = 0x14;
+        ring_menu_work.step = 8;
+        ring_menu_work.frame_count = 0;
+        ring_menu_work.result = 0;
+    }
+
+    D_0035C50C = -0x80;
+    D_0035C510 = ring_menu_work.page_index * 16 + 0x70;
+    D_0035C504 = -0x80;
+    D_0035C508 = ring_menu_work.page_index * 16 + 0x70;
+    item_cursor_interp.duration = 0;
+    D_0035C4D4 = 0;
+    for (i = 0; i < 64; i++) {
+        D_0035C4D4 += magic_level_table[i];
+    }
+
+    for (i = 7; i >= 0; i--) {
+        ring_menu_work.equip_slots[i] = 0;
+    }
+
+    ring_menu_buffer = buffer;
+    bytes = buffer;
+    for (n = 0; n < sizeof(RingMenuBuffer); n++) {
+        *bytes++ = 0;
+    }
+
+    ring_menu_list_entries = ring_menu_buffer->list_items;
+    func_001BB030();
+    item_act_g_reset_cd_req();
+    item_act_g_play_cancel_sfx(1);
+}

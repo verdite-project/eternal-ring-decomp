@@ -17,7 +17,6 @@ extern u32 D_00212730[];
 extern u32 ring_icon_flags[];
 extern u32 item_icon_flags[];
 extern u32 ring_owned_counts[];
-extern u32 magic_level_table[];
 extern u32 memory_work_buf_primary[];
 extern s32 D_0035B8E4;
 #endif

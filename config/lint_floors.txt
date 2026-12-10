@@ -11,7 +11,7 @@ label_funcs               969   # game function names in symbol_addrs.txt with a
 label_files               684   # game .c file names with a work-batch label, fragment letter or fragment number
 d_refs                   1350   # references to D_XXXXXXXX placeholders
 raw_offset                 67   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
-ptr_casts                 288   # pointer casts (rough)
+ptr_casts                 286   # pointer casts (rough)
 fn_casts                    9   # casts to a function-pointer type other than CALL_UNPROTOTYPED (rule 15)
 volatile                   37   # `volatile` without a comment on the same or the previous line
 aligned                    18   # `__attribute__((aligned` without a comment on the same or the previous line

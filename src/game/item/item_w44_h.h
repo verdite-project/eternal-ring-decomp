@@ -18,5 +18,4 @@ extern s8 D_00345DD8[][0x50];
 extern ItemW44HParticleUpdateFn D_00349680[];
 extern ItemW44HParticle *D_0035B8D8;
 extern const s8 D_0035C1E8[];
-extern s32 D_0035C4E8;
 #endif
