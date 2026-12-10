@@ -2,9 +2,10 @@
 #include "common.h"
 #include "save/save_menu.h"
 #include "game/math.h"
+#include "game_work.h"
 
 void script_op_set_fog_range(ScriptMenuCmd *cmd) {
-    SaveMenuDisplayFog *fog = &stage_control->fog;
+    StageFog *fog = &stage_control->fog;
 
     cmd->active = 0;
     fog->fog_near = cmd->slots[0].value.as_f32;

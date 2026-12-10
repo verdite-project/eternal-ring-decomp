@@ -5,13 +5,8 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
-
-typedef struct {
-    u8 pad_00[0x04]; /* 0x00 */
-    u16 active_slots; /* 0x04 */
-} GameLoopDStageControl;
+#include "game_work.h"
 
 extern f32 D_001F5900[];
 extern f32 game_camera_rot[];
-extern GameLoopDStageControl *stage_control;
 #endif

@@ -62,7 +62,7 @@ void game_loop_a_send_vif1_light_packet(void *call_addr, sceVu0FMATRIX *view_mat
     *cursor++ = 0;
     *cursor++ = 0x6C010014;
     *cursor++ = 0x30000001;
-    *cursor++ = (u32)stage_control->fog_vec;
+    *cursor++ = (u32)stage_control->fog.fog_vec;
     *cursor++ = 0;
     *cursor++ = 0;
     *cursor++ = 0x20000000;

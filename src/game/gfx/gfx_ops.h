@@ -5,17 +5,12 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game_work.h"
 
 typedef struct {
     u8 pad_00[0x5A];
     u8 flags_5a;
 } GfxSubFlagObj;
-
-typedef struct {
-    u16 slot_count;
-    u16 prop_count;
-    u16 active_slots;
-} GfxStageControl;
 
 typedef struct {
     u8 pad_00[0x319];
@@ -33,5 +28,4 @@ extern const Vec4 D_003543A0;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
-extern GfxStageControl *stage_control;
 #endif

@@ -26,18 +26,6 @@ typedef struct {
 } ScriptMenuCmd;
 
 typedef struct {
-    u8 pad_00[0x40]; /* 0x00 */
-    f32 fog_vec[2]; /* 0x40 */
-    f32 fog_near; /* 0x48 */
-    f32 fog_far; /* 0x4C */
-} SaveMenuDisplayFog;
-
-typedef struct {
-    u8 pad_00[0x80]; /* 0x00 */
-    SaveMenuDisplayFog fog; /* 0x80 */
-} SaveMenuDisplayEnv;
-
-typedef struct {
     f32 vec0[4]; /* 0x00 */
     f32 vec1[4]; /* 0x10 */
     s32 active_flag; /* 0x20 */
@@ -50,7 +38,6 @@ extern u8 player_combat_flag[];
 extern GameWork game_work_state;
 extern SaveMenuCameraAnchor save_camera_anchor;
 extern SaveMenuCameraAnchor save_camera_anchor_backup;
-extern SaveMenuDisplayEnv *stage_control;
 
 extern void *effect_w29_b_spawn_spell(s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
 void script_op_set_fog_range(ScriptMenuCmd *cmd);

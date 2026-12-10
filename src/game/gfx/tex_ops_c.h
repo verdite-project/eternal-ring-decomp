@@ -4,19 +4,13 @@
 
 #include "common.h"
 #include "actor.h"
-
-typedef struct {
-    u16 slot_count; /* 0x00 */
-    u16 prop_count; /* 0x02 */
-    u16 active_slots; /* 0x04 */
-} TexOpsCStageControl;
+#include "game_work.h"
 
 typedef void (*TexOpsCCallback)(ModelInstance *slot);
 
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
-extern TexOpsCStageControl *stage_control;
 extern TexOpsCCallback model_slot_callbacks[];
 
 extern void Vu0_ApplyMatrixNoTranslate(f32 *dst, void *matrix, f32 *vec);

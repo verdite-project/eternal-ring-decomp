@@ -13,11 +13,6 @@ typedef struct {
 } CoreW32DSpellEntry;
 
 typedef struct {
-    u8 pad_00[0x04]; /* 0x00 */
-    u16 active_slots; /* 0x04 */
-} CoreW32DStageControl;
-
-typedef struct {
     u32 pad_00; /* 0x00 */
     u8 *primary_base; /* 0x04 */
 } CoreW32DMemoryArena;
@@ -30,7 +25,6 @@ extern CoreW32DMemoryArena *memory_arena;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_actor_model_slots;
 extern u8 *spell_entry_table;
-extern CoreW32DStageControl *stage_control;
 extern u32 D_01ADE260[];
 extern u32 D_01ADE2E0[];
 

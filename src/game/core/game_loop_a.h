@@ -4,14 +4,10 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "game_work.h"
 
 #define GAME_LOOP_A_SPR_BASE 0x70000000
 #define GAME_LOOP_A_SPR ((GameLoopASpr *)GAME_LOOP_A_SPR_BASE)
-
-typedef struct {
-    u8 pad_00[0xC0]; /* 0x00 */
-    f32 fog_vec[4]; /* 0xC0 */
-} GameLoopADisplayEnv;
 
 typedef struct {
     u32 words[4]; /* 0x00 */
@@ -22,7 +18,6 @@ typedef struct {
     GameLoopAQuad tag_90; /* 0x90 */
 } GameLoopASpr;
 
-extern GameLoopADisplayEnv *stage_control;
 extern u32 D_01ADC700[];
 extern u32 D_01ADC890[];
 #endif
