@@ -33,5 +33,5 @@ u8 *tex_ops_a_bind_anim_guarded(s32 guard_flag, u8 *data, ModelInstance *model, 
         return data;
     }
 
-    return func_001126A0(data, model, relocate);
+    return ModelAnim_BindClip(data, model, relocate);
 }

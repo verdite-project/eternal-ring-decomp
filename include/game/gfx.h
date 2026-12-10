@@ -120,6 +120,21 @@ typedef union {
     u8 *ptr;
 } TextureChunkAddr;
 
+/* An animation track's keyframe address, summed as an integer when a clip is bound: the pack
+   stores an offset from the clip start. */
+typedef union {
+    u32 offset;
+    AnimKeyframe *ptr;
+} AnimKeyframeAddr;
+
+/* A position in an animation clip as it is bound: the clip header, then its tracks, then their
+   keyframes. */
+typedef union {
+    u8 *byte;
+    AnimClip *clip;
+    AnimTrack *track;
+} AnimClipCursor;
+
 /* The second half of a GS area save buffer: the pages at 0x2240 go to buffer + this. */
 #define VRAM_SAVE_HALF 0x40000
 
@@ -178,7 +193,7 @@ typedef struct {
     u8 pad_08[8];
 } ModelPackHeader;
 
-/* An animation pack: clip_count clips, each bound by func_001126A0, follow this header and a
+/* An animation pack: clip_count clips, each bound by ModelAnim_BindClip, follow this header and a
    0x10-byte record per clip. */
 typedef struct {
     u32 clip_count;
@@ -319,7 +334,7 @@ extern u8 *tex_table_base_ptr;
 void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
 void Vu1_UploadMicroprograms(void);
-u8 *func_001126A0(u8 *data, ModelInstance *model, s32 relocate);
+u8 *ModelAnim_BindClip(u8 *data, ModelInstance *model, s32 relocate);
 u8 *ModelAnim_BindPack(u8 *data, ModelInstance *model, s32 relocate);
 u8 *func_00112E18(u8 *data, ModelInstance *model);
 void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
@@ -333,7 +348,7 @@ s32 func_001107F8(s32 alpha_test, s32 alpha_method, s32 alpha_ref, s32 alpha_fai
 u8 *func_00103598(u8 *data, ModelInstance *model, s32 skip_alloc);
 u8 *func_00103CD8(u8 *data, ModelInstance *model);
 u8 *func_001036D0(u8 *data, ModelInstance *model, u8 **tex_cursor);
-u8 *func_001129B0(u8 *data, ModelInstance *model, u8 **tex_cursor);
+u8 *ModelAnim_BindClipToNewBank(u8 *data, ModelInstance *model, u8 **arena);
 u8 *func_00103EC8(u8 *data, ModelInstance *model);
 s32 MovieAudio_SendTwoAreas(s32 first_dest, s32 first_dest_size, s32 second_dest,
         s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,

@@ -16,7 +16,7 @@ typedef struct Bone {
     struct Bone *sibling;
     u8 hidden;
     u8 unk_79;
-    u8 pad_7A[2];
+    u16 unk_7A;
     s32 keyframe_idx;
     u8 pad_80[4];
     void *verts;
@@ -42,6 +42,14 @@ typedef struct ModelOmdSlot {
     u8 pad_0C[4];
 } ModelOmdSlot;
 
+/* One mesh link of an OP2 model (ModelInstance.op2_extra, render flag 0x4000): the part id it
+   follows, replaced by the unk_06 of the animation track with that part id when a clip binds. */
+typedef struct ModelOp2Link {
+    u8 pad_00[8];
+    s32 part_id;
+    s32 resolved;
+} ModelOp2Link;
+
 /* One instance of a model in the world: an actor's body, a prop or a piece of the stage.
    entity_model_slots and the stage's model, prop and actor slot arrays hold them. */
 typedef struct ModelInstance {
@@ -65,7 +73,7 @@ typedef struct ModelInstance {
     u16 flags2;
     u8 *omd_packet_end;
     ModelOmdSlot *omd_slots;
-    void *op2_extra;
+    ModelOp2Link *op2_extra;
     void *hmd_data;
     ActorInfo *info;
     u32 vmd_count;
@@ -141,18 +149,24 @@ typedef struct AnimKeyframe {
 
 /* The header of one animation clip of an AnimBank. */
 typedef struct {
-    u8 pad_00[0xC];
+    u8 pad_00[8];
+    u16 part_count;
+    u8 pad_0A[2];
     u32 duration;
 } AnimClip;
 
-/* The keyframes of one bone in an animation. */
+/* The keyframes of one bone in an animation. The child and sibling links are offsets of other
+   tracks from the clip start (zero for none). */
 typedef struct {
     u16 keyframe_count;
     u8 pad_02[2];
     u16 part_index;
-    u8 pad_06[0x2A];
+    u16 unk_06;
+    u8 pad_08[0x28];
     AnimKeyframe *keyframes;
-    u8 pad_34[0xC];
+    u8 pad_34[4];
+    u32 child_offset;
+    u32 sibling_offset;
 } AnimTrack;
 
 /* A model's loaded animations (ModelInstance.anim_bank). */

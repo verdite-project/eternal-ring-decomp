@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 141 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 143 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 365 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
@@ -666,6 +666,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00126828` | `func_00126828` - -> `Stage_CenterModelsOnCamera` 2 | puts stage models 0 and 1 at the camera x and z each frame, turns model 1 slowly and sets or clears their flags by the camera z; a stage update table hook |
 | 2026-12-10 | `00126338` | `func_00126338` - -> `Stage_Update` 2 | calls stage_update_table[current_stage_id] each frame, then the item-use and examine buttons (func_0012AA70, func_001BCE20) and the turn of a sky model when stage_control asks; called from main |
 | 2026-12-10 | `00123BA8` | `func_00123BA8` - -> `Model_IsBeyondRangeXZ` 3 | returns 1 when the point lies outside the square or the circle of the given radius around the model position in x/z, else 0 |
+| 2026-12-10 | `001126A0` | `func_001126A0` - -> `ModelAnim_BindClip` 3 | Stores an animation clip in the next slot of the model anim bank, relocates its track keyframe offsets and links the bones from the track child/sibling offsets |
+| 2026-12-10 | `001129B0` | `func_001129B0` - -> `ModelAnim_BindClipToNewBank` 3 | Allocates and zeroes an AnimBank from the arena cursor, then binds the clip as ModelAnim_BindClip does (keyframes always relocated) |
 
 ## Functions
 
@@ -774,8 +776,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001122E8` | Texture_CaptureTableToSlot | 1 | Saves the GS area at 0x3C00/0x2240 to the scratchpad and stage_asset_buf_a+0x40000, uploads every chunk of the texture table, stores the result into the slot buffers D_002C48C0/D_002748C0 at slot, then loads the saved area back |
 | `001124E8` | tex_ops_a_load_slot_buffers | 0 | inherited from the handover, not reviewed |
 | `00112638` | tex_ops_a_bind_anim_guarded | 0 | inherited from the handover, not reviewed |
+| `001126A0` | ModelAnim_BindClip | 3 | Stores an animation clip in the next slot of the model anim bank, relocates its track keyframe offsets and links the bones from the track child/sibling offsets |
+| `001129B0` | ModelAnim_BindClipToNewBank | 3 | Allocates and zeroes an AnimBank from the arena cursor, then binds the clip as ModelAnim_BindClip does (keyframes always relocated) |
 | `00112CC8` | tex_ops_a_bind_anim_pack_guarded | 0 | inherited from the handover, not reviewed |
-| `00112D30` | ModelAnim_BindPack | 2 | Takes a 0x110-byte AnimBank from the arena tail (16-aligned, zeroed), sets model->anim_bank, then binds each of the pack header's clip_count clips with func_001126A0 and returns the end |
+| `00112D30` | ModelAnim_BindPack | 2 | Takes a 0x110-byte AnimBank from the arena tail (16-aligned, zeroed), sets model->anim_bank, then binds each of the pack header's clip_count clips with ModelAnim_BindClip and returns the end |
 | `00113110` | core_w28_a_bind_anim_pack_static | 0 | inherited from the handover, not reviewed |
 | `001131C0` | tex_ops_a_hermite_blend | 0 | inherited from the handover, not reviewed |
 | `00113238` | tex_ops_a_select_anim_slot | 0 | inherited from the handover, not reviewed |

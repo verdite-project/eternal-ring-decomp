@@ -28,7 +28,7 @@ u8 *ModelAnim_BindPack(u8 *data, ModelInstance *model, s32 relocate) {
     Memory_ZeroWords(raw, 0x44);
     memory_arena->tail_base += 0x110;
     for (i = 0; i < header->clip_count; i++) {
-        cursor = func_001126A0(cursor, model, relocate);
+        cursor = ModelAnim_BindClip(cursor, model, relocate);
     }
 
     return cursor;
