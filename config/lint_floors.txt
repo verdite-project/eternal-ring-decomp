@@ -4,32 +4,32 @@
 extern_in_c              1421   # `extern` declarations in a .c file
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
-game_headers_in_src       287   # header files under src/game (they belong in include/game/<subsystem>.h)
+game_headers_in_src       282   # header files under src/game (they belong in include/game/<subsystem>.h)
 label_types               191   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
 label_funcs               969   # game function names in symbol_addrs.txt with a work-batch or file label
-label_files               685   # game .c file names with a work-batch label, fragment letter or fragment number
-d_refs                   1381   # references to D_XXXXXXXX placeholders
-raw_offset                 72   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
-ptr_casts                 346   # pointer casts (rough)
+label_files               684   # game .c file names with a work-batch label, fragment letter or fragment number
+d_refs                   1373   # references to D_XXXXXXXX placeholders
+raw_offset                 68   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
+ptr_casts                 294   # pointer casts (rough)
 volatile                   37   # `volatile` without a comment on the same or the previous line
-aligned                    74   # `__attribute__((aligned` without a comment on the same or the previous line
+aligned                    71   # `__attribute__((aligned` without a comment on the same or the previous line
 section                     0   # `__attribute__((section` without a comment on the same or the previous line
 register                    0   # `register` without a comment on the same or the previous line
 asm_in_c                    5   # game .c files with inline asm (asm belongs in a header macro)
 asm_in_h                    0   # header asm outside the policy (a #define'd asm("..." : ...) with a VU0 instruction)
-preproc_if                 32   # #if/#ifdef/#ifndef/#elif in game code (include guards excepted)
+preproc_if                  3   # #if/#ifdef/#ifndef/#elif in game code (include guards excepted)
 nonmatching                 0   # NONMATCHING anywhere
-comment_addr              524   # comments with an address (0x00XXXXXX)
+comment_addr              522   # comments with an address (0x00XXXXXX)
 comment_m2c                 0   # comments mentioning m2c
 comment_match_word          5   # comments saying match/matches/matching/matched (other than `// match:`)
-comment_match_colon       120   # old-style `// match:` comments
-comment_regs               33   # comments naming CPU registers ($v0, a0, s1, ra ...)
-comment_offsets          2386   # offset comments on struct members (`s32 x; /* 0x1C */`)
+comment_match_colon       103   # old-style `// match:` comments
+comment_regs               32   # comments naming CPU registers ($v0, a0, s1, ra ...)
+comment_offsets          2333   # offset comments on struct members (`s32 x; /* 0x1C */`)
 non_ascii                   0   # lines with non-ASCII bytes
 m2c_locals                  0   # m2c-style names in code (temp_, var_, phi_, spXX, argN)
 hex_names                   0   # offset-style names (f1B4, s44, p0C)
 match_artifacts             0   # permuter leftovers (new_var, dummy)
-raw_types                 588   # raw C types in code (int, unsigned, short, long, float, double)
+raw_types                 248   # raw C types in code (int, unsigned, short, long, float, double)
 inline_address              0   # raw addresses in code ((u32 *)0x1000B000, 0x7000xxxx) outside a #define
 proto_conflict            110   # a prototype that disagrees with the definition (or most declarations)
 data_conflict               2   # a global declared with another type/shape than its definition (or most declarations)
@@ -39,5 +39,5 @@ function_order              0   # functions of a .c file out of address order
 forbidden_files             0   # generated or disc-derived files committed
 format                      0   # files tools/format.py --check (with uncrustify) would change
 period_warnings             0   # warnings from the period compiler on game units
-clang_errors                3   # modern clang errors (-fsyntax-only, 32-bit MIPS), each distinct one once
+clang_errors                1   # modern clang errors (-fsyntax-only, 32-bit MIPS), each distinct one once
 clang_warnings            146   # modern clang warnings (-Wall -Wextra), each distinct one once
