@@ -4,19 +4,11 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/debug.h"
 
-typedef struct {
-    u8 pad00[4]; /* 0x00 */
-    f32 *target; /* 0x04 */
-    f32 step; /* 0x08 */
-    f32 min_val; /* 0x0C */
-    f32 max_val; /* 0x10 */
-} TunerF32Field;
-
-void debug_tune_f32_default(TunerF32Field *entries, s32 count);
+void debug_tune_f32_default(DebugTuneF32 *entries, s32 count);
 void func_0012EEB0(f32 *out);
-void func_0012F418(TunerF32Field *entries, s32 count, void *unused, s32 wrap);
 s32 func_0012C208(ActorCtrl *slot, s32 mode);
 
-extern s32 D_0035B9A0[];
+extern char D_0035B9A0[];
 #endif

@@ -13,8 +13,8 @@ void enemy_debug_menu_edit_scale(
     f32 *target;
 
     target = &tune_data->tune_scale;
-    D_00330638[0].target = target;
-    D_00330638[1].target = target;
+    D_00330638[0].value = target;
+    D_00330638[1].value = target;
     debug_tune_f32_default(D_00330638, 2);
     ctrl->actor->tune_scale = tune_data->tune_scale;
     if (pad_debug_buttons_held & pad_debug_buttons_pressed & 0x4000) {

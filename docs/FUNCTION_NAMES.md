@@ -335,6 +335,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012B540` | `func_0012B540` - -> `Actor_PlayAnim` 3 | Checks the id against the bank clip count, sets the channel loop/active bits and channel anim, and restarts every bone of the channel at keyframe 0 (entity_act_c_try_play_anim plays through it). |
 | 2026-12-10 | `0012B0D0` | `func_0012B0D0` - -> `Actor_ResetAnimPose` 3 | Puts every bone back on the first key of animation 0 (position, rotation, scale copied, channel 1, frame 0) and clears the eight channel anims to 0xFF. |
 | 2026-12-10 | `0012CE88` | `func_0012CE88` - -> `Actor_CalcStrafeSign` 2 | Returns +1/-1: toward the anchor when the actor is out of its bounds, else from the sign of the target yaw difference; callers scale strafe speeds by it (entity_actor_move_strafe in map_w44_a2.c). |
+| 2026-12-10 | `0012F1D8` | `func_0012F1D8` - -> `DebugTune_EditS16` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with entity_w46_h_step_s16_range. |
+| 2026-12-10 | `0012F2F0` | `func_0012F2F0` - -> `DebugTune_EditS32` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_s32. |
+| 2026-12-10 | `0012F418` | `func_0012F418` - -> `DebugTune_EditF32` 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_f32. |
 
 ## Functions
 
@@ -597,6 +600,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012EAF8` | entity_act_h_transpose_matrix | 0 | inherited from the handover, not reviewed |
 | `0012EB60` | entity_act_h_rot_matrix_x | 0 | inherited from the handover, not reviewed |
 | `0012F158` | entity_get_target_vec | 0 | inherited from the handover, not reviewed |
+| `0012F1D8` | DebugTune_EditS16 | 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with entity_w46_h_step_s16_range. |
+| `0012F2F0` | DebugTune_EditS32 | 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_s32. |
+| `0012F418` | DebugTune_EditF32 | 3 | Debug value editor: once per frame, select toggles it, debug up/down move a cursor over the entries (skipping NULL values) and left/right step the chosen value in its range with debug_adjust_f32. |
 | `0012F540` | debug_tune_f32_default | 0 | inherited from the handover, not reviewed |
 | `0012F550` | debug_adjust_f32 | 0 | inherited from the handover, not reviewed |
 | `0012F5F8` | debug_adjust_s32 | 0 | inherited from the handover, not reviewed |

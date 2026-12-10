@@ -13,7 +13,7 @@ void enemy_debug_menu_edit_flags(EnemyDebugPanel *panel, ActorCtrl *ctrl, EnemyD
         D_00330458[index].value = &flags->flags[index];
     }
 
-    func_0012F1D8(D_00330458, 7, D_0035C1B8, 1);
+    DebugTune_EditS16(D_00330458, 7, D_0035C1B8, 1);
     if (pad_debug_buttons_held & pad_debug_buttons_pressed & 0x4000) {
         enemy_debug_menu_set_state(&panel->base, (EnemyDebugMenuFn)func_00157B60);
     }
@@ -43,7 +43,7 @@ void enemy_debug_menu_edit_params(
         D_003304C8[8 + index * 2].value = &group->pairs[index].high;
     }
 
-    func_0012F1D8(D_003304C8, 0x13, D_0035C1B8, 0);
+    DebugTune_EditS16(D_003304C8, 0x13, D_0035C1B8, 0);
     panel->base.selected = selected;
     if (pad_debug_buttons_held & pad_debug_buttons_pressed & 0x4000) {
         enemy_debug_menu_set_state(&panel->base, (EnemyDebugMenuFn)func_00157B60);

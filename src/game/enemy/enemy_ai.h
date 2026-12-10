@@ -9,6 +9,7 @@
 #include "entity/entity_ops.h"
 #include "actor.h"
 #include "game/enemy.h"
+#include "game/debug.h"
 
 typedef struct {
     EnemyDebugMenu base; /* 0x00 */
@@ -16,23 +17,15 @@ typedef struct {
 } EnemyDebugPanel;
 
 typedef struct {
-    char *label; /* 0x00 */
-    void *value; /* 0x04 */
-    u16 step; /* 0x08 */
-    u16 flags; /* 0x0A */
-    s32 max_val; /* 0x0C */
-} EnemyDebugEditField;
-
-typedef struct {
     u8 pad00[0x190]; /* 0x000 */
-    u16 flags[8]; /* 0x190 */
+    s16 flags[8]; /* 0x190 */
 } EnemyDebugFlags;
 
 typedef struct {
-    u16 values_a[8]; /* 0x00 */
+    s16 values_a[8]; /* 0x00 */
     struct {
-        u16 low;
-        u16 high;
+        s16 low;
+        s16 high;
     } pairs[8]; /* 0x10 */
 } EnemyDebugParamGroup; /* 0x30 */
 
@@ -87,18 +80,16 @@ void particle_init_flash(ParticleEffect *particle);
 void particle_init_orbit(ParticleEffect *particle);
 void particle_update_reset_color(ParticleEffect *particle);
 
-extern EnemyDebugEditField D_00330458[];
-extern EnemyDebugEditField D_003304C8[];
+extern DebugTuneS16 D_00330458[];
+extern DebugTuneS16 D_003304C8[];
 extern s32 pad_debug_buttons_held;
 extern s32 pad_debug_buttons_pressed;
-extern s32 D_0035C1B8[];
-extern TunerF32Field D_00330638[];
-extern TunerF32Field D_00330660[];
+extern char D_0035C1B8[];
+extern DebugTuneF32 D_00330638[];
+extern DebugTuneF32 D_00330660[];
 extern ActorTargetRange enemy_debug_transform;
 extern ShockwaveCallback D_003306E8[];
 extern f32 sin_cos_table[];
 extern ParticleCallback D_00330738[];
 extern ParticleCallback D_00330830[];
-
-void func_0012F1D8(EnemyDebugEditField *entries, s32 count, s32 *selected, s32 wrap);
 #endif

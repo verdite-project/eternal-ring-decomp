@@ -3,6 +3,33 @@
 
 #include "common.h"
 
+/* One line of a debug value editor (DebugTune_EditS16, DebugTune_EditS32, DebugTune_EditF32):
+   its label, the value it edits (NULL lines are skipped), the step and the range. */
+typedef struct DebugTuneS16 {
+    char *label;
+    s16 *value;
+    s16 step;
+    s16 min_val;
+    s16 max_val;
+    u8 pad_0E[2];
+} DebugTuneS16;
+
+typedef struct DebugTuneS32 {
+    char *label;
+    s32 *value;
+    s32 step;
+    s32 min_val;
+    s32 max_val;
+} DebugTuneS32;
+
+typedef struct DebugTuneF32 {
+    char *label;
+    f32 *value;
+    f32 step;
+    f32 min_val;
+    f32 max_val;
+} DebugTuneF32;
+
 /* One corner of a glyph sprite as the GIF packs it: UV, RGBAQ and XYZ2. */
 typedef struct {
     s32 tex_u;
@@ -48,6 +75,9 @@ typedef struct {
     char text[0x800];
 } TextLog;
 
+void DebugTune_EditS16(DebugTuneS16 *entries, s32 count, char *format, s32 wrap);
+void DebugTune_EditS32(DebugTuneS32 *entries, s32 count, char *format, s32 wrap);
+void DebugTune_EditF32(DebugTuneF32 *entries, s32 count, char *format, s32 wrap);
 void TextLog_LoadFont(s32 font_base, s32 palette_base);
 void TextLog_SetWindow(s32 window_x, s32 window_y, s32 width, s32 height, s32 offset_x,
         s32 offset_y, s32 screen_width, s32 screen_height, s32 depth);
