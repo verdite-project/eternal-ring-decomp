@@ -3036,6 +3036,7 @@ vu1_microprogram_2 = 0x003533F0; // type:label (VU1 microprogram 2 VIF1 DMA pack
 vu1_microprogram_3 = 0x003538D0; // type:label (VU1 microprogram 3 VIF1 DMA packet)
 effect_scale_one_vec4 = 0x00355BD0; // type:label (const 1.0f unit scale vec4)
 effect_color_128_vec4 = 0x00355BE0; // type:label (const 128.0f neutral RGBA vec4)
+effect_color_32_vec4 = 0x00355CE0; // type:label (const 32.0f grey RGBA vec4, alpha 128)
 player_spell_scale_vec4 = 0x00355DB0; // type:label (const player spell scale vec4 (2.5, 2.5, 2.5, 1.0))
 game_frame_counter = 0x0035B810; // type:u32 (global frame counter)
 pad_enabled = 0x0035B818; // type:s32 (controller polling enabled flag)
