@@ -12,10 +12,21 @@ void Stalker_Init(ActorCtrl *ctrl) {
     ctrl->on_hit_b = model_behav_stalk_on_damage;
     ctrl->on_update = model_behav_stalk_update;
     ctrl->push_scale = 0.2f;
-    entity_w31_d_queue_step_handler(ctrl, func_00137428);
+    entity_w31_d_queue_step_handler(ctrl, ACTOR_VALUE_STEP(Stalker_Idle));
 }
 
-INCLUDE_ASM(func_00137428);
+ActorStepFn Stalker_Idle(ActorCtrl *ctrl) {
+    if (ctrl->step_state == 0) {
+        entity_w44_e_set_forward_velocity(ctrl, 0.0f);
+        ctrl->step_state++;
+    }
+
+    entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x3C, 1, 0.05f);
+    entity_w31_d_turn_toward_target(ctrl, 50.0f);
+
+    return entity_w41_b_set_band_step_handler(ctrl, Stalker_MeleeAttack, model_behav_stalk_approach,
+            model_behav_stalk_wait, model_behav_stalk_retreat, NULL);
+}
 
 void Stalker_MeleeAttack(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
@@ -36,7 +47,8 @@ void Stalker_MeleeAttack(ActorCtrl *ctrl, ModelInstance *actor) {
 
         if (entity_motion_op_ba30(actor, 9) != 0) {
             if (entity_w41_b_set_band_step_handler(ctrl, NULL, model_behav_stalk_approach,
-                        model_behav_stalk_wait, model_behav_stalk_retreat, func_00137428) != NULL) {
+                        model_behav_stalk_wait, model_behav_stalk_retreat,
+                        ACTOR_VALUE_STEP(Stalker_Idle)) != NULL) {
                 return;
             }
 

@@ -1122,6 +1122,7 @@ ModelCombat_DodgeJump = 0x00137028; // type:func
 model_behav_try_dodge = 0x001371C0; // type:func
 model_behav_can_dodge_dir = 0x001372E8; // type:func
 Stalker_Init = 0x001373E0; // type:func
+Stalker_Idle = 0x00137428; // type:func
 Stalker_MeleeAttack = 0x001374C8; // type:func
 model_behav_stalk_approach = 0x001375E8; // type:func
 model_behav_stalk_wait = 0x00137658; // type:func

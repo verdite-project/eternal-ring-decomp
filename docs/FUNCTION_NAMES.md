@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 146 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 147 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -267,6 +267,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00133458` | `func_00133458` - -> `ActorCombat_LeapAttack` 2 | gives up if the target is 150 below, winds up with anim 9, entity_act_f_launch_jump + sfx 3, hits while airborne (frames 30-999) under gravity, lands with anim 13 and re-picks |
 | 2026-12-10 | `001325E8` | `func_001325E8` - -> `ActorDebug_PlaceAtCamera` 2 | keeps the actor at a debug-pad adjustable offset (default 500 ahead) from the camera, rotated by the camera yaw, at eye height; returns to ActorDebug_RunMenu on confirm |
 | 2026-12-10 | `00131D40` | `func_00131D40` - -> `Actor_Update` 2 | per-frame controller update: spell mark countdown, death (on_damage) and hit (on_hit_a/b) dispatch, step_timer++, runs actor_step_modes[step_mode], wraps the model rotation to -pi..pi and calls on_update |
+| 2026-12-10 | `00137428` | `func_00137428` - -> `Stalker_Idle` 2 | stops, loops anim 0, turns to the target and picks the next step by distance band (Stalker_MeleeAttack, approach, wait, retreat); the step Stalker_Init queues |
 
 ## Functions
 
@@ -717,6 +718,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001371C0` | model_behav_try_dodge | 0 | inherited from the handover, not reviewed |
 | `001372E8` | model_behav_can_dodge_dir | 0 | inherited from the handover, not reviewed |
 | `001373E0` | Stalker_Init | 2 | sets the stalker update and damage callbacks (model_behav_stalk_update, model_behav_stalk_on_damage), push scale 0.2 and queues the stalker idle step |
+| `00137428` | Stalker_Idle | 2 | stops, loops anim 0, turns to the target and picks the next step by distance band (Stalker_MeleeAttack, approach, wait, retreat); the step Stalker_Init queues |
 | `001374C8` | Stalker_MeleeAttack | 2 | plays attack animation 9 once, its swing sound at frame 35 and applies one hit between frames 30 and 85 (hit_flag), then hands over to the distance-band step handlers |
 | `001375E8` | model_behav_stalk_approach | 0 | inherited from the handover, not reviewed |
 | `00137658` | model_behav_stalk_wait | 0 | inherited from the handover, not reviewed |

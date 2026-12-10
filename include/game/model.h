@@ -36,7 +36,7 @@ void model_act_a_init_flyer(ActorCtrl *ctrl);
 void model_act_a_flyer_move(ActorCtrl *ctrl);
 void model_behav_arena_effect(ActorCtrl *ctrl, f32 *pos);
 void Stalker_Init(ActorCtrl *ctrl);
-void func_00137428(ActorCtrl *ctrl);
+ActorStepFn Stalker_Idle(ActorCtrl *ctrl);
 void Stalker_MeleeAttack(ActorCtrl *ctrl, ModelInstance *target);
 void Stalker_KeepDistance(ActorCtrl *ctrl, f32 target_dist);
 void Sentinel_MeleeStrike(ActorCtrl *ctrl, ModelInstance *actor);
