@@ -40,6 +40,5 @@ extern f32 sin_cos_table[];
 
 void effect_fx_sprite_expand_update(EffectFx *effect);
 void effect_fx_glow_b_init(EffectFx *effect);
-void effect_fx_orient_from_vel(EffectFx *effect);
 void effect_fx_float_ember_init(EffectFx *effect);
 #endif

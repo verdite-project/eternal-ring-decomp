@@ -198,6 +198,8 @@ void func_0015D388(Particle *particle);
 void Particle_InitToss(Particle *particle);
 void Particle_UpdateToss(Particle *particle);
 void Particle_InitOrientedToss(Particle *particle);
+void Particle_UpdateFadingToss(Particle *particle);
+void Particle_OrientToVelocity(Particle *particle);
 void Particle_FadeColorInOut(Particle *particle);
 void Particle_InitFlyDrop(Particle *particle);
 void Particle_UpdateFlyDrop(Particle *particle);

@@ -12,9 +12,9 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 137 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 139 |
 | 1 | subsystem clear, exact role guessed | 3 |
-| 0 | best guess | 1819 |
+| 0 | best guess | 1818 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -258,6 +258,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00163840` | `func_00163840` - -> `Sound_LoadStageBgm` 2 | loads the stage BGM voice (banks 2/3) and its one or four sequences into bgm_driver_state, mode 2 for four stage kinds |
 | 2026-12-10 | `00163CA8` | `func_00163CA8` - -> `Sound_UpdateBgm` 2 | per frame: steps the BGM fade, and when the sequence ends picks the next slot (day/evening/night/morning by game_clock_state.hour in mode 1, alternating in mode 2) and plays it |
 | 2026-12-10 | `001649F8` | `func_001649F8` - -> `Sound_UpdateSeVoices` 2 | per frame over se_voice_slots: ends one-shots after 10 frames, keeps 3D voices volume/pan/bend from func_001768F0 (note on, controls, note off), fades state-100 voices by 4 |
+| 2026-12-10 | `00161CB8` | `func_00161CB8` - -> `Particle_UpdateFadingToss` 2 | the toss kind step (ParticleWorkToss): moves by vel, gravity on vel[1], shrinks the scale, orients to the velocity, then Particle_FadeColorInOut |
+| 2026-12-10 | `00161E00` | `effect_fx_orient_from_vel` 0 -> `Particle_OrientToVelocity` 2 | sets rot from the toss velocity (yaw atan2 x/z, pitch atan2 -y/xz) plus a quarter turn unless flag 0x100 |
 
 ## Functions
 
@@ -1462,7 +1464,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00161898` | Particle_InitToss | 2 | Init callback of particle kind 55: sets pitch_idx/yaw_idx from rot[0..1] and the launch velocity speed * direction that Particle_UpdateToss moves it by |
 | `00161968` | Particle_UpdateToss | 2 | Update callback of kind 55: moves by the velocity, adds gravity (thousandths of 0.294) to it, shrinks the scale to zero, fades the colour in until fade_start and out after |
 | `00161BC0` | Particle_InitOrientedToss | 2 | Init callback of particle kind 56: launch velocity as Particle_InitToss, then a quarter turn on rot[0] unless flags bit 8 and rot[0] negated; the kind 56 update falls like Particle_UpdateToss and turns the particle along its velocity (effect_fx_orient_from_vel) |
-| `00161E00` | effect_fx_orient_from_vel | 0 | inherited from the handover, not reviewed |
+| `00161CB8` | Particle_UpdateFadingToss | 2 | the toss kind step (ParticleWorkToss): moves by vel, gravity on vel[1], shrinks the scale, orients to the velocity, then Particle_FadeColorInOut |
+| `00161E00` | Particle_OrientToVelocity | 2 | sets rot from the toss velocity (yaw atan2 x/z, pitch atan2 -y/xz) plus a quarter turn unless flag 0x100 |
 | `00161EA8` | Particle_FadeColorInOut | 2 | Raises colour by color_step toward 255 while the timer is above fade_start, then sets color_step to colour / fade_start and lowers colour toward 0; called by the toss kind update. |
 | `00161FC8` | Particle_InitFlyDrop | 2 | Init callback of a particle kind in the kind init table (D_00330738): sets the launch velocity from speed, pitch and yaw, and a timer of flight + hold + fall; the update (func_00162108) flies, hangs, then drops it to the floor. |
 | `00162108` | Particle_UpdateFlyDrop | 2 | Update callback of the Particle_InitFlyDrop kind (D_00330830): flies while the timer is above duration + fade_start, hangs, then slows the velocity to a third and falls via Particle_FlyDropFall. |
