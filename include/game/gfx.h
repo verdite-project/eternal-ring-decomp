@@ -194,10 +194,6 @@ u8 *func_00103EC8(u8 *data, ModelInstance *model);
 s32 MovieAudio_SendTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest,
         s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
         s32 second_src_size);
-s32 Movie_CopyTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest, s32 second_dest_size,
-        u8 *first_src, s32 first_src_size, u8 *second_src, s32 second_src_size);
-s32 MovieVideo_CopyTwoAreas(u8 *dest0, s32 dest0_size, u8 *dest1, s32 dest1_size, u8 *source0,
-        s32 source0_size, u8 *source1, s32 source1_size);
 s32 func_00114450(s32 entity, s32 param);
 void func_001132B0(ModelInstance *model);
 s32 tex_ops_c_is_anim_finished(ModelInstance *model);

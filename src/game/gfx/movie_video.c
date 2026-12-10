@@ -4,9 +4,14 @@
 #include "sdk/eeregs.h"
 #include <libkernl_internal.h>
 #include "sdk/stdio.h"
+#include "sdk/string.h"
 #include "game/gfx.h"
 #include "game/input.h"
 #include "game/save.h"
+
+static s32 MovieVideo_CopyTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest,
+        s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
+        s32 second_src_size);
 
 int MovieVideo_Init(MovieVideoDecoder *decoder, u8 *work_area, int work_area_size, u8 *data,
         MovieDmaTag *tags, int block_count, MovieTimeStamp *stamps, int stamp_capacity) {
@@ -210,4 +215,28 @@ int Movie_OnMpegTimeStamp(sceMpeg *mpeg, MovieStampCallbackData *callback_data, 
     callback_data->dts = stamp.dts;
 
     return 1;
+}
+
+static s32 MovieVideo_CopyTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest,
+        s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
+        s32 second_src_size) {
+    if (first_dest_size + second_dest_size < first_src_size + second_src_size) {
+        return 0;
+    }
+
+    if (first_src_size >= first_dest_size) {
+        memcpy(first_dest, first_src, first_dest_size);
+        memcpy(second_dest, first_src + first_dest_size, first_src_size - first_dest_size);
+        memcpy(second_dest + first_src_size - first_dest_size, second_src, second_src_size);
+    } else if (second_src_size >= first_dest_size - first_src_size) {
+        memcpy(first_dest, first_src, first_src_size);
+        memcpy(first_dest + first_src_size, second_src, first_dest_size - first_src_size);
+        memcpy(second_dest, second_src + first_dest_size - first_src_size,
+                second_src_size - (first_dest_size - first_src_size));
+    } else {
+        memcpy(first_dest, first_src, first_src_size);
+        memcpy(first_dest + first_src_size, second_src, second_src_size);
+    }
+
+    return first_src_size + second_src_size;
 }
