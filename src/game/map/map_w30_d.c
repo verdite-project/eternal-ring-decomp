@@ -11,7 +11,7 @@ void map_w30_d_enter(ActorCtrl *ctrl) {
 }
 
 void map_w30_d_init(ActorCtrl *ctrl, ModelInstance *init_arg) {
-    func_0012B0D0(init_arg);
+    Actor_ResetAnimPose(init_arg);
     ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 2, 0xC, 1);

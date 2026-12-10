@@ -5,7 +5,7 @@
 #include "game/entity.h"
 
 void Orb_Init(ActorCtrl *ctrl, ModelInstance *actor) {
-    func_0012B0D0(actor);
+    Actor_ResetAnimPose(actor);
     ctrl->on_update = effect_orb_update;
     ctrl->on_check_guard = effect_orb_check_child_hit;
     ACTOR_WORK(ctrl, ActorWorkLinkedFx)->linked = NULL;

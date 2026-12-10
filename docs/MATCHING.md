@@ -317,6 +317,19 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   register and copied with `mov.s`.** `Stalker_ChaseTarget` (`stalker_chase.c`) passes
   `D_0035BBEC * PI / 180.0f` twice to `entity_act_h_rand_signed_range_f32`; a local
   computes into a temporary first.
+- **A loop bound written as `sizeof` compares unsigned (`sltiu`).** `Actor_ResetAnimPose`
+  (`anim_reset.c`) clears the eight channel anims with the counter of the bone loop; retail
+  tests it with `sltiu` while the bone loop uses `slt`. `(u32)i < sizeof(actor->channel_anims)`
+  matches; `i < 8` gives `slti`, and a separate `u32` counter takes other registers (19 of 43
+  differ).
+- **A quadword copy of an `f32[4]` is a 128-bit integer assignment.** The same function copies
+  a keyframe's position, rotation and scale into the bone with `lq`/`sq`: `VEC4_COPY`
+  (`common.h`, through `Uint128`) gives that; the same assignment through `Vec4` gives `ld`/`sd`
+  pairs.
+- **A function of another unit can be inlined in retail.** `Actor_WorldToLocalPos`
+  (`actor_local_point.c`) carries the body of `entity_actor_world_to_local_delta`
+  (`entity_ctrl2.c`): with the call, or the body written out, the matrix address stays in a
+  saved register (35 of 36 differ); with the body as a `static inline` it matches.
 - **The colour-step statements of an init callback are part of the store-order search.**
   `Particle_InitGrowTumble` (`particle_tumble.c`) matches only with its three colour-step
   divides between the growth store and the scale stores (all 5,040 orders of the other stores

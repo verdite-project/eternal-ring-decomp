@@ -112,7 +112,20 @@ typedef struct {
     f32 unk_64;
 } BoneFxHandle;
 
-typedef struct AnimKeyframe AnimKeyframe;
+/* One key of an AnimTrack (0x80 bytes): the frame it starts at, the frames to the next key,
+   and the bone position, rotation and scale with the Hermite tangents of the first two. */
+typedef struct AnimKeyframe {
+    u16 frame_time;
+    u16 duration;
+    u8 pad_04[0xC];
+    f32 pos[4];
+    f32 pos_in_tan[4];
+    f32 pos_out_tan[4];
+    f32 rot[4];
+    f32 rot_in_tan[4];
+    f32 rot_out_tan[4];
+    f32 scale[4];
+} AnimKeyframe;
 
 /* The header of one animation clip of an AnimBank. */
 typedef struct {

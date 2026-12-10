@@ -37,7 +37,7 @@ void mapobj_drake_enter_init(ActorCtrl *ctrl) {
 }
 
 void mapobj_drake_init(ActorCtrl *ctrl, void *init_arg) {
-    func_0012B0D0(init_arg);
+    Actor_ResetAnimPose(init_arg);
     ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
     mapobj_drake_set_aim_target(ctrl, 0.0f);

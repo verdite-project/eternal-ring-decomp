@@ -5,8 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x40]; /* 0x00 */
-    f32 rot[4]; /* 0x40 */
-} CollisionW37AKeyframe;
 #endif

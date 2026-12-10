@@ -35,6 +35,9 @@ typedef struct {
     /* 16-byte aligned like sceVu0FVECTOR: copies are lq/sq */
 } __attribute__((aligned(16))) Vec4;
 
+/* Copies a 16-byte aligned f32[4] as one quadword (lq/sq). */
+#define VEC4_COPY(dst, src) (*(Uint128 *)(dst) = *(Uint128 *)(src))
+
 typedef struct {
     f32 pos[4];
     f32 rot[4];

@@ -333,6 +333,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012CC68` | `func_0012CC68` - -> `Actor_CalcBoneTargetAngles` 3 | Transforms a world point into a bone frame (entity_w31_a_world_to_bone_local) and writes its pitch and yaw (atan2f), returning the yaw. |
 | 2026-12-10 | `0012CB70` | `func_0012CB70` - -> `Actor_WorldToLocalPos` 3 | Subtracts the actor position from a world point and rotates the difference into the actor frame (transposed view matrix). |
 | 2026-12-10 | `0012B540` | `func_0012B540` - -> `Actor_PlayAnim` 3 | Checks the id against the bank clip count, sets the channel loop/active bits and channel anim, and restarts every bone of the channel at keyframe 0 (entity_act_c_try_play_anim plays through it). |
+| 2026-12-10 | `0012B0D0` | `func_0012B0D0` - -> `Actor_ResetAnimPose` 3 | Puts every bone back on the first key of animation 0 (position, rotation, scale copied, channel 1, frame 0) and clears the eight channel anims to 0xFF. |
 
 ## Functions
 
@@ -513,6 +514,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012B020` | entity_w41_c_add_hp | 0 | inherited from the handover, not reviewed |
 | `0012B058` | entity_w41_c_add_mp | 0 | inherited from the handover, not reviewed |
 | `0012B090` | entity_w41_c_add_element_exp | 0 | inherited from the handover, not reviewed |
+| `0012B0D0` | Actor_ResetAnimPose | 3 | Puts every bone back on the first key of animation 0 (position, rotation, scale copied, channel 1, frame 0) and clears the eight channel anims to 0xFF. |
 | `0012B180` | entity_act_c_get_anim_duration | 0 | inherited from the handover, not reviewed |
 | `0012B1B8` | entity_act_c_set_bone_channel_mask_range | 0 | inherited from the handover, not reviewed |
 | `0012B1F0` | entity_act_c_advance_ctrl_masked | 0 | inherited from the handover, not reviewed |

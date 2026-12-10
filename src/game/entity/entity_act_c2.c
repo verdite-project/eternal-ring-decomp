@@ -189,7 +189,7 @@ s32 entity_act_c_blend_pose(ModelInstance *actor, s32 channel, s32 anim_id, f32 
     for (bone_idx = 0; bone_idx < actor->part_count; bone_idx++, bone++) {
         if (bone->skip_anim == 0 && (bone->channel_mask & channel_bit)) {
             AnimTrack *track = &tracks[anim_id][bone_idx];
-            EntityActCKeyframe *keyframe = ((EntityActCKeyframe *)track->keyframes);
+            AnimKeyframe *keyframe = track->keyframes;
 
             if (keyframe != NULL && track->keyframe_count != 0) {
                 f32 rot_dx;

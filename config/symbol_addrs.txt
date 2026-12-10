@@ -852,6 +852,7 @@ entity_act_b_set_light_colors = 0x0012A140; // type:func
 entity_w41_c_add_hp = 0x0012B020; // type:func
 entity_w41_c_add_mp = 0x0012B058; // type:func
 entity_w41_c_add_element_exp = 0x0012B090; // type:func
+Actor_ResetAnimPose = 0x0012B0D0; // type:func
 entity_act_c_get_anim_duration = 0x0012B180; // type:func
 entity_act_c_set_bone_channel_mask_range = 0x0012B1B8; // type:func
 entity_act_c_advance_ctrl_masked = 0x0012B1F0; // type:func
