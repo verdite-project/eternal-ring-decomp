@@ -2389,6 +2389,7 @@ ring_cast_e_detonate_target = 0x0019F958; // type:func
 ring_cast_e_orbit_follow_b = 0x0019FA38; // type:func
 player_w40_c_check_target_hit = 0x001A0148; // type:func
 ring_cast_e_emit_ring_wave = 0x001A0208; // type:func
+Spell_EmitWaveRing = 0x001A0330; // type:func
 player_w33_d_emit_ring_burst = 0x001A06E0; // type:func
 player_w33_d_noop = 0x001A07F8; // type:func
 player_w33_d_snap_target_to_floor = 0x001A0800; // type:func

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 236 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 237 |
 | 1 | subsystem clear, exact role guessed | 39 |
 | 0 | best guess | 1815 |
 
@@ -412,6 +412,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019CCA8` | `func_0019CCA8` - -> `Spell_OrbitPointPair` 3 | Turns two angles in the spell work area each frame and writes the two opposite points at radius on the sphere they give round the spell. |
 | 2026-12-10 | `0019D7A8` | `func_0019D7A8` - -> `Spell_BankWithTurn` 3 | Sets rot[2] to 0.9 of itself plus twice the wrapped yaw change since the last frame, and keeps the yaw for the next. |
 | 2026-12-10 | `0019F898` | `func_0019F898` - -> `TrackSpell_CheckTargetHit` 2 | Called by player_spell_track_update: 1 while the spell is outside frames 0x3D-0x2CF or its target spell is gone or unreachable, 2 when the two hit radii touch, else 0 (the body of player_w40_c_check_target_hit). |
+| 2026-12-10 | `001A0330` | `func_001A0330` - -> `Spell_EmitWaveRing` 2 | spawns a ground ring particle (kind 0x7E) at spell->pos whose radius grows with elapsed/180 and spins with the frame counter |
 
 ## Functions
 
@@ -2129,6 +2130,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019FA38` | ring_cast_e_orbit_follow_b | 0 | inherited from the handover, not reviewed |
 | `001A0148` | player_w40_c_check_target_hit | 0 | inherited from the handover, not reviewed |
 | `001A0208` | ring_cast_e_emit_ring_wave | 0 | inherited from the handover, not reviewed |
+| `001A0330` | Spell_EmitWaveRing | 2 | spawns a ground ring particle (kind 0x7E) at spell->pos whose radius grows with elapsed/180 and spins with the frame counter |
 | `001A06E0` | player_w33_d_emit_ring_burst | 0 | inherited from the handover, not reviewed |
 | `001A07F8` | player_w33_d_noop | 0 | inherited from the handover, not reviewed |
 | `001A0800` | player_w33_d_snap_target_to_floor | 0 | inherited from the handover, not reviewed |
