@@ -17,10 +17,10 @@ void Stage_Update(void) {
     (void)unused;
     stage_update_table[current_stage_id]();
     if (game_work_state.unk_26C == 0) {
-        if (D_00210370[0] != 0) {
-            func_0012AA70(D_00210370[1]);
-            D_00210370[0] = 0;
-            D_00210370[1] = 0;
+        if (item_use_request.pending != 0) {
+            func_0012AA70(item_use_request.item_id);
+            item_use_request.pending = 0;
+            item_use_request.item_id = 0;
         }
 
         if (game_work_state.clock_pause_b == 0) {
