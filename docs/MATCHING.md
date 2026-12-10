@@ -557,6 +557,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `GroundRushSpell_Burst` (`ground_rush_spell.c`) matched with `s32 n = rand() % 32 + 0x30;` at
   the top of its puff loop; the same statement with `n` declared at function level left the
   control store and the fade computation 6 instructions off.
+- **A temporary used in only one arm of an `if` is declared in that arm.** `func_0018C1F8`
+  (`glow_pillar_fade_out.c`) computes a brightness in each arm of `if (spell->timer > 0x3C)`;
+  with one function-level `f32 bright` the first arm's conversion and divisor swap `$f0`/`$f1`
+  (10 of 101 off), with `f32 bright = ...;` declared at the top of each arm it matches. The
+  block-local pseudo is allocated by local-alloc (see the colour fade facts above), the shared one
+  by global-alloc.
 - **A loop whose counter is not used in the body is still written counting up.**
   `func_001A4270` (`vortex_spell_burst_fx.c`) and `func_001A81B0` run 24 and 12 passes with
   `for (i = 0; i < 24; i++)`; gcc turns that into a down-counter and allocates it after the
