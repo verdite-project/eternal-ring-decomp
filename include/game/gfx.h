@@ -13,6 +13,29 @@
 /* The camera matrix every model draw multiplies its world matrix by. */
 extern sceVu0FMATRIX world_view_matrix;
 
+/* One colour matrix row as Light_SetBrightnessMode builds and copies it: only 4-byte aligned,
+   so a row copy moves it with unaligned double-word loads and stores. */
+typedef struct {
+    f32 v[4];
+} ColorRow;
+
+/* The colour matrix the light code multiplies vertex colours by (rows 0-2 scale R, G, B):
+   a VU0 matrix to the light code, three ColorRow records to Light_SetBrightnessMode. */
+typedef union {
+    sceVu0FMATRIX m;
+    ColorRow row[4];
+} ColorMatrix;
+
+extern ColorMatrix entity_color_matrix;
+
+/* The RGBAQ data word of each GS double buffer's clear packets: [0] is clear0.rgbaq and
+   [DBUFF_CLEAR1_RGBAQ] is clear1.rgbaq (sceGsDBuff in sdk/libgraph.h). */
+#define DBUFF_CLEAR1_RGBAQ 0x1E
+
+extern u64 game_dbuff_clear_rgbaq[];
+extern u64 game_dbuff_context2_clear_rgbaq[];
+
+void Light_SetBrightnessMode(s32 mode);
 void Backdrop_DrawSkyQuad(void);
 void Backdrop_DrawHorizonBand(void);
 void Backdrop_DrawDepthFogLayers(void);

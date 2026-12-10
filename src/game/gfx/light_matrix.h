@@ -7,5 +7,4 @@
 #include "actor.h"
 
 extern sceVu0FMATRIX D_001F5880;
-extern sceVu0FMATRIX entity_color_matrix;
 #endif

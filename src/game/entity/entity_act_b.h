@@ -10,7 +10,6 @@ typedef struct {
     u32 words[0x24]; /* 0x00 */
 } EntityActBEffectSlot; /* 0x90 */
 
-extern sceVu0FMATRIX entity_color_matrix;
 extern EntityActBEffectSlot memory_work_buf_primary[];
 extern s32 D_0035B81C;
 

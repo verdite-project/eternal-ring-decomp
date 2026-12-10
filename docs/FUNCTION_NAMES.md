@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 94 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 204 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 205 |
 | 1 | subsystem clear, exact role guessed | 12 |
 | 0 | best guess | 1815 |
 
@@ -348,6 +348,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012A658` | `func_0012A658` - -> `ItemDrop_Update` 2 | Called every frame from main: moves the falling item drops (item_drops, spawned by func_0012A450 when an enemy dies) and bounces them on the floor, then shows or hides the stage item models from their taken bits. |
 | 2026-12-10 | `0012B240` | `func_0012B240` - -> `Actor_AdvanceAnim` 3 | Advances the frame timer of every bone in the channel mask by frame_step, eases the bone toward the Hermite-interpolated keyframe pose by blend, and loops or holds a clip that ran out. |
 | 2026-12-10 | `0012D138` | `func_0012D138` - -> `Actor_CalcTargetBand` 3 | Returns 4 when the target is beyond ActorTargetRange.max_y in height or max_angle in yaw, else the first of the four distance thresholds the XZ distance is within (4 if none); entity_ctrl_get_target_band returns it. |
+| 2026-12-10 | `00129F78` | `func_00129F78` - -> `Light_SetBrightnessMode` 2 | Sets the colour matrix diagonal to 1, 0.5, 0.48 or 0.35 and the GS clear colour by a mode switch. |
 
 ## Functions
 
@@ -524,6 +525,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001298F8` | entity_act_b_nop_b | 0 | inherited from the handover, not reviewed |
 | `00129ED8` | entity_act_b_clear_owner_particles | 0 | inherited from the handover, not reviewed |
 | `00129F18` | entity_act_b_clear_particle_pool_b | 0 | inherited from the handover, not reviewed |
+| `00129F78` | Light_SetBrightnessMode | 2 | Sets the colour matrix diagonal to 1, 0.5, 0.48 or 0.35 and the GS clear colour by a mode switch. |
 | `0012A140` | entity_act_b_set_light_colors | 0 | inherited from the handover, not reviewed |
 | `0012A658` | ItemDrop_Update | 2 | Called every frame from main: moves the falling item drops (item_drops, spawned by func_0012A450 when an enemy dies) and bounces them on the floor, then shows or hides the stage item models from their taken bits. |
 | `0012A8C8` | Inventory_AddItem | 2 | script op passes item id and count; adds count to the item, ring, ring-stock or magic table by id range and clamps 0..99 |

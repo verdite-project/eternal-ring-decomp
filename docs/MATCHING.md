@@ -343,6 +343,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`entity_ctrl3.c`) inlined, and its `fabs` then compares with the literal double zero while
   the later `fabs` of the yaw difference materialises its own zero; with both `fabs` written in
   the function, gcse shares one zero register for the two (3 instructions differ).
+- **`ldl`/`ldr` + `sdl`/`sdr` row copies are a struct assignment of a 4-aligned record.**
+  `Light_SetBrightnessMode` (`light_brightness.c`) copies three 16-byte rows into
+  `entity_color_matrix` that way: `ColorRow` (`f32 v[4]`) rows assigned one by one through a
+  `ColorMatrix` union member match; one 0x30-byte struct assigned at once keeps one address
+  register where retail rematerialises it after the first row, and `memcpy` of the arrays gives
+  `ld`/`sd`. In the same function a `u64 *` local set from a global before the
+  `__fixunssfdi` calls is what keeps the global's `%hi` and address in two saved registers
+  (frame 0x90); written as direct stores the frame is 0x70. Cases that share a tail are laid out
+  as written when the shared statements sit under a label in the last case and the earlier cases
+  `goto` it.
 - **The colour-step statements of an init callback are part of the store-order search.**
   `Particle_InitGrowTumble` (`particle_tumble.c`) matches only with its three colour-step
   divides between the growth store and the scale stores (all 5,040 orders of the other stores

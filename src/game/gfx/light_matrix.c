@@ -9,5 +9,5 @@ void LightMatrix_BuildScaled(
     sceVu0DivVectorXYZ(out_light[0], out_light[0], params->scale[0]);
     sceVu0DivVectorXYZ(out_light[1], out_light[1], params->scale[1]);
     sceVu0DivVectorXYZ(out_light[2], out_light[2], params->scale[2]);
-    sceVu0CopyMatrix(out_color, entity_color_matrix);
+    sceVu0CopyMatrix(out_color, entity_color_matrix.m);
 }
