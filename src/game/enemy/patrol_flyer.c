@@ -68,7 +68,7 @@ void PatrolFlyer_Hover(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 
     entity_turn_toward_pos(ctrl, ctrl->anchor_pos, 4.0f);
-    func_0012CB70(delta, actor, ctrl->anchor_pos);
+    Actor_WorldToLocalPos(delta, actor, ctrl->anchor_pos);
     rise = entity_rand_range_f32(D_0035BB14, D_0035BB18);
     local_vel[0] = (delta[0] > 0.0f) ? rise : -rise;
     local_vel[1] = D_0035BB1C;

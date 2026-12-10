@@ -35,7 +35,7 @@ void PartBoss_Die(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_act_h_ease_angle_toward(&actor->bones[23].rot[0], 0.0f, 10.0f);
         entity_act_h_ease_angle_toward(&actor->bones[23].rot[1], 0.0f, 10.0f);
         entity_act_h_ease_angle_toward(&actor->bones[23].rot[2], 0.0f, 10.0f);
-        func_0012B540(actor, 1, 2, 0);
+        Actor_PlayAnim(actor, 1, 2, 0);
         if (entity_act_c_blend_or_play(ctrl, 0, 2, ctrl->step_timer, 0x1E, 0.1f, 0) != 0) {
             ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = 0.0f;
             ctrl->step_timer = 0;

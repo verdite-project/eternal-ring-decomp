@@ -17,7 +17,7 @@ void PerchFlyer_EvadeSpell(ActorCtrl *ctrl, Spell *collider, SpellHitInfo *hit_i
         return;
     }
 
-    func_0012CB70(local_pos, ctrl->actor, collider->pos);
+    Actor_WorldToLocalPos(local_pos, ctrl->actor, collider->pos);
     abs_x = (f64)local_pos[0];
     if (abs_x < 0.0) {
         abs_x = -abs_x;
