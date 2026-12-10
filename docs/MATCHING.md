@@ -386,6 +386,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `Particle_UpdateArcBolt` (`particle_arc_bolt.c`) draws one more segment chain when a random
   roll passes; as `do { ... } while (...)` gcc hoists the loop's float constants into saved
   registers (a bigger frame, every use off), as a label at the top and `goto again;` it matches.
+- **A counted loop written with a label and `if (++i < n) goto top;` gets no loop-alignment
+  `nop`.** The memory card slot-list reader func_001C2448 (`mc_save_load.c`) has no aligned
+  loop head in retail; as `for` or `do` gcc pads the head. One poll block that retail reaches
+  from three step cases is three identical source copies merged by cross-jumping; written once
+  and jumped to, cse loses the base address and the -1 constant along each path.
+- **A RGBAQ built from `u32` colour words through `cvt.s.w` reads them as `s32`.** The fog
+  debug page func_001C9680 (`debug_pages.c`) converts each word with `cvt.s.w` and
+  `__fixunssfdi`: `(u64)(f32)(s32)fog->red`; without the `(s32)` gcc adds the unsigned
+  fix-up branch. Retail reaches a byte past StageFog as fog + 0xA2, which only a type whose
+  members run past StageFog gives (the function stays INCLUDE_ASM).
 - **`match.py diff` cannot see the operand order of two `$gp` loads.** `EnemyDebugMenu_RunMainPage`
   (`debug_menu_main.c`) showed OK in the diff with `pad_debug_buttons_pressed & held`; the gate
   failed on the two `lw` offsets, `held & pressed` passes. Gate every function that reads two
