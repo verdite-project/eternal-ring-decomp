@@ -26,8 +26,6 @@ extern u8 player_combat_flag[];
 
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_motion_op_b6b0(ActorCtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
-// match: caller passes target pos and volume ignored by entity_alloc_voice
-extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(

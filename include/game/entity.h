@@ -186,6 +186,7 @@ void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 s32 entity_play_sfx(ActorCtrl *slot, s32 sfx_id, s32 param_lo, s32 param_hi, f32 volume);
 s32 entity_play_sfx_1c4(ActorCtrl *slot);
 s32 entity_play_sfx_1c6(ActorCtrl *slot);
+u8 entity_alloc_voice(ActorCtrl *slot, s32 index, s32 packed_param, f32 *pos, f32 range);
 void entity_free_voice(ActorCtrl *slot, s32 stop_flag);
 s32 entity_try_apply(ActorCtrl *slot, s32 mode);
 f32 entity_set_velocity_toward(ActorCtrl *ctrl, f32 *target_pos, f32 speed);

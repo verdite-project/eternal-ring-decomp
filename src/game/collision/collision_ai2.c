@@ -8,11 +8,8 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-// match: entity_ops.h omits trailing f32 volume parameter passed implicitly in $f12
-extern u8 entity_alloc_voice(void *slot, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void func_00144520(ActorCtrl *ctrl, ModelInstance *actor);
 
 void hover_entity_update(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);

@@ -6,6 +6,7 @@
 #include "actor.h"
 #include "game/effect.h"
 #include "game/ring.h"
+#include "game/sound.h"
 
 void effect_w32_c_bolt_spell_init(Spell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

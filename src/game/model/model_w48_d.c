@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-// match: entity_ops.h omits trailing f32 volume parameter passed implicitly in $f12
-extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern void *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 func_0012C208(ActorCtrl *ctrl, s32 mode);

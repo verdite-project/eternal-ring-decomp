@@ -5,8 +5,6 @@
 #include "game/collision.h"
 #include "game/entity.h"
 
-// match: entity_ops.h omits f32 *pos and trailing f32 volume passed in $f12
-extern u8 entity_alloc_voice(void *slot, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void collision_w37_a_fall_step(ActorCtrl *ctrl, ModelInstance *actor) {

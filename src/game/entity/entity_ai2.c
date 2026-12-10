@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-// match: caller passes target pos and volume ignored by entity_alloc_voice
-extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 
 void entity_sentinel_spawn_wait(ActorCtrl *ctrl, ModelInstance *target) {

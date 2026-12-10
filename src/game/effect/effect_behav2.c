@@ -8,8 +8,6 @@
 #include "game/math.h"
 #include "game/map.h"
 
-// match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
-extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);

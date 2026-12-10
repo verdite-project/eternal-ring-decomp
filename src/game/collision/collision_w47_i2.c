@@ -5,9 +5,6 @@
 #include "actor.h"
 #include "game/collision.h"
 
-// match: caller passes anchor_buf and volume ignored by entity_alloc_voice
-extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-
 void collision_w47_i_part_idle(ActorCtrl *ctrl) {
     s32 timer;
 

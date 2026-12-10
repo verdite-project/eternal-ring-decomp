@@ -34,6 +34,4 @@ typedef struct {
 extern u8 D_001FFA26[];
 extern SoundOpsASeVoiceSlot se_voice_slots[64];
 extern SoundOpsASeVoiceSlot *se_voice_scratch_ptr;
-
-s32 sound_ops_a_play_se_3d_loop(s32 se_id, s32 packed_param, f32 *pos, f32 range);
 #endif

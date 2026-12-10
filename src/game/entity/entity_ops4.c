@@ -5,9 +5,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-/* retail calls it without a prototype */
-extern s32 sound_ops_a_play_se_3d_loop();
-
 s32 entity_play_sfx_1c4(ActorCtrl *slot) {
     return sound_ops_a_play_se_3d(slot->actor->data->sfx_ids[16],
             (ACTOR_AUX(slot, ActorAuxSfx)->sfx_params[0][1] << 0x10) |
@@ -22,10 +19,10 @@ s32 entity_play_sfx_1c6(ActorCtrl *slot) {
             slot->actor->pos, 2500.0f);
 }
 
-u8 entity_alloc_voice(ActorCtrl *slot, s32 index, s32 param_a, s32 param_b) {
+u8 entity_alloc_voice(ActorCtrl *slot, s32 index, s32 packed_param, f32 *pos, f32 range) {
     if (slot->voice_id >= 0x50U) {
         slot->voice_id = sound_ops_a_play_se_3d_loop(
-                slot->actor->data->sfx_ids[index + 0x10], param_a, param_b);
+                slot->actor->data->sfx_ids[index + 0x10], packed_param, pos, range);
     }
 
     return slot->voice_id;

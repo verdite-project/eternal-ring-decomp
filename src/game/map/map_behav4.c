@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-// match: retail caller passes extra f32 volume arg ignored by entity_alloc_voice
-extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 slot, s32 param_a, f32 *pos, f32 volume);
 extern void *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern void entity_w31_a_bone_offset_to_world_neg(
         f32 *out, ModelInstance *actor, s32 bone_idx, u8 *offset);
