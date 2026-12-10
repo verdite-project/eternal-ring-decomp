@@ -57,6 +57,7 @@ typedef struct ItemDrop {
 extern ItemDrop item_drops[128];
 extern ModelInstance item_drop_models[128];
 
+void ItemDrop_Update(void);
 s32 item_act_a_get_item_tier(s32 item_id);
 void item_act_a_draw_window_title(s32 pos_x, s32 pos_y);
 void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y);

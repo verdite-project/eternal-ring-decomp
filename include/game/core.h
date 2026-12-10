@@ -55,6 +55,7 @@ extern StagePlacement stage_prop_placements[];
 extern StagePlacement stage_actor_placements[];
 /* Per stage, one bit per item model (StageControl.item_count): set once the item is taken. */
 extern u8 stage_field_state_b[][16];
+extern s32 current_stage_id;
 extern MemoryArena memory_arena_work;
 extern MemoryArena *memory_arena;
 extern GameClock game_clock_state;
