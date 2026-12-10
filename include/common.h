@@ -46,4 +46,18 @@ typedef struct {
 
 /* The camera's position and rotation. */
 extern Camera game_camera;
+
+/* A camera anchor set by the event scripts and kept in the save data: two vectors, whether it
+   is active and its mode. */
+typedef struct {
+    f32 vec0[4];
+    f32 vec1[4];
+    s32 active_flag;
+    u8 mode_flag;
+    u8 pad_25[0x1B];
+} CameraAnchor;
+
+/* The camera anchor in use and the copy that script_op_apply_camera_anchor restores. */
+extern CameraAnchor save_camera_anchor;
+extern CameraAnchor save_camera_anchor_backup;
 #endif

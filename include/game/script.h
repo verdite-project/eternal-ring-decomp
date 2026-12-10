@@ -28,6 +28,29 @@ typedef struct ScriptCmd {
     u8 pad_8C[0x18];
 } ScriptCmd;
 
+/* The operands of a command read as plain integers or plain floats (SCRIPT_CMD_WORK). Retail
+   reads them with these types: through ScriptValue, strict aliasing keeps every operand load
+   below the stores before it, which retail schedules across. */
+typedef struct ScriptIntArg {
+    s32 type;
+    s32 value;
+} ScriptIntArg;
+
+typedef struct ScriptFloatArg {
+    s32 type;
+    f32 value;
+} ScriptFloatArg;
+
+typedef struct ScriptCmdInts {
+    s32 opcode;
+    ScriptIntArg args[16];
+} ScriptCmdInts;
+
+typedef struct ScriptCmdFloats {
+    s32 opcode;
+    ScriptFloatArg args[16];
+} ScriptCmdFloats;
+
 /* The operands of the prop spin commands (SCRIPT_CMD_WORK): the prop slot, the angle added per
    frame (degrees, turned into radians on the first frame) and the frames left. */
 typedef struct ScriptWorkSpinProp {
@@ -95,4 +118,8 @@ void func_001BF940(ScriptCmd *cmd);
 void ScriptOp_SpinPropX(ScriptCmd *cmd);
 void ScriptOp_SpinPropY(ScriptCmd *cmd);
 void ScriptOp_SpinPropZ(ScriptCmd *cmd);
+void ScriptOp_SetSavedCameraAnchor(ScriptCmd *cmd);
+void ScriptOp_SetLookAtTarget(ScriptCmd *cmd);
+void ScriptOp_SpawnParticle(ScriptCmd *cmd);
+void ScriptOp_SetParticleParams(ScriptCmd *cmd);
 #endif

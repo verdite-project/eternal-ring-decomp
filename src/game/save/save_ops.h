@@ -26,13 +26,6 @@ typedef struct {
 } SavePackBuffer;
 
 typedef struct {
-    f32 vec0[4]; /* 0x00 */
-    f32 vec1[4]; /* 0x10 */
-    s32 active_flag; /* 0x20 */
-    u8 pad_24[0x1C]; /* 0x24 */
-} SaveCameraAnchor;
-
-typedef struct {
     u32 base; /* 0x00 */
     u32 current; /* 0x04 */
     u32 limit; /* 0x08 */
@@ -57,7 +50,6 @@ extern const char D_00356810[];
 extern s32 pad_buttons_pressed;
 extern u32 stage_world_flags[];
 extern u32 stage_entity_spawn_flags[];
-extern SaveCameraAnchor save_camera_anchor;
 extern MovieArenaBounds movie_arena_bounds;
 extern MovieWorkBuffers movie_work_buffers;
 extern s8 D_00356940[];

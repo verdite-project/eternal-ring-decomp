@@ -11,9 +11,9 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 108 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 306 |
-| 1 | subsystem clear, exact role guessed | 109 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 110 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 307 |
+| 1 | subsystem clear, exact role guessed | 110 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -561,6 +561,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BFF48` | `func_001BFF48` - -> `ScriptOp_SpinPropX` 3 | Adds its angle operand (degrees, converted once) to rot[0] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 | 2026-12-10 | `001BFFF8` | `func_001BFFF8` - -> `ScriptOp_SpinPropY` 3 | Adds its angle operand (degrees, converted once) to rot[1] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 | 2026-12-10 | `001C00A8` | `func_001C00A8` - -> `ScriptOp_SpinPropZ` 3 | Adds its angle operand (degrees, converted once) to rot[2] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
+| 2026-12-10 | `001BF700` | `func_001BF700` - -> `ScriptOp_SetSavedCameraAnchor` 2 | Sets save_camera_anchor_backup from its operands, the copy script_op_apply_camera_anchor later makes the live anchor. |
+| 2026-12-10 | `001BF8E0` | `func_001BF8E0` - -> `ScriptOp_SetLookAtTarget` 1 | Sets the target position and two speeds of the player_render_work look-at block from its operands and marks it started. |
+| 2026-12-10 | `001C0418` | `func_001C0418` - -> `ScriptOp_SpawnParticle` 3 | Calls Particle_Spawn with its kind operands and position, velocity, scale and colour vectors built from the rest. |
+| 2026-12-10 | `001C04D8` | `func_001C04D8` - -> `ScriptOp_SetParticleParams` 3 | Copies its eight integer operands into effect_particle_params and its eight float operands into effect_particle_extra. |
 
 ## Functions
 
@@ -2630,9 +2634,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BF590` | script_op_set_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF5B0` | script_op_reset_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF688` | ScriptOp_GetCameraDistanceSq | 3 | Writes the squared XZ distance from game_camera to the point in its first and third arguments to its output argument. |
+| `001BF700` | ScriptOp_SetSavedCameraAnchor | 2 | Sets save_camera_anchor_backup from its operands, the copy script_op_apply_camera_anchor later makes the live anchor. |
 | `001BF748` | script_op_apply_camera_anchor | 0 | inherited from the handover, not reviewed |
 | `001BF7C8` | ScriptOp_OpenMenu | 2 | Sets GameWork.menu_request to 1, which main runs as the item and ring menu (func_0016E638 resets the menu pages), and finishes when the menu clears it. |
 | `001BF808` | script_op_set_actor_motion | 0 | inherited from the handover, not reviewed |
+| `001BF8E0` | ScriptOp_SetLookAtTarget | 1 | Sets the target position and two speeds of the player_render_work look-at block from its operands and marks it started. |
 | `001BF990` | script_op_trigger_event_12a8c8 | 0 | inherited from the handover, not reviewed |
 | `001BF9C0` | script_op_trigger_event_121720 | 0 | inherited from the handover, not reviewed |
 | `001BF9E8` | script_op_start_dialog | 0 | inherited from the handover, not reviewed |
@@ -2645,6 +2651,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BFFF8` | ScriptOp_SpinPropY | 3 | Adds its angle operand (degrees, converted once) to rot[1] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 | `001C00A8` | ScriptOp_SpinPropZ | 3 | Adds its angle operand (degrees, converted once) to rot[2] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 | `001C0368` | script_op_spawn_effect | 0 | inherited from the handover, not reviewed |
+| `001C0418` | ScriptOp_SpawnParticle | 3 | Calls Particle_Spawn with its kind operands and position, velocity, scale and colour vectors built from the rest. |
+| `001C04D8` | ScriptOp_SetParticleParams | 3 | Copies its eight integer operands into effect_particle_params and its eight float operands into effect_particle_extra. |
 | `001C0570` | save_ui_a_camera_look_at_pos | 0 | inherited from the handover, not reviewed |
 | `001C0A10` | save_ui_a_calc_accel_frames | 0 | inherited from the handover, not reviewed |
 | `001C0A60` | save_ui_a_signf | 0 | inherited from the handover, not reviewed |

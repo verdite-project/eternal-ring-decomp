@@ -27,17 +27,7 @@ typedef struct {
     ScriptMenuSlot slots[8]; /* 0x08 */
 } ScriptMenuCmd;
 
-typedef struct {
-    f32 vec0[4]; /* 0x00 */
-    f32 vec1[4]; /* 0x10 */
-    s32 active_flag; /* 0x20 */
-    u8 mode_flag; /* 0x24 */
-    u8 pad_25[0x1B]; /* 0x25 */
-} SaveMenuCameraAnchor;
-
 extern f32 D_001FF310[];
-extern SaveMenuCameraAnchor save_camera_anchor;
-extern SaveMenuCameraAnchor save_camera_anchor_backup;
 
 void script_op_set_fog_range(ScriptMenuCmd *cmd);
 void script_op_reset_fog_range(ScriptMenuCmd *cmd);

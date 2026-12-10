@@ -1,7 +1,6 @@
 #include "common.h"
 #include "game/script.h"
 #include "game/core.h"
-#include "include_asm.h"
 
 /* Retail calls the writer without its prototype in scope: the f32 result goes over as a
    double. */
@@ -44,4 +43,16 @@ void ScriptOp_GetCameraDistanceSq(ScriptCmd *cmd) {
     cmd->opcode = 0;
 }
 
-INCLUDE_ASM(func_001BF700);
+void ScriptOp_SetSavedCameraAnchor(ScriptCmd *cmd) {
+    ScriptCmdInts *ints = SCRIPT_CMD_WORK(cmd, ScriptCmdInts);
+    ScriptCmdFloats *floats = SCRIPT_CMD_WORK(cmd, ScriptCmdFloats);
+
+    save_camera_anchor_backup.active_flag = ints->args[0].value;
+    save_camera_anchor_backup.mode_flag = cmd->args[6].value.as_u8;
+    cmd->opcode = 0;
+    save_camera_anchor_backup.vec0[0] = floats->args[1].value;
+    save_camera_anchor_backup.vec0[1] = floats->args[2].value;
+    save_camera_anchor_backup.vec0[2] = floats->args[3].value;
+    save_camera_anchor_backup.vec1[0] = floats->args[4].value;
+    save_camera_anchor_backup.vec1[1] = floats->args[5].value;
+}

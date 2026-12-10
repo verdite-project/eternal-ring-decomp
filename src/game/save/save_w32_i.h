@@ -23,16 +23,7 @@ typedef struct {
     SaveW32ISlot slots[7]; /* 0x08 */
 } SaveW32ICmd;
 
-typedef struct {
-    f32 vec0[4]; /* 0x00 */
-    f32 vec1[4]; /* 0x10 */
-    s32 active_flag; /* 0x20 */
-    u8 mode_flag; /* 0x24 */
-    u8 pad_25[0x1B]; /* 0x25 */
-} SaveW32ICameraAnchor;
-
 extern u8 D_001FFAA3[];
-extern SaveW32ICameraAnchor save_camera_anchor;
 
 extern void save_w32_j_write_target_s32(s32 *target, s32 value);
 extern void save_w32_j_write_target_f32(s32 *dst, f64 value);
