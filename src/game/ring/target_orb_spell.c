@@ -1,8 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
-#include "actor.h"
-#include "particle.h"
-#include "game/core.h"
 #include "game/effect.h"
 #include "game/enemy.h"
 #include "game/item.h"
@@ -12,7 +8,48 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 
-INCLUDE_ASM(func_0018B1E8);
+void func_0018B1E8(Spell *spell) {
+    Vec4 pos;
+    Vec4 scale;
+    Vec4 color;
+    f32 dist;
+    s32 i;
+
+    pos = effect_scale_one_vec4;
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    for (i = 0; i < 1; i++) {
+        spell->target = func_0017C500(&dist);
+        sound_ops_a_play_se_3d(0x1FC, 0x3C006C, spell->pos, 2560.0f);
+        ring_cast_f_place_target_a(spell, pos.vec, dist);
+        effect_particle_extra.unk_00 = Vec_Distance3D(spell->pos, pos.vec);
+        if (effect_particle_extra.unk_00 < 30.0f) {
+            return;
+        }
+
+        effect_particle_params.ctrl = 0;
+        effect_particle_extra.unk_04 = pos.vec[0];
+        effect_particle_extra.unk_08 = pos.vec[1];
+        effect_particle_params.life = 1;
+        effect_particle_params.unk_08 = 2;
+        effect_particle_params.fade = 0;
+        effect_particle_params.unk_10 = 1;
+        effect_particle_params.unk_14 = 0x4B;
+        effect_particle_extra.unk_0C = pos.vec[2];
+        PARTICLE_CTRL_BITS(&effect_particle_params)->top |= 0x81;
+        scale.vec[2] = 2.5f;
+        effect_particle_params.unk_18 = 0;
+        scale.vec[1] = 3.0f;
+        scale.vec[0] = 3.0f;
+        menu_spell_get_palette_color(color.vec, 8, 1.0f);
+        Particle_Spawn(0xB, 0x32, spell->pos, spell->rot, scale.vec, color.vec);
+    }
+
+    if (!(dist > 1024.0f)) {
+        spell->state = 1;
+        spell->timer = 2;
+    }
+}
 
 void TargetOrbSpell_Burst(Spell *spell) {
     f32 pos[4];

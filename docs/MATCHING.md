@@ -552,7 +552,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   of a store-order difference, try both forms before searching orders. Package 31 closed three
   more this way after exhaustive order searches had failed: `func_001B6738`
   (`bright_bolt_spell.c`, 3 off), `func_001B5010` (`halo_bolt_spell_burst.c`, 12) and
-  `func_001B4570` (`pillar_spell_drop.c`, 13).
+  `func_001B4570` (`pillar_spell_drop.c`, 13). In `func_0018B1E8` (`target_orb_spell.c`, 74 off:
+  2.5f hoisted into a third saved FP register) the bit-field form plus a climb over the particle
+  stores went to 5, and the order of the three opening `Vec4` copies (`pos`, `scale`, `color`)
+  closed it; with `PARTICLE_CTRL_BYTE` no order found the 2.5f reload.
 - **A random value used only inside a loop is declared in the loop body.**
   `GroundRushSpell_Burst` (`ground_rush_spell.c`) matched with `s32 n = rand() % 32 + 0x30;` at
   the top of its puff loop; the same statement with `n` declared at function level left the
