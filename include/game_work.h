@@ -46,7 +46,10 @@ typedef struct {
     u8 pad_210[3];
     s8 clock_pause_a;
     s8 clock_pause_b;
-    u8 pad_215[5];
+    s8 fade_mode; /* the running screen fade's kind, 0 when none */
+    s16 fade_level; /* the fade's progress, counted up by fade_speed to 0xFF */
+    s8 fade_speed;
+    u8 pad_219;
     u8 cam_anchor_flag_a;
     u8 cam_anchor_flag_b;
     u8 unk_21C;
@@ -57,7 +60,7 @@ typedef struct {
     u8 pad_250[0x12];
     u8 equipped_rings[10];
     s8 unk_26C;
-    u8 pad_26D;
+    s8 menu_request; /* a menu screen the main loop runs until it closes (1 menu, 0xA shop) */
     s16 active_item; /* the selected item id; cleared when its count drops to zero */
     u8 pad_270[2];
     s16 status_timers[8]; /* per status effect (0 = poison); nonzero while it lasts */

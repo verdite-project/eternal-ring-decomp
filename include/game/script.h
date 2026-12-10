@@ -4,6 +4,30 @@
 #include "common.h"
 #include "actor.h"
 
+/* An operand value of a script command: an integer or a float, as the opcode reads it. */
+typedef union ScriptValue {
+    s32 as_s32;
+    f32 as_f32;
+    u16 as_u16;
+    u8 as_u8;
+} ScriptValue;
+
+/* A command operand: its kind word, or a packed variable reference, and its value. */
+typedef struct ScriptArg {
+    s32 type;
+    ScriptValue value;
+} ScriptArg;
+
+/* One running command of a script VM: its opcode (the command clears it when it is done), its
+   operands and its own progress. */
+typedef struct ScriptCmd {
+    s32 opcode;
+    ScriptArg args[16];
+    s32 step;
+    s32 state;
+    u8 pad_8C[0x18];
+} ScriptCmd;
+
 extern f32 D_0035BAC0;
 
 s32 script_get_target_entity(s32 kind, s32 index);
@@ -36,4 +60,9 @@ Spell *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset);
 void script_behav_drop_shield_zero(ActorCtrl *ctrl);
 void script_behav_boss_idle(ActorCtrl *ctrl);
 void script_behav_boss_alert(ActorCtrl *ctrl);
+void func_001BF5E8(ScriptCmd *cmd);
+void func_001BF638(ScriptCmd *cmd);
+void ScriptOp_GetCameraDistanceSq(ScriptCmd *cmd);
+void ScriptOp_OpenMenu(ScriptCmd *cmd);
+void ScriptOp_OpenShop(ScriptCmd *cmd);
 #endif

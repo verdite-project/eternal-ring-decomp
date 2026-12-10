@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 104 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 304 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 105 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 306 |
 | 1 | subsystem clear, exact role guessed | 109 |
 | 0 | best guess | 1815 |
 
@@ -555,6 +555,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BAF58` | `func_001BAF58` - -> `Player_InitStats` 2 | Sets the new-game player state: level 1, next_exp from level_exp_table, 64 HP, no MP, default options, cleared element levels; then recomputes element power; called from System_Init |
 | 2026-12-10 | `001BB1D8` | `func_001BB1D8` - -> `Ring_GetElemBonus` 3 | Fills seven s16 with half of the ring definition elem_power values of ring_id |
 | 2026-12-10 | `001BB250` | `func_001BB250` - -> `Accessory_GetElemBonus` 3 | Fills seven s16 with half of ring_info_table[accessory_id].elem_power |
+| 2026-12-10 | `001BF688` | `func_001BF688` - -> `ScriptOp_GetCameraDistanceSq` 3 | Writes the squared XZ distance from game_camera to the point in its first and third arguments to its output argument. |
+| 2026-12-10 | `001BF7C8` | `func_001BF7C8` - -> `ScriptOp_OpenMenu` 2 | Sets GameWork.menu_request to 1, which main runs as the item and ring menu (func_0016E638 resets the menu pages), and finishes when the menu clears it. |
+| 2026-12-10 | `001BFA50` | `func_001BFA50` - -> `ScriptOp_OpenShop` 2 | Sets GameWork.menu_request to 0xA, which main runs as the screen of func_001750F0 (item and weapon types, gems owned and needed), and finishes when it is cleared. |
 
 ## Functions
 
@@ -2623,11 +2626,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BF260` | save_w45_f_set_fov_scale | 0 | inherited from the handover, not reviewed |
 | `001BF590` | script_op_set_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF5B0` | script_op_reset_fog_range | 0 | inherited from the handover, not reviewed |
+| `001BF688` | ScriptOp_GetCameraDistanceSq | 3 | Writes the squared XZ distance from game_camera to the point in its first and third arguments to its output argument. |
 | `001BF748` | script_op_apply_camera_anchor | 0 | inherited from the handover, not reviewed |
+| `001BF7C8` | ScriptOp_OpenMenu | 2 | Sets GameWork.menu_request to 1, which main runs as the item and ring menu (func_0016E638 resets the menu pages), and finishes when the menu clears it. |
 | `001BF808` | script_op_set_actor_motion | 0 | inherited from the handover, not reviewed |
 | `001BF990` | script_op_trigger_event_12a8c8 | 0 | inherited from the handover, not reviewed |
 | `001BF9C0` | script_op_trigger_event_121720 | 0 | inherited from the handover, not reviewed |
 | `001BF9E8` | script_op_start_dialog | 0 | inherited from the handover, not reviewed |
+| `001BFA50` | ScriptOp_OpenShop | 2 | Sets GameWork.menu_request to 0xA, which main runs as the screen of func_001750F0 (item and weapon types, gems owned and needed), and finishes when it is cleared. |
 | `001BFA90` | script_op_set_rumble | 0 | inherited from the handover, not reviewed |
 | `001BFEB8` | script_op_stop_actor_se | 0 | inherited from the handover, not reviewed |
 | `001BFF20` | script_op_clear_camera_offset | 0 | inherited from the handover, not reviewed |
