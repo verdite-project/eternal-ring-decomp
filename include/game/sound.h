@@ -174,6 +174,15 @@ typedef struct {
     u8 bytes[4];
 } BgmTag;
 
+/* what func_001768F0 works out for a sound at a point: the volume, pan and pitch bend
+   (written as words; the callers read the low halves) */
+typedef struct {
+    u8 pad_00[0x04];
+    u16 pan;
+    u16 pad_06;
+    u16 bend;
+} SeSpatialResult;
+
 extern BgmTag D_0035C1C0[];
 extern BgmDriverState bgm_driver_state_buf;
 extern SeVoiceSlot se_voice_slots[64];
@@ -257,7 +266,8 @@ void Sound_LoadStageSeVoice(void);
 void Sound_LoadStageBgm(void);
 void func_00163A58(void);
 void Sound_ApplyBgmVolume(void);
-void func_001649F8(void);
+void Sound_UpdateSeVoices(void);
+s32 func_001768F0(Camera *camera, f32 *pos, f32 range, s32 sound_id, SeSpatialResult *out_spatial);
 s32 Sound_PlaySeLoopAtPoint(
         s32 se_id, s32 sound_id, s32 program, f32 pos_x, f32 pos_y, f32 pos_z, f32 range);
 void func_00164198(void);

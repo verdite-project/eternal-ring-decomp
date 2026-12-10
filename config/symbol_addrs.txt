@@ -1920,6 +1920,7 @@ Sound_ResumeStream = 0x00164948; // type:func
 Sound_StopStream = 0x00164960; // type:func
 Sound_InitSePointers = 0x001649A0; // type:func
 Sound_ClearSeVoiceSlots = 0x001649C0; // type:func
+Sound_UpdateSeVoices = 0x001649F8; // type:func
 Sound_ForceFadeAllSeVoices = 0x00164C08; // type:func
 Sound_StopAllSeVoices = 0x00164C50; // type:func
 Sound_ScaleSeVolume = 0x00165018; // type:func

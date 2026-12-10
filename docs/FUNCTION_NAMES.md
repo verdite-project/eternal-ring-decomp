@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 136 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 137 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -257,6 +257,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00163790` | `func_00163790` - -> `Sound_LoadStageSeVoice` 2 | loads voice 5 from the stage header sound banks 0/1 into bgm_driver_state, sets the GameWork load-failed flag on error, resends and frees the samples |
 | 2026-12-10 | `00163840` | `func_00163840` - -> `Sound_LoadStageBgm` 2 | loads the stage BGM voice (banks 2/3) and its one or four sequences into bgm_driver_state, mode 2 for four stage kinds |
 | 2026-12-10 | `00163CA8` | `func_00163CA8` - -> `Sound_UpdateBgm` 2 | per frame: steps the BGM fade, and when the sequence ends picks the next slot (day/evening/night/morning by game_clock_state.hour in mode 1, alternating in mode 2) and plays it |
+| 2026-12-10 | `001649F8` | `func_001649F8` - -> `Sound_UpdateSeVoices` 2 | per frame over se_voice_slots: ends one-shots after 10 frames, keeps 3D voices volume/pan/bend from func_001768F0 (note on, controls, note off), fades state-100 voices by 4 |
 
 ## Functions
 
@@ -1505,6 +1506,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00164960` | Sound_StopStream | 0 | inherited from the handover, not reviewed |
 | `001649A0` | Sound_InitSePointers | 0 | inherited from the handover, not reviewed |
 | `001649C0` | Sound_ClearSeVoiceSlots | 0 | inherited from the handover, not reviewed |
+| `001649F8` | Sound_UpdateSeVoices | 2 | per frame over se_voice_slots: ends one-shots after 10 frames, keeps 3D voices volume/pan/bend from func_001768F0 (note on, controls, note off), fades state-100 voices by 4 |
 | `00164C08` | Sound_ForceFadeAllSeVoices | 0 | inherited from the handover, not reviewed |
 | `00164C50` | Sound_StopAllSeVoices | 0 | inherited from the handover, not reviewed |
 | `00165018` | Sound_ScaleSeVolume | 0 | inherited from the handover, not reviewed |
