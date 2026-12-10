@@ -92,7 +92,7 @@ s32 RingMenu_Update(void) {
     }
 
     for (i = 0; i < 8; i++) {
-        game_work_state.unk_90[i] = game_work_state.unk_20[i];
+        game_work_state.unk_90[i] = game_work_state.elem_power[i];
     }
 
     Sound_StepAndPollBgm();

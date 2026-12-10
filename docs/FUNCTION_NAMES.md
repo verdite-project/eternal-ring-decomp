@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 102 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 303 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 104 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 304 |
 | 1 | subsystem clear, exact role guessed | 109 |
 | 0 | best guess | 1815 |
 
@@ -552,6 +552,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BABE8` | `func_001BABE8` - -> `Actor_ApplyHitDamage` 3 | Subtracts the pending hit_damage from health, clamped so health does not go below zero |
 | 2026-12-10 | `001BAC18` | `func_001BAC18` - -> `Actor_UpdateCulling` 2 | Hides an actor beyond its range_sq from the camera (flags 0x43, out-of-range callback once) and otherwise follows its stage model visibility, calling on_in_range when it comes back |
 | 2026-12-10 | `001BAE58` | `func_001BAE58` - -> `Actor_UpdateRangeCallbacks` 2 | For every active actor slot, updates its range flag (actor_update_range_flag) and calls its out-of-range (unk_E0) or in-range callback; called from the stage reset |
+| 2026-12-10 | `001BAF58` | `func_001BAF58` - -> `Player_InitStats` 2 | Sets the new-game player state: level 1, next_exp from level_exp_table, 64 HP, no MP, default options, cleared element levels; then recomputes element power; called from System_Init |
+| 2026-12-10 | `001BB1D8` | `func_001BB1D8` - -> `Ring_GetElemBonus` 3 | Fills seven s16 with half of the ring definition elem_power values of ring_id |
+| 2026-12-10 | `001BB250` | `func_001BB250` - -> `Accessory_GetElemBonus` 3 | Fills seven s16 with half of ring_info_table[accessory_id].elem_power |
 
 ## Functions
 
@@ -2565,6 +2568,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BADD0` | ui_w29_g_reset_actor_and_update_range | 0 | inherited from the handover, not reviewed |
 | `001BAE58` | Actor_UpdateRangeCallbacks | 2 | For every active actor slot, updates its range flag (actor_update_range_flag) and calls its out-of-range (unk_E0) or in-range callback; called from the stage reset |
 | `001BAEE0` | actor_update_range_flag | 0 | inherited from the handover, not reviewed |
+| `001BAF58` | Player_InitStats | 2 | Sets the new-game player state: level 1, next_exp from level_exp_table, 64 HP, no MP, default options, cleared element levels; then recomputes element power; called from System_Init |
+| `001BB1D8` | Ring_GetElemBonus | 3 | Fills seven s16 with half of the ring definition elem_power values of ring_id |
+| `001BB250` | Accessory_GetElemBonus | 3 | Fills seven s16 with half of ring_info_table[accessory_id].elem_power |
 | `001BBD40` | craft_clear_preview | 0 | inherited from the handover, not reviewed |
 | `001BBEB8` | player_award_enemy_exp | 0 | inherited from the handover, not reviewed |
 | `001BCBF0` | craft_roll_variant | 0 | inherited from the handover, not reviewed |

@@ -25,6 +25,8 @@ typedef struct DamageResult {
 extern DamageTarget spell_damage_attacker_buf;
 extern DamageTarget spell_damage_target_buf;
 extern DamageResult craft_preview_result;
+/* the experience each level needs to reach the next */
+extern s32 level_exp_table[];
 
 void libdev_noop(void);
 void craft_clear_preview(void);
@@ -34,8 +36,10 @@ s32 func_001BBC00(s16 *stats, s16 *elem_power);
 void player_add_mp(s32 amount);
 s32 script_vm_is_active(s32 slot_idx);
 u32 *script_vm_skip_op(u32 *code_ptr);
-void func_001BAF58(void);
+void Player_InitStats(void);
 void func_001BB030(void);
+void Ring_GetElemBonus(s32 ring_id, s16 *bonus);
+void Accessory_GetElemBonus(s32 accessory_id, s16 *bonus);
 void func_001BBD78(s32 sound_id);
 void func_001BB2C8(void);
 void func_001BB750(void);

@@ -32,7 +32,7 @@ void System_ClearWorkBuffers(void) {
     Memory_ZeroWords(active_actor_slots, 0x6000);
     Memory_ZeroWords(menu_spell_slots, 0x5000);
     Memory_ZeroWords(&game_clock_state, 6);
-    func_001BAF58();
+    Player_InitStats();
     Memory_ZeroWords(D_00210370, 0x10);
     D_0035B8E4 = 0;
     for (i = 0; i < 0x100; i++) {

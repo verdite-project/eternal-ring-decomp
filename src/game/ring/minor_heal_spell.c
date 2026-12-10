@@ -40,9 +40,9 @@ void MinorHealSpell_Update(Spell *spell) {
     }
 
     if (spell->timer == 0x30) {
-        player_add_hp(
-                func_001BBC00(game_work_state.unk_20, SPELL_AS(spell, SpellElemPower)->elem_power) *
-                16 / 10);
+        player_add_hp(func_001BBC00(game_work_state.elem_power,
+                              SPELL_AS(spell, SpellElemPower)->elem_power) *
+                      16 / 10);
     }
 }
 

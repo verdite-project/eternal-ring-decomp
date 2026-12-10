@@ -59,14 +59,17 @@ typedef struct {
     s8 unk_06;
     s8 load_flag;
     u8 pad_08[8];
-    u8 payload[0x30];
+    s16 elem_power[8]; /* the eight element values its spell acts with */
+    u8 pad_20[0x20];
     char name[0x18];
     char desc[0xA8];
 } RingDef;
 
 /* One accessory ring of ring_info_table (common archive entry 5): its name and description. */
 typedef struct {
-    u8 pad_00[0x3C];
+    u8 pad_00[0xC];
+    s16 elem_power[7]; /* the element values it adds while worn */
+    u8 pad_1A[0x22];
     char name[0x14];
     char desc[0xB0];
 } RingInfo;

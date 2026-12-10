@@ -19,16 +19,18 @@ typedef struct {
     s32 next_exp;
     u8 bgm_volume; /* the BGM volume option, 0 to 32 */
     u8 unk_1D;
-    u8 pad_1E[2];
-    s16 unk_20[8];
+    u8 unk_1E;
+    u8 pad_1F;
+    s16 elem_power[8]; /* elem_levels plus the equipped rings' bonuses */
     s16 elem_levels[8];
-    u8 pad_40[0x20];
+    s16 unk_40[16];
     u32 ring_seen_bits[4]; /* a bit per ring id from 300, set when one is gained */
-    u8 pad_70;
+    u8 unk_70;
     s8 rumble_enabled;
-    u8 pad_72;
+    u8 unk_72;
     s8 pressure_mode;
-    u8 pad_74[2];
+    u8 unk_74;
+    u8 unk_75;
     u8 prev_pressure_mode;
     u8 pad_77[0x19];
     s16 unk_90[8];
