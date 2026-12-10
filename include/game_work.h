@@ -134,7 +134,8 @@ typedef struct PlayerRenderWork {
     u8 pad_140[0x20];
     u8 unk_160;
     u8 unk_161;
-    u8 pad_162[4];
+    u8 unk_162;
+    u8 pad_163[3];
     s16 unk_166;
     u8 pad_168[8];
     s16 unk_170;
@@ -187,7 +188,10 @@ typedef struct StageControl {
     StageFog fog;
     u8 pad_DC[6];
     u8 profile_display;
-    u8 pad_E3;
+    u8 pad_E3[0x3E];
+    u8 unk_121;
+    u8 pad_122[4];
+    s8 unk_126;
 } StageControl;
 
 extern StageControl *stage_control;

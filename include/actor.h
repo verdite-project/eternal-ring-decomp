@@ -106,7 +106,8 @@ struct ActorInfo {
     u8 spawn_mode;
     u8 pad_37;
     u16 default_flags2;
-    u8 pad_3A[0x34];
+    u8 pad_3A[0x32];
+    u16 unk_6C;
     u8 parent_index;
     u8 placement_index;
     s16 init_param;

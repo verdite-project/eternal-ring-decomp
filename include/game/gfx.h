@@ -328,6 +328,8 @@ void Texture_CaptureTableToSlot(void *buf, s32 slot_idx);
 void func_0010F768(void);
 void func_0010CA48(ModelInstance *model);
 s32 func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s32 func_001107F8(s32 alpha_test, s32 alpha_method, s32 alpha_ref, s32 alpha_fail,
+        s32 dest_alpha_test, s32 dest_alpha_mode, s32 depth_test, s32 depth_method, s32 context);
 u8 *func_00103598(u8 *data, ModelInstance *model, s32 skip_alloc);
 u8 *func_00103CD8(u8 *data, ModelInstance *model);
 u8 *func_001036D0(u8 *data, ModelInstance *model, u8 **tex_cursor);

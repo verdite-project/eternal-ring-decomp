@@ -28,6 +28,7 @@ extern s32 D_0035C4E8;
 extern s8 ring_icon_flags[16];
 extern s8 item_icon_flags[128];
 
+void func_0012AA70(s32 item_id);
 void Inventory_AddItem(s32 item_id, s32 count);
 
 /* One entry of the icon image table loaded with the font data: a 32x32 8-bit image and its

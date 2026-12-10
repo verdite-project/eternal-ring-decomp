@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 140 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 364 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 365 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -664,6 +664,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00126F00` | `func_00126F00` - -> `Stage_SpawnViewParticle` 2 | spawns particle 0x5D/0x3B at a random distance up to 800 along the camera view direction, jittered 1200 in x and z; a stage update table hook |
 | 2026-12-10 | `00126728` | `func_00126728` - -> `Stage_BobFloatingModels` 2 | moves stage models 0x236-0x272 up and down by a sine of the frame counter and animates the packets of models 0x236 and 0x2C9; a stage update table hook |
 | 2026-12-10 | `00126828` | `func_00126828` - -> `Stage_CenterModelsOnCamera` 2 | puts stage models 0 and 1 at the camera x and z each frame, turns model 1 slowly and sets or clears their flags by the camera z; a stage update table hook |
+| 2026-12-10 | `00126338` | `func_00126338` - -> `Stage_Update` 2 | calls stage_update_table[current_stage_id] each frame, then the item-use and examine buttons (func_0012AA70, func_001BCE20) and the turn of a sky model when stage_control asks; called from main |
 
 ## Functions
 
@@ -832,6 +833,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00125C60` | gfx_mark_special_prop_models | 0 | inherited from the handover, not reviewed |
 | `00125CC0` | gfx_hide_stage_prop_parts | 0 | inherited from the handover, not reviewed |
 | `00126190` | gfx_spawn_stage_particles_c | 0 | inherited from the handover, not reviewed |
+| `00126338` | Stage_Update | 2 | calls stage_update_table[current_stage_id] each frame, then the item-use and examine buttons (func_0012AA70, func_001BCE20) and the turn of a sky model when stage_control asks; called from main |
 | `00126510` | gfx_stage_nop_a | 0 | inherited from the handover, not reviewed |
 | `00126518` | gfx_stage_nop_b | 0 | inherited from the handover, not reviewed |
 | `00126728` | Stage_BobFloatingModels | 2 | moves stage models 0x236-0x272 up and down by a sine of the frame counter and animates the packets of models 0x236 and 0x2C9; a stage update table hook |

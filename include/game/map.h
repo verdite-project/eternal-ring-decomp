@@ -4,6 +4,12 @@
 #include "common.h"
 #include "actor.h"
 
+extern ModelInstance D_002059F0;
+extern s16 D_00210370[];
+
+extern void (*stage_update_table[])(void);
+extern void (*D_0032F3A0[])(void);
+
 extern const Vec4 D_003543B0;
 extern const Vec4 D_003543C0;
 extern f32 D_0035BC18;
@@ -44,12 +50,16 @@ extern f32 D_0035BBFC;
 extern f32 D_0035BC00;
 extern f32 D_0035BC08;
 
+void func_00126250(void);
+void Stage_Update(void);
 void func_00126520(void);
 void Stage_BobFloatingModels(void);
 void Stage_CenterModelsOnCamera(void);
 void Stage_SpinProps(void);
 void Stage_SpawnViewParticle(void);
 void func_001270E0(void);
+void func_001275B0(void);
+void func_00128940(void);
 void map_w30_b_nop(void);
 void map_w30_c_nop_init(void);
 void map_w30_c_nop_hit(void);

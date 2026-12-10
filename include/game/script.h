@@ -203,7 +203,7 @@ void script_op_nop(ScriptCmd *cmd);
 void script_op_wait(ScriptCmd *cmd);
 void script_op_run_async_task(ScriptCmd *cmd);
 void script_op_reset_state(ScriptCmd *cmd);
-s32 func_001BCE20(s32 param0, s32 param1);
+s32 func_001BCE20(s32 param0, ModelInstance *model);
 u32 *func_001BDFA0(u32 *code, s32 arg);
 void func_001BE218(ScriptCmd *cmd);
 void script_behav_hit_return_a(ActorCtrl *ctrl);
