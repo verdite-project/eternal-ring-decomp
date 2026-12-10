@@ -2208,6 +2208,7 @@ effect_w36_a_trail_init = 0x0018B8A8; // type:func
 effect_w36_a_burst_init = 0x0018BB80; // type:func
 effect_w32_b_pillar_init = 0x0018BE70; // type:func
 effect_w32_b_pillar_update = 0x0018BE88; // type:func
+GlowPillarSpell_FadeIn = 0x0018BEC0; // type:func
 effect_w32_b_pillar_active = 0x0018C030; // type:func
 effect_w35_g_flare_end = 0x0018C390; // type:func
 effect_w35_g_camera_flash_init = 0x0018C3A0; // type:func
