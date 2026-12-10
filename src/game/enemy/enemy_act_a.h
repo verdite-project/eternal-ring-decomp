@@ -31,5 +31,4 @@ void enemy_act_a_init_fall_fade(EnemyActAEffect *effect);
 void enemy_act_a_update_fall_fade(EnemyActAEffect *effect);
 void enemy_act_a_init_scale_pulse(EnemyActAEffect *effect);
 void enemy_act_a_init_bounce_fade(EnemyActAEffect *effect);
-void enemy_act_a_orient_from_vel(EnemyActAEffect *effect);
 #endif

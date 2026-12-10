@@ -1840,6 +1840,7 @@ enemy_act_a_init_scale_pulse = 0x0015C6C0; // type:func
 enemy_act_a_init_bounce_fade = 0x0015C740; // type:func
 Particle_UpdateBounceFade = 0x0015C818; // type:func
 Particle_InitBounce = 0x0015CB00; // type:func
+Particle_UpdateBounce = 0x0015CBF8; // type:func
 enemy_act_a_orient_from_vel = 0x0015CDB8; // type:func
 Particle_StepColorFade = 0x0015CE60; // type:func
 Particle_InitArc = 0x0015CFA8; // type:func

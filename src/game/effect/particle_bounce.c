@@ -132,4 +132,31 @@ void Particle_InitBounce(Particle *particle) {
     particle->rot[0] = -particle->rot[0];
 }
 
-INCLUDE_ASM(func_0015CBF8);
+/* Kind 33: fall, shrink, bounce on the floor, face the way it moves and fade. */
+void Particle_UpdateBounce(Particle *particle) {
+    ParticleWorkBounce *bounce;
+
+    bounce = PARTICLE_WORK(particle, ParticleWorkBounce);
+    particle->pos[0] -= bounce->vel[0];
+    particle->pos[1] -= bounce->vel[1];
+    particle->pos[2] -= bounce->vel[2];
+    bounce->vel[1] -= 0.294f;
+    particle->scale[0] -= (particle->scale[0] - bounce->shrink > 0.0) ? bounce->shrink : 0.0f;
+    particle->scale[1] -= (particle->scale[1] - bounce->shrink > 0.0) ? bounce->shrink : 0.0f;
+    particle->scale[2] -= (particle->scale[2] - bounce->shrink > 0.0) ? bounce->shrink : 0.0f;
+    if ((f32)bounce->floor_y < particle->pos[1]) {
+        bounce->vel[0] *= 0.5f;
+        bounce->vel[1] *= -0.25f;
+        bounce->vel[2] *= 0.5f;
+        particle->pos[1] = (f32)bounce->floor_y;
+        if (bounce->bounces < bounce->max_bounces) {
+            particle->timer = particle->fade_start;
+            bounce->bounces++;
+        }
+    } else if (bounce->bounces < bounce->max_bounces) {
+        particle->timer = particle->fade_start + 1;
+    }
+
+    enemy_act_a_orient_from_vel(particle);
+    Particle_StepColorFade(particle);
+}
