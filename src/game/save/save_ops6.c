@@ -46,10 +46,10 @@ s32 Movie_PlayFile(const s8 *name, u32 buffer, u32 size, s32 allow_skip) {
 }
 
 s32 Movie_RunStream(const s8 *name, s32 allow_skip) {
-    s8 file_path[256];
+    char file_path[256];
 
     sprintf(file_path, D_00356950, name);
-    func_001C53D8(file_path);
+    Movie_InitPlayback(file_path);
     func_001C5188(&movie_decoder, movie_work_buffers.read_buf, movie_file_fd, movie_file_size,
             allow_skip);
     Movie_StopPlayback();

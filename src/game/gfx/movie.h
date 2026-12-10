@@ -191,10 +191,8 @@ void MovieDisplay_BuildFieldPackets(
         MovieDisplay *display, u32 packet_start, u32 picture, s32 field);
 void MovieDisplay_ShowField(MovieDisplay *display, s32 second);
 void MovieDisplay_Clear(MovieDisplay *display, u32 color);
-s32 Movie_VideoCallback(
-        sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer);
-int Movie_AudioCallback(
-        sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer);
+s32 Movie_VideoCallback(sceMpeg *mpeg, void *callback_data, void *user_data);
+s32 Movie_AudioCallback(sceMpeg *mpeg, void *callback_data, void *user_data);
 
 typedef int (*GsPacketScissor32Fn)(s32, u32, u32, u32, u32);
 

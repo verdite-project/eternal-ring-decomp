@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 130 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 132 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 339 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
@@ -629,6 +629,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C4838` | `func_001C4838` - -> `SaveData_PackBuffer` 3 | zeroes stage_asset_buf_a and copies into it the same game state arrays SaveData_UnpackBuffer restores, then sets the valid byte; called by the save state before the file write |
 | 2026-12-10 | `001C4240` | `func_001C4240` - -> `McSave_ShowCardSwitched` 3 | draws the MEMORY CARD(PS2) switched prompt (with Load failed, Validity of data not guaranteed or Check again) and returns the button result; state 1000 of McSave_UpdateScreen |
 | 2026-12-10 | `001C4390` | `func_001C4390` - -> `McSave_ShowCardRemoved` 2 | draws Please insert MEMORY CARD(PS2), No MEMORY CARD(PS2) detected or MEMORY CARD(PS2) removed by session state; states 2000 and 10000 of McSave_UpdateScreen |
+| 2026-12-10 | `001C53D8` | `func_001C53D8` - -> `Movie_InitPlayback` 3 | sets up everything Movie_StopPlayback tears down: read buffer, display, video and audio decoders, output buffer and field packets, idle and decode threads, the file ("File open error") and the vblank / GIF DMA handlers (Sony ezmpeg initAll) |
 
 ## Functions
 
@@ -2823,6 +2824,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C4FF0` | Movie_PlayFile | 0 | inherited from the handover, not reviewed |
 | `001C5120` | Movie_RunStream | 0 | inherited from the handover, not reviewed |
 | `001C53D0` | Movie_Yield | 0 | inherited from the handover, not reviewed (handover note: rotates EE ready thread queue for current priority) |
+| `001C53D8` | Movie_InitPlayback | 3 | sets up everything Movie_StopPlayback tears down: read buffer, display, video and audio decoders, output buffer and field packets, idle and decode threads, the file ("File open error") and the vblank / GIF DMA handlers (Sony ezmpeg initAll) |
 | `001C56F0` | Movie_StopPlayback | 0 | inherited from the handover, not reviewed |
 | `001C5798` | Movie_IdleThread | 0 | inherited from the handover, not reviewed |
 | `001C57B0` | Movie_DebugPrint | 0 | inherited from the handover, not reviewed (handover note: prints movie debug status message) |

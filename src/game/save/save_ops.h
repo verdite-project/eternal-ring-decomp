@@ -38,6 +38,6 @@ extern s32 movie_file_fd;
 extern s32 movie_file_size;
 extern s32 movie_playback_result;
 extern const s8 D_00356978[];
-extern s32 D_0035C3C8;
-extern s32 D_0035C3CC;
+extern s32 movie_video_thread_id;
+extern s32 movie_idle_thread_id;
 #endif

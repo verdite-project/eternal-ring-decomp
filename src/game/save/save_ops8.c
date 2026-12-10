@@ -11,10 +11,10 @@ void Movie_StopPlayback(void) {
     MovieDisplay_Delete(&movie_display);
     MovieReadBuf_Delete(movie_work_buffers.read_buf);
     MovieOut_Delete(&movie_out_buffer);
-    TerminateThread(D_0035C3C8);
-    DeleteThread(D_0035C3C8);
-    TerminateThread(D_0035C3CC);
-    DeleteThread(D_0035C3CC);
+    TerminateThread(movie_video_thread_id);
+    DeleteThread(movie_video_thread_id);
+    TerminateThread(movie_idle_thread_id);
+    DeleteThread(movie_idle_thread_id);
     DisableDmac(2);
     RemoveDmacHandler(2, movie_decoder.dmac_handler);
     DisableIntc(2);
@@ -24,7 +24,8 @@ void Movie_StopPlayback(void) {
     sceClose(movie_file_fd);
 }
 
-void Movie_IdleThread(void) {
+void Movie_IdleThread(void *argument) {
+    (void)argument;
     while (1) {
         Movie_Yield();
     }

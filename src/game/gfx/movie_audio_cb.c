@@ -8,8 +8,9 @@ static s32 Movie_CopyTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_de
         s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
         s32 second_src_size);
 
-s32 Movie_VideoCallback(
-        sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer) {
+s32 Movie_VideoCallback(sceMpeg *mpeg, void *callback_data, void *user_data) {
+    MovieStreamCallbackData *stream_data = callback_data;
+    MovieReadBuffer *read_buffer = user_data;
     u8 *first_dest;
     s32 first_dest_size;
     u8 *second_dest;
@@ -41,8 +42,9 @@ s32 Movie_VideoCallback(
     return copied > 0;
 }
 
-int Movie_AudioCallback(
-        sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer) {
+s32 Movie_AudioCallback(sceMpeg *mpeg, void *callback_data, void *user_data) {
+    MovieStreamCallbackData *stream_data = callback_data;
+    MovieReadBuffer *read_buffer = user_data;
     u8 *first_dest;
     int first_dest_size;
     u8 *second_dest;
