@@ -729,6 +729,19 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   register (`$16`): a `value` variable for both matches, separate `choice`/`pos_x` locals are 5 off.
   `ItemsMenu_Update` reads the quick-use item, the list result and the sub-menu choice through one
   variable (separate locals 46 off; with one, the rest closed by the case order and a store order).
+- **A triangle blink is `a = count % N; t = a < N/2 ? a : N - a; a = t * k + b;`.**
+  `SoundMenu_Update` (`ui/status_panel.c`): with the `if (a >= 16) a = 32 - a;` form gcc keeps
+  the menu work address in a saved register from the first load (100 off); the ternary into a
+  second variable and the result back into the first matches. The gem shop screen in
+  `ui/load_save_shop.c` has the same head.
+- **Two lines drawn in every case of a help-text `switch` are two direct calls per case.**
+  `OptionsMenu_Update` and `SoundMenu_Update`: retail has one shared tail call for the second
+  line; that is gcc cross-jumping identical tails, not a shared `text` variable (which moves the
+  code). The `if` sense follows the retail branch: `beqz` on the flag means `if (flag != 0)` first.
+- **Indexing a byte option by a cursor row needs a real array member.**
+  `SoundMenu_Update` adds the row to the `game_work_state` base and then `0x1B`;
+  `(&game_work_state.bgm_volume)[row - 1]` folds `0x1B` into the symbol (`lui`/`addiu sym+0x1B`).
+  `u8 volume[2]` in `GameWork` gives retail's code.
 
 - **A word split into two halves is loaded whole only when neither half is narrowed.**
   `MessageWindow_Update` (`ui/hud_messages.c`) reads a command word of `message_window.entries`
