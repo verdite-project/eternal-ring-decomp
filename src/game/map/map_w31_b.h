@@ -22,7 +22,7 @@ typedef struct {
 } MapW31BActor;
 
 typedef struct MapW31BCtrl MapW31BCtrl;
-typedef void (*MapW31BActionFn)(void);
+typedef void (*MapW31BActionFn)(MapW31BCtrl *ctrl, MapW31BActor *actor);
 
 struct MapW31BCtrl {
     MapW31BActor *actor; /* 0x000 */

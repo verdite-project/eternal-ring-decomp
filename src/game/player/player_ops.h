@@ -5,6 +5,7 @@
 #include "common.h"
 #include "core/game.h"
 #include "math/vec_math.h"
+#include "model/model_ops.h"
 
 typedef union {
     u64 raw;
@@ -55,7 +56,7 @@ struct PlayerCtrl {
     void (*on_update_a)(PlayerCtrl *ctrl); /* 0x0C4 */
     void (*on_update_b)(PlayerCtrl *ctrl); /* 0x0C8 */
     void (*on_hit)(PlayerCtrl *ctrl, PlayerActor *target); /* 0x0CC */
-    void (*on_damage)(PlayerCtrl *ctrl); /* 0x0D0 */
+    s32 (*on_damage)(ModelCtrl *ctrl, ModelDamageInfo *damage); /* 0x0D0 */
     s32 (*on_collide)(PlayerCtrl *ctrl, ActorState *actor); /* 0x0D4 */
     u8 padD8[0x10]; /* 0x0D8 */
     PlayerCtrl *parent; /* 0x0E8 */

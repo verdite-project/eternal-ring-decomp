@@ -14,7 +14,7 @@ extern s32 entity_w41_b_change_band_step_handler(
         MapW31BCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 extern void map_w49_e_winged_hover(MapW31BCtrl *ctrl, MapW31BActor *actor);
 extern void map_w48_e_wing_strafe_shoot(MapW31BCtrl *ctrl);
-extern void map_w44_a_wing_strafe_step(void *ctrl, void *actor);
+extern void map_w44_a_wing_strafe_step(MapW31BCtrl *ctrl, MapW31BActor *actor);
 
 void map_w31_b_idle_step(MapW31BCtrl *ctrl) {
     if (ctrl->sub_state == 0) {
