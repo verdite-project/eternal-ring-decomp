@@ -1392,6 +1392,7 @@ map_w31_c_init_hit_react = 0x00146FC0; // type:func
 map_w31_c_init_burst_die = 0x00146FD0; // type:func
 map_w39_g_init_behav = 0x00146FE0; // type:func
 map_w39_g_idle_step = 0x00147018; // type:func
+Ambusher_OrbitTarget = 0x00147100; // type:func
 map_w31_c_state_ambush = 0x001474C8; // type:func
 map_w43_f_ambush_wait = 0x001475E0; // type:func
 map_w31_c_noop = 0x00147700; // type:func

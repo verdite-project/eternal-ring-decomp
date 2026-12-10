@@ -54,7 +54,7 @@ void map_w46_f_leap_approach(ActorCtrl *ctrl, ModelInstance *actor) {
                         (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= DEG_TO_RAD(100.0f))) {
                     entity_w31_d_queue_step_handler(ctrl, enemy_leap_slam);
                 } else {
-                    entity_w31_d_queue_step_handler(ctrl, func_00147100);
+                    entity_w31_d_queue_step_handler(ctrl, Ambusher_OrbitTarget);
                 }
             } else {
                 bone_state = actor->bones[0].frame_timer;

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 86 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 87 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -202,6 +202,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001469B8` | `func_001469B8` - -> `Swooper_Lunge` 2 | queued by map_zone_b_action_swoop_b and map_w31_c_recover_push and a band handler of map_zone_b_action_idle_b; adds forward xz velocity bursts on animation 8 and hands over to map_zone_b_action_attack_b once in place |
 | 2026-12-10 | `00145FE8` | `func_00145FE8` - -> `Leaper_HopAside` 2 | called by the map_w30_f patrol step after map_zone_b_set_jump_params; strafes, launches sideways with upward velocity after the take-off animation, spawns jump effects, returns 1 when the landing animation ends |
 | 2026-12-10 | `001459A8` | `func_001459A8` - -> `GuardianLeaper_SpinJump` 2 | entered from guardian_entity_enter_a; turns 27 degrees off the target, plays animation 9 and jumps, spins with accelerating yaw while entity_try_apply hits, lands, decays the spin, plays animation 14 and returns to map_w30_f_attack_step |
+| 2026-12-10 | `00147100` | `func_00147100` - -> `Ambusher_OrbitTarget` 2 | band step of map_w39_g_idle_step for entity 0x1F (others go to map_w31_c_state_ambush); orbits the target with enemy_set_orbit_dir and map_w46_a_strafe_orbit_step, reacts to the player strafe buttons, then flips orbit or hands over to enemy_leap_pursue / map_w46_f_leap_approach |
 
 ## Functions
 
@@ -922,6 +923,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00146FD0` | map_w31_c_init_burst_die | 0 | inherited from the handover, not reviewed |
 | `00146FE0` | map_w39_g_init_behav | 0 | inherited from the handover, not reviewed |
 | `00147018` | map_w39_g_idle_step | 0 | inherited from the handover, not reviewed |
+| `00147100` | Ambusher_OrbitTarget | 2 | band step of map_w39_g_idle_step for entity 0x1F (others go to map_w31_c_state_ambush); orbits the target with enemy_set_orbit_dir and map_w46_a_strafe_orbit_step, reacts to the player strafe buttons, then flips orbit or hands over to enemy_leap_pursue / map_w46_f_leap_approach |
 | `001474C8` | map_w31_c_state_ambush | 0 | inherited from the handover, not reviewed |
 | `001475E0` | map_w43_f_ambush_wait | 0 | inherited from the handover, not reviewed |
 | `00147700` | map_w31_c_noop | 0 | inherited from the handover, not reviewed |

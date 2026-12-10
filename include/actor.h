@@ -178,7 +178,8 @@ typedef struct ActorWorkAim {
     s8 track_target;
     s32 action_timer;
     s32 sub_timer;
-    u8 pad_18[0x8];
+    s32 strafe_count;
+    s32 orbit_frames;
     s32 wing_angle_a;
     s32 action_timer_24;
     s32 phase_timer;
