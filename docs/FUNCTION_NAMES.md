@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 291 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 292 |
 | 1 | subsystem clear, exact role guessed | 107 |
 | 0 | best guess | 1815 |
 
@@ -535,6 +535,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00183EE0` | `func_00183EE0` - -> `ArcBolt_Update` 1 | Update of spell kind 0x12 (init effect_emit_d_arc_init copies the spawn params over the record; spawned by effect_emit_d_beam_update): steps sub_timer segments a frame along its angles drawing one sprite each, and at random branches into a thinner kind 0x12 turned by ring_act_steer_target |
 | 2026-12-10 | `00185DB0` | `func_00185DB0` - -> `BurstOrbSpell_Update` 2 | Update of spell kind 0x18 (D_0034BD68): moves by the state table, glows for 400 frames (fading in over the first 60 and out over the last 60), every 32 frames sets off burst_orb_spell_bursts[0] at a random point 32-96 ahead of it and, 16 frames later, at itself |
 | 2026-12-10 | `00186258` | `func_00186258` - -> `BurstOrbSpell_Burst` 1 | burst_orb_spell_bursts[0], set off by BurstOrbSpell_Update: sound 0x202 at the orb, a flash, two spinning flares, a spark and two smoke puffs at the given point |
+| 2026-12-10 | `001856F0` | `func_001856F0` - -> `ShockwaveRing_Update` 2 | Update of spell kind 0x17 (entity_spawn_effect_simple(0x17, ...) spawns it): flat ring sprites (0x17, pitch 90 degrees) sized by SpellWorkScale.scale at timer 0, 12 and 24 and two flashes at 40; two ring puffs 50-200 out at timers 10-13; from timer 39 a ring of eight sparks (2) thrown outward each frame |
 
 ## Functions
 
@@ -2050,6 +2051,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00184E30` | effect_w34_c_cluster_burst_noop | 0 | inherited from the handover, not reviewed |
 | `00184E38` | effect_w45_a_drop_spell_a | 0 | inherited from the handover, not reviewed |
 | `001856C0` | effect_w45_a_drop_spell_b | 0 | inherited from the handover, not reviewed |
+| `001856F0` | ShockwaveRing_Update | 2 | Update of spell kind 0x17 (entity_spawn_effect_simple(0x17, ...) spawns it): flat ring sprites (0x17, pitch 90 degrees) sized by SpellWorkScale.scale at timer 0, 12 and 24 and two flashes at 40; two ring puffs 50-200 out at timers 10-13; from timer 39 a ring of eight sparks (2) thrown outward each frame |
 | `00185D60` | effect_w35_c_beam_init | 0 | inherited from the handover, not reviewed |
 | `00185DB0` | BurstOrbSpell_Update | 2 | Update of spell kind 0x18 (D_0034BD68): moves by the state table, glows for 400 frames (fading in over the first 60 and out over the last 60), every 32 frames sets off burst_orb_spell_bursts[0] at a random point 32-96 ahead of it and, 16 frames later, at itself |
 | `00186258` | BurstOrbSpell_Burst | 1 | burst_orb_spell_bursts[0], set off by BurstOrbSpell_Update: sound 0x202 at the orb, a flash, two spinning flares, a spark and two smoke puffs at the given point |
