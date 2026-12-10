@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 271 |
-| 1 | subsystem clear, exact role guessed | 66 |
+| 1 | subsystem clear, exact role guessed | 67 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -474,6 +474,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001AD0E8` | `func_001AD0E8` - -> `BoundSpell_Hold` 1 | state 2 of the bound spell (D_0034C750), entered from the flight state on a hit with timer 0x3D: starts a looping se at timer 0x3C with 16 sparks, holds 60 frames with a glow, at timer 1 stops the loop, plays se 0x1F8 and throws 6 floor sparks |
 | 2026-12-10 | `001A6140` | `func_001A6140` - -> `SnareSpell_SpawnLockBurst` 2 | ring_spell_snare_lock calls it once at timer 0x20 with the lock sounds; spawns 16 particles (kind 0x97) fanned round the point in front of the caster, each with a SnareSpell_SpawnLockSparks cluster |
 | 2026-12-10 | `001A5F00` | `func_001A5F00` - -> `SnareSpell_SpawnLockSparks` 2 | called only by SnareSpell_SpawnLockBurst, once per burst particle: four small rising particles (kind 0xC) at the given point |
+| 2026-12-10 | `001A2820` | `func_001A2820` - -> `PillarSpell_SpawnBurst` 1 | PillarSpell_Burst calls it once at timer 4 with the burst sounds; four expanding particles (kinds 0x8B, 0x1E) at the spell position and four random sparks (0x29) |
 
 ## Functions
 
@@ -2236,6 +2237,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A24A8` | ring_cast_d_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
 | `001A2528` | SkySpell_SpawnColumn | 1 | Called by the sky spell states; spawns one upright particle (kind 0x88) 600 below the given point, its height grown with the timer. |
 | `001A26E8` | player_w40_d_emit_beam_hit | 0 | inherited from the handover, not reviewed |
+| `001A2820` | PillarSpell_SpawnBurst | 1 | PillarSpell_Burst calls it once at timer 4 with the burst sounds; four expanding particles (kinds 0x8B, 0x1E) at the spell position and four random sparks (0x29) |
 | `001A2F58` | ring_cast_d_spawn_swirl_particle | 0 | inherited from the handover, not reviewed |
 | `001A3190` | ring_cast_d_spawn_pillar_burst | 0 | inherited from the handover, not reviewed |
 | `001A33B8` | ring_cast_d_spawn_aura_pulse | 0 | inherited from the handover, not reviewed |

@@ -123,7 +123,7 @@ s32 TrackSpell_CheckTargetHit(Spell *spell);
 void Spell_EmitWaveRing(Spell *spell, s32 elapsed, f32 scale);
 void Spell_EmitWaveSpark(Spell *spell, s32 elapsed);
 void Spell_EmitFloorSplash(f32 *pos);
-void func_001A2820(Spell *spell);
+void PillarSpell_SpawnBurst(Spell *spell);
 void func_001A2BE0(Spell *spell, s32 angle);
 void Spell_EmitFloorSpin(Spell *spell);
 void Spell_EmitFloorSpray(Spell *spell);

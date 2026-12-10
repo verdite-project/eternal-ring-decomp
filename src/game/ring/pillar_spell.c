@@ -73,7 +73,7 @@ void PillarSpell_Burst(Spell *spell) {
     }
 
     if (spell->timer == 4) {
-        func_001A2820(spell);
+        PillarSpell_SpawnBurst(spell);
         sound_ops_a_play_se_3d(0x202, 0x3C007F, spell->pos, 2560.0f);
         sound_ops_a_play_se_3d(0x204, 0x300060, spell->pos, 2560.0f);
     }

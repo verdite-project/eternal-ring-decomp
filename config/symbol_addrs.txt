@@ -2434,6 +2434,7 @@ ring_cast_d_init_target_ground_pos = 0x001A2438; // type:func
 ring_cast_d_snap_pos_to_ground = 0x001A24A8; // type:func
 SkySpell_SpawnColumn = 0x001A2528; // type:func
 player_w40_d_emit_beam_hit = 0x001A26E8; // type:func
+PillarSpell_SpawnBurst = 0x001A2820; // type:func
 ring_cast_d_spawn_swirl_particle = 0x001A2F58; // type:func
 ring_cast_d_spawn_pillar_burst = 0x001A3190; // type:func
 ring_cast_d_spawn_aura_pulse = 0x001A33B8; // type:func
