@@ -36,10 +36,10 @@ void gfx_w28_h_send_vif1_part(GfxW28HPartDraw *part) {
     chain[25] = vif_call;
     chain[26] = 0;
     chain[27] = 0;
-
     FlushCache(0);
     while (*D1_CHCR & D_CHCR_STR) {
     }
+
     *D1_QWC = 0;
     *D1_MADR = 0;
     *D1_TADR = (s32)chain;

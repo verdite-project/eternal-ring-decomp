@@ -2,18 +2,21 @@
 #include "common.h"
 #include "map/map_zone_b.h"
 
-extern void entity_aim_bone_clamped_deg(MapZoneBActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+extern void entity_aim_bone_clamped_deg(
+        MapZoneBActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(MapZoneBCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        MapZoneBCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void guardian_entity_enter_a(void *ctrl);
-
 extern void entity_w31_a_update_actor_matrices(MapZoneBActor *actor);
 extern s32 entity_w31_d_queue_step_handler(MapZoneBCtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(MapZoneBCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern s32 entity_w41_b_set_band_step_handler(
+        MapZoneBCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
-extern s32 entity_w41_b_change_band_step_handler(MapZoneBCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
+extern s32 entity_w41_b_change_band_step_handler(
+        MapZoneBCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 extern void map_w30_f_patrol_step(void *ctrl, void *actor);
 extern void map_w46_f_patrol_swoop(MapZoneBCtrl *ctrl, MapZoneBActor *actor);
 extern void func_001469B8(MapZoneBCtrl *ctrl, MapZoneBActor *actor);
@@ -30,7 +33,9 @@ void map_zone_b_aim_head_bones(MapZoneBCtrl *ctrl, MapZoneBActor *actor) {
 }
 
 s32 map_zone_b_dispatch_enter_a(MapZoneBCtrl *ctrl) {
-    return entity_w41_b_change_band_step_handler(ctrl, guardian_entity_enter_a, map_w30_f_patrol_step, map_w30_f_patrol_step, map_w30_f_patrol_step, map_w30_f_patrol_step);
+    return entity_w41_b_change_band_step_handler(ctrl, guardian_entity_enter_a,
+            map_w30_f_patrol_step, map_w30_f_patrol_step, map_w30_f_patrol_step,
+            map_w30_f_patrol_step);
 }
 
 void map_zone_b_init_b(MapZoneBCtrl *ctrl) {
@@ -45,10 +50,13 @@ void map_zone_b_action_idle_b(MapZoneBCtrl *ctrl) {
         ctrl->wait_timer = entity_rand_range(0x1E, 0x96);
         ctrl->step_state += 1;
     }
+
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x1E, 1, 0.08f);
-    if (entity_w41_b_set_band_step_handler(ctrl, map_zone_b_action_swoop_b, map_zone_b_action_swoop_b, func_001469B8, map_zone_b_action_attack_b, NULL) != 0) {
+    if (entity_w41_b_set_band_step_handler(ctrl, map_zone_b_action_swoop_b,
+                map_zone_b_action_swoop_b, func_001469B8, map_zone_b_action_attack_b, NULL) != 0) {
         return;
     }
+
     if (--ctrl->wait_timer < 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w46_f_patrol_swoop);
     }

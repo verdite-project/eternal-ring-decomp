@@ -3,13 +3,14 @@
 #include "save/save_card_b.h"
 
 void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
-    SaveCardBTargetEntity *entity =
-        (SaveCardBTargetEntity *)script_get_target_entity(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
+    SaveCardBTargetEntity *entity = (SaveCardBTargetEntity *)script_get_target_entity(
+            cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
     f32 prev_rem;
     f32 yaw;
 
     if (entity == NULL) {
         cmd->active = 0;
+
         return;
     }
 
@@ -32,11 +33,13 @@ void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
         if (!(delta_yaw > 0.0f)) {
             step = -step;
         }
+
         cmd->step_yaw = step;
         cmd->timer = 0;
         if (cmd->slots[3].value.as_s32 < 2) {
             cmd->slots[3].value.as_s32 = 1;
         }
+
         cmd->state_flags |= 1;
     }
 
@@ -64,5 +67,6 @@ void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
 
         yaw = cur_yaw + ((cur_yaw > PI) ? -TWO_PI : ((cur_yaw < -PI) ? TWO_PI : 0.0f));
     }
+
     entity->yaw = yaw;
 }

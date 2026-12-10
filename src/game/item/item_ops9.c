@@ -9,12 +9,15 @@ s32 Sound_ScaleSeVolume(s32 volume) {
     if (game_work_state.pad_mode_locked != 0 && !is_full) {
         scaled /= 2;
     }
+
     if (scaled >= 0x80) {
         scaled = 0x7F;
     }
+
     if (scaled < 0) {
         scaled = 0;
     }
+
     return scaled;
 }
 
@@ -24,10 +27,12 @@ void Sound_StopOrFadeSeSlot(s32 slot_index, s32 fade) {
     if (slot_index >= 0x3F) {
         return;
     }
+
     slot = &se_voice_slots[slot_index];
     if (slot->active == 0) {
         return;
     }
+
     if (fade == 0) {
         slot->active = 0;
         slot->timer = 0;

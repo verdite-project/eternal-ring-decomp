@@ -3,9 +3,9 @@
 #include "model/model_ops.h"
 
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
-
 // match: caller declares s32 effect_id to match callsite argument promotion
-extern void entity_w31_a_spawn_bone_spell_simple(s32 effect_id, ModelActor *actor, s32 bone_idx, f32 *offset);
+extern void entity_w31_a_spawn_bone_spell_simple(
+        s32 effect_id, ModelActor *actor, s32 bone_idx, f32 *offset);
 extern void func_0012F9C0(ModelCtrl *ctrl, s32 channel);
 
 void model_combat_arena_push(ModelCtrl *ctrl, s32 bone_idx, f32 *offset) {

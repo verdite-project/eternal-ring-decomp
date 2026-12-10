@@ -2,8 +2,7 @@
    code does, not taken from SDK headers) */
 #include <libdev_internal.h>
 
-int sceDevVu0GetCnd(void)
-{
+int sceDevVu0GetCnd(void) {
     unsigned int s;
     int ret = 0;
 
@@ -17,5 +16,6 @@ int sceDevVu0GetCnd(void)
     } else if (s & 0x100) {
         ret = 4;
     }
+
     return ret;
 }

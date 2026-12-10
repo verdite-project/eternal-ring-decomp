@@ -1,8 +1,7 @@
 #include <libmpeg.h>
 #include <libmpeg_internal.h>
 
-void _dispRefImageField(int *top, int *bot, int frame)
-{
+void _dispRefImageField(int *top, int *bot, int frame) {
     MpegSys *r = _theSceMpeg->sys;
     int *f;
     int *s;
@@ -16,6 +15,7 @@ void _dispRefImageField(int *top, int *bot, int frame)
         f = bot;
         s = top;
     }
+
     _getPtsDtsFlags(f, &_theSceMpeg->pts, &_theSceMpeg->dts, &_theSceMpeg->flags);
     r->lastPts = (int)_theSceMpeg->pts;
     r->lastShow = 1;
@@ -37,6 +37,7 @@ void _dispRefImageField(int *top, int *bot, int frame)
         } else {
             _cpr8(top);
         }
+
         top[0x10 / 4] >>= 1;
         _markOutput();
     }

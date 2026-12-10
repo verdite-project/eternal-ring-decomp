@@ -81,7 +81,6 @@ extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 
 extern RingActSpell *menu_spell_find_matching_slot(RingActSpell *spell);
 extern void effect_w33_c_spawn_camera_flash(f32 *color, f32 intensity);
 extern void effect_w29_b_max_actor_mark(ActiveActorSlot *target, s32 sfx_id);
-
 void ring_act_aura_init(RingActSpell *spell);
 void ring_act_aura_hold(RingActSpell *spell);
 void ring_act_aura_noop(void);
@@ -98,5 +97,4 @@ void ring_act_set_xy_velocity(RingActSpell *spell);
 void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point);
 s32 ring_act_check_target_timeout(RingActSpell *spell);
 void ring_act_spawn_random_arc(RingActSpell *spell, f32 radius);
-
 #endif

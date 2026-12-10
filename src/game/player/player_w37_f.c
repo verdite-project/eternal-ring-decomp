@@ -26,6 +26,7 @@ void player_w37_f_burst_update(PlayerW37FSpell *spell) {
         player_w35_b_emit_scatter_spark(spell);
         sound_ops_a_play_se_3d(0x206, 0x540050, spell->pos, 2560.0f);
     }
+
     if (spell->timer == 1) {
         spell->state = spell->timer;
         spell->timer = 0x3D;

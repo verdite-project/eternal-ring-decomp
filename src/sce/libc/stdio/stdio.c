@@ -8,8 +8,7 @@
 #define __SOFF 0x1000
 #define SEEK_END 2
 
-int __sread(void *cookie, char *buf, int n)
-{
+int __sread(void *cookie, char *buf, int n) {
     Fil *fp = (Fil *)cookie;
     int ret;
 
@@ -19,22 +18,23 @@ int __sread(void *cookie, char *buf, int n)
     } else {
         fp->flags &= ~__SOFF;
     }
+
     return ret;
 }
 
-int __swrite(void *cookie, const char *buf, int n)
-{
+int __swrite(void *cookie, const char *buf, int n) {
     Fil *fp = (Fil *)cookie;
 
     if (fp->flags & __SAPP) {
         (void)_lseek_r(fp->data, fp->file, 0, SEEK_END);
     }
+
     fp->flags &= ~__SOFF;
+
     return _write_r(fp->data, fp->file, buf, n);
 }
 
-long __sseek(void *cookie, long offset, int whence)
-{
+long __sseek(void *cookie, long offset, int whence) {
     Fil *fp = (Fil *)cookie;
     long ret;
 
@@ -45,11 +45,11 @@ long __sseek(void *cookie, long offset, int whence)
         fp->flags |= __SOFF;
         fp->offset = ret;
     }
+
     return ret;
 }
 
-int __sclose(void *cookie)
-{
+int __sclose(void *cookie) {
     Fil *fp = (Fil *)cookie;
 
     return _close_r(fp->data, fp->file);

@@ -5,8 +5,8 @@
 #include <libvu0.h>
 
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
-extern void entity_aim_bone_clamped_deg(EffectBehavActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-
+extern void entity_aim_bone_clamped_deg(
+        EffectBehavActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern void entity_w31_a_update_actor_matrices(EffectBehavActor *actor);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);

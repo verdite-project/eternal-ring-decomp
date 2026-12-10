@@ -27,5 +27,4 @@ void mapobj_act_a_init_fade_off(MapObjActAEffect *effect) {
     effect->active = 0;
 }
 
-void mapobj_act_a_noop(void) {
-}
+void mapobj_act_a_noop(void) {}

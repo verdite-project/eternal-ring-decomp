@@ -4,10 +4,10 @@
 extern sceMpeg *_theSceMpeg;
 extern unsigned char _defIQM[64];
 extern unsigned char _defNIQM[64];
+
 void func_001DC800(sceMpeg *mp);
 
-void _sequenceHeader(void)
-{
+void _sequenceHeader(void) {
     MpegSys *p = _theSceMpeg->sys;
     unsigned int v;
 
@@ -20,6 +20,7 @@ void _sequenceHeader(void)
     if (_vertical_size > 2800) {
         _Error("vertical size > 2800");
     }
+
     v = _nextBit(30);
     _constrained_parameters_flag = v & 1;
     _vbv_buffer_size_value = (v >> 1) & 0x3FF;
@@ -31,6 +32,7 @@ void _sequenceHeader(void)
     } else {
         _setDefaultQM(0x50000000, _defIQM);
     }
+
     if ((_load_non_intra_quantizer_matrix = _nextBit(1)) != 0) {
         _waitIpuIdle();
         _sendIpuCommand(0x58000000);
@@ -38,6 +40,7 @@ void _sequenceHeader(void)
     } else {
         _setDefaultQM(0x58000000, _defNIQM);
     }
+
     _extensionAndUserData();
     func_001DC800(_theSceMpeg);
 }

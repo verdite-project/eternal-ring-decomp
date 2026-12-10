@@ -33,34 +33,37 @@ typedef struct {
 extern SifCmdData sceSifCmdData;
 extern int sceSifCmdDmacId;
 
-void sceSifExitCmd(void)
-{
+void sceSifExitCmd(void) {
     DisableDmac(5);
     RemoveDmacHandler(5, sceSifCmdDmacId);
 }
 
-SifCmdEntry *sceSifSetCmdBuffer(SifCmdEntry *tbl, int n)
-{
+SifCmdEntry *sceSifSetCmdBuffer(SifCmdEntry *tbl, int n) {
     SifCmdEntry *old = sceSifCmdData.usrtbl;
+
     sceSifCmdData.usrtbl = tbl;
     sceSifCmdData.nusr = n;
+
     return old;
 }
 
-SifCmdEntry *sceSifSetSysCmdBuffer(SifCmdEntry *tbl, int n)
-{
+SifCmdEntry *sceSifSetSysCmdBuffer(SifCmdEntry *tbl, int n) {
     SifCmdEntry *old = sceSifCmdData.systbl;
+
     sceSifCmdData.systbl = tbl;
     sceSifCmdData.nsys = n;
+
     return old;
 }
 
-void sceSifAddCmdHandler(int cid, void (*fn)(), void *data)
-{
+void sceSifAddCmdHandler(int cid, void (*fn)(), void *data) {
     int off = cid * 8;
     SifCmdEntry *h;
-    if (cid >= 0)
+
+    if (cid >= 0) {
         goto pos;
+    }
+
     cid = (int)sceSifCmdData.systbl;
     goto done;
 pos:
@@ -72,14 +75,15 @@ done:
     h->data = data;
 }
 
-void sceSifRemoveCmdHandler(int cid)
-{
+void sceSifRemoveCmdHandler(int cid) {
     int off = cid * 8;
+
     if (cid < 0) {
         cid = (int)sceSifCmdData.systbl;
     } else {
         cid = (int)sceSifCmdData.usrtbl;
     }
+
     off += cid;
     ((SifCmdEntry *)off)->fn = 0;
 }

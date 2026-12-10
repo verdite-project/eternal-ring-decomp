@@ -9,7 +9,7 @@ void enemy_w46_d_wyvern_spawn_breath(EnemyW46DCtrl *ctrl, EnemyW46DActor *actor)
     f32 dir[4];
 
     entity_act_h_rot_matrix_x(rot_mat, actor->model->bones[40].mat,
-                              ((D_0035C0E8 * PI) / 180.0f) * ctrl->speed_scale * D_0035C0EC);
+            ((D_0035C0E8 * PI) / 180.0f) * ctrl->speed_scale * D_0035C0EC);
     local_offset[0] = 0.0f;
     local_offset[1] = D_0035C0F0;
     local_offset[2] = -D_0035C0F4;

@@ -8,8 +8,10 @@ u8 *Model_LoadVmdFile(char *filename, u8 *buf, ModelInstance *model) {
         printf(D_0035B918, filename);
         printf("Cannot Read VMD File\n");
         model->vmd_data = NULL;
+
         return buf;
     }
+
     return Model_ParseVmd(buf, model);
 }
 
@@ -19,6 +21,7 @@ u8 *Model_ParseVmd(u8 *data, ModelInstance *model) {
 
     model->vmd_data = entries;
     model->vmd_count = count;
+
     return entries + (count * 0x10);
 }
 
@@ -27,7 +30,9 @@ u8 *Model_LoadHmdFile(char *filename, u8 *buf, ModelInstance *model) {
         printf(D_0035B918, filename);
         printf("Cannot Read HMD File\n");
         model->hmd_data = NULL;
+
         return buf;
     }
+
     return func_00103EC8(buf, model);
 }

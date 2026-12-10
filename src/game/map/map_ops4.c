@@ -15,7 +15,7 @@ void map_guardian_action_approach(MapEntityCtrl *ctrl, MapEntityActor *actor) {
         map_w44_a_reset_action(ctrl);
         map_w44_a_reset_timers(ctrl);
         ctrl->step_state += 1;
-        /* fallthrough */
+    /* fallthrough */
     case 1:
         if (map_w44_a_guardian_chase_step(ctrl, actor, 1) != 0) {
             switch (entity_ctrl_get_target_band(ctrl)) {
@@ -27,6 +27,7 @@ void map_guardian_action_approach(MapEntityCtrl *ctrl, MapEntityActor *actor) {
                 break;
             }
         }
+
         break;
     }
 }

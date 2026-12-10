@@ -17,18 +17,19 @@ void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
             ctrl->turn_count = 0;
             ctrl->action_timer = attack_count + saved_turns;
         }
+
         ctrl->hit_count = 0;
         ctrl->step_state = 1;
-        /* fall through */
+    /* fall through */
     case 1:
-        if (ctrl->action_timer <= 0 ||
-            entity_ctrl_dist_xz_to_target(ctrl) > D_0035C11C ||
-            entity_ctrl_abs_yaw_diff_to_target(ctrl) > (D_0035C118 * D_00359BFC) / 180.0f) {
+        if (ctrl->action_timer <= 0 || entity_ctrl_dist_xz_to_target(ctrl) > D_0035C11C ||
+                entity_ctrl_abs_yaw_diff_to_target(ctrl) > (D_0035C118 * D_00359BFC) / 180.0f) {
             ctrl->step_state = 5;
         } else {
             ctrl->step_timer = 0;
             ctrl->step_state = 2;
         }
+
         break;
     case 2:
         entity_w31_d_turn_toward_target(ctrl, D_0035C124);
@@ -41,6 +42,7 @@ void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
             ctrl->step_state = 3;
             func_0012F9C0(ctrl, 3);
         }
+
         break;
     case 3:
         if (ctrl->hit_applied == 0) {
@@ -49,14 +51,17 @@ void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
                 ctrl->hit_count++;
             }
         }
+
         if (entity_act_c_is_anim_finished(actor, 0, 0x10) != 0) {
             enemy_wyvern_nop(actor);
             ctrl->action_timer--;
             if (ctrl->hit_applied == 0) {
                 ctrl->miss_count++;
             }
+
             ctrl->step_state = 1;
         }
+
         break;
     case 4:
         break;
@@ -65,6 +70,7 @@ void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
         if (entity_act_c_blend_or_play(ctrl, 0, 0xD, ctrl->step_timer, 0x3C, 0.25f, 1) != 0) {
             entity_w31_d_queue_step_handler(ctrl, enemy_w30_a_wyvern_alert);
         }
+
         break;
     }
 }

@@ -3,8 +3,7 @@
 
 extern void (*D_00351E80[])(void);
 
-void _extensionAndUserData(void)
-{
+void _extensionAndUserData(void) {
     int code;
 
     _nextStartCode();

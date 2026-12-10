@@ -17,6 +17,7 @@ f32 effect_behav_calc_flap_wave(EffectBehavCtrl *ctrl) {
     if ((s32)state_id > period / 2) {
         return 0.0f;
     }
+
     return sinf((((f32)state_id * -3.1415927f) / (f32)period) * 0.5f);
 }
 

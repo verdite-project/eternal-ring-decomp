@@ -6,5 +6,4 @@
 
 s32 System_GuardCheckStubA(s32 guard_flag, char *target);
 s32 System_GuardCheckStubB(void);
-
 #endif

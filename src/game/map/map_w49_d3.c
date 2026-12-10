@@ -3,9 +3,11 @@
 #include "map/map_w49_d.h"
 
 // match: speed precedes unused flag in retail argument evaluation order
-extern s32 entity_act_c_blend_or_play(MapW49DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(
+        MapW49DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(MapW49DActor *actor, s32 channel, s32 anim_id);
-extern void entity_act_c_set_bone_channel_mask_range(MapW49DActor *actor, s32 start_bone, s32 end_bone, s32 mask);
+extern void entity_act_c_set_bone_channel_mask_range(
+        MapW49DActor *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_w30_e_is_target_visible(MapW49DCtrl *ctrl);
 extern f32 entity_w31_d_move_forward_xz_velocity(MapW49DCtrl *ctrl, f32 speed, f32 max_speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
@@ -32,25 +34,25 @@ s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, MapW49DActor *actor, s32 sync
         if (entity_w30_e_is_target_visible(ctrl) == 0) {
             return 1;
         }
-        step = 1;
-        /* fallthrough */
-    case 1:
-        {
-            s32 anim_byte;
 
-            entity_w31_d_turn_toward_target(ctrl, 10.0f);
-            anim_byte = (u8)anim_id;
-            if (sync_sub != 0) {
-                entity_act_c_blend_or_play(ctrl, 1, anim_byte, timer, 0x14, 0.08f, 0);
-            }
-            if (entity_act_c_blend_or_play(ctrl, 0, anim_byte, timer, 0x14, 0.08f, 0) != 0) {
-                entity_w44_e_set_forward_velocity(ctrl, D_0035BDD8);
-                step += 1;
-            } else if (timer == 0xA) {
-                func_0012F9C0(ctrl, 3);
-            }
+        step = 1;
+    /* fallthrough */
+    case 1: {
+        s32 anim_byte;
+
+        entity_w31_d_turn_toward_target(ctrl, 10.0f);
+        anim_byte = (u8)anim_id;
+        if (sync_sub != 0) {
+            entity_act_c_blend_or_play(ctrl, 1, anim_byte, timer, 0x14, 0.08f, 0);
         }
-        break;
+
+        if (entity_act_c_blend_or_play(ctrl, 0, anim_byte, timer, 0x14, 0.08f, 0) != 0) {
+            entity_w44_e_set_forward_velocity(ctrl, D_0035BDD8);
+            step += 1;
+        } else if (timer == 0xA) {
+            func_0012F9C0(ctrl, 3);
+        }
+    } break;
     case 2:
         if (actor->model->bones[0].state_id < 0x1FU) {
             entity_w31_d_turn_toward_target(ctrl, 50.0f);
@@ -62,10 +64,13 @@ s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, MapW49DActor *actor, s32 sync
             done = 1;
             ctrl->alt_flag ^= 1;
         }
+
         break;
     }
+
     ctrl->swim_step = step;
     ctrl->swim_timer = timer;
+
     return done;
 }
 

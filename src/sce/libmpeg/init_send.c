@@ -4,8 +4,7 @@
 
 extern long long D_01B787C0[];
 
-void _sendDataToIPU(int data, int size)
-{
+void _sendDataToIPU(int data, int size) {
     long long *tag = (long long *)((((unsigned int)D_01B787C0) & 0x0FFFFFFF) | 0x20000000);
     int p = data;
     int n = size;
@@ -23,6 +22,7 @@ void _sendDataToIPU(int data, int size)
         p += len;
         tag += 2;
     }
+
     *D4_TADR = (int)D_01B787C0 & 0x0FFFFFFF;
     *D4_QWC = 0;
     *D4_CHCR = 0x105;

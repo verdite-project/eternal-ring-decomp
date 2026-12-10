@@ -43,13 +43,18 @@ extern NameReq sceMcName;
 extern char sceMcRecv[0xC0];
 extern char sceMcRdata[0x40];
 
-void mceGetInfoApdx(void *arg)
-{
+void mceGetInfoApdx(void *arg) {
     int *info = (int *)((unsigned int)arg | 0x20000000);
-    if (sceMcInfoType)
+
+    if (sceMcInfoType) {
         *sceMcInfoType = info[0];
-    if (sceMcInfoFree)
+    }
+
+    if (sceMcInfoFree) {
         *sceMcInfoFree = info[1];
-    if (sceMcInfoFormat)
+    }
+
+    if (sceMcInfoFormat) {
         *sceMcInfoFormat = info[36];
+    }
 }

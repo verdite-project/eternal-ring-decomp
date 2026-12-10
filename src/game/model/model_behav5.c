@@ -2,9 +2,9 @@
 #include "common.h"
 #include "model/model_behav.h"
 
-extern void entity_aim_bone_clamped_deg(ModelBehavActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+extern void entity_aim_bone_clamped_deg(
+        ModelBehavActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-
 extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern void entity_w31_a_update_actor_matrices(void *actor);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
@@ -16,6 +16,7 @@ void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelBehavActor *target) 
     if (ctrl->state_flags == 0x3C) {
         ctrl->sub_phase = 1;
     }
+
     if (ctrl->sub_phase != 0) {
         target->skeleton->eye_flag = 1;
         entity_act_c_step_ctrl(ctrl, target);
@@ -37,6 +38,7 @@ void model_behav_sentinel_on_damage(ModelBehavCtrl *ctrl) {
         ctrl->push_scale = 1.0f;
         model_w46_i_sentinel_set_beam_alpha(ctrl, 0.0f);
     }
+
     if (effect_push_step_primary(ctrl, 3) != 0) {
         ctrl->push_scale = D_003593E8;
         ctrl->sub_phase = 1;

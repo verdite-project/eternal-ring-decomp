@@ -43,11 +43,12 @@ extern NameReq sceMcName;
 extern char sceMcRecv[0xC0];
 extern char sceMcRdata[0x40];
 
-int sceMcMkdir(int port, int slot, char *name)
-{
+int sceMcMkdir(int port, int slot, char *name) {
     int ret = sceMcOpen(port, slot, name, 0x40);
+
     if (ret == 0) {
         sceMcFunc = 0xB;
     }
+
     return ret;
 }

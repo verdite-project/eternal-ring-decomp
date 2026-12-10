@@ -5,9 +5,9 @@
 #include "common.h"
 
 typedef struct {
-    f32 mat[4][4];   /* 0x00 */
+    f32 mat[4][4]; /* 0x00 */
     u8 pad_40[0x10]; /* 0x40 */
-    f32 rot[4];      /* 0x50 */
+    f32 rot[4]; /* 0x50 */
     u8 pad_60[0x40]; /* 0x60 */
 } MapW31IBone;
 
@@ -16,10 +16,10 @@ typedef struct {
 } MapW31IModel;
 
 typedef struct {
-    u8 pad_00[0x90];     /* 0x00 */
-    f32 pos[4];          /* 0x90 */
-    f32 rot[4];          /* 0xA0 */
-    u8 pad_B0[0x30];     /* 0xB0 */
+    u8 pad_00[0x90]; /* 0x00 */
+    f32 pos[4]; /* 0x90 */
+    f32 rot[4]; /* 0xA0 */
+    u8 pad_B0[0x30]; /* 0xB0 */
     MapW31IModel *model; /* 0xE0 */
 } MapW31IActor;
 
@@ -27,25 +27,25 @@ typedef struct MapW31ICtrl MapW31ICtrl;
 typedef void (*MapW31ICallbackFn)(MapW31ICtrl *ctrl, MapW31IActor *actor);
 
 struct MapW31ICtrl {
-    MapW31IActor *actor;    /* 0x00 */
-    u8 pad_04[0x04];        /* 0x04 */
-    s8 state_a;             /* 0x08 */
-    s8 state_b;             /* 0x09 */
-    s8 move_state;          /* 0x0A */
-    u8 pad_0B[0x19];        /* 0x0B */
-    s32 move_timer;         /* 0x24 */
-    s32 timer_b;            /* 0x28 */
-    s32 timer_a;            /* 0x2C */
-    s32 timer_c;            /* 0x30 */
-    u8 pad_34[0x04];        /* 0x34 */
+    MapW31IActor *actor; /* 0x00 */
+    u8 pad_04[0x04]; /* 0x04 */
+    s8 state_a; /* 0x08 */
+    s8 state_b; /* 0x09 */
+    s8 move_state; /* 0x0A */
+    u8 pad_0B[0x19]; /* 0x0B */
+    s32 move_timer; /* 0x24 */
+    s32 timer_b; /* 0x28 */
+    s32 timer_a; /* 0x2C */
+    s32 timer_c; /* 0x30 */
+    u8 pad_34[0x04]; /* 0x34 */
     MapW31ICallbackFn cb_a; /* 0x38 */
     MapW31ICallbackFn cb_b; /* 0x3C */
     MapW31ICallbackFn cb_c; /* 0x40 */
-    f32 pitch_speed;        /* 0x44 */
-    f32 yaw_speed;          /* 0x48 */
-    f32 move_speed;         /* 0x4C */
-    u8 pad_50[0x7C];        /* 0x50 */
-    void *on_die;           /* 0xCC */
+    f32 pitch_speed; /* 0x44 */
+    f32 yaw_speed; /* 0x48 */
+    f32 move_speed; /* 0x4C */
+    u8 pad_50[0x7C]; /* 0x50 */
+    void *on_die; /* 0xCC */
 };
 
 void map_w31_i_step_move_speed(MapW31ICtrl *ctrl);
@@ -66,5 +66,4 @@ extern s32 D_0035BEB8;
 extern s32 D_0035BEBC;
 extern u32 D_0035BEC0;
 extern f32 D_0035BEC4;
-
 #endif

@@ -5,21 +5,21 @@
 #include "common.h"
 
 typedef struct {
-    f32 pos_x;                  /* 0x00 */
-    f32 pos_y;                  /* 0x04 */
-    f32 pos_z;                  /* 0x08 */
-    f32 pos_w;                  /* 0x0C */
-    s32 color[3];               /* 0x10 */
-    s32 timer;                  /* 0x1C */
-    s32 active;                 /* 0x20 */
-    u8 pad_24[4];               /* 0x24 */
-    s32 persist;                /* 0x28 */
-    u8 pad_2C[0x24];            /* 0x2C */
-    f32 target_x;               /* 0x50 */
-    f32 target_y;               /* 0x54 */
-    f32 target_z;               /* 0x58 */
-    u8 pad_5C[0x34];            /* 0x5C */
-} ItemActHParticle;             /* 0x90 */
+    f32 pos_x; /* 0x00 */
+    f32 pos_y; /* 0x04 */
+    f32 pos_z; /* 0x08 */
+    f32 pos_w; /* 0x0C */
+    s32 color[3]; /* 0x10 */
+    s32 timer; /* 0x1C */
+    s32 active; /* 0x20 */
+    u8 pad_24[4]; /* 0x24 */
+    s32 persist; /* 0x28 */
+    u8 pad_2C[0x24]; /* 0x2C */
+    f32 target_x; /* 0x50 */
+    f32 target_y; /* 0x54 */
+    f32 target_z; /* 0x58 */
+    u8 pad_5C[0x34]; /* 0x5C */
+} ItemActHParticle; /* 0x90 */
 
 extern s8 D_003559D0[];
 extern s8 D_003559E0[];
@@ -39,7 +39,6 @@ extern void FlushCache(s32 mode);
 extern u8 *Texture_UploadTableMode1(s32 guard_flag, u8 *base, s32 upload);
 extern void func_00177858(s32 pos_x, s32 pos_y, s8 *text);
 extern void func_001C16C0(s32 guard_flag, u8 *base, s32 flags, s32 mode);
-
 void item_act_h_step_particle_lerp(ItemActHParticle *particle);
 void item_act_h_step_particle_fall(ItemActHParticle *particle);
 void item_act_h_reset_font_state(void);
@@ -50,5 +49,4 @@ void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 void item_act_h_draw_text_fmt_d(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
-
 #endif

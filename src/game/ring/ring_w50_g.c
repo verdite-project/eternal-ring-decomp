@@ -14,6 +14,7 @@ void ring_w50_g_update_orbit_pos(RingW50GSpell *spell, s32 step) {
     } else {
         radius = 96.0f;
     }
+
     scale_idx = 4096.0f;
     yaw_idx = (s32)((spell->rot[1] * scale_idx) / TWO_PI) & 0xFFF;
     pitch_idx = (s32)((spell->rot[0] * scale_idx) / TWO_PI) & 0xFFF;

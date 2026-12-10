@@ -20,8 +20,11 @@ void effect_w34_c_spawn_mist_trail(EffectW34CSpell *spell) {
         effect_particle_params.life = spell->timer + 0x3C;
         effect_particle_params.fade = 0x1E;
         effect_particle_params.ctrl = 0;
-        effect_particle_extra.param_10 = (f32)((((f64)((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * 4.0) + (-2.0)) * PI / 4096.0);
-        effect_particle_extra.color[0] = effect_particle_extra.color[1] = effect_particle_extra.color[2] = 128.0f;
+        effect_particle_extra.param_10 =
+                (f32)((((f64)((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * 4.0) + (-2.0)) * PI /
+                        4096.0);
+        effect_particle_extra.color[0] = effect_particle_extra.color[1] =
+                effect_particle_extra.color[2] = 128.0f;
         scale.vec[0] = 0.0f;
         scale.vec[1] = (f32)((f64)((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) + 0.5);
         color.vec[0] = color.vec[1] = color.vec[2] = 0.0f;

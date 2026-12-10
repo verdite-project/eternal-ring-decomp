@@ -6,7 +6,6 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void func_00150350(EffectController *ctrl);
 extern void map_zone_c_beam_attack(EffectController *ctrl, void *target);
-
 // match: retail caller passes an extra f32 arg ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(EffectController *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern void entity_free_voice(EffectController *ctrl, s32 stop_flag);

@@ -9,7 +9,8 @@ void Sound_InitAudioSystem(void) {
     Sound_ClearSeVoiceSlots();
     bgm_driver_state_buf.current_slot = -1;
     bgm_driver_state = &bgm_driver_state_buf;
-    bgm_driver_state->reverb_slot = SoundDriver_AddReverb(4, 0x2700, 0x2700, 0x28, 0x28, 0x2700, 0x2700);
+    bgm_driver_state->reverb_slot =
+            SoundDriver_AddReverb(4, 0x2700, 0x2700, 0x28, 0x28, 0x2700, 0x2700);
     SoundDriver_ApplyReverb(bgm_driver_state->reverb_slot);
     SoundDriver_EnableOutput();
     FlushCache(0);

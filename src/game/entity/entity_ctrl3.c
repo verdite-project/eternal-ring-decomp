@@ -22,6 +22,7 @@ f32 entity_ctrl_yaw_diff_to_target(EntityCtrl *ctrl) {
     actor = ctrl->actor;
     yaw = entity_calc_xz_yaw(actor->pos, ctrl->target_pos);
     angle = actor->rot[1] + TWO_PI;
+
     return entity_act_h_wrap_angle_diff(yaw, (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI);
 }
 
@@ -33,13 +34,16 @@ f32 entity_ctrl_abs_yaw_diff_to_target(EntityCtrl *ctrl) {
     actor = ctrl->actor;
     yaw = entity_calc_xz_yaw(actor->pos, ctrl->target_pos);
     angle = actor->rot[1] + TWO_PI;
-    return (f32)fabs((f64)entity_act_h_wrap_angle_diff(yaw, (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI));
+
+    return (f32)fabs((f64)entity_act_h_wrap_angle_diff(
+            yaw, (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI));
 }
 
 f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos) {
     f32 diff[4];
 
     Vector_Subtract(diff, to_pos, from_pos);
+
     return atan2f(diff[0], diff[2]);
 }
 
@@ -49,7 +53,9 @@ f32 entity_actor_yaw_diff_to_pos(EntityCtrlActor *actor, f32 *target_pos) {
 
     Vector_Subtract(diff, target_pos, actor->pos);
     angle = atan2f(diff[0], diff[2]) + TWO_PI;
-    return entity_act_h_wrap_angle_diff((angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, actor->rot[1]);
+
+    return entity_act_h_wrap_angle_diff(
+            (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, actor->rot[1]);
 }
 
 f32 entity_actor_yaw_turn_sign(EntityCtrlActor *actor, f32 *target_pos) {
@@ -59,13 +65,16 @@ f32 entity_actor_yaw_turn_sign(EntityCtrlActor *actor, f32 *target_pos) {
 
     Vector_Subtract(diff, target_pos, actor->pos);
     angle = atan2f(diff[0], diff[2]) + TWO_PI;
-    delta = entity_act_h_wrap_angle_diff((angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, actor->rot[1]);
+    delta = entity_act_h_wrap_angle_diff(
+            (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, actor->rot[1]);
     if (delta == 0.0f) {
         return 0.0f;
     }
+
     if (delta < 0.0f) {
         return -1.0f;
     }
+
     return 1.0f;
 }
 
@@ -78,7 +87,8 @@ f32 entity_actor_yaw_turn_step(EntityCtrlActor *actor, f32 *target_pos, f32 step
 
     Vector_Subtract(diff, target_pos, actor->pos);
     angle = atan2f(diff[0], diff[2]) + TWO_PI;
-    delta = entity_act_h_wrap_angle_diff((angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, actor->rot[1]);
+    delta = entity_act_h_wrap_angle_diff(
+            (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, actor->rot[1]);
     if (delta == 0.0f) {
         sign = 0.0f;
     } else if (delta < 0.0f) {
@@ -86,10 +96,12 @@ f32 entity_actor_yaw_turn_step(EntityCtrlActor *actor, f32 *target_pos, f32 step
     } else {
         sign = 1.0f;
     }
+
     signed_step = step;
     if (sign < 0.0f) {
         signed_step = -signed_step;
     }
+
     return signed_step;
 }
 

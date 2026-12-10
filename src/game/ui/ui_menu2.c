@@ -8,7 +8,9 @@ f32 ui_menu_effect_sin_acos_a(f32 value) {
     if (value < -1.0f || value > 1.0f) {
         return 0.0f;
     }
+
     angle = acosf(value);
+
     return sin_cos_table[(s32)((angle * 4096.0f) / TWO_PI) & 0xFFF];
 }
 
@@ -18,7 +20,9 @@ s32 ui_menu_effect_probe_max_a(void *probe_pos, f32 *out_max) {
     if (effect_w29_b_get_target_bounds(probe_pos, &pair[0], &pair[1], 0.06f) != 0) {
         return -1;
     }
+
     *out_max = (pair[1] < pair[0]) ? pair[0] : pair[1];
+
     return 0;
 }
 
@@ -29,9 +33,11 @@ s32 ui_menu_effect_check_target_flag40(UiMenuSpell *spell) {
     if (target == NULL) {
         return 1;
     }
+
     if (target->actor->info->flags.bits & 0x40) {
         return 1;
     }
+
     return 0;
 }
 
@@ -41,7 +47,9 @@ f32 ui_menu_effect_sin_acos_b(f32 value) {
     if (value < -1.0f || value > 1.0f) {
         return 0.0f;
     }
+
     angle = acosf(value);
+
     return sin_cos_table[(s32)((angle * 4096.0f) / TWO_PI) & 0xFFF];
 }
 
@@ -51,7 +59,9 @@ s32 ui_menu_effect_probe_max_b(void *probe_pos, f32 *out_max) {
     if (effect_w29_b_get_target_bounds(probe_pos, &pair[0], &pair[1], 0.06f) != 0) {
         return -1;
     }
+
     *out_max = (pair[1] < pair[0]) ? pair[0] : pair[1];
+
     return 0;
 }
 
@@ -62,9 +72,11 @@ s32 ui_menu_effect_check_target_flag20(UiMenuSpell *spell) {
     if (target == NULL) {
         return 1;
     }
+
     if (target->actor->info->flags.bits & 0x20) {
         return 1;
     }
+
     return 0;
 }
 
@@ -90,10 +102,13 @@ void ui_menu_effect_calc_radial_offset(s32 slot_index, s32 step, f32 *out_vec) {
 }
 
 s32 ui_menu_effect_probe_bounds(void *probe_pos, UiMenuProbeBounds *bounds) {
-    if (effect_w29_b_get_target_bounds(probe_pos, &bounds->min_height, &bounds->probe_y, 0.04f) == 0) {
+    if (effect_w29_b_get_target_bounds(probe_pos, &bounds->min_height, &bounds->probe_y, 0.04f) ==
+            0) {
         bounds->out_height = bounds->min_height;
+
         return 0;
     }
+
     return -1;
 }
 
@@ -106,9 +121,10 @@ s32 ui_menu_effect_has_active_sibling(UiMenuSpell *spell) {
     entry = menu_spell_slots;
     for (i = 0; i < 0x200; i++, entry++) {
         if (entry->active != 0 && spell != entry && entry->kind_id == spell->kind_id &&
-            entry->target == target && entry->effect.stage >= 2) {
+                entry->target == target && entry->effect.stage >= 2) {
             return 1;
         }
     }
+
     return 0;
 }

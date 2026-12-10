@@ -5,7 +5,8 @@
 #include <libvu0.h>
 
 extern s32 effect_sfx_and_step_motion(MapZoneCCtrl *ctrl, s32 anim_base, s32 part_mask);
-extern s32 entity_act_c_blend_or_play(MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
+extern s32 entity_act_c_blend_or_play(
+        MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern void entity_act_c_step_ctrl_masked(MapZoneCCtrl *ctrl, s32 channel_mask);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 // match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
@@ -31,7 +32,7 @@ void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
     case 0:
         ctrl->active_flag = 1;
         ctrl->action_timer = 0;
-        /* fallthrough */
+    /* fallthrough */
     case 1:
         blend_speed = 0.1f;
         entity_act_c_blend_or_play(ctrl, 3, 0xA, ctrl->step_timer, 0x28, blend_speed, 0);
@@ -39,22 +40,27 @@ void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         if (actor->bones[19].frame_timer == 0x14) {
             func_0012F9C0(ctrl, 3);
         }
+
         if (map_w47_a_is_target_in_aim_cone(ctrl) != 0) {
             ctrl->action_timer++;
         } else {
             ctrl->action_timer = 0;
         }
+
         if (target_band < 3) {
             if (((f32)ctrl->step_timer >= D_0035BF30) || (ctrl->action_timer >= (s32)D_0035BF2C)) {
                 map_w35_i_fire_beam(ctrl, 0xB, 0x98, 1);
-                entity_set_step_state(ctrl, map_zone_c_guardian_idle, entity_rand_range(0x28, 0x50));
+                entity_set_step_state(
+                        ctrl, map_zone_c_guardian_idle, entity_rand_range(0x28, 0x50));
             }
         }
+
         break;
     }
 }
@@ -68,11 +74,13 @@ void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
     entity_act_c_step_ctrl_masked(ctrl, 4);
     if (ctrl->active_flag != 0) {
         MapZoneCVec4 offset = D_00354A90;
+
         func_00130D68(actor, 5, 4, offset.vec, 0.0f);
     } else {
         entity_act_c_step_ctrl_masked(ctrl, 8);
         ctrl->aim_pitch = 0.0f;
     }
+
     entity_act_h_ease_angle_toward(actor->bones[3].rot, ctrl->aim_pitch, D_0035BF54);
     map_zone_c_guardian_aim_head(actor, ctrl->move_speed);
     if (actor->active_mask & 4) {
@@ -81,13 +89,16 @@ void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
             func_0012F9C0(ctrl, 2);
         }
     }
+
     linked_actor = ctrl->actor;
     if (linked_actor->cull_dist == 0.0f) {
         linked_actor->cull_dist = 500.0f;
     }
+
     if (ctrl->attack_cooldown != 0) {
         ctrl->attack_cooldown--;
     }
+
     ctrl->mode_timer++;
     ctrl->mode++;
 }
@@ -126,6 +137,7 @@ void map_zone_c_guardian_on_hit(MapZoneCCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ctrl->active_flag = 0;
     }
+
     ctrl->vel[1] += 0.1f;
     if (effect_sfx_and_step_motion(ctrl, 3, 0xB) != 0) {
         entity_w31_d_queue_step_handler(ctrl, map_zone_c_guardian_idle);

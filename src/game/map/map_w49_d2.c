@@ -2,7 +2,8 @@
 #include "common.h"
 #include "map/map_w49_d.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(MapW49DActor *actor, s32 start_bone, s32 end_bone, s32 mask);
+extern void entity_act_c_set_bone_channel_mask_range(
+        MapW49DActor *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void map_stalker_action_init(MapW49DCtrl *ctrl, MapW49DActor *actor);
 extern void map_stalker_cleanup(MapW49DCtrl *ctrl);
@@ -22,6 +23,7 @@ void map_w49_d_stalker_init(MapW49DCtrl *ctrl) {
     if (ctrl->actor->voice_range == 0.0f) {
         ctrl->actor->voice_range = 500.0f;
     }
+
     ctrl->move_slot = 0x50;
     entity_w31_d_queue_step_handler(ctrl, map_stalker_action_init);
 }

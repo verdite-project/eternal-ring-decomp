@@ -22,18 +22,21 @@ void entity_w46_b_idle_effect_step(EntityW46BCtrl *ctrl, EntityW46BActor *actor)
                 ctrl->step_state++;
             }
         }
+
         break;
     case 1:
         if (entity_motion_op_ba30(actor, 9) != 0) {
             ctrl->wait_timer = state;
             ctrl->step_state++;
         }
+
         break;
     case 2:
         ctrl->wait_timer--;
         if (ctrl->wait_timer < 0) {
             entity_w31_d_queue_step_handler(ctrl, player_idle_wait);
         }
+
         break;
     }
 }

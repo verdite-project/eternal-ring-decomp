@@ -1,12 +1,12 @@
 /* libkernl.a(sifrpc.o): sceSifSetRpcQueue (0x001D25A0..0x001D2618). */
 #include <sifrpc.h>
 
-#define DI()                                                                   \
-    do {                                                                       \
-        unsigned int _st;                                                      \
-        do {                                                                   \
-            __asm__ __volatile__("di\n\tsync.p\n\tmfc0 %0, $12" : "=r"(_st));  \
-        } while (_st & 0x10000);                                               \
+#define DI()                                                                  \
+    do {                                                                      \
+        unsigned int _st;                                                     \
+        do {                                                                  \
+            __asm__ __volatile__("di\n\tsync.p\n\tmfc0 %0, $12" : "=r"(_st)); \
+        } while (_st & 0x10000);                                              \
     } while (0)
 
 #define EI() __asm__ __volatile__("ei")
@@ -27,8 +27,7 @@ typedef struct {
 
 extern SifRpcData D_01B75B00;
 
-void sceSifSetRpcQueue(sceSifQueueData *qd, int key)
-{
+void sceSifSetRpcQueue(sceSifQueueData *qd, int key) {
     sceSifQueueData *q;
 
     DI();
@@ -45,7 +44,9 @@ void sceSifSetRpcQueue(sceSifQueueData *qd, int key)
         while (q->next != 0) {
             q = q->next;
         }
+
         q->next = qd;
     }
+
     EI();
 }

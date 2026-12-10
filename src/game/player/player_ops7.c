@@ -3,7 +3,8 @@
 #include "player/player_ops.h"
 #include "model/model_ops.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(void *actor, s32 param1, s32 param2, s32 param3);
+extern void entity_act_c_set_bone_channel_mask_range(
+        void *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void entity_w46_b_combat_wander(PlayerCtrl *ctrl, PlayerActor *actor);
 
@@ -22,5 +23,6 @@ void player_init_combat(PlayerCtrl *ctrl) {
     if (actor->sight_range == 0.0f) {
         actor->sight_range = 1500.0f;
     }
+
     entity_w31_d_queue_step_handler(ctrl, entity_w46_b_combat_wander);
 }

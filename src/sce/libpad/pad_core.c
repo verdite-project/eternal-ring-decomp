@@ -21,16 +21,17 @@ extern PadSlotWork D_01B76950[2][8];
 extern int scePadRpcBuf[32];
 extern const char D_00357398[];
 
-int scePadPortOpen(int port, int slot, void *addr)
-{
+int scePadPortOpen(int port, int slot, void *addr) {
     int ret;
     int i;
     char *p;
 
     if (((unsigned int)addr & 0x3F) != 0) {
         printf(D_00357398, addr);
+
         return 0;
     }
+
     p = (char *)addr;
     for (i = 0; i < 2; i++) {
         *(int *)(p + 0x58) = 0;
@@ -41,6 +42,7 @@ int scePadPortOpen(int port, int slot, void *addr)
         *(int *)(p + 0x60) = 0;
         p += 0x80;
     }
+
     scePadRpcBuf[0] = 1;
     scePadRpcBuf[1] = port;
     scePadRpcBuf[2] = slot;
@@ -49,9 +51,11 @@ int scePadPortOpen(int port, int slot, void *addr)
     if (ret < 0) {
         return 0;
     }
+
     D_01B76950[port][slot].stat = 1;
     D_01B76950[port][slot].dmaArea = addr;
     D_01B76950[port][slot].iopBuf = (unsigned int)scePadRpcBuf[5];
     D_01B76950[port][slot].cmdBuf[0] = 0;
+
     return scePadRpcBuf[3];
 }

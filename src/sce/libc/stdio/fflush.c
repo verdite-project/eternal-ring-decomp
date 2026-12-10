@@ -9,37 +9,45 @@
 #define __SERR 0x0040
 #define EOF (-1)
 
-int fflush(Fil *fp)
-{
+int fflush(Fil *fp) {
     register unsigned char *p;
     register int n, t;
 
     if (fp == 0) {
         return _fwalk(_impure_ptr, fflush);
     }
+
     /* newlib's CHECK_INIT(fp), a do-while-zero macro wrapper */
     do {
-        if (fp->data == 0)
+        if (fp->data == 0) {
             fp->data = _impure_ptr;
-        if (fp->data->sdidinit == 0)
+        }
+
+        if (fp->data->sdidinit == 0) {
             __sinit(fp->data);
+        }
     } while (0);
+
     /* newlib spells the flags word and the write count with one variable t */
     t = fp->flags;
     if ((t & __SWR) == 0) {
         return 0;
     }
+
     if ((p = fp->bf.base) == 0) {
         return 0;
     }
+
     n = fp->p - p;
     fp->p = p;
     fp->w = (t & (__SLBF | __SNBF)) ? 0 : fp->bf.size;
     for (; n > 0; n -= t, p += t) {
         if ((t = (*fp->write)(fp->cookie, (char *)p, n)) <= 0) {
             fp->flags |= __SERR;
+
             return EOF;
         }
     }
+
     return 0;
 }

@@ -4,8 +4,8 @@
 
 extern s32 effect_burst_run(MapZoneBCtrl *ctrl, void *target);
 extern s32 effect_push_and_step_motion(MapZoneBCtrl *ctrl, s32 anim_base, s32 part_mask);
-
-extern s32 entity_act_c_blend_channels(MapZoneBCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
+extern s32 entity_act_c_blend_channels(
+        MapZoneBCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(MapZoneBCtrl *ctrl, void *handler);
 extern void map_w30_f_patrol_step(void *ctrl, void *actor);
 
@@ -13,6 +13,7 @@ void map_zone_b_on_hit(MapZoneBCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ctrl->active_flag = 0;
     }
+
     if (effect_push_and_step_motion(ctrl, 3, 3) != 0) {
         ctrl->active_flag = 1;
         entity_w31_d_queue_step_handler(ctrl, map_w30_f_patrol_step);
@@ -23,6 +24,7 @@ void map_zone_b_on_die(MapZoneBCtrl *ctrl, void *target) {
     if (ctrl->step_state == 0) {
         ctrl->active_flag = 0;
     }
+
     effect_burst_run(ctrl, target);
 }
 

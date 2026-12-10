@@ -2,8 +2,7 @@
 #include <libmpeg_internal.h>
 #include <eeregs.h>
 
-void _pictureCodingExtension(void)
-{
+void _pictureCodingExtension(void) {
     MpegSys *p = _theSceMpeg->sys;
     unsigned int v;
 
@@ -17,6 +16,7 @@ void _pictureCodingExtension(void)
     if (p->picStructure == 0) {
         p->picStructure = _picture_structure;
     }
+
     _top_field_first = _nextBit(1);
     _frame_pred_frame_dct = _nextBit(1);
     _concealment_motion_vectors = _nextBit(1);

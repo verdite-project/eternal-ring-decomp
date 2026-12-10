@@ -14,12 +14,14 @@ extern s32 sentinel_beacon_linked_active(void *ctrl);
 void map_w46_g_beacon_alert_step(MapW46GCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         if ((sentinel_beacon_linked_active(ctrl) != 0) &&
-            (entity_w31_d_get_step_handler(ctrl) != (void *)map_w38_g_hover_guard_drop_step)) {
+                (entity_w31_d_get_step_handler(ctrl) != (void *)map_w38_g_hover_guard_drop_step)) {
             entity_w31_d_queue_step_handler(ctrl->linked, hover_entity_on_alert_rise);
         }
+
         ctrl->wait_timer = 0x3C;
         ctrl->step_state += 1;
     }
+
     if (--ctrl->wait_timer < 0) {
         entity_w31_d_queue_step_handler(ctrl, sentinel_beacon_idle);
     }
@@ -33,8 +35,10 @@ void map_w46_g_beacon_shrink_step(MapW46GCtrl *ctrl, MapW46GActor *actor) {
         if (sentinel_beacon_linked_active(ctrl) != 0) {
             entity_w31_d_queue_step_handler(ctrl->linked, ctrl->linked->on_death);
         }
+
         ctrl->step_state += 1;
     }
+
     scale = 1.0f - entity_act_d_sin_quarter_turn(ctrl->step_timer, 0xB4);
     scale_ref = actor->scale_ref;
     actor->scale[0] = scale_ref->scale[0] * scale;

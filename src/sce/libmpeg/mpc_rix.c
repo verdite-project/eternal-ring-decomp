@@ -47,7 +47,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -98,7 +97,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -157,7 +155,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -223,7 +220,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -279,7 +275,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -338,7 +333,6 @@ __asm__(".section .text\n"
         ".size _ri0_010, . - _ri0_010\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -413,7 +407,6 @@ __asm__(".section .text\n"
         ".size _rix_011, . - _rix_011\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -491,7 +484,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -545,7 +537,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -602,7 +593,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -673,7 +663,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -745,7 +734,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -813,7 +801,6 @@ __asm__(".section .text\n"
         "    nop\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -878,7 +865,6 @@ __asm__(".section .text\n"
         ".size _ri0_110, . - _ri0_110\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -965,7 +951,6 @@ __asm__(".section .text\n"
         ".size _rix_111, . - _rix_111\n"
         "    .set reorder\n"
         "    .set at\n");
-
 __asm__(".section .text\n"
         "    .set noat\n"
         "    .set noreorder\n"
@@ -1050,8 +1035,7 @@ __asm__(".section .text\n"
         "    .set reorder\n"
         "    .set at\n");
 
-void _copyAddRefImage(void *dst, void *ref, void *diff)
-{
+void _copyAddRefImage(void *dst, void *ref, void *diff) {
     __asm__ __volatile__(".set noreorder\n"
                          "addiu $12, $0, 0x18\n"
                          "lui $10, %%hi(_maxval)\n"
@@ -1075,8 +1059,10 @@ void _copyAddRefImage(void *dst, void *ref, void *diff)
                          "ppacb $10, $9, $8\n"
                          "bnez $12, 1b\n"
                          "sq $10, -0x10($4)\n"
-                         ".set reorder\n" ::
-                             : "$2", "$8", "$9", "$10", "$11", "$12", "$13", "memory");
+                         ".set reorder\n"
+            :
+            :
+            : "$2", "$8", "$9", "$10", "$11", "$12", "$13", "memory");
 }
 
 /* The saturating pack _copyAddRefImage does without the add: 24 rounds of two
@@ -1085,8 +1071,7 @@ void _copyAddRefImage(void *dst, void *ref, void *diff)
  * clamp mask its sibling reads as _maxval lives in this function's own
  * text, aligned to a quadword, with the two pad instructions the alignment
  * leaves behind. */
-void _copyRefImage(void *dst, void *src)
-{
+void _copyRefImage(void *dst, void *src) {
     __asm__ __volatile__(".set noreorder\n"
                          "addiu $12, $0, 0x18\n"
                          "lui $10, %%hi(_maxval)\n"
@@ -1111,12 +1096,14 @@ void _copyRefImage(void *dst, void *src)
                          ".word 0x00FF00FF\n"
                          ".word 0x00FF00FF\n"
                          ".word 0x00FF00FF\n"
-                         ".set reorder\n" ::
-                             : "$8", "$9", "$10", "$11", "$12", "memory");
+                         ".set reorder\n"
+            :
+            :
+            : "$8", "$9", "$10", "$11", "$12", "memory");
 }
 
-void _ipuSetMPEG1(int on)
-{
+void _ipuSetMPEG1(int on) {
     int *reg = (int *)IPU_CTRL;
+
     *reg = (*reg & 0xFF7FFFFF) | (on << 23);
 }

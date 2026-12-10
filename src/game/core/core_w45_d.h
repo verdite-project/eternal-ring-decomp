@@ -10,14 +10,14 @@
 
 typedef struct {
     f32 point[4]; /* 0x00 */
-    s32 hit;      /* 0x10 */
+    s32 hit; /* 0x10 */
     f32 distance; /* 0x14 */
 } CoreW45DCollisionResult;
 
 extern f32 D_0035B96C[];
 
 void core_w45_d_drop_onto_triangle(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *point);
-void core_w45_d_cylinder_cylinder(f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height);
+void core_w45_d_cylinder_cylinder(
+        f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height);
 void core_w45_d_point_cylinder(f32 *point, f32 *origin, f32 radius_squared, f32 height);
-
 #endif

@@ -8,8 +8,10 @@ int sceDevVu0ChkIdle(void) {
     if ((status & VU_STAT_VU0_MASK) == VU_STAT_VU0_RUNNING) {
         return 1;
     }
+
     if ((status & VU_STAT_VU1_MASK) == VU_STAT_VU1_RUNNING) {
         return 1;
     }
+
     return 0;
 }

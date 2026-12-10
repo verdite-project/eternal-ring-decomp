@@ -10,7 +10,9 @@ s32 ring_cast_b_sync_target_pos(RingCastBSpell *spell) {
     if (target_actor == NULL) {
         return -1;
     }
+
     Vector_Copy(spell->pos, target_actor->actor->position);
+
     return 0;
 }
 

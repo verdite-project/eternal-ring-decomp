@@ -17,16 +17,17 @@ extern sceSifRpcClientData sceMcClient;
 extern NameReq sceMcName;
 extern int sceMcRdata[16];
 
-int sceMcOpen(int port, int slot, char *name, int flags)
-{
+int sceMcOpen(int port, int slot, char *name, int flags) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
+
     strncpy(sceMcName.name, name, 0x3FF);
     sceMcName.port = port;
     sceMcName.flags = flags;
@@ -36,5 +37,6 @@ int sceMcOpen(int port, int slot, char *name, int flags)
     if (ret == 0) {
         sceMcFunc = 2;
     }
+
     return ret;
 }

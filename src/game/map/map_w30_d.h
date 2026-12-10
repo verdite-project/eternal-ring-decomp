@@ -60,5 +60,4 @@ extern f32 D_00359B20;
 extern f32 D_0035BF94;
 extern f32 D_0035BFD4;
 extern f32 D_0035BFD8;
-
 #endif

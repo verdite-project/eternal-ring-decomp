@@ -16,6 +16,7 @@ void entity_w49_c_init_controllers(s32 count, EntityW49CCtrl *ctrls, EntityW49CA
         if (actor->data->entity_id >= 0x41) {
             actor->data->entity_id = 0;
         }
+
         ctrl->index = i;
         func_00131930(ctrl, actor, actor->data->entity_id);
         ctrl->init_param = params->init_param;
@@ -28,14 +29,17 @@ void entity_w49_c_init_controllers(s32 count, EntityW49CCtrl *ctrls, EntityW49CA
                 ctrl->sub_index = 0;
             }
         }
+
         if (params->parent_index != 0 && params->parent_index < count) {
             ctrl->parent = &ctrls[params->parent_index];
         } else {
             ctrl->parent = NULL;
         }
+
         ctrl->child = NULL;
         ctrl->sibling = NULL;
     }
+
     ctrl = ctrls;
     for (i = 0; i < count; i++, ctrl++) {
         ctrl->child = entity_act_d_find_first_child(ctrl, ctrls, count);
@@ -43,6 +47,7 @@ void entity_w49_c_init_controllers(s32 count, EntityW49CCtrl *ctrls, EntityW49CA
             func_001318D8(ctrl->parent, ctrl);
         }
     }
+
     ctrl = ctrls;
     for (i = 0; i < count; i++, ctrl++) {
         if (!(ctrl->flags & 0x80)) {

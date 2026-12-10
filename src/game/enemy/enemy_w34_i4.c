@@ -25,7 +25,10 @@ void enemy_w34_i_matrix_fade_init(EnemyW34IParticle *particle) {
     particle->work.fade.vel[0] = dir[0];
     particle->work.fade.vel[1] = dir[1];
     particle->work.fade.vel[2] = dir[2];
-    particle->work.fade.color_step[0] = (particle->work.fade.color_step[0] - particle->color[0]) / fade_frames;
-    particle->work.fade.color_step[1] = (particle->work.fade.color_step[1] - particle->color[1]) / fade_frames;
-    particle->work.fade.color_step[2] = (particle->work.fade.color_step[2] - particle->color[2]) / fade_frames;
+    particle->work.fade.color_step[0] =
+            (particle->work.fade.color_step[0] - particle->color[0]) / fade_frames;
+    particle->work.fade.color_step[1] =
+            (particle->work.fade.color_step[1] - particle->color[1]) / fade_frames;
+    particle->work.fade.color_step[2] =
+            (particle->work.fade.color_step[2] - particle->color[2]) / fade_frames;
 }

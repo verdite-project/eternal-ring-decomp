@@ -19,8 +19,10 @@ void ring_act_seal_fade(RingActSpell *spell) {
     timer = spell->timer;
     if (timer >= 0x31U) {
         effect_w33_c_spawn_camera_flash(color, (f32)(0x40 - timer) * 0.0625f);
+
         return;
     }
+
     effect_w33_c_spawn_camera_flash(color, (f32)timer / 48.0f);
 }
 

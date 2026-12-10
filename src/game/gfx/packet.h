@@ -9,5 +9,4 @@ typedef struct {
     u32 tag[4];
     sceGsDrawEnv env;
 } GsDrawPacket;
-
 #endif

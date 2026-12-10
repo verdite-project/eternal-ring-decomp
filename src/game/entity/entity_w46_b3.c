@@ -6,5 +6,6 @@ s32 entity_w46_b_is_parent_alert_type(EntityW46BCtrl *ctrl) {
     if (ctrl->parent == NULL) {
         return 0;
     }
+
     return ctrl->parent->slot_type == 3;
 }

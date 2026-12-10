@@ -120,7 +120,6 @@ void sentry_scout_update(SentryScoutCtrl *ctrl, void *target);
 void sentry_scout_on_death(SentryScoutCtrl *ctrl, void *target);
 void sentry_scout_set_cooldown(SentryScoutCtrl *ctrl, s32 min_val, s32 max_val);
 s32 sentry_scout_cooldown_ready(SentryScoutCtrl *ctrl);
-
 void colossus_idle_sleep(ColossusCtrl *ctrl);
 void colossus_walk_alert(ColossusCtrl *ctrl);
 void colossus_patrol_step(ColossusCtrl *ctrl, ColossusActor *actor);
@@ -140,5 +139,4 @@ extern f32 D_0035BC28;
 extern sceVu0FMATRIX identity_matrix;
 extern f32 D_0032FEE0[4];
 extern f32 D_0032FEF0[4];
-
 #endif

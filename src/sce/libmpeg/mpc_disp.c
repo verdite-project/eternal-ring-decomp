@@ -5,11 +5,9 @@
 #include <stdio.h>
 
 extern MCState _mbcont;
-
 extern unsigned int mpcShowCount[16];
 
-void _dispRefImage(int *img, int frame)
-{
+void _dispRefImage(int *img, int frame) {
     MpegSys *r = _theSceMpeg->sys;
 
     _getPtsDtsFlags(img, &_theSceMpeg->pts, &_theSceMpeg->dts, &_theSceMpeg->flags);
@@ -29,6 +27,7 @@ void _dispRefImage(int *img, int frame)
         } else {
             _cpr8(img);
         }
+
         _markOutput();
     }
 }

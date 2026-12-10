@@ -29,10 +29,10 @@ typedef struct {
 } SifRpcData;
 
 extern SifRpcData D_01B75B00;
+
 extern void *_sceRpcGetPacket(SifRpcData *rd);
 
-int sceSifGetOtherData(sceSifReceiveData *rd, void *src, void *dest, int size, unsigned int mode)
-{
+int sceSifGetOtherData(sceSifReceiveData *rd, void *src, void *dest, int size, unsigned int mode) {
     SifRpcOtherDataPkt *pkt;
     struct SemaParam sema;
 
@@ -40,6 +40,7 @@ int sceSifGetOtherData(sceSifReceiveData *rd, void *src, void *dest, int size, u
     if (pkt == 0) {
         return -1;
     }
+
     rd->pkt = pkt;
     rd->pid = pkt->rpcId;
     pkt->src = src;
@@ -54,9 +55,11 @@ int sceSifGetOtherData(sceSifReceiveData *rd, void *src, void *dest, int size, u
         if (rd->sema < 0) {
             return -3;
         }
+
         if (sceSifSendCmd(0x8000000C, pkt, 0x40, 0, 0, 0) == 0) {
             return -2;
         }
+
         WaitSema(rd->sema);
         DeleteSema(rd->sema);
     } else {
@@ -65,5 +68,6 @@ int sceSifGetOtherData(sceSifReceiveData *rd, void *src, void *dest, int size, u
             return -2;
         }
     }
+
     return 0;
 }

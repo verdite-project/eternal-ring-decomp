@@ -11,11 +11,11 @@ typedef union {
 
 typedef struct {
     s32 packed; /* 0x00 */
-    s32 param;  /* 0x04 */
+    s32 param; /* 0x04 */
 } SaveW32JTarget;
 
 typedef struct {
-    s32 pad_00;          /* 0x00 */
+    s32 pad_00; /* 0x00 */
     SaveW32JValue value; /* 0x04 */
 } SaveW32JWriteBuf;
 
@@ -25,8 +25,6 @@ extern s8 D_001FF994[];
 extern void save_w41_a_write_table_var(SaveW32JWriteBuf *write_buf, s32 shift, s32 param);
 extern void save_w41_a_write_global_var(SaveW32JWriteBuf *write_buf, s32 shift, s32 param);
 extern void save_w41_a_write_cur_local_var(SaveW32JWriteBuf *write_buf, s32 shift, s32 param);
-
 void save_w32_j_write_target_s32(SaveW32JTarget *target, s32 value);
 void save_w32_j_write_target_f32(SaveW32JTarget *target, f32 value);
-
 #endif

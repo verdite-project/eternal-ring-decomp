@@ -130,5 +130,4 @@ extern f32 D_003593B4;
 extern f32 D_0032FE58[];
 extern f32 D_003593E8;
 extern f32 D_003593EC;
-
 #endif

@@ -10,6 +10,7 @@ int Movie_SendToIop(void *dest, void *src, int size) {
     if (size <= 0) {
         return 0;
     }
+
     dma.src = (u32)src;
     dma.dest = (u32)dest;
     dma.size = size;
@@ -18,5 +19,6 @@ int Movie_SendToIop(void *dest, void *src, int size) {
     dma_id = sceSifSetDma(&dma, 1);
     do {
     } while (sceSifDmaStat(dma_id) >= 0);
+
     return size;
 }

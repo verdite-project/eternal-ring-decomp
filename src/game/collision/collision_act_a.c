@@ -3,7 +3,8 @@
 #include "collision/collision_act_a.h"
 
 extern void entity_free_voice(void *slot, s32 stop_flag);
-extern f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
+extern f32 entity_ping_pong_deg(
+        s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 
@@ -28,6 +29,7 @@ void collision_act_a_wing_flap_update(CollisionActACtrl *ctrl, CollisionActAActo
     } else {
         entity_free_voice(ctrl, 0);
     }
+
     entity_act_c_step_ctrl_masked(ctrl, 1);
 }
 

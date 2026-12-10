@@ -2,14 +2,15 @@
    code does, not taken from SDK headers) */
 #include <libdev_internal.h>
 
-void sceDevVu0PutDbf(int on)
-{
+void sceDevVu0PutDbf(int on) {
     unsigned int s;
+
     LIBDEV_CFC2(s, vi28);
     if (on == 1) {
         s |= 0x8;
     } else {
         s &= ~0x8;
     }
+
     LIBDEV_CTC2(s, vi28);
 }

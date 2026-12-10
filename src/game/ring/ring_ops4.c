@@ -8,6 +8,7 @@ void ring_build_magic_list(void) {
 
     for (i = 0; i < 0x80; i++) {
         RingMenuListEntry *list = ring_menu_list_entries;
+
         list[i].slot_id = 0;
         list[i].quantity = 0;
         list[i].category = 0;
@@ -23,5 +24,6 @@ void ring_build_magic_list(void) {
             entry_count += 1;
         }
     }
+
     ring_menu_entry_count = entry_count;
 }

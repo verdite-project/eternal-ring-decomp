@@ -4,7 +4,8 @@
 
 // match: caller passes anchor_buf and volume ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(CollisionW47ICtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern s32 entity_act_c_blend_or_play(CollisionW47ICtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
+extern s32 entity_act_c_blend_or_play(CollisionW47ICtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 blend_speed, s32 loop);
 extern void collision_w31_f_reset_motion_timers(CollisionW47ICtrl *ctrl);
 extern s32 func_0013D838(CollisionW47ICtrl *ctrl);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
@@ -20,12 +21,14 @@ void collision_w47_i_part_idle(CollisionW47ICtrl *ctrl) {
             collision_w31_f_reset_motion_timers(ctrl);
             ctrl->step_state++;
         }
+
         break;
     case 1:
         if (func_0013D838(ctrl) != 0) {
             ctrl->state_timer = entity_rand_range(0, 3);
             ctrl->step_state++;
         }
+
         break;
     case 2:
         timer = ctrl->state_timer - 1;
@@ -33,6 +36,7 @@ void collision_w47_i_part_idle(CollisionW47ICtrl *ctrl) {
         if (timer < 0) {
             ctrl->step_state = 1;
         }
+
         break;
     }
 }

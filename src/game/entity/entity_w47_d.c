@@ -17,14 +17,19 @@ s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, EntityW47DCtrl *ctrl, f32 *targe
             clamped_pos[0] = ctrl->anchor_pos[0];
             clamped_pos[2] = ctrl->anchor_pos[2];
             if (actor->roam_bounds[3] > 0.0f) {
-                clamped_pos[0] += (target_pos[0] - clamped_pos[0]) * actor->roam_bounds[3] / dist_xz;
-                clamped_pos[2] += (target_pos[2] - clamped_pos[2]) * actor->roam_bounds[3] / dist_xz;
+                clamped_pos[0] +=
+                        (target_pos[0] - clamped_pos[0]) * actor->roam_bounds[3] / dist_xz;
+                clamped_pos[2] +=
+                        (target_pos[2] - clamped_pos[2]) * actor->roam_bounds[3] / dist_xz;
             }
+
             clamped = 1;
         }
     }
+
     if (out_pos != NULL) {
         Vector_Copy(out_pos, clamped_pos);
     }
+
     return clamped;
 }

@@ -23,7 +23,6 @@ typedef struct {
    in the members that define those calls, and seki's FileManager.c carries
    its own sceCdlFILE body. */
 struct sceCdlFILE;
-
 struct sceCdCLOCK;
 
 int sceCdBreak(void);
@@ -32,21 +31,21 @@ int sceCdGetDiskType(void);
 int sceCdGetError(void);
 int sceCdInit(int mode);
 int sceCdMmode(int media);
-int sceCdRead(int lsn, int sectors, void *buf, sceCdRMode *mode);     /* definition in sce/ */
-int sceCdReadClock(struct sceCdCLOCK *clock);                      /* definition in sce/ */
+int sceCdRead(int lsn, int sectors, void *buf, sceCdRMode *mode); /* definition in sce/ */
+int sceCdReadClock(struct sceCdCLOCK *clock); /* definition in sce/ */
 int sceCdReadIOPm(int lsn, int sectors, void *buf, sceCdRMode *mode); /* definition in sce/ */
-int sceCdSearchFile(struct sceCdlFILE *fp, const char *name);      /* definition in sce/ */
-int sceCdSeek(int lsn);                                            /* definition in sce/ */
-int sceCdStInit(int bufmax, int bankmax, void *buf);               /* definition in sce/ */
-int sceCdStRead(int sectors, void *buf, int mode, int *err);       /* definition in sce/ */
-int sceCdStSeek(int lsn);                                          /* definition in sce/ */
-int sceCdStStart(int lsn, sceCdRMode *mode);                          /* definition in sce/ */
-int sceCdStStat(void);                                             /* definition in sce/ */
-int sceCdStStop(void);                                             /* definition in sce/ */
+int sceCdSearchFile(struct sceCdlFILE *fp, const char *name); /* definition in sce/ */
+int sceCdSeek(int lsn); /* definition in sce/ */
+int sceCdStInit(int bufmax, int bankmax, void *buf); /* definition in sce/ */
+int sceCdStRead(int sectors, void *buf, int mode, int *err); /* definition in sce/ */
+int sceCdStSeek(int lsn); /* definition in sce/ */
+int sceCdStStart(int lsn, sceCdRMode *mode); /* definition in sce/ */
+int sceCdStStat(void); /* definition in sce/ */
+int sceCdStStop(void); /* definition in sce/ */
 int sceCdStatus(void);
-int sceCdStream(int lsn, int sectors, void *buf, int cmd, sceCdRMode *mode); /* definition in sce/ */
-int sceCdSync(int mode);                                                  /* definition in sce/ */
-int sceCdSyncS(int mode);                                                 /* definition in sce/ */
-int sceFsReset(void);                                                     /* definition in sce/ */
-
+int sceCdStream(
+        int lsn, int sectors, void *buf, int cmd, sceCdRMode *mode); /* definition in sce/ */
+int sceCdSync(int mode); /* definition in sce/ */
+int sceCdSyncS(int mode); /* definition in sce/ */
+int sceFsReset(void); /* definition in sce/ */
 #endif /* SCE_LIBCDVD_LIBCDVD_H */

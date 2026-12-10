@@ -19,8 +19,10 @@ void ring_cast_i_spell_a_seek(RingCastISpell *spell) {
     mode = (spell->flags & 0x300) >> 8;
     if (func_001B86C0() != 0) {
         spell->active = 0;
+
         return;
     }
+
     func_001B8958(spell);
     switch (mode) {
     case 1:
@@ -30,11 +32,14 @@ void ring_cast_i_spell_a_seek(RingCastISpell *spell) {
         owner = spell->owner;
         if (owner == NULL || (owner->flags & 0x80)) {
             spell->active = 0;
+
             return;
         }
+
         spell->target = func_0017CD20(spell, owner->actor->position, 1, &dist);
         break;
     }
+
     if (dist < spell->meta->range && prev_target != NULL) {
         spell->state = 1;
         spell->saved_timer = spell->timer;

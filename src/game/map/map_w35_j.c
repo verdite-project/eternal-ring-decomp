@@ -4,14 +4,15 @@
 
 extern s32 entity_ctrl_apply_vertical_step(MapW35JCtrl *ctrl, f32 delta_y);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(MapW35JCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        MapW35JCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(MapW35JActor *actor, s32 anim_id);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
-
 extern s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 gravity);
 extern s32 func_0012FC38(MapW35JCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(MapW35JCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern s32 entity_w41_b_set_band_step_handler(
+        MapW35JCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w30_f_attack_step(MapW35JCtrl *ctrl, MapW35JActor *actor);
 extern void map_w30_f_patrol_step(MapW35JCtrl *ctrl, MapW35JActor *actor);
 
@@ -36,6 +37,7 @@ void map_w35_j_leap_attack(MapW35JCtrl *ctrl, MapW35JActor *actor) {
                 }
             }
         }
+
         actor->pos[0] += ctrl->vel[0];
         actor->pos[2] += ctrl->vel[2];
         ctrl->vel[1] += ctrl->gravity;
@@ -43,14 +45,17 @@ void map_w35_j_leap_attack(MapW35JCtrl *ctrl, MapW35JActor *actor) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         if (entity_motion_op_b890(ctrl, 0xE, ctrl->step_timer, 0x1E, 0, 0.3f) != 0) {
             if (entity_motion_op_ba30(actor, 0xE) != 0) {
-                entity_w41_b_set_band_step_handler(ctrl, map_w30_f_attack_step, map_w30_f_attack_step,
-                              map_w30_f_patrol_step, map_w30_f_patrol_step, map_w30_f_patrol_step);
+                entity_w41_b_set_band_step_handler(ctrl, map_w30_f_attack_step,
+                        map_w30_f_attack_step, map_w30_f_patrol_step, map_w30_f_patrol_step,
+                        map_w30_f_patrol_step);
             }
         }
+
         break;
     }
 }
@@ -64,7 +69,9 @@ void map_w35_j_calc_leap_vel(MapW35JCtrl *ctrl) {
     init_vel_y = -D_0035BCF4;
     ctrl->gravity = D_0035BCF0;
     ctrl->vel[1] = init_vel_y;
-    flight_frames = (f32)(entity_w48_a_calc_jump_frames(ctrl->actor->pos[1], ctrl->jump_height, init_vel_y, D_0035BCF0) - 4);
+    flight_frames = (f32)(entity_w48_a_calc_jump_frames(
+                                  ctrl->actor->pos[1], ctrl->jump_height, init_vel_y, D_0035BCF0) -
+                          4);
     target_pos = ctrl->target_pos;
     actor = ctrl->actor;
     ctrl->vel[0] = (target_pos[0] - actor->pos[0]) / flight_frames;

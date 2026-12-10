@@ -45,19 +45,16 @@ typedef void (*MapSpellStateFunc)(MapSpellInstance *spell);
 
 void map_spell_sky_update(MapSpellInstance *spell);
 void map_spell_sky_fade(MapSpellInstance *spell);
-
 void map_spell_pillar_update(MapSpellInstance *spell);
 void map_spell_pillar_fade(MapSpellInstance *spell);
 void map_spell_pillar_hide_target(MapSpellInstance *spell);
 void map_spell_pillar_sync_target(MapSpellInstance *spell);
-
 void map_spell_drop_update(MapSpellInstance *spell);
 void map_spell_drop_emerge(MapSpellInstance *spell);
 void map_spell_drop_flash(MapSpellInstance *spell);
 void map_spell_drop_fade(MapSpellInstance *spell);
 void map_spell_drop_hide_target(MapSpellInstance *spell);
 void map_spell_drop_offset_target(MapSpellInstance *spell, f32 offset_y);
-
 void map_spell_vortex_update(MapSpellInstance *spell);
 void map_spell_vortex_charge(MapSpellInstance *spell);
 void map_spell_vortex_fade(MapSpellInstance *spell);
@@ -68,5 +65,4 @@ extern MapSpellStateFunc D_0034C268[];
 extern const MapSpellVec4 effect_color_128_vec4;
 extern MapSpellStateFunc D_0034C278[];
 extern const MapSpellVec4 D_00355E90;
-
 #endif

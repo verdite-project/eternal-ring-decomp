@@ -20,13 +20,13 @@ extern sceSifRpcClientData sceMcClient;
 extern NameReq sceMcName;
 extern char sceMcRdata[0x40];
 
-int sceMcGetDir(int port, int slot, char *name, int flags, int nblk, sceMcTblGetDir *table)
-{
+int sceMcGetDir(int port, int slot, char *name, int flags, int nblk, sceMcTblGetDir *table) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
@@ -39,10 +39,10 @@ int sceMcGetDir(int port, int slot, char *name, int flags, int nblk, sceMcTblGet
     strncpy(sceMcName.name, name, 0x3FF);
     sceMcName.name[0x3FF] = 0;
     sceSifWriteBackDCache(table, nblk << 6);
-
     ret = sceSifCallRpc(&sceMcClient, 0xD, 1, &sceMcName, 0x414, sceMcRdata, 4, 0, 0);
     if (ret == 0) {
         sceMcFunc = 0xD;
     }
+
     return ret;
 }

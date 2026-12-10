@@ -8,7 +8,9 @@ s32 effect_w33_c_follow_target_center(EffectW33CSpell *spell) {
     if (target == NULL) {
         return -1;
     }
+
     Vector_Copy(spell->pos, target->actor->pos);
     spell->pos[1] -= target->actor->height * 0.5f;
+
     return 0;
 }

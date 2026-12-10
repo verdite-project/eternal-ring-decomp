@@ -16,6 +16,7 @@ void ring_w33_a_init_floor_spell(RingW33ASpell *spell) {
     if (effect_w29_b_check_floor(probe_pos, &floor_y) != 0) {
         spell->active = 0;
     }
+
     spell->timer = 0x190;
     spell->active_flag = 1;
     spell->pos[1] = floor_y;

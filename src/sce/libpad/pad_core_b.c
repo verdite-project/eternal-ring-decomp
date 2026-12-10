@@ -3,7 +3,6 @@
 
 extern int scePadGetDmaStr(int port, int slot);
 
-int scePadGetFrameCount(int port, int slot)
-{
+int scePadGetFrameCount(int port, int slot) {
     return *(int *)(scePadGetDmaStr(port, slot) + 0x58);
 }

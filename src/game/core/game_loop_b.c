@@ -17,19 +17,22 @@ void game_loop_b_sphere_cylinder(f32 *base, f32 *centre, f32 radius, f32 height,
     if (distance < -reach) {
         return;
     }
+
     if (height + reach < distance) {
         return;
     }
+
     if (height < distance) {
         goto past_far_end;
     }
+
     if (distance < D_0035B974[0]) {
         goto past_near_end;
     }
+
     distance = delta[0] * delta[0] + delta[2] * delta[2];
     reach = (radius + reach) * (radius + reach);
     goto compare;
-
 past_far_end:
     delta[1] = 0.0f;
     sceVu0Normalize(rim, delta);
@@ -41,10 +44,11 @@ past_far_end:
     distance = rim[0] * rim[0] + rim[1] * rim[1] + rim[2] * rim[2];
     if (distance < reach) {
         GAME_LOOP_B_COLLISION->hit = 1;
+
         return;
     }
-    goto level;
 
+    goto level;
 past_near_end:
     delta[1] = 0.0f;
     sceVu0Normalize(rim, delta);
@@ -55,13 +59,13 @@ past_near_end:
     distance = rim[0] * rim[0] + rim[1] * rim[1] + rim[2] * rim[2];
     if (distance < reach) {
         GAME_LOOP_B_COLLISION->hit = 1;
+
         return;
     }
 
 level:
     reach = radius * radius;
     distance = delta[0] * delta[0] + delta[2] * delta[2];
-
 compare:
     if (distance < reach) {
         GAME_LOOP_B_COLLISION->hit = 1;

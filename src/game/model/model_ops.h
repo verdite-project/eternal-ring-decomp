@@ -105,5 +105,4 @@ extern f32 D_00359358;
 extern f32 D_0035B9F0;
 extern f32 arena_center_pos[];
 extern f32 D_0035935C;
-
 #endif

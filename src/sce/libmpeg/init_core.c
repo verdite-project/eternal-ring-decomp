@@ -6,8 +6,7 @@
 #include <stdio.h>
 #include <libipu.h>
 
-void _clearEach(void)
-{
+void _clearEach(void) {
     _isTop32dirty = 1;
     _sp_dcr = 0;
     *D3_CHCR = 0;

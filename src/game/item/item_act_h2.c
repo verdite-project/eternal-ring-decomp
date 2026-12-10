@@ -28,6 +28,7 @@ void item_act_h_upload_glyph_tex(void *glyph_data, void *clut_data, s32 flags) {
     if (flags & 1) {
         while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
         }
+
         sceGsSetDefLoadImage(&load_img, 0x3FFC, 1, 0, 0, 0, 0x10, 0x10);
         FlushCache(0);
         sceGsExecLoadImage(&load_img, clut_data);
@@ -44,6 +45,7 @@ void item_act_h_upload_small_glyph(s32 glyph_idx, s32 load_clut) {
     sceGsExecLoadImage(&load_img, D_0035C540 + (glyph_idx * 0x100 + 0xBA000));
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
+
     if (load_clut != 0) {
         sceGsSetDefLoadImage(&load_img, 0x3FFC, 1, 0, 0, 0, 0x10, 0x10);
         FlushCache(0);

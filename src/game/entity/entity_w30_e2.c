@@ -2,7 +2,8 @@
 #include "common.h"
 #include "entity/entity_w30_e.h"
 
-s32 entity_w30_e_has_bone_state_in_range(EntityW30EActor *actor, u32 tag_kind, s32 min_state, s32 max_state) {
+s32 entity_w30_e_has_bone_state_in_range(
+        EntityW30EActor *actor, u32 tag_kind, s32 min_state, s32 max_state) {
     u16 *entry = actor->meta->bone_tags;
     EntityW30EBone *bones = actor->bones;
     s32 remaining = 0x20;
@@ -21,8 +22,10 @@ s32 entity_w30_e_has_bone_state_in_range(EntityW30EActor *actor, u32 tag_kind, s
                 }
             }
         }
+
         remaining--;
         entry++;
     } while (remaining > 0);
+
     return 0;
 }

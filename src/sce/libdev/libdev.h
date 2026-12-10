@@ -4,7 +4,6 @@
 
 void sceDevVif0Reset(void);
 void sceDevVif1Reset(void);
-void sceDevVu0Pause(void);     /* definition in sce/ */
-void sceDevVu0SetTBit(void);   /* definition in sce/ */
-
+void sceDevVu0Pause(void); /* definition in sce/ */
+void sceDevVu0SetTBit(void); /* definition in sce/ */
 #endif

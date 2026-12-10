@@ -17,17 +17,17 @@ typedef union {
 
 typedef struct {
     u8 pad00[0x1A2]; /* 0x000 */
-    u16 init_hp;     /* 0x1A2 */
+    u16 init_hp; /* 0x1A2 */
 } PlayerActorData;
 
 typedef struct {
-    u8 pad00[0x90];        /* 0x000 */
-    f32 pos[4];            /* 0x090 */
-    f32 rot[4];            /* 0x0A0 */
-    u8 padB0[0x6C];        /* 0x0B0 */
+    u8 pad00[0x90]; /* 0x000 */
+    f32 pos[4]; /* 0x090 */
+    f32 rot[4]; /* 0x0A0 */
+    u8 padB0[0x6C]; /* 0x0B0 */
     PlayerActorData *data; /* 0x11C */
-    u8 pad120[0x0C];       /* 0x120 */
-    f32 sight_range;       /* 0x12C */
+    u8 pad120[0x0C]; /* 0x120 */
+    f32 sight_range; /* 0x12C */
 } PlayerActor;
 
 typedef struct PlayerCtrl PlayerCtrl;
@@ -90,5 +90,4 @@ extern f32 D_003592AC;
 extern f32 D_003592B0;
 extern f32 D_003592FC;
 extern f32 D_00359300;
-
 #endif

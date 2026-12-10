@@ -3,8 +3,7 @@
 #include <eeregs.h>
 #include <eekernel.h>
 
-int sceGsSyncV(int mode)
-{
+int sceGsSyncV(int mode) {
     sceGsGParam *gp = sceGsGetGParam();
     long c;
 
@@ -13,12 +12,15 @@ int sceGsSyncV(int mode)
         if (gp->inter != 1) {
             return 1;
         }
+
         return (int)((*GS_CSR >> 13) & 1);
     }
+
     c = VSync2();
     c = (c >> 13) & 1;
     if (gp->inter != 1) {
         return 1;
     }
+
     return (int)c;
 }

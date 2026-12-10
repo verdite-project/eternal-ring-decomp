@@ -4,47 +4,33 @@
 #include <stdlib.h>
 #include <string.h>
 
-void ui_w35_e_noop_a(void) {
-}
+void ui_w35_e_noop_a(void) {}
 
-void ui_w35_e_noop_b(void) {
-}
+void ui_w35_e_noop_b(void) {}
 
-void ui_w35_e_noop_c(void) {
-}
+void ui_w35_e_noop_c(void) {}
 
-void ui_w35_e_noop_d(void) {
-}
+void ui_w35_e_noop_d(void) {}
 
-void ui_w35_e_noop_e(void) {
-}
+void ui_w35_e_noop_e(void) {}
 
-void ui_w35_e_noop_f(void) {
-}
+void ui_w35_e_noop_f(void) {}
 
-void ui_w35_e_noop_g(void) {
-}
+void ui_w35_e_noop_g(void) {}
 
-void ui_w35_e_noop_h(void) {
-}
+void ui_w35_e_noop_h(void) {}
 
-void ui_w35_e_noop_i(void) {
-}
+void ui_w35_e_noop_i(void) {}
 
-void ui_w35_e_noop_j(void) {
-}
+void ui_w35_e_noop_j(void) {}
 
-void ui_w35_e_noop_k(void) {
-}
+void ui_w35_e_noop_k(void) {}
 
-void ui_w35_e_noop_l(void) {
-}
+void ui_w35_e_noop_l(void) {}
 
-void ui_w35_e_noop_m(void) {
-}
+void ui_w35_e_noop_m(void) {}
 
-void ui_w35_e_noop_n(void) {
-}
+void ui_w35_e_noop_n(void) {}
 
 void ui_w35_e_ring_b_init(UiW35ESpell *spell) {
     spell->active_flag = 0;
@@ -74,11 +60,13 @@ void ui_w35_e_ring_b_update(UiW35ESpell *spell) {
         effect_particle_extra.param_0C = zero;
         effect_particle_extra.param_08 = zero;
         effect_particle_extra.param_04 = zero;
-        effect_particle_extra.color[0] = effect_particle_extra.color[1] = effect_particle_extra.color[2] = 0.2f;
+        effect_particle_extra.color[0] = effect_particle_extra.color[1] =
+                effect_particle_extra.color[2] = 0.2f;
         effect_particle_extra.param_10 = 0.09f;
         scale_val = (2.0f * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f))) + 1.0f;
         work_scale[0] = work_scale[1] = work_scale[2] = scale_val;
-        work_vel[0] = (HALF_PI + (PI / 32.0f)) - (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * (PI / 16.0f));
+        work_vel[0] = (HALF_PI + (PI / 32.0f)) -
+                      (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * (PI / 16.0f));
         work_vel[1] = PI - (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f)) * TWO_PI);
         work_vel[2] = zero;
         func_00158AD8(5, 0x27, spell->pos, work_vel, work_scale, color.vec);

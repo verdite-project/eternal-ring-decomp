@@ -22,5 +22,6 @@ u8 *core_w28_a_bind_anim_pack_static(u8 *data, CoreW28AModelInstance *model) {
             cursor = func_00112E18(cursor, model);
         } while (i < pack_loop->anim_count);
     }
+
     return cursor;
 }

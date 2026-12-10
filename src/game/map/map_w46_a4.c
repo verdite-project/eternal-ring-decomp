@@ -8,7 +8,8 @@ extern s32 entity_w31_d_queue_step_handler(MapW46ACtrl *ctrl, void *handler);
 extern void entity_w44_e_set_forward_velocity(MapW46ACtrl *ctrl, f32 speed);
 extern void map_beholder_on_extra(MapW46ACtrl *ctrl);
 extern void map_beholder_on_hit(MapW46ACtrl *ctrl);
-extern void map_beholder_set_hover_params(MapW46ACtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
+extern void map_beholder_set_hover_params(
+        MapW46ACtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
 extern void map_beholder_update_eye(MapW46ACtrl *ctrl, MapW46AActor *actor);
 
 void map_w46_a_beholder_init(MapW46ACtrl *ctrl) {

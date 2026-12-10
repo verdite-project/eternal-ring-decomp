@@ -2,7 +2,8 @@
 #include "effect/effect_ops.h"
 #include "entity/entity_ops.h"
 
-extern s32 entity_act_c_blend_or_play(EffectController *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(EffectController *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 speed, s32 unused);
 extern void entity_dir_xz_from_player(f32 *out_dir, f32 *pos);
 extern void entity_act_e_deactivate(EffectController *ctrl);
 extern s32 func_001500C8(EffectController *ctrl, s32 anim_base, s32 part_mask);
@@ -27,22 +28,25 @@ s32 effect_burst_step(EffectController *ctrl, void *target, s32 anim_id) {
     state = ctrl->step_state;
     ctrl->flags &= 0xF7;
     switch (state) {
-        case 0:
-            entity_free_voice((EntitySlot *)ctrl, 0);
-            entity_play_sfx_1c6((EntitySlot *)ctrl);
-            ctrl->step_state++;
-            /* fallthrough */
-        case 1:
-            for (i = 0; i < 7; i++) {
-                entity_act_c_blend_or_play(ctrl, i, anim_id & 0xFF, ctrl->step_timer, 0xA, 0.3f, 0);
-            }
-            if (ctrl->step_timer >= 0x15 && entity_motion_op_ba30((EntitySlot *)target, anim_id) != 0) {
-                entity_act_e_deactivate(ctrl);
-                return 1;
-            }
-            return 0;
-        default:
+    case 0:
+        entity_free_voice((EntitySlot *)ctrl, 0);
+        entity_play_sfx_1c6((EntitySlot *)ctrl);
+        ctrl->step_state++;
+    /* fallthrough */
+    case 1:
+        for (i = 0; i < 7; i++) {
+            entity_act_c_blend_or_play(ctrl, i, anim_id & 0xFF, ctrl->step_timer, 0xA, 0.3f, 0);
+        }
+
+        if (ctrl->step_timer >= 0x15 && entity_motion_op_ba30((EntitySlot *)target, anim_id) != 0) {
+            entity_act_e_deactivate(ctrl);
+
             return 1;
+        }
+
+        return 0;
+    default:
+        return 1;
     }
 }
 
@@ -74,6 +78,7 @@ s32 effect_push_and_step_motion(EffectController *ctrl, s32 anim_base, s32 part_
             actor->pos[2] += ctrl->push_speed * ctrl->push_dir[2];
         }
     }
+
     return effect_sfx_and_step_motion(ctrl, anim_base, part_mask);
 }
 
@@ -81,5 +86,6 @@ s32 effect_sfx_and_step_motion(EffectController *ctrl, s32 anim_base, s32 part_m
     if (ctrl->step_state == 0) {
         entity_play_sfx_1c4((EntitySlot *)ctrl);
     }
+
     return func_001500C8(ctrl, anim_base, part_mask);
 }

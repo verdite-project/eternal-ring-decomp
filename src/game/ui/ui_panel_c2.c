@@ -21,6 +21,7 @@ void ui_panel_c_step_wind_blade(UiPanelCSpell *spell) {
     } else {
         next_speed = speed - drag;
     }
+
     spell->speed = next_speed;
 }
 

@@ -21,6 +21,7 @@ void ui_panel_d_advance_pos(UiPanelDSpell *spell) {
     } else {
         next_speed = speed - drag;
     }
+
     spell->speed = next_speed;
 }
 

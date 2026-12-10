@@ -13,13 +13,16 @@ void entity_clamp_arena_pos(EntityAiActor *actor) {
             actor->pos[0] = ((actor->pos[0] - D_003302E0[0]) * 1750.0f) / dist;
             actor->pos[2] = ((actor->pos[2] - D_003302E0[2]) * 1750.0f) / dist;
         }
+
         min_y = 0.0f;
         if (dist < 1500.0f) {
             min_y = -50.0f;
         }
+
         if (dist < 750.0f) {
             min_y -= 50.0f;
         }
+
         if (min_y < actor->pos[1]) {
             actor->pos[1] = min_y;
         }

@@ -15,7 +15,8 @@ extern void mapobj_flyer_land_or_recover(void *ctrl);
 extern s32 mapobj_flyer_play_anim_a(void *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed);
 extern void mapobj_flyer_set_goal_pos(void *ctrl, f32 pos_x, f32 pos_y, f32 pos_z);
 
-void map_w48_e_flyer_evade_check(MapW48EFlyerCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info) {
+void map_w48_e_flyer_evade_check(
+        MapW48EFlyerCtrl *ctrl, MapW48ECollider *collider, MapW48EHitInfo *hit_info) {
     f32 local_pos[4];
     f32 delta[4];
     f32 local_offset[4];
@@ -28,26 +29,33 @@ void map_w48_e_flyer_evade_check(MapW48EFlyerCtrl *ctrl, MapW48ECollider *collid
     if (entity_w31_d_get_step_handler(ctrl) != map_w41_h_flyer_hover) {
         return;
     }
+
     if (collider->owner == ctrl) {
         return;
     }
+
     func_0012CB70(local_pos, ctrl->actor, collider->pos);
     abs_x = (f64)local_pos[0];
     if (abs_x < 0.0) {
         abs_x = -abs_x;
     }
+
     if (abs_x > 300.0) {
         return;
     }
+
     if ((local_pos[1] > 100.0f) || (local_pos[1] < -100.0f)) {
         return;
     }
+
     if ((local_pos[2] > 800.0f) || (local_pos[2] <= 0.0f)) {
         return;
     }
+
     if (entity_ctrl_dist_xz_to_target(ctrl) <= 400.0f) {
         return;
     }
+
     Vector_Subtract(delta, collider->pos, hit_info->pos);
     entity_actor_world_to_local_delta(delta, ctrl->actor, delta);
     if (local_pos[0] >= 0.0f) {
@@ -57,6 +65,7 @@ void map_w48_e_flyer_evade_check(MapW48EFlyerCtrl *ctrl, MapW48ECollider *collid
         strafe_speed = D_0035BEE4;
         roll_angle = D_00359A70;
     }
+
     ctrl->roll_angle = roll_angle;
     entity_ctrl_add_strafe_xz_vel(ctrl, strafe_speed, 0, D_0035BEE4);
     sceVu0RotMatrixZ(rot_mat, identity_matrix, roll_angle);

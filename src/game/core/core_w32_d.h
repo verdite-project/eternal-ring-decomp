@@ -19,12 +19,12 @@ typedef struct {
 
 typedef struct {
     u8 spell_table_idx; /* 0x00 */
-    u8 pad_01[0x0F];    /* 0x01 */
-    u8 payload[0xF0];   /* 0x10 */
+    u8 pad_01[0x0F]; /* 0x01 */
+    u8 payload[0xF0]; /* 0x10 */
 } CoreW32DSpellEntry;
 
 typedef struct {
-    s16 spell_id;    /* 0x00 */
+    s16 spell_id; /* 0x00 */
     u8 pad_02[0x3E]; /* 0x02 */
 } CoreW32DSpellDef;
 
@@ -33,12 +33,12 @@ typedef struct {
 } CoreW32DModelSlot;
 
 typedef struct {
-    u8 pad_00[0x04];  /* 0x00 */
+    u8 pad_00[0x04]; /* 0x00 */
     u16 active_slots; /* 0x04 */
 } CoreW32DStageControl;
 
 typedef struct {
-    u32 pad_00;       /* 0x00 */
+    u32 pad_00; /* 0x00 */
     u8 *primary_base; /* 0x04 */
 } CoreW32DMemoryArena;
 
@@ -73,11 +73,9 @@ extern void entity_w49_c_init_controllers(u16 active_slots, void *actor_slots, s
 extern void func_001BAE58(void);
 extern s32 func_001BCE20(s32 param0, s32 param1);
 extern void *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
-
 void core_w32_d_reset_stage_and_spells(void);
 void core_w32_d_noop_a(void);
 void core_w32_d_noop_b(void);
 void core_w32_d_load_stage_model_pair(void);
 void core_w32_d_load_stage_model_slot_12(void);
-
 #endif

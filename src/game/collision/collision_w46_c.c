@@ -16,8 +16,10 @@ extern void func_00140A20(void *ctrl);
 void collision_w46_c_init_boss_part(CollisionW46CCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x13) == 0) {
         entity_act_e_deactivate(ctrl);
+
         return;
     }
+
     ctrl->state_flags |= 4;
     ctrl->on_spawn = collision_act_c_part_update;
     ctrl->on_sync = collision_act_b_boss_sync_parts;

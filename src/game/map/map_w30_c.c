@@ -12,8 +12,7 @@ extern void map_w31_i_set_cb_b(MapW30CCtrl *ctrl, void *callback);
 extern void map_w31_i_set_cb_a(MapW30CCtrl *ctrl, void *callback);
 extern void map_w31_i_set_cb_c(MapW30CCtrl *ctrl, void *callback);
 
-void map_w30_c_nop_init(void) {
-}
+void map_w30_c_nop_init(void) {}
 
 void map_w30_c_cleanup_voice(MapW30CCtrl *ctrl) {
     map_w30_c_clear_effect(ctrl);
@@ -42,14 +41,13 @@ void map_w30_c_fall_and_deactivate(MapW30CCtrl *ctrl) {
         ctrl->velocity[2] = 0.0f;
         ctrl->velocity[3] = 0.0f;
     }
+
     ctrl->velocity[1] += ctrl->rise_accel;
     if (entity_ctrl_apply_vertical_step(ctrl, ctrl->velocity[1]) != 0) {
         entity_act_e_deactivate(ctrl);
     }
 }
 
-void map_w30_c_nop_hit(void) {
-}
+void map_w30_c_nop_hit(void) {}
 
-void map_w30_c_nop_die(void) {
-}
+void map_w30_c_nop_die(void) {}

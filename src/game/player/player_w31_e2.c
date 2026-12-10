@@ -11,8 +11,10 @@ void player_w31_e_homing_spell_init(PlayerW31ESpell *spell) {
         *spell = *preset;
         preset->active = 0;
         spell->timer = 0x2D0;
+
         return;
     }
+
     effect_w45_a_offset_pos_by_rot(spell, 24.0f);
     effect_w46_e_bind_spell_target(spell);
     spell->sub_timer = 0;

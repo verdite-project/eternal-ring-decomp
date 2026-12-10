@@ -8,14 +8,15 @@ s32 ring_cast_c_snap_target_floor(RingCastCSpell *spell, f32 dist) {
     f32 *spell_pos;
 
     (void)dist;
-
     target_actor = spell->target_actor;
     if (target_actor == NULL) {
         return -1;
     }
+
     spell_pos = spell->pos;
     Vector_Copy(spell_pos, target_actor->actor->position);
     ring_cast_c_snap_pos_floor(spell_pos);
+
     return 0;
 }
 

@@ -14,21 +14,21 @@
 
 /* VIF and VU0 register windows (EE user's manual addresses). */
 #define LIBDEV_REG32(a) (*(volatile unsigned int *)(a))
-#define VIF0_STAT   0x10003800
-#define VIF0_FBRST  0x10003810
-#define VIF0_ERR    0x10003820
-#define VIF0_FIFO   0x10004000
-#define VIF1_STAT   0x10003C00
-#define VIF1_FBRST  0x10003C10
-#define VIF1_ERR    0x10003C20
-#define VIF1_FIFO   0x10005000
+#define VIF0_STAT 0x10003800
+#define VIF0_FBRST 0x10003810
+#define VIF0_ERR 0x10003820
+#define VIF0_FIFO 0x10004000
+#define VIF1_STAT 0x10003C00
+#define VIF1_FBRST 0x10003C10
+#define VIF1_ERR 0x10003C20
+#define VIF1_FIFO 0x10005000
 
 /* VIFn_STAT fields the libdev status functions test. */
-#define VIF_STAT_VPS_MASK 0x3           /* bits 0-1, VPS: the VIF's pipeline state, 0 when idle */
-#define VIF_STAT_WAITING_MASK 0xC       /* bits 2-3: waiting for the VU */
-#define VIF_STAT_STOPPED_MASK 0x700     /* bits 8-10: stopped (VIF stop, forced break or interrupt) */
-#define VIF_STAT_ERROR_MASK 0x3000      /* bits 12-13: stalled on an error */
-#define VIF_STAT_FIFO_FULL 0x10000000   /* bit 28: the FIFO count's top bit, 16 quadwords queued */
+#define VIF_STAT_VPS_MASK 0x3 /* bits 0-1, VPS: the VIF's pipeline state, 0 when idle */
+#define VIF_STAT_WAITING_MASK 0xC /* bits 2-3: waiting for the VU */
+#define VIF_STAT_STOPPED_MASK 0x700 /* bits 8-10: stopped (VIF stop, forced break or interrupt) */
+#define VIF_STAT_ERROR_MASK 0x3000 /* bits 12-13: stalled on an error */
+#define VIF_STAT_FIFO_FULL 0x10000000 /* bit 28: the FIFO count's top bit, 16 quadwords queued */
 #define VIF_STAT_FIFO_COUNT_MASK 0x1F000000 /* bits 24-28: quadwords waiting in the FIFO */
 /* VPU_STAT: the running state of each VU (bit 0 of its nibble). */
 #define VU_STAT_VU0_MASK 0xF
@@ -37,20 +37,20 @@
 #define VU_STAT_VU1_RUNNING 0x100
 
 /* The other VIF registers: VIFn_REG(VIF0_STAT, VIF_CYCLE) and so on. */
-#define VIF_MARK    0x030
-#define VIF_CYCLE   0x040
-#define VIF_MODE    0x050
-#define VIF_NUM     0x060
-#define VIF_MASK    0x070
-#define VIF_CODE    0x080
-#define VIF_ITOPS   0x090
-#define VIF_BASE    0x0A0
-#define VIF_OFST    0x0B0
-#define VIF_TOPS    0x0C0
-#define VIF_ITOP    0x0D0
-#define VIF_TOP     0x0E0
-#define VIF_ROW     0x100
-#define VIF_COL     0x140
+#define VIF_MARK 0x030
+#define VIF_CYCLE 0x040
+#define VIF_MODE 0x050
+#define VIF_NUM 0x060
+#define VIF_MASK 0x070
+#define VIF_CODE 0x080
+#define VIF_ITOPS 0x090
+#define VIF_BASE 0x0A0
+#define VIF_OFST 0x0B0
+#define VIF_TOPS 0x0C0
+#define VIF_ITOP 0x0D0
+#define VIF_TOP 0x0E0
+#define VIF_ROW 0x100
+#define VIF_COL 0x140
 #define LIBDEV_VIF_REG32(stat, reg) LIBDEV_REG32((stat) + (reg))
 
 typedef unsigned int LibdevUint128 __attribute__((mode(TI)));
@@ -156,7 +156,6 @@ void sceDevVu0PutEBit(int on);
 void sceDevVu0PutMBit(int on);
 int sceDevVu0GetEBit(void);
 int sceDevVu0GetMBit(void);
-
 void sceDevVif0Reset(void);
 int sceDevVif0Pause(int mode);
 int sceDevVif0Continue(void);
@@ -174,5 +173,4 @@ int sceDevVif1GetStat(void);
 int sceDevVif1GetRegs(LibdevVif1Registers *registers);
 int sceDevVif1PutFifo(LibdevUint128 *source, int quadword_count);
 int sceDevVif1GetFifo(LibdevUint128 *destination, int quadword_count);
-
 #endif /* SCE_LIBDEV_LIBDEV_INTERNAL_H */

@@ -9,7 +9,6 @@ volatile s32 movie_picture_vblanks = 0;
 volatile s32 movie_picture_shown = 0;
 volatile s32 movie_start_field = 0;
 volatile s32 movie_path3_busy = 0;
-
 static u32 movie_clear_packet[0x70];
 
 void MovieDisplay_ShowField(MovieDisplay *display, s32 second) {
@@ -20,6 +19,7 @@ void MovieDisplay_ShowField(MovieDisplay *display, s32 second) {
     } else {
         frame_base = display->frame_base[0];
     }
+
     display->dispfb_lo = (display->dispfb_lo & ~0x1FF) | (frame_base & 0x1FF);
     sceGsPutDispEnv((sceGsDispEnv *)display);
 }

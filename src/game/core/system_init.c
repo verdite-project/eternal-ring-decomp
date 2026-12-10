@@ -6,7 +6,6 @@ extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern void func_00103F68(EntityModelSlot *slot);
 extern void core_w43_i_init_player_render(void);
 extern void func_001BAF58(void);
-
 static void System_UnusedStub(void);
 
 void System_ClearWorkBuffers(void) {
@@ -42,5 +41,4 @@ void System_ClearWorkBuffers(void) {
     }
 }
 
-static void System_UnusedStub(void) {
-}
+static void System_UnusedStub(void) {}

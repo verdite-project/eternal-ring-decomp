@@ -8,12 +8,14 @@ void enemy_act_c_lunge(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
         ctrl->step_state++;
         ctrl->anim_sub = 0;
     }
+
     if (entity_act_c_blend_channels(ctrl, 3, 8, ctrl->step_timer, 0x10, 0, 0.15f) != 0) {
         if (ctrl->anim_sub == 0) {
             if (func_0012FC38(ctrl, 0, 1, 0x14) != 0) {
                 ctrl->anim_sub = 1;
             }
         }
+
         if (entity_motion_op_ba30(actor, 8) != 0) {
             entity_w31_d_queue_step_handler(ctrl, enemy_act_c_idle_turn);
         } else if (actor->model->bones[0].state_id == 5) {
@@ -45,6 +47,7 @@ void enemy_act_c_update_linked(EnemyActCCtrl *ctrl, void *actor) {
     if (ctrl->linked_ctrl != NULL && (ctrl->flags & 0x80)) {
         ctrl->linked_ctrl = NULL;
     }
+
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);
 }
@@ -61,21 +64,26 @@ s32 enemy_act_c_check_linked_los(EnemyActCCtrl *ctrl) {
     if (linked == NULL) {
         return 1;
     }
+
     handler = enemy_act_c_get_linked_handler(ctrl);
     if (handler == func_001554F8) {
         return 1;
     }
+
     if (handler == enemy_act_c_lunge) {
         return 0;
     }
+
     if (Vec_DistanceXZ(linked->actor->pos, ctrl->target_pos) < 300.0f) {
         return 0;
     }
+
     if (entity_w47_d_clamp_pos_radius(0, ctrl, ctrl->actor->pos) != 0) {
         if (entity_w47_d_clamp_pos_radius(0, ctrl, ctrl->target_pos) != 0) {
             return 1;
         }
     }
+
     return 0;
 }
 
@@ -83,6 +91,7 @@ s32 enemy_act_c_has_linked_track(EnemyActCCtrl *ctrl) {
     if (ctrl->linked_ctrl == NULL) {
         return 0;
     }
+
     return ctrl->linked_ctrl->track_target;
 }
 
@@ -90,5 +99,6 @@ void *enemy_act_c_get_linked_handler(EnemyActCCtrl *ctrl) {
     if (ctrl->linked_ctrl == NULL) {
         return NULL;
     }
+
     return entity_w31_d_get_step_handler(ctrl->linked_ctrl);
 }

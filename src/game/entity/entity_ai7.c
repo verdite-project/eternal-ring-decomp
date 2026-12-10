@@ -2,7 +2,8 @@
 #include "common.h"
 #include "entity/entity_ai.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(void *actor, s32 param1, s32 param2, s32 param3);
+extern void entity_act_c_set_bone_channel_mask_range(
+        void *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w41_b_has_entity_id(EntityAiCtrl *ctrl, s32 entity_id);
 extern s32 entity_act_d_has_parent_id(EntityAiCtrl *ctrl, s32 entity_id);
@@ -23,6 +24,7 @@ void entity_patrol_init(EntityAiCtrl *ctrl) {
     } else {
         ctrl->linked_entity = NULL;
     }
+
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 3, 0xE, 2);
     actor = ctrl->actor;
     ctrl->on_update = enemy_act_c_update_linked;
@@ -31,5 +33,6 @@ void entity_patrol_init(EntityAiCtrl *ctrl) {
     if (actor->clip_dist == 0.0f) {
         actor->clip_dist = 2000.0f;
     }
+
     entity_w31_d_queue_step_handler(ctrl, enemy_act_c_init);
 }

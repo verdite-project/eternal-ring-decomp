@@ -5,8 +5,7 @@
 
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 
-void sentinel_beacon_idle(void) {
-}
+void sentinel_beacon_idle(void) {}
 
 void sentinel_beacon_update(SentinelBeaconCtrl *ctrl, HoverActor *actor) {
     if ((ctrl->linked->active == 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_death)) {

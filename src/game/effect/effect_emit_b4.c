@@ -10,6 +10,7 @@ void effect_emit_b_ground_init(EffectEmitBSpell *spell) {
     if (effect_w29_b_check_floor(spell->pos, (s32 *)&ground_y) != 0) {
         spell->active = 0;
     }
+
     spell->timer = 0x168;
     spell->pos[1] = ground_y;
     spell->sub_timer = 0;

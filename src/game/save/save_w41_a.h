@@ -11,22 +11,22 @@ typedef union {
 } SaveW41AValue;
 
 typedef struct {
-    u32 type;            /* 0x00 */
+    u32 type; /* 0x00 */
     SaveW41AValue value; /* 0x04 */
 } SaveW41AValuePair;
 
 typedef struct {
-    s32 active;     /* 0x00 */
+    s32 active; /* 0x00 */
     u8 pad_04[0xA0]; /* 0x04 */
 } SaveW41ACmdSlot;
 
 typedef struct {
-    s16 active;                /* 0x00 */
-    u8 pad_02[2];              /* 0x02 */
-    u32 *code;                 /* 0x04 */
-    s32 target;                /* 0x08 */
+    s16 active; /* 0x00 */
+    u8 pad_02[2]; /* 0x02 */
+    u32 *code; /* 0x04 */
+    s32 target; /* 0x08 */
     SaveW41ACmdSlot slots[16]; /* 0x0C */
-    u8 local_vars[0x200];      /* 0xA4C */
+    u8 local_vars[0x200]; /* 0xA4C */
 } SaveW41AScriptVm;
 
 typedef void (*SaveW41ASlotHandler)(SaveW41ACmdSlot *slot);
@@ -46,15 +46,15 @@ extern s32 func_001BD4C0(SaveW41AScriptVm *script, u32 *code);
 extern u32 *func_001BD790(SaveW41AScriptVm *script, u32 *code);
 extern u32 *func_001BDEE8(SaveW41AScriptVm *script, u32 *code);
 extern u32 *func_001BDFA0(u32 *code, s32 param);
-
 s32 save_w41_a_update_slots(SaveW41AScriptVm *script);
 s32 save_w41_a_step_vm(SaveW41AScriptVm *script);
 void save_w41_a_read_table_var(SaveW41AValuePair *out, u32 packed, s32 offset);
 void save_w41_a_read_global_var(SaveW41AValuePair *out, u32 packed, s32 offset);
-void save_w41_a_read_local_var(SaveW41AValuePair *out, SaveW41AScriptVm *script, u32 packed, s32 offset);
+void save_w41_a_read_local_var(
+        SaveW41AValuePair *out, SaveW41AScriptVm *script, u32 packed, s32 offset);
 void save_w41_a_write_table_var(SaveW41AValuePair *src, u32 packed, s32 offset);
 void save_w41_a_write_global_var(SaveW41AValuePair *src, u32 packed, s32 offset);
 void save_w41_a_write_cur_local_var(SaveW41AValuePair *src, u32 packed, s32 offset);
-void save_w41_a_write_local_var(SaveW41AValuePair *src, SaveW41AScriptVm *script, u32 packed, s32 offset);
-
+void save_w41_a_write_local_var(
+        SaveW41AValuePair *src, SaveW41AScriptVm *script, u32 packed, s32 offset);
 #endif

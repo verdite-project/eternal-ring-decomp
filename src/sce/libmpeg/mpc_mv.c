@@ -6,8 +6,7 @@
 
 extern MCState _mbcont;
 
-void _decode_motion_vector(int *pred, int r_size, int motion_code, int motion_r, int full_pel)
-{
+void _decode_motion_vector(int *pred, int r_size, int motion_code, int motion_r, int full_pel) {
     int lim = 16 << r_size;
     int vec = full_pel ? (*pred >> 1) : *pred;
 
@@ -22,16 +21,17 @@ void _decode_motion_vector(int *pred, int r_size, int motion_code, int motion_r,
             vec += lim + lim;
         }
     }
+
     *pred = full_pel ? vec * 2 : vec;
 }
 
 void _motionVectors(int PMV[2][2][2], int *dmvector, int mv_field_sel[2][2], int s, int mv_count,
-                    int mv_format, int h_r_size, int v_r_size, int dmv, int mvscale)
-{
+        int mv_format, int h_r_size, int v_r_size, int dmv, int mvscale) {
     if (mv_count == 1) {
         if (mv_format == 0 && dmv == 0) {
             mv_field_sel[1][s] = mv_field_sel[0][s] = _nextBit(1);
         }
+
         _motionVector(PMV[0][s], dmvector, h_r_size, v_r_size, dmv, mvscale, 0);
         PMV[1][s][0] = PMV[0][s][0];
         PMV[1][s][1] = PMV[0][s][1];
@@ -43,19 +43,21 @@ void _motionVectors(int PMV[2][2][2], int *dmvector, int mv_field_sel[2][2], int
     }
 }
 
-void _motionVector(int *PMV, int *dmvector, int h_r_size, int v_r_size, int dmv, int mvscale,
-                   int full_pel)
-{
+void _motionVector(
+        int *PMV, int *dmvector, int h_r_size, int v_r_size, int dmv, int mvscale, int full_pel) {
     int motion_code;
     int motion_r;
 
     motion_code = _ipuVdec(2);
-    if (h_r_size == 0)
+    if (h_r_size == 0) {
         goto c1z;
+    }
+
     if (motion_code == 0) {
         motion_r = 0;
         goto c1c;
     }
+
     motion_r = _nextBit(h_r_size);
     goto c1c;
 c1z:
@@ -65,13 +67,17 @@ c1c:
     if (dmv != 0) {
         dmvector[0] = _dmVector();
     }
+
     motion_code = _ipuVdec(2);
-    if (v_r_size == 0)
+    if (v_r_size == 0) {
         goto c2z;
+    }
+
     if (motion_code == 0) {
         motion_r = 0;
         goto c2c;
     }
+
     motion_r = _nextBit(v_r_size);
     goto c2c;
 c2z:
@@ -80,10 +86,12 @@ c2c:
     if (mvscale != 0) {
         PMV[1] = PMV[1] >> 1;
     }
+
     _decode_motion_vector(&PMV[1], v_r_size, motion_code, motion_r, full_pel);
     if (mvscale != 0) {
         PMV[1] = PMV[1] * 2;
     }
+
     if (dmv != 0) {
         dmvector[1] = _dmVector();
     }
@@ -91,16 +99,14 @@ c2c:
 
 /* whether the top of the bit buffer is stale after each IPU command, by the
  * command's opcode (cmd >> 28) */
-int mpcTop32Dirty[10] = {1, 1, 0, 0, 0, 1, 1, 1, 1, 1}; /* derived name */
+int mpcTop32Dirty[10] = { 1, 1, 0, 0, 0, 1, 1, 1, 1, 1 }; /* derived name */
 
-void _sendIpuCommand(unsigned int cmd)
-{
+void _sendIpuCommand(unsigned int cmd) {
     *IPU_CMD = cmd;
     _isTop32dirty = mpcTop32Dirty[cmd >> 28];
 }
 
-void _waitIpuIdle(void)
-{
+void _waitIpuIdle(void) {
     int n = 0;
 
     /* the IPU control register the hardware clears when the decode retires */
@@ -112,8 +118,7 @@ void _waitIpuIdle(void)
     }
 }
 
-long long _waitIpuIdle64(void)
-{
+long long _waitIpuIdle64(void) {
     long long v;
     int n = 0;
 
@@ -126,5 +131,6 @@ long long _waitIpuIdle64(void)
             n = 0;
         }
     }
+
     return v;
 }

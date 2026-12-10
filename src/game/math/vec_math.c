@@ -7,6 +7,7 @@ f32 Vec_Distance3D(f32 *pos_a, f32 *pos_b) {
     f32 diff[4];
 
     Vector_Subtract(diff, pos_a, pos_b);
+
     return sqrtf(diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2]);
 }
 
@@ -14,6 +15,7 @@ f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b) {
     f32 diff[4];
 
     Vector_Subtract(diff, pos_a, pos_b);
+
     return sqrtf(diff[0] * diff[0] + diff[2] * diff[2]);
 }
 
@@ -21,6 +23,7 @@ f32 Vec_AngleXZ(f32 *pos_a, f32 *pos_b) {
     f32 diff[4];
 
     Vector_Subtract(diff, pos_a, pos_b);
+
     return atan2f(diff[0], diff[2]);
 }
 
@@ -28,6 +31,7 @@ f32 Vec_AnglePitch(f32 *pos_a, f32 *pos_b) {
     f32 diff[4];
 
     Vector_Subtract(diff, pos_a, pos_b);
+
     return atan2f(diff[1], sqrtf(diff[0] * diff[0] + diff[2] * diff[2]));
 }
 
@@ -62,5 +66,6 @@ s32 Actor_SelectBestSlot(ActorState *actor) {
             best_idx = i;
         }
     }
+
     return best_idx;
 }

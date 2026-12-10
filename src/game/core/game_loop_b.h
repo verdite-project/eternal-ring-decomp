@@ -9,12 +9,11 @@
 
 typedef struct {
     f32 point[4]; /* 0x00 */
-    s32 hit;      /* 0x10 */
+    s32 hit; /* 0x10 */
     f32 distance; /* 0x14 */
 } GameLoopBCollisionResult;
 
 extern f32 D_0035B974[];
 
 void game_loop_b_sphere_cylinder(f32 *base, f32 *centre, f32 radius, f32 height, f32 reach);
-
 #endif

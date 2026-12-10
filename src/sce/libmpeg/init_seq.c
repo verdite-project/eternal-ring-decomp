@@ -9,6 +9,7 @@ extern sceMpeg *_theSceMpeg;
 extern int sceMpegSprTag;
 extern int sceMpegRefBlockp;
 extern int sceMpegBsDatap;
+
 extern struct mbcontInit {
     int refBuf0;
     int ipuBuf0;
@@ -19,14 +20,12 @@ extern struct mbcontInit {
     float cur;
 } _mbcont;
 
-static inline int _uncachedAddr(int addr)
-{
+static inline int _uncachedAddr(int addr) {
     return (addr & 0x0FFFFFFF) | 0x20000000;
 }
 
 void _initRefImages(int *frame0, int *frame1, int *frame2, int *top0, int *top1, int *top2,
-                    int *bot0, int *bot1, int *bot2, int y, int cb, int cr)
-{
+        int *bot0, int *bot1, int *bot2, int y, int cb, int cr) {
     int size = _picWidth * _picHeight;
 
     *frame0 = _uncachedAddr(y);
@@ -40,8 +39,7 @@ void _initRefImages(int *frame0, int *frame1, int *frame2, int *top0, int *top1,
     *bot2 = _uncachedAddr(cr + size / 512 * 384);
 }
 
-void _setDefaultQM(int cmd, unsigned char *qm)
-{
+void _setDefaultQM(int cmd, unsigned char *qm) {
     int buf[8];
 
     buf[0] = 2;
@@ -59,8 +57,7 @@ void _setDefaultQM(int cmd, unsigned char *qm)
     _dispatchMpegCallback(_theSceMpeg, buf);
 }
 
-void _sequenceExtension(void)
-{
+void _sequenceExtension(void) {
     unsigned int v;
     int horiz_ext;
     int vert_ext;
@@ -77,6 +74,7 @@ void _sequenceExtension(void)
     if (_chroma_format != 1) {
         _Error("_chroma_format needs to be 1: 420");
     }
+
     _progressive_sequence = (v >> 19) & 1;
     _profile_and_level_indication = v >> 20;
     v = _nextBit(16);
@@ -87,20 +85,21 @@ void _sequenceExtension(void)
     if (_profile_and_level_indication != 0x48 && _profile_and_level_indication != 0x58) {
         _Error("Unsupported profile/level");
     }
+
     _horizontal_size = (horiz_ext << 12) | (_horizontal_size & 0xFFF);
     _vertical_size = (vert_ext << 12) | (_vertical_size & 0xFFF);
     _bit_rate_value = _bit_rate_value + (bit_rate_ext << 18);
     _vbv_buffer_size_value = _vbv_buffer_size_value + (vbv_ext << 10);
 }
 
-void _sequenceDisplayExtension(void)
-{
+void _sequenceDisplayExtension(void) {
     _video_format = _nextBit(3);
     if ((_color_description = _nextBit(1)) != 0) {
         _color_primaries = _nextBit(8);
         _transfer_characteristics = _nextBit(8);
         _matrix_coefficients = _nextBit(8);
     }
+
     _display_horizontal_size = _nextBit(14);
     _nextBit(1);
     _display_vertical_size = _nextBit(14);

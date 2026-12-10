@@ -11,9 +11,11 @@ void ring_cast_f_place_target_b(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
 
     target_slot = spell->target_actor;
     if (target_slot == NULL) {
-        out_pos[0] = (game_camera[0] - 1024.0f) + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 2048.0f;
+        out_pos[0] =
+                (game_camera[0] - 1024.0f) + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 2048.0f;
         out_pos[1] = game_camera[1];
-        out_pos[2] = (game_camera[2] - 1024.0f) + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 2048.0f;
+        out_pos[2] =
+                (game_camera[2] - 1024.0f) + (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 2048.0f;
         ring_cast_e_snap_ground_pos(spell, out_pos);
     } else if (dist < 1024.0f) {
         Vector_Copy(out_pos, target_slot->actor->position);
@@ -28,6 +30,7 @@ void ring_cast_f_place_target_b(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
         out_pos[2] = game_camera[2] + ((actor->position[2] - game_camera[2]) * 1024.0f) / xz_dist;
         ring_cast_e_snap_ground_pos(spell, out_pos);
     }
+
     zero = 0.0f;
     spell->rot[2] = zero;
     spell->rot[0] = -HALF_PI;

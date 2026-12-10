@@ -1,8 +1,7 @@
 /* libdev.a: sceDevVu0Pause */
 #include <libdev_internal.h>
 
-int sceDevVu0Pause(void)
-{
+int sceDevVu0Pause(void) {
     unsigned int s;
     int ret = 0;
 
@@ -23,5 +22,6 @@ int sceDevVu0Pause(void)
     default:
         break;
     }
+
     return ret;
 }

@@ -6,7 +6,7 @@
 
 typedef struct {
     u8 pad_00[0x149]; /* 0x000 */
-    u8 anim_channel;  /* 0x149 */
+    u8 anim_channel; /* 0x149 */
 } CollisionW42DActor;
 
 typedef struct {
@@ -15,5 +15,4 @@ typedef struct {
 
 s32 collision_w42_d_play_channel_anim_a(CollisionW42DCtrl *ctrl);
 s32 collision_w42_d_play_channel_anim_b(CollisionW42DCtrl *ctrl);
-
 #endif

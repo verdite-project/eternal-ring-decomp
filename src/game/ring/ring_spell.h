@@ -13,35 +13,35 @@ typedef struct {
 
 typedef struct {
     u8 pad_00[0xE8]; /* 0x00 */
-    u16 flags;       /* 0xE8 */
+    u16 flags; /* 0xE8 */
 } RingSpellActor;
 
 typedef struct {
-    u8 pad_00[0x04];       /* 0x00 */
+    u8 pad_00[0x04]; /* 0x00 */
     RingSpellActor *actor; /* 0x04 */
 } RingSpellTargetSlot;
 
 typedef struct {
-    u16 active;                       /* 0x00 */
-    u16 pad_02;                       /* 0x02 */
-    u32 timer;                        /* 0x04 */
-    void *owner;                      /* 0x08 */
-    u32 flags;                        /* 0x0C */
-    s32 max_timer;                    /* 0x10 */
-    s32 sub_timer;                    /* 0x14 */
-    s32 state;                        /* 0x18 */
-    s32 phase_timer;                  /* 0x1C */
-    ActiveActorSlot *target_actor;    /* 0x20 */
+    u16 active; /* 0x00 */
+    u16 pad_02; /* 0x02 */
+    u32 timer; /* 0x04 */
+    void *owner; /* 0x08 */
+    u32 flags; /* 0x0C */
+    s32 max_timer; /* 0x10 */
+    s32 sub_timer; /* 0x14 */
+    s32 state; /* 0x18 */
+    s32 phase_timer; /* 0x1C */
+    ActiveActorSlot *target_actor; /* 0x20 */
     RingSpellTargetSlot *active_slot; /* 0x24 */
-    u8 pad_28[0x28];                  /* 0x28 */
-    f32 pos[4];                       /* 0x50 */
-    f32 rot[4];                       /* 0x60 */
-    s32 kind;                         /* 0x70 */
-    u32 pad_74;                       /* 0x74 */
-    s8 active_flag;                   /* 0x78 */
-    u8 pad_79[2];                     /* 0x79 */
-    s8 se_slot;                       /* 0x7B */
-    u8 pad_7C[0x24];                  /* 0x7C */
+    u8 pad_28[0x28]; /* 0x28 */
+    f32 pos[4]; /* 0x50 */
+    f32 rot[4]; /* 0x60 */
+    s32 kind; /* 0x70 */
+    u32 pad_74; /* 0x74 */
+    s8 active_flag; /* 0x78 */
+    u8 pad_79[2]; /* 0x79 */
+    s8 se_slot; /* 0x7B */
+    u8 pad_7C[0x24]; /* 0x7C */
 } __attribute__((aligned(8))) RingSpell;
 
 typedef union {
@@ -59,12 +59,12 @@ typedef struct {
 
 typedef struct {
     RingParticleTag tag; /* 0x00 */
-    s32 life;            /* 0x08 */
-    s32 fade;            /* 0x0C */
-    s32 param_10;        /* 0x10 */
-    s32 param_14;        /* 0x14 */
-    s32 param_18;        /* 0x18 */
-    u32 ctrl;            /* 0x1C */
+    s32 life; /* 0x08 */
+    s32 fade; /* 0x0C */
+    s32 param_10; /* 0x10 */
+    s32 param_14; /* 0x14 */
+    s32 param_18; /* 0x18 */
+    u32 ctrl; /* 0x1C */
 } RingParticleParams;
 
 typedef void (*RingSpellStateFunc)(RingSpell *spell);
@@ -100,7 +100,6 @@ extern void ring_w50_i_spawn_cast_flash(RingSpell *spell);
 extern s32 ring_cast_c_snap_target_floor(RingSpell *spell, f32 dist);
 extern void ring_w50_g_update_orbit_pos(RingSpell *spell, s32 timer);
 extern void Sound_StopOrFadeSeSlot(s32 slot_index, s32 fade);
-
 void ring_spell_snare_hide_target(RingSpell *spell);
 void ring_spell_snare_release_target(RingSpell *spell);
 void ring_spell_snare_init(RingSpell *spell);
@@ -116,5 +115,4 @@ void ring_spell_missile_update(RingSpell *spell);
 void ring_spell_beam_init(RingSpell *spell);
 void ring_spell_beam_update(RingSpell *spell);
 void ring_spell_beam_sustain(RingSpell *spell);
-
 #endif

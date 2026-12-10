@@ -10,6 +10,7 @@ s32 save_ui_a_calc_accel_frames(f32 step, f32 target_dist) {
         count += 1;
         sum = (count * count) + count;
     }
+
     return count - 1;
 }
 
@@ -22,5 +23,6 @@ s32 save_ui_a_signf(f32 value) {
             sign = 1;
         }
     }
+
     return sign;
 }

@@ -47,7 +47,6 @@ typedef struct {
 } ScriptBehavEffect;
 
 typedef struct ScriptBehavCtrl ScriptBehavCtrl;
-
 typedef void (*ScriptBehavUpdateFn)(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
 typedef void (*ScriptBehavHitFn)(ScriptBehavCtrl *ctrl);
 typedef void (*ScriptBehavDamageFn)(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
@@ -122,7 +121,8 @@ void script_behav_set_handlers_a(ScriptBehavCtrl *ctrl);
 void script_behav_set_handlers_b(ScriptBehavCtrl *ctrl);
 void script_behav_set_anchor_range(ScriptBehavCtrl *ctrl, f32 *anchor_pos, f32 range_limit);
 s32 script_behav_is_within_anchor(ScriptBehavCtrl *ctrl);
-ScriptBehavCtrl *script_behav_find_front_peer(ScriptBehavCtrl *ctrl, ScriptBehavCtrl *node, f32 *best_dist);
+ScriptBehavCtrl *script_behav_find_front_peer(
+        ScriptBehavCtrl *ctrl, ScriptBehavCtrl *node, f32 *best_dist);
 void script_behav_init_action_timer(ScriptBehavCtrl *ctrl);
 void script_behav_init_guard(ScriptBehavCtrl *ctrl);
 void script_behav_guard_idle_enter(ScriptBehavCtrl *ctrl);
@@ -156,5 +156,4 @@ extern f32 D_003594FC;
 extern f32 D_00359500;
 extern f32 D_0035950C;
 extern f32 D_00359510;
-
 #endif

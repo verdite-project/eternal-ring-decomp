@@ -24,5 +24,4 @@ extern u32 effect_particle_params[];
 extern u32 effect_particle_extra[];
 extern u32 menu_spell_slots[];
 extern s32 D_0035B8E4;
-
 #endif

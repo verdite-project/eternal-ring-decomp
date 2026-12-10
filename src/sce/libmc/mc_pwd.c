@@ -3,8 +3,7 @@
 
 extern char sceMcPwd[0x1000];
 
-void mceStorePwd(void *arg)
-{
+void mceStorePwd(void *arg) {
     char *pwd = arg;
     int n;
 
@@ -14,6 +13,7 @@ void mceStorePwd(void *arg)
         } else {
             n = 0x3FF;
         }
+
         memcpy(pwd, (char *)((int)sceMcPwd | 0x20000000), n);
         pwd[n] = 0;
     }

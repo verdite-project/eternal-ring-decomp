@@ -14,6 +14,7 @@ void item_w44_h_update_particles(void) {
             D_00349680[particle->type](particle);
             particle->timer--;
         }
+
         particle++;
     } while (remaining >= 0);
 }

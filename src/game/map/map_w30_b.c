@@ -2,12 +2,15 @@
 #include "common.h"
 #include "map/map_w30_b.h"
 
-extern s32 entity_act_c_blend_or_play(MapW30BCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
+extern s32 entity_act_c_blend_or_play(MapW30BCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(MapW30BActor *actor, s32 channel, s32 anim_id);
-extern void entity_act_c_set_bone_channel_mask_range(MapW30BActor *actor, s32 start_bone, s32 end_bone, s32 mask);
+extern void entity_act_c_set_bone_channel_mask_range(
+        MapW30BActor *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern void entity_set_part_flag(MapW30BActor *actor, s32 index, s8 flag);
 extern s32 func_0012B540(MapW30BActor *actor, s32 channel, s32 anim_id, s32 loop);
-extern void entity_w31_a_world_to_bone_local(f32 *out_pos, MapW30BActor *actor, s32 bone_idx, f32 *target_pos);
+extern void entity_w31_a_world_to_bone_local(
+        f32 *out_pos, MapW30BActor *actor, s32 bone_idx, f32 *target_pos);
 extern void func_0012F9C0(MapW30BCtrl *ctrl, s32 channel);
 extern s32 mapobj_register_callbacks(MapW30BCtrl *ctrl);
 extern void mapobj_set_action(MapW30BCtrl *ctrl, MapW30BActionFn action_fn);
@@ -15,8 +18,7 @@ extern void mapobj_step_chase_motion(MapW30BCtrl *ctrl, MapW30BActor *actor);
 extern void mapobj_trigger_death_fx(MapW30BCtrl *ctrl);
 extern void mapobj_update_primary(MapW30BCtrl *ctrl, MapW30BActor *actor);
 
-void map_w30_b_nop(void) {
-}
+void map_w30_b_nop(void) {}
 
 void map_w30_b_init(MapW30BCtrl *ctrl) {
     ctrl->track_target = 0;
@@ -43,15 +45,17 @@ void map_w30_b_special_action(MapW30BCtrl *ctrl, MapW30BActor *actor) {
         ctrl->sub_counter = 0;
         ctrl->step_state += 1;
         func_0012F9C0(ctrl, 4);
-        /* fallthrough */
+    /* fallthrough */
     case 1:
         entity_w31_a_world_to_bone_local(bone_pos, actor, 5, ctrl->target_pos);
-        if ((entity_act_c_blend_or_play(ctrl, 0, 0xB, ctrl->step_timer, 0x14, D_003599B8, 0) != 0) &&
-            (entity_act_c_is_anim_finished(actor, 0, 0xB) != 0)) {
+        if ((entity_act_c_blend_or_play(ctrl, 0, 0xB, ctrl->step_timer, 0x14, D_003599B8, 0) !=
+                    0) &&
+                (entity_act_c_is_anim_finished(actor, 0, 0xB) != 0)) {
             func_0012B540(actor, 0, 0x11, 1);
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         if ((ctrl->step_timer & 0xF) == 0) {
@@ -61,6 +65,7 @@ void map_w30_b_special_action(MapW30BCtrl *ctrl, MapW30BActor *actor) {
                 mapobj_register_callbacks(ctrl);
             }
         }
+
         break;
     }
 }

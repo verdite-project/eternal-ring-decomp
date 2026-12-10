@@ -2,58 +2,62 @@
 #include <math.h>
 #include <math_private.h>
 
-#define GET_FLOAT_WORD(i, d) \
-    do { \
+#define GET_FLOAT_WORD(i, d)        \
+    do {                            \
         ieee_float_shape_type gf_u; \
-        gf_u.value = (d); \
-        (i) = gf_u.word; \
+        gf_u.value = (d);           \
+        (i) = gf_u.word;            \
     } while (0)
-#define SET_FLOAT_WORD(d, i) \
-    do { \
+#define SET_FLOAT_WORD(d, i)        \
+    do {                            \
         ieee_float_shape_type sf_u; \
-        sf_u.word = (i); \
-        (d) = sf_u.value; \
+        sf_u.word = (i);            \
+        (d) = sf_u.value;           \
     } while (0)
 
 float __ieee754_sqrtf(float x);
 
 static const float one = 1.0000000000e+00, /* 0x3F800000 */
-    pi = 3.1415925026e+00,                 /* 0x40490FDA */
-    pio2_hi = 1.5707962513e+00,            /* 0x3FC90FDA */
-    pio2_lo = 7.5497894159e-08,            /* 0x33A22168 */
-    pS0 = 1.6666667163e-01,                /* 0x3E2AAAAB */
-    pS1 = -3.2556581497e-01,               /* 0xBEA6B090 */
-    pS2 = 2.0121252537e-01,                /* 0x3E4E0AA8 */
-    pS3 = -4.0055535734e-02,               /* 0xBD241146 */
-    pS4 = 7.9153501429e-04,                /* 0x3A4F7F04 */
-    pS5 = 3.4793309169e-05,                /* 0x3811EF08 */
-    qS1 = -2.4033949375e+00,               /* 0xC019D139 */
-    qS2 = 2.0209457874e+00,                /* 0x4001572D */
-    qS3 = -6.8828397989e-01,               /* 0xBF303361 */
-    qS4 = 7.7038154006e-02;                /* 0x3D9DC62E */
+        pi = 3.1415925026e+00, /* 0x40490FDA */
+        pio2_hi = 1.5707962513e+00, /* 0x3FC90FDA */
+        pio2_lo = 7.5497894159e-08, /* 0x33A22168 */
+        pS0 = 1.6666667163e-01, /* 0x3E2AAAAB */
+        pS1 = -3.2556581497e-01, /* 0xBEA6B090 */
+        pS2 = 2.0121252537e-01, /* 0x3E4E0AA8 */
+        pS3 = -4.0055535734e-02, /* 0xBD241146 */
+        pS4 = 7.9153501429e-04, /* 0x3A4F7F04 */
+        pS5 = 3.4793309169e-05, /* 0x3811EF08 */
+        qS1 = -2.4033949375e+00, /* 0xC019D139 */
+        qS2 = 2.0209457874e+00, /* 0x4001572D */
+        qS3 = -6.8828397989e-01, /* 0xBF303361 */
+        qS4 = 7.7038154006e-02; /* 0x3D9DC62E */
 
-float __ieee754_acosf(float x)
-{
+float __ieee754_acosf(float x) {
     float z, p, q, r, w, s, c, df;
     int hx, ix;
 
     GET_FLOAT_WORD(hx, x);
     ix = hx & 0x7fffffff;
     if (ix == 0x3f800000) { /* |x| == 1 */
-        if (hx > 0)
+        if (hx > 0) {
             return 0.0f; /* acos(1) = 0 */
-        else
+        } else {
             return pi + (float)2.0 * pio2_lo; /* acos(-1) = pi */
+        }
     } else if (ix > 0x3f800000) { /* |x| >= 1 */
         return (x - x) / (x - x); /* acos(|x|>1) is NaN */
     }
+
     if (ix < 0x3f000000) { /* |x| < 0.5 */
-        if (ix <= 0x23000000)
+        if (ix <= 0x23000000) {
             return pio2_hi + pio2_lo; /* if |x| < 2**-57 */
+        }
+
         z = x * x;
         p = z * (pS0 + z * (pS1 + z * (pS2 + z * (pS3 + z * (pS4 + z * pS5)))));
         q = one + z * (qS1 + z * (qS2 + z * (qS3 + z * qS4)));
         r = p / q;
+
         return pio2_hi - (x - (pio2_lo - x * r));
     } else if (hx < 0) { /* x < -0.5 */
         z = (one + x) * (float)0.5;
@@ -62,9 +66,11 @@ float __ieee754_acosf(float x)
         s = __ieee754_sqrtf(z);
         r = p / q;
         w = r * s - pio2_lo;
+
         return pi - (float)2.0 * (s + w);
     } else { /* x > 0.5 */
         int idf;
+
         z = (one - x) * (float)0.5;
         s = __ieee754_sqrtf(z);
         df = s;
@@ -75,6 +81,7 @@ float __ieee754_acosf(float x)
         q = one + z * (qS1 + z * (qS2 + z * (qS3 + z * qS4)));
         r = p / q;
         w = r * s + c;
+
         return (float)2.0 * (df + w);
     }
 }

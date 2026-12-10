@@ -3,14 +3,15 @@
 #include <errno.h>
 #include <math_private.h>
 
-float atan2f(float y, float x)
-{
+float atan2f(float y, float x) {
     float z;
     struct exception exc;
 
     z = __ieee754_atan2f(y, x);
-    if (_LIB_VERSION == _IEEE_ || isnanf(x) || isnanf(y))
+    if (_LIB_VERSION == _IEEE_ || isnanf(x) || isnanf(y)) {
         return z;
+    }
+
     if (x == 0.0f && y == 0.0f) {
         exc.arg1 = y;
         exc.arg2 = x;
@@ -18,13 +19,18 @@ float atan2f(float y, float x)
         exc.name = "atan2f";
         exc.err = 0;
         exc.retval = 0.0;
-        if (_LIB_VERSION == _POSIX_)
+        if (_LIB_VERSION == _POSIX_) {
             *__errno() = 33;
-        else if (!matherr(&exc))
+        } else if (!matherr(&exc)) {
             *__errno() = 33;
-        if (exc.err != 0)
+        }
+
+        if (exc.err != 0) {
             *__errno() = exc.err;
+        }
+
         return (float)exc.retval;
-    } else
+    } else {
         return z;
+    }
 }

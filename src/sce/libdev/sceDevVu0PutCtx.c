@@ -1,6 +1,5 @@
 #include <libdev_internal.h>
 
-
 // libdev: Writes VU1's registers, which VU0 sees in
 // its data memory from quadword 0x400 on; fails while either VU is running.
 int sceDevVu0PutCtx(LibdevVu1Registers *registers) {
@@ -10,10 +9,12 @@ int sceDevVu0PutCtx(LibdevVu1Registers *registers) {
     if (sceDevVu0ChkIdle()) {
         return 0;
     }
+
     for (i = 0; i < 32; i++) {
         *(LibdevUint128 *)&quadword = registers->vector[i];
         sceDevVu0PutMem(i + 0x400, quadword);
     }
+
     *(LibdevUint128 *)&quadword = 0;
     quadword.dword[0] = registers->status;
     sceDevVu0PutMem(0x430, quadword);
@@ -33,5 +34,6 @@ int sceDevVu0PutCtx(LibdevVu1Registers *registers) {
         quadword.dword[0] = registers->integer[i];
         sceDevVu0PutMem(i + 0x420, quadword);
     }
+
     return 1;
 }

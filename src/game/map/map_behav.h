@@ -73,16 +73,15 @@ typedef struct {
 void map_beholder_update_eye(MapBehavCtrl *ctrl, MapBehavActor *actor);
 void map_beholder_on_hit(MapBehavCtrl *ctrl);
 void map_beholder_on_extra(MapBehavCtrl *ctrl);
-void map_beholder_set_hover_params(MapBehavCtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
+void map_beholder_set_hover_params(
+        MapBehavCtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
 void map_beholder_spawn_beam(MapBehavCtrl *ctrl, MapBehavActor *actor, s32 play_sfx);
 void map_beholder_set_voice(MapBehavCtrl *ctrl, s32 slot, f32 volume);
-
 void map_sentry_action_idle(MapBehavCtrl *ctrl);
 void map_sentry_action_turn(MapBehavCtrl *ctrl, MapBehavActor *actor);
 void map_sentry_cleanup(MapBehavCtrl *ctrl, MapBehavActor *actor);
 void map_sentry_on_hit(MapBehavCtrl *ctrl);
 void map_sentry_on_die(MapBehavCtrl *ctrl, void *target);
-
 void map_lurker_init(MapBehavCtrl *ctrl);
 void map_lurker_action_idle(MapBehavCtrl *ctrl);
 void map_lurker_action_alert(MapBehavCtrl *ctrl, MapBehavActor *actor);
@@ -108,5 +107,4 @@ extern f32 D_00359948;
 extern f32 D_0035994C;
 extern f32 D_00359950;
 extern f32 D_00359954;
-
 #endif

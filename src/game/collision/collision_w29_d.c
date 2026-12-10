@@ -7,8 +7,10 @@ typedef void (*CollisionW29DStateFn)(CollisionW29DCtrl *ctrl);
 extern void Vector_Copy(void *dst, void *src);
 extern void Vector_Subtract(void *out, void *lhs, void *rhs);
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
-extern s32 entity_act_c_blend_or_play(CollisionW29DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
-extern s32 entity_act_c_step_blend_and_play(CollisionW29DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 blend_speed);
+extern s32 entity_act_c_blend_or_play(CollisionW29DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 blend_speed, s32 loop);
+extern s32 entity_act_c_step_blend_and_play(CollisionW29DCtrl *ctrl, s32 channel, s32 anim_id,
+        s32 timer, s16 blend, s32 loop, f32 blend_speed);
 extern void entity_act_c_step_ctrl_masked(CollisionW29DCtrl *ctrl, s32 channel_mask);
 extern s32 entity_ctrl_get_target_band(CollisionW29DCtrl *ctrl);
 extern s32 entity_play_sfx_1c4(CollisionW29DCtrl *ctrl);
@@ -17,7 +19,8 @@ extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern s32 entity_w41_b_set_band_step_handler(
+        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void collision_w42_i_boss_strike(void *ctrl, void *actor);
 extern void func_0013CF78(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor);
 extern void func_0013D088(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor);
@@ -34,9 +37,13 @@ void collision_w29_d_boss_patrol(CollisionW29DCtrl *ctrl) {
         ctrl->state_timer = 0;
         ctrl->step_state += 1;
     }
-    if (entity_w41_b_set_band_step_handler(ctrl, collision_w42_i_boss_strike, script_behav_boss_alert, script_behav_boss_alert, script_behav_boss_alert, NULL) != 0) {
+
+    if (entity_w41_b_set_band_step_handler(ctrl, collision_w42_i_boss_strike,
+                script_behav_boss_alert, script_behav_boss_alert, script_behav_boss_alert,
+                NULL) != 0) {
         return;
     }
+
     entity_act_c_step_blend_and_play(ctrl, 0, 1, ctrl->step_timer, 0x78, 1, D_00359518);
     elapsed = ctrl->state_timer + 1;
     ctrl->state_timer = elapsed;
@@ -50,10 +57,12 @@ void collision_w29_d_boss_attack(CollisionW29DCtrl *ctrl) {
         func_0012F9C0(ctrl, 3);
         ctrl->step_state += 1;
     }
+
     if (entity_act_c_blend_or_play(ctrl, 0, 0xE, ctrl->step_timer, 0x14, D_0035951C, 0) != 0) {
         ctrl->attack_active = 1;
         entity_w31_d_queue_step_handler(ctrl, collision_w29_d_boss_attack_recover);
     }
+
     collision_w31_f_set_track_flag(ctrl, 2);
 }
 
@@ -65,6 +74,7 @@ void collision_w29_d_boss_attack_recover(CollisionW29DCtrl *ctrl) {
         ctrl->state_timer = 0;
         ctrl->step_state += 1;
     }
+
     elapsed = ctrl->state_timer + 1;
     ctrl->state_timer = elapsed;
     if (elapsed >= 0xB) {
@@ -89,6 +99,7 @@ void collision_w29_d_update(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor) 
         func_0013D088(ctrl, actor);
         break;
     }
+
     collision_w41_g_ease_bone_aim(ctrl, actor);
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);
@@ -98,6 +109,7 @@ s32 collision_w29_d_on_sight(CollisionW29DCtrl *ctrl) {
     if (entity_w31_d_get_step_handler(ctrl) == script_behav_boss_idle) {
         entity_w31_d_queue_step_handler(ctrl, collision_w29_d_boss_patrol);
     }
+
     return 1;
 }
 
@@ -112,18 +124,22 @@ void collision_w29_d_on_alert(CollisionW29DCtrl *ctrl) {
     }
 }
 
-s32 collision_w29_d_check_guard(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor, CollisionW29DHitSpan *hit_span) {
+s32 collision_w29_d_check_guard(
+        CollisionW29DCtrl *ctrl, CollisionW29DActor *actor, CollisionW29DHitSpan *hit_span) {
     f32 delta[4];
     CollisionW29DActor *owner;
 
     if (ctrl->attack_active == 0) {
         return 1;
     }
+
     Vector_Subtract(delta, hit_span->target_pos, hit_span->origin_pos);
     owner = ctrl->actor;
-    if (((owner->forward[0] * delta[0]) + (owner->forward[1] * delta[1]) + (owner->forward[2] * delta[2])) < 0.0f) {
+    if (((owner->forward[0] * delta[0]) + (owner->forward[1] * delta[1]) +
+                (owner->forward[2] * delta[2])) < 0.0f) {
         return 1;
     }
+
     return 2;
 }
 
@@ -137,6 +153,7 @@ void collision_w29_d_on_hit(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor) 
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, collision_w29_d_boss_patrol);
     }
+
     Vector_Copy(actor_pos, saved_pos);
 }
 

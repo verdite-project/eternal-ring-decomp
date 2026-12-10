@@ -79,6 +79,7 @@ void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y) {
     if (mode != -1) {
         effect_emit_a_draw_element_icon(mode, pos_x, pos_y, 0x80, 0x80);
     }
+
     tex_v0 = (f32)icon_idx * 0.0625f;
     pos[3] = 0;
     pos[2] = 0;

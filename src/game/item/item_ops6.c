@@ -34,6 +34,7 @@ void Sound_StartStreamSlot(s32 table_row, s32 table_col) {
         SoundDriver_Remote(1, 0x3030, 1);
         sound_stream_active = 0;
     }
+
     SoundDriver_SetStreamSector(1, D_00340940[0] + D_00330940[table_row][table_col], 0x10000);
     sound_stream_active = 1;
 }

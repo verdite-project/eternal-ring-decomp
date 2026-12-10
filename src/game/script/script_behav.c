@@ -4,7 +4,6 @@
 
 extern s32 effect_push_step_primary(ScriptBehavCtrl *ctrl, s32 anim_base);
 extern s32 effect_burst_run(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
-
 extern s32 entity_w31_d_queue_step_handler(ScriptBehavCtrl *ctrl, void *handler);
 extern void func_0013A490(ScriptBehavCtrl *ctrl);
 extern void func_0013AFC8(ScriptBehavCtrl *ctrl);

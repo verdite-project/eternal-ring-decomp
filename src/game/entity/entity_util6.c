@@ -3,12 +3,14 @@
 #include "entity/entity_util.h"
 #include "math/vu0.h"
 
-extern s32 func_0012D600(f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
+extern s32 func_0012D600(
+        f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 extern void entity_act_d_set_mode(EntityUtilCtrl *ctrl, u8 flag);
 
-void entity_calc_aim_euler(f32 *out_euler, EntityUtilBone *parent_bone, f32 *local_offset, f32 *target_pos, EntityAimLimits *limits) {
+void entity_calc_aim_euler(f32 *out_euler, EntityUtilBone *parent_bone, f32 *local_offset,
+        f32 *target_pos, EntityAimLimits *limits) {
     sceVu0FMATRIX parent_inv;
     sceVu0FMATRIX basis;
     f32 world_pos[4];
@@ -21,15 +23,18 @@ void entity_calc_aim_euler(f32 *out_euler, EntityUtilBone *parent_bone, f32 *loc
     Vector_Subtract(up_dir, world_pos, target_pos);
     Vector_ApplyMatrix(basis[1], parent_inv, up_dir);
     if (limits != NULL) {
-        func_0012D600(basis[1], basis[1], limits->pitch_min, limits->pitch_max, limits->yaw_min, limits->yaw_max);
+        func_0012D600(basis[1], basis[1], limits->pitch_min, limits->pitch_max, limits->yaw_min,
+                limits->yaw_max);
     }
+
     Vector_Normalize(basis[1], basis[1]);
     up_dir[0] = 0.0f;
     up_dir[1] = 1.0f;
     up_dir[2] = 0.0f;
     up_dir[3] = 0.0f;
     Vector_ApplyMatrix(up_dir, parent_inv, D_0032F530);
-    Vector_Scale(proj, basis[1], basis[1][0] * up_dir[0] + basis[1][1] * up_dir[1] + basis[1][2] * up_dir[2]);
+    Vector_Scale(proj, basis[1],
+            basis[1][0] * up_dir[0] + basis[1][1] * up_dir[1] + basis[1][2] * up_dir[2]);
     Vector_Subtract(basis[2], up_dir, proj);
     Vector_Normalize(basis[2], basis[2]);
     Vector_Scale(basis[2], basis[2], -1.0f);
@@ -64,8 +69,10 @@ f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_de
             }
         }
     }
+
     *angle_deg = cur_angle;
     *dir_sign = cur_dir;
+
     return ((f32)cur_angle * PI) / 180.0f;
 }
 
@@ -90,7 +97,9 @@ s32 entity_set_step_handler(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s32 
         if (call_now != 0) {
             handler(ctrl, ctrl->actor);
         }
+
         applied = 1;
     }
+
     return applied;
 }

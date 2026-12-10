@@ -19,6 +19,7 @@ void ring_cast_e_detonate_target(RingCastESpell *spell) {
     } else {
         angle -= (angle < -PI) ? -TWO_PI : 0.0f;
     }
+
     rot[1] = angle;
     effect_w29_b_spawn_spell(0x42, spell->pos, target->rot, spell->kind, 0);
     target->active = 0;
@@ -48,20 +49,24 @@ void ring_cast_e_orbit_follow_b(RingCastESpell *spell, s32 mode) {
         } else {
             func_00162BF8(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
         }
+
         break;
     case 2:
         owner = spell->owner;
         if (owner == NULL) {
             return;
         }
+
         Vector_Copy(center_pos, owner->actor->position);
         if (mode == 1) {
             Vector_Copy(spell->rot, spell->owner->actor->rot);
         } else {
             func_00162BF8(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
         }
+
         break;
     }
+
     pitch_idx = (s32)((spell->rot[0] * 4096.0f) / TWO_PI) & 0xFFF;
     yaw_idx = (s32)((spell->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
     horiz = sin_cos_table[pitch_idx + 0x400] * 256.0f;

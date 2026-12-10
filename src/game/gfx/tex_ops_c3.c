@@ -2,8 +2,7 @@
 #include "common.h"
 #include "gfx/tex_ops_c.h"
 
-void tex_ops_c_nop(void) {
-}
+void tex_ops_c_nop(void) {}
 
 void tex_ops_c_run_active_callbacks(void) {
     s8 unused_buf[0x40];
@@ -19,7 +18,6 @@ void tex_ops_c_run_active_callbacks(void) {
     slot_count = stage_control->slot_count;
     prop_count = stage_control->prop_count;
     active_slots = stage_control->active_slots;
-
     if (slot_count != 0) {
         remaining = slot_count;
         do {
@@ -29,6 +27,7 @@ void tex_ops_c_run_active_callbacks(void) {
             } else if (slot->flags2 & 8) {
                 model_slot_callbacks[(s32)slot->callback_id](slot);
             }
+
             remaining--;
             slot++;
         } while (remaining != 0);
@@ -44,6 +43,7 @@ void tex_ops_c_run_active_callbacks(void) {
             } else if (slot->flags2 & 8) {
                 model_slot_callbacks[(s32)slot->callback_id](slot);
             }
+
             remaining--;
             slot++;
         } while (remaining != 0);
@@ -59,6 +59,7 @@ void tex_ops_c_run_active_callbacks(void) {
             } else if (slot->flags2 & 8) {
                 model_slot_callbacks[(s32)slot->callback_id](slot);
             }
+
             remaining--;
             slot++;
         } while (remaining != 0);

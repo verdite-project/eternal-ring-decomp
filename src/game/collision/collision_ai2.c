@@ -8,7 +8,6 @@ extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);
 // match: entity_ops.h omits trailing f32 volume parameter passed implicitly in $f12
 extern u8 entity_alloc_voice(void *slot, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern void entity_free_voice(void *slot, s32 stop_flag);
-
 extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern void func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
@@ -35,6 +34,7 @@ void hover_entity_on_hit(HoverEntityCtrl *ctrl, HoverActor *actor) {
     if (effect_sfx_motion_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00144520);
     }
+
     ctrl->move_speed *= 0.999f;
     hover_entity_apply_velocity(ctrl, actor);
 }
@@ -46,9 +46,11 @@ void hover_entity_on_alert_rise(HoverEntityCtrl *ctrl, HoverActor *actor) {
         func_0012F9C0(ctrl, 2);
         ctrl->rise_vel = 0.0f;
     }
+
     if (effect_motion_mask_primary(ctrl, 8) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00144520);
     }
+
     ctrl->move_speed *= 0.999f;
     hover_entity_apply_velocity(ctrl, actor);
     next_vel = ctrl->rise_vel + 0.2f;
@@ -60,5 +62,6 @@ void hover_entity_on_death(HoverEntityCtrl *ctrl, HoverActor *actor) {
     if (ctrl->step_state == 0) {
         hover_entity_release_trail_fx(ctrl);
     }
+
     effect_burst_run(ctrl, actor);
 }

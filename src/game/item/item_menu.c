@@ -14,11 +14,14 @@ s32 menu_spell_move_3d(MenuSpellSlot *spell) {
     pitch_idx = (s32)((spell->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
     spell->pos[0] -= spell->meta->speed * sin_cos_table[yaw_idx + 0x400] * sin_cos_table[pitch_idx];
     spell->pos[1] -= spell->meta->speed * sin_cos_table[yaw_idx];
-    spell->pos[2] -= spell->meta->speed * sin_cos_table[yaw_idx + 0x400] * sin_cos_table[pitch_idx + 0x400];
+    spell->pos[2] -=
+            spell->meta->speed * sin_cos_table[yaw_idx + 0x400] * sin_cos_table[pitch_idx + 0x400];
     if (spell->flags.parts.high & 1) {
         func_0017C3D8(spell);
+
         return 0;
     }
+
     return 0;
 }
 
@@ -33,10 +36,12 @@ s32 menu_spell_move_ground(MenuSpellSlot *spell) {
     if (func_00121438(spell->pos, &out_y) == 2) {
         return 1;
     }
+
     spell->pos[1] = out_y;
     if (spell->flags.parts.high & 1) {
         func_0017C3D8(spell);
     }
+
     return 0;
 }
 
@@ -53,13 +58,15 @@ s32 menu_spell_move_gravity(MenuSpellSlot *spell) {
     spell->pos[1] += spell->vel_y;
     if (out_y <= spell->pos[1] && hit == 0) {
         spell->pos[1] = out_y;
+
         return 2;
     }
+
     if (hit != 0 && spell->pos[1] >= 5120.0f) {
         return 1;
     }
+
     return 0;
 }
 
-void menu_spell_noop_a(void) {
-}
+void menu_spell_noop_a(void) {}

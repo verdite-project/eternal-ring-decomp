@@ -21,21 +21,24 @@ typedef struct {
 } TtyRec;
 
 extern TtyRec sceTtyRec;
+
 extern void QueuePeekReadDone(TtyQueue *q);
 
-int sceTtyRead(void *buf, int size)
-{
+int sceTtyRead(void *buf, int size) {
     int i;
     char *p;
 
     for (i = 0; i < size; i++) {
         p = (char *)buf + i;
-        while (((volatile TtyQueue *)sceTtyRec.q)->count == 0) {}
+        while (((volatile TtyQueue *)sceTtyRec.q)->count == 0) {
+        }
+
         *p = *sceTtyRec.q->rp;
         QueuePeekReadDone(sceTtyRec.q);
         if (*p == '\n' || *p == '\r') {
             return i + 1;
         }
     }
+
     return i;
 }

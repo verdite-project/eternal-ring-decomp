@@ -13,8 +13,10 @@ s32 ui_menu_effect_snap_to_ground(UiMenuSpell *spell, f32 *out_pos) {
         spell->pos[1] = ground_y + 125.0f;
         Vector_Copy(out_pos, spell->pos);
         out_pos[1] -= 1536.0f;
+
         return 0;
     }
+
     return 1;
 }
 

@@ -19,8 +19,10 @@ int Movie_VblankHandler(int cause) {
             tag = MovieOut_GetOldestTag(&movie_out_buffer);
             if (tag == NULL) {
                 movie_idle_vblanks++;
+
                 return 0;
             }
+
             if (movie_start_field == 0 && tag->status == MOVIE_OUT_STATUS_FULL) {
                 MovieDisplay_ShowField(&movie_display, 0);
                 Movie_SendGifChain((u32)tag->field_packets[1]);
@@ -33,6 +35,7 @@ int Movie_VblankHandler(int cause) {
             }
         }
     }
+
     return 0;
 }
 
@@ -41,12 +44,14 @@ int Movie_GifDmaHandler(int channel) {
         MovieOut_DropOldest(&movie_out_buffer);
         movie_picture_shown = 0;
     }
+
     return 0;
 }
 
 void Movie_StartDisplay(s32 field) {
     while (sceGsSyncV(0) == field) {
     }
+
     movie_idle_vblanks = 0;
     movie_pictures_enabled = 1;
     movie_picture_vblanks = 0;

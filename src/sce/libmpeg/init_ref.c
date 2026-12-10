@@ -9,6 +9,7 @@ extern sceMpeg *_theSceMpeg;
 extern int sceMpegSprTag;
 extern int sceMpegRefBlockp;
 extern int sceMpegBsDatap;
+
 extern struct mbcontInit {
     int refBuf0;
     int ipuBuf0;
@@ -19,11 +20,11 @@ extern struct mbcontInit {
     float cur;
 } _mbcont;
 
-int _RefImageInit(int *img, int width, int height)
-{
+int _RefImageInit(int *img, int width, int height) {
     img[0x4 / 4] = width;
     img[0x8 / 4] = height;
     img[0xC / 4] = width >> 4;
     img[0x10 / 4] = height >> 4;
+
     return 1;
 }

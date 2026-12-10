@@ -22,10 +22,12 @@ void core_w44_d_sync_slot_transforms(void) {
                     Vector_Copy(entry->rot, slot->rot);
                 }
             }
+
             remaining--;
             slot++;
         } while (remaining != 0);
     }
+
     slot = (CoreW44DModelSlot *)stage_actor_model_slots;
     if (active_slots != 0) {
         remaining = active_slots;
@@ -37,6 +39,7 @@ void core_w44_d_sync_slot_transforms(void) {
                     Vector_Copy(entry->rot, slot->rot);
                 }
             }
+
             remaining--;
         } while (remaining != 0);
     }

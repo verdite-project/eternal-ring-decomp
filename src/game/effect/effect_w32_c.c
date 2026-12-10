@@ -21,6 +21,7 @@ void effect_w32_c_bolt_spell_update(EffectW32CSpell *spell) {
     if ((game_frame_counter & 3) == 0) {
         func_0019E590(spell);
     }
+
     spell->rot[2] += PI / 32.0f;
     spell->rot[2] -= (spell->rot[2] > PI) ? TWO_PI : ((spell->rot[2] < -PI) ? -TWO_PI : 0.0f);
     if (spell->timer == 1) {

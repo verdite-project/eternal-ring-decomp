@@ -29,13 +29,14 @@ typedef struct {
     sceSifQueueData *active_queue;
 } SifRpcData;
 
-void sceSifRpcLoop(sceSifQueueData *qd)
-{
+void sceSifRpcLoop(sceSifQueueData *qd) {
     sceSifServeData *item;
+
     for (;;) {
         while ((item = sceSifGetNextRequest(qd)) != 0) {
             sceSifExecRequest(item);
         }
+
         SleepThread();
     }
 }

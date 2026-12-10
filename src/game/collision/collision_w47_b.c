@@ -15,6 +15,7 @@ void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, CollisionW47BAct
     if (ctrl->step_state >= 2) {
         return;
     }
+
     if (ctrl->step_state == 0) {
         entity_play_sfx_1c6(ctrl);
         collision_act_b_sync_parent_flag(ctrl);
@@ -23,6 +24,7 @@ void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, CollisionW47BAct
         ctrl->step_state += 1;
         ctrl->velocity[1] = 0.0f;
     }
+
     entity_act_h_ease_angle_toward(&actor->rot[0], ctrl->aim_pos[0], 15.0f);
     next_vel_y = ctrl->velocity[1] + ctrl->fall_accel;
     ctrl->velocity[1] = next_vel_y;

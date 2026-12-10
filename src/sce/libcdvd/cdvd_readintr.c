@@ -16,10 +16,10 @@ extern int D_003513E0;
 extern int D_003513E8;
 extern int D_003513EC;
 extern int sceCdCbThreadId;
+
 extern void cd_callback(void *data);
 
-void cd_read_intr(void *pkt)
-{
+void cd_read_intr(void *pkt) {
     CdReadEnd *r = (CdReadEnd *)((unsigned int)pkt | 0x20000000);
     char *dst;
     int i;
@@ -30,17 +30,18 @@ void cd_read_intr(void *pkt)
             dst[i] = r->buf1[i];
         }
     }
+
     if (r->size2 > 0) {
         dst = r->dest2;
         for (i = 0; i < r->size2; i++) {
             dst[i] = r->buf2[i];
         }
     }
+
     cd_callback((void *)&sceCdCbfunc_num);
 }
 
-void cmd_sem_init(void)
-{
+void cmd_sem_init(void) {
     struct SemaParam buf;
 
     if (D_003513E0 == -1 || _sceCd_scmd_semid == -1) {
@@ -55,12 +56,12 @@ void cmd_sem_init(void)
     }
 }
 
-void cdvd_exit(void)
-{
+void cdvd_exit(void) {
     if (sceCdCbThreadId != 0) {
         sceCdCbfunc_num = -1;
         SignalSema(*(volatile int *)&D_003513E8);
     }
+
     DeleteSema(D_003513E0);
     DeleteSema(_sceCd_scmd_semid);
     DeleteSema(D_003513E8);

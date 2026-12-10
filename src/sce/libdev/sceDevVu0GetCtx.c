@@ -19,10 +19,12 @@ int sceDevVu0GetCtx(LibdevVu1Registers *registers) {
     if (sceDevVu0ChkIdle()) {
         return 0;
     }
+
     for (i = 0; i < 32; i++) {
         status = GET_MEM(i + 0x400);
         registers->vector[i] = *(LibdevUint128 *)&status;
     }
+
     status = GET_MEM(0x430);
     registers->status = status.word[0];
     mac = GET_MEM(0x431);
@@ -41,5 +43,6 @@ int sceDevVu0GetCtx(LibdevVu1Registers *registers) {
         integer = GET_MEM(i + 0x420);
         registers->integer[i] = integer.half[0];
     }
+
     return 1;
 }

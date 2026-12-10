@@ -6,15 +6,15 @@
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4];      /* 0x90 */
+    f32 pos[4]; /* 0x90 */
 } MapW45CActor;
 
 typedef struct {
-    u8 pad_00[0x08];   /* 0x00 */
-    s8 turn_state;     /* 0x08 */
-    u8 pad_09[0x3F];   /* 0x09 */
-    f32 turn_speed;    /* 0x48 */
-    u8 pad_4C[0x34];   /* 0x4C */
+    u8 pad_00[0x08]; /* 0x00 */
+    s8 turn_state; /* 0x08 */
+    u8 pad_09[0x3F]; /* 0x09 */
+    f32 turn_speed; /* 0x48 */
+    u8 pad_4C[0x34]; /* 0x4C */
     f32 origin_pos[4]; /* 0x80 */
 } MapW45CFlyerCtrl;
 
@@ -24,5 +24,4 @@ extern f32 D_0035BE90;
 extern f32 D_0035BE9C;
 extern f32 D_0035BEA0;
 extern f32 D_0035BEA4;
-
 #endif

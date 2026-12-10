@@ -3,7 +3,6 @@
 
 extern const char D_00357248[];
 
-void func_001D4FB8(void)
-{
+void func_001D4FB8(void) {
     printf(D_00357248);
 }

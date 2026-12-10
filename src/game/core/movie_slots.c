@@ -18,6 +18,7 @@ s32 Movie_PlayText0(void) {
     Movie_PlayFile((const s8 *)"TEXT0.PSS", (u32)(memory_main_pool_addr + 0x800000), 0xA00000, 1);
     Sound_ResetSpuAndReinit();
     Texture_UploadTable(tex_table_base_ptr, 1);
+
     return 0;
 }
 
@@ -33,8 +34,8 @@ s32 Movie_PlayEndingStaff(void) {
     pad_buttons_held.raw = 0;
     Movie_PlayFile((const s8 *)"STAFF.PSS", (u32)(memory_main_pool_addr + 0x800000), 0xA00000, 0);
     Sound_ResetSpuAndReinit();
+
     return 0;
 }
 
-void Movie_UnusedStub(void) {
-}
+void Movie_UnusedStub(void) {}

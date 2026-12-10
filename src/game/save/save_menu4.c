@@ -19,5 +19,6 @@ void script_op_start_dialog(ScriptMenuCmd *cmd) {
         game_work_state.dialog_trigger = 1;
         game_work_state.dialog_id = cmd->slots[0].value.as_u16;
     }
+
     cmd->active = 0;
 }

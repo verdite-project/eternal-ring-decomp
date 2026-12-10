@@ -9,6 +9,7 @@ char *Texture_UploadChunkGuarded(int guard_flag, char *chunk, int upload) {
 
     System_GuardCheckStubA(guard_flag, chunk);
     next = Texture_UploadChunk(chunk, upload);
+
     return next;
 }
 
@@ -18,8 +19,8 @@ char *Texture_UploadChunk(char *chunk, int upload) {
     if (upload) {
         Texture_LoadTm2(header);
     }
+
     return chunk + header->data_offset;
 }
 
-static void Texture_UnusedStub(void) {
-}
+static void Texture_UnusedStub(void) {}

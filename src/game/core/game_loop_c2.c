@@ -2,11 +2,9 @@
 #include "common.h"
 #include "core/game_loop_c.h"
 
-void game_loop_c_noop_a(void) {
-}
+void game_loop_c_noop_a(void) {}
 
-void game_loop_c_noop_b(void) {
-}
+void game_loop_c_noop_b(void) {}
 
 void game_loop_c_call_stage_hook(void) {
     u8 unused[0x110];
@@ -15,5 +13,4 @@ void game_loop_c_call_stage_hook(void) {
     func_0010F768();
 }
 
-void game_loop_c_noop_c(void) {
-}
+void game_loop_c_noop_c(void) {}

@@ -176,5 +176,4 @@ extern f32 D_0035C034;
 extern f32 D_0035C038;
 extern f32 D_003302C0[];
 extern f32 D_0035BFE0;
-
 #endif

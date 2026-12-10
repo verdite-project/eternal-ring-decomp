@@ -5,7 +5,6 @@
 extern s32 effect_burst_run(CollisionW31FCtrl *ctrl, void *target);
 extern s32 effect_sfx_and_step_motion(CollisionW31FCtrl *ctrl, s32 anim_base, s32 part_mask);
 extern void entity_act_c_step_ctrl_masked(CollisionW31FCtrl *ctrl, s32 channel_mask);
-
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void collision_w47_i_part_idle(CollisionW31FCtrl *ctrl);
 

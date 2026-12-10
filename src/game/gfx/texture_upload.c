@@ -31,6 +31,7 @@ void Texture_SendTexFlush(void) {
     FlushCache(0);
     while (*D2_CHCR & D_CHCR_STR) {
     }
+
     *D2_MADR = 0;
     *D2_TADR = (int)texflush_packet;
     *D2_CHCR = D_CHCR_STR | D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN;
@@ -51,6 +52,7 @@ char *Texture_UploadTableGuarded(int guard_flag, char *base, int upload) {
     for (i = 0; i < header->entry_count; i++) {
         cursor = Texture_UploadChunk((char *)(entry[i].offset + (int)base), upload);
     }
+
     return cursor;
 }
 
@@ -70,6 +72,7 @@ char *Texture_UploadTableMode1(int guard_flag, char *base, int upload) {
     for (i = 0; i < header->entry_count; i++) {
         cursor = Texture_UploadChunk((char *)(entry[i].offset + (int)base), upload);
     }
+
     return cursor;
 }
 
@@ -87,5 +90,6 @@ char *Texture_UploadTable(char *base, int upload) {
     for (i = 0; i < header->entry_count; i++) {
         cursor = Texture_UploadChunk((char *)(entry[i].offset + (int)base), upload);
     }
+
     return cursor;
 }

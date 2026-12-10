@@ -7,44 +7,50 @@
 int _iSetAlarm(unsigned short time, void (*handler)(int, unsigned short, void *), void *arg);
 int _iReleaseAlarm(int id);
 
-int iEnableIntc(int cause)
-{
+int iEnableIntc(int cause) {
     int r = _iEnableIntc(cause);
+
     SYNC();
+
     return r;
 }
 
-int iDisableIntc(int cause)
-{
+int iDisableIntc(int cause) {
     int r = _iDisableIntc(cause);
+
     SYNC();
+
     return r;
 }
 
-int iEnableDmac(int channel)
-{
+int iEnableDmac(int channel) {
     int r = _iEnableDmac(channel);
+
     SYNC();
+
     return r;
 }
 
-int iDisableDmac(int channel)
-{
+int iDisableDmac(int channel) {
     int r = _iDisableDmac(channel);
+
     SYNC();
+
     return r;
 }
 
-int iSetAlarm(unsigned short time, void (*handler)(int, unsigned short, void *), void *arg)
-{
+int iSetAlarm(unsigned short time, void (*handler)(int, unsigned short, void *), void *arg) {
     int r = _iSetAlarm(time, handler, arg);
+
     SYNC();
+
     return r;
 }
 
-int iReleaseAlarm(int id)
-{
+int iReleaseAlarm(int id) {
     int r = _iReleaseAlarm(id);
+
     SYNC();
+
     return r;
 }

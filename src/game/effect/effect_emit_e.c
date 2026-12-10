@@ -6,12 +6,10 @@ void effect_emit_e_orb_cleanup_a(EffectEmitESpell *spell) {
     spell->active_flag = 0;
 }
 
-void effect_emit_e_orb_noop_a(void) {
-}
+void effect_emit_e_orb_noop_a(void) {}
 
 void effect_emit_e_orb_cleanup_b(EffectEmitESpell *spell) {
     spell->active_flag = 0;
 }
 
-void effect_emit_e_orb_noop_b(void) {
-}
+void effect_emit_e_orb_noop_b(void) {}

@@ -5,33 +5,27 @@
 /* Float<->word access, the public-domain fdlibm idiom (netlib's fdlibm,
    math_private.h), defined in this member. */
 
-#define GET_FLOAT_WORD(i, d)                                                                       \
-    do {                                                                                           \
-        ieee_float_shape_type gf_u;                                                                \
-        gf_u.value = (d);                                                                          \
-        (i) = gf_u.word;                                                                           \
+#define GET_FLOAT_WORD(i, d)        \
+    do {                            \
+        ieee_float_shape_type gf_u; \
+        gf_u.value = (d);           \
+        (i) = gf_u.word;            \
     } while (0)
-#define SET_FLOAT_WORD(d, i)                                                                       \
-    do {                                                                                           \
-        ieee_float_shape_type sf_u;                                                                \
-        sf_u.word = (i);                                                                           \
-        (d) = sf_u.value;                                                                          \
+#define SET_FLOAT_WORD(d, i)        \
+    do {                            \
+        ieee_float_shape_type sf_u; \
+        sf_u.word = (i);            \
+        (d) = sf_u.value;           \
     } while (0)
 
 static const float tiny = 1.0e-30;
-
 static const float zero = 0.0;
-
 static const float pi_o_4 = 7.8539818525e-01;
-
 static const float pi_o_2 = 1.5707963705e+00;
-
 static const float pi = 3.1415925026e+00;
-
 static const float pi_lo = 1.5099578832e-07;
 
-float __ieee754_atan2f(float y, float x)
-{
+float __ieee754_atan2f(float y, float x) {
     float z;
     int k, m, hx, hy, ix, iy;
 
@@ -42,11 +36,12 @@ float __ieee754_atan2f(float y, float x)
     if ((ix > 0x7f800000) || (iy > 0x7f800000)) {
         return x + y;
     }
+
     if (hx == 0x3f800000) {
         return atanf(y);
     }
-    m = ((hy >> 31) & 1) | ((hx >> 30) & 2);
 
+    m = ((hy >> 31) & 1) | ((hx >> 30) & 2);
     if (iy == 0) {
         switch (m) {
         case 0:
@@ -58,6 +53,7 @@ float __ieee754_atan2f(float y, float x)
             return -pi - tiny;
         }
     }
+
     if (ix == 0) {
         return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
     }
@@ -100,14 +96,17 @@ float __ieee754_atan2f(float y, float x)
     } else {
         z = atanf(fabsf(y / x));
     }
+
     switch (m) {
     case 0:
         return z;
     case 1: {
         unsigned int zh;
+
         GET_FLOAT_WORD(zh, z);
         SET_FLOAT_WORD(z, zh ^ 0x80000000);
     }
+
         return z;
     case 2:
         return pi - (z - pi_lo);

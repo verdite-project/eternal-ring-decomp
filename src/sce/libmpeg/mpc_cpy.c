@@ -2,8 +2,7 @@
 #include <libmpeg.h>
 #include <libmpeg_internal.h>
 
-void _copyrightExtension(void)
-{
+void _copyrightExtension(void) {
     _copyright_flag = _nextBit(1);
     _copyright_identifier = _nextBit(8);
     _original_or_copy = _nextBit(1);

@@ -2,7 +2,8 @@
 #include "common.h"
 #include "map/map_w49_e.h"
 
-extern s32 entity_act_c_blend_or_play(MapW49ECtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
+extern s32 entity_act_c_blend_or_play(MapW49ECtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(MapW49EActor *actor, s32 channel, s32 anim_id);
 extern s32 entity_ctrl_get_target_band(MapW49ECtrl *ctrl);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
@@ -39,6 +40,7 @@ void map_w49_e_winged_hover(MapW49ECtrl *ctrl, MapW49EActor *actor) {
                 }
             }
         }
+
         break;
     case 2:
         mapobj_winged_blend_idle(ctrl, ctrl->step_timer);
@@ -47,6 +49,7 @@ void map_w49_e_winged_hover(MapW49ECtrl *ctrl, MapW49EActor *actor) {
         } else if (ctrl->wait_limit < ctrl->step_timer) {
             entity_w31_d_queue_step_handler(ctrl, map_w49_e_winged_hover);
         }
+
         break;
     }
 }

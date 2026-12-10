@@ -2,7 +2,6 @@
    code does, not taken from SDK headers) */
 #include <libdev_internal.h>
 
-unsigned int sceDevVif1GetErr(void)
-{
+unsigned int sceDevVif1GetErr(void) {
     return LIBDEV_REG32(VIF1_ERR);
 }

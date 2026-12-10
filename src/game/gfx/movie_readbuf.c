@@ -6,8 +6,7 @@ void MovieReadBuf_Init(MovieReadBuffer *buffer) {
     buffer->size = sizeof(buffer->data);
 }
 
-void MovieReadBuf_Delete(MovieReadBuffer *buffer) {
-}
+void MovieReadBuf_Delete(MovieReadBuffer *buffer) {}
 
 int MovieReadBuf_BeginPut(MovieReadBuffer *buffer, u8 **dest) {
     int free_size = buffer->size - buffer->count;
@@ -15,6 +14,7 @@ int MovieReadBuf_BeginPut(MovieReadBuffer *buffer, u8 **dest) {
     if (free_size != 0) {
         *dest = buffer->data + buffer->put;
     }
+
     return free_size;
 }
 
@@ -24,7 +24,9 @@ int MovieReadBuf_EndPut(MovieReadBuffer *buffer, int size) {
     if (size < accepted) {
         accepted = size;
     }
+
     buffer->put = (buffer->put + accepted) % buffer->size;
     buffer->count += accepted;
+
     return accepted;
 }

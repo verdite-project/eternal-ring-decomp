@@ -15,8 +15,7 @@ typedef struct {
 
 void _sysbitFlush(SysBit *bs, int n);
 
-void _sysbitInit(int *bs, int base, int wrap, int size)
-{
+void _sysbitInit(int *bs, int base, int wrap, int size) {
     bs[2] = base;
     bs[3] = base;
     *(long long *)bs = 0;
@@ -28,7 +27,6 @@ void _sysbitInit(int *bs, int base, int wrap, int size)
     _sysbitFlush((SysBit *)bs, 0);
 }
 
-int _sysbitNext(void *bs, int n)
-{
+int _sysbitNext(void *bs, int n) {
     return *(unsigned long long *)bs >> (64 - n);
 }

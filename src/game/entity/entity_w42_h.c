@@ -15,6 +15,7 @@ void entity_w42_h_select_band_action(EntityW42HCtrl *ctrl) {
         } else {
             entity_w31_d_queue_step_handler(ctrl, entity_act_f_select_next);
         }
+
         break;
     case 1:
         if (roll < 0x15) {
@@ -24,6 +25,7 @@ void entity_w42_h_select_band_action(EntityW42HCtrl *ctrl) {
         } else {
             entity_w31_d_queue_step_handler(ctrl, entity_act_f_dash_attack);
         }
+
         break;
     case 2:
         entity_w31_d_queue_step_handler(ctrl, entity_act_f_strafe_circle);

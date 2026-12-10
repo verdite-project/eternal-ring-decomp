@@ -2,7 +2,8 @@
 #include "common.h"
 #include "entity/entity_w37_e.h"
 
-extern s32 entity_act_c_blend_or_play(void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
+extern s32 entity_act_c_blend_or_play(
+        void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 turn_rate);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller passes 0 (NULL) as s32 for optional f32 * out-vector
@@ -17,6 +18,7 @@ void entity_w37_e_recover_push(EntityW37ECtrl *ctrl, EntityW37EActor *actor) {
     if (ctrl->step_state == 0) {
         ctrl->step_state++;
     }
+
     ctrl->phase = 0;
     entity_w31_d_turn_toward_target(ctrl, 40.0f);
     push_len = model_combat_apply_push(ctrl, actor, D_003592EC);
@@ -28,7 +30,7 @@ void entity_w37_e_recover_push(EntityW37ECtrl *ctrl, EntityW37EActor *actor) {
         entity_w31_d_turn_toward_target(ctrl, 50.0f);
         if (push_len <= D_003592F8) {
             if ((entity_w47_d_clamp_pos_radius(0, ctrl, ctrl->target_pos) != 0) &&
-                (entity_w47_d_clamp_pos_radius(0, ctrl, actor->pos) != 0)) {
+                    (entity_w47_d_clamp_pos_radius(0, ctrl, actor->pos) != 0)) {
                 entity_w31_d_queue_step_handler(ctrl, entity_w46_b_combat_face_target);
             } else {
                 entity_w31_d_queue_step_handler(ctrl, player_combat_alert_turn);

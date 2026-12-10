@@ -3,13 +3,17 @@
 
 extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 extern s32 entity_act_c_seek_anim(EntitySlot *slot, s32 channel, s32 anim_id, u32 blend, s32 loop);
-extern s32 entity_act_c_try_play_anim(); /* match: wrapper omits unused $f12 speed parameter passed implicitly by caller */
+extern s32
+entity_act_c_try_play_anim(); /* match: wrapper omits unused $f12 speed parameter passed implicitly by caller */
 // match: wrapper omits unused $f12 speed parameter passed implicitly by caller
-extern s32 entity_act_c_blend_or_play(EntitySlot *slot, s32 channel, u8 anim_id, s32 timer, s16 blend, s32 flags);
+extern s32 entity_act_c_blend_or_play(
+        EntitySlot *slot, s32 channel, u8 anim_id, s32 timer, s16 blend, s32 flags);
 // match: wrapper omits unused $f12 speed parameter passed implicitly by caller
-extern s32 entity_act_c_step_blend_and_play(EntitySlot *slot, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags);
+extern s32 entity_act_c_step_blend_and_play(
+        EntitySlot *slot, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32 entity_act_c_blend_pose(); /* match: wrapper omits unused $f12 speed parameter passed implicitly by caller */
+extern s32
+entity_act_c_blend_pose(); /* match: wrapper omits unused $f12 speed parameter passed implicitly by caller */
 extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 
 s32 entity_motion_op_b540(EntitySlot *slot, s32 anim_id, s32 flags) {
@@ -21,7 +25,8 @@ s32 entity_motion_op_b5f8(EntitySlot *slot, s32 anim_id, s32 blend, s32 loop) {
 }
 
 s32 entity_motion_slot_b5f8(EntitySlot *slot, s32 idx, s32 blend) {
-    return entity_act_c_seek_anim(slot, idx, slot->motion_ids[idx], blend, slot->motion_mask & (1 << idx));
+    return entity_act_c_seek_anim(
+            slot, idx, slot->motion_ids[idx], blend, slot->motion_mask & (1 << idx));
 }
 
 s32 entity_motion_primary_b5f8(EntitySlot *slot, s32 blend) {
@@ -53,5 +58,6 @@ void entity_set_part_flag(EntitySlot *slot, s32 index, s8 flag) {
 }
 
 s32 entity_play_sfx(EntitySlot *slot, s32 sfx_id, s32 param_lo, s32 param_hi, f32 volume) {
-    return sound_ops_a_play_se_3d(sfx_id, (param_hi << 0x10) | param_lo, slot->actor->position, volume);
+    return sound_ops_a_play_se_3d(
+            sfx_id, (param_hi << 0x10) | param_lo, slot->actor->position, volume);
 }

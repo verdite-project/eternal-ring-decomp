@@ -14,7 +14,8 @@ void effect_w31_h_beam_emitter_init(EffectW31HSpell *spell) {
     spell->timer = 2;
     effect_particle_params.fade = 1;
     effect_particle_params.ctrl = 0x01000000;
-    spell->state.particle = func_00158AD8(spell->sub_timer, 0xE, spell->pos, spell->rot, scale.vec, color.vec);
+    spell->state.particle =
+            func_00158AD8(spell->sub_timer, 0xE, spell->pos, spell->rot, scale.vec, color.vec);
     spell->active_flag = 0;
 }
 
@@ -33,8 +34,7 @@ void effect_w31_h_clear_active_flag(EffectW31HSpell *spell) {
     spell->active_flag = 0;
 }
 
-void effect_w31_h_noop(EffectW31HSpell *spell) {
-}
+void effect_w31_h_noop(EffectW31HSpell *spell) {}
 
 void effect_w31_h_floor_spell_init(EffectW31HSpell *spell) {
     f32 work_pos[4];
@@ -49,6 +49,7 @@ void effect_w31_h_floor_spell_init(EffectW31HSpell *spell) {
     if (effect_w29_b_check_floor(work_pos, &floor_y) != 0) {
         spell->active = 0;
     }
+
     spell->pos[1] = floor_y;
     spell->timer = 0x190;
     spell->max_timer = 0x190;

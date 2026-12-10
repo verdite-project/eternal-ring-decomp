@@ -2,8 +2,7 @@
 #include "common.h"
 #include "core/core_w33_i.h"
 
-void core_w33_i_noop(void) {
-}
+void core_w33_i_noop(void) {}
 
 s32 core_w33_i_check_bone_player_hit(s32 actor, s32 bone_id, s32 mode, f32 radius, f32 height) {
     f32 bone_pos[4];
@@ -15,6 +14,7 @@ s32 core_w33_i_check_bone_player_hit(s32 actor, s32 bone_id, s32 mode, f32 radiu
     CORE_W33_I_COLLISION->hit = 0;
     func_00113ED8(actor, bone_id, bone_pos, mode);
     core_w45_d_point_cylinder(bone_pos, target_pos, radius * radius, height);
+
     return CORE_W33_I_COLLISION->hit;
 }
 
@@ -28,18 +28,22 @@ s32 core_w33_i_check_spell_actor_hit(CoreW33IActorSlot *slot, CoreW33ISpell *spe
     if (mode == 0) {
         reach = meta->radius_a;
         if (meta->shape_a != 0) {
-            core_w45_d_cylinder_cylinder(actor->pos, spell->pos, actor->radius, actor->height, reach, meta->height_a);
+            core_w45_d_cylinder_cylinder(
+                    actor->pos, spell->pos, actor->radius, actor->height, reach, meta->height_a);
         } else {
             goto sphere_check;
         }
     } else {
         reach = meta->radius_b;
         if (meta->shape_b == 0) {
-        sphere_check:
-            game_loop_b_sphere_cylinder(actor->pos, spell->pos, actor->radius, actor->height, reach);
+sphere_check:
+            game_loop_b_sphere_cylinder(
+                    actor->pos, spell->pos, actor->radius, actor->height, reach);
         } else {
-            core_w45_d_cylinder_cylinder(actor->pos, spell->pos, actor->radius, actor->height, reach, meta->height_b);
+            core_w45_d_cylinder_cylinder(
+                    actor->pos, spell->pos, actor->radius, actor->height, reach, meta->height_b);
         }
     }
+
     return CORE_W33_I_COLLISION->hit;
 }

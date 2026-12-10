@@ -7,7 +7,7 @@
 typedef struct {
     f32 mat[4][4]; /* 0x00 */
     u8 pad40[0x48]; /* 0x40 */
-    u8 visible;     /* 0x88 */
+    u8 visible; /* 0x88 */
     u8 pad89[0x17]; /* 0x89 */
 } EffectBone;
 
@@ -16,29 +16,29 @@ typedef struct {
 } EffectModel;
 
 typedef struct {
-    u8 pad00[0x90];     /* 0x00 */
-    f32 pos[4];         /* 0x90 */
-    u8 padA0[0x40];     /* 0xA0 */
+    u8 pad00[0x90]; /* 0x00 */
+    f32 pos[4]; /* 0x90 */
+    u8 padA0[0x40]; /* 0xA0 */
     EffectModel *model; /* 0xE0 */
 } EffectActor;
 
 typedef struct {
     EffectActor *actor; /* 0x000 */
-    u8 pad04[0x0B];     /* 0x004 */
-    s8 track_target;    /* 0x00F */
-    u8 pad10[0x20];     /* 0x010 */
-    f32 push_speed;     /* 0x030 */
-    u8 pad34[0x0C];     /* 0x034 */
-    f32 origin[3];      /* 0x040 */
-    u8 pad4C[0x0E];     /* 0x04C */
-    u8 flags;           /* 0x05A */
-    u8 pad5B[0x11];     /* 0x05B */
-    s16 step_timer;     /* 0x06C */
-    s16 step_state;     /* 0x06E */
-    u8 pad70[0x20];     /* 0x070 */
-    f32 push_dir[4];    /* 0x090 */
-    u8 padA0[0x14];     /* 0x0A0 */
-    f32 burst_scale;    /* 0x0B4 */
+    u8 pad04[0x0B]; /* 0x004 */
+    s8 track_target; /* 0x00F */
+    u8 pad10[0x20]; /* 0x010 */
+    f32 push_speed; /* 0x030 */
+    u8 pad34[0x0C]; /* 0x034 */
+    f32 origin[3]; /* 0x040 */
+    u8 pad4C[0x0E]; /* 0x04C */
+    u8 flags; /* 0x05A */
+    u8 pad5B[0x11]; /* 0x05B */
+    s16 step_timer; /* 0x06C */
+    s16 step_state; /* 0x06E */
+    u8 pad70[0x20]; /* 0x070 */
+    f32 push_dir[4]; /* 0x090 */
+    u8 padA0[0x14]; /* 0x0A0 */
+    f32 burst_scale; /* 0x0B4 */
 } EffectController;
 
 s32 effect_get_burst_count(void);
@@ -63,5 +63,4 @@ void effect_guardian_spawn(EffectController *ctrl);
 
 extern f32 arena_center_pos[];
 extern f32 D_0035BF20;
-
 #endif

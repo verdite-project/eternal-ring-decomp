@@ -3,8 +3,7 @@
 #include "map_object/mapobj_act_b.h"
 #include <math.h>
 
-void mapobj_act_b_noop_b(void) {
-}
+void mapobj_act_b_noop_b(void) {}
 
 void mapobj_act_b_drift_fade_init(MapObjActBEffect *effect) {
     effect->timer = effect->duration;

@@ -27,5 +27,6 @@ u32 *script_vm_skip_op(u32 *code_ptr) {
         bytes += arg * 8;
         break;
     }
+
     return (u32 *)bytes;
 }

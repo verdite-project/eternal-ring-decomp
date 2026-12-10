@@ -9,6 +9,7 @@ void script_op_stop_actor_se(ScriptMenuCmd *cmd) {
         Sound_StopOrFadeSeSlot(slot->se_slot, 1);
         slot->se_slot = 0x50U;
     }
+
     cmd->active = 0;
 }
 

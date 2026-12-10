@@ -11,10 +11,12 @@ f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell) {
     if (target == NULL) {
         return 0.0f;
     }
+
     max_hp = D_0035B8D4[target->enemy_id].max_hp;
     if (max_hp <= 0) {
         return 0.0f;
     }
+
     return (f32)target->cur_hp / (f32)max_hp;
 }
 
@@ -53,10 +55,12 @@ f32 player_w33_d_get_target_scale(PlayerW33DSpell *spell) {
     if (target == NULL) {
         return 1.0f;
     }
+
     actor = target->actor;
     radius = actor->scale_base;
     half_height = actor->scale_alt * 0.5f;
     radius = (radius < half_height) ? half_height : radius;
+
     return (radius / 6.25f) * 1.5f;
 }
 
@@ -67,7 +71,9 @@ s32 player_w33_d_snap_to_target_center(PlayerW33DSpell *spell) {
     if (target == NULL) {
         return -1;
     }
+
     Vector_Copy(spell->pos, target->actor->pos);
     spell->pos[1] -= target->actor->scale_alt * 0.5f;
+
     return 0;
 }

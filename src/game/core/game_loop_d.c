@@ -17,6 +17,7 @@ void game_loop_d_sync_actor_saved_camera(void) {
                 Vector_Copy(slot->cam_pos, D_001F5900);
                 Vector_Copy(slot->cam_rot, game_camera_rot);
             }
+
             slot++;
         }
     }

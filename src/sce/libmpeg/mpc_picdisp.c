@@ -1,8 +1,7 @@
 #include <libmpeg.h>
 #include <libmpeg_internal.h>
 
-void _pictureDisplayExtension(void)
-{
+void _pictureDisplayExtension(void) {
     int n;
     int i;
 
@@ -23,6 +22,7 @@ void _pictureDisplayExtension(void)
     } else {
         n = 2;
     }
+
     for (i = 0; i < n; i++) {
         _frame_center_horizontal_offset[i] = _nextBit(16);
         _nextBit(1);

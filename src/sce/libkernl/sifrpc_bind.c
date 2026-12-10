@@ -29,10 +29,10 @@ typedef struct {
     sceSifQueueData *active_queue;
 } SifRpcData;
 
-void *_search_svdata(unsigned int sid, SifRpcData *rd)
-{
+void *_search_svdata(unsigned int sid, SifRpcData *rd) {
     sceSifQueueData *q;
     sceSifServeData *s;
+
     for (q = rd->active_queue; q != 0; q = q->next) {
         for (s = q->link; s != 0; s = s->link) {
             if (s->command == sid) {
@@ -40,11 +40,11 @@ void *_search_svdata(unsigned int sid, SifRpcData *rd)
             }
         }
     }
+
     return 0;
 }
 
-void _request_bind(void *pkt, void *data)
-{
+void _request_bind(void *pkt, void *data) {
     int *req = pkt;
     int *rend = _sceRpcGetFPacket(data);
     int paddr = req[5], client = req[7];
@@ -63,5 +63,6 @@ void _request_bind(void *pkt, void *data)
         rend[10] = sv[2];
         rend[11] = sv[5];
     }
+
     isceSifSendCmd(0x80000008, rend, 0x40, 0, 0, 0);
 }

@@ -16,8 +16,10 @@ void ring_act_aura_init(RingActSpell *spell) {
         ((RingActRenderView *)&player_render_work)->aura_timer = 0x23A;
         spell->timer = 2;
         preset->active = 0;
+
         return;
     }
+
     D_001FF530[0] = 0x258;
     spell->timer = 2;
     spell->state = 0;

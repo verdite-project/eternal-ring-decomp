@@ -17,39 +17,39 @@
 /* fvwrite.h */
 struct __siov {
     const void *iov_base; /* 0x0 */
-    int iov_len;          /* 0x4 */
+    int iov_len; /* 0x4 */
 };
 
 struct __suio {
     struct __siov *uio_iov; /* 0x0 */
-    int uio_iovcnt;         /* 0x4 */
-    int uio_resid;          /* 0x8 */
+    int uio_iovcnt; /* 0x4 */
+    int uio_resid; /* 0x8 */
 };
 
 /* __sprint, a file static (sce/libc/stdio/vfiprintf.c holds the global of
    the same name). */
 static int __sprint(fp, uio)
 Fil *fp;
-
 register struct __suio *uio;
-
 {
     register int err;
 
     if (uio->uio_resid == 0) {
         uio->uio_iovcnt = 0;
+
         return (0);
     }
+
     err = __sfvwrite(fp, uio);
     uio->uio_resid = 0;
     uio->uio_iovcnt = 0;
+
     return (err);
 }
 
 /* __sbprintf, a file static (sce/libc/stdio/vfiprintf.c holds the global of
    the same name). */
-static int __sbprintf(Fil *fp, const char *fmt, void *ap)
-{
+static int __sbprintf(Fil *fp, const char *fmt, void *ap) {
     int ret;
     Fil fake;
     unsigned char buf[BUFSIZ];
@@ -60,18 +60,20 @@ static int __sbprintf(Fil *fp, const char *fmt, void *ap)
     fake.file = fp->file;
     fake.cookie = fp->cookie;
     fake.write = fp->write;
-
     /* set up the buffer */
     fake.bf.base = fake.p = buf;
     fake.bf.size = fake.w = sizeof(buf);
     fake.lbfsize = 0;
-
     /* do the work, then copy any error status */
     ret = vfprintf(&fake, fmt, ap);
-    if (ret >= 0 && fflush(&fake))
+    if (ret >= 0 && fflush(&fake)) {
         ret = EOF;
-    if (fake.flags & __SERR)
+    }
+
+    if (fake.flags & __SERR) {
         fp->flags |= __SERR;
+    }
+
     return ret;
 }
 
@@ -105,12 +107,12 @@ extern int isinf(double d);
 extern int isnan(double d);
 
 #define _REENT (_impure_ptr)
-#define CHECK_INIT(fp)                                                                             \
-    do {                                                                                           \
-        if ((fp)->data == 0)                                                                       \
-            (fp)->data = _REENT;                                                                   \
-        if (!(fp)->data->sdidinit)                                                                 \
-            __sinit((fp)->data);                                                                   \
+#define CHECK_INIT(fp)             \
+    do {                           \
+        if ((fp)->data == 0)       \
+            (fp)->data = _REENT;   \
+        if (!(fp)->data->sdidinit) \
+            __sinit((fp)->data);   \
     } while (0)
 #define cantwrite(fp) ((((fp)->flags & __SWR) == 0 || (fp)->bf.base == NULL) && __swsetup(fp))
 #define __sferror(p) ((p)->flags & __SERR)
@@ -137,125 +139,118 @@ union double_union {
 #define Sign_bit ((unsigned int)0x80000000L)
 
 static char *cvt(Reent *data, double value, int ndigits, int flags, char *sign, int *decpt, int ch,
-                 int *length);
-
+        int *length);
 static int exponent(char *p0, int exp, int fmtch);
 
 int vfprintf(fp, fmt0, ap)
 Fil *fp;
-
 const char *fmt0;
-
 va_list ap;
-
 {
     CHECK_INIT(fp);
+
     return _vfprintf_r(fp->data, fp, fmt0, ap);
 }
 
 int _vfprintf_r(data, fp, fmt0, ap)
 Reent *data;
-
 Fil *fp;
-
 const char *fmt0;
-
 va_list ap;
-
 {
-    register char *fmt;           /* format string */
-    register int ch;              /* character from fmt */
-    register int n, m;            /* handy integers (short term usage) */
-    register char *cp;            /* handy char pointer (short term usage) */
+    register char *fmt; /* format string */
+    register int ch; /* character from fmt */
+    register int n, m; /* handy integers (short term usage) */
+    register char *cp; /* handy char pointer (short term usage) */
     register struct __siov *iovp; /* for PRINT macro */
-    register int flags;           /* flags as above */
-    int ret;                      /* return value accumulator */
-    int width;                    /* width from format (%8d), or 0 */
-    int prec;                     /* precision from format (%.3d), or -1 */
-    char sign;                    /* sign prefix (' ', '+', '-', or \0) */
+    register int flags; /* flags as above */
+    int ret; /* return value accumulator */
+    int width; /* width from format (%8d), or 0 */
+    int prec; /* precision from format (%.3d), or -1 */
+    char sign; /* sign prefix (' ', '+', '-', or \0) */
     wchar_t wc;
     char *decimal_point = localeconv()->decimal_point;
-    char softsign;  /* temporary negative sign for floats */
+    char softsign; /* temporary negative sign for floats */
     double _double; /* double precision arguments %[eEfgG] */
-    int expt;       /* integer value of exponent */
-    int expsize;    /* character count for expstr */
-    int ndig;       /* actual number of digits returned by cvt */
+    int expt; /* integer value of exponent */
+    int expsize; /* character count for expstr */
+    int ndig; /* actual number of digits returned by cvt */
     char expstr[7]; /* buffer for exponent string */
-
     unsigned long _uquad; /* integer arguments %[diouxX] */
-
-    enum { OCT, DEC, HEX } base; /* base for [diouxX] conversion */
-
-    int dprec;   /* a copy of prec if [diouxX], 0 otherwise */
-    int realsz;  /* field size expanded by dprec */
-    int size;    /* size of converted field or string */
+    enum {
+        OCT,
+        DEC,
+        HEX
+    } base; /* base for [diouxX] conversion */
+    int dprec; /* a copy of prec if [diouxX], 0 otherwise */
+    int realsz; /* field size expanded by dprec */
+    int size; /* size of converted field or string */
     char *xdigs; /* digits for [xX] conversion */
 #define NIOV 8
-    struct __suio uio;       /* output information: summary */
+    struct __suio uio; /* output information: summary */
     struct __siov iov[NIOV]; /* ... and individual io vectors */
-    char buf[BUF];           /* space for %c, %[diouxX], %[eEfgG] */
-    char ox[2];              /* space for 0x hex-prefix */
-    int state = 0;           /* mbtowc calls from library must not change state */
-
+    char buf[BUF]; /* space for %c, %[diouxX], %[eEfgG] */
+    char ox[2]; /* space for 0x hex-prefix */
+    int state = 0; /* mbtowc calls from library must not change state */
 #define PADSIZE 16 /* pad chunk size */
-    static const char blanks[PADSIZE] = {' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ',
-                                         ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' '};
-    static const char zeroes[PADSIZE] = {'0', '0', '0', '0', '0', '0', '0', '0',
-                                         '0', '0', '0', '0', '0', '0', '0', '0'};
+    static const char blanks[PADSIZE] = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ',
+        ' ', ' ', ' ', ' ', ' ' };
+    static const char zeroes[PADSIZE] = { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0',
+        '0', '0', '0', '0', '0' };
+#define PRINT(ptr, len)                 \
+    {                                   \
+        iovp->iov_base = (ptr);         \
+        iovp->iov_len = (len);          \
+        uio.uio_resid += (len);         \
+        iovp++;                         \
+        if (++uio.uio_iovcnt >= NIOV) { \
+            if (__sprint(fp, &uio))     \
+                goto error;             \
+            iovp = iov;                 \
+        }                               \
+    }
+#define PAD(howmany, with)            \
+    {                                 \
+        if ((n = (howmany)) > 0) {    \
+            while (n > PADSIZE) {     \
+                PRINT(with, PADSIZE); \
+                n -= PADSIZE;         \
+            }                         \
+            PRINT(with, n);           \
+        }                             \
+    }
+#define FLUSH()                                  \
+    {                                            \
+        if (uio.uio_resid && __sprint(fp, &uio)) \
+            goto error;                          \
+        uio.uio_iovcnt = 0;                      \
+        iovp = iov;                              \
+    }
 
-#define PRINT(ptr, len)                                                                            \
-    {                                                                                              \
-        iovp->iov_base = (ptr);                                                                    \
-        iovp->iov_len = (len);                                                                     \
-        uio.uio_resid += (len);                                                                    \
-        iovp++;                                                                                    \
-        if (++uio.uio_iovcnt >= NIOV) {                                                            \
-            if (__sprint(fp, &uio))                                                                \
-                goto error;                                                                        \
-            iovp = iov;                                                                            \
-        }                                                                                          \
-    }
-#define PAD(howmany, with)                                                                         \
-    {                                                                                              \
-        if ((n = (howmany)) > 0) {                                                                 \
-            while (n > PADSIZE) {                                                                  \
-                PRINT(with, PADSIZE);                                                              \
-                n -= PADSIZE;                                                                      \
-            }                                                                                      \
-            PRINT(with, n);                                                                        \
-        }                                                                                          \
-    }
-#define FLUSH()                                                                                    \
-    {                                                                                              \
-        if (uio.uio_resid && __sprint(fp, &uio))                                                   \
-            goto error;                                                                            \
-        uio.uio_iovcnt = 0;                                                                        \
-        iovp = iov;                                                                                \
-    }
-
-#define SARG()                                                                                     \
-    (flags & LONGINT    ? va_arg(ap, long)                                                         \
-     : flags & SHORTINT ? (long)(short)va_arg(ap, int)                                             \
-                        : (long)va_arg(ap, int))
-#define UARG()                                                                                     \
-    (flags & LONGINT    ? va_arg(ap, unsigned long)                                                \
-     : flags & SHORTINT ? (unsigned long)(unsigned short)va_arg(ap, int)                           \
-                        : (unsigned long)va_arg(ap, unsigned int))
+#define SARG()                                                \
+    (flags & LONGINT           ? va_arg(ap, long)             \
+            : flags & SHORTINT ? (long)(short)va_arg(ap, int) \
+                               : (long)va_arg(ap, int))
+#define UARG()                                                                  \
+    (flags & LONGINT           ? va_arg(ap, unsigned long)                      \
+            : flags & SHORTINT ? (unsigned long)(unsigned short)va_arg(ap, int) \
+                               : (unsigned long)va_arg(ap, unsigned int))
 
     /* sorry, fprintf(read_only_file, "") returns EOF, not 0 */
-    if (cantwrite(fp))
+    if (cantwrite(fp)) {
         return (EOF);
+    }
 
     /* optimise fprintf(stderr) (and other unbuffered Unix files) */
-    if ((fp->flags & (__SNBF | __SWR | __SRW)) == (__SNBF | __SWR) && fp->file >= 0)
+    if ((fp->flags & (__SNBF | __SWR | __SRW)) == (__SNBF | __SWR) && fp->file >= 0) {
         return (__sbprintf(fp, fmt0, ap));
+    }
 
     fmt = (char *)fmt0;
     uio.uio_iov = iovp = iov;
     uio.uio_resid = 0;
     uio.uio_iovcnt = 0;
     ret = 0;
-
     /*
      * Scan the format for conversions (`%' character).
      */
@@ -268,36 +263,42 @@ va_list ap;
                 break;
             }
         }
+
         if ((m = fmt - cp) != 0) {
             PRINT(cp, m);
             ret += m;
         }
-        if (n <= 0)
-            goto done;
-        fmt++; /* skip over '%' */
 
+        if (n <= 0) {
+            goto done;
+        }
+
+        fmt++; /* skip over '%' */
         flags = 0;
         dprec = 0;
         width = 0;
         prec = -1;
         sign = '\0';
-
-    rflag:
+rflag:
         ch = *fmt++;
-    reswitch:
+reswitch:
         switch (ch) {
         case ' ':
-            if (!sign)
+            if (!sign) {
                 sign = ' ';
+            }
+
             goto rflag;
         case '#':
             flags |= ALT;
             goto rflag;
         case '*':
-            if ((width = va_arg(ap, int)) >= 0)
+            if ((width = va_arg(ap, int)) >= 0) {
                 goto rflag;
+            }
+
             width = -width;
-            /* FALLTHROUGH */
+        /* FALLTHROUGH */
         case '-':
             flags |= LADJUST;
             goto rflag;
@@ -310,11 +311,13 @@ va_list ap;
                 prec = n < 0 ? -1 : n;
                 goto rflag;
             }
+
             n = 0;
             while (is_digit(ch)) {
                 n = 10 * n + to_digit(ch);
                 ch = *fmt++;
             }
+
             prec = n < 0 ? -1 : n;
             goto reswitch;
         case '0':
@@ -334,6 +337,7 @@ va_list ap;
                 n = 10 * n + to_digit(ch);
                 ch = *fmt++;
             } while (is_digit(ch));
+
             width = n;
             goto reswitch;
         case 'L':
@@ -349,6 +353,7 @@ va_list ap;
             } else {
                 flags |= LONGINT;
             }
+
             goto rflag;
         case 'q':
             flags |= QUADINT;
@@ -360,7 +365,7 @@ va_list ap;
             break;
         case 'D':
             flags |= LONGINT;
-            /*FALLTHROUGH*/
+        /*FALLTHROUGH*/
         case 'd':
         case 'i':
             _uquad = SARG();
@@ -368,6 +373,7 @@ va_list ap;
                 _uquad = -_uquad;
                 sign = '-';
             }
+
             base = DEC;
             goto number;
         case 'e':
@@ -389,12 +395,15 @@ va_list ap;
 
             /* do this before tricky precision changes */
             if (isinf(_double)) {
-                if (_double < 0)
+                if (_double < 0) {
                     sign = '-';
+                }
+
                 cp = "Inf";
                 size = 3;
                 break;
             }
+
             if (isnan(_double)) {
                 cp = "NaN";
                 size = 3;
@@ -404,45 +413,56 @@ va_list ap;
             flags |= FPT;
             cp = cvt(data, _double, prec, flags, &softsign, &expt, ch, &ndig);
             if (ch == 'g' || ch == 'G') {
-                if (expt <= -4 || expt > prec)
+                if (expt <= -4 || expt > prec) {
                     ch = (ch == 'g') ? 'e' : 'E';
-                else
+                } else {
                     ch = 'g';
+                }
             }
+
             if (ch <= 'e') { /* 'e' or 'E' fmt */
                 --expt;
                 expsize = exponent(expstr, expt, ch);
                 size = expsize + ndig;
-                if (ndig > 1 || flags & ALT)
+                if (ndig > 1 || flags & ALT) {
                     ++size;
+                }
             } else if (ch == 'f') { /* f fmt */
                 if (expt > 0) {
                     size = expt;
-                    if (prec || flags & ALT)
+                    if (prec || flags & ALT) {
                         size += prec + 1;
-                } else /* "0.X" */
+                    }
+                } else { /* "0.X" */
                     size = prec + 2;
+                }
             } else if (expt >= ndig) { /* fixed g fmt */
                 size = expt;
-                if (flags & ALT)
+                if (flags & ALT) {
                     ++size;
-            } else
+                }
+            } else {
                 size = ndig + (expt > 0 ? 1 : 2 - expt);
+            }
 
-            if (softsign)
+            if (softsign) {
                 sign = '-';
+            }
+
             break;
         case 'n':
-            if (flags & LONGINT)
+            if (flags & LONGINT) {
                 *va_arg(ap, long *) = ret;
-            else if (flags & SHORTINT)
+            } else if (flags & SHORTINT) {
                 *va_arg(ap, short *) = ret;
-            else
+            } else {
                 *va_arg(ap, int *) = ret;
+            }
+
             continue; /* no output */
         case 'O':
             flags |= LONGINT;
-            /*FALLTHROUGH*/
+        /*FALLTHROUGH*/
         case 'o':
             _uquad = UARG();
             base = OCT;
@@ -456,24 +476,30 @@ va_list ap;
             ch = 'x';
             goto nosign;
         case 's':
-            if ((cp = va_arg(ap, char *)) == NULL)
+            if ((cp = va_arg(ap, char *)) == NULL) {
                 cp = "(null)";
+            }
+
             if (prec >= 0) {
                 char *p = memchr(cp, 0, prec);
 
                 if (p != NULL) {
                     size = p - cp;
-                    if (size > prec)
+                    if (size > prec) {
                         size = prec;
-                } else
+                    }
+                } else {
                     size = prec;
-            } else
+                }
+            } else {
                 size = strlen(cp);
+            }
+
             sign = '\0';
             break;
         case 'U':
             flags |= LONGINT;
-            /*FALLTHROUGH*/
+        /*FALLTHROUGH*/
         case 'u':
             _uquad = UARG();
             base = DEC;
@@ -483,19 +509,21 @@ va_list ap;
             goto hex;
         case 'x':
             xdigs = "0123456789abcdef";
-        hex:
+hex:
             _uquad = UARG();
             base = HEX;
             /* leading 0x/X only if non-zero */
-            if (flags & ALT && _uquad != 0)
+            if (flags & ALT && _uquad != 0) {
                 flags |= HEXPREFIX;
+            }
 
-            /* unsigned conversions */
-        nosign:
+/* unsigned conversions */
+nosign:
             sign = '\0';
-        number:
-            if ((dprec = prec) >= 0)
+number:
+            if ((dprec = prec) >= 0) {
                 flags &= ~ZEROPAD;
+            }
 
             cp = buf + BUF;
             if (_uquad != 0 || prec != 0) {
@@ -505,39 +533,44 @@ va_list ap;
                         *--cp = to_char(_uquad & 7);
                         _uquad >>= 3;
                     } while (_uquad);
-                    /* handle octal leading 0 */
-                    if (flags & ALT && *cp != '0')
-                        *--cp = '0';
-                    break;
 
+                    /* handle octal leading 0 */
+                    if (flags & ALT && *cp != '0') {
+                        *--cp = '0';
+                    }
+
+                    break;
                 case DEC:
                     /* many numbers are 1 digit */
                     while (_uquad >= 10) {
                         *--cp = to_char(_uquad % 10);
                         _uquad /= 10;
                     }
+
                     *--cp = to_char(_uquad);
                     break;
-
                 case HEX:
                     do {
                         *--cp = xdigs[_uquad & 15];
                         _uquad >>= 4;
                     } while (_uquad);
-                    break;
 
+                    break;
                 default:
                     cp = "bug in vfprintf: bad base";
                     size = strlen(cp);
                     goto skipsize;
                 }
             }
+
             size = buf + BUF - cp;
-        skipsize:
+skipsize:
             break;
         default: /* "%?" prints ?, unless ? is NUL */
-            if (ch == '\0')
+            if (ch == '\0') {
                 goto done;
+            }
+
             /* pretend it was %c with argument ch */
             cp = buf;
             *cp = ch;
@@ -547,14 +580,16 @@ va_list ap;
         }
 
         realsz = dprec > size ? dprec : size;
-        if (sign)
+        if (sign) {
             realsz++;
-        else if (flags & HEXPREFIX)
+        } else if (flags & HEXPREFIX) {
             realsz += 2;
+        }
 
         /* right-adjusting blank padding */
-        if ((flags & (LADJUST | ZEROPAD)) == 0)
+        if ((flags & (LADJUST | ZEROPAD)) == 0) {
             PAD(width - realsz, blanks);
+        }
 
         /* prefix */
         if (sign) {
@@ -566,16 +601,16 @@ va_list ap;
         }
 
         /* right-adjusting zero padding */
-        if ((flags & (LADJUST | ZEROPAD)) == ZEROPAD)
+        if ((flags & (LADJUST | ZEROPAD)) == ZEROPAD) {
             PAD(width - realsz, zeroes);
+        }
 
         /* leading zeroes from decimal precision */
         PAD(dprec - size, zeroes);
-
         /* the string or number proper */
         if ((flags & FPT) == 0) {
             PRINT(cp, size);
-        } else {             /* glue together f_p fragments */
+        } else { /* glue together f_p fragments */
             if (ch >= 'f') { /* 'f' or 'g' */
                 if (_double == 0) {
                     /* kludge for __dtoa irregularity */
@@ -592,8 +627,9 @@ va_list ap;
                 } else if (expt >= ndig) {
                     PRINT(cp, ndig);
                     PAD(expt - ndig, zeroes);
-                    if (flags & ALT)
+                    if (flags & ALT) {
                         PRINT(".", 1);
+                    }
                 } else {
                     PRINT(cp, expt);
                     cp += expt;
@@ -607,39 +643,41 @@ va_list ap;
                     PRINT(ox, 2);
                     if (_double || flags & ALT == 0) {
                         PRINT(cp, ndig - 1);
-                    } else /* 0.[0..] */
+                    } else { /* 0.[0..] */
                         /* __dtoa irregularity */
                         PAD(ndig - 1, zeroes);
-                } else /* XeYYY */
+                    }
+                } else { /* XeYYY */
                     PRINT(cp, 1);
+                }
+
                 PRINT(expstr, expsize);
             }
         }
+
         /* left-adjusting padding (always blank) */
-        if (flags & LADJUST)
+        if (flags & LADJUST) {
             PAD(width - realsz, blanks);
+        }
 
         /* finally, adjust ret */
         ret += width > realsz ? width : realsz;
-
         FLUSH(); /* copy out the I/O vectors */
     }
+
 done:
     FLUSH();
 error:
+
     return (__sferror(fp) ? EOF : ret);
     /* NOTREACHED */
 }
 
 static char *cvt(data, value, ndigits, flags, sign, decpt, ch, length)
 Reent *data;
-
 double value;
-
 int ndigits, flags, *decpt, ch, *length;
-
 char *sign;
-
 {
     int mode, dsgn;
     char *digits, *bp, *rve;
@@ -655,6 +693,7 @@ char *sign;
         if (ch == 'e' || ch == 'E') {
             ndigits++;
         }
+
         mode = 2; /* ndigits significant digits */
     }
 
@@ -662,30 +701,38 @@ char *sign;
     if (word0(tmp) & Sign_bit) { /* this will check for < 0 and -0.0 */
         value = -value;
         *sign = '-';
-    } else
+    } else {
         *sign = '\000';
+    }
+
     digits = _dtoa_r(data, value, mode, ndigits, decpt, &dsgn, &rve);
     if ((ch != 'g' && ch != 'G') || flags & ALT) { /* Print trailing zeros */
         bp = digits + ndigits;
         if (ch == 'f') {
-            if (*digits == '0' && value)
+            if (*digits == '0' && value) {
                 *decpt = -ndigits + 1;
+            }
+
             bp += *decpt;
         }
-        if (value == 0) /* kludge for __dtoa irregularity */
+
+        if (value == 0) { /* kludge for __dtoa irregularity */
             rve = bp;
-        while (rve < bp)
+        }
+
+        while (rve < bp) {
             *rve++ = '0';
+        }
     }
+
     *length = rve - digits;
+
     return (digits);
 }
 
 static int exponent(p0, exp, fmtch)
 char *p0;
-
 int exp, fmtch;
-
 {
     register char *p, *t;
     char expbuf[MAXEXP];
@@ -695,13 +742,16 @@ int exp, fmtch;
     if (exp < 0) {
         exp = -exp;
         *p++ = '-';
-    } else
+    } else {
         *p++ = '+';
+    }
+
     t = expbuf + MAXEXP;
     if (exp > 9) {
         do {
             *--t = to_char(exp % 10);
         } while ((exp /= 10) > 9);
+
         *--t = to_char(exp);
         for (; t < expbuf + MAXEXP; *p++ = *t++)
             ;
@@ -709,5 +759,6 @@ int exp, fmtch;
         *p++ = '0';
         *p++ = to_char(exp);
     }
+
     return (p - p0);
 }

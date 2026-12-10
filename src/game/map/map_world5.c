@@ -14,6 +14,7 @@ void map_spell_drop_emerge(MapSpellInstance *spell) {
     if (spell->timer == 0x3C) {
         sound_ops_a_play_se_3d(0x206, 0x400060, spell->pos, 2560.0f);
     }
+
     ring_cast_h_spawn_glow_a(spell, (f32)(0x3C - spell->timer) / 60.0f);
     if (spell->timer == 1) {
         spell->timer = 0x13D;

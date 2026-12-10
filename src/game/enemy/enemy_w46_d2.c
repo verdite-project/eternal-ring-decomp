@@ -18,14 +18,18 @@ void enemy_w46_d_wyvern_action_takeoff(EnemyW46DCtrl *ctrl) {
             timer = 0;
             phase = 2;
         }
+
         break;
     case 2:
         if (entity_act_c_blend_or_play(ctrl, 2, 0xB, timer, 0x1E, 0.08f, 0) != 0) {
             enemy_wyvern_set_action(ctrl, enemy_wyvern_action_hover);
+
             return;
         }
+
         break;
     }
+
     ctrl->phase = phase;
     ctrl->phase_timer = timer;
 }

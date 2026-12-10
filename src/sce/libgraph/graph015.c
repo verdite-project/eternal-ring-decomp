@@ -18,22 +18,21 @@ typedef struct { /* field names derived */
     unsigned long long regs1 : 60;
 } GifTag; /* derived name */
 
-typedef struct {          /* field names derived */
-    GifTag gif;           /* 0x00 */
-    long long bitbltbuf;  /* 0x10 */
+typedef struct { /* field names derived */
+    GifTag gif; /* 0x00 */
+    long long bitbltbuf; /* 0x10 */
     long long abitbltbuf; /* 0x18 */
-    long long trxpos;     /* 0x20 */
-    long long atrxpos;    /* 0x28 */
-    long long trxreg;     /* 0x30 */
-    long long atrxreg;    /* 0x38 */
-    long long trxdir;     /* 0x40 */
-    long long atrxdir;    /* 0x48 */
-    GifTag gif2;          /* 0x50 */
-} LoadImage;              /* derived name */
+    long long trxpos; /* 0x20 */
+    long long atrxpos; /* 0x28 */
+    long long trxreg; /* 0x30 */
+    long long atrxreg; /* 0x38 */
+    long long trxdir; /* 0x40 */
+    long long atrxdir; /* 0x48 */
+    GifTag gif2; /* 0x50 */
+} LoadImage; /* derived name */
 
 int sceGsSetDefLoadImage(LoadImage *di, short dbp, short dbw, short dpsm, short dsax, short dsay,
-                         short rrw, short rrh)
-{
+        short rrw, short rrh) {
     int size = 0;
 
     switch (dpsm) {
@@ -61,10 +60,13 @@ int sceGsSetDefLoadImage(LoadImage *di, short dbp, short dbw, short dpsm, short 
         size = (rrw * rrh) >> 5;
         break;
     }
+
     if (size > 0x7FFF) {
         printf("sceGsSetDefLoadImage: too big size\r\n");
+
         return 0;
     }
+
     *(u128 *)&di->gif = 0;
     di->gif.nloop = 4;
     di->gif.nreg = 1;
@@ -82,5 +84,6 @@ int sceGsSetDefLoadImage(LoadImage *di, short dbp, short dbw, short dpsm, short 
     di->gif2.eop = 1;
     di->gif2.flg = 2;
     SYNC();
+
     return 6;
 }

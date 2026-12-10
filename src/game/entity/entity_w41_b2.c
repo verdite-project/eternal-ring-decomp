@@ -18,5 +18,6 @@ s32 entity_w41_b_has_entity_id(EntityW41BCtrl *ctrl, s32 target_id) {
     } else {
         entity_id = ctrl->entity_id;
     }
+
     return entity_id == target_id;
 }

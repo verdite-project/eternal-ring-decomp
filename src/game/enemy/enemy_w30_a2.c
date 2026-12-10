@@ -27,13 +27,14 @@ void enemy_w30_a_wyvern_chase(EnemyW30ACtrl *ctrl) {
         ctrl->loop_count = 0;
         ctrl->wait_limit = entity_rand_range(0x3C, 0xB4);
         ctrl->step_state = 1;
-        /* fall through */
+    /* fall through */
     case 1:
         entity_act_c_blend_channels(ctrl, 0xF, 0xD, ctrl->step_timer, 0x14, 1, D_00359BEC);
         if (entity_ctrl_abs_yaw_diff_to_target(ctrl) > (D_0035C114 * D_00359BF0) / 180.0f) {
             if (ctrl->loop_count != 0) {
                 ctrl->turn_count++;
             }
+
             enemy_wyvern_reset_swim(ctrl);
             ctrl->step_state = 2;
         } else if (band == 0) {
@@ -41,12 +42,14 @@ void enemy_w30_a_wyvern_chase(EnemyW30ACtrl *ctrl) {
         } else if (ctrl->step_timer > ctrl->wait_limit) {
             enemy_wyvern_check_dead(ctrl);
         }
+
         break;
     case 2:
         if (enemy_wyvern_step_swim(ctrl, (s32)ctrl->target_pos, 1) != 0) {
             ctrl->step_state = 1;
             ctrl->loop_count++;
         }
+
         break;
     }
 

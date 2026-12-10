@@ -1,9 +1,11 @@
 /* Wyvern wing aim and swim movement helpers. */
 #include "enemy/enemy_ops.h"
 
-extern s32 entity_act_c_blend_or_play(EnemyCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(
+        EnemyCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern void entity_aim_bone_clamped_deg(EnemyActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+extern void entity_aim_bone_clamped_deg(
+        EnemyActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern void func_0012F9C0(EnemyCtrl *ctrl, s32 channel);
 // match: retail caller passes only ($a0, $f12), leaving $a1 from caller context
 extern f32 entity_actor_yaw_turn_step(EnemyActor *actor, f32 dist);
@@ -19,6 +21,7 @@ void enemy_wyvern_aim_wing(EnemyCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scal
     } else {
         cfg = D_00330370;
     }
+
     target_pos = ctrl->target_pos;
     pos[0] = target_pos[0];
     pos[1] = target_pos[1] + offset_y;
@@ -48,13 +51,16 @@ s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub) {
         if (entity_actor_yaw_turn_step(actor, 1.0f) > 0.0f) {
             anim = 0xE;
         }
+
         ctrl->anim_id = anim;
         step = 1;
     }
+
     anim_u8 = (u8)anim;
     if (sync_sub != 0) {
         entity_act_c_blend_or_play(ctrl, 1, anim_u8, timer, 0xA, 0.25f, 0);
     }
+
     turn_ok = 1;
     done = 0;
     if (entity_act_c_blend_or_play(ctrl, 0, anim_u8, timer, 0xA, 0.25f, 0) != 0) {
@@ -63,6 +69,7 @@ s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub) {
         } else if (actor->model->bones[0].state_id >= 0x15) {
             turn_ok = 0;
         }
+
         if (entity_act_c_is_anim_finished(actor, 0, anim) != 0) {
             func_0012F9C0(ctrl, 2);
             timer = 0;
@@ -70,10 +77,13 @@ s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub) {
             done = 1;
         }
     }
+
     if (turn_ok != 0) {
         entity_w31_d_turn_toward_target(ctrl, D_0035C128);
     }
+
     ctrl->move_step = step;
     ctrl->move_timer = timer;
+
     return done;
 }

@@ -34,17 +34,16 @@ typedef struct { /* field names derived */
    takes, -1 until sceMcInit creates it. */
 extern char sceMcRdata[0x40];
 
-typedef struct {   /* field names derived */
-    int n0;        /* 0x00 */
-    int n1;        /* 0x04 */
-    char *d0;      /* 0x08 */
-    char *d1;      /* 0x0C */
+typedef struct { /* field names derived */
+    int n0; /* 0x00 */
+    int n1; /* 0x04 */
+    char *d0; /* 0x08 */
+    char *d1; /* 0x0C */
     char b0[0x40]; /* 0x10 */
     char b1[0x70]; /* 0x50 */
-} FixAlign;        /* derived name */
+} FixAlign; /* derived name */
 
-void mceIntrReadFixAlign(void *arg)
-{
+void mceIntrReadFixAlign(void *arg) {
     FixAlign *p;
     char *d;
     int i;
@@ -56,6 +55,7 @@ void mceIntrReadFixAlign(void *arg)
             *d++ = p->b0[i];
         }
     }
+
     if (p->n1 != 0) {
         d = p->d1;
         for (i = 0; i < p->n1; i++) {

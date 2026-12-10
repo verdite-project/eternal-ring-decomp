@@ -4,16 +4,16 @@
 typedef void (*PutcharFn)(int c);
 
 extern PutcharFn D_0035127C;
+
 extern void _printf(char *fmt, char *ap);
 
-void kprintf(char *fmt, ...)
-{
+void kprintf(char *fmt, ...) {
     void *va = (char *)__builtin_next_arg(fmt) - 0x38;
+
     _printf(fmt, va);
 }
 
-void scePrintf(char *fmt, ...)
-{
+void scePrintf(char *fmt, ...) {
     void *va = (char *)__builtin_next_arg(fmt) - 0x38;
     PutcharFn save = D_0035127C;
 

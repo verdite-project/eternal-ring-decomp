@@ -3,7 +3,8 @@
 #include "map/map_zone_c.h"
 
 extern s32 entity_act_d_has_parent_id(MapZoneCCtrl *ctrl, s32 target_id);
-extern void entity_act_c_set_bone_channel_mask_range(MapZoneCActor *actor, s32 start_bone, s32 end_bone, s32 mask);
+extern void entity_act_c_set_bone_channel_mask_range(
+        MapZoneCActor *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 effect_beam_on_trigger_a(MapZoneCCtrl *ctrl);
 extern s32 effect_beam_on_trigger_b(MapZoneCCtrl *ctrl);
 extern void effect_free_voice_cb(MapZoneCCtrl *ctrl);
@@ -15,6 +16,7 @@ s8 map_zone_c_get_parent_track_target(MapZoneCCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x11) == 0) {
         return 0;
     }
+
     return ctrl->parent->track_target;
 }
 
@@ -22,6 +24,7 @@ s32 map_zone_c_is_parent_dead(MapZoneCCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x11) == 0) {
         return 0;
     }
+
     return ctrl->parent->health < 1;
 }
 

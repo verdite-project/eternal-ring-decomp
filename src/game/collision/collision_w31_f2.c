@@ -4,7 +4,6 @@
 
 extern void effect_free_voice_cb(CollisionW31FCtrl *ctrl);
 extern s32 mapobj_behav_get_default_mode(void);
-
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void collision_w47_i_part_idle(CollisionW31FCtrl *ctrl);
 
@@ -21,6 +20,7 @@ void collision_w31_f_init_ctrl(CollisionW31FCtrl *ctrl) {
     if (actor_clip_dist != ctrl->min_range) {
         clip_dist = actor_clip_dist;
     }
+
     ctrl->clip_dist = clip_dist;
     ctrl->scaled_clip_dist = clip_dist * D_00359544;
     ctrl->on_default_mode = mapobj_behav_get_default_mode;

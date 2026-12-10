@@ -2,8 +2,6 @@
 #include "common.h"
 #include "player/player_behav.h"
 
-void player_flyer_noop_a(void) {
-}
+void player_flyer_noop_a(void) {}
 
-void player_flyer_noop_b(void) {
-}
+void player_flyer_noop_b(void) {}

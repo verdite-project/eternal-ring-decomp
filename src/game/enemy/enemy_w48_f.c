@@ -9,8 +9,10 @@ s32 enemy_w48_f_set_linked_progress(EnemyW48FCtrl *ctrl, f32 value) {
         link->progress = value;
         if (1.0f <= value) {
             ctrl->orb_link = NULL;
+
             return 1;
         }
     }
+
     return 0;
 }

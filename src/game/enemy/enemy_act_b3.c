@@ -2,5 +2,4 @@
 #include "common.h"
 #include "enemy/enemy_act_b.h"
 
-void enemy_act_b_noop(void) {
-}
+void enemy_act_b_noop(void) {}

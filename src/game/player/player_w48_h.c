@@ -19,9 +19,11 @@ void player_w48_h_burst_trail_update(PlayerW48HSpell *spell) {
     if (spell->timer == 0x3C) {
         effect_w29_b_set_spell_faction(spell, 0);
     }
+
     if ((game_frame_counter % 60U) == 0) {
         menu_spell_clear_extra(spell);
     }
+
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     func_0017C738(spell, 4, 0.0f);
     if ((spell->timer & 3) == 0) {

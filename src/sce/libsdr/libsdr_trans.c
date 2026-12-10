@@ -5,8 +5,7 @@
 extern sceSifDmaData sceSdrDma[20];
 extern void *sceSdrEndFunc;
 
-int sceSdTransToIOP(unsigned int src, unsigned int dest, int size, int wait)
-{
+int sceSdTransToIOP(unsigned int src, unsigned int dest, int size, int wait) {
     int id;
 
     sceSdrDma[0].src = src;
@@ -18,10 +17,10 @@ int sceSdTransToIOP(unsigned int src, unsigned int dest, int size, int wait)
         while (sceSifDmaStat(id) >= 0) {
         }
     }
+
     return id != 0 ? 0 : -1;
 }
 
-void sceSdRemoteSetEndFunc(void *fn)
-{
+void sceSdRemoteSetEndFunc(void *fn) {
     sceSdrEndFunc = fn;
 }

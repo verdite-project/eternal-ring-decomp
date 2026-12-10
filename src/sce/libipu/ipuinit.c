@@ -14,13 +14,16 @@ extern union {
     u128_ipu q[2];
 } D_00351F70;
 
-void sceIpuInit(void)
-{
+void sceIpuInit(void) {
     *D4_CHCR = 1;
     *IPU_CTRL = 0x40000000;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
+
     *IPU_CMD = 0;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
+
     *(volatile u128_ipu *)IPU_in_FIFO = D_00351F20.q[0];
     *(volatile u128_ipu *)IPU_in_FIFO = D_00351F20.q[1];
     *(volatile u128_ipu *)IPU_in_FIFO = D_00351F20.q[2];
@@ -30,17 +33,28 @@ void sceIpuInit(void)
     *(volatile u128_ipu *)IPU_in_FIFO = D_00351F20.q[4];
     *(volatile u128_ipu *)IPU_in_FIFO = D_00351F20.q[4];
     *IPU_CMD = 0x50000000;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
+
     *IPU_CMD = 0x58000000;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
+
     *(volatile u128_ipu *)IPU_in_FIFO = D_00351F70.q[0];
     *(volatile u128_ipu *)IPU_in_FIFO = D_00351F70.q[1];
     *IPU_CMD = 0x60000000;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
+
     *IPU_CMD = 0x90000000;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
+
     *IPU_CTRL = 0x40000000;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
+
     *IPU_CMD = 0;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
 }

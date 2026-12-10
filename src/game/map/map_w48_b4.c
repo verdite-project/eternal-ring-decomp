@@ -15,6 +15,7 @@ void map_w48_b_sentry_on_hit(MapW48BSentryCtrl *ctrl) {
         master->health = 0x7530;
         master->hit_count += 1;
     }
+
     if (effect_push_step_primary(ctrl, 3) != 0) {
         ctrl->cooldown = 0;
         entity_w31_d_call_step_handler(ctrl, ctrl->on_defend);

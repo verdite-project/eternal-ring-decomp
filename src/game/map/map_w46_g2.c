@@ -2,7 +2,8 @@
 #include "common.h"
 #include "map/map_w46_g.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(void *actor, s32 start_bone, s32 end_bone, s32 mask);
+extern void entity_act_c_set_bone_channel_mask_range(
+        void *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_00145D08(void *ctrl, void *actor);
 extern void guardian_entity_step(void *ctrl);
@@ -30,6 +31,7 @@ void map_w46_g_guardian_init(MapW46GCtrl *ctrl) {
     if (actor->sight_range == 0.0f) {
         actor->sight_range = 1500.0f;
     }
+
     ctrl->channel_mask_a = 0x3A;
     ctrl->channel_mask_b = 0x3A;
     ctrl->channel_mask_c = 0x3A;

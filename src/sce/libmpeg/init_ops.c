@@ -9,6 +9,7 @@ extern sceMpeg *_theSceMpeg;
 extern int sceMpegSprTag;
 extern int sceMpegRefBlockp;
 extern int sceMpegBsDatap;
+
 extern struct mbcontInit {
     int refBuf0;
     int ipuBuf0;
@@ -19,8 +20,7 @@ extern struct mbcontInit {
     float cur;
 } _mbcont;
 
-void _initSeqAgain(void)
-{
+void _initSeqAgain(void) {
     _isMpeg2 = 0;
     _ipuSetMPEG1(1);
 }

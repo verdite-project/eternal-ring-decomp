@@ -2,7 +2,8 @@
 #include "common.h"
 #include "entity/entity_act_d.h"
 
-EntityActDCtrl *entity_act_d_find_first_child(EntityActDCtrl *parent, EntityActDCtrl *ctrls, s32 count) {
+EntityActDCtrl *entity_act_d_find_first_child(
+        EntityActDCtrl *parent, EntityActDCtrl *ctrls, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {
@@ -10,5 +11,6 @@ EntityActDCtrl *entity_act_d_find_first_child(EntityActDCtrl *parent, EntityActD
             return &ctrls[i];
         }
     }
+
     return NULL;
 }

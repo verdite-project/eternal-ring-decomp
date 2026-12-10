@@ -7,7 +7,8 @@ void save_w32_i_clear_active(SaveW32ICmd *cmd) {
 }
 
 void save_w32_i_eval_atan2(SaveW32ICmd *cmd) {
-    save_w32_j_write_target_f32(&cmd->slots[1].target, atan2f(cmd->slots[0].value.as_f32, cmd->slots[1].value.as_f32));
+    save_w32_j_write_target_f32(
+            &cmd->slots[1].target, atan2f(cmd->slots[0].value.as_f32, cmd->slots[1].value.as_f32));
     cmd->active = 0;
 }
 

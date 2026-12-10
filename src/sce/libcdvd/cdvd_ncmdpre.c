@@ -12,8 +12,7 @@ extern int sceCdAppThreadId;
 extern struct ThreadParam sceCdAppThreadStat;
 extern sceSifRpcClientData D_01B77300;
 
-int ncmd_prechk(int cmd)
-{
+int ncmd_prechk(int cmd) {
     int w;
 
     cmd_sem_init();
@@ -21,14 +20,18 @@ int ncmd_prechk(int cmd)
         if (*(volatile int *)&SCE_CD_debug > 0) {
             printf("Ncmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, D_003513D8);
         }
+
         return 0;
     }
+
     D_003513D8 = cmd;
     ReferThreadStatus(sceCdAppThreadId, &sceCdAppThreadStat);
     if (sceCdSync(1) != 0) {
         SignalSema(*(volatile int *)&D_003513E0);
+
         return 0;
     }
+
     sceSifInitRpc(0);
     if (D_003513FC < 0) {
         for (;;) {
@@ -36,6 +39,7 @@ int ncmd_prechk(int cmd)
                 if (*(volatile int *)&SCE_CD_debug > 0) {
                     printf("Libcdvd bind err N CMD\n");
                 }
+
                 for (w = 0x100000; --w != -1;) {
                 }
             } else {
@@ -43,10 +47,12 @@ int ncmd_prechk(int cmd)
                     D_003513FC = 0;
                     break;
                 }
+
                 for (w = 0x100000; --w != -1;) {
                 }
             }
         }
     }
+
     return 1;
 }

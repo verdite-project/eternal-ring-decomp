@@ -11,7 +11,9 @@ s32 model_w46_i_sentinel_set_beam_alpha(ModelW46ICtrl *ctrl, f32 alpha) {
         if (alpha >= 1.0f) {
             ctrl->beam = NULL;
         }
+
         return 1;
     }
+
     return 0;
 }

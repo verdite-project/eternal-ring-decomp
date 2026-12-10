@@ -2,7 +2,8 @@
 #include "common.h"
 #include "model/model_w48_d.h"
 
-extern s32 entity_act_c_blend_or_play(ModelW48DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
+extern s32 entity_act_c_blend_or_play(ModelW48DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 blend_speed, s32 loop);
 // match: entity_ops.h omits trailing f32 volume parameter passed implicitly in $f12
 extern u8 entity_alloc_voice(ModelW48DCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(ModelW48DCtrl *ctrl);
@@ -32,13 +33,14 @@ void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelW48DActor *target) {
             entity_alloc_voice(ctrl, 3, 0x7F, target->pos, D_0035BA00);
             ctrl->step_state += 1;
         }
+
         break;
     case 1:
         entity_act_c_blend_or_play(ctrl, 0, 0x11, ctrl->step_timer, 4, D_00359340, 0);
         ctrl->turn_steps -= 1;
         if (ctrl->turn_steps < 0) {
             if ((entity_ctrl_dist_xz_to_target(ctrl) <= (target->reach + D_001FF46C[0] + 5.0f)) &&
-                (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= D_00359344)) {
+                    (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= D_00359344)) {
                 if (ctrl->hit_flag == 0) {
                     func_0012C208(ctrl, 3);
                     ctrl->turn_steps = 0xC;
@@ -46,20 +48,24 @@ void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelW48DActor *target) {
                     func_0012C208(ctrl, 4);
                     ctrl->turn_steps = 6;
                 }
+
                 func_00158480(0, target->pos, target->rot, 0x1E, 30.0f, 1024.0f);
                 ctrl->hit_flag += 1;
             }
         }
+
         if (entity_w31_d_scale_velocity_and_move(ctrl, D_0035B9F8) <= D_0035B9FC) {
             entity_w31_d_queue_step_handler(ctrl, model_combat_idle);
             entity_free_voice(ctrl, 1);
         }
+
         if ((ctrl->step_timer & 7) == 0) {
             effect_pos = target->pos;
             if (effect_is_within_arena(effect_pos) != 0) {
                 entity_spawn_effect_simple(0x19, effect_pos, target->rot);
             }
         }
+
         break;
     }
 }

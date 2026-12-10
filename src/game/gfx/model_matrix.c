@@ -37,8 +37,8 @@ void ModelXform_BuildShadowViewMatrix(ModelInstance *inst) {
     Matrix_Multiply(inst->view_mat, world_view_matrix, mat);
 }
 
-void ModelXform_BuildXyzViewMatrix(ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot,
-                                   sceVu0FVECTOR scale) {
+void ModelXform_BuildXyzViewMatrix(
+        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale) {
     sceVu0FVECTOR *spr_mat = (sceVu0FVECTOR *)EE_SPR_BASE;
 
     sceVu0CopyMatrix(spr_mat, identity_matrix);
@@ -52,8 +52,8 @@ void ModelXform_BuildXyzViewMatrix(ModelInstance *inst, sceVu0FVECTOR pos, sceVu
     Matrix_Multiply(inst->view_mat, world_view_matrix, inst->world_mat);
 }
 
-void ModelXform_BuildZyxViewMatrix(ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot,
-                                   sceVu0FVECTOR scale) {
+void ModelXform_BuildZyxViewMatrix(
+        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale) {
     sceVu0FVECTOR *spr_mat = (sceVu0FVECTOR *)EE_SPR_BASE;
 
     sceVu0CopyMatrix(spr_mat, identity_matrix);
@@ -67,8 +67,8 @@ void ModelXform_BuildZyxViewMatrix(ModelInstance *inst, sceVu0FVECTOR pos, sceVu
     Matrix_Multiply(inst->view_mat, world_view_matrix, inst->world_mat);
 }
 
-void ModelXform_BuildWorldMatrixScaled(ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot,
-                                       sceVu0FVECTOR scale) {
+void ModelXform_BuildWorldMatrixScaled(
+        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale) {
     sceVu0FVECTOR *spr_mat = (sceVu0FVECTOR *)EE_SPR_BASE;
 
     if (inst->flags2 & 0x4) {
@@ -91,8 +91,8 @@ void ModelXform_BuildWorldMatrixScaled(ModelInstance *inst, sceVu0FVECTOR pos, s
     }
 }
 
-void ModelXform_BuildBillboardViewMatrix(ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot,
-                                         sceVu0FVECTOR scale) {
+void ModelXform_BuildBillboardViewMatrix(
+        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale) {
     sceVu0FVECTOR *spr_mat = (sceVu0FVECTOR *)EE_SPR_BASE;
 
     sceVu0CopyMatrix(spr_mat, identity_matrix);
@@ -104,7 +104,8 @@ void ModelXform_BuildBillboardViewMatrix(ModelInstance *inst, sceVu0FVECTOR pos,
     Matrix_Multiply(inst->view_mat, world_view_matrix, inst->world_mat);
 }
 
-void ModelXform_BuildSkyBillboardMatrix(ModelInstance *inst, sceVu0FVECTOR rot, sceVu0FVECTOR scale) {
+void ModelXform_BuildSkyBillboardMatrix(
+        ModelInstance *inst, sceVu0FVECTOR rot, sceVu0FVECTOR scale) {
     sceVu0FVECTOR pos = { 0.0f, -160000.0f, 32768.0f, 1.0f };
     sceVu0FVECTOR *spr_mat = (sceVu0FVECTOR *)EE_SPR_BASE;
 
@@ -139,26 +140,27 @@ void Matrix_BuildEulerZyx(sceVu0FMATRIX out_mat, sceVu0FVECTOR rot) {
 }
 
 void Matrix_Multiply3x3(sceVu0FMATRIX dst, sceVu0FMATRIX lhs, sceVu0FMATRIX rhs) {
-    __asm__ volatile(
-        "lqc2 $vf1, 0x0(%1)\n"
-        "lqc2 $vf2, 0x10(%1)\n"
-        "lqc2 $vf3, 0x20(%1)\n"
-        "lqc2 $vf4, 0x30(%1)\n"
-        "lqc2 $vf22, 0x0(%2)\n"
-        "lqc2 $vf23, 0x10(%2)\n"
-        "lqc2 $vf24, 0x20(%2)\n"
-        "lqc2 $vf25, 0x30(%2)\n"
-        "vmulax.xyz ACC, $vf1, $vf22x\n"
-        "vmadday.xyz ACC, $vf2, $vf22y\n"
-        "vmaddz.xyz $vf22, $vf3, $vf22z\n"
-        "vmulax.xyz ACC, $vf1, $vf23x\n"
-        "vmadday.xyz ACC, $vf2, $vf23y\n"
-        "vmaddz.xyz $vf23, $vf3, $vf23z\n"
-        "vmulax.xyz ACC, $vf1, $vf24x\n"
-        "vmadday.xyz ACC, $vf2, $vf24y\n"
-        "vmaddz.xyz $vf24, $vf3, $vf24z\n"
-        "sqc2 $vf22, 0x0(%0)\n"
-        "sqc2 $vf23, 0x10(%0)\n"
-        "sqc2 $vf24, 0x20(%0)\n"
-        : : "r"(dst), "r"(lhs), "r"(rhs) : "memory");
+    __asm__ volatile("lqc2 $vf1, 0x0(%1)\n"
+                     "lqc2 $vf2, 0x10(%1)\n"
+                     "lqc2 $vf3, 0x20(%1)\n"
+                     "lqc2 $vf4, 0x30(%1)\n"
+                     "lqc2 $vf22, 0x0(%2)\n"
+                     "lqc2 $vf23, 0x10(%2)\n"
+                     "lqc2 $vf24, 0x20(%2)\n"
+                     "lqc2 $vf25, 0x30(%2)\n"
+                     "vmulax.xyz ACC, $vf1, $vf22x\n"
+                     "vmadday.xyz ACC, $vf2, $vf22y\n"
+                     "vmaddz.xyz $vf22, $vf3, $vf22z\n"
+                     "vmulax.xyz ACC, $vf1, $vf23x\n"
+                     "vmadday.xyz ACC, $vf2, $vf23y\n"
+                     "vmaddz.xyz $vf23, $vf3, $vf23z\n"
+                     "vmulax.xyz ACC, $vf1, $vf24x\n"
+                     "vmadday.xyz ACC, $vf2, $vf24y\n"
+                     "vmaddz.xyz $vf24, $vf3, $vf24z\n"
+                     "sqc2 $vf22, 0x0(%0)\n"
+                     "sqc2 $vf23, 0x10(%0)\n"
+                     "sqc2 $vf24, 0x20(%0)\n"
+            :
+            : "r"(dst), "r"(lhs), "r"(rhs)
+            : "memory");
 }

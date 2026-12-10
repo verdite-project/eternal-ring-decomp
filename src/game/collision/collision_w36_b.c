@@ -13,9 +13,11 @@ s32 collision_w36_b_should_engage_target(CollisionW36BCtrl *ctrl) {
     if (entity_w47_d_clamp_pos_radius(0, ctrl, ctrl->target_pos) != 0) {
         return 0;
     }
+
     if (collision_act_a_has_active_track(ctrl->parent) != 0) {
         return 1;
     }
+
     if (ctrl->patrol_mode == 0) {
         if (map_zone_c_get_parent_track_target(ctrl) != 0) {
             return 1;
@@ -25,5 +27,6 @@ s32 collision_w36_b_should_engage_target(CollisionW36BCtrl *ctrl) {
             return 1;
         }
     }
+
     return 0;
 }

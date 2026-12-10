@@ -9,6 +9,7 @@ int sceDevVu0GetVf(LibdevVu0Registers *registers) {
     if (sceDevVu0IsRunning()) {
         return 0;
     }
+
     // match: sqc2 stores the vector registers; a function that restores the others was surely meant to load them
     __asm__ __volatile__("sqc2 $vf0, 0x0(%0)" : : "r"(vectors));
     __asm__ __volatile__("sqc2 $vf1, 0x10(%0)" : : "r"(vectors));
@@ -86,5 +87,6 @@ int sceDevVu0GetVf(LibdevVu0Registers *registers) {
     LIBDEV_CTC2(value, vi14);
     value = registers->integer[15];
     LIBDEV_CTC2(value, vi15);
+
     return 1;
 }

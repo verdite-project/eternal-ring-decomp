@@ -55,7 +55,8 @@ typedef struct {
 } MapW47JCtrl;
 
 void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, MapW47JActor *actor);
-void map_w47_j_colossus_update_bone_fx(MapW47JActor *actor, MapW47JFxHandle **fx_slot, s32 bone_index, f32 *offset);
+void map_w47_j_colossus_update_bone_fx(
+        MapW47JActor *actor, MapW47JFxHandle **fx_slot, s32 bone_index, f32 *offset);
 f32 map_w47_j_hover_knockback_step(MapW47JCtrl *ctrl, MapW47JActor *actor);
 void map_w47_j_hover_ease_pitch(MapW47JCtrl *ctrl, f32 target_y, f32 rate);
 void map_w47_j_sentry_action_attack(MapW47JCtrl *ctrl, MapW47JActor *actor);
@@ -66,5 +67,4 @@ extern f32 D_0035BC58;
 extern f32 D_0035BDC4;
 extern f32 D_0035BDC8;
 extern f32 D_0035BDCC;
-
 #endif

@@ -13,6 +13,7 @@ void effect_emit_c_glow_init(EffectEmitCEffect *effect) {
     } else {
         clamped = effect->scale[0];
     }
+
     effect->scale[0] = clamped;
     effect->active = 1;
     Vector_Copy(effect->rot, effect->pos);

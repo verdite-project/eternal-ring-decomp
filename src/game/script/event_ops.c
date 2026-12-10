@@ -1,7 +1,6 @@
 #include "script/event_ops.h"
 
-void script_op_nop(ScriptOpContext *cmd) {
-}
+void script_op_nop(ScriptOpContext *cmd) {}
 
 void script_op_wait(ScriptOpContext *cmd) {
     cmd->slots[0].value.as_s32 -= 1;

@@ -6,7 +6,8 @@
 
 extern f32 entity_ctrl_add_local_velocity(EntityW31DCtrl *ctrl, f32 *local_delta, f32 max_speed);
 extern f32 entity_ctrl_add_forward_xz_vel(EntityW31DCtrl *ctrl, f32 speed, f32 max_speed);
-extern f32 entity_ctrl_add_strafe_xz_vel(EntityW31DCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
+extern f32 entity_ctrl_add_strafe_xz_vel(
+        EntityW31DCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
 // match: caller reads return value in $f0; entity_util4.c defines return type as void
 extern f32 entity_turn_toward_pos(EntityW31DCtrl *ctrl, f32 *target_pos, f32 turn_rate);
 extern f64 fabs(f64 value);
@@ -18,6 +19,7 @@ f32 entity_w31_d_move_local_velocity(EntityW31DCtrl *ctrl, f32 *local_delta, f32
     speed = entity_ctrl_add_local_velocity(ctrl, local_delta, max_speed);
     actor_pos = ctrl->actor->pos;
     Vector_Add(actor_pos, actor_pos, ctrl->velocity);
+
     return speed;
 }
 
@@ -28,10 +30,12 @@ f32 entity_w31_d_move_forward_xz_velocity(EntityW31DCtrl *ctrl, f32 speed, f32 m
     xz_speed = entity_ctrl_add_forward_xz_vel(ctrl, speed, max_speed);
     actor_pos = ctrl->actor->pos;
     Vector_Add(actor_pos, actor_pos, ctrl->velocity);
+
     return xz_speed;
 }
 
-f32 entity_w31_d_move_strafe_xz_velocity(EntityW31DCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
+f32 entity_w31_d_move_strafe_xz_velocity(
+        EntityW31DCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
     f32 xz_speed;
     EntityW31DActor *actor;
 
@@ -39,6 +43,7 @@ f32 entity_w31_d_move_strafe_xz_velocity(EntityW31DCtrl *ctrl, f32 strafe_speed,
     actor = ctrl->actor;
     actor->pos[0] += ctrl->velocity[0];
     actor->pos[2] += ctrl->velocity[2];
+
     return xz_speed;
 }
 
@@ -52,6 +57,7 @@ f32 entity_w31_d_scale_velocity_and_move(EntityW31DCtrl *ctrl, f32 scale) {
     xz_speed = sqrtf(ctrl->velocity[0] * ctrl->velocity[0] + ctrl->velocity[2] * ctrl->velocity[2]);
     actor_pos = ctrl->actor->pos;
     Vector_Add(actor_pos, actor_pos, velocity);
+
     return xz_speed;
 }
 
@@ -65,6 +71,7 @@ f32 entity_w31_d_scale_xz_velocity_and_move(EntityW31DCtrl *ctrl, f32 scale) {
     actor = ctrl->actor;
     actor->pos[0] += ctrl->velocity[0];
     actor->pos[2] += ctrl->velocity[2];
+
     return xz_speed;
 }
 

@@ -74,7 +74,6 @@ void map_stalker_action_submerge(MapEntityCtrl *ctrl, MapEntityActor *actor);
 void map_stalker_set_phase(MapEntityCtrl *ctrl, s8 phase);
 s8 map_stalker_get_phase(MapEntityCtrl *ctrl);
 void map_stalker_reset_swim(MapEntityCtrl *ctrl);
-
 void map_guardian_action_idle(MapEntityCtrl *ctrl);
 void map_guardian_branch_lunge(MapEntityCtrl *ctrl);
 void map_guardian_branch_approach(MapEntityCtrl *ctrl);
@@ -105,5 +104,4 @@ extern f32 D_0035BE04;
 extern f32 D_0035BE08;
 extern f32 D_0035BE0C;
 extern f32 D_0035BE10;
-
 #endif

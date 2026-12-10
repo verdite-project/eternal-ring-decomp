@@ -8,14 +8,13 @@ f32 enemy_w30_a_linked_dist_xz(EnemyW30ACtrl *ctrl) {
     if (linked == NULL) {
         return 0.0f;
     }
+
     return Vec_DistanceXZ(ctrl->actor->pos, linked->actor->pos);
 }
 
-void enemy_w30_a_nop_a(void) {
-}
+void enemy_w30_a_nop_a(void) {}
 
-void enemy_w30_a_nop_b(void) {
-}
+void enemy_w30_a_nop_b(void) {}
 
 s32 enemy_w30_a_dispatch_by_band(EnemyW30ACtrl *ctrl, void *mid_handler, void *far_handler) {
     switch (entity_ctrl_get_target_band(ctrl)) {

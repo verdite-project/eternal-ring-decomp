@@ -8,8 +8,7 @@ typedef struct {
 
 extern StrDesc scePackStreamDesc[10];
 
-long long _type2id(int type, int ch)
-{
+long long _type2id(int type, int ch) {
     long long id = 0;
     int sh = 0;
 
@@ -25,7 +24,9 @@ long long _type2id(int type, int ch)
             sh = 32;
             break;
         }
+
         id = scePackStreamDesc[type].id | ((long long)ch << sh);
     }
+
     return id;
 }

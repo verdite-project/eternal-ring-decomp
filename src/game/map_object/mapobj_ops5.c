@@ -6,11 +6,14 @@
 #include <libvu0.h>
 
 extern void entity_act_c_step_ctrl_masked(MapObjCtrl *ctrl, s32 slot_mask);
-extern s32 entity_act_c_blend_or_play(MapObjCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(
+        MapObjCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 // match: caller passes s32 args and ignores return value to match original codegen
-extern void entity_w30_e_spawn_aimed_spell_at_offset(MapObjCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
+extern void entity_w30_e_spawn_aimed_spell_at_offset(
+        MapObjCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 extern void entity_w31_a_update_actor_matrices(MapObjActor *actor);
-extern void entity_aim_bone_clamped_deg(MapObjActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+extern void entity_aim_bone_clamped_deg(
+        MapObjActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, MapObjBone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
@@ -20,7 +23,8 @@ extern void map_w31_b_set_wing_bones_visible(MapObjActor *actor, s32 flag);
 extern void map_w31_b_set_action_if_changed(MapObjCtrl *ctrl, void *handler);
 
 void mapobj_winged_spawn_bone14_fx(MapObjCtrl *ctrl) {
-    entity_w30_e_spawn_aimed_spell_at_offset(ctrl, 0xAC, 1, ctrl->actor->model->bones[14].mat[3], 0.0f, 10.0f);
+    entity_w30_e_spawn_aimed_spell_at_offset(
+            ctrl, 0xAC, 1, ctrl->actor->model->bones[14].mat[3], 0.0f, 10.0f);
 }
 
 s32 mapobj_winged_toggle_shot_anim(s32 anim_id) {
@@ -42,6 +46,7 @@ void mapobj_winged_update(MapObjCtrl *ctrl, MapObjActor *actor) {
         map_w31_b_set_wing_bones_visible(actor, 0);
         entity_act_c_step_ctrl_masked(ctrl, 4);
     }
+
     entity_act_c_step_ctrl_masked(ctrl, 1);
     mapobj_winged_update_wings(actor, ctrl->wing_tilt);
 }
@@ -92,13 +97,13 @@ void mapobj_winged_on_hit(MapObjCtrl *ctrl) {
     }
 }
 
-void mapobj_winged_nop(void) {
-}
+void mapobj_winged_nop(void) {}
 
 void mapobj_winged_on_damage(MapObjCtrl *ctrl, s32 hit_info) {
     if (ctrl->step_state == 0) {
         ctrl->track_target = 0;
         map_w31_b_set_action_if_changed(ctrl, map_w44_a_wing_nop);
     }
+
     effect_burst_run((EffectController *)ctrl, (void *)hit_info);
 }

@@ -10,6 +10,7 @@ s32 SaveData_UnpackBuffer(void) {
     if (pack_buf->valid != 1) {
         return 1;
     }
+
     Memory_CopyWords(game_clock_state, pack_buf->clock_state, 6);
     Memory_CopyWords(&player_render_work, pack_buf->render_work, 0x80);
     Memory_CopyWords(&game_work_state, pack_buf->game_work, 0x140);
@@ -26,5 +27,6 @@ s32 SaveData_UnpackBuffer(void) {
     game_work_state.pad26D[0x17] = 0;
     game_work_state.pad_mode_locked = 0;
     game_work_state.clock_pause_b = 0;
+
     return 0;
 }

@@ -6,8 +6,7 @@
 
 extern MCState _mbcont;
 
-void _outputFrame(int frame, int refCount)
-{
+void _outputFrame(int frame, int refCount) {
     MpegSys *p = _theSceMpeg->sys;
 
     if (refCount != 0) {
@@ -20,6 +19,7 @@ void _outputFrame(int frame, int refCount)
             } else {
                 top = _forwFrame;
             }
+
             _dispRefImage(top, frame - 1);
         } else {
             if (_picture_coding_type == 3) {
@@ -29,9 +29,11 @@ void _outputFrame(int frame, int refCount)
                 top = _forwTop;
                 bot = _forwBot;
             }
+
             _dispRefImageField(top, bot, frame - 1);
         }
     }
+
     if (p->ptmState == 1) {
         p->ptmState = 2;
     }

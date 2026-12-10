@@ -9,5 +9,4 @@ void Backdrop_DrawHorizonBand(void);
 void Backdrop_DrawDepthFogLayers(void);
 
 extern f32 D_001FF354[];
-
 #endif

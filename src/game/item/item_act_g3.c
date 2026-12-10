@@ -2,7 +2,8 @@
 #include "common.h"
 #include "item/item_act_g.h"
 
-void item_act_g_spawn_particles(s32 count, s32 type, ItemActGVec4 *pos, s32 extra_0, s32 extra_1, s32 extra_2, s32 extra_3) {
+void item_act_g_spawn_particles(s32 count, s32 type, ItemActGVec4 *pos, s32 extra_0, s32 extra_1,
+        s32 extra_2, s32 extra_3) {
     s32 i;
     s32 slot_idx;
     ItemActGParticle *particle;
@@ -22,6 +23,7 @@ void item_act_g_spawn_particles(s32 count, s32 type, ItemActGVec4 *pos, s32 extr
                 break;
             }
         }
+
         if (slot_idx == 0x800) {
             while (1) {
                 printf(D_003559B0);

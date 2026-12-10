@@ -9,25 +9,25 @@ typedef struct {
 } EnemyW41EActor;
 
 typedef struct {
-    u8 pad_00[8];     /* 0x000 */
-    s8 hit_applied;   /* 0x008 */
-    u8 pad_09[6];     /* 0x009 */
-    s8 track_target;  /* 0x00F */
+    u8 pad_00[8]; /* 0x000 */
+    s8 hit_applied; /* 0x008 */
+    u8 pad_09[6]; /* 0x009 */
+    s8 track_target; /* 0x00F */
     s32 action_timer; /* 0x010 */
-    s32 hit_count;    /* 0x014 */
-    s32 miss_count;   /* 0x018 */
-    u8 pad_1C[0x24];  /* 0x01C */
-    s32 turn_count;   /* 0x040 */
-    u8 pad_44[0x28];  /* 0x044 */
-    s16 step_timer;   /* 0x06C */
-    s16 step_state;   /* 0x06E */
+    s32 hit_count; /* 0x014 */
+    s32 miss_count; /* 0x018 */
+    u8 pad_1C[0x24]; /* 0x01C */
+    s32 turn_count; /* 0x040 */
+    u8 pad_44[0x28]; /* 0x044 */
+    s16 step_timer; /* 0x06C */
+    s16 step_state; /* 0x06E */
 } EnemyW41ECtrl;
 
 extern void enemy_w30_a_wyvern_alert(EnemyW41ECtrl *ctrl);
 // match: retail caller passes actor in $a0 to empty enemy_wyvern_nop stub
 extern void enemy_wyvern_nop(EnemyW41EActor *actor);
-extern s32 entity_act_c_blend_or_play(EnemyW41ECtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend,
-                                      f32 blend_speed, s32 loop);
+extern s32 entity_act_c_blend_or_play(EnemyW41ECtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(EnemyW41EActor *actor, s32 channel, s32 anim_id);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(EnemyW41ECtrl *ctrl);
 extern f32 entity_ctrl_dist_xz_to_target(EnemyW41ECtrl *ctrl);
@@ -46,5 +46,4 @@ extern f32 D_0035C120;
 extern f32 D_0035C124;
 
 void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor);
-
 #endif

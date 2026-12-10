@@ -2,5 +2,4 @@
 #include "common.h"
 #include "map_object/mapobj_act_b.h"
 
-void mapobj_act_b_noop_a(void) {
-}
+void mapobj_act_b_noop_a(void) {}

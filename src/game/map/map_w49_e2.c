@@ -2,7 +2,8 @@
 #include "common.h"
 #include "map/map_w49_e.h"
 
-extern s32 entity_act_c_blend_channels(MapW49ECtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_act_c_blend_channels(
+        MapW49ECtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_act_c_is_anim_finished(MapW49EActor *actor, s32 channel, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(MapW49ECtrl *ctrl, void *handler);
 extern f32 entity_w31_d_scale_xz_velocity_and_move(MapW49ECtrl *ctrl, f32 scale);
@@ -22,16 +23,19 @@ void map_w49_e_guardian_combo(MapW49ECtrl *ctrl, MapW49EActor *actor) {
             ctrl->hit_flag_a = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 1:
         entity_w31_d_scale_xz_velocity_and_move(ctrl, D_0035BDFC);
         if ((ctrl->hit_flag_a == 0) && (func_0012FC38(ctrl, 0, 2, 0x10) != 0)) {
             ctrl->hit_flag_a = 1;
         }
+
         if (entity_act_c_is_anim_finished(actor, 0, 8) != 0) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 20.0f);
@@ -40,14 +44,17 @@ void map_w49_e_guardian_combo(MapW49ECtrl *ctrl, MapW49EActor *actor) {
             ctrl->hit_flag_b = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 3:
         if ((ctrl->hit_flag_b == 0) && (func_0012FC38(ctrl, 1, 1, 0xD) != 0)) {
             ctrl->hit_flag_b = 1;
         }
+
         if (entity_act_c_is_anim_finished(actor, 0, 9) != 0) {
             entity_w31_d_queue_step_handler(ctrl, map_guardian_action_lunge);
         }
+
         break;
     }
 }

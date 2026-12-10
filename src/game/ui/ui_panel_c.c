@@ -11,11 +11,13 @@ void ui_panel_c_init_wind_blade(UiPanelCSpell *spell) {
     spell->speed = 10.0f;
     spell->drag = 0.002f;
     spell->scale = 0.5f;
-    rot_x = spell->rot[0] - (((5.0f * PI) / 180.0f) - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * ((10.0f * PI) / 180.0f)));
+    rot_x = spell->rot[0] - (((5.0f * PI) / 180.0f) - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) *
+                                                              ((10.0f * PI) / 180.0f)));
     spell->rot[0] = rot_x;
     rot_x -= (rot_x > PI) ? TWO_PI : ((rot_x < -PI) ? -TWO_PI : 0.0f);
     spell->rot[0] = rot_x;
-    rot_y = spell->rot[1] - (((5.0f * PI) / 180.0f) - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * ((10.0f * PI) / 180.0f)));
+    rot_y = spell->rot[1] - (((5.0f * PI) / 180.0f) - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) *
+                                                              ((10.0f * PI) / 180.0f)));
     spell->rot[1] = rot_y;
     rot_y -= (rot_y > PI) ? TWO_PI : ((rot_y < -PI) ? -TWO_PI : 0.0f);
     spell->rot[1] = rot_y;

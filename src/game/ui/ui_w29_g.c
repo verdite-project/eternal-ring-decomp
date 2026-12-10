@@ -10,12 +10,17 @@ s32 ui_w29_g_sync_actor_model_flag(UiW29GActorSlot *slot) {
     actor = slot->actor;
     if (actor->model_index == 0xFFFF) {
         actor->flags &= 0xFFDF;
+
         return 0;
     }
+
     if (((UiW29GModelSlot *)stage_model_slots)[actor->model_index].flags & 0x20) {
         actor->flags |= 0x20;
+
         return 1;
     }
+
     actor->flags &= 0xFFDF;
+
     return 0;
 }

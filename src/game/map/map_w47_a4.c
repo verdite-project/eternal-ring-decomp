@@ -14,5 +14,6 @@ s32 map_w47_a_is_target_in_aim_cone(MapW47ACtrl *ctrl) {
     if ((angles[0] <= limit) && (angles[1] <= limit)) {
         return 1;
     }
+
     return 0;
 }

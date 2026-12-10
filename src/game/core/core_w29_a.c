@@ -33,6 +33,7 @@ void core_w29_a_set_packet_tex0_context2(CoreW29AModelInstance *model, u8 *packe
                 cursor += vert_count * 0x40;
                 cursor += 0x10;
             } while (strip_count != 0);
+
             i++;
         } while (i < mesh_count);
     }
@@ -59,11 +60,13 @@ void core_w29_a_set_packet_prim_bits(CoreW29AModelInstance *model, u8 *packet_da
                 strip_count--;
                 cursor += 0x74;
                 vert_count = (u32)((tag_word & 0xEFFFFFFF) - 5) >> 2;
-                ((CoreW29AStripBits *)cursor)->bits = (((CoreW29AStripBits *)cursor)->bits & 0xFC07FFFF) | prim_bits;
+                ((CoreW29AStripBits *)cursor)->bits =
+                        (((CoreW29AStripBits *)cursor)->bits & 0xFC07FFFF) | prim_bits;
                 cursor += 0xC;
                 cursor += vert_count * 0x40;
                 cursor += 0x10;
             } while (strip_count != 0);
+
             i++;
         } while (i < mesh_count);
     }

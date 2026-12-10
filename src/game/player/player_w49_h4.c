@@ -7,13 +7,15 @@ void player_w49_h_spell_g_init(PlayerW49HSpell *spell) {
     ActiveActorSlot *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
-        (target_actor = func_0017C500(&dist)) == NULL ||
-        dist > 2048.0f ||
-        (spell->target_actor = target_actor, ring_cast_c_snap_target_to_ground(spell, dist) != 0)) {
+            (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
+            (spell->target_actor = target_actor,
+                    ring_cast_c_snap_target_to_ground(spell, dist) != 0)) {
         spell->timer = 0x40;
         spell->state = 4;
+
         return;
     }
+
     spell->active_slot = NULL;
     spell->state = 0;
     spell->dir_mode = 0;

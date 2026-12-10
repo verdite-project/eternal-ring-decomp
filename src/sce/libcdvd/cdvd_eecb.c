@@ -5,11 +5,12 @@ extern int sceCdCbThreadId;
 extern int sceCdAppThreadId;
 extern struct ThreadParam sceCdCbThreadParam;
 extern struct ThreadParam sceCdAppThreadStat;
+
 extern void _Cdvd_cbLoop(void *arg);
+
 extern char _gp[];
 
-int sceCdInitEeCB(int priority, void *stack, int stackSize)
-{
+int sceCdInitEeCB(int priority, void *stack, int stackSize) {
     int r = 1;
 
     if (sceCdCbThreadId == 0) {
@@ -26,5 +27,6 @@ int sceCdInitEeCB(int priority, void *stack, int stackSize)
         ChangeThreadPriority(sceCdCbThreadId, priority);
         r = 0;
     }
+
     return r;
 }

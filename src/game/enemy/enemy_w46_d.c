@@ -9,22 +9,25 @@ void enemy_w46_d_wyvern_takeoff_step(EnemyW46DCtrl *ctrl, EnemyW46DActor *actor)
         func_0012FA18(ctrl, 1, D_00359C10);
         ctrl->track_target = 0;
         ctrl->step_state++;
-        /* fall through */
+    /* fall through */
     case 1:
         if (entity_act_c_blend_channels(ctrl, 0xF, 2, ctrl->step_timer, 0xA, 0, D_00359C14) != 0) {
             if (actor->model->bones[11].state_id == 0x4E) {
                 func_0012FA18(ctrl, 6, D_00359C18);
             }
+
             if (entity_motion_op_ba30(actor, 2) != 0) {
                 ctrl->step_timer = 0;
                 ctrl->step_state++;
             }
         }
+
         break;
     case 2:
         if (ctrl->step_timer >= 0x5B) {
             entity_act_e_deactivate(ctrl);
         }
+
         break;
     }
 }

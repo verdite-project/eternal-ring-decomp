@@ -2,17 +2,17 @@
 #include <eekernel.h>
 #include <eeregs.h>
 
-void VSync(void)
-{
+void VSync(void) {
     volatile int *stat = INTC_STAT;
 
     *stat = 4;
-    while ((*stat & 4) == 0) {}
+    while ((*stat & 4) == 0) {
+    }
+
     *stat = 4;
 }
 
-long long VSync2(void)
-{
+long long VSync2(void) {
     volatile unsigned int flag;
     volatile unsigned long count;
     volatile int *stat;
@@ -21,7 +21,10 @@ long long VSync2(void)
     flag = 0;
     stat = INTC_STAT;
     *stat = 4;
-    while ((*stat & 4) == 0 && flag == 0) {}
+    while ((*stat & 4) == 0 && flag == 0) {
+    }
+
     *stat = 4;
+
     return count;
 }

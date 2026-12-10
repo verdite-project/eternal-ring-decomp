@@ -9,6 +9,7 @@ void enemy_w39_a_step_scatter(EnemyW39AEffect *effect) {
         effect->scale[2] = next_scale;
         effect->scale[1] = next_scale;
         effect->scale[0] = next_scale;
+
         return;
     }
 

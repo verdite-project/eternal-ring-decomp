@@ -56,6 +56,7 @@ f32 entity_set_velocity_toward(EntityUtilCtrl *ctrl, f32 *target_pos, f32 speed)
     move_angle = HALF_PI - yaw;
     ctrl->velocity[0] = cosf(move_angle) * speed;
     ctrl->velocity[2] = sinf(move_angle) * speed;
+
     return yaw;
 }
 
@@ -81,6 +82,7 @@ f32 entity_ctrl_add_local_velocity(EntityUtilCtrl *ctrl, f32 *local_delta, f32 m
         Vector_Scale(velocity, velocity, max_speed / speed);
         speed = max_speed;
     }
+
     return speed;
 }
 
@@ -92,5 +94,6 @@ f32 entity_clamp_vector_length(f32 *vec, f32 max_len) {
         Vector_Scale(vec, vec, max_len / len);
         len = max_len;
     }
+
     return len;
 }

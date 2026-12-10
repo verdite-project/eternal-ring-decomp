@@ -6,12 +6,14 @@ extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern void Vector_ApplyMatrix(f32 *dst, f32 matrix[4][4], f32 *src);
 extern void *entity_actor_spawn_local_effect(void *actor, s8 effect_id, f32 *local_pos);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void entity_w31_a_update_actor_matrices(void *actor);
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern s32 entity_w41_b_set_band_step_handler(
+        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
 extern void func_00142A68(void *ctrl, void *target);
 extern void map_w48_b_sentry_track(void *ctrl, void *actor);
@@ -31,9 +33,11 @@ void map_w31_j_stalker_update_orb(MapW31JStalkerCtrl *ctrl, MapW31JStalkerActor 
         if (orb == NULL) {
             return;
         }
+
         ctrl->orb_fx = orb;
         ctrl->orb_pos = orb->sub->pos;
     }
+
     entity_w31_a_update_actor_matrices(actor);
     Vector_ApplyMatrix(world_offset, actor->model->bones[11].mat, D_0032FEC0);
     Vector_Add(ctrl->orb_pos, world_offset, actor->model->bones[11].mat[3]);
@@ -56,6 +60,7 @@ void map_w31_j_sentry_init(MapW31JSentryCtrl *ctrl) {
     } else {
         ctrl->track_target = 0;
     }
+
     ctrl->cooldown = 0;
     ctrl->vel_x = 0;
     ctrl->vel_z = 0;
@@ -68,6 +73,7 @@ void map_w31_j_sentry_init(MapW31JSentryCtrl *ctrl) {
         ctrl->on_defend = (MapW31JSentryFn)sentry_scout_wait;
         ctrl->on_hit_b = ctrl->on_hit_a = map_w48_b_sentry_on_hit;
     }
+
     ctrl->on_update = sentry_scout_update;
     ctrl->state_flags |= 8;
     entity_w31_d_queue_step_handler(ctrl, map_w31_j_sentry_action);
@@ -76,8 +82,11 @@ void map_w31_j_sentry_init(MapW31JSentryCtrl *ctrl) {
 void map_w31_j_sentry_action(MapW31JSentryCtrl *ctrl) {
     if (ctrl->track_target != 0) {
         entity_w31_d_call_step_handler(ctrl, map_w48_b_sentry_track);
+
         return;
     }
+
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.1f);
-    entity_w41_b_set_band_step_handler(ctrl, func_00142A68, func_00142A68, ctrl->on_attack, ctrl->on_defend, NULL);
+    entity_w41_b_set_band_step_handler(
+            ctrl, func_00142A68, func_00142A68, ctrl->on_attack, ctrl->on_defend, NULL);
 }

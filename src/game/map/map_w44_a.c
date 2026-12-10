@@ -4,7 +4,8 @@
 
 extern void Vector_Normalize(void *dst, void *src);
 extern void Vector_Subtract(void *out, void *lhs, void *rhs);
-extern s32 entity_act_c_blend_channels(MapW44AGuardianCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
+extern s32 entity_act_c_blend_channels(MapW44AGuardianCtrl *ctrl, u32 channel, s32 anim_id,
+        s32 timer, s16 blend, s32 loop, f32 speed);
 extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern f32 entity_clamp_vector_length(f32 *vec, f32 max_len);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
@@ -32,11 +33,10 @@ s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, MapW44AActor *actor
     ctrl->fx_timer_b += 1;
     state_id = actor->model->bones[0].state_id;
     entity_act_c_blend_channels(ctrl, 3, 1, ctrl->fx_timer_b, 8, 1, 0.3f);
-
     switch (ctrl->work_timer) {
     case 0:
         ctrl->work_timer = 1;
-        /* fallthrough */
+    /* fallthrough */
     case 1:
         entity_w31_d_turn_toward_target(ctrl, 5.0f);
         ctrl->velocity[0] += dir[0] * D_0035BDF0;
@@ -48,12 +48,15 @@ s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, MapW44AActor *actor
         if (state_id == 1) {
             result = 1;
         }
+
         if (state_id == 0x10) {
             result = -1;
         }
+
         if (result != 0) {
             ctrl->work_timer = 3;
         }
+
         break;
     case 3:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
@@ -62,10 +65,12 @@ s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, MapW44AActor *actor
         if ((state_id == 7) || (state_id == 0x15)) {
             ctrl->work_timer = 1;
         }
+
         break;
     }
 
     actor->pos[0] += ctrl->velocity[0];
     actor->pos[2] += ctrl->velocity[2];
+
     return result;
 }

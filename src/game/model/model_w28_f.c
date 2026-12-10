@@ -3,11 +3,12 @@
 #include "model/model_w28_f.h"
 
 extern void Vector_Copy(f32 *dst, f32 *src);
-
-extern s32 entity_act_c_blend_or_play(ModelW28FCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(
+        ModelW28FCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
-extern s32 entity_act_c_try_play_anim(ModelW28FCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
+extern s32 entity_act_c_try_play_anim(
+        ModelW28FCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val);
 extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
@@ -15,17 +16,19 @@ extern f32 entity_ctrl_abs_yaw_diff_to_target(ModelW28FCtrl *ctrl);
 extern s32 entity_ctrl_apply_vertical_step(ModelW28FCtrl *ctrl, f32 delta_y);
 extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
-extern s32 entity_motion_op_b890(ModelW28FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        ModelW28FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern f32 entity_set_velocity_toward(ModelW28FCtrl *ctrl, f32 *target_pos, f32 speed);
 extern s32 effect_burst_run(ModelW28FCtrl *ctrl, void *target);
 extern s32 effect_push_step_primary(ModelW28FCtrl *ctrl, s32 anim_base);
-
 // match: caller passes s32 args and ignores return value to match original codegen
-extern void entity_w30_e_spawn_aimed_spell_at_offset(ModelW28FCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
+extern void entity_w30_e_spawn_aimed_spell_at_offset(
+        ModelW28FCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 extern void entity_w31_a_update_actor_matrices(void *actor);
-extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(ModelW28FActor *actor, s32 bone_idx, f32 *target_pos);
+extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(
+        ModelW28FActor *actor, s32 bone_idx, f32 *target_pos);
 extern void func_0012F9C0(ModelW28FCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ModelW28FCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_w44_e_set_forward_velocity(ModelW28FCtrl *ctrl, f32 param);
@@ -42,7 +45,8 @@ extern s32 model_w32_a_step_turn_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *targ
 extern void model_w32_a_aim_head(ModelW28FCtrl *ctrl, ModelW28FActor *target);
 extern void model_w32_a_aim_jaw(ModelW28FCtrl *ctrl, ModelW28FActor *target);
 // match: caller uses s32 return without module-private ModelW43HStepFn typedef
-extern s32 model_w43_h_queue_band_step_handler(ModelW28FCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern s32 model_w43_h_queue_band_step_handler(
+        ModelW28FCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void model_w32_a_play_step_sfx_on_frames(ModelW28FCtrl *ctrl, s32 frame_a, s32 frame_b);
 extern void model_w32_a_set_sub_handler(ModelW28FCtrl *ctrl, void *sub_handler);
 
@@ -54,15 +58,19 @@ void model_w28_f_walk_approach(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
             model_w28_f_reset_walk(ctrl);
             ctrl->step_state += 1;
         }
+
         return;
     case 1:
         if (model_w28_f_step_walk_cycle(ctrl, target) != 0) {
-            if (model_w43_h_queue_band_step_handler(ctrl, model_w28_f_melee_attack, model_w28_f_turn_to_target, model_w41_d_patrol, NULL, model_w41_d_idle_or_approach) == 0) {
+            if (model_w43_h_queue_band_step_handler(ctrl, model_w28_f_melee_attack,
+                        model_w28_f_turn_to_target, model_w41_d_patrol, NULL,
+                        model_w41_d_idle_or_approach) == 0) {
                 if (ctrl->aggro_flag != 0) {
                     entity_w31_d_queue_step_handler(ctrl, model_w28_f_turn_to_target);
                 }
             }
         }
+
         break;
     }
 }
@@ -72,11 +80,13 @@ void model_w28_f_turn_to_target(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     case 0:
         model_w32_a_reset_turn(ctrl);
         ctrl->step_state += 1;
-        /* fall through */
+    /* fall through */
     case 1:
         if (model_w32_a_step_turn_cycle(ctrl, target) != 0) {
-            model_w43_h_queue_band_step_handler(ctrl, model_w28_f_leap_attack, NULL, NULL, NULL, model_w41_d_idle_or_approach);
+            model_w43_h_queue_band_step_handler(
+                    ctrl, model_w28_f_leap_attack, NULL, NULL, NULL, model_w41_d_idle_or_approach);
         }
+
         break;
     }
 }
@@ -87,16 +97,19 @@ void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         ctrl->step_state += 1;
         ctrl->hit_flag = 0;
     }
+
     if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, D_003593FC) != 0) {
         ctrl->stance_flag = 1;
         if (target->skeleton->bone3_state == 1) {
             func_0012F9C0(ctrl, 2);
         }
+
         if (ctrl->hit_flag == 0) {
             if (func_0012FC38(ctrl, 0, 0, 0x1E) != 0) {
                 ctrl->hit_flag = 1;
             }
         }
+
         if (entity_motion_op_ba30(target, 8) != 0) {
             ctrl->attack_timer += 1;
             if (ctrl->attack_timer >= 0x14) {
@@ -114,8 +127,10 @@ void model_w28_f_leap_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     case 0:
         if (entity_ctrl_abs_yaw_diff_to_target(ctrl) >= D_00359400) {
             entity_w31_d_call_step_handler(ctrl, model_w28_f_turn_to_target);
+
             return;
         }
+
         func_0012F9C0(ctrl, 2);
         ctrl->hit_flag = 0;
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
@@ -125,26 +140,30 @@ void model_w28_f_leap_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         ctrl->step_state += 1;
         ctrl->step_height = D_0035BA58;
         ctrl->push_vec[1] = -D_0035BA54;
-        /* fall through */
+    /* fall through */
     case 1:
         entity_w31_d_scale_xz_velocity_and_move(ctrl, D_0035BA50);
         ctrl->push_vec[1] += ctrl->step_height;
         if ((ctrl->hit_flag == 0) && (func_0012FC38(ctrl, 1, 0x17, 0x2D) != 0)) {
             ctrl->hit_flag = 1;
         }
+
         if (entity_ctrl_apply_vertical_step(ctrl, ctrl->push_vec[1]) != 0) {
             ctrl->push_vec[1] = 0.0f;
             ctrl->ctrl_flags &= 0xF7;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         if (entity_motion_op_b890(ctrl, 0xC, ctrl->step_timer, 0x3C, 0, 0.25f) != 0) {
             ctrl->aggro_flag = 0;
             entity_w31_d_queue_step_handler(ctrl, model_w41_d_patrol);
         }
+
         break;
     }
+
     model_w32_a_play_step_sfx_on_frames(ctrl, 0x2C, 0x37);
 }
 
@@ -154,9 +173,12 @@ void model_w28_f_on_damage(ModelW28FCtrl *ctrl) {
         ctrl->aim_sub_flag = 0;
         model_w32_a_set_sub_handler(ctrl, model_w28_f_sub_damage_idle);
     }
+
     if (effect_push_step_primary(ctrl, 3) != 0) {
         model_w32_a_set_sub_handler(ctrl, model_w28_f_sub_watch_target);
-        model_w43_h_queue_band_step_handler(ctrl, model_w28_f_melee_attack, model_w28_f_turn_to_target, model_w28_f_turn_to_target, model_w28_f_turn_to_target, model_w41_d_idle_or_approach);
+        model_w43_h_queue_band_step_handler(ctrl, model_w28_f_melee_attack,
+                model_w28_f_turn_to_target, model_w28_f_turn_to_target, model_w28_f_turn_to_target,
+                model_w41_d_idle_or_approach);
     }
 }
 
@@ -170,11 +192,11 @@ void model_w28_f_on_death(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         ctrl->aim_sub_flag = 0;
         model_w32_a_set_sub_handler(ctrl, model_w28_f_sub_nop);
     }
+
     effect_burst_run(ctrl, target);
 }
 
-void model_w28_f_sub_nop(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
-}
+void model_w28_f_sub_nop(ModelW28FCtrl *ctrl, ModelW28FActor *target) {}
 
 void model_w28_f_sub_blend_idle(ModelW28FCtrl *ctrl) {
     entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->sub_timer, 0x14, D_00359404, 1);
@@ -190,14 +212,17 @@ void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         ctrl->sub_cooldown = entity_rand_range(0x3C, 0xB4);
         ctrl->sub_state += 1;
     }
+
     ctrl->sub_cooldown -= 1;
     if ((ctrl->sub_cooldown < 0) && (ctrl->active_flag != 0)) {
-        raw_angle = entity_w31_a_calc_bone_aim_yaw_wrapped(target, 0x11, ctrl->target_pos) + D_0035940C;
+        raw_angle =
+                entity_w31_a_calc_bone_aim_yaw_wrapped(target, 0x11, ctrl->target_pos) + D_0035940C;
         raw_angle -= (f32)(s32)(raw_angle / D_0035940C) * D_0035940C;
         abs_yaw = (f64)(raw_angle - D_00359410);
         if (abs_yaw < 0.0) {
             abs_yaw = -abs_yaw;
         }
+
         if (abs_yaw <= (f64)((20.0f * PI) / 180.0f)) {
             model_w32_a_set_sub_handler(ctrl, model_w28_f_sub_roar_attack);
         }
@@ -214,12 +239,15 @@ void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     case 0:
         if (ctrl->active_flag == 0) {
             model_w32_a_set_sub_handler(ctrl, model_w28_f_sub_watch_target);
+
             return;
         }
+
         if (entity_act_c_blend_or_play(ctrl, 1, 0xB, sub_timer, 0x14, 0.1f, 0) != 0) {
             sub_timer = 0;
             sub_state = 1;
         }
+
         break;
     case 1:
         skel = target->skeleton;
@@ -227,19 +255,24 @@ void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         if (bone_state == 0x28) {
             func_0012F9C0(ctrl, 3);
         } else if (bone_state == 0x2D) {
-            entity_w30_e_spawn_aimed_spell_at_offset(ctrl, 0x84, 2, skel->mouth_pos, 0.0f, entity_act_h_rand_signed_range_f32(0.0f, 100.0f));
+            entity_w30_e_spawn_aimed_spell_at_offset(ctrl, 0x84, 2, skel->mouth_pos, 0.0f,
+                    entity_act_h_rand_signed_range_f32(0.0f, 100.0f));
         } else if (entity_act_c_is_anim_finished(target, 1, 0xB) != 0) {
             sub_timer = 0;
             sub_state = 2;
         }
+
         break;
     case 2:
         if (sub_timer >= 0x1E) {
             model_w32_a_set_sub_handler(ctrl, model_w28_f_sub_watch_target);
+
             return;
         }
+
         break;
     }
+
     ctrl->sub_state = sub_state;
     ctrl->sub_timer = sub_timer;
 }
@@ -250,6 +283,7 @@ void model_w28_f_sub_damage_idle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         ctrl->aim_sub_flag = 0;
         ctrl->ctrl_flags &= 0xF7;
     }
+
     entity_act_c_try_play_anim(ctrl, 1, 3, 0, 0.3f);
 }
 
@@ -268,10 +302,12 @@ void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     if (ctrl->aim_head_flag != 0) {
         model_w32_a_aim_head(ctrl, target);
     }
+
     if (ctrl->aim_sub_flag != 0) {
         Vector_Copy(target->skeleton->jaw_pos, saved_jaw);
         model_w32_a_aim_jaw(ctrl, target);
     }
+
     ctrl->active_flag = 0;
 }
 
@@ -280,12 +316,15 @@ f32 model_w28_f_face_target(ModelW28FCtrl *ctrl, ModelW28FActor *target, f32 rat
 
     yaw -= (f32)(s32)(yaw / D_0035941C) * D_0035941C;
     yaw -= D_00359420;
-    entity_act_h_ease_angle_toward(&target->rot[1], yaw + ((D_0035BA30 * D_00359420) / 180.0f), rate);
+    entity_act_h_ease_angle_toward(
+            &target->rot[1], yaw + ((D_0035BA30 * D_00359420) / 180.0f), rate);
+
     return yaw;
 }
 
 s32 model_w28_f_step_idle_anim(ModelW28FCtrl *ctrl, s32 timer) {
-    return entity_motion_op_b890(ctrl, (ctrl->stance_flag != 0) ? 0xA : 0, timer, 0x14, 1, D_00359424);
+    return entity_motion_op_b890(
+            ctrl, (ctrl->stance_flag != 0) ? 0xA : 0, timer, 0x14, 1, D_00359424);
 }
 
 void model_w28_f_reset_walk(ModelW28FCtrl *ctrl) {
@@ -303,7 +342,7 @@ s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     case 0:
         entity_w44_e_set_forward_velocity(ctrl, D_0035BA20);
         walk_state = 1;
-        /* fall through */
+    /* fall through */
     case 1:
         model_w28_f_face_target(ctrl, target, 20.0f);
         entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BA24, D_0035BA28);
@@ -312,6 +351,7 @@ s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
                 walk_state = 2;
             }
         }
+
         break;
     case 2:
         model_w28_f_face_target(ctrl, target, 50.0f);
@@ -324,9 +364,12 @@ s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
             cycle_done = 1;
             ctrl->stance_flag ^= 1;
         }
+
         break;
     }
+
     ctrl->walk_state = walk_state;
     ctrl->walk_timer = walk_timer;
+
     return cycle_done;
 }

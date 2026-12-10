@@ -3,7 +3,6 @@
 #include "effect/effect_behav.h"
 
 extern void ring_update_prompt_param(s32 slot_idx, s32 item_id, f32 scale);
-
 extern s32 entity_w41_b_has_entity_id(EffectBehavCtrl *ctrl, s32 entity_id);
 extern s32 enemy_w44_i_count_active_spawns(EffectBehavCtrl *ctrl);
 
@@ -23,6 +22,7 @@ void effect_orb_update_child_rings(EffectBehavCtrl *ctrl) {
         if (entity_w41_b_has_entity_id(node, 0x30) != 0 && !(node->flags & 0x80)) {
             ring_update_prompt_param(node->voice_id, param, D_0035BFE0);
         }
+
         node = node->sibling;
     }
 }

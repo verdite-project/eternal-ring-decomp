@@ -4,13 +4,12 @@
 extern const char D_00357270[];
 extern const char D_00357298[];
 
-int func_001D5160(void)
-{
+int func_001D5160(void) {
     printf(D_00357270);
+
     return 0;
 }
 
-void func_001D5188(void)
-{
+void func_001D5188(void) {
     printf(D_00357298);
 }

@@ -28,7 +28,7 @@ void sound_w49_i_draw_hline(s32 pos_x, s32 pos_y, s32 width, s32 alpha) {
     pos[1] = (pos_y + 0x790) * 16;
     pos[4] = (pos_x + x_end) * 16;
     pos[5] = (pos_y + 0x791) * 16;
-    func_00178700(rgba, (s32 (*)[4])pos, 0x400788055D30A640ULL, tex_uv, 0x302B4000, 1);
+    func_00178700(rgba, (s32(*)[4])pos, 0x400788055D30A640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 }

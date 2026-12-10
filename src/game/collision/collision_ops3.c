@@ -14,6 +14,7 @@ void sentry_scout_on_death(SentryScoutCtrl *ctrl, void *target) {
         master->health = 0;
         entity_w31_d_queue_step_handler(master, master->on_death);
     }
+
     effect_burst_run(ctrl, target);
 }
 

@@ -7,6 +7,8 @@ int MovieReadBuf_EndGet(MovieReadBuffer *buffer, int size) {
     if (size < taken) {
         taken = size;
     }
+
     buffer->count -= taken;
+
     return taken;
 }

@@ -4,11 +4,11 @@
 #include <libdma.h>
 #include "gfx/vu1_upload.h"
 
-#define SEND_VU1_PROGRAM(program_addr)       \
-    channel = sceDmaGetChan(1);              \
-    channel->chcr |= D_CHCR_TTE;             \
+#define SEND_VU1_PROGRAM(program_addr)        \
+    channel = sceDmaGetChan(1);               \
+    channel->chcr |= D_CHCR_TTE;              \
     sceDmaSend(channel, (u32)(program_addr)); \
-    while (*D1_CHCR & D_CHCR_STR) {          \
+    while (*D1_CHCR & D_CHCR_STR) {           \
     }
 
 void Vu1_UploadMicroprograms(void) {

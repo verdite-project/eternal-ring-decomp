@@ -6,7 +6,6 @@ extern void collision_act_b_idle_nop(void *ctrl);
 extern void collision_act_b_on_die(void *ctrl);
 extern void collision_act_b_on_hit(void *ctrl);
 extern void collision_w47_b_serpent_fall_step(void *ctrl, void *actor);
-
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 channel_mask);
 extern void entity_act_e_deactivate(void *ctrl);
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
@@ -15,8 +14,10 @@ extern u8 entity_alloc_voice(void *slot, s32 index, s32 param_a, f32 *pos, f32 v
 extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
 extern void entity_free_voice(void *slot, s32 stop_flag);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
+extern s32 entity_motion_op_b890(
+        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern f32 entity_ping_pong_deg(
+        s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
 extern s32 entity_play_sfx_1c6(void *slot);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
@@ -31,6 +32,7 @@ void collision_w37_a_fall_step(CollisionW37ACtrl *ctrl, CollisionW37AActor *acto
         entity_play_sfx_1c6(ctrl);
         ctrl->step_state += 1;
     }
+
     entity_motion_op_b890(ctrl, 2, ctrl->step_timer, 5, 0, 0.4f);
     entity_act_h_ease_angle_toward(&actor->rot[0], -1.5707963f, 15.0f);
     next_vel_y = ctrl->velocity[1] + ctrl->fall_accel;
@@ -68,6 +70,7 @@ void collision_w37_a_wing_flap_update(CollisionW37ACtrl *ctrl, CollisionW37AActo
     } else {
         collision_w37_a_stop_voice(ctrl, 0);
     }
+
     entity_act_c_step_ctrl_masked(ctrl, 1);
 }
 

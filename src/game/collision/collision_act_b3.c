@@ -8,21 +8,24 @@ extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern void Vector_ApplyMatrix(f32 *dst, f32 matrix[4][4], f32 *src);
 extern void Vector_Copy(f32 *dst, f32 *src);
-
-extern void entity_aim_bone_euler(CollisionActBActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
+extern void entity_aim_bone_euler(
+        CollisionActBActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
 extern void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos);
 extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);
-
 extern void entity_act_c_step_ctrl_masked(CollisionActBCtrl *ctrl, s32 slot);
 extern s32 func_0012B540(CollisionActBActor *actor, s32 param_a, s32 param_b, s32 param_c);
-extern s32 entity_act_c_blend_or_play(CollisionActBCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(CollisionActBCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 speed, s32 unused);
 extern void *func_0012C360(CollisionActBCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(CollisionActBActor *actor, s32 bone_idx, f32 *target_pos);
-extern void func_00130D68(CollisionActBActor *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
+extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(
+        CollisionActBActor *actor, s32 bone_idx, f32 *target_pos);
+extern void func_00130D68(
+        CollisionActBActor *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
 extern void entity_act_e_init_targets(void *ctrl);
-extern void collision_act_c_calc_head_target(f32 *out_pos, CollisionActBCtrl *ctrl, CollisionActBActor *actor);
+extern void collision_act_c_calc_head_target(
+        f32 *out_pos, CollisionActBCtrl *ctrl, CollisionActBActor *actor);
 extern void func_00140250(CollisionActBActor *actor, f32 *pos);
 extern void func_001407F0(CollisionActBCtrl *ctrl_a, CollisionActBCtrl *ctrl_b);
 
@@ -35,6 +38,7 @@ void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, CollisionActBActor *acto
         ctrl->idle_timer = 0;
         ctrl->step_state += 1;
     }
+
     entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x1E, 0.1f, 0);
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x3C, 0.05f, 1);
     collision_act_c_calc_head_target(target_pos, ctrl, actor);
@@ -69,16 +73,18 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *ac
         ctrl->aim_z_offset = -D_0035BB70;
         func_0012B540(actor, 1, 2, 0);
         ctrl->step_state += 1;
-        /* fall through */
+    /* fall through */
     case 1:
         ctrl->aim_z_offset *= D_0035BB74;
         if (Vec_DistanceXZ(ctrl->target_pos, actor->model->bones[17].mat[3]) < D_0035BB50) {
             ctrl->aim_z_offset = -D_0035BB40;
         }
+
         entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x14, 0.1f, 0);
         if (entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->step_timer, 0x1E, 0.05f, 0) != 0) {
             update_target = 0;
         }
+
         if (ctrl->step_timer >= 0x3D) {
             f32 aim_y;
 
@@ -96,6 +102,7 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *ac
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         ctrl->aim_y_offset *= D_0035BB7C;
@@ -105,6 +112,7 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *ac
         } else {
             update_target = 0;
         }
+
         break;
     case 3:
         ctrl->aim_y_offset *= D_0035BB7C;
@@ -112,6 +120,7 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *ac
         if (ctrl->step_timer >= 0x3D) {
             entity_w31_d_queue_step_handler(ctrl, collision_act_b_boss_idle);
         }
+
         break;
     }
 
@@ -120,6 +129,7 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *ac
         ctrl->aim_pos[1] = ctrl->target_pos[1];
         ctrl->aim_pos[2] = ctrl->target_pos[2];
     }
+
     aim_pos[0] = ctrl->aim_pos[0];
     aim_pos[1] = ctrl->aim_pos[1];
     aim_pos[2] = ctrl->aim_pos[2];
@@ -158,9 +168,11 @@ void collision_act_b_boss_sync_parts(CollisionActBCtrl *ctrl, u16 flags) {
     if (entity_w41_b_has_entity_id(other, other_type) == 0) {
         return;
     }
+
     if (flags & 0x10) {
         entity_act_e_init_targets(other);
     }
+
     collision_act_b_sync_part_hp(other, ctrl, 2);
     collision_act_b_sync_part_hp(other, ctrl, 4);
     collision_act_b_sync_part_hp(other, ctrl, 5);
@@ -184,10 +196,12 @@ void collision_act_b_boss_on_die(CollisionActBCtrl *ctrl, CollisionActBActor *ac
     if (ctrl->step_state == 0) {
         ctrl->velocity[1] = -D_0035BB60;
     }
+
     entity_act_c_blend_or_play(ctrl, 1, 3, ctrl->step_timer, 4, 0.4f, 0);
     if (effect_sfx_motion_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, collision_act_b_boss_idle);
     }
+
     Vector_Copy(bone_pos, actor->model->bones[23].mat[3]);
     bone_pos[1] += ctrl->velocity[1];
     ctrl->velocity[1] *= D_0035BB64;

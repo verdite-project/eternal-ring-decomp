@@ -2,14 +2,15 @@
 #include <sifrpc.h>
 
 extern int _lf_bind(void);
+
 extern sceSifRpcClientData sceLfCd;
 extern int sceLfBuf[128];
 
-int sceSifSetIopAddr(int addr, void *val, int type)
-{
+int sceSifSetIopAddr(int addr, void *val, int type) {
     if (_lf_bind() < 0) {
         return 0xFFFF0000;
     }
+
     sceLfBuf[0] = addr;
     sceLfBuf[1] = type;
     if (type == 0) {
@@ -21,8 +22,10 @@ int sceSifSetIopAddr(int addr, void *val, int type)
     } else {
         return 0xFFFEFFFE;
     }
+
     if (sceSifCallRpc(&sceLfCd, 2, 0, sceLfBuf, 0x20, sceLfBuf, 0x10, 0, 0) < 0) {
         return 0xFFFEFFFF;
     }
+
     return 0;
 }

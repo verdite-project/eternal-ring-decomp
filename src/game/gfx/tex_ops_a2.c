@@ -20,13 +20,17 @@ void tex_ops_a_load_slot_buffers(s32 slot) {
         FlushCache(0);
         sceGsExecLoadImage(&load_img, D_002748C0 + (slot << 16));
     }
+
     D_0035B8E4 = (D_0035B8E4 == 0);
 }
 
-u8 *tex_ops_a_bind_anim_guarded(s32 guard_flag, u8 *data, TexOpsAModelInstance *model, s32 relocate) {
+u8 *tex_ops_a_bind_anim_guarded(
+        s32 guard_flag, u8 *data, TexOpsAModelInstance *model, s32 relocate) {
     if (System_GuardCheckStubA(guard_flag, data) != 0) {
         printf(D_003541B0);
+
         return data;
     }
+
     return func_001126A0(data, model, relocate);
 }

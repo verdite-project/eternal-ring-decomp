@@ -12,6 +12,7 @@ void player_w48_h_beam_charge_update(PlayerW48HSpell *spell) {
     if (spell->timer == 0x3C) {
         spell->se_slot = sound_ops_a_play_se_loop(0x20E, 0x48006C);
     }
+
     effect_particle_params.life = 1;
     effect_particle_params.ctrl = 0;
     effect_particle_params.fade = 0;
@@ -24,6 +25,7 @@ void player_w48_h_beam_charge_update(PlayerW48HSpell *spell) {
             func_001132B0((s32)effect_slot->actor);
         }
     }
+
     if (spell->timer == 1) {
         spell->state = 1;
         spell->timer = 0x29;

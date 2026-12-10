@@ -13,6 +13,7 @@ void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_
     if (item_id == 0) {
         return;
     }
+
     coords[0][3] = 0;
     coords[0][2] = 0;
     coords[1][3] = 0;
@@ -20,18 +21,23 @@ void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_
     if (category == 0) {
         desc_id = item_id + 0x44C;
     }
+
     if (category == 1) {
         desc_id = item_id + 0x64;
     }
+
     if (category == 2) {
         desc_id = item_id + 0x3E8;
     }
+
     if (category == 3) {
         desc_id = item_id + 0x384;
     }
+
     if (category == 1 && item_id == 0x7F) {
         desc_id = 0x64;
     }
+
     if (item_act_g_poll_cd_read() == desc_id) {
         func_00110748(0, 1, 0, 1, 0, 1);
         coords[0][3] = 0;
@@ -55,22 +61,31 @@ void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_
         while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
         }
     }
+
     switch (category) {
     case 0:
-        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 6, (s32)(item_info_table + (item_id << 7) + 4), 0x774);
-        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 0x12, (s32)(item_info_table + (item_id << 7) + 0x18), 0x555);
+        item_act_h_draw_text_fmt_c(
+                pos_x + 0x50, pos_y + 6, (s32)(item_info_table + (item_id << 7) + 4), 0x774);
+        item_act_h_draw_text_fmt_c(
+                pos_x + 0x50, pos_y + 0x12, (s32)(item_info_table + (item_id << 7) + 0x18), 0x555);
         break;
     case 1:
-        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 6, (s32)(spell_entry_table + (item_id << 8) + 0x40), 0x774);
-        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 0x12, (s32)(spell_entry_table + (item_id << 8) + 0x58), 0x555);
+        item_act_h_draw_text_fmt_c(
+                pos_x + 0x50, pos_y + 6, (s32)(spell_entry_table + (item_id << 8) + 0x40), 0x774);
+        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 0x12,
+                (s32)(spell_entry_table + (item_id << 8) + 0x58), 0x555);
         break;
     case 2:
-        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 6, (s32)(magic_info_table + (item_id << 7) + 4), 0x774);
-        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 0x12, (s32)(magic_info_table + (item_id << 7) + 0x1C), 0x555);
+        item_act_h_draw_text_fmt_c(
+                pos_x + 0x50, pos_y + 6, (s32)(magic_info_table + (item_id << 7) + 4), 0x774);
+        item_act_h_draw_text_fmt_c(
+                pos_x + 0x50, pos_y + 0x12, (s32)(magic_info_table + (item_id << 7) + 0x1C), 0x555);
         break;
     case 3:
-        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 6, (s32)(ring_info_table + (item_id << 8) + 0x3C), 0x774);
-        item_act_h_draw_text_fmt_c(pos_x + 0x50, pos_y + 0x12, (s32)(ring_info_table + (item_id << 8) + 0x50), 0x555);
+        item_act_h_draw_text_fmt_c(
+                pos_x + 0x50, pos_y + 6, (s32)(ring_info_table + (item_id << 8) + 0x3C), 0x774);
+        item_act_h_draw_text_fmt_c(
+                pos_x + 0x50, pos_y + 0x12, (s32)(ring_info_table + (item_id << 8) + 0x50), 0x555);
         break;
     }
 }

@@ -7,13 +7,14 @@
 
 extern f32 cosf(f32 x);
 extern f32 sinf(f32 x);
-
-extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 speed, s32 unused);
 extern void entity_w31_a_update_actor_matrices(MapObjBehavActor *actor);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, MapObjBehavBone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
-extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, MapObjBehavCtrl *ctrl, f32 *pos); // match: out is f32 *vec
+extern s32 entity_w46_h_clamp_and_check_pos(
+        f32 *out, MapObjBehavCtrl *ctrl, f32 *pos); // match: out is f32 *vec
 extern s32 entity_w31_d_queue_step_handler(MapObjBehavCtrl *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(MapObjBehavCtrl *ctrl);
 extern void entity_act_e_deactivate(MapObjBehavCtrl *ctrl);
@@ -27,6 +28,7 @@ void mapobj_flyer_on_hit(MapObjBehavCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ctrl->move_active = 0;
     }
+
     ctrl->velocity[1] += 0.1f;
     if (effect_sfx_and_step_motion((EffectController *)ctrl, 3, 1) != 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w41_h_flyer_hover);
@@ -37,6 +39,7 @@ void mapobj_flyer_on_die(MapObjBehavCtrl *ctrl) {
     if (ctrl->step_state == 0) {
         ctrl->step_state += 1;
     }
+
     if (ctrl->step_timer >= 0x3D) {
         entity_act_e_deactivate(ctrl);
     }
@@ -49,9 +52,11 @@ s32 mapobj_flyer_is_idle_state(MapObjBehavCtrl *ctrl) {
 s32 mapobj_flyer_get_alert_level(MapObjBehavCtrl *ctrl) {
     void *handler = entity_w31_d_get_step_handler(ctrl);
 
-    if ((handler == map_w41_h_flyer_takeoff) || (handler == ctrl->on_damage) || (handler == mapobj_flyer_on_die)) {
+    if ((handler == map_w41_h_flyer_takeoff) || (handler == ctrl->on_damage) ||
+            (handler == mapobj_flyer_on_die)) {
         return 2;
     }
+
     return 1;
 }
 
@@ -60,7 +65,9 @@ s32 mapobj_flyer_play_anim_a(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 f
         ctrl->aim_active = anim_id;
         ctrl->motion_timer_a = 0;
     }
-    return entity_act_c_blend_or_play(ctrl, 0, (u8)anim_id, ctrl->motion_timer_a, (s16)blend, speed, flags);
+
+    return entity_act_c_blend_or_play(
+            ctrl, 0, (u8)anim_id, ctrl->motion_timer_a, (s16)blend, speed, flags);
 }
 
 s32 mapobj_flyer_play_anim_b(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed) {
@@ -68,7 +75,9 @@ s32 mapobj_flyer_play_anim_b(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 f
         ctrl->track_active = anim_id;
         ctrl->motion_timer_b = 0;
     }
-    return entity_act_c_blend_or_play(ctrl, 1, (u8)anim_id, ctrl->motion_timer_b, (s16)blend, speed, flags);
+
+    return entity_act_c_blend_or_play(
+            ctrl, 1, (u8)anim_id, ctrl->motion_timer_b, (s16)blend, speed, flags);
 }
 
 void mapobj_flyer_tilt_wings(MapObjBehavActor *actor, f32 pitch_angle) {

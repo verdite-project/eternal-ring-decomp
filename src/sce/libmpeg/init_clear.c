@@ -7,6 +7,7 @@
 #include <libipu.h>
 
 extern int sceMpegSprBase;
+
 extern struct mbcontInit {
     int refBuf0;
     int ipuBuf0;
@@ -17,9 +18,9 @@ extern struct mbcontInit {
     float cur;
 } _mbcont;
 
-void _clearOnce(void)
-{
+void _clearOnce(void) {
     int v;
+
     _ipuSetMPEG1(1);
     v = sceMpegSprBase;
     _mbcont.refBuf0 = v;

@@ -9,10 +9,10 @@ void collision_w39_h_flyer_update(CollisionW39HCtrl *ctrl, CollisionW39HActor *a
     if (ctrl->action_timer != 0) {
         ctrl->action_timer--;
     }
+
     entity_act_c_step_ctrl(ctrl, actor);
-    entity_act_h_ease_angle_toward(
-        &actor->model->bones[0].rot[2],
-        (-((D_0035BA8C * D_003594B0) / 180.0f) * ctrl->turn_rate) / ((D_0035BA7C * D_003594B0) / 180.0f),
-        2.0f
-    );
+    entity_act_h_ease_angle_toward(&actor->model->bones[0].rot[2],
+            (-((D_0035BA8C * D_003594B0) / 180.0f) * ctrl->turn_rate) /
+                    ((D_0035BA7C * D_003594B0) / 180.0f),
+            2.0f);
 }

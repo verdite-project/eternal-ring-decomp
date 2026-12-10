@@ -7,9 +7,12 @@
     (((index) + (size) - (start)) % (size) >= 0 && ((index) + (size) - (start)) % (size) < (count))
 
 int MovieStream_GetBlockIndex(MovieStreamBuffer *stream, u32 address) {
-    if (address == ((u32)(stream->block_count * sizeof(MovieDmaTag) + (u32)stream->tags + sizeof(MovieDmaTag)) & EE_PHYSICAL_ADDRESS_MASK)) {
+    if (address == ((u32)(stream->block_count * sizeof(MovieDmaTag) + (u32)stream->tags +
+                            sizeof(MovieDmaTag)) &
+                           EE_PHYSICAL_ADDRESS_MASK)) {
         return 0;
     }
+
     return (address - (u32)stream->data) / 0x800;
 }
 
@@ -30,7 +33,7 @@ void Movie_SetDmaTag(MovieDmaTag *dma_tag, u32 address, u32 tag_id, u32 qwc) {
 }
 
 int MovieStream_Init(MovieStreamBuffer *stream, u8 *data, MovieDmaTag *tags, int block_count,
-                     MovieTimeStamp *stamps, int stamp_capacity) {
+        MovieTimeStamp *stamps, int stamp_capacity) {
     struct SemaParam sema_param;
     int i;
 
@@ -53,16 +56,19 @@ int MovieStream_Init(MovieStreamBuffer *stream, u8 *data, MovieDmaTag *tags, int
         stamps[i].pos = 0;
         stamps[i].len = 0;
     }
+
     sema_param.initCount = 1;
     sema_param.maxCount = 1;
     stream->sema = CreateSema(&sema_param);
     for (i = 0; i < stream->block_count; i++) {
         Movie_SetDmaTag(&tags[i], (u32)(data + i * 0x800), 3, 0x80);
     }
+
     Movie_SetDmaTag(&tags[i], (u32)tags & EE_PHYSICAL_ADDRESS_MASK, 2, 0);
     *D4_MADR = (u32)stream->data & EE_PHYSICAL_ADDRESS_MASK;
     *D4_TADR = (u32)stream->tags & EE_PHYSICAL_ADDRESS_MASK;
     Movie_SetD4Chcr(D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN);
+
     return TRUE;
 }
 
@@ -81,15 +87,18 @@ int MovieStream_Reset(MovieStreamBuffer *stream) {
     for (i = 0; i < stream->block_count; i++) {
         Movie_SetDmaTag((MovieDmaTag *)stream->tags + i, (u32)(stream->data + i * 0x800), 3, 0x80);
     }
-    Movie_SetDmaTag((MovieDmaTag *)stream->tags + i, (u32)stream->tags & EE_PHYSICAL_ADDRESS_MASK, 2, 0);
+
+    Movie_SetDmaTag(
+            (MovieDmaTag *)stream->tags + i, (u32)stream->tags & EE_PHYSICAL_ADDRESS_MASK, 2, 0);
     *D4_MADR = (u32)stream->data & EE_PHYSICAL_ADDRESS_MASK;
     *D4_TADR = (u32)stream->tags & EE_PHYSICAL_ADDRESS_MASK;
     Movie_SetD4Chcr(D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN);
+
     return TRUE;
 }
 
-void MovieStream_BeginPut(MovieStreamBuffer *stream, u8 **first, int *first_size, u8 **second,
-                          int *second_size) {
+void MovieStream_BeginPut(
+        MovieStreamBuffer *stream, u8 **first, int *first_size, u8 **second, int *second_size) {
     int write_pos;
     int until_end;
     int free_size;
@@ -98,7 +107,8 @@ void MovieStream_BeginPut(MovieStreamBuffer *stream, u8 **first, int *first_size
     WaitSema(stream->sema);
     reserved = stream->dma_count + 2;
     free_size = (stream->block_count - reserved) * 0x800 - stream->read_bytes;
-    write_pos = ((stream->dma_start + stream->dma_count) * 0x800 + stream->read_bytes) % stream->data_size;
+    write_pos = ((stream->dma_start + stream->dma_count) * 0x800 + stream->read_bytes) %
+                stream->data_size;
     until_end = stream->data_size - write_pos;
     if (until_end >= free_size) {
         *first = (u8 *)(MOVIE_STREAM_DATA_ADDRESS(stream) + write_pos);
@@ -111,6 +121,7 @@ void MovieStream_BeginPut(MovieStreamBuffer *stream, u8 **first, int *first_size
         *second = (u8 *)MOVIE_STREAM_DATA_ADDRESS(stream);
         *second_size = free_size - (stream->data_size - write_pos);
     }
+
     SignalSema(stream->sema);
 }
 
@@ -120,4 +131,3 @@ void MovieStream_EndPut(MovieStreamBuffer *stream, int size) {
     stream->total_bytes = size + stream->total_bytes;
     SignalSema(stream->sema);
 }
-

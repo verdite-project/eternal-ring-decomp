@@ -29,14 +29,16 @@ void ring_spell_snare_init(RingSpell *spell) {
     unused_scale = player_spell_scale_vec4;
     unused_color = effect_color_128_vec4;
     if (menu_spell_find_matching_slot(spell) != NULL ||
-        (target_actor = func_0017C500(&dist)) == NULL ||
-        dist > 2048.0f ||
-        (spell->target_actor = target_actor, ring_cast_c_snap_target_floor(spell, dist) != 0) ||
-        (ring_cast_c_calc_front_pos(spell, pos), effect_w29_b_check_floor(pos, &hit_flag) != 0)) {
+            (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
+            (spell->target_actor = target_actor, ring_cast_c_snap_target_floor(spell, dist) != 0) ||
+            (ring_cast_c_calc_front_pos(spell, pos),
+                    effect_w29_b_check_floor(pos, &hit_flag) != 0)) {
         spell->timer = 0x40;
         spell->state = 3;
+
         return;
     }
+
     spell->active_slot = NULL;
     spell->state = 0;
     spell->timer = 0x96;
@@ -58,15 +60,18 @@ void ring_spell_snare_charge(RingSpell *spell) {
     } else {
         scale = 1.0f;
     }
+
     ring_cast_c_spawn_charge_orb(spell, scale);
     if (spell->timer == 1) {
         spell->state = 1;
         spell->timer = 0x21;
     }
+
     if ((game_frame_counter & 3) == 0) {
         ring_cast_c_calc_front_pos(spell, pos);
         ring_cast_c_spawn_random_spark(pos);
     }
+
     if (spell->timer == 0x96) {
         sound_ops_a_play_se_3d(0x206, 0x380060, spell->pos, 2560.0f);
     }
@@ -83,6 +88,7 @@ void ring_spell_snare_lock(RingSpell *spell) {
         sound_ops_a_play_se_3d(0x20D, 0x30007F, spell->pos, 2560.0f);
         sound_ops_a_play_se_3d(0x20D, 0x440070, spell->pos, 2560.0f);
     }
+
     if (spell->timer == 1) {
         spell->timer = 0xB5;
         spell->state = 2;

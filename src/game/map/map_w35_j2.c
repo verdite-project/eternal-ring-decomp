@@ -12,13 +12,16 @@ void map_w35_j_check_target_in_sight(MapW35JCtrl *ctrl, MapW35JHit *hit) {
     if (hit->owner == ctrl) {
         return;
     }
+
     func_0012CB70(local_pos, ctrl->actor, hit->hit_pos);
     if (local_pos[2] < 0.0f) {
         return;
     }
+
     if ((local_pos[1] > 80.0f) || (local_pos[1] < -150.0f)) {
         return;
     }
+
     entity_w45_e_dir_to_angles(aim_angles, local_pos);
     ctrl->track_target = 1;
 }

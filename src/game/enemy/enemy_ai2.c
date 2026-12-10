@@ -7,7 +7,8 @@ extern f32 entity_ctrl_dist_xz_to_target(EnemyDebugCtrl *ctrl);
 extern void entity_act_e_dispatch_actor_action(EnemyDebugCtrl *ctrl);
 extern void func_00157B60(EnemyDebugMenu *menu);
 
-void enemy_debug_menu_edit_scale(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl, EnemyDebugTuneData *tune_data) {
+void enemy_debug_menu_edit_scale(
+        EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl, EnemyDebugTuneData *tune_data) {
     f32 *target;
 
     target = &tune_data->tune_scale;
@@ -37,13 +38,16 @@ void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, EnemyDebugCtrl *ctr
         panel->base.selected = 0;
         panel->base.initialized = 1;
     }
-    debug_adjust_s32(pad_debug_buttons_held & pad_debug_buttons_pressed, 0x20, 0x80, &panel->base.selected, 1, 0, 0xA, 1);
+
+    debug_adjust_s32(pad_debug_buttons_held & pad_debug_buttons_pressed, 0x20, 0x80,
+            &panel->base.selected, 1, 0, 0xA, 1);
     if (panel->base.selected < panel->base.counter && panel->base.selected != 0xA) {
         ctrl->hit_state = 0;
         panel->base.counter = 0;
     } else {
         ctrl->hit_state = 0xFFFF;
     }
+
     if (pad_debug_buttons_held & pad_debug_buttons_pressed & 0x4000) {
         enemy_debug_menu_set_state(&panel->base, (EnemyDebugMenuFn)func_00157B60);
     }

@@ -4,7 +4,8 @@
 
 extern s32 entity_motion_op_b540(ModelW46IActor *actor, s32 anim_id, s32 flags);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
-extern s32 entity_motion_op_b890(ModelW46ICtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        ModelW46ICtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelW46IActor *actor, s32 anim_id);
 extern f32 entity_w31_d_turn_toward_target(ModelW46ICtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ModelW46ICtrl *ctrl, void *handler);
@@ -26,7 +27,7 @@ void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelW46IActor *target) {
         ctrl->sub_phase = 1;
         func_0012F9C0(ctrl, 1);
         ctrl->step_state += 1;
-        /* fall through */
+    /* fall through */
     case 1:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 0x11, ctrl->step_timer, 0x14, 0, D_003593DC) != 0) {
@@ -37,6 +38,7 @@ void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelW46IActor *target) {
             ctrl->beam = func_0012C360(ctrl, 0x82, 1, beam_pos, beam_rot);
             ctrl->step_state += 1;
         }
+
         return;
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 20.0f);
@@ -47,6 +49,7 @@ void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelW46IActor *target) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         model_w46_i_sentinel_set_beam_alpha(ctrl, alpha);
         ctrl->wait_timer = entity_rand_range(0xA, 0x1E);
         break;
@@ -55,11 +58,13 @@ void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelW46IActor *target) {
             model_w46_i_sentinel_set_beam_alpha(ctrl, 1.0f);
             func_0012F9C0(ctrl, 0);
         }
+
         if (entity_motion_op_ba30(ctrl->actor, 0x12) != 0) {
             ctrl->sub_phase = 0;
             ctrl->turn_side = 0;
             entity_w31_d_queue_step_handler(ctrl, model_behav_sentinel_idle);
         }
+
         break;
     }
 }

@@ -6,14 +6,15 @@
 #define DOMAIN 1
 #define EDOM 33
 
-float asinf(float x)
-{
+float asinf(float x) {
     float z;
     struct exception exc;
 
     z = __ieee754_asinf(x);
-    if (_LIB_VERSION == _IEEE_ || isnanf(x))
+    if (_LIB_VERSION == _IEEE_ || isnanf(x)) {
         return z;
+    }
+
     if (fabsf(x) > (float)1.0) {
         /* asinf(|x|>1) */
         exc.type = DOMAIN;
@@ -21,14 +22,18 @@ float asinf(float x)
         exc.err = 0;
         exc.arg1 = exc.arg2 = (double)x;
         exc.retval = 0.0;
-        if (_LIB_VERSION == _POSIX_)
+        if (_LIB_VERSION == _POSIX_) {
             *__errno() = EDOM;
-        else if (!matherr(&exc)) {
+        } else if (!matherr(&exc)) {
             *__errno() = EDOM;
         }
-        if (exc.err != 0)
+
+        if (exc.err != 0) {
             *__errno() = exc.err;
+        }
+
         return (float)exc.retval;
-    } else
+    } else {
         return z;
+    }
 }

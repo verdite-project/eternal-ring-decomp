@@ -18,25 +18,29 @@ typedef struct {
 } CdReadCmd;
 
 extern int ncmd_prechk(int cmd);
+
 extern volatile int D_003513E0;
 extern volatile int D_003513EC;
 extern sceSifRpcClientData D_01B77300;
 extern int D_01B77380[];
 extern CdReadCmd D_01B77440;
 extern int D_01B777C0;
+
 extern void cd_read_intr(void *pkt);
+
 extern const char D_00357598[];
 
-int sceCdRead(int lsn, int sectors, void *buf, sceCdRMode *mode)
-{
+int sceCdRead(int lsn, int sectors, void *buf, sceCdRMode *mode) {
     int size;
 
     if (sceCdNcmdDiskReady() == 6) {
         return 0;
     }
+
     if (ncmd_prechk(4) == 0) {
         return 0;
     }
+
     D_01B77440.lsn = lsn;
     D_01B77440.sectors = sectors;
     D_01B77440.buf = buf;
@@ -57,6 +61,7 @@ int sceCdRead(int lsn, int sectors, void *buf, sceCdRMode *mode)
         size = sectors * 2048;
         break;
     }
+
     D_01B777C0 = 0;
     sceSifWriteBackDCache(buf, size);
     sceSifWriteBackDCache(D_01B77380, 0x90);
@@ -65,17 +70,22 @@ int sceCdRead(int lsn, int sectors, void *buf, sceCdRMode *mode)
     if (SCE_CD_debug > 0) {
         printf("call cdread cmd\n");
     }
+
     sceCdCbfunc_num = 1;
     D_003513EC = 1;
     if (sceSifCallRpc(&D_01B77300, 1, 1, &D_01B77440, 0x18, 0, 0, cd_read_intr, D_01B77380) < 0) {
         sceCdCbfunc_num = 0;
         D_003513EC = 0;
         SignalSema(D_003513E0);
+
         return 0;
     }
+
     if (SCE_CD_debug > 0) {
         printf(D_00357598);
     }
+
     SignalSema(D_003513E0);
+
     return 1;
 }

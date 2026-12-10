@@ -7,6 +7,7 @@ void sound_w47_e_build_item_list(void) {
 
     for (i = 0; i < 0x80; i++) {
         SoundW47ERingMenuListEntry *list = ring_menu_list_entries;
+
         list[i].slot_id = 0;
         list[i].quantity = 0;
         list[i].category = 0;
@@ -21,5 +22,6 @@ void sound_w47_e_build_item_list(void) {
             entry_count++;
         }
     }
+
     ring_menu_entry_count = entry_count;
 }

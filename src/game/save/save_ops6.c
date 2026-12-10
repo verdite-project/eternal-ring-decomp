@@ -6,7 +6,7 @@
 #include <stdio.h>
 
 extern s32 func_001C5188(MovieVideoDecoder *decoder, MovieReadBuffer *read_buf, s32 file_fd,
-                         s32 file_size, s32 allow_skip);
+        s32 file_size, s32 allow_skip);
 extern void func_001C53D8(s8 *file_path);
 
 void MovieAlloc_Init(u32 base, u32 size) {
@@ -20,9 +20,12 @@ u32 MovieAlloc_Alloc(s32 size, u32 align) {
 
     if (movie_arena_bounds.limit < aligned) {
         scePrintf(D_00356940);
+
         return 0;
     }
+
     movie_arena_bounds.current = aligned + size;
+
     return aligned;
 }
 
@@ -41,6 +44,7 @@ s32 Movie_PlayFile(const s8 *name, u32 buffer, u32 size, s32 allow_skip) {
     movie_work_buffers.unk_24 = MovieAlloc_Alloc(0x100, 0x40);
     movie_work_buffers.read_buf = (MovieReadBuffer *)MovieAlloc_Alloc(0x5000C, 0x40);
     Movie_RunStream(name, allow_skip);
+
     return 0;
 }
 
@@ -49,7 +53,9 @@ s32 Movie_RunStream(const s8 *name, s32 allow_skip) {
 
     sprintf(file_path, D_00356950, name);
     func_001C53D8(file_path);
-    func_001C5188(&movie_decoder, movie_work_buffers.read_buf, movie_file_fd, movie_file_size, allow_skip);
+    func_001C5188(&movie_decoder, movie_work_buffers.read_buf, movie_file_fd, movie_file_size,
+            allow_skip);
     Movie_StopPlayback();
+
     return movie_playback_result;
 }

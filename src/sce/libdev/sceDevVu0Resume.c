@@ -2,8 +2,7 @@
    code does, not taken from SDK headers) */
 #include <libdev_internal.h>
 
-int sceDevVu0Resume(void)
-{
+int sceDevVu0Resume(void) {
     int ret = 0;
     int r = sceDevVu0GetCnd();
 
@@ -13,5 +12,6 @@ int sceDevVu0Resume(void)
             sceDevVu0PutTop(sceDevVu0GetTop());
         }
     }
+
     return ret;
 }

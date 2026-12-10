@@ -22,7 +22,9 @@ void ring_cast_c_spawn_random_spark(f32 *pos) {
     color = effect_color_128_vec4;
     effect_particle_params.fade = 0x14;
     effect_particle_params.ctrl = 0;
-    angle_idx = (s32)((PI - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI)) * 4096.0f / TWO_PI) & 0xFFF;
+    angle_idx =
+            (s32)((PI - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI)) * 4096.0f / TWO_PI) &
+            0xFFF;
     dist = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 350.0f;
     emit_pos[0] = pos[0] - dist * sin_cos_table[angle_idx];
     emit_pos[1] = pos[1] + 16.0f;
@@ -56,6 +58,7 @@ void ring_cast_c_spawn_charge_orb(RingCastCSpell *spell, f32 scale) {
     if (scale > 0.95f) {
         ((volatile RingCastCParticleFlags *)&effect_particle_params.ctrl)->flag_20 = 1;
     }
+
     vel[0] = 0.0f;
     vel[1] = 0.0f;
     vel[2] = 0.0f;

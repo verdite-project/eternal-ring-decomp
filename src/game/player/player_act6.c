@@ -13,7 +13,9 @@ void player_spell_fade_color_a(SpellProjectile *spell) {
     timer = spell->timer;
     if (timer >= 0x31U) {
         effect_w33_c_spawn_camera_flash(color_vec, (f32)(0x40U - timer) * 0.0625f);
+
         return;
     }
+
     effect_w33_c_spawn_camera_flash(color_vec, (f32)timer / 48.0f);
 }

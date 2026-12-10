@@ -9,10 +9,10 @@ struct iob {
 
 extern struct iob D_01B76050[16];
 
-void *get_iob(unsigned int i)
-{
+void *get_iob(unsigned int i) {
     if (i >= 16) {
         return 0;
     }
+
     return &D_01B76050[i];
 }

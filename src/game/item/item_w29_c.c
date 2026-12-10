@@ -31,23 +31,21 @@ void item_w29_c_load_se_voice_bank(void) {
     pack = (ItemW29CVoicePack *)((memory_main_pool_addr & 0xFFFFFF00U) + 0x100);
     func_001C16C0(2, pack, 0, 1);
     FlushCache(0);
-    bgm_driver_state->voice_se = SoundDriver_LoadVoice(
-        4,
-        (s32)((u8 *)pack + pack->header_offset),
-        pack->header_size,
-        (s32)((u8 *)pack + pack->sample_offset),
-        pack->sample_size,
-        0
-    );
+    bgm_driver_state->voice_se = SoundDriver_LoadVoice(4, (s32)((u8 *)pack + pack->header_offset),
+            pack->header_size, (s32)((u8 *)pack + pack->sample_offset), pack->sample_size, 0);
     while (SoundDriver_StepUpload() == 0) {
     }
+
     while (SoundDriver_IsTransferDone(0) == 0) {
     }
+
     SoundDriver_ResendVoiceSamples(bgm_driver_state->voice_se, 0);
     while (SoundDriver_StepUpload() == 0) {
     }
+
     while (SoundDriver_IsTransferDone(0) == 0) {
     }
+
     bgm_driver_state->current_slot = -1;
     FlushCache(0);
     SoundDriver_FreeSampleBuffer(bgm_driver_state->voice_se);

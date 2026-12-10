@@ -4,7 +4,8 @@
 
 extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern void player_stalker_calc_leap_vel(void *ctrl);
@@ -28,10 +29,10 @@ void map_w48_b_stalker_leap_attack(MapW48BStalkerCtrl *ctrl, MapW48BActor *actor
         break;
     case 1:
         if ((entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0xC, 0, 0.3f) != 0) &&
-            (ctrl->hit_flag == 0) &&
-            (func_0012FC38(ctrl, 0, 1, 0x3E7) != 0)) {
+                (ctrl->hit_flag == 0) && (func_0012FC38(ctrl, 0, 1, 0x3E7) != 0)) {
             ctrl->hit_flag = step_state;
         }
+
         actor->pos[0] += ctrl->velocity[0];
         actor->pos[2] += ctrl->velocity[2];
         ctrl->velocity[1] += ctrl->gravity;
@@ -39,11 +40,13 @@ void map_w48_b_stalker_leap_attack(MapW48BStalkerCtrl *ctrl, MapW48BActor *actor
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 4, 0, 0.35f) != 0) {
             entity_w31_d_queue_step_handler(ctrl, func_00142118);
         }
+
         break;
     }
 }

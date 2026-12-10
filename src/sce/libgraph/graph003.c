@@ -4,8 +4,7 @@
 
 typedef long long s_long128;
 
-void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short dx, short dy)
-{
+void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short dx, short dy) {
     sceGsGParam *gp = sceGsGetGParam();
 
     disp->pmode = 0x66;
@@ -18,17 +17,15 @@ void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short d
     } else {
         disp->smode2 = 2;
     }
-    disp->dispfb = ((s_long128)(psm & 0xF) << 15) | ((s_long128)(((w + 0x3F) >> 6) & 0x3F) << 9);
 
+    disp->dispfb = ((s_long128)(psm & 0xF) << 15) | ((s_long128)(((w + 0x3F) >> 6) & 0x3F) << 9);
     if (gp->omode == 2) {
         if (gp->inter == 1) {
             s_long128 ddy = (s_long128)(({
-                                            int e = dy + 0x32;
-                                            __asm__("" : "+r"(e));
-                                            e;
-                                        }) &
-                                        0xFFF)
-                            << 12;
+                int e = dy + 0x32;
+                __asm__("" : "+r"(e));
+                e;
+            }) & 0xFFF) << 12;
             int q = (w + 0x9FF) / w;
             s_long128 magh = (s_long128)(q - 1) << 23;
             s_long128 ddx = ((s_long128)(dx * q) + 0x27C) & 0xFFF;
@@ -40,6 +37,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short d
             } else {
                 display = magh | dw | (ddx | (s_long128)(h - 1) << 44) | ddy;
             }
+
             disp->display = display;
         } else {
             int q = (w + 0x9FF) / w;
@@ -52,12 +50,10 @@ void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short d
     } else if (gp->omode == 3) {
         if (gp->inter == 1) {
             s_long128 ddy = (s_long128)(({
-                                            int e = dy + 0x48;
-                                            __asm__("" : "+r"(e));
-                                            e;
-                                        }) &
-                                        0xFFF)
-                            << 12;
+                int e = dy + 0x48;
+                __asm__("" : "+r"(e));
+                e;
+            }) & 0xFFF) << 12;
             int q = (w + 0x9FF) / w;
             s_long128 magh = (s_long128)(q - 1) << 23;
             s_long128 ddx = ((s_long128)(dx * q) + 0x290) & 0xFFF;
@@ -69,6 +65,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short d
             } else {
                 display = magh | dw | (ddx | (s_long128)(h - 1) << 44) | ddy;
             }
+
             disp->display = display;
         } else {
             int q = (w + 0x9FF) / w;
@@ -81,5 +78,6 @@ void sceGsSetDefDispEnv(sceGsDispEnv *disp, short psm, short w, short h, short d
     } else {
         printf("sceGsDefDispEnv:Not support displaymode for %d!!\n", gp->omode);
     }
+
     disp->bgcolor = 0;
 }

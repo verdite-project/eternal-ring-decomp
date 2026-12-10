@@ -5,12 +5,10 @@
 extern s32 entity_act_d_is_past_anim_end(void *ctrl, s16 frame);
 extern void entity_act_e_deactivate(void *ctrl);
 extern void player_behav_copy_parent_bone(void *ctrl, void *target);
-
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_001407F0(CollisionActCCtrl *ctrl_a, CollisionActCCtrl *ctrl_b);
 
-void collision_act_c_part_idle(void) {
-}
+void collision_act_c_part_idle(void) {}
 
 void collision_act_c_part_update(CollisionActCCtrl *ctrl, CollisionActCActor *actor) {
     ctrl->life_timer = 0x7530;
@@ -18,6 +16,7 @@ void collision_act_c_part_update(CollisionActCCtrl *ctrl, CollisionActCActor *ac
     if ((ctrl->parent != NULL) && (ctrl->parent->status_flags.raw & 0xC00000)) {
         entity_act_e_deactivate(ctrl);
     }
+
     func_001407F0(ctrl, ctrl->parent);
 }
 
@@ -36,6 +35,7 @@ void collision_act_c_part_on_hit(CollisionActCCtrl *ctrl) {
                 entity_w31_d_queue_step_handler(parent, parent->on_die);
             }
         }
+
         parent->hit_damage += ctrl->hit_damage;
     }
 }

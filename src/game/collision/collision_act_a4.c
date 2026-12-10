@@ -4,9 +4,9 @@
 
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-
 extern void func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
@@ -33,23 +33,28 @@ void collision_act_a_attack(CollisionActACtrl *ctrl, CollisionActAActor *actor) 
         } else if (actor->model->bones[0].state_id == 0x14) {
             func_0012F9C0(ctrl, 3);
         }
+
         if (ctrl->hit_flag == 0) {
             if (func_0012FC38(ctrl, 1, 0x1E, 0x270F) != 0) {
                 ctrl->hit_flag = 1;
             }
         }
+
         if ((entity_motion_op_ba30(actor, 9) != 0) && (ctrl->step_timer >= 0x5B)) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x14, 1, 0.1f) != 0) {
             entity_w31_d_queue_step_handler(ctrl, func_0013EBA8);
         }
+
         break;
     }
+
     collision_act_a_steer_approach(ctrl, actor);
 }
 

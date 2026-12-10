@@ -5,28 +5,31 @@
 extern s32 effect_push_step_primary(ScriptBehavCtrl *ctrl, s32 anim_base);
 extern s32 effect_burst_run(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
-extern s32 entity_motion_op_b890(ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ScriptBehavActor *actor, s32 anim_id);
-
 extern void entity_act_c_step_ctrl(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
-extern ScriptBehavEffect *func_0012C360(ScriptBehavCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+extern ScriptBehavEffect *func_0012C360(
+        ScriptBehavCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern s32 entity_w31_d_queue_step_handler(ScriptBehavCtrl *ctrl, void *handler);
 
 void script_behav_guard_turn_wait(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor) {
     switch (ctrl->step_state) {
-        case 0:
-            if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, D_003594FC) != 0) {
-                if (entity_motion_op_ba30(actor, 9) != 0) {
-                    ctrl->step_timer = 0;
-                    ctrl->step_state++;
-                }
+    case 0:
+        if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, D_003594FC) != 0) {
+            if (entity_motion_op_ba30(actor, 9) != 0) {
+                ctrl->step_timer = 0;
+                ctrl->step_state++;
             }
-            break;
-        case 1:
-            if (ctrl->step_timer >= 0x10) {
-                entity_w31_d_queue_step_handler(ctrl, script_behav_guard_attack_end);
-            }
-            break;
+        }
+
+        break;
+    case 1:
+        if (ctrl->step_timer >= 0x10) {
+            entity_w31_d_queue_step_handler(ctrl, script_behav_guard_attack_end);
+        }
+
+        break;
     }
 }
 
@@ -38,6 +41,7 @@ void script_behav_guard_on_hit(ScriptBehavCtrl *ctrl) {
     if (ctrl->step_state == 0 && script_behav_is_shield_up(ctrl) != 0) {
         script_behav_drop_shield_zero(ctrl);
     }
+
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, script_behav_guard_patrol);
     }
@@ -47,6 +51,7 @@ void script_behav_guard_on_damage(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor
     if (ctrl->step_state == 0 && script_behav_is_shield_up(ctrl) != 0) {
         script_behav_drop_shield_zero(ctrl);
     }
+
     effect_burst_run(ctrl, actor);
 }
 
@@ -74,6 +79,7 @@ ScriptBehavEffect *script_behav_drop_shield(ScriptBehavCtrl *ctrl, f32 y_offset)
     pos[1] = actor->rot[1] + y_offset;
     pos[2] = actor->rot[2];
     pos[3] = 0.0f;
+
     return func_0012C360(ctrl, 0x85, 1, actor->model->bones[16].mat[3], pos);
 }
 

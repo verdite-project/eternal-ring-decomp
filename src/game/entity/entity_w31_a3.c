@@ -18,9 +18,11 @@ f32 entity_w31_a_calc_bone_aim_yaw_wrapped(EntityW31AActor *actor, s32 bone_idx,
     while (PI < yaw) {
         yaw -= TWO_PI;
     }
+
     while (yaw < -PI) {
         yaw += TWO_PI;
     }
+
     return yaw;
 }
 
@@ -30,5 +32,7 @@ f32 entity_w31_a_calc_target_yaw_diff(EntityW31ACtrl *ctrl, f32 *from_pos) {
 
     target_yaw = entity_calc_xz_yaw(ctrl->target_pos, from_pos);
     wrapped_rot = ctrl->target_rot[1] + TWO_PI;
-    return entity_act_h_wrap_angle_diff(target_yaw, (wrapped_rot - (f32)(s32)(wrapped_rot / TWO_PI) * TWO_PI) - PI);
+
+    return entity_act_h_wrap_angle_diff(
+            target_yaw, (wrapped_rot - (f32)(s32)(wrapped_rot / TWO_PI) * TWO_PI) - PI);
 }

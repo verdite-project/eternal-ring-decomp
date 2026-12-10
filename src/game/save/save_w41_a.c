@@ -15,9 +15,11 @@ s32 save_w41_a_update_slots(SaveW41AScriptVm *script) {
     i = 15;
     do {
         s32 opcode = *active_ptr;
+
         if (opcode != 0) {
             if (opcode & 0x8000) {
                 s32 idx = opcode & mask;
+
                 if (idx >= 0xC8) {
                     D_0034CE30[opcode - 0xC8](slot);
                 } else if (idx >= 0x64) {
@@ -26,12 +28,15 @@ s32 save_w41_a_update_slots(SaveW41AScriptVm *script) {
                     D_0034CA10[opcode](slot);
                 }
             }
+
             D_0035C54C += 1;
         }
+
         slot++;
         i--;
         active_ptr += sizeof(SaveW41ACmdSlot) / sizeof(s32);
     } while (i >= 0);
+
     return D_0035C54C;
 }
 
@@ -48,49 +53,52 @@ s32 save_w41_a_step_vm(SaveW41AScriptVm *script) {
         word = *code;
         arg = word & 0xFFFF;
         switch (word >> 16) {
-            case 0x191:
-                running = 0;
-                script->active = 0;
-                break;
-            case 0x194:
-                cont = 1;
-                code += 1;
-                break;
-            case 0x190:
-                code += 1;
-                break;
-            case 0x195:
-                running = 0;
-                cont = 0;
-                code += 1;
-                break;
-            case 0x192:
-                offset = func_001BD4C0(script, code);
-                code = script->code;
-                if (offset != 0) {
-                    code += offset;
-                }
-                break;
-            case 0x197:
-                code += 1;
-                code += (s16)arg;
-                break;
-            case 0x196:
-                code = func_001BD790(script, code);
-                break;
-            case 0x19D:
-                running = cont;
-                result = 1;
-                code = func_001BDFA0(code, arg);
-                script->slots[func_001BCF68(script)].active = 4;
-                break;
-            default:
-                running = cont;
-                code = func_001BDEE8(script, code);
-                result = 1;
-                break;
+        case 0x191:
+            running = 0;
+            script->active = 0;
+            break;
+        case 0x194:
+            cont = 1;
+            code += 1;
+            break;
+        case 0x190:
+            code += 1;
+            break;
+        case 0x195:
+            running = 0;
+            cont = 0;
+            code += 1;
+            break;
+        case 0x192:
+            offset = func_001BD4C0(script, code);
+            code = script->code;
+            if (offset != 0) {
+                code += offset;
+            }
+
+            break;
+        case 0x197:
+            code += 1;
+            code += (s16)arg;
+            break;
+        case 0x196:
+            code = func_001BD790(script, code);
+            break;
+        case 0x19D:
+            running = cont;
+            result = 1;
+            code = func_001BDFA0(code, arg);
+            script->slots[func_001BCF68(script)].active = 4;
+            break;
+        default:
+            running = cont;
+            code = func_001BDEE8(script, code);
+            result = 1;
+            break;
         }
     } while (running);
+
     script->code = code;
+
     return result;
 }

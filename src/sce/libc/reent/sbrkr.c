@@ -8,9 +8,9 @@
  * so the linker puts it in the small common section. */
 int errno;
 
-void *_sbrk_r(Reent *ptr, int incr)
-{
+void *_sbrk_r(Reent *ptr, int incr) {
     char *ret;
+
     errno = 0;
     ret = sbrk(incr);
     if (ret == (void *)-1) {
@@ -18,5 +18,6 @@ void *_sbrk_r(Reent *ptr, int incr)
             ptr->err = errno;
         }
     }
+
     return ret;
 }

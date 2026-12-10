@@ -6,8 +6,7 @@ extern void tex_ops_a_select_anim_slot(s32 entity, s32 param);
 extern void func_001132B0(s32 entity);
 extern s32 ring_cast_i_sync_target_pos(RingActSpell *spell);
 
-void ring_act_bind_hold(void) {
-}
+void ring_act_bind_hold(void) {}
 
 void ring_act_bind_fade(RingActSpell *spell) {
     sceVu0FVECTOR color;
@@ -17,8 +16,10 @@ void ring_act_bind_fade(RingActSpell *spell) {
     timer = spell->timer;
     if (timer >= 0x31U) {
         effect_w33_c_spawn_camera_flash(color, (f32)(0x40 - timer) * 0.0625f);
+
         return;
     }
+
     effect_w33_c_spawn_camera_flash(color, (f32)timer / 48.0f);
 }
 
@@ -40,13 +41,14 @@ void ring_act_seal_init(RingActSpell *spell) {
     ActiveActorSlot *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
-        (target_actor = func_0017C500(&dist)) == NULL ||
-        dist > 2048.0f ||
-        (spell->target_actor = target_actor, ring_cast_i_sync_target_pos(spell) != 0)) {
+            (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
+            (spell->target_actor = target_actor, ring_cast_i_sync_target_pos(spell) != 0)) {
         spell->timer = 0x40;
         spell->state = 3;
+
         return;
     }
+
     spell->timer = 0x3C;
     spell->state = 0;
     spell->active_flag = 1;

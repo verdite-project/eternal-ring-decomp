@@ -2,14 +2,15 @@
 #include <eeregs.h>
 #include <libipu.h>
 
-void sceIpuStopDMA(sceIpuDmaEnv *env)
-{
+void sceIpuStopDMA(sceIpuDmaEnv *env) {
     *D4_CHCR = 1;
     env->d4madr = *D4_MADR;
     env->d4tadr = *D4_TADR;
     env->d4qwc = *D4_QWC;
     env->d4chcr = *D4_CHCR;
-    while (*IPU_CTRL & 0xF0) {}
+    while (*IPU_CTRL & 0xF0) {
+    }
+
     *D3_CHCR = 0;
     env->d3madr = *D3_MADR;
     env->d3qwc = *D3_QWC;
@@ -18,8 +19,7 @@ void sceIpuStopDMA(sceIpuDmaEnv *env)
     env->ipuctrl = *IPU_CTRL;
 }
 
-void sceIpuRestartDMA(sceIpuDmaEnv *env)
-{
+void sceIpuRestartDMA(sceIpuDmaEnv *env) {
     unsigned int bp = env->ipubp;
     int cmd = bp & 0x7F;
     int n = ((bp >> 16) & 3) + ((bp >> 8) & 0xF);
@@ -31,9 +31,14 @@ void sceIpuRestartDMA(sceIpuDmaEnv *env)
         *D3_QWC = env->d3qwc;
         *D3_CHCR = env->d3chcr | 0x100;
     }
-    while (*IPU_CTRL < 0) {}
+
+    while (*IPU_CTRL < 0) {
+    }
+
     *IPU_CMD = cmd;
-    while (*IPU_CTRL < 0) {}
+    while (*IPU_CTRL < 0) {
+    }
+
     if (madr != 0 && qwc != 0) {
         *D4_MADR = madr;
         *D4_TADR = env->d4tadr;

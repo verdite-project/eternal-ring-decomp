@@ -13,5 +13,6 @@ f32 entity_w36_h_anchor_side_sign(EntityW36HCtrl *ctrl) {
     if (delta[0] * actor->world_mat[0][0] + delta[2] * actor->world_mat[0][2] >= 0.0f) {
         side = -1.0f;
     }
+
     return side;
 }

@@ -4,7 +4,8 @@
 #include "core/core_w45_d.h"
 #include "math/vu0.h"
 
-void core_w45_d_cylinder_cylinder(f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height) {
+void core_w45_d_cylinder_cylinder(
+        f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height) {
     f32 unused[4];
     f32 delta[4];
     f32 reach;
@@ -18,6 +19,7 @@ void core_w45_d_cylinder_cylinder(f32 *base, f32 *other_base, f32 radius, f32 he
     if (reach <= delta[0] * delta[0] + delta[2] * delta[2]) {
         return;
     }
+
     delta[1] = 0.0f;
     sceVu0Normalize(delta, delta);
     CORE_W45_D_COLLISION->point[0] = other_base[0] - delta[0] * other_radius;
@@ -44,9 +46,11 @@ void core_w45_d_point_cylinder(f32 *point, f32 *origin, f32 radius_squared, f32 
     if (origin_y < point_y) {
         return;
     }
+
     if (point_y < origin_y - height) {
         return;
     }
+
     Vector_Subtract(delta, point, origin);
     if (delta[0] * delta[0] + delta[2] * delta[2] < radius_squared) {
         CORE_W45_D_COLLISION->hit = 1;

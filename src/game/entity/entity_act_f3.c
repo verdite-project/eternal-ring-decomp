@@ -11,7 +11,9 @@ void entity_act_f_launch_jump(EntityActFCtrl *ctrl) {
     init_vel_y = D_0035B9EC;
     ctrl->vel_y_step = init_vel_y;
     ctrl->velocity[1] = gravity;
-    flight_frames = (f32)(entity_w48_a_calc_jump_frames(ctrl->actor->pos[1], ctrl->max_rise, gravity, init_vel_y) + 2);
+    flight_frames = (f32)(entity_w48_a_calc_jump_frames(
+                                  ctrl->actor->pos[1], ctrl->max_rise, gravity, init_vel_y) +
+                          2);
     ctrl->velocity[0] = (ctrl->target_pos[0] - ctrl->actor->pos[0]) / flight_frames;
     ctrl->velocity[2] = (ctrl->target_pos[2] - ctrl->actor->pos[2]) / flight_frames;
 }
@@ -24,7 +26,9 @@ void entity_act_f_on_hit_bc(EntityActFCtrl *ctrl) {
     ctrl->motion_rate = 1.0f;
     if (effect_push_step_primary(ctrl, 3) != 0) {
         ctrl->motion_rate = D_00359274;
-        entity_w41_b_set_band_step_handler(ctrl, entity_w42_h_select_band_action, entity_w42_h_select_band_action, entity_act_f_strafe_circle, entity_act_f_idle_turn, entity_w42_h_select_band_action);
+        entity_w41_b_set_band_step_handler(ctrl, entity_w42_h_select_band_action,
+                entity_w42_h_select_band_action, entity_act_f_strafe_circle, entity_act_f_idle_turn,
+                entity_w42_h_select_band_action);
     }
 }
 
@@ -44,6 +48,7 @@ void entity_act_f_retreat(EntityActFCtrl *ctrl, EntityActFActor *actor) {
             ctrl->step_state++;
             ctrl->state_timer = duration;
         }
+
         break;
     case 2:
         if (--ctrl->state_timer > 0) {
@@ -51,11 +56,13 @@ void entity_act_f_retreat(EntityActFCtrl *ctrl, EntityActFActor *actor) {
         } else {
             entity_w31_d_queue_step_handler(ctrl, entity_w42_h_select_band_action);
         }
+
         break;
     }
 }
 
-s32 entity_act_f_jump_arc(EntityActFCtrl *ctrl, EntityActFActor *actor, EntityActFAttackParam *param) {
+s32 entity_act_f_jump_arc(
+        EntityActFCtrl *ctrl, EntityActFActor *actor, EntityActFAttackParam *param) {
     f32 start_pos[4];
 
     ctrl->reset_flag = 0;
@@ -67,7 +74,7 @@ s32 entity_act_f_jump_arc(EntityActFCtrl *ctrl, EntityActFActor *actor, EntityAc
         Vector_Copy(ctrl->velocity, param->offset);
         ctrl->vel_y_step = param->vel_y;
         ctrl->step_state++;
-        /* fallthrough */
+    /* fallthrough */
     case 1:
         entity_motion_op_b890(ctrl, param->anim_rise, ctrl->step_timer, 0xA, 0, D_0035927C);
         ctrl->velocity[1] += ctrl->vel_y_step;
@@ -79,18 +86,23 @@ s32 entity_act_f_jump_arc(EntityActFCtrl *ctrl, EntityActFActor *actor, EntityAc
             ctrl->step_timer = 0;
             ctrl->step_state++;
         }
+
         break;
     case 2:
-        if (entity_motion_op_b890(ctrl, param->anim_end, ctrl->step_timer, 0xA, 0, D_00359280) != 0) {
+        if (entity_motion_op_b890(ctrl, param->anim_end, ctrl->step_timer, 0xA, 0, D_00359280) !=
+                0) {
             start_pos[0] = ctrl->work_30;
             start_pos[1] = ctrl->work_34;
             start_pos[2] = ctrl->work_38;
             start_pos[3] = 0.0f;
             param->dist = Vec_DistanceXZ(start_pos, actor->pos);
+
             return 1;
         }
+
         break;
     }
+
     return 0;
 }
 

@@ -93,5 +93,4 @@ extern f32 D_0035BA6C;
 extern f32 D_0035BA70;
 extern f32 D_0035BA74;
 extern f32 D_0035BA78;
-
 #endif

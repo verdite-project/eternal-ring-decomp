@@ -7,7 +7,8 @@ extern void entity_act_h_ease_f32_clamped(f32 *value, f32 target, f32 rate_up, f
 extern void entity_actor_move_forward(MapW31IActor *actor, f32 speed);
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(MapW31ICtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
-extern f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
+extern f32 entity_ping_pong_deg(
+        s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void *entity_w31_d_get_step_handler(MapW31ICtrl *ctrl);
 extern void func_0014E258(MapW31ICtrl *ctrl, MapW31IActor *actor);
@@ -76,17 +77,19 @@ void map_w31_i_update_flyer(MapW31ICtrl *ctrl, MapW31IActor *actor) {
     ctrl->timer_c += 1;
     ctrl->cb_c(ctrl, actor);
     map_w31_i_update_wings(actor);
-
     pitch = entity_act_d_wrap_angle_add(actor->rot[0], ctrl->pitch_speed);
     actor->rot[0] = pitch;
     abs_pitch = (f64)pitch;
     if (abs_pitch < 0.0) {
         abs_pitch = -abs_pitch;
     }
+
     if (abs_pitch > (f64)((40.0f * PI) / 180.0f)) {
-        actor->rot[0] = (actor->rot[0] < ((-40.0f * PI) / 180.0f))
-            ? ((-40.0f * PI) / 180.0f)
-            : ((actor->rot[0] > ((40.0f * PI) / 180.0f)) ? ((40.0f * PI) / 180.0f) : actor->rot[0]);
+        actor->rot[0] =
+                (actor->rot[0] < ((-40.0f * PI) / 180.0f))
+                        ? ((-40.0f * PI) / 180.0f)
+                        : ((actor->rot[0] > ((40.0f * PI) / 180.0f)) ? ((40.0f * PI) / 180.0f)
+                                                                     : actor->rot[0]);
         ctrl->pitch_speed *= 0.5f;
     }
 
@@ -106,6 +109,7 @@ void map_w31_i_update_wings(MapW31IActor *actor) {
         D_0035BEC4 = entity_ping_pong_deg(&D_0035BEB8, &D_0035BEBC, 0x14, -0x32, 0x28);
         D_0035BEC0 = game_frame_counter;
     }
+
     neg_angle = -D_0035BEC4;
     model = actor->model;
     model->bones[4].rot[1] = D_0035BEC4;

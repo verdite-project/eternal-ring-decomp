@@ -15,6 +15,7 @@ void ring_cast_b_emit_charge_ring(RingCastBSpell *spell) {
     if (timer < 0x3CU) {
         factor = (f32)timer / 60.0f;
     }
+
     Vector_Scale(scale.vec, scale.vec, factor);
     func_00158AD8(0xC, 9, spell->pos, spell->rot, scale.vec, color.vec);
 }

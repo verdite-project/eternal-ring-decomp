@@ -17,20 +17,25 @@ MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell) {
         if (slot->active == 0) {
             continue;
         }
+
         if (spell == slot) {
             continue;
         }
+
         slot_faction = (slot->flags.raw & 0x300) >> 8;
         if (slot_faction != faction) {
             continue;
         }
+
         if (slot->spell_id != spell->spell_id) {
             continue;
         }
+
         if (slot_faction == 1 || (slot->flags.raw & 0xFF) == team) {
             return slot;
         }
     }
+
     return NULL;
 }
 
@@ -48,5 +53,4 @@ void menu_spell_bind_owner(MenuSpellSlot *spell) {
     }
 }
 
-void menu_spell_noop_b(void) {
-}
+void menu_spell_noop_b(void) {}

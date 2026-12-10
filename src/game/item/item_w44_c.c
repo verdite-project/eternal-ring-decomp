@@ -17,9 +17,11 @@ s32 item_w44_c_find_active_part(ItemW44CPartModel *model) {
             if (*state_ptr == 1) {
                 return i & 0xFFFF;
             }
+
             i++;
             state_ptr += sizeof(ItemW44CModelPart);
         } while (i < count);
     }
+
     return 0x270F;
 }

@@ -2,8 +2,7 @@
    code does, not taken from SDK headers) */
 #include <libdev_internal.h>
 
-void *sceDevVu0GetMem(void *dst, unsigned int addr)
-{
+void *sceDevVu0GetMem(void *dst, unsigned int addr) {
     LibdevQuadword quad;
     LibdevUint128 saved_vector;
     LibdevUint128 value;
@@ -19,5 +18,6 @@ void *sceDevVu0GetMem(void *dst, unsigned int addr)
     __asm__ __volatile__("qmtc2.ni %0, $vf1" : : "r"(saved_vector));
     *(LibdevUint128 *)&quad = value;
     *(LibdevQuadword *)dst = quad;
+
     return dst;
 }

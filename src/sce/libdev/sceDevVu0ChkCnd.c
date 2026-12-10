@@ -2,8 +2,7 @@
    code does, not taken from SDK headers) */
 #include <libdev_internal.h>
 
-int sceDevVu0ChkCnd(void)
-{
+int sceDevVu0ChkCnd(void) {
     unsigned int s;
     int ret = 0;
 
@@ -24,5 +23,6 @@ int sceDevVu0ChkCnd(void)
     default:
         break;
     }
+
     return ret;
 }

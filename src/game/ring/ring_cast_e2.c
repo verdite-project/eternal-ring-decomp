@@ -21,6 +21,7 @@ void ring_cast_e_emit_core_glow(RingCastESpell *spell) {
     if (timer < 0x3CU) {
         fade_scale = (f32)timer / 60.0f;
     }
+
     color_idx = (game_frame_counter & 0xFFU) >> 5;
     next_idx = (color_idx + 1) & 7;
     blend_t = (f32)(game_frame_counter & 0x1FU) * 0.03125f;
@@ -53,20 +54,24 @@ void ring_cast_e_orbit_follow_a(RingCastESpell *spell, s32 mode) {
         } else {
             func_00162BF8(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
         }
+
         break;
     case 2:
         owner = spell->owner;
         if (owner == NULL || (owner->flags & 0x80)) {
             return;
         }
+
         Vector_Copy(center_pos, owner->actor->position);
         if (mode == 1) {
             Vector_Copy(spell->rot, spell->owner->actor->rot);
         } else {
             func_00162BF8(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
         }
+
         break;
     }
+
     pitch_idx = (s32)((spell->rot[0] * 4096.0f) / TWO_PI) & 0xFFF;
     yaw_idx = (s32)((spell->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
     horiz = sin_cos_table[pitch_idx + 0x400] * 256.0f;

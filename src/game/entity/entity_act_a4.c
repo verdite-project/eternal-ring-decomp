@@ -2,8 +2,6 @@
 #include "common.h"
 #include "entity/entity_act_a.h"
 
-void entity_act_a_noop_a(void) {
-}
+void entity_act_a_noop_a(void) {}
 
-void entity_act_a_noop_b(void) {
-}
+void entity_act_a_noop_b(void) {}

@@ -23,6 +23,7 @@ void core_w33_h_decay_camera_recoil(void) {
     if (!(player_render_work.fog_scroll_delta[0] < abs_recoil)) {
         abs_recoil = -abs_recoil;
     }
+
     if ((abs_recoil < D_00358DC0) || (player_render_work.recoil_timer >= 0x1E)) {
         game_camera.rot[0] = player_render_work.fog_scroll_delta[0];
         player_render_work.recoil_flag_b = 0;

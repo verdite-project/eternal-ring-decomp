@@ -9,5 +9,4 @@ void GsState_SetFogColor(s32 red, s32 green, s32 blue);
 
 extern u32 D_01ADD9D0[];
 extern u32 D_01ADDA50[];
-
 #endif

@@ -11,6 +11,7 @@ void gfx_trigger_scene_subflag_group(void) {
         D_001FFAA9[0] = 1;
         world->trigger_flag = 0;
     }
+
     ((GfxModelSlot *)stage_actor_model_slots)[0].sub_flag->flags_5a |= 2;
     ((GfxModelSlot *)stage_actor_model_slots)[1].sub_flag->flags_5a |= 2;
     ((GfxModelSlot *)stage_actor_model_slots)[2].sub_flag->flags_5a |= 2;
@@ -31,9 +32,11 @@ void gfx_reset_all_model_colors(void) {
         slot += 1;
     } while (count >= 0);
 
-    alloc_ptr = func_001139C8(memory_arena->primary_base, &((GfxModelSlot *)stage_model_slots)[0x182]);
+    alloc_ptr =
+            func_001139C8(memory_arena->primary_base, &((GfxModelSlot *)stage_model_slots)[0x182]);
     memory_arena->primary_base = alloc_ptr;
-    memory_arena->primary_base = func_001139C8(alloc_ptr, &((GfxModelSlot *)stage_model_slots)[0x184]);
+    memory_arena->primary_base =
+            func_001139C8(alloc_ptr, &((GfxModelSlot *)stage_model_slots)[0x184]);
 }
 
 void gfx_set_primary_subflag(void) {
@@ -41,7 +44,8 @@ void gfx_set_primary_subflag(void) {
 }
 
 void gfx_alloc_stage_slot_14700(void) {
-    memory_arena->primary_base = func_001139C8(memory_arena->primary_base, &((GfxModelSlot *)stage_model_slots)[0xDA]);
+    memory_arena->primary_base =
+            func_001139C8(memory_arena->primary_base, &((GfxModelSlot *)stage_model_slots)[0xDA]);
 }
 
 void gfx_mark_special_prop_models(void) {
@@ -55,9 +59,11 @@ void gfx_mark_special_prop_models(void) {
         remaining = active;
         do {
             u16 model_type = slot->model_type;
+
             if ((model_type == 0x2B) || (model_type == 0x2D) || (model_type == 0x34)) {
                 slot->flags |= 0x80;
             }
+
             remaining -= 1;
             slot += 1;
         } while (remaining != 0);

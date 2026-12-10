@@ -5,8 +5,10 @@
 void player_w35_h_spell_init(PlayerW35HSpell *spell) {
     if (menu_spell_find_matching_slot(spell) != NULL) {
         spell->active = 0;
+
         return;
     }
+
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);
     spell->timer = 0xC8;
     spell->sub_timer = 0x20;

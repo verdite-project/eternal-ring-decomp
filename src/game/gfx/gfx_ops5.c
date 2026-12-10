@@ -30,8 +30,7 @@ void gfx_rotate_stage_gears(void) {
     slots[2].rot[1] = rot_2 + 0.001f;
 }
 
-void gfx_stage_nop_c(void) {
-}
+void gfx_stage_nop_c(void) {}
 
 void gfx_update_pendulum_stage(void) {
     GfxModelSlot *slot;
@@ -40,7 +39,6 @@ void gfx_update_pendulum_stage(void) {
     slot = &((GfxModelSlot *)stage_model_slots)[1];
     func_001152D8(slot, slot->omd_packet_end, 0x80, 0.03f);
     func_00115408(slot, slot->omd_packet_end, 0x50, 0.3f);
-
     if ((game_frame_counter & 0xFFF) < 0x801U) {
         slot = &((GfxModelSlot *)stage_prop_model_slots)[5];
         angle = slot->rot[2] + sin_cos_table[game_frame_counter & 0x7FF] * 0.02f;
@@ -48,6 +46,7 @@ void gfx_update_pendulum_stage(void) {
         if (angle > PI) {
             slot->rot[2] = angle - TWO_PI;
         }
+
         if (slot->rot[2] < -PI) {
             slot->rot[2] += TWO_PI;
         }

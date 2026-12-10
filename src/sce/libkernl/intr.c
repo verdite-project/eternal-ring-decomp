@@ -5,27 +5,28 @@ extern void _print(const char *s);
 extern int _ReleaseAlarm(int id);
 extern int _SetAlarm(unsigned short time, void (*handler)(int, unsigned short, void *), void *arg);
 
-void func_001D08E0(unsigned int val)
-{
+void func_001D08E0(unsigned int val) {
     char buf[16];
     char *p = buf;
     int i;
 
     for (i = 7; i >= 0; i--) {
         int d = (val >> (i << 2)) & 0xF;
+
         if (d < 10) {
             d += '0';
         } else {
             d += 'a' - 10;
         }
+
         *p++ = d;
     }
+
     *p = 0;
     _print(buf);
 }
 
-void func_001D0938(int *p)
-{
+void func_001D0938(int *p) {
     p[2] = 0;
     p[1] = 0;
     p[0] = 0x200000;

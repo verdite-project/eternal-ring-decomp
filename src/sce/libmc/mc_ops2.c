@@ -36,13 +36,13 @@ int sceMcSetFileInfo(int port, int slot, char *name, sceMcTblGetDir *info, int f
 int sceMcRename(int port, int slot, char *org, char *newname);
 int sceMcGetEntSpace(int port, int slot, char *path);
 
-int sceMcChdir(int port, int slot, char *name, char *pwd)
-{
+int sceMcChdir(int port, int slot, char *name, char *pwd) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
@@ -53,43 +53,42 @@ int sceMcChdir(int port, int slot, char *name, char *pwd)
     strncpy(sceMcName.name, name, 0x3FF);
     sceMcName.name[0x3FF] = 0;
     sceSifWriteBackDCache(sceMcPwd, 0x400);
-
-    ret = sceSifCallRpc(&sceMcClient, 0xC, 1, &sceMcName, 0x414, sceMcRdata, 4,
-                       mceStorePwd, pwd);
+    ret = sceSifCallRpc(&sceMcClient, 0xC, 1, &sceMcName, 0x414, sceMcRdata, 4, mceStorePwd, pwd);
     if (ret == 0) {
         sceMcFunc = 0xC;
     }
+
     return ret;
 }
 
-int sceMcFormat(int port, int slot)
-{
+int sceMcFormat(int port, int slot) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
 
     sceMcCmd[1] = port;
     sceMcCmd[2] = slot;
-
     ret = sceSifCallRpc(&sceMcClient, 0x10, 1, sceMcCmd, 0x30, sceMcRdata, 4, 0, 0);
     if (ret == 0) {
         sceMcFunc = 0x10;
     }
+
     return ret;
 }
 
-int sceMcDelete(int port, int slot, char *name)
-{
+int sceMcDelete(int port, int slot, char *name) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
@@ -99,41 +98,41 @@ int sceMcDelete(int port, int slot, char *name)
     sceMcName.slot = slot;
     sceMcName.name[0x3FF] = 0;
     sceMcName.flags = 0;
-
     ret = sceSifCallRpc(&sceMcClient, 0xF, 1, &sceMcName, 0x414, sceMcRdata, 4, 0, 0);
     if (ret == 0) {
         sceMcFunc = 0xF;
     }
+
     return ret;
 }
 
-int sceMcFlush(int fd)
-{
+int sceMcFlush(int fd) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
 
     sceMcCmd[0] = fd;
-
     ret = sceSifCallRpc(&sceMcClient, 0xA, 1, sceMcCmd, 0x30, sceMcRdata, 4, 0, 0);
     if (ret == 0) {
         sceMcFunc = 0xA;
     }
+
     return ret;
 }
 
-int sceMcSetFileInfo(int port, int slot, char *name, sceMcTblGetDir *info, int flags)
-{
+int sceMcSetFileInfo(int port, int slot, char *name, sceMcTblGetDir *info, int flags) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
@@ -147,21 +146,21 @@ int sceMcSetFileInfo(int port, int slot, char *name, sceMcTblGetDir *info, int f
     strncpy(sceMcName.name, name, 0x3FF);
     sceMcName.name[0x3FF] = 0;
     FlushCache(0);
-
     ret = sceSifCallRpc(&sceMcClient, 0xE, 1, &sceMcName, 0x414, sceMcRdata, 4, 0, 0);
     if (ret == 0) {
         sceMcFunc = 0xE;
     }
+
     return ret;
 }
 
-int sceMcRename(int port, int slot, char *org, char *newname)
-{
+int sceMcRename(int port, int slot, char *org, char *newname) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
@@ -175,42 +174,42 @@ int sceMcRename(int port, int slot, char *org, char *newname)
     sceMcAux.rename.name[0x1F] = 0;
     sceMcName.data = &sceMcAux;
     FlushCache(0);
-
     ret = sceSifCallRpc(&sceMcClient, 0xE, 1, &sceMcName, 0x414, sceMcRdata, 4, 0, 0);
     if (ret == 0) {
         sceMcFunc = 0x13;
     }
+
     return ret;
 }
 
-int sceMcUnformat(int port, int slot)
-{
+int sceMcUnformat(int port, int slot) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
 
     sceMcCmd[1] = port;
     sceMcCmd[2] = slot;
-
     ret = sceSifCallRpc(&sceMcClient, 0x11, 1, sceMcCmd, 0x30, sceMcRdata, 4, 0, 0);
     if (ret == 0) {
         sceMcFunc = 0x11;
     }
+
     return ret;
 }
 
-int sceMcGetEntSpace(int port, int slot, char *path)
-{
+int sceMcGetEntSpace(int port, int slot, char *path) {
     int ret;
 
     if (sceMcFunc != 0) {
         return sceMcFunc;
     }
+
     if (!sceMcClient.serve) {
         return -0x64;
     }
@@ -219,10 +218,10 @@ int sceMcGetEntSpace(int port, int slot, char *path)
     sceMcName.slot = slot;
     strncpy(sceMcName.name, path, 0x3FF);
     sceMcName.name[0x3FF] = 0;
-
     ret = sceSifCallRpc(&sceMcClient, 0x12, 1, &sceMcName, 0x414, sceMcRdata, 4, 0, 0);
     if (ret == 0) {
         sceMcFunc = 0x12;
     }
+
     return ret;
 }

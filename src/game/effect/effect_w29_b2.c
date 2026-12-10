@@ -23,6 +23,7 @@ EffectW29BSpell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 
         Vector_Copy(spell->pos, pos);
         Vector_Copy(spell->rot, rot);
         effect_w29_b_dispatch_init(spell);
+
         return spell;
     }
 }

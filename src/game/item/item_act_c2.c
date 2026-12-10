@@ -4,7 +4,8 @@
 
 void item_act_c_upload_slot_icon(void) {
     item_tex_state->upload_active = 1;
-    ring_upload_64x64_texture(0x2740, item_tex_state->icon_tex_buf + (item_tex_state->slot_idx << 14));
+    ring_upload_64x64_texture(
+            0x2740, item_tex_state->icon_tex_buf + (item_tex_state->slot_idx << 14));
 }
 
 void item_act_c_clear_ring_slots(void) {

@@ -27,6 +27,7 @@ void map_w35_i_fire_beam(MapW35ICtrl *ctrl, s32 anim_id, u16 effect_id, s32 atta
         wrapped_yaw = angles[1] + TWO_PI;
         angles[1] = wrapped_yaw - (f32)(s32)(wrapped_yaw / TWO_PI) * TWO_PI - PI;
     }
+
     func_0012C360(ctrl, effect_id, attack_idx, actor->model->bones[19].mat[3], angles);
     map_w35_i_set_eye_visible(ctrl, 0);
 }

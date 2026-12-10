@@ -12,9 +12,10 @@ typedef struct {
 
 extern PadSlotWork D_01B76950[2][8];
 
-int scePadGetState(int port, int slot)
-{
-    char *s0 = (char *)((PadSlotWork *)((unsigned int)(port * 0x300 + slot * 0x60) + (char *)D_01B76950))->dmaArea;
+int scePadGetState(int port, int slot) {
+    char *s0 = (char *)((PadSlotWork *)((unsigned int)(port * 0x300 + slot * 0x60) +
+                                        (char *)D_01B76950))
+                       ->dmaArea;
     int v0, v1, r;
 
     sceSifWriteBackDCache(s0, 0x100);
@@ -24,5 +25,6 @@ int scePadGetState(int port, int slot)
     if (*(unsigned char *)(s0 + (r << 7) + 0x70) == 6 && scePadGetReqState(port, slot) == 2) {
         return 5;
     }
+
     return *(unsigned char *)(s0 + (r << 7) + 0x70);
 }

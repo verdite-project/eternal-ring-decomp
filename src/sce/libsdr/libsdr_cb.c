@@ -4,14 +4,15 @@
 #include <sifrpc.h>
 
 void sceSifRegisterRpc(sceSifServeData *sd, unsigned int sid, sceSifRpcFunc func, void *buff,
-                       sceSifRpcFunc cfunc, void *cbuff, sceSifQueueData *queue);
+        sceSifRpcFunc cfunc, void *cbuff, sceSifQueueData *queue);
 void sceSifSetRpcQueue(sceSifQueueData *qd, int key);
 void sceSifRpcLoop(sceSifQueueData *qd);
 int sceSdRemote(int mode, ...);
 
 static const char sceSdrCant[48] = "Can't start thread for streaming.\n";
 
-extern int sceSdrCbA, sceSdrCbB, sceSdrCbC, sceSdrCbD, sceSdrCbE, sceSdrCbF, sceSdrCbG, sceSdrCbH, sceSdrCbI;
+extern int sceSdrCbA, sceSdrCbB, sceSdrCbC, sceSdrCbD, sceSdrCbE, sceSdrCbF, sceSdrCbG, sceSdrCbH,
+        sceSdrCbI;
 extern char sceSdrStack[0x1100];
 extern char sceSdrRecv[0x40];
 extern char _gp[];
@@ -19,8 +20,7 @@ extern char _gp[];
 void _sdrCBThread(void *arg);
 void *_sdrCB(int fno, void *buff, int size);
 
-int sceSdRemoteCallbackInit(int priority)
-{
+int sceSdRemoteCallbackInit(int priority) {
     struct ThreadParam tp;
 
     sceSdrCbA = 0;
@@ -41,13 +41,14 @@ int sceSdRemoteCallbackInit(int priority)
     tp.option = CreateThread(&tp);
     if (StartThread(tp.option, 0) < 0) {
         printf(sceSdrCant);
+
         return -1;
     }
+
     return tp.option;
 }
 
-void _sdrCBThread(void *arg)
-{
+void _sdrCBThread(void *arg) {
     sceSifQueueData qd;
     char sd[0x50]; /* derived name: the serve record, in a 0x50-byte slot */
 
@@ -59,39 +60,45 @@ void _sdrCBThread(void *arg)
 
 /* the RPC server the streaming thread runs: the command in the request
    buffer's first word picks a callback slot to run */
-void *_sdrCB(int fno, void *buff, int size)
-{
+void *_sdrCB(int fno, void *buff, int size) {
     switch (*(int *)buff) {
     case 1:
         if (sceSdrCbA) {
             ((void (*)(void))sceSdrCbA)();
         }
+
         break;
     case 2:
         if (sceSdrCbB) {
             ((void (*)(void))sceSdrCbB)();
         }
+
         break;
     case 3:
         if (sceSdrCbC) {
             ((void (*)(void))sceSdrCbC)();
         }
+
         break;
     case 11:
         if (sceSdrCbD) {
             ((void (*)(int, int))sceSdrCbD)(0, sceSdrCbG);
         }
+
         break;
     case 12:
         if (sceSdrCbE) {
             ((void (*)(int, int))sceSdrCbE)(1, sceSdrCbH);
         }
+
         break;
     case 13:
         if (sceSdrCbF) {
             ((void (*)(int, int))sceSdrCbF)(((int *)buff)[1], sceSdrCbI);
         }
+
         break;
     }
+
     return 0;
 }

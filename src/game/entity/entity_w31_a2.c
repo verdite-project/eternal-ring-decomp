@@ -2,7 +2,8 @@
 #include "common.h"
 #include "entity/entity_w31_a.h"
 
-void entity_w31_a_world_to_bone_local(f32 *out_vec, EntityW31AActor *actor, s32 bone_idx, f32 *world_pos) {
+void entity_w31_a_world_to_bone_local(
+        f32 *out_vec, EntityW31AActor *actor, s32 bone_idx, f32 *world_pos) {
     sceVu0FMATRIX bone_mat;
     sceVu0FMATRIX inv_mat;
     f32 delta[4];

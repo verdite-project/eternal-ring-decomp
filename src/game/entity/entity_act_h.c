@@ -13,6 +13,7 @@ f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val) {
     if (span != 0.0f) {
         value += (span * (f32)(rand() & 0x7F)) / 127.0f;
     }
+
     return ((rand() % 100) < 50) ? -value : value;
 }
 
@@ -24,6 +25,7 @@ u32 entity_act_h_project_fixed4_check_z(s32 *screen_out, f32 *world_pos) {
     screen_out[0] = (screen_out[0] >> 4) - 0x800;
     screen_out[1] = (screen_out[1] >> 4) - 0x800;
     screen_out[2] = coord_z;
+
     return (u32)~coord_z >> 31;
 }
 
@@ -34,9 +36,11 @@ f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b) {
     while (PI < diff) {
         diff -= TWO_PI;
     }
+
     while (diff < -PI) {
         diff += TWO_PI;
     }
+
     return diff;
 }
 
@@ -45,16 +49,20 @@ f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate) {
 
     if (rate <= 1.0f) {
         *angle_ptr = target_angle;
+
         return 0.0f;
     }
+
     diff = entity_act_h_wrap_angle_diff(target_angle, *angle_ptr);
     *angle_ptr += diff / rate;
     while (PI < *angle_ptr) {
         *angle_ptr -= TWO_PI;
     }
+
     while (*angle_ptr < -PI) {
         *angle_ptr += TWO_PI;
     }
+
     return diff;
 }
 
@@ -68,23 +76,29 @@ f32 entity_act_h_step_angle_toward(f32 *angle_ptr, f32 target_angle, f32 step) {
     if (diff == 0.0f) {
         return 0.0f;
     }
+
     if (diff < 0.0f) {
         angle -= step;
     } else {
         angle += step;
     }
+
     next_diff = entity_act_h_wrap_angle_diff(target_angle, angle);
     if ((diff * next_diff) <= 0.0f) {
         angle = target_angle;
         next_diff = 0.0f;
     }
+
     while (PI < angle) {
         angle -= TWO_PI;
     }
+
     while (angle < -PI) {
         angle += TWO_PI;
     }
+
     *angle_ptr = angle;
+
     return next_diff;
 }
 
@@ -96,12 +110,16 @@ void entity_act_h_ease_f32_clamped(f32 *value_ptr, f32 target, f32 factor, f32 m
     delta = (target - cur) * factor;
     if (delta < -max_step) {
         *value_ptr = cur - max_step;
+
         return;
     }
+
     if (max_step < delta) {
         *value_ptr = cur + max_step;
+
         return;
     }
+
     *value_ptr = cur + delta;
 }
 
@@ -115,11 +133,14 @@ s32 entity_act_h_add_clamped_s32(s32 *value_ptr, s32 delta, s32 limit) {
         value = limit;
         clamped = 1;
     }
+
     if (value < -limit) {
         value = -limit;
         clamped = -1;
     }
+
     *value_ptr = value;
+
     return clamped;
 }
 
@@ -133,11 +154,14 @@ s32 entity_act_h_add_clamped_f32(f32 *value_ptr, f32 delta, f32 limit) {
         value = limit;
         clamped = 1;
     }
+
     if (value < -limit) {
         value = -limit;
         clamped = -1;
     }
+
     *value_ptr = value;
+
     return clamped;
 }
 
@@ -151,6 +175,7 @@ void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat) 
             local[i][j] = in_mat[j][i];
         }
     }
+
     sceVu0CopyMatrix(out_mat, local);
 }
 

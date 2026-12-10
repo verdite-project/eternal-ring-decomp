@@ -9,10 +9,12 @@ static inline EntityW49CCtrl *entity_w49_c_find_root(EntityW49CCtrl *ctrl) {
     if (ctrl == NULL) {
         return NULL;
     }
+
     root = ctrl;
     while (root->parent != NULL) {
         root = root->parent;
     }
+
     return (EntityW49CCtrl *)root;
 }
 
@@ -25,5 +27,6 @@ EntityW49CCtrl *entity_w49_c_find_nearest_peer(EntityW49CCtrl *ctrl, f32 max_dis
     if (root != NULL) {
         nearest = entity_find_nearest_peer_node(ctrl, root, &max_dist);
     }
+
     return nearest;
 }

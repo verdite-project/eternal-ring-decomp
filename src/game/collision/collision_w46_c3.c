@@ -29,6 +29,7 @@ void collision_w46_c_flyer_turn_back(CollisionW46CCtrl *ctrl, CollisionW46CActor
         actor->rot[1] = angles[1];
         ctrl->step_state++;
     }
+
     entity_act_h_ease_angle_toward(&actor->rot[0], -HALF_PI, 10.0f);
     if (ctrl->step_timer >= 0x15) {
         entity_w31_d_queue_step_handler(ctrl, player_flyer_perch_wait);

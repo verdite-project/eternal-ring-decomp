@@ -55,8 +55,7 @@ typedef struct StrCb {
 int _pack_header(int *bs, PackHeader *pkt);
 int _PES_packet(int *bs, PesPkt *pkt);
 
-int sceMpegDemuxPssRing(sceMpeg *mp, void *buf, int size, int ring, int ringSize)
-{
+int sceMpegDemuxPssRing(sceMpeg *mp, void *buf, int size, int ring, int ringSize) {
     int bsbuf[12];
     PssPkt pktbuf;
     int *bs;
@@ -75,11 +74,13 @@ int sceMpegDemuxPssRing(sceMpeg *mp, void *buf, int size, int ring, int ringSize
     i = 0;
     if (p->nStrCb > 0) {
         StrCb *q = tbl;
+
         do {
             if (q->id == 0xBDFF000000LL) {
                 func = q->func;
                 arg = q->arg;
             }
+
             q++;
             i++;
             if (func != 0) {
@@ -87,17 +88,20 @@ int sceMpegDemuxPssRing(sceMpeg *mp, void *buf, int size, int ring, int ringSize
             }
         } while (i < p->nStrCb);
     }
+
     do {
         if (_sysbitNext(bs, 32) == 0x1BA) {
             _pack_header(bs, &pkt->pack);
         }
+
         while (_sysbitNext(bs, 24) == 1 && _sysbitNext(bs, 32) != 0x1BA &&
-               _sysbitNext(bs, 32) != 0x1B9 && *(unsigned long long *)(bs + 6) < size * 8 &&
-               cont != 0) {
+                _sysbitNext(bs, 32) != 0x1B9 && *(unsigned long long *)(bs + 6) < size * 8 &&
+                cont != 0) {
             _PES_packet(bs, &pkt->pes);
             if (*(unsigned long long *)(bs + 6) > size * 8) {
                 continue;
             }
+
             for (i = 0; i < p->nStrCb; i++) {
                 if (tbl[i].id == (pkt->pes.id & tbl[i].mask)) {
                     rec.type = MPEG_CB_STR;
@@ -110,6 +114,7 @@ int sceMpegDemuxPssRing(sceMpeg *mp, void *buf, int size, int ring, int ringSize
                     break;
                 }
             }
+
             if (i == p->nStrCb && func != 0) {
                 rec.type = MPEG_CB_STR;
                 rec.header = (unsigned char *)_sysbitPtr(bs, pkt->pes.startpos);
@@ -119,13 +124,16 @@ int sceMpegDemuxPssRing(sceMpeg *mp, void *buf, int size, int ring, int ringSize
                 rec.dts = pkt->pes.dts;
                 cont = func(mp, &rec, arg);
             }
+
             if (cont != 0) {
                 ret = (int)(*(unsigned long long *)(bs + 6) >> 3);
             }
         }
+
         if (size * 8 < *(unsigned long long *)(bs + 6)) {
             return ret;
         }
     } while (_sysbitNext(bs, 32) == 0x1BA);
+
     return ret;
 }

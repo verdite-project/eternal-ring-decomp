@@ -8,8 +8,8 @@
 
 typedef struct {
     s32 slot_active[4]; /* 0x00 */
-    s32 voice_ids[4];   /* 0x10 */
-    s32 seq_ids[4];     /* 0x20 */
+    s32 voice_ids[4]; /* 0x10 */
+    s32 seq_ids[4]; /* 0x20 */
     union {
         struct {
             s32 voice_a; /* 0x30 */
@@ -17,65 +17,65 @@ typedef struct {
         } words;
         struct {
             u16 default_pitch; /* 0x30 */
-            u16 pad_32;        /* 0x32 */
-            u16 alt_pitch;     /* 0x34 */
-            u16 pad_36;        /* 0x36 */
+            u16 pad_32; /* 0x32 */
+            u16 alt_pitch; /* 0x34 */
+            u16 pad_36; /* 0x36 */
         } halves;
-    } extra;            /* 0x30 */
-    s32 reverb_slot;    /* 0x38 */
-    u8 pad_3C[0x24];    /* 0x3C */
-    s32 current_slot;   /* 0x60 */
-    s32 fade_step;      /* 0x64 */
-    s32 volume;         /* 0x68 */
-    s32 bgm_counter;    /* 0x6C */
-    s32 mode;           /* 0x70 */
-    u8 pad_74[0x0C];    /* 0x74 */
+    } extra; /* 0x30 */
+    s32 reverb_slot; /* 0x38 */
+    u8 pad_3C[0x24]; /* 0x3C */
+    s32 current_slot; /* 0x60 */
+    s32 fade_step; /* 0x64 */
+    s32 volume; /* 0x68 */
+    s32 bgm_counter; /* 0x6C */
+    s32 mode; /* 0x70 */
+    u8 pad_74[0x0C]; /* 0x74 */
 } BgmDriverState;
 
 typedef struct {
-    u32 pad_00;         /* 0x00 */
-    s32 mode;           /* 0x04 */
-    s32 header_offset;  /* 0x08 */
-    s32 sample_offset;  /* 0x0C */
+    u32 pad_00; /* 0x00 */
+    s32 mode; /* 0x04 */
+    s32 header_offset; /* 0x08 */
+    s32 sample_offset; /* 0x0C */
     s32 seq_offsets[4]; /* 0x10 */
-    u8 pad_20[0x08];    /* 0x20 */
-    s32 header_size;    /* 0x28 */
-    s32 sample_size;    /* 0x2C */
-    s32 seq_sizes[4];   /* 0x30 */
+    u8 pad_20[0x08]; /* 0x20 */
+    s32 header_size; /* 0x28 */
+    s32 sample_size; /* 0x2C */
+    s32 seq_sizes[4]; /* 0x30 */
 } BgmPackHeader;
 
 typedef struct {
-    s8 active;         /* 0x00 */
-    s8 state;          /* 0x01 */
-    s8 pad_02;         /* 0x02 */
-    s8 flags;          /* 0x03 */
-    f32 *pos;          /* 0x04 */
-    f32 range;         /* 0x08 */
-    s16 sound_id;      /* 0x0C */
-    s16 volume;        /* 0x0E */
-    f32 local_pos[3];  /* 0x10 */
-    u8 pad_1C[0x04];   /* 0x1C */
-    s16 pad_20;        /* 0x20 */
-    s16 pad_22;        /* 0x22 */
-    s16 pad_24;        /* 0x24 */
-    s16 pad_26;        /* 0x26 */
-    s32 timer;         /* 0x28 */
-    s32 se_id;         /* 0x2C */
-    s16 playing;       /* 0x30 */
-    s16 pitch;         /* 0x32 */
-    s16 channel;       /* 0x34 */
-    s16 note_key;      /* 0x36 */
-    s16 program;       /* 0x38 */
-    s16 pan;           /* 0x3A */
-    s16 bend;          /* 0x3C */
-    u8 pad_3E[0x42];   /* 0x3E */
+    s8 active; /* 0x00 */
+    s8 state; /* 0x01 */
+    s8 pad_02; /* 0x02 */
+    s8 flags; /* 0x03 */
+    f32 *pos; /* 0x04 */
+    f32 range; /* 0x08 */
+    s16 sound_id; /* 0x0C */
+    s16 volume; /* 0x0E */
+    f32 local_pos[3]; /* 0x10 */
+    u8 pad_1C[0x04]; /* 0x1C */
+    s16 pad_20; /* 0x20 */
+    s16 pad_22; /* 0x22 */
+    s16 pad_24; /* 0x24 */
+    s16 pad_26; /* 0x26 */
+    s32 timer; /* 0x28 */
+    s32 se_id; /* 0x2C */
+    s16 playing; /* 0x30 */
+    s16 pitch; /* 0x32 */
+    s16 channel; /* 0x34 */
+    s16 note_key; /* 0x36 */
+    s16 program; /* 0x38 */
+    s16 pan; /* 0x3A */
+    s16 bend; /* 0x3C */
+    u8 pad_3E[0x42]; /* 0x3E */
 } SeVoiceSlot;
 
 typedef struct {
-    u8 pad_00[0x04];   /* 0x00 */
-    u16 pan;           /* 0x04 */
-    u16 pad_06;        /* 0x06 */
-    u16 bend;          /* 0x08 */
+    u8 pad_00[0x04]; /* 0x00 */
+    u16 pan; /* 0x04 */
+    u16 pad_06; /* 0x06 */
+    u16 bend; /* 0x08 */
 } SeSpatialResult;
 
 extern f32 game_camera[];
@@ -99,7 +99,6 @@ extern u8 D_01B7BA00[];
 extern s32 item_w29_c_load_se_voice_bank(void);
 extern s32 func_001768F0(f32 *listener, f32 *source, f32 range, SeSpatialResult *out_spatial);
 extern void save_card_b_cd_seek_last(s32 offset);
-
 void Sound_FreeExtraVoiceAndReset(void);
 void Sound_FadeOutAndStopAll(void);
 void func_00163CA8(void);
@@ -120,5 +119,4 @@ void Sound_ForceFadeAllSeVoices(void);
 void Sound_StopAllSeVoices(void);
 s32 Sound_ScaleSeVolume(s32 volume);
 void Sound_StopOrFadeSeSlot(s32 slot_index, s32 fade);
-
 #endif

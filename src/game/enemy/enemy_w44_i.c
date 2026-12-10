@@ -15,9 +15,11 @@ s32 enemy_w44_i_count_active_spawns(EnemyW44ICtrl *ctrl) {
                     count++;
                 }
             }
+
             child = child->sibling;
         } while (child != NULL);
     }
+
     return count;
 }
 
@@ -51,12 +53,14 @@ void enemy_w44_i_hop_step(EnemyW44ICtrl *ctrl) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 30.0f);
         if (ctrl->step_timer >= 0x1F) {
             ctrl->step_state = 0;
         }
+
         break;
     }
 }

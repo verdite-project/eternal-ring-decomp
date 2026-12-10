@@ -21,8 +21,9 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, EnemyW37JActor *actor) {
             ctrl->blend_frames = blend_frames - 3;
             ctrl->turn_count = 0;
         }
+
         ctrl->step_state = 1;
-        /* fall through */
+    /* fall through */
     case 1:
         ctrl->action_timer--;
         for (i = 0; i < 5; i++) {
@@ -31,21 +32,25 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, EnemyW37JActor *actor) {
                 break;
             }
         }
+
         ctrl->step_state = 2;
         ctrl->sweep_dir = dir;
         ctrl->turn_angle = ((D_0035C0FC * D_00359C00) / 180.0f) * (f32)dir;
-        /* fall through */
+    /* fall through */
     case 2:
-        if (entity_act_c_blend_channels(ctrl, 3, 0xA, ctrl->step_timer, (s16)ctrl->blend_frames, 0, D_00359C04) != 0) {
+        if (entity_act_c_blend_channels(
+                    ctrl, 3, 0xA, ctrl->step_timer, (s16)ctrl->blend_frames, 0, D_00359C04) != 0) {
             func_0012F9C0(ctrl, 4);
             ctrl->step_timer = 0;
             ctrl->step_state = 3;
         }
+
         break;
     case 3:
         if (actor->model->bones[11].state_id == 5) {
             enemy_w46_d_wyvern_spawn_breath(ctrl, actor);
         }
+
         if (entity_act_c_is_anim_finished(actor, 1, 0xA) != 0) {
             if (ctrl->action_timer > 0) {
                 ctrl->step_state = 1;
@@ -56,6 +61,7 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, EnemyW37JActor *actor) {
                 entity_w31_d_queue_step_handler(ctrl, enemy_w30_a_wyvern_alert);
             }
         }
+
         entity_act_h_ease_f32_clamped(&ctrl->ease_val, 1.0f, D_00359C08, 1.0f);
         break;
     }

@@ -13,16 +13,19 @@ void enemy_w40_g_update_wing_aim(EnemyW40GCtrl *ctrl) {
             ctrl->phase_timer = 0;
             phase = 1;
         }
+
         break;
     case 1:
         offset_y = D_00359C2C;
         if (ctrl->phase_timer > 60) {
             phase = 2;
         }
+
         break;
     case 2:
         break;
     }
+
     ctrl->phase = phase;
     if (ctrl->phase < 2) {
         enemy_wyvern_aim_wing(ctrl, 0x17, offset_y, 4.0f);

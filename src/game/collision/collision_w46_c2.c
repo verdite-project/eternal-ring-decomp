@@ -31,6 +31,7 @@ void collision_w46_c_flyer_init(CollisionW46CCtrl *ctrl) {
     if (actor->range_limit == speed) {
         actor->range_limit = 200000.0f;
     }
+
     ctrl->flyer_timer = 0x1E;
     entity_w44_e_set_forward_velocity(ctrl, speed);
     entity_w31_d_queue_step_handler(ctrl, player_flyer_perch_wait);

@@ -15,5 +15,4 @@ s32 Actor_SelectBestSlot(ActorState *actor);
 
 extern u8 world_view_matrix[];
 extern f32 D_0035B94C[];
-
 #endif

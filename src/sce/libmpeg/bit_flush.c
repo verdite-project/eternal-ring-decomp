@@ -13,8 +13,7 @@ typedef struct {
     int size;
 } SysBit;
 
-void _sysbitFlush(SysBit *bs, int n)
-{
+void _sysbitFlush(SysBit *bs, int n) {
     bs->buf <<= n;
     bs->cnt -= n;
     while (bs->cnt < 57) {
@@ -22,7 +21,9 @@ void _sysbitFlush(SysBit *bs, int n)
         if (bs->p >= bs->end) {
             bs->p = bs->wrap;
         }
+
         bs->cnt += 8;
     }
+
     bs->pos += n;
 }

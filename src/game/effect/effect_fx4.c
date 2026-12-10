@@ -30,6 +30,7 @@ void effect_fx_arc_update(EffectFx *effect) {
             } else {
                 intensity = ((f32)timer / 3.0f) * 0.5f;
             }
+
             menu_spell_get_palette_color(effect->color, effect->sub.bytes.mode >> 4, intensity);
         }
     } else {
@@ -52,6 +53,7 @@ void effect_fx_arc_update(EffectFx *effect) {
             if (scale[2] < 0.25f) {
                 scale[2] = 0.25f;
             }
+
             effect_id = D_003306F8[3][rand() % 4];
             func_00158AD8(effect_id, 0x3A, pos, rot, scale, effect->color);
         }

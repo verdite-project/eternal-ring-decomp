@@ -9,8 +9,10 @@ s32 player_w37_f_calc_target_dir(PlayerW37FSpell *spell) {
     if (target == NULL) {
         return -1;
     }
+
     if (target->cur_hp <= 0) {
         return -1;
     }
+
     Vector_Subtract(spell->dir, spell->pos, target->actor->pos);
 }

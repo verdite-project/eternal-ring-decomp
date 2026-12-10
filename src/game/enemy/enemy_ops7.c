@@ -12,6 +12,7 @@ void wind_zone_think(WindZoneCtrl *wind, EnemyActor *actor) {
         actor->rot[0] = 0.0f;
         actor->rot[1] = (D_0035C138 * D_00359C38) / 180.0f;
     }
+
     if ((pad_debug_buttons_held & pad_debug_buttons_pressed) & 0x1000) {
         entity_w31_d_queue_step_handler(wind, func_001577C0);
     }

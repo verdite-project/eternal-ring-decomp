@@ -8,6 +8,7 @@ int sceDevVu0GetVi(LibdevVu0Registers *registers) {
     if (sceDevVu0IsRunning()) {
         return 0;
     }
+
     // match: plain (not volatile) asm statements; the scheduler moves the return value's load past the first
     __asm__("cfc2.ni %0, $vi16" : "=r"(value));
     registers->status = value;
@@ -53,5 +54,6 @@ int sceDevVu0GetVi(LibdevVu0Registers *registers) {
     registers->integer[14] = value;
     __asm__("cfc2.ni %0, $vi15" : "=r"(value));
     registers->integer[15] = value;
+
     return 1;
 }

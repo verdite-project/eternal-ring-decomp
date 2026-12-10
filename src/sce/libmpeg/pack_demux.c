@@ -15,7 +15,6 @@ typedef struct {
 
 extern StrDesc scePackStreamDesc[10];
 
-int sceMpegDemuxPss(void *mp, void *buf, int size)
-{
+int sceMpegDemuxPss(void *mp, void *buf, int size) {
     return sceMpegDemuxPssRing(mp, buf, size, 0, -1);
 }

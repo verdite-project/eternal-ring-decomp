@@ -28,8 +28,10 @@ void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point) {
         point->pos_x = spell->pos[0] - half_dist * sinf(yaw);
         point->pos_y = spell->pos[1];
         point->pos_z = spell->pos[2] - half_dist * cosf(yaw);
+
         return;
     }
+
     rot_x = spell->rot[0] - (HALF_PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * PI);
     spell->rot[0] = rot_x;
     rot_x -= (rot_x > PI) ? TWO_PI : ((rot_x < -PI) ? -TWO_PI : 0.0f);
@@ -48,6 +50,8 @@ s32 ring_act_check_target_timeout(RingActSpell *spell) {
     if (target_slot == NULL) {
         return 0;
     }
+
     actor = (RingActTargetActor *)target_slot->actor;
+
     return (D_001FF8B8[0] - actor->stats->timer_val) >= 0x32;
 }

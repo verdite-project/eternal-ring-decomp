@@ -8,10 +8,12 @@ s32 entity_act_c_get_anim_duration(EntityActCActor *actor, s32 anim_id) {
     if (anim_id < 0 || (anim_bank = actor->anim_bank, anim_id >= anim_bank->clip_count)) {
         return 0;
     }
+
     return anim_bank->clips[anim_id]->duration;
 }
 
-void entity_act_c_set_bone_channel_mask_range(EntityActCActor *actor, s32 start_bone, s32 end_bone, s32 mask) {
+void entity_act_c_set_bone_channel_mask_range(
+        EntityActCActor *actor, s32 start_bone, s32 end_bone, s32 mask) {
     s32 bone_idx;
 
     for (bone_idx = start_bone; bone_idx <= end_bone; bone_idx++) {
@@ -19,7 +21,8 @@ void entity_act_c_set_bone_channel_mask_range(EntityActCActor *actor, s32 start_
     }
 }
 
-void entity_act_c_advance_ctrl_masked(EntityActCController *ctrl, s32 channel_mask, s32 step_delta) {
+void entity_act_c_advance_ctrl_masked(
+        EntityActCController *ctrl, s32 channel_mask, s32 step_delta) {
     EntityActCActor *actor = ctrl->actor;
 
     func_0012B240(actor, actor->active_mask & channel_mask, step_delta, ctrl->anim_speed);

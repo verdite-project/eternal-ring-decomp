@@ -3,7 +3,8 @@
 #include "eeregs.h"
 #include "effect/effect_w28_e.h"
 
-void effect_w28_e_draw_item_icon(s32 icon_id, s32 pos_x, s32 pos_y, s32 shade, s32 alpha, s32 mode) {
+void effect_w28_e_draw_item_icon(
+        s32 icon_id, s32 pos_x, s32 pos_y, s32 shade, s32 alpha, s32 mode) {
     s32 coords[2][4];
     s32 rgba[4];
     f32 tex_uv[4];
@@ -11,17 +12,18 @@ void effect_w28_e_draw_item_icon(s32 icon_id, s32 pos_x, s32 pos_y, s32 shade, s
     s32 pad_y;
 
     switch (mode) {
-        case 2:
-            pad_x = 2;
-            pad_y = 1;
-            func_00110748(0, 2, 0, 1, 0, 1);
-            break;
-        default:
-            pad_y = 0;
-            pad_x = 0;
-            func_00110748(0, 1, 0, 1, 0, 1);
-            break;
+    case 2:
+        pad_x = 2;
+        pad_y = 1;
+        func_00110748(0, 2, 0, 1, 0, 1);
+        break;
+    default:
+        pad_y = 0;
+        pad_x = 0;
+        func_00110748(0, 1, 0, 1, 0, 1);
+        break;
     }
+
     rgba[2] = shade;
     rgba[1] = shade;
     rgba[0] = shade;
@@ -38,11 +40,13 @@ void effect_w28_e_draw_item_icon(s32 icon_id, s32 pos_x, s32 pos_y, s32 shade, s
         func_001775B0(icon_id, 0);
         Texture_SendTexFlush();
     }
+
     {
         s32 left_off = pad_x - 0x6C0;
         s32 top_off = pad_y - 0x790;
         s32 right_off = pad_x + 0x6E0;
         s32 bottom_off = pad_y + 0x7A0;
+
         coords[0][0] = (pos_x - left_off) * 16;
         coords[0][1] = (pos_y - top_off) * 16;
         coords[1][0] = (pos_x + right_off) * 16;

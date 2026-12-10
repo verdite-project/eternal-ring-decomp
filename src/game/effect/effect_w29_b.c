@@ -9,7 +9,9 @@ s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
     if (target == NULL) {
         return -1;
     }
+
     Vector_Copy(spell->pos, target->actor->pos);
+
     return 0;
 }
 
@@ -19,8 +21,10 @@ s32 effect_w29_b_copy_target_xz(EffectW29BSpell *spell) {
     if (target == NULL) {
         return -1;
     }
+
     spell->pos[0] = target->actor->pos[0];
     spell->pos[2] = target->actor->pos[2];
+
     return 0;
 }
 
@@ -33,10 +37,12 @@ s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y) {
     if (hit == 0 || hit == 2) {
         return 1;
     }
+
     return 0;
 }
 
-void effect_w29_b_init_actor_target(f32 *pos, EffectW29BDamageTarget *target, EffectW29BActorSlot *actor_slot) {
+void effect_w29_b_init_actor_target(
+        f32 *pos, EffectW29BDamageTarget *target, EffectW29BActorSlot *actor_slot) {
     if (actor_slot != NULL) {
         EffectW29BActorMeta *meta = actor_slot->actor->meta;
 
@@ -84,7 +90,8 @@ f32 effect_w29_b_get_actor_resist(EffectW29BActorSlot *actor_slot, s32 index) {
     return actor_slot->actor->meta->resist_table[index];
 }
 
-s32 effect_w29_b_get_target_bounds(EffectW29BSpell *spell, f32 *out_radius, f32 *out_half_height, f32 scale) {
+s32 effect_w29_b_get_target_bounds(
+        EffectW29BSpell *spell, f32 *out_radius, f32 *out_half_height, f32 scale) {
     EffectW29BActorSlot *target = spell->target;
     EffectW29BActorData *actor;
     f32 half_height;
@@ -93,6 +100,7 @@ s32 effect_w29_b_get_target_bounds(EffectW29BSpell *spell, f32 *out_radius, f32 
     if (target == NULL) {
         return 1;
     }
+
     actor = target->actor;
     half_height = actor->height * 0.5f;
     radius = actor->radius;
@@ -100,6 +108,7 @@ s32 effect_w29_b_get_target_bounds(EffectW29BSpell *spell, f32 *out_radius, f32 
         *out_half_height = half_height * scale;
         *out_radius = radius * scale;
     }
+
     return 0;
 }
 
@@ -126,6 +135,7 @@ f32 effect_w29_b_calc_launch_pitch(EffectW29BSpell *spell) {
             arc_angle = asinf(ratio) * 0.5f;
         }
     }
+
     return arc_angle + atan2f(-delta_y, dist_xz);
 }
 

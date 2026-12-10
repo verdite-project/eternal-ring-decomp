@@ -8,6 +8,7 @@ int MovieStream_Delete(MovieStreamBuffer *stream) {
     *D4_MADR = 0;
     *D4_TADR = 0;
     DeleteSema(stream->sema);
+
     return 1;
 }
 
@@ -17,6 +18,7 @@ int MovieStream_IsActive(MovieStreamBuffer *stream) {
     WaitSema(stream->sema);
     is_active = stream->is_active;
     SignalSema(stream->sema);
+
     return is_active;
 }
 
@@ -26,6 +28,7 @@ int MovieStream_GetCount(MovieStreamBuffer *stream) {
     WaitSema(stream->sema);
     count = (stream->dma_count << 11) + stream->read_bytes;
     SignalSema(stream->sema);
+
     return count;
 }
 

@@ -62,12 +62,10 @@ extern void func_00169FC8(s32 x, s32 y);
 extern void func_0016A808(s32 x, s32 y, s32 height, s32 active);
 extern s32 func_0016B6F0(s32 mode, s32 param1);
 extern void item_act_h_draw_text_fmt_b();
-
-extern void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha);
+extern void effect_emit_a_draw_element_icon(
+        s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha);
 extern void ring_clear_menu_selection(void);
-
 void item_act_d_reset_menu_slots(void);
 void item_act_d_draw_page_tabs(s32 page, s32 show_all);
 void item_act_d_close_ring_menu(void);
-
 #endif

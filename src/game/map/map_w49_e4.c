@@ -2,7 +2,8 @@
 #include "common.h"
 #include "map/map_w49_e.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(MapW49EActor *actor, s32 start_bone, s32 end_bone, s32 mask);
+extern void entity_act_c_set_bone_channel_mask_range(
+        MapW49EActor *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern void entity_set_part_flag(MapW49EActor *actor, s32 index, s8 flag);
 extern s32 map_w31_b_select_action(MapW49ECtrl *ctrl);
 extern void map_w31_b_set_action(MapW49ECtrl *ctrl, void *action_fn);

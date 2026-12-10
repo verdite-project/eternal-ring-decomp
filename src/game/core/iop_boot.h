@@ -14,7 +14,5 @@ extern s32 sceSifSyncIop(void);
 extern s32 sceFsReset(void);
 extern s32 sceSifLoadModule(const char *path, s32 args_size, const char *args);
 extern s32 printf(const char *format, ...);
-
 void Boot_InitIopAndModules(void);
-
 #endif

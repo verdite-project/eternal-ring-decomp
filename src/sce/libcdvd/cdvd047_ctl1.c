@@ -7,25 +7,24 @@
 extern int sceCdStStarted;
 extern sceCdRMode sceCdStMode;
 
-int sceCdStInit(int bufmax, int bankmax, void *buf)
-{
+int sceCdStInit(int bufmax, int bankmax, void *buf) {
     sceCdStStarted = 0;
+
     return sceCdStream(bufmax, bankmax, buf, 5, &sceCdStMode);
 }
 
-int sceCdStStart(int lsn, sceCdRMode *mode)
-{
+int sceCdStStart(int lsn, sceCdRMode *mode) {
     sceCdStStarted = 1;
+
     return sceCdStream(lsn, 0, 0, 1, mode);
 }
 
-int sceCdStSeek(int lsn)
-{
+int sceCdStSeek(int lsn) {
     return sceCdStream(lsn, 0, 0, 4, &sceCdStMode);
 }
 
-int sceCdStStop(void)
-{
+int sceCdStStop(void) {
     sceCdStStarted = 0;
+
     return sceCdStream(0, 0, 0, 3, &sceCdStMode);
 }

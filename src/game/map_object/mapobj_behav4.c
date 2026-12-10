@@ -4,10 +4,11 @@
 #include "effect/effect_ops.h"
 
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
-
 extern void func_0012B0D0(void *init_arg);
-extern void entity_act_c_set_bone_channel_mask_range(MapObjBehavActor *actor, s32 param1, s32 param2, s32 param3);
-extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern void entity_act_c_set_bone_channel_mask_range(
+        MapObjBehavActor *actor, s32 param1, s32 param2, s32 param3);
+extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
+        s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(MapObjBehavActor *actor, s32 channel, s32 anim_id);
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(MapObjBehavCtrl *ctrl, void *handler);
@@ -61,10 +62,12 @@ void mapobj_drake_idle(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
         ctrl->status.wait.wait_limit = entity_rand_range(0x96, 0xF0);
         ctrl->step_state += 1;
     }
+
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x14, 0.3f, 0);
     if (actor->model->bones[3].state_id == 0x78) {
         func_0012FA18(ctrl, 2, 100000.0f);
     }
+
     if (entity_act_c_is_anim_finished(actor, 0, 0) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_0014F7F8);
     }

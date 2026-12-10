@@ -5,7 +5,8 @@
 extern s32 func_0012D138(EntityW41BCtrl *ctrl, EntityW41BTargetRange *range);
 extern s32 entity_set_step_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn handler, s32 call_now);
 
-s32 entity_w41_b_pick_band_value(EntityW41BCtrl *ctrl, s32 val0, s32 val1, s32 val2, s32 val3, s32 val4) {
+s32 entity_w41_b_pick_band_value(
+        EntityW41BCtrl *ctrl, s32 val0, s32 val1, s32 val2, s32 val3, s32 val4) {
     switch (func_0012D138(ctrl, &ctrl->target_range)) {
     case 0:
         return val0;
@@ -22,7 +23,8 @@ s32 entity_w41_b_pick_band_value(EntityW41BCtrl *ctrl, s32 val0, s32 val1, s32 v
     }
 }
 
-EntityW41BStepFn entity_w41_b_set_band_step_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0, EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
+EntityW41BStepFn entity_w41_b_set_band_step_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0,
+        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
     EntityW41BStepFn selected;
 
     selected = fn4;
@@ -45,11 +47,14 @@ EntityW41BStepFn entity_w41_b_set_band_step_handler(EntityW41BCtrl *ctrl, Entity
         selected = NULL;
         break;
     }
+
     entity_set_step_handler(ctrl, selected, 0);
+
     return selected;
 }
 
-EntityW41BStepFn entity_w41_b_call_band_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0, EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
+EntityW41BStepFn entity_w41_b_call_band_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0,
+        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
     EntityW41BStepFn selected;
 
     selected = fn4;
@@ -72,13 +77,16 @@ EntityW41BStepFn entity_w41_b_call_band_handler(EntityW41BCtrl *ctrl, EntityW41B
         selected = NULL;
         break;
     }
+
     if (selected != NULL) {
         selected(ctrl, ctrl->actor);
     }
+
     return selected;
 }
 
-EntityW41BStepFn entity_w41_b_change_band_step_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0, EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
+EntityW41BStepFn entity_w41_b_change_band_step_handler(EntityW41BCtrl *ctrl, EntityW41BStepFn fn0,
+        EntityW41BStepFn fn1, EntityW41BStepFn fn2, EntityW41BStepFn fn3, EntityW41BStepFn fn4) {
     EntityW41BStepFn selected;
 
     selected = fn4;
@@ -101,10 +109,12 @@ EntityW41BStepFn entity_w41_b_change_band_step_handler(EntityW41BCtrl *ctrl, Ent
         selected = NULL;
         break;
     }
+
     if (selected != ctrl->step_fn) {
         entity_set_step_handler(ctrl, selected, 0);
     } else {
         selected = NULL;
     }
+
     return selected;
 }

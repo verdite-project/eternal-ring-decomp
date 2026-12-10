@@ -4,10 +4,10 @@
 typedef void (*PutcharFn)(int c);
 
 extern PutcharFn D_0035127C;
+
 extern int ftoi(unsigned long long a);
 
-void printfloat(double v)
-{
+void printfloat(double v) {
     double zero = 0.0;
     int e = 0;
     int n;
@@ -16,6 +16,7 @@ void printfloat(double v)
         v = zero - v;
         D_0035127C('-');
     }
+
     if (v < 0.1) {
         while (v < 0.1) {
             v *= 10.0;
@@ -27,6 +28,7 @@ void printfloat(double v)
             e++;
         }
     }
+
     v *= 1000000.0;
     n = ftoi(v);
     kprintf("0.%d", n);

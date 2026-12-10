@@ -5,8 +5,7 @@
 
 extern sceGsGParam D_00351220;
 
-void sceGsResetGraph(short mode, short inter, short omode, short ffmd)
-{
+void sceGsResetGraph(short mode, short inter, short omode, short ffmd) {
     sceGsGParam *g;
 
     switch (mode) {
@@ -24,6 +23,7 @@ void sceGsResetGraph(short mode, short inter, short omode, short ffmd)
             g->intcUsed = 0;
             g->handler = 0;
         }
+
         SetGsCrt(inter & 1, omode & 0xFF, ffmd & 1);
         break;
     case 1:
@@ -32,7 +32,6 @@ void sceGsResetGraph(short mode, short inter, short omode, short ffmd)
     }
 }
 
-sceGsGParam *sceGsGetGParam(void)
-{
+sceGsGParam *sceGsGetGParam(void) {
     return &D_00351220;
 }

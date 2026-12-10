@@ -7,6 +7,7 @@ f32 save_ui_a_deg_to_rad(f32 deg) {
     if (deg > 180.0f) {
         deg -= 360.0f;
     }
+
     return (deg * PI) / 180.0f;
 }
 

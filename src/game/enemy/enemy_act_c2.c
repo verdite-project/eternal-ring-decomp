@@ -9,25 +9,28 @@ void enemy_act_c_hover_wait(EnemyActCCtrl *ctrl) {
         ctrl->wait_limit = entity_rand_range(0x1E0, 0x2D0);
         ctrl->step_state++;
     }
+
     band = entity_ctrl_get_target_band(ctrl);
     if (band == 0) {
         entity_w31_d_queue_step_handler(ctrl, enemy_act_c_lunge);
+
         return;
     }
+
     entity_act_c_blend_channels(ctrl, 3, 0xE, ctrl->step_timer, 0x3C, 1, 0.1f);
     if (ctrl->step_timer > ctrl->wait_limit) {
         switch (band) {
-            case 0:
-                entity_w31_d_queue_step_handler(ctrl, enemy_act_c_lunge);
-                break;
-            case 1:
-            case 2:
-            case 3:
-                entity_w31_d_queue_step_handler(ctrl, func_00154DD8);
-                break;
-            case 4:
-                entity_w31_d_queue_step_handler(ctrl, func_001554F8);
-                break;
+        case 0:
+            entity_w31_d_queue_step_handler(ctrl, enemy_act_c_lunge);
+            break;
+        case 1:
+        case 2:
+        case 3:
+            entity_w31_d_queue_step_handler(ctrl, func_00154DD8);
+            break;
+        case 4:
+            entity_w31_d_queue_step_handler(ctrl, func_001554F8);
+            break;
         }
     }
 }

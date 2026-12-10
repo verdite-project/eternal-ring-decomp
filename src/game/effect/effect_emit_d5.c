@@ -32,7 +32,8 @@ void effect_emit_d_beam_update(EffectEmitDSpell *spell) {
         effect_particle_extra.color[1] = 1.0f;
         effect_particle_extra.color[0] = 1.0f;
         effect_particle_extra.color[2] = 1.0f;
-        effect_w29_b_spawn_spell(0x12, spell->pos, spell->rot, spell->kind, spell->flags)->meta = spell_def_table + 0x2040;
+        effect_w29_b_spawn_spell(0x12, spell->pos, spell->rot, spell->kind, spell->flags)->meta =
+                spell_def_table + 0x2040;
     }
 }
 

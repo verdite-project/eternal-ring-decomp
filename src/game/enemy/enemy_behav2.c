@@ -4,13 +4,13 @@
 #include "enemy/enemy_behav.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
 extern s32 entity_play_sfx(void *ctrl, s32 sfx_id, s32 param_lo, s32 param_hi, f32 volume);
 extern s32 entity_play_sfx_1c6(void *ctrl);
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern s32 effect_burst_run(void *ctrl, void *target);
-
 extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void entity_act_e_deactivate(void *ctrl);
@@ -33,6 +33,7 @@ void enemy_behav_hit_react(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
         entity_play_sfx(ctrl, 0xBD2, 0x7F, 0, 2500.0f);
         ctrl->step_state += 1;
     }
+
     if (entity_motion_op_b890(ctrl, 2, ctrl->step_timer, 0xA, 0, 0.3f) != 0) {
         if (entity_motion_op_ba30(target, 2) != 0) {
             entity_act_e_deactivate(ctrl);
@@ -54,6 +55,7 @@ s32 enemy_check_strafe_input(EnemyBehavCtrl *ctrl) {
     } else {
         dir = 1.0f;
     }
+
     return (ctrl->turn_dir * dir) > 0.0f;
 }
 

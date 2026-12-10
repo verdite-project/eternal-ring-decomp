@@ -1,6 +1,5 @@
 #include <libdev_internal.h>
 
-
 // libdev: Takes a snapshot of VIF0's registers;
 // fails unless VIF0 is idle or stopped.
 int sceDevVif0GetRegs(LibdevVif0Registers *registers) {
@@ -9,6 +8,7 @@ int sceDevVif0GetRegs(LibdevVif0Registers *registers) {
     if ((unsigned int)sceDevVif0GetStat() >= 2) {
         return 0;
     }
+
     registers->row[0] = LIBDEV_VIF_REG32(VIF0_STAT, VIF_ROW + 0x00);
     registers->row[1] = LIBDEV_VIF_REG32(VIF0_STAT, VIF_ROW + 0x10);
     registers->row[2] = LIBDEV_VIF_REG32(VIF0_STAT, VIF_ROW + 0x20);
@@ -28,5 +28,6 @@ int sceDevVif0GetRegs(LibdevVif0Registers *registers) {
     registers->cycle_length = cycle;
     registers->write_length = cycle >> 8;
     registers->mode = LIBDEV_VIF_REG32(VIF0_STAT, VIF_MODE);
+
     return 1;
 }

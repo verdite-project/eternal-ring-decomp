@@ -5,7 +5,8 @@
 #include <math.h>
 
 extern f64 fabs(f64 value);
-extern void entity_w31_a_bone_offset_to_local(f32 *out_vec, EntityUtilActor *actor, s32 bone_idx, f32 *in_vec);
+extern void entity_w31_a_bone_offset_to_local(
+        f32 *out_vec, EntityUtilActor *actor, s32 bone_idx, f32 *in_vec);
 
 s32 entity_get_bone_target_band(EntityUtilActor *actor, s32 bone_idx, EntityTargetRange *range) {
     f32 delta[4];
@@ -18,16 +19,19 @@ s32 entity_get_bone_target_band(EntityUtilActor *actor, s32 bone_idx, EntityTarg
     if (fabs((f64)local_pos[1]) > range->max_y) {
         return 4;
     }
+
     if (range->max_angle < PI) {
         if (fabs((f64)atan2f(local_pos[0], local_pos[2])) >= range->max_angle) {
             return 4;
         }
     }
+
     dist = sqrtf(local_pos[0] * local_pos[0] + local_pos[2] * local_pos[2]);
     for (band = 0; band < 4; band++) {
         if (dist <= range->thresholds[band]) {
             break;
         }
     }
+
     return band;
 }

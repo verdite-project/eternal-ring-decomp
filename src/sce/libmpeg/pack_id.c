@@ -15,8 +15,7 @@ typedef struct {
 
 extern StrDesc scePackStreamDesc[10];
 
-int _id2type(int *type, int *num, unsigned long long id)
-{
+int _id2type(int *type, int *num, unsigned long long id) {
     StrDesc *p = scePackStreamDesc;
     unsigned int i;
     int found = 0;
@@ -33,6 +32,7 @@ int _id2type(int *type, int *num, unsigned long long id)
                 *num = id & 0xFFFF;
                 found = 1;
             }
+
             break;
         case 0xFFFF000000ULL:
             switch (p->id) {
@@ -52,11 +52,13 @@ int _id2type(int *type, int *num, unsigned long long id)
                 k = 0;
                 break;
             }
+
             if (m == p->id) {
                 *type = i;
                 *num = (id >> 24) & k;
                 found = 1;
             }
+
             break;
         case 0xFF00000000ULL:
             if (p->id == 0xE000000000ULL) {
@@ -69,14 +71,18 @@ int _id2type(int *type, int *num, unsigned long long id)
                 m = id & m;
                 k = 0;
             }
+
             if (m == p->id) {
                 *type = i;
                 *num = (id >> 32) & k;
                 found = 1;
             }
+
             break;
         }
+
         p++;
     }
+
     return found;
 }

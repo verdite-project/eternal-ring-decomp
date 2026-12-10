@@ -13,18 +13,22 @@ void tex_ops_a_load_vram_pair(s32 use_alt) {
         sceGsExecLoadImage(&load_img, memory_arena->vram_buf_b);
         while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
         }
+
         sceGsSetDefLoadImage(&load_img, 0x1E40, 8, 0, 0, 0, 0x200, 0x80);
         FlushCache(0);
         sceGsExecLoadImage(&load_img, memory_arena->vram_buf_b + 0x40000);
         while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
         }
+
         return;
     }
+
     sceGsSetDefLoadImage(&load_img, 0x1A40, 8, 0, 0, 0, 0x200, 0x80);
     FlushCache(0);
     sceGsExecLoadImage(&load_img, memory_arena->vram_buf_a);
     while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
     }
+
     sceGsSetDefLoadImage(&load_img, 0x1E40, 8, 0, 0, 0, 0x200, 0x80);
     FlushCache(0);
     sceGsExecLoadImage(&load_img, memory_arena->vram_buf_a + 0x40000);
@@ -41,18 +45,22 @@ void tex_ops_a_store_vram_pair(s32 use_alt) {
         sceGsExecStoreImage(&store_img, memory_arena->vram_buf_b);
         while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
         }
+
         sceGsSetDefStoreImage(&store_img, 0x1E40, 8, 0, 0, 0, 0x200, 0x80);
         FlushCache(0);
         sceGsExecStoreImage(&store_img, memory_arena->vram_buf_b + 0x40000);
         while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
         }
+
         return;
     }
+
     sceGsSetDefStoreImage(&store_img, 0x1A40, 8, 0, 0, 0, 0x200, 0x80);
     FlushCache(0);
     sceGsExecStoreImage(&store_img, memory_arena->vram_buf_a);
     while ((*D2_CHCR & D_CHCR_STR) || (*GIF_STAT & GIF_STAT_APATH)) {
     }
+
     sceGsSetDefStoreImage(&store_img, 0x1E40, 8, 0, 0, 0, 0x200, 0x80);
     FlushCache(0);
     sceGsExecStoreImage(&store_img, memory_arena->vram_buf_a + 0x40000);

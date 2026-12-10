@@ -12,14 +12,14 @@ typedef struct {
 } RingW49BVec4;
 
 typedef struct {
-    s32 life;     /* 0x00 */
-    s32 fade;     /* 0x04 */
+    s32 life; /* 0x00 */
+    s32 fade; /* 0x04 */
     s32 param_08; /* 0x08 */
     s32 param_0C; /* 0x0C */
     s32 param_10; /* 0x10 */
     s32 param_14; /* 0x14 */
     s32 param_18; /* 0x18 */
-    u32 ctrl;     /* 0x1C */
+    u32 ctrl; /* 0x1C */
 } RingW49BParticleParams;
 
 typedef struct {
@@ -32,17 +32,17 @@ typedef struct {
 } RingW49BParticleExtra;
 
 typedef struct {
-    u16 active;      /* 0x00 */
-    u16 pad_02;      /* 0x02 */
-    u32 timer;       /* 0x04 */
-    void *owner;     /* 0x08 */
-    u32 flags;       /* 0x0C */
-    s32 max_timer;   /* 0x10 */
-    s32 sub_timer;   /* 0x14 */
-    s32 state;       /* 0x18 */
+    u16 active; /* 0x00 */
+    u16 pad_02; /* 0x02 */
+    u32 timer; /* 0x04 */
+    void *owner; /* 0x08 */
+    u32 flags; /* 0x0C */
+    s32 max_timer; /* 0x10 */
+    s32 sub_timer; /* 0x14 */
+    s32 state; /* 0x18 */
     u8 pad_1C[0x34]; /* 0x1C */
-    f32 pos[4];      /* 0x50 */
-    f32 rot[4];      /* 0x60 */
+    f32 pos[4]; /* 0x50 */
+    f32 rot[4]; /* 0x60 */
     u8 pad_70[0x30]; /* 0x70 */
 } __attribute__((aligned(8))) RingW49BSpell;
 
@@ -52,7 +52,5 @@ extern const RingW49BVec4 D_00356020;
 extern const RingW49BVec4 D_003560D0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
-
 void ring_w49_b_burst_spell_update(RingW49BSpell *spell);
-
 #endif

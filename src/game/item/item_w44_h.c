@@ -15,6 +15,7 @@ s32 item_w44_h_poll_menu_choice(s32 mode) {
     } else if (choice & 0x100) {
         result = (choice & 0xFF) + 1;
     }
+
     return result;
 }
 

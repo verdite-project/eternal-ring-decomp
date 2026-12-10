@@ -1,8 +1,7 @@
 /* libkernl.a(kprintf.o): serialPutchar and ftoi (0x001D1280..0x001D1348). */
 #include <libkernl_internal.h>
 
-void serialPutchar(int c)
-{
+void serialPutchar(int c) {
     if (c == 0xA) {
         kputchar(0xD);
         kputchar(0xA);
@@ -11,8 +10,7 @@ void serialPutchar(int c)
     }
 }
 
-int ftoi(unsigned long long a)
-{
+int ftoi(unsigned long long a) {
     unsigned long long m = a;
     long long e;
 
@@ -21,9 +19,11 @@ int ftoi(unsigned long long a)
     if (e < -53) {
         return 0;
     }
+
     if (e >= 13) {
         return 9999;
     }
+
     m = (m << 12) >> 12;
     m |= (unsigned long long)1 << 52;
     if (e < 0) {
@@ -40,5 +40,6 @@ int ftoi(unsigned long long a)
     } else {
         m <<= e;
     }
+
     return (int)m;
 }

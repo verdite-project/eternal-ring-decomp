@@ -39,5 +39,6 @@ void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 sha
 
 void effect_emit_a_noop(void) {
     volatile s32 stack_pad[16];
+
     (void)stack_pad;
 }

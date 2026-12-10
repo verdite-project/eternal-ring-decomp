@@ -5,8 +5,8 @@
 #include "common.h"
 
 typedef struct {
-    s32 timer;      /* 0x00 */
-    s32 item_id;    /* 0x04 */
+    s32 timer; /* 0x00 */
+    s32 item_id; /* 0x04 */
     u8 pad_08[0x18]; /* 0x08 */
 } ItemActFQuickBar;
 
@@ -15,5 +15,4 @@ extern ItemActFQuickBar D_003496C0;
 
 void item_act_f_set_digit_uv(f32 *tex_uv, u8 digit_char);
 void item_act_f_close_quick_item_bar(void);
-
 #endif

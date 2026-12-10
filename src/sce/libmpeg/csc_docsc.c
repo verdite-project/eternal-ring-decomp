@@ -2,14 +2,14 @@
 #include <libmpeg_internal.h>
 #include <eeregs.h>
 
-void _doCSC(int addr, int n)
-{
+void _doCSC(int addr, int n) {
     int msg[8];
     int a = addr;
     int qwc = n << 6;
 
     while (*IPU_CTRL < 0) {
     }
+
     *D3_MADR = a & 0x0FFFFFFF;
     *D3_QWC = qwc;
     *D3_CHCR = 0x100;
@@ -18,6 +18,7 @@ void _doCSC(int addr, int n)
     _dispatchMpegCallback(_theSceMpeg, msg);
     while ((*(volatile unsigned int *)D3_CHCR >> 8) & 1) {
     }
+
     while (*IPU_CTRL < 0) {
     }
 }

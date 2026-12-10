@@ -17,27 +17,26 @@ typedef struct { /* field names derived */
     unsigned long long regs1 : 60;
 } GifTag; /* derived name */
 
-typedef struct {          /* field names derived */
-    unsigned int h0;      /* 0x0 */
-    unsigned int h1;      /* 0x4 */
-    unsigned int h2;      /* 0x8 */
-    unsigned int h3;      /* 0xC */
-    GifTag gif;           /* 0x10 */
-    long long bitbltbuf;  /* 0x20 */
+typedef struct { /* field names derived */
+    unsigned int h0; /* 0x0 */
+    unsigned int h1; /* 0x4 */
+    unsigned int h2; /* 0x8 */
+    unsigned int h3; /* 0xC */
+    GifTag gif; /* 0x10 */
+    long long bitbltbuf; /* 0x20 */
     long long abitbltbuf; /* 0x28 */
-    long long trxpos;     /* 0x30 */
-    long long atrxpos;    /* 0x38 */
-    long long trxreg;     /* 0x40 */
-    long long atrxreg;    /* 0x48 */
-    long long finish;     /* 0x50 */
-    long long afinish;    /* 0x58 */
-    long long trxdir;     /* 0x60 */
-    long long atrxdir;    /* 0x68 */
-} StoreImage;             /* derived name */
+    long long trxpos; /* 0x30 */
+    long long atrxpos; /* 0x38 */
+    long long trxreg; /* 0x40 */
+    long long atrxreg; /* 0x48 */
+    long long finish; /* 0x50 */
+    long long afinish; /* 0x58 */
+    long long trxdir; /* 0x60 */
+    long long atrxdir; /* 0x68 */
+} StoreImage; /* derived name */
 
 int sceGsSetDefStoreImage(StoreImage *di, short sbp, short sbw, short spsm, short ssax, short ssay,
-                          short rrw, short rrh)
-{
+        short rrw, short rrh) {
     di->h0 = 0;
     di->h1 = 0x06008000;
     di->h2 = 0x13000000;
@@ -58,5 +57,6 @@ int sceGsSetDefStoreImage(StoreImage *di, short sbp, short sbw, short spsm, shor
     di->trxdir = 1;
     di->atrxdir = 0x53;
     SYNC();
+
     return 7;
 }

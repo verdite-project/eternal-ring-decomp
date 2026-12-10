@@ -6,8 +6,10 @@ void sound_ops_a_set_se_pos(s32 slot_index, f32 pos_x, f32 pos_y, f32 pos_z, f32
 
     if (slot_index >= 0x3F) {
         D_001FFA26[0] = 1;
+
         return;
     }
+
     slot = &se_voice_slots[slot_index];
     if (slot->active != 0 && slot->state == 2) {
         slot->local_pos[0] = pos_x;

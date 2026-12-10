@@ -6,19 +6,18 @@
 
 typedef struct {
     u8 pad_00[0x147]; /* 0x000 */
-    u8 anim_flags;    /* 0x147 */
+    u8 anim_flags; /* 0x147 */
 } CollisionW41FActor;
 
 typedef struct {
-    u8 pad_00[0x10];  /* 0x000 */
-    s32 state_timer;  /* 0x010 */
-    u8 pad_14[0x58];  /* 0x014 */
-    s16 step_timer;   /* 0x06C */
-    s16 step_state;   /* 0x06E */
+    u8 pad_00[0x10]; /* 0x000 */
+    s32 state_timer; /* 0x010 */
+    u8 pad_14[0x58]; /* 0x014 */
+    s16 step_timer; /* 0x06C */
+    s16 step_state; /* 0x06E */
 } CollisionW41FCtrl;
 
 void collision_w41_f_flyer_hover_step(CollisionW41FCtrl *ctrl, CollisionW41FActor *actor);
 
 extern f32 D_003594A0;
-
 #endif

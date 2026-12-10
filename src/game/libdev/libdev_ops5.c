@@ -8,18 +8,22 @@ s32 craft_roll_variant(s32 mode, s32 tier) {
     for (idx = 0; idx < (game_frame_counter & 0x7F); idx++) {
         rand();
     }
+
     result = 0;
     if (mode == 3) {
         if (tier == 0) {
             result = (rand() % 12) == 8;
         }
+
         if (tier == 1) {
             result = (rand() % 6) == 4;
         }
+
         if (tier == 2) {
             result = (rand() % 4) == 2;
         }
     }
+
     return result;
 }
 

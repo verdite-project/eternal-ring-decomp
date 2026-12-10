@@ -15,8 +15,7 @@
 #define __SMOD 0x0080
 #define BUFSIZ 1024
 
-void __smakebuf(Fil *fp)
-{
+void __smakebuf(Fil *fp) {
     unsigned int size;
     int couldbetty;
     void *p;
@@ -25,8 +24,10 @@ void __smakebuf(Fil *fp)
     if (fp->flags & __SNBF) {
         fp->bf.base = fp->p = fp->nbuf;
         fp->bf.size = 1;
+
         return;
     }
+
     if (fp->file < 0 || _fstat_r(fp->data, fp->file, &st) < 0) {
         couldbetty = 0;
         size = BUFSIZ;
@@ -41,12 +42,15 @@ void __smakebuf(Fil *fp)
             fp->flags |= __SNPT;
         }
     }
+
     if ((p = _malloc_r(fp->data, size)) == 0) {
         fp->flags |= __SNBF;
         fp->bf.base = fp->p = fp->nbuf;
         fp->bf.size = 1;
+
         return;
     }
+
     fp->data->cleanup = (void *)_cleanup_r;
     fp->flags |= __SMOD;
     fp->bf.base = fp->p = (unsigned char *)p;

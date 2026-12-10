@@ -8,13 +8,15 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
+
 #if defined(__SIZEOF_LONG__) && __SIZEOF_LONG__ == 4
 typedef long long s64;
 typedef unsigned long long u64;
 #else
-typedef long s64;               /* long is 64-bit on the EE and LP64 hosts */
+typedef long s64; /* long is 64-bit on the EE and LP64 hosts */
 typedef unsigned long u64;
 #endif
+
 typedef float f32;
 typedef double f64;
 typedef u32 Uint128 __attribute__((mode(TI))); /* a 128-bit integer, moved with one lq/sq */
@@ -28,8 +30,8 @@ typedef u32 Uint128 __attribute__((mode(TI))); /* a 128-bit integer, moved with 
 
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
-#define PI      3.1415927f
-#define TWO_PI  6.2831855f
+#define PI 3.1415927f
+#define TWO_PI 6.2831855f
 #define HALF_PI 1.5707964f
 /* Degrees to radians; folds to the retail constant for whole-degree angles */
 #define DEG_TO_RAD(deg) ((deg) * (PI / 180.0f))

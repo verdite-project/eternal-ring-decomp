@@ -17,7 +17,6 @@ void enemy_w39_a_steer_orbit_step(EnemyW39AEffect *effect) {
     pitch_idx = (s32)((effect->rot[0] * 4096.0f) / TWO_PI) & 0xFFF;
     yaw_idx = (s32)((effect->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
     target_pos[3] = 1.0f;
-
     if (effect->mode != 0) {
         func_00162A40(effect->pos, effect->rot, game_camera, effect->vel[1]);
     } else {
@@ -29,15 +28,14 @@ void enemy_w39_a_steer_orbit_step(EnemyW39AEffect *effect) {
 
     effect->pos[0] -= effect->speed * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx];
     effect->pos[1] -= effect->speed * sin_cos_table[pitch_idx];
-    effect->pos[2] -= effect->speed * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx + 0x400];
+    effect->pos[2] -=
+            effect->speed * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx + 0x400];
     effect->speed += effect->vel[0];
 }
 
-void enemy_w39_a_noop_a(void) {
-}
+void enemy_w39_a_noop_a(void) {}
 
-void enemy_w39_a_noop_b(void) {
-}
+void enemy_w39_a_noop_b(void) {}
 
 void enemy_w39_a_activate_timer_b(EnemyW39AEffect *effect) {
     effect->active = 1;

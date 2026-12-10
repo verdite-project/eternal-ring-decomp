@@ -17,14 +17,13 @@ s32 CdArchive_UpdateRead(void) {
                 cd_archive_state.active_entry = 0;
                 FlushCache(0);
             } else {
-                while (func_001C16C0(cd_archive_state.active_entry - 1,
-                                     cd_archive_state.read_buf,
-                                     cd_archive_state.sector_count,
-                                     0) == 0) {
+                while (func_001C16C0(cd_archive_state.active_entry - 1, cd_archive_state.read_buf,
+                               cd_archive_state.sector_count, 0) == 0) {
                 }
             }
         }
     }
+
     return 0;
 }
 

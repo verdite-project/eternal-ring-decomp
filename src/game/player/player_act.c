@@ -20,23 +20,25 @@ void player_spell_track_update(SpellProjectile *spell) {
     if (step_result == 2) {
         player_w48_g_reflect_target_spell(spell);
     }
+
     func_0019F440(spell);
     switch (team) {
-        case 1:
-            next_team = 2;
+    case 1:
+        next_team = 2;
+        spell->target.proj = func_00193020(spell, next_team);
+        break;
+    case 2:
+        owner = spell->owner;
+        if (owner == NULL) {
+            spell->active = 0;
+        } else if ((owner->flags & 0x80) != 0) {
+            spell->active = 0;
+        } else {
+            next_team = 1;
             spell->target.proj = func_00193020(spell, next_team);
-            break;
-        case 2:
-            owner = spell->owner;
-            if (owner == NULL) {
-                spell->active = 0;
-            } else if ((owner->flags & 0x80) != 0) {
-                spell->active = 0;
-            } else {
-                next_team = 1;
-                spell->target.proj = func_00193020(spell, next_team);
-            }
-            break;
+        }
+
+        break;
     }
 }
 

@@ -17,5 +17,4 @@ struct tm {
 };
 
 time_t mktime(struct tm *tim_p); /* definition in sce/ */
-
 #endif /* SCE_LIBC_TIME_H */

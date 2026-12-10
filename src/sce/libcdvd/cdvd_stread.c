@@ -7,8 +7,7 @@
 extern int sceCdStStarted;
 extern sceCdRMode sceCdStMode;
 
-int sceCdStRead(int sectors, void *buf, int mode, int *err)
-{
+int sceCdStRead(int sectors, void *buf, int mode, int *err) {
     int req_size;
     int got;
     unsigned int r;
@@ -20,9 +19,11 @@ int sceCdStRead(int sectors, void *buf, int mode, int *err)
     if (SCE_CD_debug > 0) {
         printf("sceCdStRead call read size= %d mode= %d\n", sectors);
     }
+
     if (sceCdStStarted == 0) {
         return 0;
     }
+
     rerr = 0;
     got = 0;
     sceSifWriteBackDCache(buf, sectors << 11);
@@ -36,13 +37,15 @@ int sceCdStRead(int sectors, void *buf, int mode, int *err)
                 rerr = e;
                 if (SCE_CD_debug > 0) {
                     printf("sceCdStRead BLK Read cur_size= %d read_size= %d req_size= %d err 0x%x\n",
-                           got, n, req_size, e);
+                            got, n, req_size, e);
                 }
             }
         } while (got != req_size && (e == 0 || n != 0));
+
         if (SCE_CD_debug > 0) {
             printf("sceCdStRead BLK Read Ended\n");
         }
+
         *err = rerr;
     } else {
         r = sceCdStream(0, sectors, buf, 2, &sceCdStMode);
@@ -50,5 +53,6 @@ int sceCdStRead(int sectors, void *buf, int mode, int *err)
         got = r & 0xFFFF;
         *err = e;
     }
+
     return got;
 }

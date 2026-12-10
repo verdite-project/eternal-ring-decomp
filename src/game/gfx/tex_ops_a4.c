@@ -2,7 +2,8 @@
 #include "common.h"
 #include "gfx/tex_ops_a.h"
 
-void tex_ops_a_hermite_blend(void *dst, void *vector0, void *vector1, void *vector2, void *vector3, f32 blend_t) {
+void tex_ops_a_hermite_blend(
+        void *dst, void *vector0, void *vector1, void *vector2, void *vector3, f32 blend_t) {
     f32 weights[4];
     f32 t_sq;
     f32 t_cube;

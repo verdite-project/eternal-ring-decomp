@@ -12,8 +12,10 @@ u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model) {
     if (unaligned != 0) {
         arena_ptr += 0x10 - unaligned;
     }
+
     model->part_nodes = (ModelPartNode *)arena_ptr;
     arena_ptr += model->part_count * sizeof(ModelPartNode);
+
     return arena_ptr;
 }
 
@@ -32,7 +34,9 @@ u8 *Model_LoadOmdFile(char *filename, u8 *buf, ModelInstance *model, s32 skip_al
     if (System_GuardCheckStubA((s32)filename, (char *)buf) != 0) {
         printf(D_0035B918, filename);
         printf(D_003540E0);
+
         return buf;
     }
+
     return func_001038F8(buf, model, skip_alloc);
 }

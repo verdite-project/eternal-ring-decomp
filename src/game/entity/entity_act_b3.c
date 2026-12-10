@@ -14,6 +14,7 @@ void entity_act_b_clear_owner_particles(s32 owner_id) {
             particle->timer = 0;
             particle->active_id = 0;
         }
+
         particle++;
     } while (remaining >= 0);
 }

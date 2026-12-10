@@ -27,7 +27,8 @@
 /* Timers. */ /* derived name */
 #define T0_COUNT ((volatile int *)0x10000000)
 #define T0_MODE ((volatile int *)0x10000010)
-#define TIMER_MODE_EQUF 0x400 /* T0_MODE bit 10, EQUF: the compare flag; Timer_CountOverflow writes it to acknowledge */
+#define TIMER_MODE_EQUF \
+    0x400 /* T0_MODE bit 10, EQUF: the compare flag; Timer_CountOverflow writes it to acknowledge */
 #define T1_COUNT ((volatile int *)0x10000800)
 #define T1_MODE ((volatile int *)0x10000810)
 #define T3_MODE ((volatile int *)0x10001810)
@@ -38,10 +39,12 @@
 #define IPU_BP ((volatile int *)0x10002020)
 #define IPU_TOP ((volatile int *)0x10002030)
 #define IPU_CTRL_OFC_MASK 0xF0 /* IPU_CTRL bits 4-7, OFC: the output FIFO's qword count */
-#define IPU_BP_BIT_POSITION_MASK 0x7F /* IPU_BP bits 0-6, BP: the bit position in the current qword */
+#define IPU_BP_BIT_POSITION_MASK \
+    0x7F /* IPU_BP bits 0-6, BP: the bit position in the current qword */
 #define IPU_BP_IFC_SHIFT 8 /* IPU_BP bits 8-11, IFC: the input FIFO's qword count */
 #define IPU_BP_IFC_MASK 0xF
-#define IPU_BP_FP_SHIFT 16 /* IPU_BP bits 16-17, FP: the qwords held in the bit decoder's buffer (0 to 2) */
+#define IPU_BP_FP_SHIFT \
+    16 /* IPU_BP bits 16-17, FP: the qwords held in the bit decoder's buffer (0 to 2) */
 #define IPU_BP_FP_MASK 0x3
 #define IPU_in_FIFO ((volatile void *)0x10007010)
 
@@ -59,7 +62,7 @@
 /* VIF1. */
 #define VIF1_STAT ((volatile int *)0x10003C00)
 #define VIF1_FBRST ((volatile int *)0x10003C10) /* derived name */
-#define VIF1_FIFO ((volatile void *)0x10005000)  /* derived name */
+#define VIF1_FIFO ((volatile void *)0x10005000) /* derived name */
 
 /* DMA channel 0, VIF0. */ /* derived name */
 #define D0_CHCR ((volatile int *)0x10008000)
@@ -79,12 +82,12 @@
 /* DMA channel 3, from IPU. */
 #define D3_CHCR ((volatile int *)0x1000B000)
 #define D3_MADR ((volatile int *)0x1000B010) /* derived name */
-#define D3_QWC ((volatile int *)0x1000B020)  /* derived name */
+#define D3_QWC ((volatile int *)0x1000B020) /* derived name */
 
 /* DMA channel 4, to IPU. */
 #define D4_CHCR ((volatile int *)0x1000B400)
 #define D4_MADR ((volatile int *)0x1000B410) /* derived name */
-#define D4_QWC ((volatile int *)0x1000B420)  /* derived name */
+#define D4_QWC ((volatile int *)0x1000B420) /* derived name */
 #define D4_TADR ((volatile int *)0x1000B430) /* derived name */
 
 /* DMA channels 5 to 7, SIF0 to SIF2. */ /* derived name */
@@ -107,36 +110,39 @@
 
 /* Dn_CHCR fields, shared by every channel's control register. */ /* derived name */
 #define D_CHCR_DIR_FROM_MEMORY 0x1 /* bit0: DIR, the transfer reads memory */
-#define D_CHCR_MOD_CHAIN 0x4       /* bits2-3: MOD, DMAtag chain */
-#define D_CHCR_TTE 0x40            /* bit6: TTE, transfer the DMAtag too */
-#define D_CHCR_STR 0x100           /* bit8: STR, start; set while the transfer runs */
-#define D_MADR_SPR 0x80000000      /* MADR bit 31: the address is in the scratchpad */
-#define D_CHCR_TAG_ID_BITS 0xF0000000 /* CHCR bits 28-31: the DMAtag id and IRQ bits a channel takes from its tag */
+#define D_CHCR_MOD_CHAIN 0x4 /* bits2-3: MOD, DMAtag chain */
+#define D_CHCR_TTE 0x40 /* bit6: TTE, transfer the DMAtag too */
+#define D_CHCR_STR 0x100 /* bit8: STR, start; set while the transfer runs */
+#define D_MADR_SPR 0x80000000 /* MADR bit 31: the address is in the scratchpad */
+#define D_CHCR_TAG_ID_BITS \
+    0xF0000000 /* CHCR bits 28-31: the DMAtag id and IRQ bits a channel takes from its tag */
 
 /* DMAtag words: the id in bits 28-30, the address below it. */
 #define DMA_TAG_ID_MASK 0x70000000 /* the id field */
-#define DMA_TAG_ID_CNT 0x10000000  /* id 1: the data follows the tag */
-#define DMA_TAG_ID_REF 0x30000000  /* id 3: the data is at the tag's address */
-#define DMA_TAG_ID_END 0x70000000  /* id 7: the data ends the chain */
+#define DMA_TAG_ID_CNT 0x10000000 /* id 1: the data follows the tag */
+#define DMA_TAG_ID_REF 0x30000000 /* id 3: the data is at the tag's address */
+#define DMA_TAG_ID_END 0x70000000 /* id 7: the data ends the chain */
 
 /* the top bits of an address pick its alias: uncached, and uncached accelerated */
 #define EE_UNCACHED_ALIAS 0x20000000
 #define EE_UNCACHED_ACCELERATED_ALIAS 0x30000000
-#define EE_PHYSICAL_ADDRESS_MASK 0x0FFFFFFF /* strips the segment bits: an address's physical part */
+#define EE_PHYSICAL_ADDRESS_MASK \
+    0x0FFFFFFF /* strips the segment bits: an address's physical part */
 
 /* DMA controller. */
 #define D_CTRL ((volatile int *)0x1000E000)
 #define D_CTRL_DMAE 0x1 /* D_CTRL bit 0, DMAE: the DMA controller is enabled */
 #define D_CTRL_RELE 0x2 /* D_CTRL bit 1, RELE: releases the bus cycle */
-#define D_STAT ((volatile int *)0x1000E010)    /* derived name */
-#define D_PCR ((volatile int *)0x1000E020)     /* derived name */
-#define D_SQWC ((volatile int *)0x1000E030)    /* derived name */
-#define D_RBSR ((volatile int *)0x1000E040)    /* derived name */
-#define D_RBOR ((volatile int *)0x1000E050)    /* derived name */
-#define D_STADR ((volatile int *)0x1000E060)   /* derived name */
+#define D_STAT ((volatile int *)0x1000E010) /* derived name */
+#define D_PCR ((volatile int *)0x1000E020) /* derived name */
+#define D_SQWC ((volatile int *)0x1000E030) /* derived name */
+#define D_RBSR ((volatile int *)0x1000E040) /* derived name */
+#define D_RBOR ((volatile int *)0x1000E050) /* derived name */
+#define D_STADR ((volatile int *)0x1000E060) /* derived name */
 #define D_ENABLER ((volatile int *)0x1000F520) /* derived name */
 #define D_ENABLEW ((volatile int *)0x1000F590) /* derived name */
-#define D_ENABLE_HOLD 0x10000 /* D_ENABLER/W bit 16: holds the DMA controller while a channel's CHCR is written */
+#define D_ENABLE_HOLD \
+    0x10000 /* D_ENABLER/W bit 16: holds the DMA controller while a channel's CHCR is written */
 
 /* Interrupt controller. */ /* derived name */
 #define INTC_STAT ((volatile int *)0x1000F000)
@@ -152,8 +158,8 @@
 #define GS_BGCOLOR ((volatile long *)0x120000E0)
 #define GS_CSR ((volatile unsigned long *)0x12001000)
 #define GS_BUSDIR ((volatile unsigned long *)0x12001040)
-#define GS_CSR_FINISH 0x2       /* bit1: FINISH, the GS finished a drawing; written 1 to clear */
-#define GS_CSR_FIELD 0x2000     /* bit13: FIELD, the field the GS is on */
+#define GS_CSR_FINISH 0x2 /* bit1: FINISH, the GS finished a drawing; written 1 to clear */
+#define GS_CSR_FIELD 0x2000 /* bit13: FIELD, the field the GS is on */
 #define GS_CSR_FIELD_SHIFT 13
 
 #endif /* SCE_LIBKERNL_EEREGS_H */

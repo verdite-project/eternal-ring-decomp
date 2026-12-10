@@ -31,8 +31,7 @@ typedef struct {
 
 extern int sceSifRpcInited;
 
-void sceSifExitRpc(void)
-{
+void sceSifExitRpc(void) {
     sceSifExitCmd();
     sceSifRpcInited = 0;
 }

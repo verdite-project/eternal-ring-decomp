@@ -48,5 +48,4 @@ void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, MapW37DActor *actor);
 void map_w37_d_colossus_hover_wait(MapW37DCtrl *ctrl);
 
 extern f32 D_0035BC48;
-
 #endif

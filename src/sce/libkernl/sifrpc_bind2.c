@@ -27,10 +27,10 @@ typedef struct {
 } SifRpcData;
 
 extern SifRpcData D_01B75B00;
+
 extern void *_sceRpcGetPacket(SifRpcData *rd);
 
-int sceSifBindRpc(sceSifRpcClientData *bd, unsigned int request, int mode)
-{
+int sceSifBindRpc(sceSifRpcClientData *bd, unsigned int request, int mode) {
     SifRpcBindPkt *pkt;
     struct SemaParam sema;
 
@@ -40,6 +40,7 @@ int sceSifBindRpc(sceSifRpcClientData *bd, unsigned int request, int mode)
     if (pkt == 0) {
         return -1;
     }
+
     bd->pkt = pkt;
     bd->pid = pkt->rpcId;
     pkt->pktAddr = pkt;
@@ -52,9 +53,11 @@ int sceSifBindRpc(sceSifRpcClientData *bd, unsigned int request, int mode)
         if (bd->sema < 0) {
             return -3;
         }
+
         if (sceSifSendCmd(0x80000009, pkt, 0x40, 0, 0, 0) == 0) {
             return -2;
         }
+
         WaitSema(bd->sema);
         DeleteSema(bd->sema);
     } else {
@@ -63,5 +66,6 @@ int sceSifBindRpc(sceSifRpcClientData *bd, unsigned int request, int mode)
             return -2;
         }
     }
+
     return 0;
 }

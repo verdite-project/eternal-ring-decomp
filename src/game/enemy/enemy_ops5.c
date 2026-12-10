@@ -11,8 +11,10 @@ void enemy_wyvern_nop(void) {
 s32 enemy_wyvern_check_dead(EnemyCtrl *ctrl) {
     if (ctrl->life_timer <= 0) {
         entity_w31_d_queue_step_handler(ctrl, enemy_w37_j_wyvern_sweep_step);
+
         return 1;
     }
+
     return 0;
 }
 

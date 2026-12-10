@@ -15,6 +15,7 @@ void enemy_stalker_die_fade(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
         if (--ctrl->wait_limit < 0) {
             entity_act_e_deactivate(ctrl);
         }
+
         break;
     }
 }

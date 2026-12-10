@@ -4,8 +4,8 @@
 
 extern s32 entity_ctrl_apply_vertical_step(MapZoneBCtrl *ctrl, f32 delta_y);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(MapZoneBCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-
+extern s32 entity_motion_op_b890(
+        MapZoneBCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(MapZoneBCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(MapZoneBCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
@@ -37,6 +37,7 @@ void map_zone_b_action_swoop_b(MapZoneBCtrl *ctrl, MapZoneBActor *actor) {
                 }
             }
         }
+
         actor->pos[0] += ctrl->vel[0];
         actor->pos[2] += ctrl->vel[2];
         ctrl->vel[1] += ctrl->gravity;
@@ -44,6 +45,7 @@ void map_zone_b_action_swoop_b(MapZoneBCtrl *ctrl, MapZoneBActor *actor) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 50.0f);
@@ -52,6 +54,7 @@ void map_zone_b_action_swoop_b(MapZoneBCtrl *ctrl, MapZoneBActor *actor) {
             ctrl->state_flags &= ~8;
             entity_w31_d_queue_step_handler(ctrl, func_001469B8);
         }
+
         break;
     }
 }

@@ -15,8 +15,10 @@ void ring_spell_barrier_init(RingSpell *spell) {
         *(s32 *)&render_work->pad7C[0x120] = 0x6CC;
         spell->timer = 2;
         preset->active = 0;
+
         return;
     }
+
     D_001FF52C[0] = 0x708;
     spell->timer = 2;
     spell->active_flag = 0;

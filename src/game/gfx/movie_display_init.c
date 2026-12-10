@@ -8,7 +8,7 @@ static u32 movie_init_display_packet[0x50];
 s32 movie_idle_vblanks = 0;
 
 void MovieDisplay_Init(MovieDisplay *display, s32 screen_x, s32 screen_y, s32 width, s32 height,
-                       s32 picture_width, s32 picture_height) {
+        s32 picture_width, s32 picture_height) {
     s32 field_height = height / 2;
     s32 buffer_width = (width + 63) / 64;
     s32 packet_start;
@@ -35,7 +35,8 @@ void MovieDisplay_Init(MovieDisplay *display, s32 screen_x, s32 screen_y, s32 wi
     packet = GsPacket_AddGifTag(packet_start | EE_UNCACHED_ALIAS, 0xE, 1, 0, 0, 0, 1, 5);
     packet = GsPacket_AddPrmodecont(packet, 1);
     packet = GsPacket_AddXyOffset(packet, 0, 0);
-    packet = GsPacket_AddFrame(packet, display->frame_base[0], ROUND_UP(display->width, 64) / 64, 0, 0);
+    packet = GsPacket_AddFrame(
+            packet, display->frame_base[0], ROUND_UP(display->width, 64) / 64, 0, 0);
     packet = GsPacket_AddTest(packet, 0, 0, 0, 0, 0, 0, 0, 0);
     GsPacket_AddClamp(packet, 1, 1, 0, 0, 0, 0);
     *D2_MADR = packet_start;
@@ -44,5 +45,4 @@ void MovieDisplay_Init(MovieDisplay *display, s32 screen_x, s32 screen_y, s32 wi
     sceGsSyncPath(0, 0);
 }
 
-void MovieDisplay_Delete(MovieDisplay *display) {
-}
+void MovieDisplay_Delete(MovieDisplay *display) {}

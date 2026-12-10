@@ -7,15 +7,15 @@ void script_op_stop_effect(ScriptOpContext *cmd) {
 
 s32 script_get_target_entity(s32 kind, s32 index) {
     switch (kind) {
-        case 0:
-            return stage_model_slots + index * 0x180;
-        case 1:
-            return stage_prop_model_slots + index * 0x180;
-        case 2:
-            return stage_actor_model_slots + index * 0x180;
-        case 3:
-            return D_0035B8AC + index * 0x180;
-        case -1:
-            return D_0035C380->target;
+    case 0:
+        return stage_model_slots + index * 0x180;
+    case 1:
+        return stage_prop_model_slots + index * 0x180;
+    case 2:
+        return stage_actor_model_slots + index * 0x180;
+    case 3:
+        return D_0035B8AC + index * 0x180;
+    case -1:
+        return D_0035C380->target;
     }
 }

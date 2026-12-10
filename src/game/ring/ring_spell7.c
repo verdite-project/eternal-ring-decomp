@@ -12,6 +12,7 @@ void ring_spell_beam_sustain(RingSpell *spell) {
         Sound_StopOrFadeSeSlot(spell->se_slot, 0);
         sound_ops_a_play_se_simple(0x20F, 0x48006C);
     }
+
     effect_particle_params.tag.words.low = 1;
     effect_particle_params.ctrl = 0;
     effect_particle_params.tag.words.high = 0;

@@ -10,5 +10,6 @@ void ui_menu_effect_calc_pulse_scale(UiMenuSpell *spell, f32 *out_scale) {
     } else {
         scale = sinf((f32)(game_frame_counter & 0x1F) * 0.03125f * TWO_PI) * 0.05f + 1.0f;
     }
+
     out_scale[0] = out_scale[1] = out_scale[2] = scale;
 }

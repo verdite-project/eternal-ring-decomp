@@ -7,7 +7,6 @@
 extern s32 effect_burst_run(void *ctrl, void *target);
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern s32 entity_play_sfx_1c4(void *ctrl);
-
 extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern void entity_w31_a_update_actor_matrices(void *actor);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
@@ -49,6 +48,7 @@ void colossus_on_death(ColossusCtrl *ctrl, ColossusActor *actor) {
     if (ctrl->step_state == 0) {
         bone_fx_release_all();
     }
+
     effect_burst_run(ctrl, actor);
 }
 

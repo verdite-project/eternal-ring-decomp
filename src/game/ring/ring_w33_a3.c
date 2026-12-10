@@ -45,6 +45,7 @@ void ring_w33_a_beam_fire_update(RingW33ASpell *spell) {
     } else {
         scale_factor = 1.0f;
     }
+
     ui_menu_effect_aim_player_bones(spell);
     effect_particle_params.life = 1;
     effect_particle_params.fade = 0;

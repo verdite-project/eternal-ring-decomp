@@ -7,12 +7,15 @@ PlayerCtrl *player_find_alert_node(PlayerCtrl *node) {
     if (node == NULL) {
         return NULL;
     }
+
     if (node->phase != 0) {
         return node;
     }
+
     found = player_find_alert_node(node->child_a);
     if (found == NULL) {
         found = player_find_alert_node(node->child_b);
     }
+
     return found;
 }

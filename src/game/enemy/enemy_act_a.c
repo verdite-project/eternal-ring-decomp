@@ -38,6 +38,7 @@ void enemy_act_a_update_fall_fade(EnemyActAEffect *effect) {
         effect->pos[1] = floor_y;
         effect->timer = 1;
     }
+
     next_r = effect->color[0] - 2.5f;
     effect->scale[0] *= 0.95f;
     effect->scale[1] *= 0.9f;
@@ -45,10 +46,12 @@ void enemy_act_a_update_fall_fade(EnemyActAEffect *effect) {
     if (next_r > 16.0f) {
         effect->color[0] = next_r;
     }
+
     next_g = effect->color[1] - 2.5f;
     if (next_g > 16.0f) {
         effect->color[1] = next_g;
     }
+
     next_b = effect->color[2] - 2.5f;
     if (next_b > 16.0f) {
         effect->color[2] = next_b;

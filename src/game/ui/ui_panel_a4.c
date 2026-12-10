@@ -21,6 +21,7 @@ void ui_panel_a_step_flame_orb(UiPanelASpell *spell) {
     } else {
         next_speed = speed - drag;
     }
+
     spell->speed = next_speed;
 }
 

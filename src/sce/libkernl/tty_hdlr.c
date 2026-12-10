@@ -22,8 +22,7 @@ typedef struct {
 
 extern void QueuePeekWriteDone(TtyQueue *q);
 
-void sceTtyHandler(int event, int param, void *opt)
-{
+void sceTtyHandler(int event, int param, void *opt) {
     TtyRec *tty = opt;
     int n;
     int i;
@@ -36,39 +35,46 @@ void sceTtyHandler(int event, int param, void *opt)
             if (320 < (unsigned int)(tty->rlen + param)) {
                 kprintf("TTY: packet size larger than expect\n");
             }
+
             i = sceDeci2ExRecv(tty->s, tty->rbuf + tty->rlen, (unsigned short)param);
             if (i < 0) {
                 kprintf("TTY: receive error");
             }
+
             tty->rlen = tty->rlen + i;
+
             return;
         }
+
         hdr = tty->rbuf;
         for (i = 12; i < *(unsigned short *)hdr; i++) {
             *tty->q->wp = tty->rbuf[i];
             QueuePeekWriteDone(tty->q);
         }
-        tty->rlen = 0;
-        return;
 
+        tty->rlen = 0;
+
+        return;
     case 3:
         n = sceDeci2ExSend(tty->s, tty->wbuf, (unsigned short)tty->wlen);
         if (n < 0) {
             kprintf("TTY: send err %d\n", n);
             break;
         }
+
         tty->wbuf = tty->wbuf + n;
         tty->wlen = tty->wlen - n;
-        return;
 
+        return;
     case 4:
         if (tty->wlen != 0) {
             kprintf("TTY: err ti->wlen=%08x\n", tty->wlen);
         }
-        break;
 
+        break;
     default:
         return;
     }
+
     tty->busy = 0;
 }

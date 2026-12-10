@@ -4,8 +4,7 @@
 
 extern int mpcTop32Dirty[10];
 
-void _flushBuf(int bits)
-{
+void _flushBuf(int bits) {
     int n = 0;
     unsigned int cmd;
     long long v;
@@ -16,6 +15,7 @@ void _flushBuf(int bits)
             n = 0;
         }
     }
+
     cmd = 0x40000000 | (unsigned int)bits;
     *IPU_CMD = cmd;
     _isTop32dirty = mpcTop32Dirty[cmd >> 28];

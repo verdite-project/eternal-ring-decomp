@@ -13,8 +13,7 @@ void map_w31_j_stalker_update(MapW31JStalkerCtrl *ctrl, MapW31JStalkerActor *act
     }
 }
 
-void map_w31_j_stalker_nop(void) {
-}
+void map_w31_j_stalker_nop(void) {}
 
 void *map_w31_j_stalker_get_chase_fn(void) {
     return func_00142118;

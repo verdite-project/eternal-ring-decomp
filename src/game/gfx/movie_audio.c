@@ -21,9 +21,12 @@ int MovieAudio_Init(MovieAudio *audio, u8 *data, int size, int iop_buffer_size) 
     audio->iop_buffer = iop_block;
     if (iop_block < 0) {
         scePrintf("Cannot allocate IOP memory\n");
+
         return 0;
     }
+
     scePrintf("Allocate IOP memory 0x%08x\n", iop_block);
+
     return 1;
 }
 
@@ -45,10 +48,12 @@ void MovieAudio_Reset(MovieAudio *audio) {
 
 int MovieAudio_Delete(MovieAudio *audio) {
     sceSifFreeIopHeap(audio->iop_buffer);
+
     return 1;
 }
 
-void MovieAudio_BeginPut(MovieAudio *audio, u8 **first, int *first_size, u8 **second, int *second_size) {
+void MovieAudio_BeginPut(
+        MovieAudio *audio, u8 **first, int *first_size, u8 **second, int *second_size) {
     int free_size;
 
     if (audio->state == MOVIE_AUDIO_STATE_INIT) {
@@ -56,8 +61,10 @@ void MovieAudio_BeginPut(MovieAudio *audio, u8 **first, int *first_size, u8 **se
         *first_size = sizeof(audio->header) - audio->header_count;
         *second = audio->data;
         *second_size = audio->size;
+
         return;
     }
+
     free_size = audio->size - audio->count;
     if (audio->size - audio->put >= free_size) {
         *first = audio->data + audio->put;
@@ -86,8 +93,10 @@ void MovieAudio_EndPut(MovieAudio *audio, int size) {
         if (header_count >= sizeof(audio->header)) {
             audio->state = MOVIE_AUDIO_STATE_PRESET;
         }
+
         size -= header_taken;
     }
+
     audio->put = (audio->put + size) % audio->size;
     audio->count += size;
     audio->total_bytes += size;
@@ -107,4 +116,3 @@ void MovieAudio_Start(MovieAudio *audio) {
     sceSdRemote(1, 0x80E0, 0, 0x10, audio->iop_buffer, (audio->iop_buffer_size / 512) * 512);
     audio->state = MOVIE_AUDIO_STATE_PLAY;
 }
-

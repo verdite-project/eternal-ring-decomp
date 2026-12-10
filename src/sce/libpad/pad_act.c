@@ -7,8 +7,7 @@ extern int scePadSetReqState(int port, int slot, int state);
 extern sceSifRpcClientData scePadClient[2];
 extern int scePadRpcBuf[32];
 
-int scePadSetMainMode(int port, int slot, int mode, int option)
-{
+int scePadSetMainMode(int port, int slot, int mode, int option) {
     int ret;
 
     scePadRpcBuf[0] = 6;
@@ -20,14 +19,15 @@ int scePadSetMainMode(int port, int slot, int mode, int option)
     if (ret < 0) {
         return 0;
     }
+
     if (scePadRpcBuf[5] == 1) {
         scePadSetReqState(port, slot, 2);
     }
+
     return scePadRpcBuf[5];
 }
 
-int scePadSetActDirect(int port, int slot, unsigned char *act)
-{
+int scePadSetActDirect(int port, int slot, unsigned char *act) {
     int i;
     int *buf = scePadRpcBuf;
     unsigned char *dst;
@@ -39,14 +39,15 @@ int scePadSetActDirect(int port, int slot, unsigned char *act)
     for (i = 0; i < 6; i++) {
         dst[i] = act[i];
     }
+
     if (sceSifCallRpc(&scePadClient[0], 1, 0, buf, 0x80, buf, 0x80, 0, 0) < 0) {
         return 0;
     }
+
     return buf[5];
 }
 
-int scePadSetActAlign(int port, int slot, char *act)
-{
+int scePadSetActAlign(int port, int slot, char *act) {
     int i;
     int *buf = scePadRpcBuf;
     char *dst;
@@ -58,11 +59,14 @@ int scePadSetActAlign(int port, int slot, char *act)
     for (i = 0; i < 6; i++) {
         dst[i] = act[i];
     }
+
     if (sceSifCallRpc(&scePadClient[0], 1, 0, buf, 0x80, buf, 0x80, 0, 0) < 0) {
         return 0;
     }
+
     if (buf[5] == 1) {
         scePadSetReqState(port, slot, 2);
     }
+
     return buf[5];
 }

@@ -17,8 +17,10 @@ void item_act_g_request_cd_read(s32 entry_id, void *dst_buf) {
         item_cd_req.dst_buf = dst_buf;
         item_cd_req.state = 2;
         func_001C16C0(entry_id, (s8 *)dst_buf, 0, 0);
+
         return;
     }
+
     item_cd_req.dst_buf = dst_buf;
     item_cd_req.state = 1;
 }
@@ -36,22 +38,24 @@ s32 item_act_g_poll_cd_read(void) {
             item_cd_req.state = 2;
             func_001C16C0(item_cd_req.entry_id, (s8 *)item_cd_req.dst_buf, 0, 0);
         }
+
         break;
     case 2:
-        if (cd_archive_state.active_entry == 0 && cd_archive_state.last_completed == item_cd_req.entry_id + 1) {
+        if (cd_archive_state.active_entry == 0 &&
+                cd_archive_state.last_completed == item_cd_req.entry_id + 1) {
             item_cd_req.state = 0;
             result = item_cd_req.entry_id;
         }
+
         break;
     }
+
     return result;
 }
 
-void item_act_g_noop_a(void) {
-}
+void item_act_g_noop_a(void) {}
 
-void item_act_g_noop_b(void) {
-}
+void item_act_g_noop_b(void) {}
 
 void item_act_g_interp_point(ItemActGInterp *interp) {
     f32 step_weight;
@@ -63,8 +67,10 @@ void item_act_g_interp_point(ItemActGInterp *interp) {
     if (interp->duration <= interp->step) {
         interp->cur_x = interp->end_x;
         interp->cur_y = interp->end_y;
+
         return;
     }
+
     start_x = (f32)interp->start_x;
     start_y = (f32)interp->start_y;
     delta_x = (f32)interp->end_x - start_x;

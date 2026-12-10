@@ -22,8 +22,10 @@ void player_spell_orb_init(SpellProjectile *spell) {
         *spell = *preset;
         preset->active = 0;
         spell->timer = 0x2D0;
+
         return;
     }
+
     effect_w45_a_offset_pos_by_rot(spell, 48.0f);
     effect_w46_e_bind_spell_target(spell);
     spell->radius = 48.0f;
@@ -47,22 +49,24 @@ void player_spell_orb_update(SpellProjectile *spell) {
     if (step_result == 2) {
         ring_cast_e_detonate_target(spell);
     }
+
     func_0019FD10(spell);
     switch (team) {
-        case 1:
-            next_team = 2;
+    case 1:
+        next_team = 2;
+        spell->target.proj = func_001934E0(spell, next_team);
+        break;
+    case 2:
+        owner = spell->owner;
+        if (owner == NULL) {
+            spell->active = 0;
+        } else if ((owner->flags & 0x80) != 0) {
+            spell->active = 0;
+        } else {
+            next_team = 1;
             spell->target.proj = func_001934E0(spell, next_team);
-            break;
-        case 2:
-            owner = spell->owner;
-            if (owner == NULL) {
-                spell->active = 0;
-            } else if ((owner->flags & 0x80) != 0) {
-                spell->active = 0;
-            } else {
-                next_team = 1;
-                spell->target.proj = func_001934E0(spell, next_team);
-            }
-            break;
+        }
+
+        break;
     }
 }

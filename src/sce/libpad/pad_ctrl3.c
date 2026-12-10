@@ -3,17 +3,14 @@
 
 extern int scePadSetButtonInfo(int port, int slot, int info);
 
-int scePadInfoPressMode(int port, int slot)
-{
+int scePadInfoPressMode(int port, int slot) {
     return scePadGetButtonMask(port, slot) == 0x3FFFF;
 }
 
-int scePadEnterPressMode(int port, int slot)
-{
+int scePadEnterPressMode(int port, int slot) {
     return scePadSetButtonInfo(port, slot, 0xFFF);
 }
 
-int scePadExitPressMode(int port, int slot)
-{
+int scePadExitPressMode(int port, int slot) {
     return scePadSetButtonInfo(port, slot, 0);
 }

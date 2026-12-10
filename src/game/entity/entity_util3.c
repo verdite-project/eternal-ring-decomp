@@ -32,10 +32,12 @@ f32 entity_ctrl_add_forward_xz_vel(EntityUtilCtrl *ctrl, f32 speed, f32 max_spee
         Vector_Scale(velocity, velocity, max_speed / xz_speed);
         xz_speed = max_speed;
     }
+
     return xz_speed;
 }
 
-f32 entity_ctrl_add_strafe_xz_vel(EntityUtilCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
+f32 entity_ctrl_add_strafe_xz_vel(
+        EntityUtilCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
     f32 world_delta[4];
     f32 local_delta[4];
     f32 flipped[4];
@@ -62,6 +64,7 @@ f32 entity_ctrl_add_strafe_xz_vel(EntityUtilCtrl *ctrl, f32 strafe_speed, f32 fo
         ctrl->velocity[0] *= scale;
         ctrl->velocity[2] *= scale;
     }
+
     return xz_speed;
 }
 
@@ -76,8 +79,10 @@ s32 entity_ctrl_apply_vertical_step(EntityUtilCtrl *ctrl, f32 delta_y) {
     if (delta_y >= 0.0f) {
         if (ctrl->max_height <= actor->pos[1]) {
             actor->pos[1] = ctrl->max_height;
+
             return 1;
         }
     }
+
     return 0;
 }

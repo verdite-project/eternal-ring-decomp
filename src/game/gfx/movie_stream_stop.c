@@ -13,6 +13,7 @@ int MovieStream_StopDma(MovieStreamBuffer *stream) {
     stream->saved.d4_chcr = *D4_CHCR;
     while (*IPU_CTRL & IPU_CTRL_OFC_MASK) {
     }
+
     Movie_SetD3Chcr(0);
     stream->saved.d3_madr = *D3_MADR;
     stream->saved.d3_qwc = *D3_QWC;
@@ -20,5 +21,6 @@ int MovieStream_StopDma(MovieStreamBuffer *stream) {
     stream->saved.ipu_bp = *IPU_BP;
     stream->saved.ipu_ctrl = *IPU_CTRL;
     SignalSema(stream->sema);
+
     return TRUE;
 }

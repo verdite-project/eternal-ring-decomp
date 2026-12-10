@@ -6,8 +6,7 @@
 
 extern MCState _mbcont;
 
-void _extrainfo(void)
-{
+void _extrainfo(void) {
     while (_nextBit(1) != 0) {
         _flushBuf(8);
     }

@@ -13,6 +13,7 @@ s32 McSave_ShowFormatFailed(void) {
     if ((pad_buttons_held.raw & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
+
     return result;
 }
 
@@ -24,6 +25,7 @@ s32 McSave_ShowLoadFailed(void) {
     if ((pad_buttons_held.raw & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
+
     return result;
 }
 
@@ -35,6 +37,7 @@ s32 McSave_ShowNoSavedData(void) {
     if ((pad_buttons_held.raw & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
+
     return result;
 }
 
@@ -46,6 +49,7 @@ s32 McSave_ShowInsertCard(void) {
     if ((pad_buttons_held.raw & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
+
     return result;
 }
 
@@ -57,5 +61,6 @@ s32 McSave_ShowNoCard(void) {
     if ((pad_buttons_held.raw & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
+
     return result;
 }

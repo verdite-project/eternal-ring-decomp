@@ -13,40 +13,40 @@ typedef union {
 
 typedef struct {
     ScriptOpValue value; /* 0x00 */
-    s32 target;          /* 0x04 */
+    s32 target; /* 0x04 */
 } ScriptOpSlot;
 
 typedef struct {
-    s32 active;            /* 0x00 */
-    s32 pad_04;            /* 0x04 */
+    s32 active; /* 0x00 */
+    s32 pad_04; /* 0x04 */
     ScriptOpSlot slots[7]; /* 0x08 */
-    u8 pad_40[0x44];       /* 0x40 */
-    s32 step;              /* 0x84 */
-    s32 handle;            /* 0x88 */
+    u8 pad_40[0x44]; /* 0x40 */
+    s32 step; /* 0x84 */
+    s32 handle; /* 0x88 */
 } ScriptOpContext;
 
 typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
-    s32 target;      /* 0x08 */
+    s32 target; /* 0x08 */
 } ScriptTargetRef;
 
 typedef struct {
     u8 pad_00[0x78]; /* 0x00 */
-    u8 flag_78;      /* 0x78 */
+    u8 flag_78; /* 0x78 */
     u8 pad_79[0x27]; /* 0x79 */
 } ScriptEntitySub;
 
 typedef struct {
-    u8 pad_00[0xE0];          /* 0x00 */
+    u8 pad_00[0xE0]; /* 0x00 */
     ScriptEntitySub *sub_arr; /* 0xE0 */
-    u8 pad_e4[0x04];          /* 0xE4 */
-    u16 flags;                /* 0xE8 */
-    u8 pad_ea[0x96];          /* 0xEA */
+    u8 pad_e4[0x04]; /* 0xE4 */
+    u16 flags; /* 0xE8 */
+    u8 pad_ea[0x96]; /* 0xEA */
 } ScriptEntity;
 
 typedef struct {
-    s32 state;     /* 0x00 */
-    s32 busy;      /* 0x04 */
+    s32 state; /* 0x00 */
+    s32 busy; /* 0x04 */
     s32 pad_08[2]; /* 0x08 */
 } ScriptExternalState;
 
@@ -72,14 +72,15 @@ extern void Sound_StopStream(void);
 extern void Sound_StopOrFadeSeSlot(s32 param0, s32 param1);
 extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
 extern s32 sound_ops_a_play_se_loop(s32 param0, s32 param1);
-extern s32 func_00165218(s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
-extern s32 func_00165280(s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
+extern s32 func_00165218(
+        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
+extern s32 func_00165280(
+        s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
 extern void sound_ops_a_set_se_pos(s32 param0, f32 param1, f32 param2, f32 param3, f32 param4);
 extern void func_0017BC40(void);
 extern s32 func_001BCE20(s32 param0, s32 param1);
 extern s32 script_vm_is_active(s32 handle);
 extern void save_w32_j_write_target_s32(s32 *target, s32 value);
-
 void script_op_nop(ScriptOpContext *cmd);
 void script_op_wait(ScriptOpContext *cmd);
 void script_op_run_async_task(ScriptOpContext *cmd);
@@ -105,5 +106,4 @@ void script_op_set_camera_params(ScriptOpContext *cmd);
 void script_op_wait_input_mask(ScriptOpContext *cmd);
 void script_op_set_entity_sub_flag(ScriptOpContext *cmd);
 void script_op_move_entity_to(ScriptOpContext *cmd);
-
 #endif

@@ -15,9 +15,12 @@ void map_w45_c_flyer_yaw_step(MapW45CFlyerCtrl *ctrl, MapW45CActor *actor) {
     if (ctrl->turn_state == 0) {
         ctrl->turn_state++;
     }
+
     if (entity_w46_h_clamp_and_check_pos(NULL, ctrl, actor->pos) != 0) {
-        turn_delta = entity_actor_yaw_turn_step(actor, ctrl->origin_pos, (D_0035BEA0 * PI) / 180.0f);
+        turn_delta =
+                entity_actor_yaw_turn_step(actor, ctrl->origin_pos, (D_0035BEA0 * PI) / 180.0f);
         entity_act_h_add_clamped_f32(&ctrl->turn_speed, turn_delta, (D_0035BE9C * PI) / 180.0f);
+
         return;
     }
 
@@ -31,5 +34,6 @@ void map_w45_c_flyer_yaw_step(MapW45CFlyerCtrl *ctrl, MapW45CActor *actor) {
     } else {
         clamped_turn = (turn_speed < 0.0f) ? -min_turn : min_turn;
     }
+
     ctrl->turn_speed = clamped_turn;
 }

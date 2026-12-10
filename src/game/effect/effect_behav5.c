@@ -3,7 +3,6 @@
 #include "effect/effect_behav.h"
 
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
-
 extern s32 entity_ctrl_get_target_band(EffectBehavCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void map_w39_e_orb_sweep_attack(EffectBehavCtrl *ctrl, EffectBehavActor *actor);
@@ -14,6 +13,7 @@ void effect_orb_idle_wait(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
         ctrl->wait_limit = entity_rand_range(0x78, 0x12C);
         ctrl->step_state++;
     }
+
     effect_orb_steer_hover(ctrl, actor);
     if (entity_ctrl_get_target_band(ctrl) < 2) {
         entity_w31_d_queue_step_handler(ctrl, func_00152B88);

@@ -23,20 +23,22 @@ typedef struct {
 
 extern PadDmaArea *scePadGetDmaStr(int port, int slot);
 
-int scePadInfoAct(int port, int slot, int act, int term)
-{
+int scePadInfoAct(int port, int slot, int act, int term) {
     PadDmaArea *dma;
 
     dma = scePadGetDmaStr(port, slot);
     if (dma->unk72 != 1 || dma->unk64 < 2) {
         return 0;
     }
+
     if (act >= dma->unk6A) {
         return 0;
     }
+
     if (act == -1) {
         return dma->unk6A;
     }
+
     switch (term) {
     case 1:
         return dma->act[act][0];
@@ -51,20 +53,22 @@ int scePadInfoAct(int port, int slot, int act, int term)
     }
 }
 
-int scePadInfoComb(int port, int slot, int comb, int term)
-{
+int scePadInfoComb(int port, int slot, int comb, int term) {
     PadDmaArea *dma;
 
     dma = scePadGetDmaStr(port, slot);
     if (dma->unk72 != 1 || dma->unk64 < 2) {
         return 0;
     }
+
     if (comb == -1) {
         return dma->unk6B;
     }
+
     if (comb >= dma->unk6B) {
         return 0;
     }
+
     switch (term) {
     case -1:
         return dma->comb[comb][0];
@@ -79,40 +83,46 @@ int scePadInfoComb(int port, int slot, int comb, int term)
     }
 }
 
-int scePadInfoMode(int port, int slot, int term, int index)
-{
+int scePadInfoMode(int port, int slot, int term, int index) {
     PadDmaArea *dma;
 
     dma = scePadGetDmaStr(port, slot);
     if (dma->unk72 != 1 || dma->reqState == 2) {
         return 0;
     }
+
     switch (term) {
     case 1:
         if (dma->unk65 == 0xF3) {
             return 0;
         }
+
         return dma->unk65 >> 4;
     case 2:
         if (dma->unk64 == 1) {
             return 0;
         }
+
         return dma->mode[dma->unk69];
     case 3:
         if (dma->unk64 == 1) {
             return 0;
         }
+
         return dma->unk69;
     case 4:
         if (dma->unk64 == 1) {
             return 0;
         }
+
         if (index == -1) {
             return dma->unk68;
         }
+
         if (index < dma->unk68) {
             return dma->mode[index];
         }
+
         return 0;
     default:
         return 0;

@@ -4,8 +4,7 @@
 
 extern const char D_00357230[];
 
-void sceDmaSend(DmaChan *ch, unsigned int addr)
-{
+void sceDmaSend(DmaChan *ch, unsigned int addr) {
     int n = 0x1000000;
     int v;
     int t;
@@ -19,19 +18,21 @@ void sceDmaSend(DmaChan *ch, unsigned int addr)
                     t = v & ~0x100;
                     v = t;
                 } while (((unsigned int)v >> 8) & 1);
+
                 ch->chcr = t;
             }
         }
     }
+
     if ((unsigned int)ch->tadr != 0xFFFFFFFF) {
         ch->tadr = addr;
     }
+
     ch->qwc = 0;
     ch->chcr = (ch->chcr & ~0xC) | 0x105;
 }
 
-void sceDmaSendN(DmaChan *ch, unsigned int addr, int size)
-{
+void sceDmaSendN(DmaChan *ch, unsigned int addr, int size) {
     int n = 0x1000000;
     int v;
     int t;
@@ -45,19 +46,21 @@ void sceDmaSendN(DmaChan *ch, unsigned int addr, int size)
                     t = v & ~0x100;
                     v = t;
                 } while (((unsigned int)v >> 8) & 1);
+
                 ch->chcr = t;
             }
         }
     }
+
     if ((unsigned int)ch->madr != 0xFFFFFFFF) {
         ch->madr = addr;
     }
+
     ch->qwc = size;
     ch->chcr = (ch->chcr & ~0xC) | 0x101;
 }
 
-void sceDmaSendI(DmaChan *ch, unsigned int addr, int size)
-{
+void sceDmaSendI(DmaChan *ch, unsigned int addr, int size) {
     int n = 0x1000000;
     int v;
     int t;
@@ -71,19 +74,21 @@ void sceDmaSendI(DmaChan *ch, unsigned int addr, int size)
                     t = v & ~0x100;
                     v = t;
                 } while (((unsigned int)v >> 8) & 1);
+
                 ch->chcr = t;
             }
         }
     }
+
     if ((unsigned int)ch->madr != 0xFFFFFFFF) {
         ch->madr = addr;
     }
+
     ch->qwc = size;
     ch->chcr = (ch->chcr & ~0xC) | 0x109;
 }
 
-void sceDmaRecv(DmaChan *ch)
-{
+void sceDmaRecv(DmaChan *ch) {
     int n = 0x1000000;
     int v;
     int t;
@@ -97,16 +102,17 @@ void sceDmaRecv(DmaChan *ch)
                     t = v & ~0x100;
                     v = t;
                 } while (((unsigned int)v >> 8) & 1);
+
                 ch->chcr = t;
             }
         }
     }
+
     ch->qwc = 0;
     ch->chcr = ((((ch->chcr & ~0xC) | 4) & ~1) | 0x100);
 }
 
-void sceDmaRecvN(DmaChan *ch, unsigned int addr, int size)
-{
+void sceDmaRecvN(DmaChan *ch, unsigned int addr, int size) {
     int n = 0x1000000;
     int v;
     int t;
@@ -121,13 +127,16 @@ void sceDmaRecvN(DmaChan *ch, unsigned int addr, int size)
                     t = v & ~0x100;
                     v = t;
                 } while (((unsigned int)v >> 8) & 1);
+
                 ch->chcr = t;
             }
         }
     }
+
     if ((unsigned int)ch->madr != 0xFFFFFFFF) {
         ch->madr = addr;
     }
+
     ch->qwc = size;
     c = ch->chcr;
     c &= ~0xC;
@@ -136,8 +145,7 @@ void sceDmaRecvN(DmaChan *ch, unsigned int addr, int size)
     ch->chcr = c;
 }
 
-void sceDmaRecvI(DmaChan *ch, unsigned int addr, int size)
-{
+void sceDmaRecvI(DmaChan *ch, unsigned int addr, int size) {
     int n = 0x1000000;
     int v;
     int t;
@@ -151,13 +159,16 @@ void sceDmaRecvI(DmaChan *ch, unsigned int addr, int size)
                     t = v & ~0x100;
                     v = t;
                 } while (((unsigned int)v >> 8) & 1);
+
                 ch->chcr = t;
             }
         }
     }
+
     if ((unsigned int)ch->madr != 0xFFFFFFFF) {
         ch->madr = addr;
     }
+
     ch->qwc = size;
     ch->chcr = (((ch->chcr & ~0xC) | 8) & ~1) | 0x100;
 }

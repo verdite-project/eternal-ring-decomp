@@ -9,5 +9,6 @@ s32 sentinel_beacon_linked_active(SentinelBeaconCtrl *ctrl) {
     if (linked->active == 0) {
         return 0;
     }
+
     return (linked->state_bits & 0xC00000) == 0;
 }

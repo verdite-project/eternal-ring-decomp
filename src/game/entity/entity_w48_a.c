@@ -11,9 +11,11 @@ s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 grav
         if (vel_y < 0.0f) {
             continue;
         }
+
         if (start_y >= target_y) {
             break;
         }
     }
+
     return frames;
 }

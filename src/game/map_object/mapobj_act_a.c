@@ -50,10 +50,14 @@ s32 mapobj_act_a_steer_toward(MapObjActAEffect *effect, f32 *target_pos, f32 *ro
     } else {
         jitter = (dist * HALF_PI) / effect->speed;
     }
-    if ((dist < (effect->scale[2] * 50.0f)) || ((effect->hold_len > effect->base_x) && (effect->base_x != 0))) {
+
+    if ((dist < (effect->scale[2] * 50.0f)) ||
+            ((effect->hold_len > effect->base_x) && (effect->base_x != 0))) {
         effect->sub.bytes.mode &= 0xF0;
+
         return 1;
     }
+
     angle_x = rot[0] + ((jitter * 0.5f) - (jitter * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f))));
     rot[0] = angle_x;
     angle_x -= (angle_x > PI) ? TWO_PI : ((angle_x < -PI) ? -TWO_PI : 0.0f);
@@ -61,6 +65,7 @@ s32 mapobj_act_a_steer_toward(MapObjActAEffect *effect, f32 *target_pos, f32 *ro
     angle_y = rot[1] + ((jitter * 0.5f) - (jitter * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f))));
     rot[1] = angle_y;
     rot[1] = angle_y - ((angle_y > PI) ? TWO_PI : ((angle_y < -PI) ? -TWO_PI : 0.0f));
+
     return 0;
 }
 

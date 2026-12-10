@@ -18,7 +18,8 @@ void map_w46_f_calc_swoop_arc(MapW46FCtrl *ctrl) {
     init_vel_y = -D_0035BD14;
     ctrl->gravity = D_0035BD1C;
     ctrl->vel[1] = init_vel_y;
-    flight_frames = (f32)entity_w48_a_calc_jump_frames(ctrl->actor->pos[1], ctrl->jump_height, init_vel_y, D_0035BD1C);
+    flight_frames = (f32)entity_w48_a_calc_jump_frames(
+            ctrl->actor->pos[1], ctrl->jump_height, init_vel_y, D_0035BD1C);
     actor = ctrl->actor;
     ctrl->vel[0] = (goal[0] - actor->pos[0]) / flight_frames;
     ctrl->vel[2] = (goal[2] - actor->pos[2]) / flight_frames;

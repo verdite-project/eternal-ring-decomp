@@ -9,7 +9,8 @@ extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern f32 entity_clamp_vector_length(f32 *vec, f32 max_len);
 extern f32 entity_ctrl_dist_xz_to_target(MapW46ACtrl *ctrl);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(MapW46ACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        MapW46ACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_w31_d_scale_velocity_and_move(MapW46ACtrl *ctrl, f32 scale);
 
 f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist) {
@@ -28,6 +29,7 @@ f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist) {
     while (yaw > PI) {
         yaw -= TWO_PI;
     }
+
     while (yaw < -PI) {
         yaw += TWO_PI;
     }
@@ -40,6 +42,7 @@ f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist) {
         if (entity_motion_op_b890(ctrl, ctrl->phase_a, ctrl->move_timer, 8, 1, 0.3f) != 0) {
             ctrl->move_mode += 1;
         }
+
         entity_w31_d_scale_velocity_and_move(ctrl, D_0035BD40);
         break;
     case 1:
@@ -51,7 +54,8 @@ f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist) {
             local_vec[1] = 0.0f;
             local_vec[2] = D_0035BD30;
             local_vec[3] = 0.0f;
-            local_vec[0] = ((dist > max_dist) ? ctrl->hover_vel_y : -ctrl->hover_vel_y) * D_0035BD30;
+            local_vec[0] =
+                    ((dist > max_dist) ? ctrl->hover_vel_y : -ctrl->hover_vel_y) * D_0035BD30;
             Vector_ApplyMatrix(world_vec, rot_mat, local_vec);
             Vector_Subtract(ctrl->velocity, ctrl->velocity, world_vec);
             entity_clamp_vector_length(ctrl->velocity, D_0035BD34);
@@ -60,9 +64,11 @@ f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist) {
             ctrl->velocity[0] *= D_0035BD3C;
             ctrl->velocity[2] *= D_0035BD3C;
         }
+
         actor->pos[0] += ctrl->velocity[0];
         actor->pos[2] += ctrl->velocity[2];
         break;
     }
+
     return dist;
 }

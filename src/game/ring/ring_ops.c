@@ -11,6 +11,7 @@ void ring_update_prompt_param(s32 slot_idx, s32 item_id, f32 scale) {
             if (item_id != -1) {
                 slot->item_id = item_id;
             }
+
             if (scale > 0.0f) {
                 slot->scale = scale;
             }

@@ -33,34 +33,30 @@ typedef struct {
 extern SifCmdData sceSifCmdData;
 extern int sceSifCmdSreg[];
 
-void _set_sreg(void *pkt, void *data)
-{
+void _set_sreg(void *pkt, void *data) {
     SifCmdSRegData *sr = pkt;
     SifCmdData *cd = data;
 
     cd->sreg[sr->rno] = sr->value;
 }
 
-void _change_addr(void *pkt, void *data)
-{
+void _change_addr(void *pkt, void *data) {
     SifCmdChangeAddrData *ca = pkt;
     SifCmdData *cd = data;
 
     cd->iopbuf = ca->newaddr;
 }
 
-int sceSifGetSreg(int reg)
-{
+int sceSifGetSreg(int reg) {
     return sceSifCmdSreg[reg];
 }
 
-int sceSifSetSreg(int reg, int val)
-{
+int sceSifSetSreg(int reg, int val) {
     sceSifCmdSreg[reg] = val;
+
     return val;
 }
 
-void *sceSifGetDataTable(void)
-{
+void *sceSifGetDataTable(void) {
     return &sceSifCmdData;
 }

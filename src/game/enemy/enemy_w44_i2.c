@@ -2,5 +2,4 @@
 #include "common.h"
 #include "enemy/enemy_w44_i.h"
 
-void enemy_w44_i_noop(void) {
-}
+void enemy_w44_i_noop(void) {}

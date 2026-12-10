@@ -12,7 +12,9 @@ void effect_fx_float_ember_init(EffectFx *effect) {
     effect->hold_len = 0;
     effect->flags = 0;
     effect->duration = ((roll % 8) * 8) + 0x20;
-    angle_idx = (s32)(((PI - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI)) * 4096.0f) / TWO_PI) & 0xFFF;
+    angle_idx = (s32)(((PI - ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI)) * 4096.0f) /
+                        TWO_PI) &
+                0xFFF;
     effect->speed = sin_cos_table[angle_idx];
     effect->vel[0] = sin_cos_table[angle_idx + 0x400];
     roll = rand();

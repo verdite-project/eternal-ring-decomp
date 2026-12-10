@@ -5,9 +5,9 @@
 #include <errno.h>
 #include <unistd.h>
 
-long _lseek_r(Reent *ptr, int fd, long pos, int whence)
-{
+long _lseek_r(Reent *ptr, int fd, long pos, int whence) {
     long ret;
+
     errno = 0;
     ret = lseek(fd, pos, whence);
     if (ret == -1) {
@@ -15,5 +15,6 @@ long _lseek_r(Reent *ptr, int fd, long pos, int whence)
             ptr->err = errno;
         }
     }
+
     return ret;
 }

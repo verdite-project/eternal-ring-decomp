@@ -2,6 +2,7 @@
 
 void script_op_wait_entity_done(ScriptOpContext *cmd) {
     s32 entity = script_get_target_entity(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
+
     func_001132B0(entity);
     if (tex_ops_c_is_anim_finished(entity) != 0) {
         cmd->active = 0;

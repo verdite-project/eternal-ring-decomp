@@ -13,19 +13,22 @@ extern s32 enemy_w48_f_set_linked_progress(MapW39ECtrl *ctrl, f32 scale);
 void map_w39_e_orb_sweep_attack(MapW39ECtrl *ctrl, MapW39EActor *actor) {
     effect_orb_steer_hover(ctrl, actor);
     switch (ctrl->step_state) {
-        case 0:
-            ctrl->linked = func_0012C360(ctrl, 0xA9, 0, actor->pos, actor->rot);
-            if (ctrl->linked == NULL) {
-                return;
-            }
-            ctrl->action_timer = entity_rand_range(0x96, 0xB4);
-            ctrl->step_state++;
-            /* fallthrough */
-        case 1:
-            effect_orb_set_linked_param(ctrl, actor->rot[1]);
-            if (enemy_w48_f_set_linked_progress(ctrl, entity_act_d_sin_quarter_turn(ctrl->step_timer, ctrl->action_timer)) != 0) {
-                effect_orb_choose_mode(ctrl);
-            }
-            break;
+    case 0:
+        ctrl->linked = func_0012C360(ctrl, 0xA9, 0, actor->pos, actor->rot);
+        if (ctrl->linked == NULL) {
+            return;
+        }
+
+        ctrl->action_timer = entity_rand_range(0x96, 0xB4);
+        ctrl->step_state++;
+    /* fallthrough */
+    case 1:
+        effect_orb_set_linked_param(ctrl, actor->rot[1]);
+        if (enemy_w48_f_set_linked_progress(ctrl,
+                    entity_act_d_sin_quarter_turn(ctrl->step_timer, ctrl->action_timer)) != 0) {
+            effect_orb_choose_mode(ctrl);
+        }
+
+        break;
     }
 }

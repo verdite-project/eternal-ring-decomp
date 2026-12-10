@@ -2,8 +2,6 @@
 #include "common.h"
 #include "save/save_ops.h"
 
-void McSave_CallbackStubA(void) {
-}
+void McSave_CallbackStubA(void) {}
 
-void McSave_CallbackStubB(void) {
-}
+void McSave_CallbackStubB(void) {}

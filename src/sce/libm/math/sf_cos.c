@@ -5,31 +5,29 @@
 /* Float<->word access, the public-domain fdlibm idiom (netlib's fdlibm,
    math_private.h), defined in this member. */
 
-#define GET_FLOAT_WORD(i, d)                                                                       \
-    do {                                                                                           \
-        ieee_float_shape_type gf_u;                                                                \
-        gf_u.value = (d);                                                                          \
-        (i) = gf_u.word;                                                                           \
+#define GET_FLOAT_WORD(i, d)        \
+    do {                            \
+        ieee_float_shape_type gf_u; \
+        gf_u.value = (d);           \
+        (i) = gf_u.word;            \
     } while (0)
-#define SET_FLOAT_WORD(d, i)                                                                       \
-    do {                                                                                           \
-        ieee_float_shape_type sf_u;                                                                \
-        sf_u.word = (i);                                                                           \
-        (d) = sf_u.value;                                                                          \
+#define SET_FLOAT_WORD(d, i)        \
+    do {                            \
+        ieee_float_shape_type sf_u; \
+        sf_u.word = (i);            \
+        (d) = sf_u.value;           \
     } while (0)
 
 /* newlib's sf_cos.c defines it and never uses it; the member's .rodata */
 static const float one = 1.0;
 
-float cosf(float x)
-{
+float cosf(float x) {
     float y[2];
     int n;
     int ix;
 
     GET_FLOAT_WORD(ix, x);
     ix &= 0x7fffffff;
-
     if (ix <= 0x3f490fd8) {
         return __kernel_cosf(x, 0.0f);
     } else if (ix >= 0x7f800000) {

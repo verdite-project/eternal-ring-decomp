@@ -7,13 +7,14 @@ void player_w38_f_target_spell_init(PlayerW38FSpell *spell) {
     PlayerW38FActorSlot *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
-        (target_actor = func_0017C500(&dist)) == NULL ||
-        dist > 2048.0f ||
-        (spell->target = target_actor, player_w33_d_snap_to_target_center(spell) != 0)) {
+            (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
+            (spell->target = target_actor, player_w33_d_snap_to_target_center(spell) != 0)) {
         spell->timer = 0x40;
         spell->state = 1;
+
         return;
     }
+
     spell->sub_timer = 0;
     spell->state = 0;
     spell->active_flag = 1;

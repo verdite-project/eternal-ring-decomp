@@ -1,8 +1,7 @@
 #include <libmpeg.h>
 #include <libmpeg_internal.h>
 
-void func_001DC800(sceMpeg *mp)
-{
+void func_001DC800(sceMpeg *mp) {
     MpegSys *r = mp->sys;
     MpegHeap *heap;
     unsigned int size;
@@ -15,6 +14,7 @@ void func_001DC800(sceMpeg *mp)
         _frame_pred_frame_dct = 1;
         _matrix_coefficients = 5;
     }
+
     _widthMB = (_horizontal_size + 15) >> 4;
     _heightMB = (_isMpeg2 != 0 && _progressive_sequence == 0) ? ((_vertical_size + 31) >> 5) * 2
                                                               : (_vertical_size + 15) >> 4;
@@ -32,7 +32,7 @@ void func_001DC800(sceMpeg *mp)
         r->frameBuff[1] = _alalcAlloc(heap, size, 64);
         r->frameBuff[2] = _alalcAlloc(heap, size, 64);
         _initRefImages(_refFrame0, _refFrame1, _refFrame2, _refTop0, _refTop1, _refTop2, _refBot0,
-                       _refBot1, _refBot2, r->frameBuff[0], r->frameBuff[1], r->frameBuff[2]);
+                _refBot1, _refBot2, r->frameBuff[0], r->frameBuff[1], r->frameBuff[2]);
         _RefImageInit(_refFrame0, _picWidth, _picHeight);
         _RefImageInit(_refFrame1, _picWidth, _picHeight);
         _RefImageInit(_refFrame2, _picWidth, _picHeight);

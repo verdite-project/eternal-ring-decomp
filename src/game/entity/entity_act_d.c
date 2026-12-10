@@ -4,7 +4,8 @@
 #include <math.h>
 
 extern f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b);
-extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate); /* match: retail returns f32 step delta */
+extern f32 entity_act_h_ease_angle_toward(
+        f32 *value, f32 target, f32 rate); /* match: retail returns f32 step delta */
 extern s32 rand(void);
 extern f32 sinf(f32 angle);
 extern f64 fabs(f64 value);
@@ -13,6 +14,7 @@ u16 entity_act_d_get_parent_id(EntityActDCtrl *ctrl) {
     if (ctrl == NULL) {
         return 0;
     }
+
     return (ctrl->parent != NULL) ? ctrl->parent->entity_id : 0;
 }
 
@@ -24,6 +26,7 @@ s32 entity_act_d_has_parent_id(EntityActDCtrl *ctrl, s32 target_id) {
     } else {
         model_id = (ctrl->parent != NULL) ? ctrl->parent->entity_id : 0;
     }
+
     return model_id == target_id;
 }
 
@@ -54,9 +57,11 @@ f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta) {
     while (PI < sum) {
         sum -= TWO_PI;
     }
+
     while (sum < -PI) {
         sum += TWO_PI;
     }
+
     return sum;
 }
 

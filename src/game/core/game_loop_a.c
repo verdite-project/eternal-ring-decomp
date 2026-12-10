@@ -10,7 +10,8 @@ void game_loop_a_set_spr_gif_tag(void) {
     spr->tag_90.words[3] = 0;
 }
 
-void game_loop_a_send_vif1_light_packet(void *call_addr, sceVu0FMATRIX *view_mat, sceVu0FMATRIX light_mat, sceVu0FMATRIX color_mat) {
+void game_loop_a_send_vif1_light_packet(void *call_addr, sceVu0FMATRIX *view_mat,
+        sceVu0FMATRIX light_mat, sceVu0FMATRIX color_mat) {
     u32 *cursor;
 
     cursor = D_01ADC700;
@@ -69,6 +70,7 @@ void game_loop_a_send_vif1_light_packet(void *call_addr, sceVu0FMATRIX *view_mat
     FlushCache(0);
     while (*D1_CHCR & D_CHCR_STR) {
     }
+
     *D1_TADR = (s32)D_01ADC700;
     *D1_CHCR = D_CHCR_STR | D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN;
 }
@@ -96,6 +98,7 @@ void game_loop_a_send_vif1_matrix_packet(u32 call_addr, u32 ref_addr) {
     FlushCache(0);
     while (*D1_CHCR & D_CHCR_STR) {
     }
+
     *D1_TADR = (s32)D_01ADC890;
     *D1_CHCR = D_CHCR_STR | D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN;
 }

@@ -20,5 +20,4 @@ void enemy_w34_i_spray_init_b(EnemyW34IParticle *particle) {
     particle->scale[0] = target_scale;
 }
 
-void enemy_w34_i_noop_b(void) {
-}
+void enemy_w34_i_noop_b(void) {}

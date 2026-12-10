@@ -11,18 +11,18 @@ void save_w32_j_write_target_s32(SaveW32JTarget *target, s32 value) {
 
     write_buf.value.as_s32 = value;
     switch (kind) {
-        case 17:
-            save_w41_a_write_table_var(&write_buf, shift, param);
-            break;
-        case 18:
-            save_w41_a_write_cur_local_var(&write_buf, shift, param);
-            break;
-        case 19:
-            save_w41_a_write_global_var(&write_buf, shift, param);
-            break;
-        default:
-            D_001FF993[0] = 1;
-            break;
+    case 17:
+        save_w41_a_write_table_var(&write_buf, shift, param);
+        break;
+    case 18:
+        save_w41_a_write_cur_local_var(&write_buf, shift, param);
+        break;
+    case 19:
+        save_w41_a_write_global_var(&write_buf, shift, param);
+        break;
+    default:
+        D_001FF993[0] = 1;
+        break;
     }
 }
 
@@ -41,17 +41,17 @@ void save_w32_j_write_target_f32(SaveW32JTarget *target, f32 value) {
     kind = packed & 0xFF;
     shift = packed >> 8;
     switch (kind) {
-        case 17:
-            save_w41_a_write_table_var(&write_buf, shift, param);
-            break;
-        case 18:
-            save_w41_a_write_cur_local_var(&write_buf, shift, param);
-            break;
-        case 19:
-            save_w41_a_write_global_var(&write_buf, shift, param);
-            break;
-        default:
-            D_001FF994[0] = 1;
-            break;
+    case 17:
+        save_w41_a_write_table_var(&write_buf, shift, param);
+        break;
+    case 18:
+        save_w41_a_write_cur_local_var(&write_buf, shift, param);
+        break;
+    case 19:
+        save_w41_a_write_global_var(&write_buf, shift, param);
+        break;
+    default:
+        D_001FF994[0] = 1;
+        break;
     }
 }

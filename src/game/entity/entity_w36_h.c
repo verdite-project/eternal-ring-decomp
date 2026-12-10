@@ -21,16 +21,20 @@ s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *targe
                 delta = limit;
                 clamped = 1;
             }
+
             if (delta < -limit) {
                 delta = -limit;
                 clamped = 1;
             }
         }
+
         clamped_pos[i] = ctrl->anchor_pos[i] + delta;
     }
+
     if (out_pos != NULL) {
         Vector_Copy(out_pos, clamped_pos);
     }
+
     return clamped;
 }
 
@@ -49,6 +53,7 @@ s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *tar
     if (clamped_y != target_pos[1]) {
         clamped = 1;
     }
+
     dist_xz = Vec_DistanceXZ(ctrl->anchor_pos, target_pos);
     if (actor->roam_bounds[3] < dist_xz) {
         clamped_pos[0] = ctrl->anchor_pos[0];
@@ -59,9 +64,11 @@ s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *tar
             clamped_pos[2] += (target_pos[2] - clamped_pos[2]) * actor->roam_bounds[3] / dist_xz;
         }
     }
+
     if (out_pos != NULL) {
         Vector_Copy(out_pos, clamped_pos);
     }
+
     return clamped;
 }
 
@@ -78,5 +85,6 @@ f32 entity_w36_h_clamp_y(EntityW36HCtrl *ctrl, f32 target_y) {
             target_y = max_y;
         }
     }
+
     return target_y;
 }

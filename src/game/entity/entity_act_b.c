@@ -2,5 +2,4 @@
 #include "common.h"
 #include "entity/entity_act_b.h"
 
-void entity_act_b_nop_a(void) {
-}
+void entity_act_b_nop_a(void) {}

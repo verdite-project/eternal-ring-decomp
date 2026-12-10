@@ -12,13 +12,13 @@
 typedef struct {
     u8 pad_00[0x1E4]; /* 0x000 */
     union {
-        u16 bits;    /* 0x1E4 */
+        u16 bits; /* 0x1E4 */
         u8 low_byte; /* 0x1E4 */
-    } flags;         /* 0x1E4 */
+    } flags; /* 0x1E4 */
 } UiMenuActorFlags;
 
 typedef struct {
-    u8 pad_00[0x11C];       /* 0x000 */
+    u8 pad_00[0x11C]; /* 0x000 */
     UiMenuActorFlags *info; /* 0x11C */
 } UiMenuTargetActor;
 
@@ -28,31 +28,31 @@ typedef struct {
 
 typedef struct {
     u8 pad_00[0x30]; /* 0x00 */
-    f32 scale[3];    /* 0x30 */
+    f32 scale[3]; /* 0x30 */
 } UiMenuOrbNode;
 
 typedef struct {
-    u16 active;               /* 0x00 */
-    u16 kind_id;              /* 0x02 */
-    u32 timer;                /* 0x04 */
-    u8 pad_08[0x10];          /* 0x08 */
+    u16 active; /* 0x00 */
+    u16 kind_id; /* 0x02 */
+    u32 timer; /* 0x04 */
+    u8 pad_08[0x10]; /* 0x08 */
     union {
         s32 stage;
         UiMenuOrbNode *orb;
-    } effect;                 /* 0x18 */
-    u8 pad_1C[0x04];          /* 0x1C */
+    } effect; /* 0x18 */
+    u8 pad_1C[0x04]; /* 0x1C */
     UiMenuTargetSlot *target; /* 0x20 */
-    u8 pad_24[0x2C];          /* 0x24 */
-    f32 pos[4];               /* 0x50 */
-    f32 rot[4];               /* 0x60 */
-    u8 pad_70[0x08];          /* 0x70 */
-    s8 active_flag;           /* 0x78 */
-    u8 pad_79[0x27];          /* 0x79 */
+    u8 pad_24[0x2C]; /* 0x24 */
+    f32 pos[4]; /* 0x50 */
+    f32 rot[4]; /* 0x60 */
+    u8 pad_70[0x08]; /* 0x70 */
+    s8 active_flag; /* 0x78 */
+    u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) UiMenuSpell;
 
 typedef struct {
     f32 min_height; /* 0x00 */
-    f32 probe_y;    /* 0x04 */
+    f32 probe_y; /* 0x04 */
     f32 out_height; /* 0x08 */
 } UiMenuProbeBounds;
 
@@ -65,7 +65,6 @@ extern s32 stage_actor_model_slots;
 extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 extern s32 effect_w29_b_get_target_bounds(void *probe_pos, f32 *out_a, f32 *out_b, f32 radius);
 extern f32 acosf(f32 value);
-
 void ui_menu_effect_noop_a(void);
 void ui_menu_effect_clear_active_flag(UiMenuSpell *spell);
 void ui_menu_effect_noop_b(void);
@@ -88,5 +87,4 @@ s32 ui_menu_effect_snap_to_ground(UiMenuSpell *spell, f32 *out_pos);
 void ui_menu_effect_spawn_core_orb(UiMenuSpell *spell);
 void ui_menu_effect_pulse_core_orb(UiMenuSpell *spell);
 void ui_menu_effect_calc_pulse_scale(UiMenuSpell *spell, f32 *out_scale);
-
 #endif

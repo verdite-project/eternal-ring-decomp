@@ -25,8 +25,10 @@ void map_spell_drop_fade(MapSpellInstance *spell) {
     menu_spell_get_palette_color(color, 2, 1.0f);
     if (spell->timer >= 0x31U) {
         effect_w33_c_spawn_camera_flash(color, (f32)(0x40 - spell->timer) * 0.0625f);
+
         return;
     }
+
     effect_w33_c_spawn_camera_flash(color, (f32)spell->timer / 48.0f);
 }
 

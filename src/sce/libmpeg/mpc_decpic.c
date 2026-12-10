@@ -1,8 +1,7 @@
 #include <libmpeg.h>
 #include <libmpeg_internal.h>
 
-int _decPicture(int frame, int refCount)
-{
+int _decPicture(int frame, int refCount) {
     int *img;
     int ret;
 
@@ -10,6 +9,7 @@ int _decPicture(int frame, int refCount)
         _Error("odd number of field pictures");
         _isSecondField = 0;
     }
+
     switch (_picture_structure) {
     case 3:
         img = _curFrame;
@@ -25,9 +25,11 @@ int _decPicture(int frame, int refCount)
         _Error("unknown picture sutructure");
         break;
     }
+
     ret = _pictureData0(frame);
     if (ret != 0) {
         img[0x28 / 4] = 1;
     }
+
     return ret;
 }

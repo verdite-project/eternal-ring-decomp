@@ -30,7 +30,9 @@ s32 collision_w42_d_play_channel_anim_a(CollisionW42DCtrl *ctrl) {
         next_anim = 8;
         break;
     }
+
     func_0012B540(ctrl->actor, 1, next_anim, 0);
+
     return next_anim;
 }
 
@@ -59,6 +61,8 @@ s32 collision_w42_d_play_channel_anim_b(CollisionW42DCtrl *ctrl) {
         next_anim = 0xB;
         break;
     }
+
     func_0012B540(ctrl->actor, 1, next_anim, 0);
+
     return next_anim;
 }

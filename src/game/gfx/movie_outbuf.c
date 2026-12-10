@@ -17,8 +17,7 @@ void MovieOut_Init(MovieOutBuffer *buffer, MovieOutPicture *data, MovieOutTag *t
     }
 }
 
-void MovieOut_Delete(MovieOutBuffer *buffer) {
-}
+void MovieOut_Delete(MovieOutBuffer *buffer) {}
 
 void MovieOut_Reset(MovieOutBuffer *buffer) {
     buffer->count = 0;
@@ -48,7 +47,9 @@ s32 MovieOut_IsEmpty(MovieOutBuffer *buffer) {
 }
 
 MovieOutTag *MovieOut_GetOldestTag(MovieOutBuffer *buffer) {
-    return MovieOut_IsEmpty(buffer) ? NULL : buffer->tag + (buffer->write - buffer->count + buffer->size) % buffer->size;
+    return MovieOut_IsEmpty(buffer)
+                   ? NULL
+                   : buffer->tag + (buffer->write - buffer->count + buffer->size) % buffer->size;
 }
 
 void MovieOut_DropOldest(MovieOutBuffer *buffer) {

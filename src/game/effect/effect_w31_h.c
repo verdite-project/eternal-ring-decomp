@@ -8,5 +8,6 @@ void effect_w31_h_spark_emitter_init(EffectW31HSpell *spell) {
     if (spell->sub_timer <= 0) {
         spell->sub_timer = 1;
     }
+
     spell->active_flag = 0;
 }

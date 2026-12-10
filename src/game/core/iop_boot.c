@@ -7,9 +7,9 @@ void Boot_InitIopAndModules(void) {
     sceSifInitRpc(0);
     save_card_b_cd_init();
     sceCdMmode(SCE_CD_DVD);
-
     while (!sceSifRebootIop("cdrom0:\\IOPRP165.IMG;1")) {
     }
+
     while (!sceSifSyncIop()) {
     }
 
@@ -17,7 +17,6 @@ void Boot_InitIopAndModules(void) {
     save_card_b_cd_init();
     sceCdMmode(SCE_CD_DVD);
     sceFsReset();
-
     sceSifLoadModule("cdrom0:\\IOP\\SIO2MAN.IRX;1", 0, "");
     sceSifLoadModule("cdrom0:\\IOP\\PADMAN.IRX;1", 0, "");
     sceSifLoadModule("cdrom0:\\IOP\\MCMAN.IRX;1", 0, "");
@@ -27,6 +26,5 @@ void Boot_InitIopAndModules(void) {
     sceSifLoadModule("cdrom0:\\IOP\\MODHSYN.IRX;1", 0, "");
     sceSifLoadModule("cdrom0:\\IOP\\SDRDRV.IRX;1", 0, "");
     sceSifLoadModule("cdrom0:\\IOP\\FSIOPSND.IRX;1", 0, "");
-
     printf("a\n");
 }

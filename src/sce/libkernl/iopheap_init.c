@@ -4,8 +4,7 @@
 extern int sceHeapBind;
 extern sceSifRpcClientData sceHeapClient;
 
-int sceSifInitIopHeap(void)
-{
+int sceSifInitIopHeap(void) {
     int i;
     int ret;
     int val;
@@ -15,15 +14,18 @@ int sceSifInitIopHeap(void)
         if (ret < 0) {
             return -1;
         }
+
         val = sceHeapClient.serve;
         if (val != 0) {
             sceHeapBind = 0;
             break;
         }
+
         i = 0x100000;
         do {
             i--;
         } while (i != -1);
     }
+
     return 0;
 }

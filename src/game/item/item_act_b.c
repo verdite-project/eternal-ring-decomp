@@ -13,6 +13,7 @@ void item_act_b_draw_element_badge(s32 elem_idx, s32 pos_x, s32 pos_y) {
     if (elem_idx == 3) {
         tex_offset = 1;
     }
+
     pos[3] = 0;
     pos[2] = 0;
     pos[7] = 0;

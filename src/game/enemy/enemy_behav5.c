@@ -3,15 +3,16 @@
 #include "enemy/enemy_behav.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
-extern s32 entity_motion_op_b890(void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
+extern s32 entity_motion_op_b890(
+        void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_try_apply(void *ctrl, s32 mode);
 extern s32 effect_push_and_step_motion(void *ctrl, s32 anim_base, s32 part_mask);
 extern void effect_burst_trigger(void *ctrl, void *target);
-
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 // match: model_ops4.c declares void* for ctrl, matching EABI pointer shape
-extern s32 entity_act_c_blend_or_play(void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
+extern s32 entity_act_c_blend_or_play(
+        void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern void func_0012F9C0(void *ctrl, s32 channel);
 extern f32 entity_ctrl_abs_target_angle(void *ctrl, f32 *pos);
 extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
@@ -22,7 +23,8 @@ extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
-extern s32 entity_w41_b_set_band_step_handler(void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
+extern s32 entity_w41_b_set_band_step_handler(
+        void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void map_w38_h_flyer_takeoff(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
 extern void map_w43_a_flyer_hover(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
 extern void map_w46_a_stalker_die_step(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
@@ -42,6 +44,7 @@ void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 1:
         if (ctrl->anim_sub == 0) {
@@ -49,6 +52,7 @@ void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
                 ctrl->anim_sub = 1;
             }
         }
+
         speed = 0.3f;
         entity_act_c_blend_or_play(ctrl, 1, 0xC, ctrl->step_timer, 0xA, speed, 0);
         entity_act_c_blend_or_play(ctrl, 0, 0xC, ctrl->step_timer, 0xA, speed, 0);
@@ -56,6 +60,7 @@ void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
+
         break;
     case 2:
         entity_w31_d_scale_velocity_and_move(ctrl, D_0035BD88);
@@ -65,6 +70,7 @@ void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
             ctrl->move_timer = entity_rand_range(0x78, 0xB4);
             entity_w31_d_queue_step_handler(ctrl, map_w43_a_flyer_hover);
         }
+
         break;
     }
 }
@@ -104,15 +110,18 @@ void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
         ctrl->wait_limit = entity_rand_range(0x384, 0x5DC);
         ctrl->step_state += 1;
     }
+
     if ((target->model->bones[0].state_id == 0x64) || (target->model->bones[0].state_id == 0xBE)) {
         func_0012F9C0(ctrl, 2);
     }
+
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.1f);
     if (entity_w41_b_set_band_step_handler(ctrl, enemy_stalker_wait, NULL, NULL, NULL, NULL) != 0) {
         return;
     }
+
     if ((entity_ctrl_dist_xz_to_target(ctrl) <= ctrl->aim_threshold) &&
-        (entity_ctrl_abs_target_angle(ctrl, target->pos) <= ((20.0f * PI) / 180.0f))) {
+            (entity_ctrl_abs_target_angle(ctrl, target->pos) <= ((20.0f * PI) / 180.0f))) {
         if (--ctrl->wait_limit < 0) {
             ctrl->sub_flag_b = 1;
             entity_w31_d_queue_step_handler(ctrl, enemy_stalker_die_fade);
@@ -123,14 +132,17 @@ void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
 }
 
 void enemy_stalker_wait(EnemyBehavCtrl *ctrl) {
-    if (entity_w41_b_set_band_step_handler(ctrl, NULL, enemy_stalker_patrol, enemy_stalker_patrol, enemy_stalker_patrol, enemy_stalker_patrol) != 0) {
+    if (entity_w41_b_set_band_step_handler(ctrl, NULL, enemy_stalker_patrol, enemy_stalker_patrol,
+                enemy_stalker_patrol, enemy_stalker_patrol) != 0) {
         return;
     }
+
     if (ctrl->step_state == 0) {
         entity_rand_range(0xB4, 0x12C);
         ctrl->action_timer = 0;
         ctrl->step_state += 1;
     }
+
     if (--ctrl->action_timer < 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w46_a_stalker_die_step);
     }

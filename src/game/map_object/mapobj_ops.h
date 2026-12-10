@@ -6,14 +6,14 @@
 #include <libvu0.h>
 
 typedef struct {
-    f32 mat[4][4];   /* 0x00 (row 3 at 0x30 is world pos) */
-    u8 pad40[0x10];  /* 0x40 */
+    f32 mat[4][4]; /* 0x00 (row 3 at 0x30 is world pos) */
+    u8 pad40[0x10]; /* 0x40 */
     f32 wing_rot[4]; /* 0x50 */
-    u8 pad60[0x28];  /* 0x60 */
-    u8 visible;      /* 0x88 */
-    u8 pad89[3];     /* 0x89 */
-    u16 state_id;    /* 0x8C */
-    u8 pad8E[0x12];  /* 0x8E */
+    u8 pad60[0x28]; /* 0x60 */
+    u8 visible; /* 0x88 */
+    u8 pad89[3]; /* 0x89 */
+    u16 state_id; /* 0x8C */
+    u8 pad8E[0x12]; /* 0x8E */
 } MapObjBone;
 
 typedef struct {
@@ -21,12 +21,12 @@ typedef struct {
 } MapObjModel;
 
 typedef struct {
-    u8 pad00[0x70];     /* 0x000 */
-    f32 forward[4];     /* 0x070 */
-    u8 pad80[0x60];     /* 0x080 */
+    u8 pad00[0x70]; /* 0x000 */
+    f32 forward[4]; /* 0x070 */
+    u8 pad80[0x60]; /* 0x080 */
     MapObjModel *model; /* 0x0E0 */
-    u8 padE4[0x48];     /* 0x0E4 */
-    f32 clip_dist;      /* 0x12C */
+    u8 padE4[0x48]; /* 0x0E4 */
+    f32 clip_dist; /* 0x12C */
 } MapObjActor;
 
 typedef struct MapObjCtrl MapObjCtrl;
@@ -36,41 +36,41 @@ typedef void (*MapObjHitFn)(MapObjCtrl *ctrl);
 typedef void (*MapObjDamageFn)(MapObjCtrl *ctrl, s32 hit_info);
 
 struct MapObjCtrl {
-    MapObjActor *actor;            /* 0x000 */
-    u8 pad04[9];                   /* 0x004 */
-    s8 move_step;                  /* 0x00D */
-    s8 aim_enabled;                /* 0x00E */
-    s8 track_target;               /* 0x00F */
-    s32 action_param;              /* 0x010 */
-    u8 pad14[0x10];                /* 0x014 */
-    s32 action_timer;              /* 0x024 */
-    s32 phase_timer;               /* 0x028 */
-    MapObjActionFn action_fn;      /* 0x02C */
-    u8 pad30[0x10];                /* 0x030 */
-    s32 sub_mode;                  /* 0x040 */
+    MapObjActor *actor; /* 0x000 */
+    u8 pad04[9]; /* 0x004 */
+    s8 move_step; /* 0x00D */
+    s8 aim_enabled; /* 0x00E */
+    s8 track_target; /* 0x00F */
+    s32 action_param; /* 0x010 */
+    u8 pad14[0x10]; /* 0x014 */
+    s32 action_timer; /* 0x024 */
+    s32 phase_timer; /* 0x028 */
+    MapObjActionFn action_fn; /* 0x02C */
+    u8 pad30[0x10]; /* 0x030 */
+    s32 sub_mode; /* 0x040 */
     MapObjActionFn wing_action_fn; /* 0x044 */
-    f32 aim_yaw;                   /* 0x048 */
-    f32 wing_tilt;                 /* 0x04C */
-    u8 pad50[0x0A];                /* 0x050 */
-    u8 flags;                      /* 0x05A */
-    u8 pad5B[0x11];                /* 0x05B */
-    s16 step_timer;                /* 0x06C */
-    s16 step_state;                /* 0x06E */
-    u8 pad70[4];                   /* 0x070 */
-    s16 wait_limit;                /* 0x074 */
-    u8 pad76[0x0A];                /* 0x076 */
-    f32 hover_speed;               /* 0x080 */
-    f32 move_speed;                /* 0x084 */
-    f32 turn_speed;                /* 0x088 */
-    u8 pad8C[4];                   /* 0x08C */
-    f32 velocity[4];               /* 0x090 */
-    u8 padA0[0x20];                /* 0x0A0 */
-    MapObjUpdateFn on_update;      /* 0x0C0 */
-    MapObjHitFn on_hit_a;          /* 0x0C4 */
-    MapObjHitFn on_hit_b;          /* 0x0C8 */
-    MapObjDamageFn on_damage;      /* 0x0CC */
-    u8 padD0[0x60];                /* 0x0D0 */
-    f32 *target_pos;               /* 0x130 */
+    f32 aim_yaw; /* 0x048 */
+    f32 wing_tilt; /* 0x04C */
+    u8 pad50[0x0A]; /* 0x050 */
+    u8 flags; /* 0x05A */
+    u8 pad5B[0x11]; /* 0x05B */
+    s16 step_timer; /* 0x06C */
+    s16 step_state; /* 0x06E */
+    u8 pad70[4]; /* 0x070 */
+    s16 wait_limit; /* 0x074 */
+    u8 pad76[0x0A]; /* 0x076 */
+    f32 hover_speed; /* 0x080 */
+    f32 move_speed; /* 0x084 */
+    f32 turn_speed; /* 0x088 */
+    u8 pad8C[4]; /* 0x08C */
+    f32 velocity[4]; /* 0x090 */
+    u8 padA0[0x20]; /* 0x0A0 */
+    MapObjUpdateFn on_update; /* 0x0C0 */
+    MapObjHitFn on_hit_a; /* 0x0C4 */
+    MapObjHitFn on_hit_b; /* 0x0C8 */
+    MapObjDamageFn on_damage; /* 0x0CC */
+    u8 padD0[0x60]; /* 0x0D0 */
+    f32 *target_pos; /* 0x130 */
 };
 
 void mapobj_step_idle_motion(MapObjCtrl *ctrl);
@@ -121,5 +121,4 @@ extern f32 D_003599F0;
 extern f32 D_0035BE6C;
 extern f32 D_0035BE70;
 extern f32 D_0035BE74;
-
 #endif

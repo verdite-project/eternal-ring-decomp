@@ -15,6 +15,7 @@ u8 *Model_BindSubOmd(u8 *data, ModelInstance *model) {
     model->render_flags |= 0x8000;
     cursor += model->part_count * sizeof(ModelPartDef);
     model->sub_packet_end = cursor;
+
     return data + header->total_size;
 }
 
@@ -22,8 +23,10 @@ u8 *Model_LoadOmdHeaderOnlyFile(char *filename, u8 *buf, ModelInstance *model, s
     if (System_GuardCheckStubA((s32)filename, (char *)buf) != 0) {
         printf(D_0035B918, filename);
         printf(D_003540E0);
+
         return buf;
     }
+
     return Model_BindOmdHeaderOnly(buf, model, unused);
 }
 
@@ -40,6 +43,7 @@ u8 *Model_BindOmdHeaderOnly(u8 *data, ModelInstance *model, s32 unused) {
     model->render_flags |= 0x8000;
     cursor += model->part_count * sizeof(ModelPartDef);
     model->omd_packet_end = cursor;
+
     return data + header->total_size;
 }
 
@@ -48,5 +52,6 @@ u8 *Model_LoadOp2File(char *filename, u8 *buf, ModelInstance *model) {
         printf(D_0035B918, filename);
         printf("Cannot Read OP2 File\n");
     }
+
     return func_00103CD8(buf, model);
 }

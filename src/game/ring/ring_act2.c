@@ -6,5 +6,4 @@ void ring_act_aura_hold(RingActSpell *spell) {
     spell->timer = 2;
 }
 
-void ring_act_aura_noop(void) {
-}
+void ring_act_aura_noop(void) {}

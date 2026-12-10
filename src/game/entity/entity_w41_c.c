@@ -21,5 +21,6 @@ void entity_w41_c_add_element_exp(s32 elem_idx, s32 amount) {
     if (game_work_state.elem_levels[elem_idx] >= 0x100) {
         game_work_state.elem_levels[elem_idx] = 0xFF;
     }
+
     func_001BB030(&game_work_state.elem_levels[elem_idx]);
 }

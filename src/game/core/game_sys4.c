@@ -8,5 +8,6 @@ void stage_shift_overlay_queue(void) {
     for (i = 0; i < 3; i++) {
         game_work_state.overlay_queue[i] = game_work_state.overlay_queue[i + 1];
     }
+
     game_work_state.overlay_queue[3] = 0;
 }

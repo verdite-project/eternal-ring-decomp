@@ -7,24 +7,24 @@
 #include "math/vu0.h"
 
 typedef struct {
-    u16 active;      /* 0x00 */
-    u16 pad_02;      /* 0x02 */
-    s32 timer;       /* 0x04 */
-    void *owner;     /* 0x08 */
-    u32 flags;       /* 0x0C */
-    s32 max_timer;   /* 0x10 */
-    s32 sub_timer;   /* 0x14 */
-    s32 state;       /* 0x18 */
+    u16 active; /* 0x00 */
+    u16 pad_02; /* 0x02 */
+    s32 timer; /* 0x04 */
+    void *owner; /* 0x08 */
+    u32 flags; /* 0x0C */
+    s32 max_timer; /* 0x10 */
+    s32 sub_timer; /* 0x14 */
+    s32 state; /* 0x18 */
     s32 phase_timer; /* 0x1C */
-    void *target;    /* 0x20 */
+    void *target; /* 0x20 */
     u8 pad_24[0x2C]; /* 0x24 */
-    f32 pos[4];      /* 0x50 */
-    f32 rot[4];      /* 0x60 */
-    s32 kind;        /* 0x70 */
-    void *meta;      /* 0x74 */
-    s8 active_flag;  /* 0x78 */
-    u8 pad_79[2];    /* 0x79 */
-    s8 se_slot;      /* 0x7B */
+    f32 pos[4]; /* 0x50 */
+    f32 rot[4]; /* 0x60 */
+    s32 kind; /* 0x70 */
+    void *meta; /* 0x74 */
+    s8 active_flag; /* 0x78 */
+    u8 pad_79[2]; /* 0x79 */
+    s8 se_slot; /* 0x7B */
     u8 pad_7C[0x24]; /* 0x7C */
 } __attribute__((aligned(8))) EffectW32CSpell;
 
@@ -42,10 +42,8 @@ extern void effect_w45_a_offset_pos_by_rot(EffectW32CSpell *spell, f32 radius);
 extern void effect_w33_c_find_spell_target(void);
 extern void effect_w46_e_bind_spell_target(EffectW32CSpell *spell);
 extern void func_0019E590(EffectW32CSpell *spell);
-
 void effect_w32_c_bolt_spell_init(EffectW32CSpell *spell);
 void effect_w32_c_bolt_spell_update(EffectW32CSpell *spell);
 void effect_w32_c_lightning_clear(EffectW32CSpell *spell);
 void effect_w32_c_lightning_update(EffectW32CSpell *spell);
-
 #endif

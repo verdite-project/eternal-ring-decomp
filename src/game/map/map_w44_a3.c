@@ -19,22 +19,27 @@ void map_w44_a_flyer_pitch_step(MapW44AFlyerCtrl *ctrl, MapW44AActor *actor) {
     if (ctrl->state_b == 0) {
         ctrl->state_b++;
     }
+
     height_diff = actor->pos[1] - ctrl->base_y;
     abs_diff = (f64)height_diff;
     if (abs_diff < 0.0) {
         abs_diff = -abs_diff;
     }
+
     abs_limit = (f64)actor->height_limit;
     if (abs_limit < 0.0) {
         abs_limit = -abs_limit;
     }
+
     if (abs_diff > abs_limit) {
         pitch_step = (D_0035BE98 * PI) / 180.0f;
         if (!(height_diff < 0.0f)) {
             pitch_step = -pitch_step;
         }
+
         entity_act_h_add_clamped_f32(&ctrl->pitch_speed, pitch_step, (D_0035BE94 * PI) / 180.0f);
         map_w31_i_set_cb_c_if_changed(ctrl, map_w31_i_ease_move_speed);
+
         return;
     }
 
@@ -48,6 +53,7 @@ void map_w44_a_flyer_pitch_step(MapW44AFlyerCtrl *ctrl, MapW44AActor *actor) {
     } else {
         clamped_pitch = (pitch_speed < 0.0f) ? -min_pitch : min_pitch;
     }
+
     ctrl->pitch_speed = clamped_pitch;
     map_w31_i_set_cb_c_if_changed(ctrl, map_w31_i_step_move_speed);
 }

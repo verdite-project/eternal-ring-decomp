@@ -9,6 +9,7 @@ void sound_w49_a_build_ring_list(s32 mode) {
 
     for (i = 0; i < 0x80; i++) {
         SoundW49AMenuListEntry *list = ring_menu_list_entries;
+
         list[i].slot_id = 0;
         list[i].quantity = 0;
         list[i].category = 0;
@@ -21,13 +22,16 @@ void sound_w49_a_build_ring_list(s32 mode) {
             if (mode == 1) {
                 equipped = (player_render_work.equipped_slot == i) ? mode : 0;
             }
+
             if (equipped != ((s8 *)ring_icon_flags)[i]) {
                 ring_menu_list_entries[entry_count].slot_id = i;
-                ring_menu_list_entries[entry_count].quantity = ((u8 *)ring_icon_flags)[i] - equipped;
+                ring_menu_list_entries[entry_count].quantity =
+                        ((u8 *)ring_icon_flags)[i] - equipped;
                 ring_menu_list_entries[entry_count].category = 6;
                 entry_count++;
             }
         }
     }
+
     ring_menu_entry_count = entry_count;
 }

@@ -37,5 +37,4 @@ s32 model_w46_i_sentinel_set_beam_alpha(ModelW46ICtrl *ctrl, f32 alpha);
 extern f32 D_003593DC;
 extern f32 D_003593E0;
 extern f32 D_003593E4;
-
 #endif

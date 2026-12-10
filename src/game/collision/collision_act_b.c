@@ -5,8 +5,7 @@
 extern s32 entity_play_sfx_1c4(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
-void collision_act_b_idle_nop(CollisionActBCtrl *ctrl) {
-}
+void collision_act_b_idle_nop(CollisionActBCtrl *ctrl) {}
 
 void collision_act_b_on_die(CollisionActBCtrl *ctrl) {
     ctrl->track_flag = 1;

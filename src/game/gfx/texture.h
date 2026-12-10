@@ -50,5 +50,4 @@ void Texture_SendTexFlush(void);
 char *Texture_UploadTableGuarded(int guard_flag, char *base, int upload);
 char *Texture_UploadTableMode1(int guard_flag, char *base, int upload);
 char *Texture_UploadTable(char *base, int upload);
-
 #endif

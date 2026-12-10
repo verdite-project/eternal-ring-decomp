@@ -10,7 +10,9 @@ u64 ui_menu_effect_check_target_flag80(UiMenuSpell *spell) {
     if (target == NULL) {
         return 1;
     }
+
     flag_val = target->actor->info->flags.low_byte;
+
     return flag_val >> 7;
 }
 
@@ -20,7 +22,9 @@ f32 ui_menu_effect_sin_acos_c(f32 value) {
     if (value < -1.0f || value > 1.0f) {
         return 0.0f;
     }
+
     angle = acosf(value);
+
     return sin_cos_table[(s32)((angle * 4096.0f) / TWO_PI) & 0xFFF];
 }
 
@@ -30,7 +34,9 @@ s32 ui_menu_effect_probe_max_c(void *probe_pos, f32 *out_max) {
     if (effect_w29_b_get_target_bounds(probe_pos, &pair[0], &pair[1], 0.06f) != 0) {
         return -1;
     }
+
     *out_max = (pair[1] < pair[0]) ? pair[0] : pair[1];
+
     return 0;
 }
 
@@ -47,8 +53,9 @@ void ui_menu_effect_aim_player_bones(UiMenuSpell *spell) {
     Vector_Scale(right_hand, right_hand, 0.5f);
     Vector_Add(left_hand, left_hand, right_hand);
     Vector_Subtract(aim_target, aim_target, left_hand);
-
-    pitch = atan2f(-aim_target[1], sqrtf((aim_target[0] * aim_target[0]) + (aim_target[2] * aim_target[2]))) - HALF_PI;
+    pitch = atan2f(-aim_target[1],
+                    sqrtf((aim_target[0] * aim_target[0]) + (aim_target[2] * aim_target[2]))) -
+            HALF_PI;
     spell->rot[0] = pitch;
     pitch -= (pitch > PI) ? TWO_PI : ((pitch < -PI) ? -TWO_PI : 0.0f);
     spell->rot[0] = pitch;

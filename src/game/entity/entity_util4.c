@@ -9,7 +9,8 @@ extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 extern f32 entity_act_d_sin_quarter_turn(s32 elapsed, s32 duration);
 
-s32 entity_lerp_actor_yaw(EntityUtilCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw) {
+s32 entity_lerp_actor_yaw(
+        EntityUtilCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw) {
     f32 ratio;
     s32 finished;
 
@@ -18,11 +19,13 @@ s32 entity_lerp_actor_yaw(EntityUtilCtrl *ctrl, s32 elapsed, s32 duration, f32 b
     } else {
         ratio = entity_act_d_sin_quarter_turn(elapsed, duration);
     }
+
     finished = 1;
     ctrl->actor->rot[1] = base_yaw + delta_yaw * ratio;
     if (ratio != 1.0f) {
         finished = 0;
     }
+
     return finished;
 }
 
@@ -32,7 +35,8 @@ void entity_turn_toward_pos(EntityUtilCtrl *ctrl, f32 *target_pos, f32 turn_rate
 
     Vector_Subtract(delta, target_pos, ctrl->actor->pos);
     angle = atan2f(delta[0], delta[2]) + TWO_PI;
-    entity_act_h_ease_angle_toward(&ctrl->actor->rot[1], (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, turn_rate);
+    entity_act_h_ease_angle_toward(
+            &ctrl->actor->rot[1], (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, turn_rate);
 }
 
 void entity_build_xz_basis(f32 (*out_mat)[4], f32 *from_pos, f32 *to_pos) {
@@ -51,7 +55,8 @@ void entity_build_xz_basis(f32 (*out_mat)[4], f32 *from_pos, f32 *to_pos) {
     Vector_Cross(out_mat[0], out_mat[1], forward);
 }
 
-void entity_aim_bone_euler(EntityUtilActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, EntityTurnRates *rates) {
+void entity_aim_bone_euler(EntityUtilActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
+        EntityTurnRates *rates) {
     sceVu0FMATRIX basis;
     sceVu0FMATRIX parent_inv;
     f32 delta[4];

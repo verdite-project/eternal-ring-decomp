@@ -14,8 +14,7 @@ typedef struct {
 
 extern unsigned char D_003514D0[16];
 
-int _PES_packet(int *bs, PesPkt *pkt)
-{
+int _PES_packet(int *bs, PesPkt *pkt) {
     int ptsdts;
     int escr;
     int flags;
@@ -31,8 +30,8 @@ int _PES_packet(int *bs, PesPkt *pkt)
     pkt->length = _sysbitGet(bs, 0x10);
     pkt->pts = pkt->dts = -1;
     if (pkt->id != 0xBC00000000 && pkt->id != 0xBE00000000 && pkt->id != 0xBF00000000 &&
-        pkt->id != 0xF000000000 && pkt->id != 0xF100000000 && pkt->id != 0xFF00000000 &&
-        pkt->id != 0xF200000000 && pkt->id != 0xF800000000) {
+            pkt->id != 0xF000000000 && pkt->id != 0xF100000000 && pkt->id != 0xFF00000000 &&
+            pkt->id != 0xF200000000 && pkt->id != 0xF800000000) {
         _sysbitGet(bs, 2);
         pkt->scramble = _sysbitGet(bs, 2);
         _sysbitGet(bs, 4);
@@ -59,6 +58,7 @@ int _PES_packet(int *bs, PesPkt *pkt)
             low = (a << 30) | (b << 15) | c;
             pkt->pts = ((long long)((a >> 2) & 1) << 32) | low;
         }
+
         if (ptsdts == 3) {
             unsigned int a;
             int b;
@@ -75,12 +75,15 @@ int _PES_packet(int *bs, PesPkt *pkt)
             low = (a << 30) | (b << 15) | c;
             pkt->dts = ((long long)((a >> 2) & 1) << 32) | low;
         }
+
         if (escr == 1) {
             _sysbitGet(bs, 0x30);
         }
+
         if (flags != 0) {
             _sysbitGet(bs, D_003514D0[flags]);
         }
+
         if (ext == 1) {
             int priv;
             int pack;
@@ -101,16 +104,21 @@ int _PES_packet(int *bs, PesPkt *pkt)
                 _sysbitGet(bs, 0x30);
                 _sysbitGet(bs, 0x20);
             }
+
             if (pack == 1) {
                 _Error("pack_header_field_flag needs to be '0' in PS\n");
+
                 return 0;
             }
+
             if (seq == 1) {
                 _sysbitGet(bs, 0x10);
             }
+
             if (pstd == 1) {
                 _sysbitGet(bs, 0x10);
             }
+
             if (ext2 == 1) {
                 _sysbitMarker(bs);
                 cnt = _sysbitGet(bs, 7);
@@ -119,10 +127,12 @@ int _PES_packet(int *bs, PesPkt *pkt)
                 }
             }
         }
+
         n = hdrlen - (int)((*(long long *)(bs + 6) - base) >> 3);
         if (n != 0) {
             _sysbitJump(bs, n);
         }
+
         len = pkt->length - hdrlen;
         n = len - 3;
         pkt->datalen = n;
@@ -131,6 +141,7 @@ int _PES_packet(int *bs, PesPkt *pkt)
             pkt->id = pkt->id | (unsigned int)_sysbitGet(bs, 0x20);
             n = len - 7;
         }
+
         if (n != 0) {
             _sysbitJump(bs, n);
         }
@@ -142,6 +153,7 @@ int _PES_packet(int *bs, PesPkt *pkt)
             len = len - 4;
             pkt->id = pkt->id | (unsigned int)_sysbitGet(bs, 0x20);
         }
+
         if (len != 0) {
             _sysbitJump(bs, len);
         }
@@ -151,5 +163,6 @@ int _PES_packet(int *bs, PesPkt *pkt)
             _sysbitJump(bs, n);
         }
     }
+
     return 1;
 }

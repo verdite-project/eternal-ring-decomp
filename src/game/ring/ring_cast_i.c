@@ -9,7 +9,9 @@ s32 ring_cast_i_sync_target_pos(RingCastISpell *spell) {
     if (target == NULL) {
         return -1;
     }
+
     Vector_Copy(spell->pos, target->actor->position);
     spell->pos[1] -= target->actor->scale_alt * 0.5f;
+
     return 0;
 }

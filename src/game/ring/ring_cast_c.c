@@ -11,8 +11,10 @@ s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell) {
     if (target_actor == NULL) {
         return -1;
     }
+
     spell_pos = spell->pos;
     Vector_Copy(spell_pos, target_actor->actor->position);
+
     return (ring_cast_c_snap_pos_to_ground(spell_pos) == 0) ? 0 : -1;
 }
 
@@ -27,6 +29,8 @@ s32 ring_cast_c_snap_pos_to_ground(f32 *pos) {
     if (effect_w29_b_check_floor(probe, &hit_y) != 0) {
         return -1;
     }
+
     pos[1] = hit_y - 2.0f;
+
     return 0;
 }

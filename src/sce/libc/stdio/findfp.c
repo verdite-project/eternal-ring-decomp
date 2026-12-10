@@ -5,8 +5,7 @@
 #include <libc_internal.h>
 #include <stdio.h>
 
-void std(Fil *fp, int flags, int file, Reent *data)
-{
+void std(Fil *fp, int flags, int file, Reent *data) {
     fp->p = 0;
     fp->r = 0;
     fp->w = 0;
@@ -22,29 +21,30 @@ void std(Fil *fp, int flags, int file, Reent *data)
     fp->data = data;
 }
 
-void *__sfmoreglue(void *ptr, int n)
-{
+void *__sfmoreglue(void *ptr, int n) {
     int sz;
     char *p;
     char *body;
+
     sz = n * 0x58;
     p = (char *)_malloc_r(ptr, sz + 0xC);
     if (p == 0) {
         return 0;
     }
+
     body = p + 0xC;
     *(int *)(p + 0x4) = n;
     *(int *)(p + 0x0) = 0;
     *(int *)(p + 0x8) = (int)body;
     memset(body, 0, sz);
+
     return p;
 }
 
 #define ENOMEM 12
 #define NDYNAMIC 4
 
-Fil *__sfp(Reent *d)
-{
+Fil *__sfp(Reent *d) {
     Fil *fp;
     int n;
     Glue *g;
@@ -59,13 +59,15 @@ Fil *__sfp(Reent *d)
                 goto found;
             }
         }
+
         if (g->next == 0 && (g->next = (Glue *)__sfmoreglue(d, NDYNAMIC)) == 0) {
             break;
         }
     }
-    d->err = ENOMEM;
-    return 0;
 
+    d->err = ENOMEM;
+
+    return 0;
 found:
     fp->flags = 1;
     fp->file = -1;
@@ -80,21 +82,19 @@ found:
     fp->ub.size = 0;
     fp->lb.base = 0;
     fp->lb.size = 0;
+
     return fp;
 }
 
-void _cleanup_r(Reent *ptr)
-{
+void _cleanup_r(Reent *ptr) {
     _fwalk(ptr, fflush);
 }
 
-void _cleanup(void)
-{
+void _cleanup(void) {
     _cleanup_r(_impure_ptr);
 }
 
-void __sinit(Reent *s)
-{
+void __sinit(Reent *s) {
     s->cleanup = _cleanup_r;
     s->sdidinit = 1;
     std(&s->sf[0], 4, 0, s);

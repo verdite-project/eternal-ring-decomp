@@ -6,9 +6,9 @@ extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
 // match: retail caller passes extra f32 volume arg ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(MapBehavCtrl *ctrl, s32 slot, s32 param_a, f32 *pos, f32 volume);
 extern void entity_free_voice(MapBehavCtrl *ctrl, s32 stop_flag);
-
 extern void *func_0012C360(MapBehavCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern void entity_w31_a_bone_offset_to_world_neg(f32 *out, MapBehavActor *actor, s32 bone_idx, u8 *offset);
+extern void entity_w31_a_bone_offset_to_world_neg(
+        f32 *out, MapBehavActor *actor, s32 bone_idx, u8 *offset);
 extern void func_0012EBB0(f32 *out, f32 mat[4][4]);
 extern void func_0012F9C0(MapBehavCtrl *ctrl, s32 channel);
 

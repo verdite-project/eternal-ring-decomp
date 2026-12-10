@@ -6,7 +6,6 @@
 
 extern MCState _mbcont;
 
-int _dmVector(void)
-{
+int _dmVector(void) {
     return _ipuVdec(3);
 }

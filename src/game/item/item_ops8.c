@@ -10,6 +10,7 @@ void Sound_ForceFadeAllSeVoices(void) {
             slot->state = 0x64;
             slot->timer = 0;
         }
+
         slot++;
     }
 }

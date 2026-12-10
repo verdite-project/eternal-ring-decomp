@@ -29,20 +29,22 @@ typedef struct {
     sceSifQueueData *active_queue;
 } SifRpcData;
 
-void _request_call(void *pkt, void *data)
-{
+void _request_call(void *pkt, void *data) {
     int *req = pkt;
     int *sd = (int *)req[13];
     int *q = (int *)sd[16];
     int *start = (int *)q[3];
+
     if (start == 0) {
         q[3] = (int)sd;
     } else {
         ((int *)q[4])[15] = (int)sd;
     }
+
     q[4] = (int)sd;
     {
         int paddr = req[5], client = req[7];
+
         sd[8] = paddr;
         sd[7] = client;
     }
@@ -55,8 +57,10 @@ void _request_call(void *pkt, void *data)
     if (q[0] < 0) {
         return;
     }
+
     if (q[1] != 0) {
         return;
     }
+
     iWakeupThread(q[0]);
 }

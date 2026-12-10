@@ -40,6 +40,7 @@ void Boot_LoadCommonArchive(u8 *archive_buf) {
         entries[entry_index] = entry_cursor;
         entry_cursor++;
     }
+
     item_act_h_init_font_data(archive_buf + entries[0]->offset);
     func_001653E0(archive_buf + entries[1]->offset);
     D_0035B8D4 = archive_buf + entries[2]->offset;

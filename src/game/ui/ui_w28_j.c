@@ -10,6 +10,7 @@ void ui_w28_j_draw_pulse_yellow(s32 enabled) {
         if (alpha >= 0x41) {
             alpha = 0x80 - alpha;
         }
+
         Sprite_DrawFullscreenQuad(0xA0, 0xA0, 0, alpha);
     }
 }
@@ -22,6 +23,7 @@ void ui_w28_j_draw_pulse_magenta(s32 enabled) {
         if (alpha >= 0x41) {
             alpha = 0x80 - alpha;
         }
+
         Sprite_DrawFullscreenQuad(0xA0, 0, 0xA0, alpha);
     }
 }

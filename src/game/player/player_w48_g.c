@@ -15,6 +15,7 @@ void player_w48_g_reflect_target_spell(PlayerW48GSpell *spell) {
     } else {
         rot_y -= (rot_y < -PI) ? -TWO_PI : 0.0f;
     }
+
     target->flags &= ~0x300U;
     target->rot[1] = rot_y;
     target->flags |= spell->flags & 0x300U;

@@ -17,20 +17,28 @@ void entity_act_e_debug_sound_test(EntityActECtrl *ctrl) {
         ctrl->step_state++;
         ctrl->sound_index = 0;
     }
+
     sound_idx = ctrl->sound_index;
-    debug_adjust_s32(pad_debug_buttons_held & pad_debug_buttons_pressed, 0x40, 0x10, &sound_idx, 1, 0, 5, 1);
+    debug_adjust_s32(
+            pad_debug_buttons_held & pad_debug_buttons_pressed, 0x40, 0x10, &sound_idx, 1, 0, 5, 1);
     ctrl->sound_index = sound_idx;
     field = &D_0032FB98[sound_idx];
-    debug_adjust_s32(pad_debug_buttons_held, 0x20, 0x80, field->target, field->step, field->min_val, field->max_val, 1);
+    debug_adjust_s32(pad_debug_buttons_held, 0x20, 0x80, field->target, field->step, field->min_val,
+            field->max_val, 1);
     i = 0;
     do {
         i++;
     } while (i < 6U);
-    buttons = (*(volatile s32 *)&pad_debug_buttons_held) & (*(volatile s32 *)&pad_debug_buttons_pressed);
+
+    buttons = (*(volatile s32 *)&pad_debug_buttons_held) &
+              (*(volatile s32 *)&pad_debug_buttons_pressed);
     if (buttons & 0x8000) {
-        sound_ops_a_play_se_3d(D_0035B9B8, (D_0035B9C0 << 0x10) | D_0035B9BC, ctrl->actor->pos, (f32)D_0035B9C4);
+        sound_ops_a_play_se_3d(
+                D_0035B9B8, (D_0035B9C0 << 0x10) | D_0035B9BC, ctrl->actor->pos, (f32)D_0035B9C4);
+
         return;
     }
+
     if (buttons & 0x2000) {
         sound_ops_a_play_se_simple(D_0035B9B8, (D_0035B9C0 << 0x10) | D_0035B9BC);
     }

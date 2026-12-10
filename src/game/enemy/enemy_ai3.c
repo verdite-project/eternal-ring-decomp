@@ -2,8 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_ai.h"
 
-void enemy_debug_menu_noop(void) {
-}
+void enemy_debug_menu_noop(void) {}
 
 void shockwave_update_all(void) {
     s32 remaining;
@@ -20,6 +19,7 @@ void shockwave_update_all(void) {
                 wave->active_id = 0;
             }
         }
+
         wave++;
     } while (remaining >= 0);
 }

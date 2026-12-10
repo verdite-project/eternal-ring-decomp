@@ -29,11 +29,11 @@ typedef struct {
     sceSifQueueData *active_queue;
 } SifRpcData;
 
-void _request_rdata(void *pkt, void *data)
-{
+void _request_rdata(void *pkt, void *data) {
     int *req = pkt;
     int *rend = _sceRpcGetFPacket(data);
     int paddr = req[5], client = req[7];
+
     rend[5] = paddr;
     rend[7] = client;
     rend[8] = 0x8000000C;

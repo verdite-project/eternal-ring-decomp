@@ -10,5 +10,4 @@ extern u8 vu1_microprogram_2[];
 extern u8 vu1_microprogram_3[];
 
 void Vu1_UploadMicroprograms(void);
-
 #endif

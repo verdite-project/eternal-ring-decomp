@@ -18,8 +18,7 @@ extern char *scePadStateStr[8];
 extern char *scePadReqStr[3];
 extern const char D_003573F0[];
 
-void scePadStateIntToStr(unsigned int state, char *str)
-{
+void scePadStateIntToStr(unsigned int state, char *str) {
     if (state < 8) {
         strcpy(str, scePadStateStr[state]);
     } else {

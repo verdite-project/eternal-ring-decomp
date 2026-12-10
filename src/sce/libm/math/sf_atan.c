@@ -5,17 +5,17 @@
 /* Float<->word access, the public-domain fdlibm idiom (netlib's fdlibm,
    math_private.h), defined in this member. */
 
-#define GET_FLOAT_WORD(i, d)                                                                       \
-    do {                                                                                           \
-        ieee_float_shape_type gf_u;                                                                \
-        gf_u.value = (d);                                                                          \
-        (i) = gf_u.word;                                                                           \
+#define GET_FLOAT_WORD(i, d)        \
+    do {                            \
+        ieee_float_shape_type gf_u; \
+        gf_u.value = (d);           \
+        (i) = gf_u.word;            \
     } while (0)
-#define SET_FLOAT_WORD(d, i)                                                                       \
-    do {                                                                                           \
-        ieee_float_shape_type sf_u;                                                                \
-        sf_u.word = (i);                                                                           \
-        (d) = sf_u.value;                                                                          \
+#define SET_FLOAT_WORD(d, i)        \
+    do {                            \
+        ieee_float_shape_type sf_u; \
+        sf_u.word = (i);            \
+        (d) = sf_u.value;           \
     } while (0)
 
 static const float atanhi[] = {
@@ -33,15 +33,22 @@ static const float atanlo[] = {
 };
 
 static const float aT[] = {
-    0.3333333432674408f,   -0.20000000298023224f, 0.1428571492433548f,   -0.1111111044883728f,
-    0.09090887010097504f,  -0.07691875845193863f, 0.06661073118448257f,  -0.05833570286631584f,
-    0.049768779426813126f, -0.03653157129883766f, 0.016285819932818413f,
+    0.3333333432674408f,
+    -0.20000000298023224f,
+    0.1428571492433548f,
+    -0.1111111044883728f,
+    0.09090887010097504f,
+    -0.07691875845193863f,
+    0.06661073118448257f,
+    -0.05833570286631584f,
+    0.049768779426813126f,
+    -0.03653157129883766f,
+    0.016285819932818413f,
 };
 
 static const float one = 1.0, huge = 1.0e30;
 
-float atanf(float x)
-{
+float atanf(float x) {
     float w, s1, s2, z;
     int ix, hx, id;
 
@@ -51,18 +58,21 @@ float atanf(float x)
         if (ix > 0x7f800000) {
             return x + x;
         }
+
         if (hx > 0) {
             return atanhi[3] + atanlo[3];
         } else {
             return -atanhi[3] - atanlo[3];
         }
     }
+
     if (ix < 0x3ee00000) {
         if (ix < 0x31000000) {
             if (huge + x > one) {
                 return x;
             }
         }
+
         id = -1;
     } else {
         x = fabsf(x);
@@ -84,6 +94,7 @@ float atanf(float x)
             }
         }
     }
+
     z = x * x;
     w = z * z;
     s1 = z * (aT[0] + w * (aT[2] + w * (aT[4] + w * (aT[6] + w * (aT[8] + w * aT[10])))));
@@ -91,6 +102,8 @@ float atanf(float x)
     if (id < 0) {
         return x - x * (s1 + s2);
     }
+
     z = atanhi[id] - ((x * (s1 + s2) - atanlo[id]) - x);
+
     return (hx < 0) ? -z : z;
 }

@@ -10,7 +10,7 @@
 
 typedef struct {
     u8 pad_00[0xC0]; /* 0x00 */
-    f32 fog_vec[4];  /* 0xC0 */
+    f32 fog_vec[4]; /* 0xC0 */
 } GameLoopADisplayEnv;
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
 } GameLoopAQuad;
 
 typedef struct {
-    u8 pad_00[0x90];      /* 0x00 */
+    u8 pad_00[0x90]; /* 0x00 */
     GameLoopAQuad tag_90; /* 0x90 */
 } GameLoopASpr;
 
@@ -27,11 +27,10 @@ extern u32 D_01ADC700[];
 extern u32 D_01ADC890[];
 
 extern void FlushCache(s32 mode);
-
 void game_loop_a_set_spr_gif_tag(void);
-void game_loop_a_send_vif1_light_packet(void *call_addr, sceVu0FMATRIX *view_mat, sceVu0FMATRIX light_mat, sceVu0FMATRIX color_mat);
+void game_loop_a_send_vif1_light_packet(
+        void *call_addr, sceVu0FMATRIX *view_mat, sceVu0FMATRIX light_mat, sceVu0FMATRIX color_mat);
 void game_loop_a_send_vif1_matrix_packet(u32 call_addr, u32 ref_addr);
 void game_loop_a_noop_a(void);
 void game_loop_a_noop_b(void);
-
 #endif

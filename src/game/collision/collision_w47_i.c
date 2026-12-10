@@ -6,13 +6,13 @@ extern s32 entity_act_d_has_parent_id(CollisionW47ICtrl *ctrl, s32 target_id);
 extern void collision_w31_f_init_parts(CollisionW47ICtrl *ctrl);
 extern s32 func_0012B540(CollisionW47IActor *actor, s32 channel, s32 anim_id, s32 start_frame);
 extern s32 entity_w31_d_queue_step_handler(CollisionW47ICtrl *ctrl, void *handler);
-
 extern void collision_w29_d_update(CollisionW47ICtrl *ctrl, CollisionW47IActor *actor);
 extern void collision_w29_d_on_hit(CollisionW47ICtrl *ctrl, CollisionW47IActor *actor);
 extern void collision_w29_d_on_damage(CollisionW47ICtrl *ctrl);
 extern s32 collision_w29_d_on_sight(CollisionW47ICtrl *ctrl);
 extern void collision_w29_d_on_alert(CollisionW47ICtrl *ctrl);
-extern s32 collision_w29_d_check_guard(CollisionW47ICtrl *ctrl, CollisionW47IActor *actor, void *hit_span);
+extern s32 collision_w29_d_check_guard(
+        CollisionW47ICtrl *ctrl, CollisionW47IActor *actor, void *hit_span);
 extern void func_0013CE28(CollisionW47ICtrl *ctrl, CollisionW47IActor *actor);
 extern s32 mapobj_behav_get_default_mode(void);
 extern s32 effect_get_burst_count(void);
@@ -40,6 +40,7 @@ void collision_w47_i_boss_init(CollisionW47ICtrl *ctrl) {
         ctrl->sight_range = 1000000.0f;
         ctrl->on_check_guard = collision_w29_d_check_guard;
     }
+
     collision_w31_f_init_parts(ctrl);
     ctrl->actor->sub_e0->flag_308 = 1;
     actor = ctrl->actor;

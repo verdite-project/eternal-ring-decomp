@@ -28,6 +28,7 @@ void script_behav_set_anchor_range(ScriptBehavCtrl *ctrl, f32 *anchor_pos, f32 r
     } else {
         ctrl->anchor_pos = anchor_pos;
     }
+
     ctrl->alt.range_limit = range_limit;
 }
 
@@ -35,5 +36,6 @@ s32 script_behav_is_within_anchor(ScriptBehavCtrl *ctrl) {
     if (Vec_DistanceXZ(ctrl->actor->pos, ctrl->anchor_pos) <= ctrl->alt.range_limit) {
         return 1;
     }
+
     return 0;
 }

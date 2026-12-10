@@ -2,8 +2,6 @@
 #include "common.h"
 #include "effect/effect_w35_c.h"
 
-void effect_w35_c_beam_noop_a(void) {
-}
+void effect_w35_c_beam_noop_a(void) {}
 
-void effect_w35_c_beam_noop_b(void) {
-}
+void effect_w35_c_beam_noop_b(void) {}

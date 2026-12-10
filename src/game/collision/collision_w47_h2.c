@@ -16,6 +16,7 @@ void collision_w47_h_fall_and_deactivate(CollisionW47HCtrl *ctrl, CollisionW47HA
         entity_play_sfx_1c6(ctrl);
         ctrl->step_state++;
     }
+
     entity_act_h_ease_angle_toward(actor->rot, -1.5707963f, 15.0f);
     ctrl->velocity[1] += ctrl->fall_accel;
     if (entity_ctrl_apply_vertical_step(ctrl, ctrl->velocity[1]) != 0) {

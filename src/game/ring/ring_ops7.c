@@ -14,6 +14,7 @@ void ring_upload_64x64_texture(s32 tex_vram, void *tex_data) {
     if (tex_vram != 0) {
         target_tex = tex_vram;
     }
+
     sceGsSetDefLoadImage(&load_img, target_tex, 1, 0, 0, 0, 0x40, 0x40);
     FlushCache(0);
     sceGsExecLoadImage(&load_img, tex_data);
@@ -30,6 +31,7 @@ void ring_upload_256x64_texture(s32 tex_vram, void *tex_data) {
     if (tex_vram != 0) {
         target_tex = tex_vram;
     }
+
     sceGsSetDefLoadImage(&load_img, target_tex, 4, 0, 0, 0, 0x100, 0x40);
     FlushCache(0);
     sceGsExecLoadImage(&load_img, tex_data);
@@ -45,21 +47,27 @@ void ring_load_category_desc(s32 category, s32 item_id) {
     if (item_id == 0) {
         return;
     }
+
     if (category == 0) {
         desc_id = item_id + 0x44C;
     }
+
     if (category == 1) {
         desc_id = item_id + 0x64;
     }
+
     if (category == 2) {
         desc_id = item_id + 0x3E8;
     }
+
     if (category == 3) {
         desc_id = item_id + 0x384;
     }
+
     if (category == 1 && item_id == 0x7F) {
         desc_id = 0x64;
     }
+
     item_act_g_request_cd_read(desc_id, ring_menu_buffer->desc_buf);
 }
 

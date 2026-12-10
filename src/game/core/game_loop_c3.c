@@ -2,8 +2,7 @@
 #include "common.h"
 #include "core/game_loop_c.h"
 
-void game_loop_c_noop_d(void) {
-}
+void game_loop_c_noop_d(void) {}
 
 void game_loop_c_set_render_masks(void) {
     switch (D_001FF8AF[0]) {

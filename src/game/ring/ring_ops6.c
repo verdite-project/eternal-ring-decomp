@@ -11,7 +11,8 @@ void ring_format_accessory_name(void) {
     if (accessory_id == 0) {
         sprintf((void *)D_00344A60, (const void *)D_0035C1E0);
     } else {
-        sprintf((void *)D_00344A60, (const void *)D_0035C1E8, ring_info_table + accessory_id * 0x100 + 0x3C);
+        sprintf((void *)D_00344A60, (const void *)D_0035C1E8,
+                ring_info_table + accessory_id * 0x100 + 0x3C);
     }
 }
 

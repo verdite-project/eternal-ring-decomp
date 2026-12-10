@@ -6,20 +6,21 @@
 
 extern MCState _mbcont;
 
-void _nextStartCode(void)
-{
+void _nextStartCode(void) {
     int v;
+
     _waitIpuIdle();
     v = (-(*IPU_BP & 7)) & 7;
-    if (v)
+    if (v) {
         _flushBuf(v);
+    }
+
     while (_peepBit(0x18) != 1) {
         _flushBuf(8);
     }
 }
 
-int _sliceB(void)
-{
+int _sliceB(void) {
     _qscqsc = _nextBit(5);
     if (_nextBit(1) != 0) {
         _intra_slice = _nextBit(1);
@@ -28,11 +29,11 @@ int _sliceB(void)
     } else {
         _intra_slice = 0;
     }
+
     return 0;
 }
 
-int _nextHeader(void)
-{
+int _nextHeader(void) {
     int buf[8];
     unsigned int code;
 
@@ -54,6 +55,7 @@ int _nextHeader(void)
             _dispatchMpegCallback(_theSceMpeg, buf);
             _headerPts = *(long long *)&buf[2];
             _headerDts = *(long long *)&buf[4];
+
             return _picture_coding_type;
         case 0x1B7:
             return 0;

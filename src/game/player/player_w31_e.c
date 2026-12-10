@@ -13,8 +13,10 @@ void player_w31_e_screen_flash_init(PlayerW31ESpell *spell) {
         player_render_work.screen_fx_timer = 0x1A4;
         spell->timer = 2;
         preset->active = 0;
+
         return;
     }
+
     player_render_work.screen_fx_timer = 0x1E0;
     spell->timer = 2;
     spell->active_flag = 0;
