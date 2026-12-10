@@ -39,7 +39,7 @@ void entity_w46_b_combat_wander(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_act_c_try_play_anim(ctrl, 0, 0, anim_speed, 1);
     }
 
-    if (entity_w41_b_set_band_step_handler(ctrl, func_00134BB0, func_00134BB0,
+    if (entity_w41_b_set_band_step_handler(ctrl, ActorCombat_SwingAttack, ActorCombat_SwingAttack,
                 entity_w37_e_combat_advance, entity_w37_e_combat_advance, NULL) != NULL) {
         ACTOR_WORK(ctrl, ActorWorkLinked)->phase = 1;
 

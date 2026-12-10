@@ -4,6 +4,9 @@
 #include "common.h"
 #include "actor.h"
 
+/* Set while the player is in combat (a byte inside player_render_work). */
+extern u8 player_combat_flag[];
+
 void player_spell_rotate_dir_a(f32 *vec, f32 angle);
 void player_spell_rotate_dir_b(f32 *vec, f32 angle);
 void player_flyer_noop_a(void);
@@ -13,7 +16,6 @@ void player_w33_d_noop(void);
 s32 player_w33_d_snap_pos_to_floor(f32 *pos);
 void func_00193828(void);
 void func_00197590(void);
-void func_00134BB0(ActorCtrl *ctrl, ModelInstance *actor);
 void player_behav_copy_parent_bone(ActorCtrl *ctrl, ModelInstance *target);
 void func_00140C18(ActorCtrl *ctrl, ModelInstance *target);
 void func_001417E8(ActorCtrl *ctrl);

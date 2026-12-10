@@ -4,10 +4,9 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/player.h"
 
 typedef void (*EntityW48IUpdateFn)(ActorCtrl *ctrl, ModelInstance *actor);
-
-extern u8 player_combat_flag[];
 
 extern s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, void *hit);
 #endif

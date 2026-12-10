@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 142 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 143 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -263,6 +263,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00132278` | `func_00132278` - -> `ActorDebug_RunMenu` 2 | steps a cursor over the five-line actor_debug_menu table with the debug pad and starts the chosen line step handler on confirm |
 | 2026-12-10 | `00136760` | `func_00136760` - -> `ModelCombat_CastAimedSpell` 2 | turns to the target, plays anim 10, spawns aimed spell 0x83 from bone 10 at frame 26, back to model_combat_idle when the anim ends |
 | 2026-12-10 | `001381D0` | `func_001381D0` - -> `Sentinel_MeleeStrike` 2 | plays sfx 1 and anim 16, in close range plays sfx 0 and applies a hit while bone 3 is in frames 30-43, then back to model_behav_sentinel_idle |
+| 2026-12-10 | `00134BB0` | `func_00134BB0` - -> `ActorCombat_SwingAttack` 2 | turns to the target for 20 frames, blends anim 11 on both channels, sfx 2 at frame 60, one hit in frames 50-70, then face target or re-pick by band; may break off to entity_w48_i_player_alert_blend |
 
 ## Functions
 
@@ -665,6 +666,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001348B8` | player_init_combat | 0 | inherited from the handover, not reviewed |
 | `00134958` | entity_w46_b_combat_wander | 0 | inherited from the handover, not reviewed |
 | `00134B60` | player_find_alert_node | 0 | inherited from the handover, not reviewed |
+| `00134BB0` | ActorCombat_SwingAttack | 2 | turns to the target for 20 frames, blends anim 11 on both channels, sfx 2 at frame 60, one hit in frames 50-70, then face target or re-pick by band; may break off to entity_w48_i_player_alert_blend |
 | `00134DB0` | entity_w37_e_combat_advance | 0 | inherited from the handover, not reviewed |
 | `00134F70` | entity_w46_b_combat_attack_step | 0 | inherited from the handover, not reviewed |
 | `00135158` | entity_w37_e_recover_push | 0 | inherited from the handover, not reviewed |

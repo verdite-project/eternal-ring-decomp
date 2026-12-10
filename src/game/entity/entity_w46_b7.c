@@ -14,11 +14,11 @@ void entity_w46_b_combat_face_target(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         if (((entity_w47_d_clamp_pos_radius(0, ctrl, ctrl->target_pos) == 0)
-                            ? entity_w41_b_set_band_step_handler(ctrl, func_00134BB0,
+                            ? entity_w41_b_set_band_step_handler(ctrl, ActorCombat_SwingAttack,
                                       entity_w37_e_combat_advance, entity_w37_e_combat_advance,
                                       entity_w37_e_combat_advance, NULL)
-                            : entity_w41_b_set_band_step_handler(
-                                      ctrl, func_00134BB0, NULL, NULL, NULL, NULL)) != NULL) {
+                            : entity_w41_b_set_band_step_handler(ctrl, ActorCombat_SwingAttack,
+                                      NULL, NULL, NULL, NULL)) != NULL) {
             return;
         }
 

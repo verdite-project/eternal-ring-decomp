@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "game/player.h"
 
 typedef struct {
     f32 hit_pos[4]; /* 0x00 */
@@ -18,7 +19,6 @@ typedef struct {
 
 s32 model_combat_on_damage(ActorCtrl *ctrl, ModelDamageInfo *damage);
 
-extern u8 player_combat_flag[];
 extern ModelHitEffectEntry D_0032FD90[];
 extern f32 D_0035B9F0;
 extern f32 arena_center_pos[];

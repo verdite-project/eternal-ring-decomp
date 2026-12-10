@@ -11,7 +11,7 @@ void player_combat_alert_turn(ActorCtrl *ctrl) {
     entity_act_c_blend_or_play(ctrl, 1, 0xD, ctrl->step_timer, 0x14, speed, 1);
     entity_act_c_step_blend_and_play(ctrl, 0, 0xC, ctrl->step_timer, 0xA, speed, 1);
     if (entity_w31_d_abs_turn_toward_target(ctrl, 10.0f) <= 0.2617994f) {
-        entity_w41_b_set_band_step_handler(ctrl, func_00134BB0, func_00134BB0,
+        entity_w41_b_set_band_step_handler(ctrl, ActorCombat_SwingAttack, ActorCombat_SwingAttack,
                 entity_w37_e_combat_advance, entity_w37_e_combat_advance,
                 entity_w46_b_combat_wander);
     }

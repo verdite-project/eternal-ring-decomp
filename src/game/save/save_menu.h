@@ -6,6 +6,7 @@
 #include "game/math.h"
 #include "game_work.h"
 #include "actor.h"
+#include "game/player.h"
 
 typedef union {
     s32 as_s32;
@@ -34,7 +35,6 @@ typedef struct {
 } SaveMenuCameraAnchor;
 
 extern f32 D_001FF310[];
-extern u8 player_combat_flag[];
 extern GameWork game_work_state;
 extern SaveMenuCameraAnchor save_camera_anchor;
 extern SaveMenuCameraAnchor save_camera_anchor_backup;

@@ -25,8 +25,8 @@ void entity_w37_e_combat_advance(ActorCtrl *ctrl, ModelInstance *actor) {
             ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
         }
 
-        entity_w41_b_set_band_step_handler(
-                ctrl, func_00134BB0, func_00134BB0, NULL, NULL, entity_w37_e_recover_push);
+        entity_w41_b_set_band_step_handler(ctrl, ActorCombat_SwingAttack, ActorCombat_SwingAttack,
+                NULL, NULL, entity_w37_e_recover_push);
         break;
     case 1:
         blend_speed = 0.25f;

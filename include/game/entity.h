@@ -232,6 +232,7 @@ s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos
 s32 entity_w36_h_clamp_pos_cylinder(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos);
 f32 entity_w36_h_clamp_y(ActorCtrl *ctrl, f32 target_y);
 f32 entity_w36_h_anchor_side_sign(ActorCtrl *ctrl);
+void ActorCombat_SwingAttack(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_w37_e_combat_advance(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_w37_e_recover_push(ActorCtrl *ctrl, ModelInstance *actor);
 s32 entity_w41_b_pick_band_value(ActorCtrl *ctrl, s32 val0, s32 val1, s32 val2, s32 val3, s32 val4);

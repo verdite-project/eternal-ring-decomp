@@ -1074,6 +1074,7 @@ Player_DebugMove = 0x00134790; // type:func
 player_init_combat = 0x001348B8; // type:func
 entity_w46_b_combat_wander = 0x00134958; // type:func
 player_find_alert_node = 0x00134B60; // type:func
+ActorCombat_SwingAttack = 0x00134BB0; // type:func
 entity_w37_e_combat_advance = 0x00134DB0; // type:func
 entity_w46_b_combat_attack_step = 0x00134F70; // type:func
 entity_w37_e_recover_push = 0x00135158; // type:func

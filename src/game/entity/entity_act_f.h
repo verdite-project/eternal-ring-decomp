@@ -5,6 +5,7 @@
 #include "common.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/player.h"
 
 typedef struct {
     f32 offset[4]; /* 0x00 */
@@ -22,7 +23,6 @@ extern f32 D_0035B9E8;
 extern f32 D_0035B9EC;
 extern EntityActFAttackParam D_0032FCF0;
 extern f32 D_0032FD08[];
-extern u8 player_combat_flag[];
 
 s32 entity_act_f_jump_arc(ActorCtrl *ctrl, ModelInstance *actor, EntityActFAttackParam *param);
 #endif
