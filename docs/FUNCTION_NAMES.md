@@ -1,0 +1,1974 @@
+# Function names
+
+The name and certainty of every named game function, and the evidence for it. This file is the
+only place certainty is kept: function names in the code carry no suffix. Every change of name or
+certainty is logged under [Change log](#change-log) with its evidence. `tools/rename.py` makes
+the change in the code and here in one step.
+
+## Certainty
+
+How sure the name is accurate and representative:
+
+| certainty | meaning | functions |
+| ---: | --- | ---: |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 0 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 0 |
+| 1 | subsystem clear, exact role guessed | 0 |
+| 0 | best guess | 1931 |
+
+Evidence is what this repository's code and the retail disc show. A name shared with another
+game's decompilation is a lead, not evidence. A function without a supported name keeps its
+`func_<ADDR>` placeholder and has no row here.
+
+Every name below came with the handover and has not been reviewed yet: all start at certainty 0.
+Many still carry a work-batch or file label (`core_w44_b_...`); `tools/lint.py` counts those.
+
+## Renaming a function
+
+    tools/rename.py OLD NEW --certainty N --evidence "one sentence from this repository's code or the disc"
+
+renames the function as a whole identifier in `src/`, `include/` and `config/symbol_addrs.txt`
+(adding it there if OLD was a `func_<ADDR>` placeholder), updates its row below, adds a change-log
+row and lists the places in `docs/` and in comments that still mention the old name. Then
+rebuild and run the gate. A certainty change without a rename is the same command with NEW = OLD.
+
+## Change log
+
+| date | address | change | evidence |
+| --- | --- | --- | --- |
+
+## Functions
+
+| address | name | certainty | evidence |
+| --- | --- | ---: | --- |
+| `001000C0` | main | 0 | inherited from the handover, not reviewed |
+| `00100E00` | core_w44_b_init_stage_resources | 0 | inherited from the handover, not reviewed |
+| `00100EC0` | System_GuardCheckStubA | 0 | inherited from the handover, not reviewed (handover note: returns 1 with 0x80-byte reserved stack pad) |
+| `00100ED0` | System_GuardCheckStubB | 0 | inherited from the handover, not reviewed (handover note: returns 1 with 0x80-byte reserved stack pad) |
+| `00100EE0` | Boot_InitHardware | 0 | inherited from the handover, not reviewed (handover note: boots IOP drivers, ERDATA.BIN, GS/DMA/VIF/VU/MC/SPU) |
+| `00101160` | Memory_InitArenas | 0 | inherited from the handover, not reviewed (handover note: clears 21MB pool, configures main/mid/tail arenas) |
+| `00101200` | Memory_ZeroWords | 0 | inherited from the handover, not reviewed (handover note: 32-bit word zero loop) |
+| `00101238` | Memory_CopyWords | 0 | inherited from the handover, not reviewed (handover note: 32-bit word copy loop) |
+| `00101270` | Memory_ResetArenas | 0 | inherited from the handover, not reviewed (handover note: recomputes MemoryArena cursors in D_001F6AF0) |
+| `001012C8` | Memory_ConfigureArenas | 0 | inherited from the handover, not reviewed (handover note: optionally resets sizes and clears arenas) |
+| `00101370` | Boot_InitIopAndModules | 0 | inherited from the handover, not reviewed (handover note: reboots IOP with IOPRP165.IMG and loads 9 IRX modules) |
+| `001014A8` | GamePad_Init | 0 | inherited from the handover, not reviewed (handover note: initializes libpad port 0 and clears DualShock work buffers) |
+| `001016B0` | Debug_ClearPadFlag | 0 | inherited from the handover, not reviewed (handover note: clears pad active flag) |
+| `001016B8` | Debug_PrintVector4 | 0 | inherited from the handover, not reviewed (handover note: prints 4-component float vector via printf) |
+| `00101740` | Boot_InitSubsystems | 0 | inherited from the handover, not reviewed (handover note: initializes arenas, sound/data subsystems, and loads common archive) |
+| `001017B0` | Boot_LoadCommonArchive | 0 | inherited from the handover, not reviewed (handover note: loads archive 4 into buffer and binds common resource table pointers) |
+| `00101898` | System_ClearWorkBuffers | 0 | inherited from the handover, not reviewed (handover note: clears game work buffers and resets 256 entity model slot texture states) |
+| `00101A50` | System_UnusedStub | 0 | inherited from the handover, not reviewed (handover note: no-op system init stub) |
+| `00101C00` | core_w44_b_draw_menu_overlay | 0 | inherited from the handover, not reviewed |
+| `00101CC0` | Vram_SaveTexturePages | 0 | inherited from the handover, not reviewed (handover note: stores GS VRAM pages 0x2640 and 0x3C40 to EE RAM) |
+| `00101DC8` | Vram_RestoreTexturePages | 0 | inherited from the handover, not reviewed (handover note: restores GS VRAM pages 0x2640 and 0x3C40 from EE RAM) |
+| `00101ED0` | Texture_PreloadArea | 0 | inherited from the handover, not reviewed (handover note: runs mode-1 preload texture pass on preloaded area) |
+| `001033F0` | Movie_PlayText0 | 0 | inherited from the handover, not reviewed (handover note: clears pad state, plays TEXT0.PSS, and uploads texture table) |
+| `00103470` | Movie_PlayEndingStaff | 0 | inherited from the handover, not reviewed (handover note: plays TEXT1.PSS and STAFF.PSS ending sequence movies) |
+| `00103510` | Movie_UnusedStub | 0 | inherited from the handover, not reviewed (handover note: no-op movie slot stub) |
+| `00103518` | Model_LoadTp2File | 0 | inherited from the handover, not reviewed (handover note: guards and parses TP2 model geometry buffer into instance) |
+| `001037F8` | Model_AllocPartNodes | 0 | inherited from the handover, not reviewed (handover note: 16-byte aligns arena pointer and assigns part node array) |
+| `00103848` | Model_ResetTransform | 0 | inherited from the handover, not reviewed (handover note: resets model position and rotation vectors to origin with w=1) |
+| `00103878` | Model_LoadOmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and parses OMD hierarchy/slot buffer into instance) |
+| `00103B50` | Model_BindSubOmd | 0 | inherited from the handover, not reviewed (handover note: binds secondary OMD slot table and packet bounds into model instance) |
+| `00103BA0` | Model_LoadOmdHeaderOnlyFile | 0 | inherited from the handover, not reviewed (handover note: guards and binds OMD header/slot table into model instance) |
+| `00103C20` | Model_BindOmdHeaderOnly | 0 | inherited from the handover, not reviewed (handover note: binds OMD slot table and part defs without copying transforms) |
+| `00103C70` | Model_LoadOp2File | 0 | inherited from the handover, not reviewed (handover note: guards and parses OP2 geometry/extra table into model instance) |
+| `00103DB8` | Model_LoadVmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and binds VMD animation buffer into model instance) |
+| `00103E30` | Model_ParseVmd | 0 | inherited from the handover, not reviewed (handover note: binds VMD entry count and pointer and returns end pointer) |
+| `00103E50` | Model_LoadHmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and parses HMD scratchpad group hierarchy into model instance) |
+| `00104300` | Display_SwapMainBuffer | 0 | inherited from the handover, not reviewed (handover note: syncs vblank, sets half-offset, swaps context1 DBuff) |
+| `00104378` | Display_SwapBuffers | 0 | inherited from the handover, not reviewed (handover note: swaps both GS display double buffers on vblank) |
+| `00104478` | GifDma_SendSprChain | 0 | inherited from the handover, not reviewed (handover note: submits SPR source-chain DMA transfer on GIF channel 2) |
+| `001044D8` | GifDma_SendNormal | 0 | inherited from the handover, not reviewed (handover note: submits normal SPR DMA transfer on GIF channel 2) |
+| `00104548` | GifDma_SendChainWithTag | 0 | inherited from the handover, not reviewed (handover note: flushes cache and triggers tagged GIF DMA chain via D_0032EAE0) |
+| `00107BE0` | game_loop_a_set_spr_gif_tag | 0 | inherited from the handover, not reviewed |
+| `00107BF8` | game_loop_a_send_vif1_light_packet | 0 | inherited from the handover, not reviewed |
+| `00107E48` | game_loop_a_send_vif1_matrix_packet | 0 | inherited from the handover, not reviewed |
+| `00108508` | game_loop_a_noop_a | 0 | inherited from the handover, not reviewed |
+| `00108510` | game_loop_a_noop_b | 0 | inherited from the handover, not reviewed |
+| `00109610` | gfx_w28_h_send_vif1_part | 0 | inherited from the handover, not reviewed |
+| `0010C4C0` | DrawEnv_PutOffscreen | 0 | inherited from the handover, not reviewed (handover note: copies 128x128 offscreen source and sets 256x128 draw env) |
+| `0010C630` | DrawEnv_PutScreen | 0 | inherited from the handover, not reviewed (handover note: restores active context1 draw environment) |
+| `0010C6C8` | gfx_w29_h_project_vertices | 0 | inherited from the handover, not reviewed |
+| `0010CAF0` | ModelXform_BuildPartMatrix | 0 | inherited from the handover, not reviewed (handover note: builds articulated model part local matrix on scratchpad and appends transform) |
+| `0010CBF8` | ModelXform_BuildInstanceMatrix | 0 | inherited from the handover, not reviewed (handover note: builds model instance world and view matrices on scratchpad) |
+| `0010CD98` | LightMatrix_BuildScaled | 0 | inherited from the handover, not reviewed (handover note: copies and scales directional lighting matrices via sceVu0DivVectorXYZ) |
+| `0010D340` | ModelXform_BuildPlanarMatrix | 0 | inherited from the handover, not reviewed (handover note: builds planar X/Z-rotated shadow matrix projected onto XZ plane) |
+| `0010D468` | ModelXform_BuildShadowViewMatrix | 0 | inherited from the handover, not reviewed (handover note: builds scaled world matrix and shadow-flattened view matrix) |
+| `0010D5E8` | ModelXform_BuildXyzViewMatrix | 0 | inherited from the handover, not reviewed (handover note: builds XYZ Euler world matrix on scratchpad and view matrix) |
+| `0010D770` | ModelXform_BuildZyxViewMatrix | 0 | inherited from the handover, not reviewed (handover note: builds ZYX Euler world matrix on scratchpad and view matrix) |
+| `0010D8F8` | ModelXform_BuildWorldMatrixScaled | 0 | inherited from the handover, not reviewed (handover note: builds scaled world matrix for billboarded or Euler model instance) |
+| `0010DB58` | ModelXform_BuildBillboardViewMatrix | 0 | inherited from the handover, not reviewed (handover note: builds camera-aligned billboard world and view matrices on scratchpad) |
+| `0010DC60` | ModelXform_BuildSkyBillboardMatrix | 0 | inherited from the handover, not reviewed (handover note: builds sky dome billboard world and view matrices) |
+| `0010DD88` | Matrix_BuildEulerZyx | 0 | inherited from the handover, not reviewed (handover note: constructs ZYX Euler rotation matrix from wrapped angles) |
+| `0010DFD0` | Matrix_Multiply3x3 | 0 | inherited from the handover, not reviewed (handover note: multiplies upper 3x3 basis columns via VU0 macro instructions) |
+| `0010E028` | Vu0_ApplyMatrixNoTranslate | 0 | inherited from the handover, not reviewed (handover note: copies matrix to scratchpad with zeroed translation row and transforms vector) |
+| `0010E078` | Backdrop_DrawSkyQuad | 0 | inherited from the handover, not reviewed (handover note: draws textured sky backdrop quad) |
+| `0010E128` | Backdrop_DrawHorizonBand | 0 | inherited from the handover, not reviewed (handover note: draws scrolling three-segment horizon backdrop band) |
+| `0010E248` | Backdrop_DrawDepthFogLayers | 0 | inherited from the handover, not reviewed (handover note: updates fog scroll state and draws 32 depth-layered fullscreen fog quads) |
+| `0010E350` | Sprite_DrawFullscreenQuad | 0 | inherited from the handover, not reviewed (handover note: submits untextured fullscreen colored sprite quad) |
+| `0010E3C0` | Sprite_DrawFullscreenOverlayBoth | 0 | inherited from the handover, not reviewed (handover note: submits fullscreen colored sprite overlay to both GS contexts) |
+| `0010E600` | gfx_w28_c_draw_center_flash_quad | 0 | inherited from the handover, not reviewed |
+| `0010F1A0` | gfx_w32_g_copy_vram_1_to_0 | 0 | inherited from the handover, not reviewed |
+| `0010F488` | gfx_w32_g_copy_vram_0_to_1 | 0 | inherited from the handover, not reviewed |
+| `0010F9C8` | Vu1_UploadMicroprograms | 0 | inherited from the handover, not reviewed (handover note: uploads two VU1 microprogram VIF packets via DMA channel 1) |
+| `0010FE20` | tex_ops_b_select_lod_packet | 0 | inherited from the handover, not reviewed |
+| `0010FEB0` | tex_ops_b_check_depth_cull | 0 | inherited from the handover, not reviewed |
+| `00110948` | GsState_SetTexA | 0 | inherited from the handover, not reviewed (handover note: submits GS TEXA alpha expansion register packet) |
+| `001109C8` | GsState_SetFogColor | 0 | inherited from the handover, not reviewed (handover note: submits GS FOGCOL RGB register packet) |
+| `00110BB0` | TimeOfDay_Tick | 0 | inherited from the handover, not reviewed (handover note: advances in-game time-of-day frame counter when unpaused) |
+| `00111480` | Vec_Distance3D | 0 | inherited from the handover, not reviewed (handover note: computes 3D Euclidean distance between two vectors) |
+| `001114E8` | Vec_DistanceXZ | 0 | inherited from the handover, not reviewed (handover note: computes 2D XZ planar distance between two vectors) |
+| `00111548` | Vec_AngleXZ | 0 | inherited from the handover, not reviewed (handover note: computes atan2f XZ angle between two vectors) |
+| `00111578` | Vec_AnglePitch | 0 | inherited from the handover, not reviewed (handover note: computes atan2f pitch angle from Y delta and XZ distance) |
+| `001115E0` | Math_StepTowardZero | 0 | inherited from the handover, not reviewed (handover note: steps float toward zero by offset magnitude) |
+| `00111620` | Vu0_SetModelMatrix | 0 | inherited from the handover, not reviewed (handover note: copies and prepares active VU0 model matrix) |
+| `00111660` | Actor_SelectBestSlot | 0 | inherited from the handover, not reviewed (handover note: selects highest-scoring actor slot from score array) |
+| `001116A8` | Timer_CountOverflow | 0 | inherited from the handover, not reviewed (handover note: timer 0 overflow handler, increments timer_overflow_count) |
+| `001116D0` | Timer_Restart | 0 | inherited from the handover, not reviewed (handover note: clears timer_overflow_count and resets T0_COUNT) |
+| `001116E0` | Timer_GetTicks | 0 | inherited from the handover, not reviewed (handover note: returns elapsed timer 0 ticks at 60000 per overflow) |
+| `00111700` | Texture_UploadChunkGuarded | 0 | inherited from the handover, not reviewed (handover note: guards chunk upload and uploads single TM2 texture) |
+| `00111740` | Texture_UploadChunk | 0 | inherited from the handover, not reviewed (handover note: uploads TM2 texture chunk when requested and returns next chunk) |
+| `00111778` | Texture_UnusedStub | 0 | inherited from the handover, not reviewed (handover note: no-op texture stub) |
+| `00111780` | Texture_LoadTm2 | 0 | inherited from the handover, not reviewed (handover note: loads TM2 image and optional CLUT into GS VRAM) |
+| `001119B8` | Texture_SendTexFlush | 0 | inherited from the handover, not reviewed (handover note: sends GS TEXFLUSH command packet over GIF DMA channel 2) |
+| `00111AB0` | Texture_UploadTableGuarded | 0 | inherited from the handover, not reviewed (handover note: guards table upload and uploads each TM2 chunk) |
+| `00111B58` | Texture_UploadTableMode1 | 0 | inherited from the handover, not reviewed (handover note: submits mode-1 texture table pre-pass and uploads chunks) |
+| `00111C10` | Texture_UploadTable | 0 | inherited from the handover, not reviewed (handover note: walks TM2 chunk table and optionally uploads entries) |
+| `00111CB0` | Texture_UploadTableAll | 0 | inherited from the handover, not reviewed (handover note: walks TM2 chunk table and uploads all entries) |
+| `00111D28` | tex_ops_a_load_vram_pair | 0 | inherited from the handover, not reviewed |
+| `00111F50` | tex_ops_a_store_vram_pair | 0 | inherited from the handover, not reviewed |
+| `00112160` | tex_ops_a_load_vram_half | 0 | inherited from the handover, not reviewed |
+| `001124E8` | tex_ops_a_load_slot_buffers | 0 | inherited from the handover, not reviewed |
+| `00112638` | tex_ops_a_bind_anim_guarded | 0 | inherited from the handover, not reviewed |
+| `00112CC8` | tex_ops_a_bind_anim_pack_guarded | 0 | inherited from the handover, not reviewed |
+| `00113110` | core_w28_a_bind_anim_pack_static | 0 | inherited from the handover, not reviewed |
+| `001131C0` | tex_ops_a_hermite_blend | 0 | inherited from the handover, not reviewed |
+| `00113238` | tex_ops_a_select_anim_slot | 0 | inherited from the handover, not reviewed |
+| `00113288` | tex_ops_c_is_anim_finished | 0 | inherited from the handover, not reviewed |
+| `001144B8` | tex_ops_c_calc_part_angles | 0 | inherited from the handover, not reviewed |
+| `00114C90` | tex_ops_c_nop | 0 | inherited from the handover, not reviewed |
+| `00114C98` | tex_ops_c_run_active_callbacks | 0 | inherited from the handover, not reviewed |
+| `00114E30` | stage_model_step_scroll_phase | 0 | inherited from the handover, not reviewed |
+| `00115000` | stage_model_wave_scroll_phase | 0 | inherited from the handover, not reviewed |
+| `00115038` | stage_model_draw_alt_pass | 0 | inherited from the handover, not reviewed |
+| `001155C8` | core_w29_a_set_packet_tex0_context2 | 0 | inherited from the handover, not reviewed |
+| `00115670` | core_w29_a_set_packet_prim_bits | 0 | inherited from the handover, not reviewed |
+| `00115E48` | gs_vram_shift_down | 0 | inherited from the handover, not reviewed |
+| `00115FE0` | gs_vram_shift_right | 0 | inherited from the handover, not reviewed |
+| `001163F8` | stage_debug_guard_log | 0 | inherited from the handover, not reviewed |
+| `00117F88` | stage_shift_overlay_queue | 0 | inherited from the handover, not reviewed |
+| `001194B8` | stage_clear_effect_slots | 0 | inherited from the handover, not reviewed |
+| `00119510` | game_loop_c_clear_effect_slots | 0 | inherited from the handover, not reviewed |
+| `00119568` | core_w44_d_sync_slot_transforms | 0 | inherited from the handover, not reviewed |
+| `001198B0` | game_loop_c_noop_a | 0 | inherited from the handover, not reviewed |
+| `001198B8` | game_loop_c_noop_b | 0 | inherited from the handover, not reviewed |
+| `001198C0` | game_loop_c_call_stage_hook | 0 | inherited from the handover, not reviewed |
+| `001198E0` | game_loop_c_noop_c | 0 | inherited from the handover, not reviewed |
+| `00119C00` | game_loop_c_noop_d | 0 | inherited from the handover, not reviewed |
+| `00119C08` | game_loop_c_set_render_masks | 0 | inherited from the handover, not reviewed |
+| `00119D10` | core_w43_i_init_player_render | 0 | inherited from the handover, not reviewed |
+| `00119F30` | core_w43_i_reset_camera_vectors | 0 | inherited from the handover, not reviewed |
+| `0011C518` | core_w33_h_apply_platform_delta | 0 | inherited from the handover, not reviewed |
+| `0011C598` | core_w33_h_decay_camera_recoil | 0 | inherited from the handover, not reviewed |
+| `0011CE58` | game_loop_d_sync_actor_saved_camera | 0 | inherited from the handover, not reviewed |
+| `0011CEF8` | game_loop_d_sync_actor_camera | 0 | inherited from the handover, not reviewed |
+| `00120C78` | core_w33_i_noop | 0 | inherited from the handover, not reviewed |
+| `00120C80` | core_w33_i_check_bone_player_hit | 0 | inherited from the handover, not reviewed |
+| `00120D08` | core_w33_i_check_spell_actor_hit | 0 | inherited from the handover, not reviewed |
+| `00122988` | core_w45_h_test_point_capsule | 0 | inherited from the handover, not reviewed |
+| `001239B0` | core_w45_d_drop_onto_triangle | 0 | inherited from the handover, not reviewed |
+| `00123C28` | core_w45_d_cylinder_cylinder | 0 | inherited from the handover, not reviewed |
+| `00123D70` | core_w45_d_point_cylinder | 0 | inherited from the handover, not reviewed |
+| `00124370` | game_loop_b_sphere_cylinder | 0 | inherited from the handover, not reviewed |
+| `00125330` | core_w32_d_reset_stage_and_spells | 0 | inherited from the handover, not reviewed |
+| `001254E8` | core_w32_d_noop_a | 0 | inherited from the handover, not reviewed |
+| `001254F0` | core_w32_d_noop_b | 0 | inherited from the handover, not reviewed |
+| `00125790` | core_w32_d_load_stage_model_pair | 0 | inherited from the handover, not reviewed |
+| `001257E8` | core_w32_d_load_stage_model_slot_12 | 0 | inherited from the handover, not reviewed |
+| `00125818` | gfx_enable_stage_model_groups | 0 | inherited from the handover, not reviewed |
+| `00125A00` | gfx_enable_stage_model_range | 0 | inherited from the handover, not reviewed |
+| `00125AF0` | gfx_trigger_scene_subflag_group | 0 | inherited from the handover, not reviewed |
+| `00125B68` | gfx_reset_all_model_colors | 0 | inherited from the handover, not reviewed |
+| `00125C10` | gfx_set_primary_subflag | 0 | inherited from the handover, not reviewed |
+| `00125C28` | gfx_alloc_stage_slot_14700 | 0 | inherited from the handover, not reviewed |
+| `00125C60` | gfx_mark_special_prop_models | 0 | inherited from the handover, not reviewed |
+| `00125CC0` | gfx_hide_stage_prop_parts | 0 | inherited from the handover, not reviewed |
+| `00126190` | gfx_spawn_stage_particles_c | 0 | inherited from the handover, not reviewed |
+| `00126510` | gfx_stage_nop_a | 0 | inherited from the handover, not reviewed |
+| `00126518` | gfx_stage_nop_b | 0 | inherited from the handover, not reviewed |
+| `001268F0` | gfx_update_ambient_lightning | 0 | inherited from the handover, not reviewed |
+| `00126968` | gfx_rotate_stage_gears | 0 | inherited from the handover, not reviewed |
+| `001269A0` | gfx_stage_nop_c | 0 | inherited from the handover, not reviewed |
+| `001269A8` | gfx_update_pendulum_stage | 0 | inherited from the handover, not reviewed |
+| `00126EB0` | gfx_scroll_stage_slot_14700 | 0 | inherited from the handover, not reviewed |
+| `00127180` | entity_act_a_set_boss_flag | 0 | inherited from the handover, not reviewed |
+| `00127658` | entity_act_a_scroll_tex_and_shift_vram | 0 | inherited from the handover, not reviewed |
+| `00128928` | entity_act_a_shift_vram_large | 0 | inherited from the handover, not reviewed |
+| `00128A08` | entity_act_a_noop_a | 0 | inherited from the handover, not reviewed |
+| `00128A10` | entity_act_a_noop_b | 0 | inherited from the handover, not reviewed |
+| `00128EB0` | entity_act_b_nop_a | 0 | inherited from the handover, not reviewed |
+| `001298F8` | entity_act_b_nop_b | 0 | inherited from the handover, not reviewed |
+| `00129ED8` | entity_act_b_clear_owner_particles | 0 | inherited from the handover, not reviewed |
+| `00129F18` | entity_act_b_clear_particle_pool_b | 0 | inherited from the handover, not reviewed |
+| `0012A140` | entity_act_b_set_light_colors | 0 | inherited from the handover, not reviewed |
+| `0012B020` | entity_w41_c_add_hp | 0 | inherited from the handover, not reviewed |
+| `0012B058` | entity_w41_c_add_mp | 0 | inherited from the handover, not reviewed |
+| `0012B090` | entity_w41_c_add_element_exp | 0 | inherited from the handover, not reviewed |
+| `0012B180` | entity_act_c_get_anim_duration | 0 | inherited from the handover, not reviewed |
+| `0012B1B8` | entity_act_c_set_bone_channel_mask_range | 0 | inherited from the handover, not reviewed |
+| `0012B1F0` | entity_act_c_advance_ctrl_masked | 0 | inherited from the handover, not reviewed |
+| `0012B208` | entity_act_c_advance_ctrl | 0 | inherited from the handover, not reviewed |
+| `0012B218` | entity_act_c_step_ctrl_masked | 0 | inherited from the handover, not reviewed |
+| `0012B238` | entity_act_c_step_ctrl | 0 | inherited from the handover, not reviewed |
+| `0012B5F8` | entity_act_c_seek_anim | 0 | inherited from the handover, not reviewed |
+| `0012B6B0` | entity_act_c_try_play_anim | 0 | inherited from the handover, not reviewed |
+| `0012B7C0` | entity_act_c_blend_channels | 0 | inherited from the handover, not reviewed |
+| `0012B890` | entity_act_c_blend_or_play | 0 | inherited from the handover, not reviewed |
+| `0012B930` | entity_act_c_step_blend_and_play | 0 | inherited from the handover, not reviewed |
+| `0012BA30` | entity_act_c_is_anim_finished | 0 | inherited from the handover, not reviewed |
+| `0012BAE0` | entity_act_c_blend_pose | 0 | inherited from the handover, not reviewed |
+| `0012BCE0` | entity_w36_h_clamp_pos_xz_box | 0 | inherited from the handover, not reviewed |
+| `0012BDA8` | entity_w36_h_clamp_pos_cylinder | 0 | inherited from the handover, not reviewed |
+| `0012BEC8` | entity_w36_h_clamp_y | 0 | inherited from the handover, not reviewed |
+| `0012BF08` | entity_w47_d_clamp_pos_radius | 0 | inherited from the handover, not reviewed |
+| `0012C020` | entity_w36_h_anchor_side_sign | 0 | inherited from the handover, not reviewed |
+| `0012C098` | entity_w47_d_project_check_bounds | 0 | inherited from the handover, not reviewed |
+| `0012C128` | entity_w30_e_is_point_in_front | 0 | inherited from the handover, not reviewed |
+| `0012C190` | entity_w30_e_is_target_visible | 0 | inherited from the handover, not reviewed |
+| `0012C2E8` | entity_w30_e_has_bone_state_in_range | 0 | inherited from the handover, not reviewed |
+| `0012C3E8` | entity_w30_e_spawn_aimed_spell_at_offset | 0 | inherited from the handover, not reviewed |
+| `0012C500` | entity_w30_e_spawn_spell_dir | 0 | inherited from the handover, not reviewed |
+| `0012C578` | entity_w44_e_spawn_aimed_bone_spell | 0 | inherited from the handover, not reviewed |
+| `0012C630` | entity_w31_a_spawn_aimed_bone_spell | 0 | inherited from the handover, not reviewed |
+| `0012C718` | entity_w31_a_spawn_bone_spell_simple | 0 | inherited from the handover, not reviewed |
+| `0012C778` | entity_w31_a_build_actor_view_matrix | 0 | inherited from the handover, not reviewed |
+| `0012C788` | entity_w31_a_update_actor_matrices | 0 | inherited from the handover, not reviewed |
+| `0012C7B8` | entity_w31_a_build_bone_matrix | 0 | inherited from the handover, not reviewed |
+| `0012C8D0` | entity_w31_a_update_bone_tree | 0 | inherited from the handover, not reviewed |
+| `0012C938` | entity_w31_a_bone_offset_to_local | 0 | inherited from the handover, not reviewed |
+| `0012C9D8` | entity_w31_a_bone_offset_to_world_neg | 0 | inherited from the handover, not reviewed |
+| `0012CA68` | entity_w31_a_actor_forward_offset | 0 | inherited from the handover, not reviewed |
+| `0012CAD8` | entity_w31_a_copy_bone_matrix | 0 | inherited from the handover, not reviewed |
+| `0012CAF0` | entity_w31_a_copy_bone_pos | 0 | inherited from the handover, not reviewed |
+| `0012CB08` | entity_w31_a_get_bone_pos_and_angles | 0 | inherited from the handover, not reviewed |
+| `0012CBF8` | entity_w31_a_world_to_bone_local | 0 | inherited from the handover, not reviewed |
+| `0012CD08` | entity_w31_a_calc_bone_aim_yaw_wrapped | 0 | inherited from the handover, not reviewed |
+| `0012CE18` | entity_w31_a_calc_target_yaw_diff | 0 | inherited from the handover, not reviewed |
+| `0012CF90` | entity_get_bone_target_band | 0 | inherited from the handover, not reviewed |
+| `0012D2D8` | entity_dir_from_player | 0 | inherited from the handover, not reviewed |
+| `0012D318` | entity_actor_move_local | 0 | inherited from the handover, not reviewed |
+| `0012D388` | entity_actor_move_forward | 0 | inherited from the handover, not reviewed |
+| `0012D3B8` | entity_actor_move_strafe | 0 | inherited from the handover, not reviewed |
+| `0012D3E8` | entity_set_velocity_toward | 0 | inherited from the handover, not reviewed |
+| `0012D470` | entity_ctrl_add_local_velocity | 0 | inherited from the handover, not reviewed |
+| `0012D568` | entity_clamp_vector_length | 0 | inherited from the handover, not reviewed |
+| `0012D7C0` | entity_ctrl_add_forward_xz_vel | 0 | inherited from the handover, not reviewed |
+| `0012D8B8` | entity_ctrl_add_strafe_xz_vel | 0 | inherited from the handover, not reviewed |
+| `0012D9B8` | entity_ctrl_apply_vertical_step | 0 | inherited from the handover, not reviewed |
+| `0012DA18` | entity_w48_a_calc_jump_frames | 0 | inherited from the handover, not reviewed |
+| `0012DA68` | entity_lerp_actor_yaw | 0 | inherited from the handover, not reviewed |
+| `0012DAF8` | entity_turn_toward_pos | 0 | inherited from the handover, not reviewed |
+| `0012DB88` | entity_build_xz_basis | 0 | inherited from the handover, not reviewed |
+| `0012DC10` | entity_aim_bone_euler | 0 | inherited from the handover, not reviewed |
+| `0012DF30` | entity_aim_bone_clamped_deg | 0 | inherited from the handover, not reviewed |
+| `0012E198` | entity_calc_aim_euler | 0 | inherited from the handover, not reviewed |
+| `0012E320` | entity_ping_pong_deg | 0 | inherited from the handover, not reviewed |
+| `0012E3B0` | entity_set_step_state | 0 | inherited from the handover, not reviewed |
+| `0012E3C8` | entity_set_step_handler | 0 | inherited from the handover, not reviewed |
+| `0012E428` | entity_w49_c_find_nearest_peer | 0 | inherited from the handover, not reviewed |
+| `0012E488` | entity_find_nearest_peer_node | 0 | inherited from the handover, not reviewed |
+| `0012E568` | entity_rand_range | 0 | inherited from the handover, not reviewed |
+| `0012E5C0` | entity_rand_signed_range | 0 | inherited from the handover, not reviewed |
+| `0012E640` | entity_rand_range_f32 | 0 | inherited from the handover, not reviewed |
+| `0012E6B8` | entity_act_h_rand_signed_range_f32 | 0 | inherited from the handover, not reviewed |
+| `0012E750` | entity_act_h_project_fixed4_check_z | 0 | inherited from the handover, not reviewed |
+| `0012E7B0` | entity_act_h_wrap_angle_diff | 0 | inherited from the handover, not reviewed |
+| `0012E820` | entity_act_h_ease_angle_toward | 0 | inherited from the handover, not reviewed |
+| `0012E908` | entity_act_h_step_angle_toward | 0 | inherited from the handover, not reviewed |
+| `0012EA28` | entity_act_h_ease_f32_clamped | 0 | inherited from the handover, not reviewed |
+| `0012EA78` | entity_act_h_add_clamped_s32 | 0 | inherited from the handover, not reviewed |
+| `0012EAB8` | entity_act_h_add_clamped_f32 | 0 | inherited from the handover, not reviewed |
+| `0012EAF8` | entity_act_h_transpose_matrix | 0 | inherited from the handover, not reviewed |
+| `0012EB60` | entity_act_h_rot_matrix_x | 0 | inherited from the handover, not reviewed |
+| `0012F158` | entity_get_target_vec | 0 | inherited from the handover, not reviewed |
+| `0012F540` | debug_tune_f32_default | 0 | inherited from the handover, not reviewed |
+| `0012F550` | debug_adjust_f32 | 0 | inherited from the handover, not reviewed |
+| `0012F5F8` | debug_adjust_s32 | 0 | inherited from the handover, not reviewed |
+| `0012F688` | entity_w46_h_step_s16_range | 0 | inherited from the handover, not reviewed |
+| `0012F740` | entity_w46_h_step_u8_range | 0 | inherited from the handover, not reviewed |
+| `0012F7E0` | entity_motion_op_b540 | 0 | inherited from the handover, not reviewed |
+| `0012F808` | entity_motion_op_b5f8 | 0 | inherited from the handover, not reviewed |
+| `0012F838` | entity_motion_slot_b5f8 | 0 | inherited from the handover, not reviewed |
+| `0012F870` | entity_motion_primary_b5f8 | 0 | inherited from the handover, not reviewed |
+| `0012F8A0` | entity_motion_op_b6b0 | 0 | inherited from the handover, not reviewed |
+| `0012F8C8` | entity_motion_op_b890 | 0 | inherited from the handover, not reviewed |
+| `0012F900` | entity_motion_op_b930 | 0 | inherited from the handover, not reviewed |
+| `0012F938` | entity_motion_op_ba30 | 0 | inherited from the handover, not reviewed |
+| `0012F958` | entity_motion_op_bae0 | 0 | inherited from the handover, not reviewed |
+| `0012F978` | entity_set_part_flag | 0 | inherited from the handover, not reviewed |
+| `0012F990` | entity_play_sfx | 0 | inherited from the handover, not reviewed |
+| `0012FA68` | entity_play_sfx_1c4 | 0 | inherited from the handover, not reviewed |
+| `0012FAA8` | entity_play_sfx_1c6 | 0 | inherited from the handover, not reviewed |
+| `0012FAE8` | entity_alloc_voice | 0 | inherited from the handover, not reviewed |
+| `0012FB48` | entity_free_voice | 0 | inherited from the handover, not reviewed |
+| `0012FB90` | entity_w46_h_clamp_and_check_pos | 0 | inherited from the handover, not reviewed |
+| `0012FBE8` | entity_try_apply | 0 | inherited from the handover, not reviewed |
+| `0012FCA0` | entity_ctrl_spawn_effect_at_actor | 0 | inherited from the handover, not reviewed |
+| `0012FD10` | entity_ctrl_spawn_bone_back_fx | 0 | inherited from the handover, not reviewed |
+| `0012FD70` | entity_ctrl_spawn_bone_offset_fx | 0 | inherited from the handover, not reviewed |
+| `0012FE10` | entity_ctrl_spawn_bone_up_fx | 0 | inherited from the handover, not reviewed |
+| `0012FE48` | entity_ctrl_spawn_local_effect | 0 | inherited from the handover, not reviewed |
+| `0012FEB8` | entity_spawn_effect_simple | 0 | inherited from the handover, not reviewed |
+| `0012FEE0` | entity_actor_spawn_local_effect | 0 | inherited from the handover, not reviewed |
+| `0012FF38` | entity_spawn_effect_type_7e | 0 | inherited from the handover, not reviewed |
+| `0012FF78` | entity_w46_h_spawn_spell_params | 0 | inherited from the handover, not reviewed |
+| `0012FFD8` | entity_actor_calc_local_delta | 0 | inherited from the handover, not reviewed |
+| `00130040` | entity_actor_calc_forward_delta | 0 | inherited from the handover, not reviewed |
+| `001300B0` | entity_actor_calc_strafe_delta | 0 | inherited from the handover, not reviewed |
+| `00130120` | entity_bone_offset_xz_to_world | 0 | inherited from the handover, not reviewed |
+| `00130150` | entity_bone_offset_yz_to_world | 0 | inherited from the handover, not reviewed |
+| `00130180` | entity_actor_world_to_local_delta | 0 | inherited from the handover, not reviewed |
+| `001301F8` | entity_ctrl_abs_target_angle | 0 | inherited from the handover, not reviewed |
+| `00130258` | entity_ctrl_yaw_diff_to_target | 0 | inherited from the handover, not reviewed |
+| `001302C8` | entity_ctrl_abs_yaw_diff_to_target | 0 | inherited from the handover, not reviewed |
+| `00130378` | entity_calc_xz_yaw | 0 | inherited from the handover, not reviewed |
+| `001303A8` | entity_actor_yaw_diff_to_pos | 0 | inherited from the handover, not reviewed |
+| `00130420` | entity_actor_yaw_turn_sign | 0 | inherited from the handover, not reviewed |
+| `001304C8` | entity_actor_yaw_turn_step | 0 | inherited from the handover, not reviewed |
+| `00130590` | entity_calc_pitch_yaw_angles | 0 | inherited from the handover, not reviewed |
+| `00130628` | entity_ctrl_calc_aim_angles | 0 | inherited from the handover, not reviewed |
+| `001306C0` | entity_ctrl_dist_3d_to_target | 0 | inherited from the handover, not reviewed |
+| `001306E8` | entity_ctrl_abs_height_diff_ref | 0 | inherited from the handover, not reviewed |
+| `00130758` | entity_ctrl_dist_xz_to_target | 0 | inherited from the handover, not reviewed |
+| `00130780` | entity_ctrl_get_target_band | 0 | inherited from the handover, not reviewed |
+| `001307A0` | entity_dir_xz_from_player | 0 | inherited from the handover, not reviewed |
+| `001307E0` | entity_w44_e_set_local_velocity | 0 | inherited from the handover, not reviewed |
+| `00130848` | entity_w44_e_set_forward_velocity | 0 | inherited from the handover, not reviewed |
+| `001308B8` | entity_w44_e_set_strafe_velocity | 0 | inherited from the handover, not reviewed |
+| `00130930` | entity_w45_e_dir_to_angles | 0 | inherited from the handover, not reviewed |
+| `001309C0` | entity_w45_e_dir_to_wrapped_angles | 0 | inherited from the handover, not reviewed |
+| `00130A88` | entity_w31_d_move_local_velocity | 0 | inherited from the handover, not reviewed |
+| `00130AD0` | entity_w31_d_move_forward_xz_velocity | 0 | inherited from the handover, not reviewed |
+| `00130B18` | entity_w31_d_move_strafe_xz_velocity | 0 | inherited from the handover, not reviewed |
+| `00130B60` | entity_w31_d_scale_velocity_and_move | 0 | inherited from the handover, not reviewed |
+| `00130BF8` | entity_w31_d_scale_xz_velocity_and_move | 0 | inherited from the handover, not reviewed |
+| `00130C80` | entity_w31_d_abs_turn_toward_pos | 0 | inherited from the handover, not reviewed |
+| `00130CE0` | entity_w31_d_turn_toward_target | 0 | inherited from the handover, not reviewed |
+| `00130D00` | entity_w31_d_abs_turn_toward_target | 0 | inherited from the handover, not reviewed |
+| `00130DF0` | entity_w31_d_build_aim_basis | 0 | inherited from the handover, not reviewed |
+| `00130F50` | entity_w31_d_wrap_and_clamp_angle | 0 | inherited from the handover, not reviewed |
+| `00130FE0` | entity_w31_d_call_step_handler | 0 | inherited from the handover, not reviewed |
+| `00131000` | entity_w31_d_queue_step_handler | 0 | inherited from the handover, not reviewed |
+| `00131020` | entity_w31_d_pick_step_handler | 0 | inherited from the handover, not reviewed |
+| `00131088` | entity_w31_d_get_step_handler | 0 | inherited from the handover, not reviewed |
+| `00131090` | entity_w41_b_pick_band_value | 0 | inherited from the handover, not reviewed |
+| `00131140` | entity_w41_b_set_band_step_handler | 0 | inherited from the handover, not reviewed |
+| `00131208` | entity_w41_b_call_band_handler | 0 | inherited from the handover, not reviewed |
+| `001312D0` | entity_w41_b_change_band_step_handler | 0 | inherited from the handover, not reviewed |
+| `001313F0` | entity_w41_b_is_at_or_above_max_height | 0 | inherited from the handover, not reviewed |
+| `00131418` | entity_w41_b_get_entity_id | 0 | inherited from the handover, not reviewed |
+| `00131430` | entity_w41_b_has_entity_id | 0 | inherited from the handover, not reviewed |
+| `00131448` | entity_act_d_get_parent_id | 0 | inherited from the handover, not reviewed |
+| `00131470` | entity_act_d_has_parent_id | 0 | inherited from the handover, not reviewed |
+| `00131498` | entity_act_d_rand_percent | 0 | inherited from the handover, not reviewed |
+| `001314C8` | entity_act_d_sin_quarter_turn | 0 | inherited from the handover, not reviewed |
+| `00131508` | entity_act_d_sin_half_turn | 0 | inherited from the handover, not reviewed |
+| `00131548` | entity_act_d_abs_angle_diff | 0 | inherited from the handover, not reviewed |
+| `001315A8` | entity_act_d_abs_turn_step | 0 | inherited from the handover, not reviewed |
+| `00131608` | entity_act_d_wrap_angle_add | 0 | inherited from the handover, not reviewed |
+| `00131678` | entity_act_d_set_mode | 0 | inherited from the handover, not reviewed |
+| `00131688` | entity_act_d_is_past_anim_end | 0 | inherited from the handover, not reviewed |
+| `001316A8` | entity_w49_c_init_controllers | 0 | inherited from the handover, not reviewed |
+| `001318A0` | entity_act_d_find_first_child | 0 | inherited from the handover, not reviewed |
+| `00132020` | entity_w43_j_run_step_and_check_changed | 0 | inherited from the handover, not reviewed |
+| `00132060` | entity_w43_j_tick_wait_timer | 0 | inherited from the handover, not reviewed |
+| `001320A8` | entity_w43_j_noop_a | 0 | inherited from the handover, not reviewed |
+| `001320B0` | entity_w43_j_noop_b | 0 | inherited from the handover, not reviewed |
+| `001320B8` | entity_w43_j_dispatch_event | 0 | inherited from the handover, not reviewed |
+| `00132108` | entity_act_e_init_targets | 0 | inherited from the handover, not reviewed |
+| `001321D8` | entity_act_e_dispatch_actor_action | 0 | inherited from the handover, not reviewed |
+| `001321E8` | entity_act_e_deactivate | 0 | inherited from the handover, not reviewed |
+| `00132200` | entity_w48_i_init_debug_mode | 0 | inherited from the handover, not reviewed |
+| `00132268` | entity_act_e_init_health | 0 | inherited from the handover, not reviewed |
+| `00132340` | entity_act_e_debug_motion_stub | 0 | inherited from the handover, not reviewed |
+| `00132348` | entity_act_e_debug_sound_test | 0 | inherited from the handover, not reviewed |
+| `00132480` | entity_act_e_debug_transform_tuner | 0 | inherited from the handover, not reviewed |
+| `00132890` | entity_act_e_debug_enter_cam | 0 | inherited from the handover, not reviewed |
+| `001328D8` | entity_act_e_debug_enter_menu | 0 | inherited from the handover, not reviewed |
+| `001329F0` | entity_act_e_sync_entity_id | 0 | inherited from the handover, not reviewed |
+| `00132CC0` | entity_act_f_setup_callbacks | 0 | inherited from the handover, not reviewed |
+| `00132CF8` | entity_w42_h_select_band_action | 0 | inherited from the handover, not reviewed |
+| `00132E80` | entity_act_f_idle_turn | 0 | inherited from the handover, not reviewed |
+| `00132F80` | entity_act_f_select_next | 0 | inherited from the handover, not reviewed |
+| `00133098` | entity_act_f_strafe_circle | 0 | inherited from the handover, not reviewed |
+| `00133290` | entity_act_f_dash_attack | 0 | inherited from the handover, not reviewed |
+| `00133648` | entity_act_f_launch_jump | 0 | inherited from the handover, not reviewed |
+| `001336D8` | entity_act_f_on_hit_a | 0 | inherited from the handover, not reviewed |
+| `001336E0` | entity_act_f_on_hit_bc | 0 | inherited from the handover, not reviewed |
+| `00133750` | entity_act_f_retreat | 0 | inherited from the handover, not reviewed |
+| `00133868` | entity_act_f_jump_arc | 0 | inherited from the handover, not reviewed |
+| `001339F8` | entity_act_f_init_wings | 0 | inherited from the handover, not reviewed |
+| `00133F28` | entity_w44_e_death_fall | 0 | inherited from the handover, not reviewed |
+| `00134070` | player_motion_idle_blend | 0 | inherited from the handover, not reviewed |
+| `00134088` | player_idle_enter | 0 | inherited from the handover, not reviewed |
+| `00134090` | player_idle_wait | 0 | inherited from the handover, not reviewed |
+| `00134160` | entity_w46_b_idle_effect_step | 0 | inherited from the handover, not reviewed |
+| `00134298` | player_idle_reset | 0 | inherited from the handover, not reviewed |
+| `001342C8` | player_check_reset | 0 | inherited from the handover, not reviewed |
+| `00134310` | player_check_idle_state | 0 | inherited from the handover, not reviewed |
+| `00134358` | entity_w46_b_turn_bone_aim | 0 | inherited from the handover, not reviewed |
+| `001343E8` | player_init_alert | 0 | inherited from the handover, not reviewed |
+| `00134460` | entity_w46_b_is_parent_alert_type | 0 | inherited from the handover, not reviewed |
+| `00134480` | player_alert_noop | 0 | inherited from the handover, not reviewed |
+| `00134618` | player_alert_parent | 0 | inherited from the handover, not reviewed |
+| `00134690` | player_enable_hit_handler | 0 | inherited from the handover, not reviewed |
+| `001346D0` | player_record_hit | 0 | inherited from the handover, not reviewed |
+| `00134718` | entity_w46_b_on_hit_reset_hp | 0 | inherited from the handover, not reviewed |
+| `00134730` | player_enter_debug_move | 0 | inherited from the handover, not reviewed |
+| `001348B8` | player_init_combat | 0 | inherited from the handover, not reviewed |
+| `00134958` | entity_w46_b_combat_wander | 0 | inherited from the handover, not reviewed |
+| `00134B60` | player_find_alert_node | 0 | inherited from the handover, not reviewed |
+| `00134DB0` | entity_w37_e_combat_advance | 0 | inherited from the handover, not reviewed |
+| `00134F70` | entity_w46_b_combat_attack_step | 0 | inherited from the handover, not reviewed |
+| `00135158` | entity_w37_e_recover_push | 0 | inherited from the handover, not reviewed |
+| `001352B8` | player_combat_alert_turn | 0 | inherited from the handover, not reviewed |
+| `00135378` | entity_w46_b_combat_face_target | 0 | inherited from the handover, not reviewed |
+| `00135540` | player_combat_pause | 0 | inherited from the handover, not reviewed |
+| `00135570` | player_combat_check_reset | 0 | inherited from the handover, not reviewed |
+| `001355B8` | player_combat_on_event | 0 | inherited from the handover, not reviewed |
+| `00135610` | entity_w48_i_player_alert_blend | 0 | inherited from the handover, not reviewed |
+| `001356B0` | entity_w48_i_player_alert_push | 0 | inherited from the handover, not reviewed |
+| `00135740` | model_combat_on_damage | 0 | inherited from the handover, not reviewed |
+| `00135810` | model_combat_can_attack | 0 | inherited from the handover, not reviewed |
+| `00135900` | model_combat_apply_push | 0 | inherited from the handover, not reviewed |
+| `00135958` | model_combat_step_push | 0 | inherited from the handover, not reviewed |
+| `00135A50` | model_combat_idle | 0 | inherited from the handover, not reviewed |
+| `00135AA8` | model_combat_turn_to_attack | 0 | inherited from the handover, not reviewed |
+| `00135AF0` | model_combat_wait_attack | 0 | inherited from the handover, not reviewed |
+| `00135B88` | model_combat_decide_near | 0 | inherited from the handover, not reviewed |
+| `00135C50` | model_combat_decide_mid | 0 | inherited from the handover, not reviewed |
+| `00135D08` | model_combat_decide_far | 0 | inherited from the handover, not reviewed |
+| `00135DC0` | model_combat_approach | 0 | inherited from the handover, not reviewed |
+| `00135FE0` | model_combat_dodge_back | 0 | inherited from the handover, not reviewed |
+| `00136058` | model_combat_dodge_right | 0 | inherited from the handover, not reviewed |
+| `001360A0` | model_combat_dodge_left | 0 | inherited from the handover, not reviewed |
+| `001360E8` | model_combat_lunge | 0 | inherited from the handover, not reviewed |
+| `001361B0` | model_w48_d_charge_attack | 0 | inherited from the handover, not reviewed |
+| `001363C0` | model_combat_slash | 0 | inherited from the handover, not reviewed |
+| `001365A0` | model_combat_combo_slash | 0 | inherited from the handover, not reviewed |
+| `001368A0` | model_combat_pause | 0 | inherited from the handover, not reviewed |
+| `001368D8` | model_combat_update_a | 0 | inherited from the handover, not reviewed |
+| `00136920` | model_combat_update_b | 0 | inherited from the handover, not reviewed |
+| `00136968` | model_combat_on_hit | 0 | inherited from the handover, not reviewed |
+| `00136B18` | model_combat_evade_check | 0 | inherited from the handover, not reviewed |
+| `00136D10` | model_combat_play_idle | 0 | inherited from the handover, not reviewed |
+| `00136E18` | model_combat_arena_push | 0 | inherited from the handover, not reviewed |
+| `00136EC0` | model_behav_arena_effect | 0 | inherited from the handover, not reviewed |
+| `00136F50` | model_w48_d_can_dodge_or_turn | 0 | inherited from the handover, not reviewed |
+| `001371C0` | model_behav_try_dodge | 0 | inherited from the handover, not reviewed |
+| `001372E8` | model_behav_can_dodge_dir | 0 | inherited from the handover, not reviewed |
+| `001375E8` | model_behav_stalk_approach | 0 | inherited from the handover, not reviewed |
+| `00137658` | model_behav_stalk_wait | 0 | inherited from the handover, not reviewed |
+| `00137750` | model_behav_stalk_retreat | 0 | inherited from the handover, not reviewed |
+| `001377C8` | model_behav_stalk_attack | 0 | inherited from the handover, not reviewed |
+| `00137878` | model_behav_stalk_on_damage | 0 | inherited from the handover, not reviewed |
+| `001378D0` | model_behav_stalk_update | 0 | inherited from the handover, not reviewed |
+| `00137A10` | model_behav_sentinel_idle | 0 | inherited from the handover, not reviewed |
+| `00138370` | model_w46_i_sentinel_beam | 0 | inherited from the handover, not reviewed |
+| `00138540` | model_behav_sentinel_update | 0 | inherited from the handover, not reviewed |
+| `001385E8` | model_behav_sentinel_clear_beam | 0 | inherited from the handover, not reviewed |
+| `001385F8` | model_behav_sentinel_on_damage | 0 | inherited from the handover, not reviewed |
+| `00138690` | model_w46_i_sentinel_on_alert | 0 | inherited from the handover, not reviewed |
+| `001386A0` | model_behav_sentinel_on_death | 0 | inherited from the handover, not reviewed |
+| `001386E8` | model_behav_calc_beam_origin | 0 | inherited from the handover, not reviewed |
+| `00138780` | model_behav_update_beam_pos | 0 | inherited from the handover, not reviewed |
+| `001387A0` | model_behav_get_beam_alpha | 0 | inherited from the handover, not reviewed |
+| `001387C0` | model_w46_i_sentinel_set_beam_alpha | 0 | inherited from the handover, not reviewed |
+| `00138800` | model_behav_step_wing_flap | 0 | inherited from the handover, not reviewed |
+| `00138860` | model_w41_d_sentinel_start_dash | 0 | inherited from the handover, not reviewed |
+| `001388E8` | model_w41_d_init_biped | 0 | inherited from the handover, not reviewed |
+| `001389B8` | model_w41_d_idle_or_approach | 0 | inherited from the handover, not reviewed |
+| `00138A20` | model_w41_d_patrol | 0 | inherited from the handover, not reviewed |
+| `00138BE0` | model_w28_f_walk_approach | 0 | inherited from the handover, not reviewed |
+| `00138CB0` | model_w28_f_turn_to_target | 0 | inherited from the handover, not reviewed |
+| `00138D50` | model_w28_f_melee_attack | 0 | inherited from the handover, not reviewed |
+| `00138E90` | model_w28_f_leap_attack | 0 | inherited from the handover, not reviewed |
+| `00139050` | model_w28_f_on_damage | 0 | inherited from the handover, not reviewed |
+| `001390E8` | model_w28_f_on_alert | 0 | inherited from the handover, not reviewed |
+| `001390F8` | model_w28_f_on_death | 0 | inherited from the handover, not reviewed |
+| `00139148` | model_w28_f_sub_nop | 0 | inherited from the handover, not reviewed |
+| `00139150` | model_w28_f_sub_blend_idle | 0 | inherited from the handover, not reviewed |
+| `00139170` | model_w28_f_sub_watch_target | 0 | inherited from the handover, not reviewed |
+| `001392A8` | model_w28_f_sub_roar_attack | 0 | inherited from the handover, not reviewed |
+| `00139450` | model_w28_f_sub_damage_idle | 0 | inherited from the handover, not reviewed |
+| `00139488` | model_w28_f_on_update | 0 | inherited from the handover, not reviewed |
+| `00139560` | model_w28_f_face_target | 0 | inherited from the handover, not reviewed |
+| `00139608` | model_w28_f_step_idle_anim | 0 | inherited from the handover, not reviewed |
+| `00139640` | model_w28_f_reset_walk | 0 | inherited from the handover, not reviewed |
+| `00139650` | model_w28_f_step_walk_cycle | 0 | inherited from the handover, not reviewed |
+| `001397D0` | model_w32_a_reset_turn | 0 | inherited from the handover, not reviewed |
+| `001397E0` | model_w32_a_step_turn_cycle | 0 | inherited from the handover, not reviewed |
+| `001399B8` | model_w32_a_calc_clamped_turn_yaw | 0 | inherited from the handover, not reviewed |
+| `00139A70` | model_w32_a_aim_head | 0 | inherited from the handover, not reviewed |
+| `00139AD0` | model_w32_a_aim_jaw | 0 | inherited from the handover, not reviewed |
+| `00139AF8` | model_w32_a_get_target_band_and_aim | 0 | inherited from the handover, not reviewed |
+| `00139B38` | model_w43_h_queue_band_step_handler | 0 | inherited from the handover, not reviewed |
+| `00139C28` | model_w32_a_play_step_sfx_on_frames | 0 | inherited from the handover, not reviewed |
+| `00139C98` | model_w32_a_set_sub_handler | 0 | inherited from the handover, not reviewed |
+| `00139CA8` | model_act_a_init_handlers | 0 | inherited from the handover, not reviewed |
+| `00139D10` | model_act_a_idle_anim | 0 | inherited from the handover, not reviewed |
+| `00139D28` | model_act_a_patrol_turn | 0 | inherited from the handover, not reviewed |
+| `00139E70` | model_act_a_check_alert | 0 | inherited from the handover, not reviewed |
+| `00139EE0` | model_w43_e_approach_step | 0 | inherited from the handover, not reviewed |
+| `0013A1A0` | model_act_a_attack_step | 0 | inherited from the handover, not reviewed |
+| `0013A2C0` | model_act_a_on_update | 0 | inherited from the handover, not reviewed |
+| `0013A2C8` | model_act_a_on_damage | 0 | inherited from the handover, not reviewed |
+| `0013A310` | model_act_a_on_alert | 0 | inherited from the handover, not reviewed |
+| `0013A368` | model_act_a_on_death | 0 | inherited from the handover, not reviewed |
+| `0013A3B8` | model_act_a_step_turn_anim | 0 | inherited from the handover, not reviewed |
+| `0013A410` | model_act_a_init_flyer | 0 | inherited from the handover, not reviewed |
+| `0013A888` | model_act_a_flyer_move | 0 | inherited from the handover, not reviewed |
+| `0013AD40` | collision_w41_f_flyer_hover_step | 0 | inherited from the handover, not reviewed |
+| `0013AEA0` | collision_w39_h_wing_attack | 0 | inherited from the handover, not reviewed |
+| `0013B170` | collision_w39_h_flyer_update | 0 | inherited from the handover, not reviewed |
+| `0013B218` | script_behav_hit_return_a | 0 | inherited from the handover, not reviewed |
+| `0013B260` | script_behav_burst_run | 0 | inherited from the handover, not reviewed |
+| `0013B268` | script_behav_hit_return_b | 0 | inherited from the handover, not reviewed |
+| `0013B2B0` | collision_w47_g_flyer_fall_step | 0 | inherited from the handover, not reviewed |
+| `0013B370` | script_behav_set_handlers_a | 0 | inherited from the handover, not reviewed |
+| `0013B3A0` | script_behav_set_handlers_b | 0 | inherited from the handover, not reviewed |
+| `0013B3D0` | script_behav_set_anchor_range | 0 | inherited from the handover, not reviewed |
+| `0013B3F0` | script_behav_is_within_anchor | 0 | inherited from the handover, not reviewed |
+| `0013B438` | collision_w47_g_steer_from_front_peer | 0 | inherited from the handover, not reviewed |
+| `0013B5B0` | script_behav_find_front_peer | 0 | inherited from the handover, not reviewed |
+| `0013B700` | script_behav_init_action_timer | 0 | inherited from the handover, not reviewed |
+| `0013B748` | script_behav_init_guard | 0 | inherited from the handover, not reviewed |
+| `0013B7E0` | script_behav_guard_idle_enter | 0 | inherited from the handover, not reviewed |
+| `0013B840` | script_behav_guard_patrol | 0 | inherited from the handover, not reviewed |
+| `0013BA50` | script_behav_guard_alert | 0 | inherited from the handover, not reviewed |
+| `0013BBC8` | script_behav_guard_attack | 0 | inherited from the handover, not reviewed |
+| `0013BD28` | script_behav_guard_attack_end | 0 | inherited from the handover, not reviewed |
+| `0013C258` | script_behav_guard_turn_wait | 0 | inherited from the handover, not reviewed |
+| `0013C318` | script_behav_guard_update | 0 | inherited from the handover, not reviewed |
+| `0013C320` | script_behav_guard_on_hit | 0 | inherited from the handover, not reviewed |
+| `0013C390` | script_behav_guard_on_damage | 0 | inherited from the handover, not reviewed |
+| `0013C3E8` | script_behav_guard_reset_anim | 0 | inherited from the handover, not reviewed |
+| `0013C438` | script_behav_set_shield_flag | 0 | inherited from the handover, not reviewed |
+| `0013C450` | script_behav_is_shield_up | 0 | inherited from the handover, not reviewed |
+| `0013C468` | script_behav_drop_shield | 0 | inherited from the handover, not reviewed |
+| `0013C4E0` | script_behav_drop_shield_zero | 0 | inherited from the handover, not reviewed |
+| `0013C510` | collision_w47_i_boss_init | 0 | inherited from the handover, not reviewed |
+| `0013C658` | script_behav_boss_idle | 0 | inherited from the handover, not reviewed |
+| `0013C6D8` | script_behav_boss_alert | 0 | inherited from the handover, not reviewed |
+| `0013C750` | collision_w42_i_boss_strike | 0 | inherited from the handover, not reviewed |
+| `0013C9A8` | collision_w29_d_boss_patrol | 0 | inherited from the handover, not reviewed |
+| `0013CA60` | collision_w29_d_boss_attack | 0 | inherited from the handover, not reviewed |
+| `0013CAE8` | collision_w29_d_boss_attack_recover | 0 | inherited from the handover, not reviewed |
+| `0013CB60` | collision_w29_d_update | 0 | inherited from the handover, not reviewed |
+| `0013CC20` | collision_w29_d_on_sight | 0 | inherited from the handover, not reviewed |
+| `0013CC68` | collision_w29_d_on_alert | 0 | inherited from the handover, not reviewed |
+| `0013CCE8` | collision_w29_d_check_guard | 0 | inherited from the handover, not reviewed |
+| `0013CD68` | collision_w29_d_on_hit | 0 | inherited from the handover, not reviewed |
+| `0013CDD0` | collision_w29_d_on_damage | 0 | inherited from the handover, not reviewed |
+| `0013D068` | collision_w29_d_sub_step_1 | 0 | inherited from the handover, not reviewed |
+| `0013D378` | collision_w41_g_ease_bone_aim | 0 | inherited from the handover, not reviewed |
+| `0013D440` | collision_w31_f_init_parts | 0 | inherited from the handover, not reviewed |
+| `0013D480` | collision_w31_f_set_track_flag | 0 | inherited from the handover, not reviewed |
+| `0013D488` | collision_w31_f_set_sub_mode | 0 | inherited from the handover, not reviewed |
+| `0013D498` | collision_w31_f_get_anim_channel | 0 | inherited from the handover, not reviewed |
+| `0013D4A8` | collision_w31_f_is_channel_anim_finished | 0 | inherited from the handover, not reviewed |
+| `0013D4D0` | collision_w42_d_play_channel_anim_a | 0 | inherited from the handover, not reviewed |
+| `0013D550` | collision_w42_d_play_channel_anim_b | 0 | inherited from the handover, not reviewed |
+| `0013D5D0` | collision_w31_f_init_ctrl | 0 | inherited from the handover, not reviewed |
+| `0013D688` | collision_w47_i_part_idle | 0 | inherited from the handover, not reviewed |
+| `0013D7A8` | collision_w31_f_step_update | 0 | inherited from the handover, not reviewed |
+| `0013D7D8` | collision_w31_f_on_hit | 0 | inherited from the handover, not reviewed |
+| `0013D820` | collision_w31_f_on_damage | 0 | inherited from the handover, not reviewed |
+| `0013D828` | collision_w31_f_reset_motion_timers | 0 | inherited from the handover, not reviewed |
+| `0013DEE8` | collision_w36_b_should_engage_target | 0 | inherited from the handover, not reviewed |
+| `0013E410` | collision_w47_h_flyer_attack | 0 | inherited from the handover, not reviewed |
+| `0013E678` | collision_act_a_wing_flap_update | 0 | inherited from the handover, not reviewed |
+| `0013E758` | collision_act_a_free_voice | 0 | inherited from the handover, not reviewed |
+| `0013E760` | collision_w47_h_fall_and_deactivate | 0 | inherited from the handover, not reviewed |
+| `0013E818` | collision_act_a_alloc_voice | 0 | inherited from the handover, not reviewed |
+| `0013E838` | collision_w47_h_all_parts_clear | 0 | inherited from the handover, not reviewed |
+| `0013E8C8` | collision_act_a_sync_spawn_pos | 0 | inherited from the handover, not reviewed |
+| `0013E928` | collision_act_a_has_active_track | 0 | inherited from the handover, not reviewed |
+| `0013E990` | collision_act_a_steer_approach | 0 | inherited from the handover, not reviewed |
+| `0013EE58` | collision_act_a_attack | 0 | inherited from the handover, not reviewed |
+| `0013EFF8` | collision_act_a_push_recover | 0 | inherited from the handover, not reviewed |
+| `0013F068` | collision_w37_a_fall_step | 0 | inherited from the handover, not reviewed |
+| `0013F128` | collision_w37_a_wing_flap_update | 0 | inherited from the handover, not reviewed |
+| `0013F258` | collision_w37_a_free_voice | 0 | inherited from the handover, not reviewed |
+| `0013F260` | collision_w37_a_alloc_voice | 0 | inherited from the handover, not reviewed |
+| `0013F280` | collision_w37_a_stop_voice | 0 | inherited from the handover, not reviewed |
+| `0013F288` | collision_w37_a_ease_wing_rot | 0 | inherited from the handover, not reviewed |
+| `0013F2D8` | collision_w37_a_set_wings_active | 0 | inherited from the handover, not reviewed |
+| `0013F318` | collision_w37_a_init_serpent | 0 | inherited from the handover, not reviewed |
+| `0013F360` | collision_act_b_idle_nop | 0 | inherited from the handover, not reviewed |
+| `0013F368` | collision_act_b_on_die | 0 | inherited from the handover, not reviewed |
+| `0013F3A0` | collision_act_b_on_hit | 0 | inherited from the handover, not reviewed |
+| `0013F3B0` | collision_w47_b_serpent_fall_step | 0 | inherited from the handover, not reviewed |
+| `0013F468` | collision_act_b_sync_parent_flag | 0 | inherited from the handover, not reviewed |
+| `0013F580` | collision_act_b_boss_idle | 0 | inherited from the handover, not reviewed |
+| `0013F748` | collision_act_b_boss_attack | 0 | inherited from the handover, not reviewed |
+| `0013FA88` | collision_act_b_boss_release | 0 | inherited from the handover, not reviewed |
+| `0013FAC8` | collision_act_b_boss_sync_parts | 0 | inherited from the handover, not reviewed |
+| `0013FBB8` | collision_act_b_sync_part_hp | 0 | inherited from the handover, not reviewed |
+| `0013FBF8` | collision_act_b_boss_on_die | 0 | inherited from the handover, not reviewed |
+| `0013FF70` | collision_act_c_ease_tail_pitch_zero | 0 | inherited from the handover, not reviewed |
+| `00140098` | collision_act_c_calc_head_target | 0 | inherited from the handover, not reviewed |
+| `00140160` | collision_act_c_debug_move_head | 0 | inherited from the handover, not reviewed |
+| `00140698` | collision_act_c_clamp_bone_euler | 0 | inherited from the handover, not reviewed |
+| `00140868` | collision_w46_c_init_boss_part | 0 | inherited from the handover, not reviewed |
+| `00140918` | collision_act_c_part_idle | 0 | inherited from the handover, not reviewed |
+| `00140920` | collision_act_c_part_update | 0 | inherited from the handover, not reviewed |
+| `00140978` | collision_act_c_part_on_hit | 0 | inherited from the handover, not reviewed |
+| `00140A90` | player_behav_check_owner_hit | 0 | inherited from the handover, not reviewed |
+| `00140AA8` | player_behav_copy_parent_bone | 0 | inherited from the handover, not reviewed |
+| `00140AC0` | collision_w46_c_flyer_init | 0 | inherited from the handover, not reviewed |
+| `00140B88` | player_flyer_perch_wait | 0 | inherited from the handover, not reviewed |
+| `00140D00` | collision_w46_c_flyer_turn_back | 0 | inherited from the handover, not reviewed |
+| `00140DD8` | player_flyer_dispatch | 0 | inherited from the handover, not reviewed |
+| `00140E00` | collision_w46_c_flyer_chase | 0 | inherited from the handover, not reviewed |
+| `00140F10` | player_flyer_return_anchor | 0 | inherited from the handover, not reviewed |
+| `00140FB8` | player_flyer_hover_attack | 0 | inherited from the handover, not reviewed |
+| `001413B0` | player_flyer_on_hit | 0 | inherited from the handover, not reviewed |
+| `00141410` | player_flyer_on_die | 0 | inherited from the handover, not reviewed |
+| `001416A8` | player_flyer_noop_a | 0 | inherited from the handover, not reviewed |
+| `001416B0` | player_flyer_noop_b | 0 | inherited from the handover, not reviewed |
+| `00141748` | player_stalker_idle | 0 | inherited from the handover, not reviewed |
+| `00141E20` | player_stalker_hover_pause | 0 | inherited from the handover, not reviewed |
+| `00142058` | map_w48_b_stalker_spit_attack | 0 | inherited from the handover, not reviewed |
+| `001423E0` | map_w48_b_stalker_leap_attack | 0 | inherited from the handover, not reviewed |
+| `00142570` | player_stalker_calc_leap_vel | 0 | inherited from the handover, not reviewed |
+| `00142600` | player_stalker_on_die_fx | 0 | inherited from the handover, not reviewed |
+| `00142608` | player_stalker_on_hit | 0 | inherited from the handover, not reviewed |
+| `00142668` | player_stalker_on_event | 0 | inherited from the handover, not reviewed |
+| `001426D0` | player_stalker_on_die | 0 | inherited from the handover, not reviewed |
+| `00142718` | map_w31_j_stalker_update | 0 | inherited from the handover, not reviewed |
+| `00142770` | map_w31_j_stalker_nop | 0 | inherited from the handover, not reviewed |
+| `00142778` | map_w31_j_stalker_get_chase_fn | 0 | inherited from the handover, not reviewed |
+| `00142860` | map_w31_j_stalker_update_orb | 0 | inherited from the handover, not reviewed |
+| `00142900` | map_w31_j_stalker_clear_orb | 0 | inherited from the handover, not reviewed |
+| `00142920` | map_w31_j_sentry_init | 0 | inherited from the handover, not reviewed |
+| `001429F0` | map_w31_j_sentry_action | 0 | inherited from the handover, not reviewed |
+| `00142C38` | sentry_scout_idle | 0 | inherited from the handover, not reviewed |
+| `00142CE0` | sentry_scout_attack_a | 0 | inherited from the handover, not reviewed |
+| `00142DF0` | sentry_scout_attack_b | 0 | inherited from the handover, not reviewed |
+| `00142F20` | sentry_scout_wait | 0 | inherited from the handover, not reviewed |
+| `00142F88` | map_w48_b_sentry_track | 0 | inherited from the handover, not reviewed |
+| `001430E0` | sentry_scout_update | 0 | inherited from the handover, not reviewed |
+| `001431A0` | map_w48_b_sentry_on_hit | 0 | inherited from the handover, not reviewed |
+| `00143230` | sentry_scout_on_death | 0 | inherited from the handover, not reviewed |
+| `00143280` | sentry_scout_set_cooldown | 0 | inherited from the handover, not reviewed |
+| `001432D8` | sentry_scout_cooldown_ready | 0 | inherited from the handover, not reviewed |
+| `001432E8` | map_w48_b_sentry_fire_shot | 0 | inherited from the handover, not reviewed |
+| `001433C0` | colossus_idle_sleep | 0 | inherited from the handover, not reviewed |
+| `00143420` | colossus_walk_alert | 0 | inherited from the handover, not reviewed |
+| `001435C8` | colossus_patrol_step | 0 | inherited from the handover, not reviewed |
+| `00143710` | colossus_select_attack | 0 | inherited from the handover, not reviewed |
+| `00143790` | map_w37_d_colossus_melee_attack | 0 | inherited from the handover, not reviewed |
+| `00143968` | map_w37_d_colossus_beam_attack | 0 | inherited from the handover, not reviewed |
+| `00143C10` | map_w37_d_colossus_hover_wait | 0 | inherited from the handover, not reviewed |
+| `00143D00` | colossus_hover_track | 0 | inherited from the handover, not reviewed |
+| `00143D88` | map_w47_j_colossus_slam_attack | 0 | inherited from the handover, not reviewed |
+| `00143EB8` | colossus_update | 0 | inherited from the handover, not reviewed |
+| `00143F10` | colossus_on_die_fx | 0 | inherited from the handover, not reviewed |
+| `00143F18` | colossus_on_push | 0 | inherited from the handover, not reviewed |
+| `00143F70` | colossus_on_wake | 0 | inherited from the handover, not reviewed |
+| `00143FC8` | colossus_on_death | 0 | inherited from the handover, not reviewed |
+| `00144010` | colossus_set_core_visible | 0 | inherited from the handover, not reviewed |
+| `00144020` | colossus_aim_core_bone | 0 | inherited from the handover, not reviewed |
+| `001440A0` | colossus_update_bone_fx | 0 | inherited from the handover, not reviewed |
+| `00144100` | map_w47_j_colossus_update_bone_fx | 0 | inherited from the handover, not reviewed |
+| `001441B0` | bone_fx_release_all | 0 | inherited from the handover, not reviewed |
+| `001441F8` | bone_fx_release | 0 | inherited from the handover, not reviewed |
+| `00144308` | map_w38_g_hover_guard_drop_step | 0 | inherited from the handover, not reviewed |
+| `00144488` | map_w38_g_hover_guard_idle_step | 0 | inherited from the handover, not reviewed |
+| `00144930` | hover_entity_update | 0 | inherited from the handover, not reviewed |
+| `001449D0` | hover_entity_free_voice | 0 | inherited from the handover, not reviewed |
+| `001449D8` | hover_entity_on_hit | 0 | inherited from the handover, not reviewed |
+| `00144A48` | hover_entity_on_alert_rise | 0 | inherited from the handover, not reviewed |
+| `00144AE0` | hover_entity_on_death | 0 | inherited from the handover, not reviewed |
+| `00144B28` | map_w47_j_hover_knockback_step | 0 | inherited from the handover, not reviewed |
+| `00144BB8` | hover_entity_beacon_alerted | 0 | inherited from the handover, not reviewed |
+| `00144D18` | hover_entity_apply_velocity | 0 | inherited from the handover, not reviewed |
+| `00144D78` | map_w47_j_hover_ease_pitch | 0 | inherited from the handover, not reviewed |
+| `00144E48` | hover_entity_release_trail_fx | 0 | inherited from the handover, not reviewed |
+| `00144F10` | sentinel_beacon_idle | 0 | inherited from the handover, not reviewed |
+| `00144F18` | sentinel_beacon_update | 0 | inherited from the handover, not reviewed |
+| `00144F90` | map_w46_g_beacon_alert_step | 0 | inherited from the handover, not reviewed |
+| `00145038` | map_w46_g_beacon_shrink_step | 0 | inherited from the handover, not reviewed |
+| `001450F8` | sentinel_beacon_linked_active | 0 | inherited from the handover, not reviewed |
+| `00145120` | map_w46_g_guardian_init | 0 | inherited from the handover, not reviewed |
+| `00145208` | guardian_entity_step | 0 | inherited from the handover, not reviewed |
+| `00145238` | guardian_entity_enter_a | 0 | inherited from the handover, not reviewed |
+| `00145248` | guardian_entity_enter_b | 0 | inherited from the handover, not reviewed |
+| `00145258` | map_w30_f_idle_nop | 0 | inherited from the handover, not reviewed |
+| `00145260` | map_w30_f_patrol_step | 0 | inherited from the handover, not reviewed |
+| `00145428` | map_w30_f_choose_turn_dir | 0 | inherited from the handover, not reviewed |
+| `00145528` | map_w30_f_alert_dispatch | 0 | inherited from the handover, not reviewed |
+| `00145578` | map_w30_f_attack_step | 0 | inherited from the handover, not reviewed |
+| `00145760` | map_w35_j_leap_attack | 0 | inherited from the handover, not reviewed |
+| `00145918` | map_w35_j_calc_leap_vel | 0 | inherited from the handover, not reviewed |
+| `00145E08` | map_w35_j_check_target_in_sight | 0 | inherited from the handover, not reviewed |
+| `00145EA8` | map_w35_j_can_react_a | 0 | inherited from the handover, not reviewed |
+| `00145EC8` | map_w35_j_can_react_b | 0 | inherited from the handover, not reviewed |
+| `00145EE8` | map_w35_j_is_idle_anim | 0 | inherited from the handover, not reviewed |
+| `00145EF8` | map_zone_b_on_hit | 0 | inherited from the handover, not reviewed |
+| `00145F58` | map_zone_b_on_die | 0 | inherited from the handover, not reviewed |
+| `00145F70` | map_zone_b_play_idle_motion | 0 | inherited from the handover, not reviewed |
+| `00145FA8` | map_zone_b_set_jump_params | 0 | inherited from the handover, not reviewed |
+| `001462D8` | map_zone_b_spawn_jump_fx_a | 0 | inherited from the handover, not reviewed |
+| `001463F0` | map_zone_b_aim_head_bones | 0 | inherited from the handover, not reviewed |
+| `00146470` | map_zone_b_dispatch_enter_a | 0 | inherited from the handover, not reviewed |
+| `001464A8` | map_zone_b_init_b | 0 | inherited from the handover, not reviewed |
+| `001464E0` | map_zone_b_action_idle_b | 0 | inherited from the handover, not reviewed |
+| `00146598` | map_w46_f_patrol_swoop | 0 | inherited from the handover, not reviewed |
+| `00146888` | map_zone_b_action_attack_b | 0 | inherited from the handover, not reviewed |
+| `00146C20` | map_zone_b_action_swoop_b | 0 | inherited from the handover, not reviewed |
+| `00146DF8` | map_w46_f_calc_swoop_arc | 0 | inherited from the handover, not reviewed |
+| `00146F10` | map_w31_c_recover_push | 0 | inherited from the handover, not reviewed |
+| `00146F60` | map_w31_c_on_wake | 0 | inherited from the handover, not reviewed |
+| `00146FC0` | map_w31_c_init_hit_react | 0 | inherited from the handover, not reviewed |
+| `00146FD0` | map_w31_c_init_burst_die | 0 | inherited from the handover, not reviewed |
+| `00146FE0` | map_w39_g_init_behav | 0 | inherited from the handover, not reviewed |
+| `00147018` | map_w39_g_idle_step | 0 | inherited from the handover, not reviewed |
+| `001474C8` | map_w31_c_state_ambush | 0 | inherited from the handover, not reviewed |
+| `001475E0` | map_w43_f_ambush_wait | 0 | inherited from the handover, not reviewed |
+| `00147700` | map_w31_c_noop | 0 | inherited from the handover, not reviewed |
+| `00147708` | enemy_leap_slam | 0 | inherited from the handover, not reviewed |
+| `00147850` | enemy_leap_pursue | 0 | inherited from the handover, not reviewed |
+| `00147A28` | map_w46_f_leap_approach | 0 | inherited from the handover, not reviewed |
+| `00147CF8` | map_w46_f_calc_leap_vel | 0 | inherited from the handover, not reviewed |
+| `00147D88` | enemy_behav_step_sub | 0 | inherited from the handover, not reviewed |
+| `00147D90` | enemy_behav_recover_push | 0 | inherited from the handover, not reviewed |
+| `00147DE0` | enemy_behav_hit_react | 0 | inherited from the handover, not reviewed |
+| `00147EB8` | enemy_behav_burst_die | 0 | inherited from the handover, not reviewed |
+| `00147EC0` | enemy_check_strafe_input | 0 | inherited from the handover, not reviewed |
+| `00147F20` | enemy_set_orbit_dir | 0 | inherited from the handover, not reviewed |
+| `00147F78` | map_w46_a_strafe_orbit_step | 0 | inherited from the handover, not reviewed |
+| `00148210` | enemy_update_strafe_approach | 0 | inherited from the handover, not reviewed |
+| `00148330` | enemy_flip_orbit_dir | 0 | inherited from the handover, not reviewed |
+| `00148360` | map_w46_a_flyer_init | 0 | inherited from the handover, not reviewed |
+| `001483E8` | enemy_flyer_idle | 0 | inherited from the handover, not reviewed |
+| `00148470` | map_w38_h_flyer_takeoff | 0 | inherited from the handover, not reviewed |
+| `001485A8` | map_w43_a_flyer_hover | 0 | inherited from the handover, not reviewed |
+| `001486F0` | map_w38_h_flyer_spit_attack | 0 | inherited from the handover, not reviewed |
+| `001488A0` | enemy_flyer_swoop | 0 | inherited from the handover, not reviewed |
+| `00148AB8` | enemy_flyer_pause | 0 | inherited from the handover, not reviewed |
+| `00148B00` | enemy_flyer_on_hit | 0 | inherited from the handover, not reviewed |
+| `00148B60` | enemy_flyer_on_wake | 0 | inherited from the handover, not reviewed |
+| `00148BB0` | enemy_stalker_init | 0 | inherited from the handover, not reviewed |
+| `00148BE0` | enemy_stalker_patrol | 0 | inherited from the handover, not reviewed |
+| `00148D28` | enemy_stalker_wait | 0 | inherited from the handover, not reviewed |
+| `00148DB8` | map_w46_a_stalker_die_step | 0 | inherited from the handover, not reviewed |
+| `00148EE8` | enemy_stalker_die_fade | 0 | inherited from the handover, not reviewed |
+| `00148F40` | map_w46_a_beholder_init | 0 | inherited from the handover, not reviewed |
+| `00148FF8` | enemy_hover_orbit | 0 | inherited from the handover, not reviewed |
+| `001490B0` | map_w46_a_beholder_hover_step | 0 | inherited from the handover, not reviewed |
+| `00149170` | map_w46_a_beholder_beam_step | 0 | inherited from the handover, not reviewed |
+| `001492D0` | map_beholder_update_eye | 0 | inherited from the handover, not reviewed |
+| `001493F8` | map_beholder_on_hit | 0 | inherited from the handover, not reviewed |
+| `00149498` | map_beholder_on_extra | 0 | inherited from the handover, not reviewed |
+| `001494A0` | map_w46_a_beholder_die_step | 0 | inherited from the handover, not reviewed |
+| `001496E8` | map_beholder_set_hover_params | 0 | inherited from the handover, not reviewed |
+| `001497D0` | map_beholder_spawn_beam | 0 | inherited from the handover, not reviewed |
+| `00149880` | map_beholder_set_voice | 0 | inherited from the handover, not reviewed |
+| `001498D8` | map_w46_a_sentry_init | 0 | inherited from the handover, not reviewed |
+| `00149920` | map_sentry_action_idle | 0 | inherited from the handover, not reviewed |
+| `00149978` | map_sentry_action_turn | 0 | inherited from the handover, not reviewed |
+| `00149AB8` | map_w47_j_sentry_action_attack | 0 | inherited from the handover, not reviewed |
+| `00149C10` | map_sentry_cleanup | 0 | inherited from the handover, not reviewed |
+| `00149C18` | map_sentry_on_hit | 0 | inherited from the handover, not reviewed |
+| `00149C60` | map_sentry_on_die | 0 | inherited from the handover, not reviewed |
+| `00149C80` | map_lurker_init | 0 | inherited from the handover, not reviewed |
+| `00149D50` | map_lurker_action_idle | 0 | inherited from the handover, not reviewed |
+| `00149DD8` | map_lurker_action_alert | 0 | inherited from the handover, not reviewed |
+| `0014A0B8` | map_lurker_action_step | 0 | inherited from the handover, not reviewed |
+| `0014A3B0` | map_lurker_action_attack | 0 | inherited from the handover, not reviewed |
+| `0014A708` | map_w49_d_lurker_spit | 0 | inherited from the handover, not reviewed |
+| `0014A880` | map_lurker_cleanup | 0 | inherited from the handover, not reviewed |
+| `0014A8B0` | map_lurker_on_hit | 0 | inherited from the handover, not reviewed |
+| `0014A8F8` | map_lurker_on_extra | 0 | inherited from the handover, not reviewed |
+| `0014A940` | map_lurker_on_die | 0 | inherited from the handover, not reviewed |
+| `0014A948` | map_stalker_alloc_voice | 0 | inherited from the handover, not reviewed |
+| `0014A968` | map_w49_d_stalker_init | 0 | inherited from the handover, not reviewed |
+| `0014AA18` | map_stalker_action_init | 0 | inherited from the handover, not reviewed |
+| `0014AAA8` | map_stalker_action_emerge | 0 | inherited from the handover, not reviewed |
+| `0014ABE8` | map_stalker_action_chase | 0 | inherited from the handover, not reviewed |
+| `0014AD58` | map_stalker_action_wait | 0 | inherited from the handover, not reviewed |
+| `0014AE48` | map_stalker_cleanup | 0 | inherited from the handover, not reviewed |
+| `0014AE78` | map_stalker_on_hit | 0 | inherited from the handover, not reviewed |
+| `0014AF58` | map_stalker_on_die | 0 | inherited from the handover, not reviewed |
+| `0014AFA8` | map_stalker_action_submerge | 0 | inherited from the handover, not reviewed |
+| `0014B0D8` | map_stalker_set_phase | 0 | inherited from the handover, not reviewed |
+| `0014B0E0` | map_stalker_get_phase | 0 | inherited from the handover, not reviewed |
+| `0014B0E8` | map_stalker_reset_swim | 0 | inherited from the handover, not reviewed |
+| `0014B0F8` | map_w49_d_stalker_swim_step | 0 | inherited from the handover, not reviewed |
+| `0014B2C0` | map_w49_d_guardian_init | 0 | inherited from the handover, not reviewed |
+| `0014B338` | map_guardian_action_idle | 0 | inherited from the handover, not reviewed |
+| `0014B3A0` | map_guardian_branch_lunge | 0 | inherited from the handover, not reviewed |
+| `0014B3E0` | map_guardian_branch_approach | 0 | inherited from the handover, not reviewed |
+| `0014B420` | map_guardian_branch_patrol | 0 | inherited from the handover, not reviewed |
+| `0014B4C8` | map_guardian_branch_guard | 0 | inherited from the handover, not reviewed |
+| `0014B688` | map_w49_e_guardian_cast | 0 | inherited from the handover, not reviewed |
+| `0014B7C0` | map_guardian_action_approach | 0 | inherited from the handover, not reviewed |
+| `0014B898` | map_w49_e_guardian_combo | 0 | inherited from the handover, not reviewed |
+| `0014BA78` | map_guardian_action_lunge | 0 | inherited from the handover, not reviewed |
+| `0014BC00` | map_guardian_cleanup | 0 | inherited from the handover, not reviewed |
+| `0014BC40` | map_guardian_on_hit | 0 | inherited from the handover, not reviewed |
+| `0014BC88` | map_guardian_check_transitions | 0 | inherited from the handover, not reviewed |
+| `0014BCC8` | map_guardian_play_idle | 0 | inherited from the handover, not reviewed |
+| `0014BD10` | map_guardian_check_wait | 0 | inherited from the handover, not reviewed |
+| `0014BD50` | map_w44_a_reset_action | 0 | inherited from the handover, not reviewed |
+| `0014BD60` | map_w44_a_reset_timers | 0 | inherited from the handover, not reviewed |
+| `0014BD70` | map_w44_a_guardian_chase_step | 0 | inherited from the handover, not reviewed |
+| `0014BF40` | map_w30_b_nop | 0 | inherited from the handover, not reviewed |
+| `0014BF48` | map_w30_b_init | 0 | inherited from the handover, not reviewed |
+| `0014BFE0` | map_w30_b_special_action | 0 | inherited from the handover, not reviewed |
+| `0014C220` | map_w30_b_attack_action | 0 | inherited from the handover, not reviewed |
+| `0014C380` | map_w30_b_on_hit | 0 | inherited from the handover, not reviewed |
+| `0014C3F8` | map_w30_b_on_die | 0 | inherited from the handover, not reviewed |
+| `0014C4D8` | mapobj_step_idle_motion | 0 | inherited from the handover, not reviewed |
+| `0014C4F8` | mapobj_nop_action | 0 | inherited from the handover, not reviewed |
+| `0014C500` | mapobj_step_chase_motion | 0 | inherited from the handover, not reviewed |
+| `0014C560` | mapobj_update_primary | 0 | inherited from the handover, not reviewed |
+| `0014C5E8` | mapobj_register_callbacks | 0 | inherited from the handover, not reviewed |
+| `0014C620` | mapobj_trigger_death_fx | 0 | inherited from the handover, not reviewed |
+| `0014C630` | mapobj_spawn_bone17_fx | 0 | inherited from the handover, not reviewed |
+| `0014C658` | map_w49_e_mapobj_attack_step | 0 | inherited from the handover, not reviewed |
+| `0014C748` | mapobj_toggle_attack_anim | 0 | inherited from the handover, not reviewed |
+| `0014C760` | mapobj_blend_idle_anim | 0 | inherited from the handover, not reviewed |
+| `0014C790` | mapobj_aim_upper_bones | 0 | inherited from the handover, not reviewed |
+| `0014C810` | mapobj_set_action | 0 | inherited from the handover, not reviewed |
+| `0014C820` | mapobj_set_action_if_changed | 0 | inherited from the handover, not reviewed |
+| `0014C840` | map_w49_e_winged_init | 0 | inherited from the handover, not reviewed |
+| `0014C968` | mapobj_winged_hover_rise | 0 | inherited from the handover, not reviewed |
+| `0014CA60` | map_w49_e_winged_hover | 0 | inherited from the handover, not reviewed |
+| `0014CC10` | mapobj_winged_retreat | 0 | inherited from the handover, not reviewed |
+| `0014CC68` | mapobj_winged_finish_step | 0 | inherited from the handover, not reviewed |
+| `0014CCD0` | mapobj_winged_turn_and_fly | 0 | inherited from the handover, not reviewed |
+| `0014CD88` | map_w48_e_wing_strafe_shoot | 0 | inherited from the handover, not reviewed |
+| `0014CF60` | map_w48_e_winged_fire_spell | 0 | inherited from the handover, not reviewed |
+| `0014D028` | mapobj_winged_spawn_bone14_fx | 0 | inherited from the handover, not reviewed |
+| `0014D050` | mapobj_winged_toggle_shot_anim | 0 | inherited from the handover, not reviewed |
+| `0014D068` | mapobj_winged_blend_idle | 0 | inherited from the handover, not reviewed |
+| `0014D098` | mapobj_winged_update | 0 | inherited from the handover, not reviewed |
+| `0014D138` | mapobj_winged_aim_bones | 0 | inherited from the handover, not reviewed |
+| `0014D1E0` | mapobj_winged_update_wings | 0 | inherited from the handover, not reviewed |
+| `0014D338` | mapobj_winged_on_hit | 0 | inherited from the handover, not reviewed |
+| `0014D378` | mapobj_winged_nop | 0 | inherited from the handover, not reviewed |
+| `0014D380` | mapobj_winged_on_damage | 0 | inherited from the handover, not reviewed |
+| `0014D3D0` | map_w44_a_wing_play_idle | 0 | inherited from the handover, not reviewed |
+| `0014D3F0` | map_w44_a_wing_nop | 0 | inherited from the handover, not reviewed |
+| `0014D3F8` | map_w44_a_wing_strafe_step | 0 | inherited from the handover, not reviewed |
+| `0014D510` | map_w44_a_wing_calc_strafe_sign | 0 | inherited from the handover, not reviewed |
+| `0014D5F0` | map_w31_b_idle_step | 0 | inherited from the handover, not reviewed |
+| `0014D650` | map_w31_b_move_forward_step | 0 | inherited from the handover, not reviewed |
+| `0014D6B0` | map_w31_b_rise_step | 0 | inherited from the handover, not reviewed |
+| `0014D7A0` | map_w31_b_descend_step | 0 | inherited from the handover, not reviewed |
+| `0014D890` | map_w31_b_select_action | 0 | inherited from the handover, not reviewed |
+| `0014D8D0` | map_w31_b_set_wing_bones_visible | 0 | inherited from the handover, not reviewed |
+| `0014D8E8` | map_w31_b_set_action | 0 | inherited from the handover, not reviewed |
+| `0014D8F8` | map_w31_b_set_action_if_changed | 0 | inherited from the handover, not reviewed |
+| `0014D918` | map_w31_b_get_target_height_diff | 0 | inherited from the handover, not reviewed |
+| `0014DA78` | map_w31_b_nop_init | 0 | inherited from the handover, not reviewed |
+| `0014DA80` | map_w31_b_approach_step | 0 | inherited from the handover, not reviewed |
+| `0014DAB8` | map_w31_b_nop_a | 0 | inherited from the handover, not reviewed |
+| `0014DAC0` | map_w31_b_nop_b | 0 | inherited from the handover, not reviewed |
+| `0014DAC8` | map_w44_a_flyer_pitch_step | 0 | inherited from the handover, not reviewed |
+| `0014DC98` | map_w45_c_flyer_yaw_step | 0 | inherited from the handover, not reviewed |
+| `0014DDD8` | map_w31_i_step_move_speed | 0 | inherited from the handover, not reviewed |
+| `0014DEA0` | map_w31_i_ease_move_speed | 0 | inherited from the handover, not reviewed |
+| `0014DEB8` | map_w31_i_set_cb_b | 0 | inherited from the handover, not reviewed |
+| `0014DEC8` | map_w31_i_set_cb_a | 0 | inherited from the handover, not reviewed |
+| `0014DED8` | map_w31_i_set_cb_c | 0 | inherited from the handover, not reviewed |
+| `0014DEE8` | map_w31_i_set_cb_c_if_changed | 0 | inherited from the handover, not reviewed |
+| `0014DF08` | map_w31_i_update_flyer | 0 | inherited from the handover, not reviewed |
+| `0014E0A8` | map_w31_i_update_wings | 0 | inherited from the handover, not reviewed |
+| `0014E118` | map_w30_c_nop_init | 0 | inherited from the handover, not reviewed |
+| `0014E120` | map_w30_c_cleanup_voice | 0 | inherited from the handover, not reviewed |
+| `0014E150` | map_w30_c_enter_state_a | 0 | inherited from the handover, not reviewed |
+| `0014E160` | map_w30_c_fall_and_deactivate | 0 | inherited from the handover, not reviewed |
+| `0014E248` | map_w30_c_nop_hit | 0 | inherited from the handover, not reviewed |
+| `0014E250` | map_w30_c_nop_die | 0 | inherited from the handover, not reviewed |
+| `0014E2C8` | map_w30_c_clear_effect | 0 | inherited from the handover, not reviewed |
+| `0014E3E8` | map_w30_c_flyer_idle_setup | 0 | inherited from the handover, not reviewed |
+| `0014E450` | map_w41_h_flyer_takeoff | 0 | inherited from the handover, not reviewed |
+| `0014E608` | map_w41_h_flyer_hover | 0 | inherited from the handover, not reviewed |
+| `0014E740` | mapobj_flyer_land_or_recover | 0 | inherited from the handover, not reviewed |
+| `0014E7A8` | mapobj_flyer_swoop_attack | 0 | inherited from the handover, not reviewed |
+| `0014E960` | mapobj_flyer_roost_attack | 0 | inherited from the handover, not reviewed |
+| `0014EA70` | mapobj_flyer_spawn_proj | 0 | inherited from the handover, not reviewed |
+| `0014EAD0` | mapobj_flyer_steer_to_goal | 0 | inherited from the handover, not reviewed |
+| `0014EDF8` | mapobj_flyer_check_aggro | 0 | inherited from the handover, not reviewed |
+| `0014EE68` | mapobj_flyer_check_slot_aggro | 0 | inherited from the handover, not reviewed |
+| `0014EEF0` | map_w48_e_flyer_evade_check | 0 | inherited from the handover, not reviewed |
+| `0014F160` | mapobj_flyer_on_hit | 0 | inherited from the handover, not reviewed |
+| `0014F1D8` | mapobj_flyer_on_die | 0 | inherited from the handover, not reviewed |
+| `0014F210` | mapobj_flyer_is_idle_state | 0 | inherited from the handover, not reviewed |
+| `0014F240` | mapobj_flyer_get_alert_level | 0 | inherited from the handover, not reviewed |
+| `0014F298` | mapobj_flyer_play_anim_a | 0 | inherited from the handover, not reviewed |
+| `0014F2E0` | mapobj_flyer_play_anim_b | 0 | inherited from the handover, not reviewed |
+| `0014F328` | mapobj_flyer_tilt_wings | 0 | inherited from the handover, not reviewed |
+| `0014F480` | mapobj_flyer_set_goal_pos | 0 | inherited from the handover, not reviewed |
+| `0014F490` | mapobj_flyer_set_orbit_goal | 0 | inherited from the handover, not reviewed |
+| `0014F5F8` | mapobj_flyer_start_death | 0 | inherited from the handover, not reviewed |
+| `0014F618` | mapobj_flyer_get_variant_idx | 0 | inherited from the handover, not reviewed |
+| `0014F680` | mapobj_drake_enter_init | 0 | inherited from the handover, not reviewed |
+| `0014F690` | mapobj_drake_init | 0 | inherited from the handover, not reviewed |
+| `0014F728` | mapobj_drake_idle | 0 | inherited from the handover, not reviewed |
+| `0014FA18` | map_w38_j_drake_update | 0 | inherited from the handover, not reviewed |
+| `0014FBA0` | mapobj_drake_set_aim_target | 0 | inherited from the handover, not reviewed |
+| `0014FBD0` | mapobj_drake_emit_breath | 0 | inherited from the handover, not reviewed |
+| `0014FC68` | mapobj_leap_move_step | 0 | inherited from the handover, not reviewed |
+| `0014FDF8` | mapobj_behav_get_default_mode | 0 | inherited from the handover, not reviewed |
+| `0014FE00` | effect_get_burst_count | 0 | inherited from the handover, not reviewed |
+| `0014FE08` | effect_burst_trigger | 0 | inherited from the handover, not reviewed |
+| `0014FE10` | effect_burst_run | 0 | inherited from the handover, not reviewed |
+| `0014FE30` | effect_burst_step | 0 | inherited from the handover, not reviewed |
+| `0014FF38` | effect_push_step_primary | 0 | inherited from the handover, not reviewed |
+| `0014FF58` | effect_sfx_motion_primary | 0 | inherited from the handover, not reviewed |
+| `0014FF78` | effect_motion_mask_primary | 0 | inherited from the handover, not reviewed |
+| `0014FF98` | effect_push_and_step_motion | 0 | inherited from the handover, not reviewed |
+| `00150070` | effect_sfx_and_step_motion | 0 | inherited from the handover, not reviewed |
+| `001501D8` | effect_free_voice_cb | 0 | inherited from the handover, not reviewed |
+| `001501E0` | effect_is_within_arena | 0 | inherited from the handover, not reviewed |
+| `00150220` | effect_set_origin | 0 | inherited from the handover, not reviewed |
+| `00150240` | map_zone_c_get_parent_track_target | 0 | inherited from the handover, not reviewed |
+| `00150280` | map_zone_c_is_parent_dead | 0 | inherited from the handover, not reviewed |
+| `001502C0` | map_zone_c_beam_init | 0 | inherited from the handover, not reviewed |
+| `001503C0` | effect_beam_on_trigger_a | 0 | inherited from the handover, not reviewed |
+| `001503E0` | effect_beam_on_trigger_b | 0 | inherited from the handover, not reviewed |
+| `00150400` | map_zone_c_beam_attack | 0 | inherited from the handover, not reviewed |
+| `001505F8` | effect_beam_recover | 0 | inherited from the handover, not reviewed |
+| `00150658` | map_w47_a_guardian_aim_update | 0 | inherited from the handover, not reviewed |
+| `001507B8` | effect_beam_start_attack | 0 | inherited from the handover, not reviewed |
+| `00150810` | effect_beam_set_mode | 0 | inherited from the handover, not reviewed |
+| `00150818` | effect_beam_play_voice | 0 | inherited from the handover, not reviewed |
+| `00150878` | map_w47_a_guardian_init | 0 | inherited from the handover, not reviewed |
+| `00150988` | effect_guardian_spawn | 0 | inherited from the handover, not reviewed |
+| `00150A30` | map_zone_c_guardian_wake | 0 | inherited from the handover, not reviewed |
+| `00150B08` | map_zone_c_guardian_idle | 0 | inherited from the handover, not reviewed |
+| `00150C00` | map_w47_a_guardian_attack_a | 0 | inherited from the handover, not reviewed |
+| `00150D40` | map_zone_c_guardian_attack_b | 0 | inherited from the handover, not reviewed |
+| `00150EF8` | map_zone_c_guardian_update | 0 | inherited from the handover, not reviewed |
+| `00151040` | map_zone_c_guardian_aim_head | 0 | inherited from the handover, not reviewed |
+| `00151198` | map_zone_c_guardian_on_hit | 0 | inherited from the handover, not reviewed |
+| `00151200` | map_w35_i_guardian_die | 0 | inherited from the handover, not reviewed |
+| `001512A0` | map_w35_i_set_anim_mode | 0 | inherited from the handover, not reviewed |
+| `001512E8` | map_w35_i_set_track_mode | 0 | inherited from the handover, not reviewed |
+| `00151640` | map_w35_i_set_eye_visible | 0 | inherited from the handover, not reviewed |
+| `00151658` | map_w35_i_is_eye_visible | 0 | inherited from the handover, not reviewed |
+| `00151670` | map_w47_a_is_target_in_aim_cone | 0 | inherited from the handover, not reviewed |
+| `001516E8` | map_w35_i_fire_beam | 0 | inherited from the handover, not reviewed |
+| `00151800` | map_w30_d_enter | 0 | inherited from the handover, not reviewed |
+| `00151810` | map_w30_d_init | 0 | inherited from the handover, not reviewed |
+| `00151998` | map_w30_d_dive_reset | 0 | inherited from the handover, not reviewed |
+| `00151AA8` | map_w30_d_idle_choose | 0 | inherited from the handover, not reviewed |
+| `00151B60` | map_w30_d_swoop_step | 0 | inherited from the handover, not reviewed |
+| `00151D00` | effect_behav_emerge_step | 0 | inherited from the handover, not reviewed |
+| `00151E70` | effect_behav_raise_head | 0 | inherited from the handover, not reviewed |
+| `00151F68` | effect_behav_hover_cycle | 0 | inherited from the handover, not reviewed |
+| `001520F0` | effect_behav_dive_finish | 0 | inherited from the handover, not reviewed |
+| `001522B8` | effect_behav_primary_update | 0 | inherited from the handover, not reviewed |
+| `001523B0` | effect_behav_retract_step | 0 | inherited from the handover, not reviewed |
+| `001524D8` | effect_behav_rand_slot | 0 | inherited from the handover, not reviewed |
+| `001524F8` | effect_behav_init_slot | 0 | inherited from the handover, not reviewed |
+| `00152548` | effect_behav_copy_spawn_pos | 0 | inherited from the handover, not reviewed |
+| `00152560` | effect_behav_set_neck_visible | 0 | inherited from the handover, not reviewed |
+| `00152580` | effect_behav_aim_neck_bones | 0 | inherited from the handover, not reviewed |
+| `00152628` | effect_behav_aim_wing_bones | 0 | inherited from the handover, not reviewed |
+| `00152778` | map_w47_a_spawn_splash_fx | 0 | inherited from the handover, not reviewed |
+| `001528E0` | effect_behav_calc_flap_wave | 0 | inherited from the handover, not reviewed |
+| `00152970` | effect_orb_enter | 0 | inherited from the handover, not reviewed |
+| `00152A10` | effect_orb_idle_wait | 0 | inherited from the handover, not reviewed |
+| `00152AC8` | map_w39_e_orb_sweep_attack | 0 | inherited from the handover, not reviewed |
+| `00152FB0` | effect_orb_update | 0 | inherited from the handover, not reviewed |
+| `00153060` | effect_orb_check_child_hit | 0 | inherited from the handover, not reviewed |
+| `001530C8` | effect_orb_on_hit | 0 | inherited from the handover, not reviewed |
+| `00153128` | effect_orb_on_damage | 0 | inherited from the handover, not reviewed |
+| `00153238` | effect_orb_steer_hover | 0 | inherited from the handover, not reviewed |
+| `00153380` | effect_orb_choose_mode | 0 | inherited from the handover, not reviewed |
+| `001533F0` | enemy_w48_f_set_linked_progress | 0 | inherited from the handover, not reviewed |
+| `00153428` | effect_orb_set_linked_param | 0 | inherited from the handover, not reviewed |
+| `00153440` | effect_orb_update_child_rings | 0 | inherited from the handover, not reviewed |
+| `001534D8` | enemy_w44_i_count_active_spawns | 0 | inherited from the handover, not reviewed |
+| `00153538` | enemy_w44_i_deactivate_spawns | 0 | inherited from the handover, not reviewed |
+| `001535A8` | enemy_w44_i_hop_step | 0 | inherited from the handover, not reviewed |
+| `001536A0` | entity_clamp_arena_pos | 0 | inherited from the handover, not reviewed |
+| `00153910` | entity_sentinel_spawn_wait | 0 | inherited from the handover, not reviewed |
+| `001539A8` | entity_sentinel_idle_or_attack | 0 | inherited from the handover, not reviewed |
+| `00153B08` | entity_sentinel_pursue_action | 0 | inherited from the handover, not reviewed |
+| `00153CC0` | entity_sentinel_stop_move | 0 | inherited from the handover, not reviewed |
+| `00153CC8` | entity_sentinel_nop | 0 | inherited from the handover, not reviewed |
+| `00153CD0` | entity_sentinel_update | 0 | inherited from the handover, not reviewed |
+| `00153D10` | entity_sentinel_check_owner_hit | 0 | inherited from the handover, not reviewed |
+| `00153DA0` | entity_sentinel_on_hit | 0 | inherited from the handover, not reviewed |
+| `00153DF8` | entity_sentinel_on_die | 0 | inherited from the handover, not reviewed |
+| `00153E88` | entity_ai_set_sub_action | 0 | inherited from the handover, not reviewed |
+| `00153E98` | entity_sentinel_advance_offset | 0 | inherited from the handover, not reviewed |
+| `00153ED0` | entity_ai_aim_at_target | 0 | inherited from the handover, not reviewed |
+| `00153FD0` | entity_caster_init | 0 | inherited from the handover, not reviewed |
+| `00154050` | entity_caster_idle | 0 | inherited from the handover, not reviewed |
+| `001540C0` | enemy_w48_f_caster_decide | 0 | inherited from the handover, not reviewed |
+| `001541C0` | entity_caster_attack_a | 0 | inherited from the handover, not reviewed |
+| `001543B0` | enemy_w48_f_caster_attack_b | 0 | inherited from the handover, not reviewed |
+| `00154598` | enemy_w48_f_caster_spell | 0 | inherited from the handover, not reviewed |
+| `00154698` | entity_caster_on_hit | 0 | inherited from the handover, not reviewed |
+| `001546F8` | entity_caster_on_die | 0 | inherited from the handover, not reviewed |
+| `00154710` | entity_caster_update | 0 | inherited from the handover, not reviewed |
+| `00154780` | entity_caster_aim_bones | 0 | inherited from the handover, not reviewed |
+| `00154840` | entity_caster_ensure_summon | 0 | inherited from the handover, not reviewed |
+| `00154898` | entity_ai_reset_sub_timers | 0 | inherited from the handover, not reviewed |
+| `001548A8` | enemy_w48_f_caster_move | 0 | inherited from the handover, not reviewed |
+| `00154A70` | entity_patrol_init | 0 | inherited from the handover, not reviewed |
+| `00154B38` | enemy_act_c_init | 0 | inherited from the handover, not reviewed |
+| `00154BD0` | enemy_act_c_wait_step | 0 | inherited from the handover, not reviewed |
+| `00154CA8` | enemy_act_c_idle_turn | 0 | inherited from the handover, not reviewed |
+| `001550C8` | enemy_act_c_hover_wait | 0 | inherited from the handover, not reviewed |
+| `00155820` | enemy_act_c_lunge | 0 | inherited from the handover, not reviewed |
+| `00155930` | enemy_act_c_on_hit | 0 | inherited from the handover, not reviewed |
+| `00155978` | enemy_act_c_on_state_change | 0 | inherited from the handover, not reviewed |
+| `001559F0` | enemy_act_c_update_linked | 0 | inherited from the handover, not reviewed |
+| `00155A40` | enemy_act_c_aim_head | 0 | inherited from the handover, not reviewed |
+| `00155A90` | enemy_act_c_check_linked_los | 0 | inherited from the handover, not reviewed |
+| `00155B58` | enemy_act_c_has_linked_track | 0 | inherited from the handover, not reviewed |
+| `00155B78` | enemy_act_c_get_linked_handler | 0 | inherited from the handover, not reviewed |
+| `00155BA0` | enemy_w30_a_linked_dist_xz | 0 | inherited from the handover, not reviewed |
+| `00155BE0` | enemy_w30_a_nop_a | 0 | inherited from the handover, not reviewed |
+| `00155BE8` | enemy_w30_a_nop_b | 0 | inherited from the handover, not reviewed |
+| `00155BF0` | enemy_w30_a_dispatch_by_band | 0 | inherited from the handover, not reviewed |
+| `00155C98` | enemy_w30_a_enter_wyvern_init | 0 | inherited from the handover, not reviewed |
+| `00155ED8` | enemy_w30_a_wyvern_alert | 0 | inherited from the handover, not reviewed |
+| `00155F50` | enemy_w30_a_wyvern_chase | 0 | inherited from the handover, not reviewed |
+| `00156420` | enemy_w41_e_wyvern_combo_step | 0 | inherited from the handover, not reviewed |
+| `00156678` | enemy_w37_j_wyvern_sweep_step | 0 | inherited from the handover, not reviewed |
+| `00156A10` | enemy_wyvern_check_hit_range | 0 | inherited from the handover, not reviewed |
+| `00156AA0` | enemy_wyvern_on_hit | 0 | inherited from the handover, not reviewed |
+| `00156AF8` | enemy_wyvern_update_death | 0 | inherited from the handover, not reviewed |
+| `00156B60` | enemy_w46_d_wyvern_takeoff_step | 0 | inherited from the handover, not reviewed |
+| `00156C88` | enemy_wyvern_on_collide | 0 | inherited from the handover, not reviewed |
+| `00156CA0` | enemy_wyvern_action_idle | 0 | inherited from the handover, not reviewed |
+| `00156D18` | enemy_w46_d_wyvern_action_takeoff | 0 | inherited from the handover, not reviewed |
+| `00156E08` | enemy_wyvern_action_hover | 0 | inherited from the handover, not reviewed |
+| `00156F28` | enemy_wyvern_action_descend | 0 | inherited from the handover, not reviewed |
+| `00156F80` | enemy_wyvern_action_recoil | 0 | inherited from the handover, not reviewed |
+| `00157018` | enemy_w40_g_update_wing_aim | 0 | inherited from the handover, not reviewed |
+| `00157258` | enemy_w40_g_update_tail_aim | 0 | inherited from the handover, not reviewed |
+| `001573D0` | enemy_wyvern_aim_wing | 0 | inherited from the handover, not reviewed |
+| `00157440` | enemy_wyvern_reset_swim | 0 | inherited from the handover, not reviewed |
+| `00157458` | enemy_wyvern_step_swim | 0 | inherited from the handover, not reviewed |
+| `001575D8` | enemy_w46_d_wyvern_spawn_breath | 0 | inherited from the handover, not reviewed |
+| `001576C8` | enemy_wyvern_nop | 0 | inherited from the handover, not reviewed |
+| `001576D8` | enemy_wyvern_check_dead | 0 | inherited from the handover, not reviewed |
+| `00157708` | enemy_wyvern_set_action | 0 | inherited from the handover, not reviewed |
+| `00157760` | wind_zone_setup | 0 | inherited from the handover, not reviewed |
+| `00157A50` | wind_zone_think | 0 | inherited from the handover, not reviewed |
+| `00157AF0` | enemy_debug_menu_init | 0 | inherited from the handover, not reviewed |
+| `00157B08` | enemy_w46_d_debug_menu_run | 0 | inherited from the handover, not reviewed |
+| `00157B50` | enemy_debug_menu_set_state | 0 | inherited from the handover, not reviewed |
+| `00157C58` | enemy_debug_menu_edit_flags | 0 | inherited from the handover, not reviewed |
+| `00157CF0` | enemy_debug_menu_edit_params | 0 | inherited from the handover, not reviewed |
+| `00157F38` | enemy_debug_menu_edit_scale | 0 | inherited from the handover, not reviewed |
+| `00157FD8` | enemy_debug_menu_edit_transform | 0 | inherited from the handover, not reviewed |
+| `00158130` | enemy_debug_menu_edit_hit_state | 0 | inherited from the handover, not reviewed |
+| `00158200` | enemy_debug_menu_reset_pose | 0 | inherited from the handover, not reviewed |
+| `00158280` | enemy_w47_c_debug_menu_edit_sfx | 0 | inherited from the handover, not reviewed |
+| `001583F0` | enemy_debug_menu_noop | 0 | inherited from the handover, not reviewed |
+| `001583F8` | shockwave_update_all | 0 | inherited from the handover, not reviewed |
+| `00158590` | shockwave_init_none | 0 | inherited from the handover, not reviewed |
+| `00158598` | shockwave_init_expand_3d | 0 | inherited from the handover, not reviewed |
+| `001585A8` | shockwave_init_ring_rise | 0 | inherited from the handover, not reviewed |
+| `001585B8` | shockwave_init_ring_fade | 0 | inherited from the handover, not reviewed |
+| `001585C8` | shockwave_update_push_3d | 0 | inherited from the handover, not reviewed |
+| `00158680` | shockwave_update_expand_3d | 0 | inherited from the handover, not reviewed |
+| `00158788` | shockwave_update_ring_rise | 0 | inherited from the handover, not reviewed |
+| `00158890` | shockwave_update_ring_fade | 0 | inherited from the handover, not reviewed |
+| `00158988` | shockwave_clear_all | 0 | inherited from the handover, not reviewed |
+| `00158C38` | particle_dispatch_init | 0 | inherited from the handover, not reviewed |
+| `00158C70` | particle_update_all | 0 | inherited from the handover, not reviewed |
+| `00158CF0` | particle_init_flash | 0 | inherited from the handover, not reviewed |
+| `00158D38` | particle_update_noop | 0 | inherited from the handover, not reviewed |
+| `00158D40` | particle_init_orbit | 0 | inherited from the handover, not reviewed |
+| `00158DC0` | particle_update_reset_color | 0 | inherited from the handover, not reviewed |
+| `00158DF8` | enemy_w48_j_scatter_init | 0 | inherited from the handover, not reviewed |
+| `00159188` | enemy_w34_i_burst_init_b | 0 | inherited from the handover, not reviewed |
+| `00159230` | enemy_w34_i_noop_a | 0 | inherited from the handover, not reviewed |
+| `00159238` | enemy_w34_i_rise_init | 0 | inherited from the handover, not reviewed |
+| `00159290` | enemy_w34_i_rise_update | 0 | inherited from the handover, not reviewed |
+| `001592E0` | enemy_w34_i_orbit_init | 0 | inherited from the handover, not reviewed |
+| `00159450` | enemy_w34_i_orbit_update | 0 | inherited from the handover, not reviewed |
+| `00159748` | enemy_w34_i_spray_init_b | 0 | inherited from the handover, not reviewed |
+| `001597C8` | enemy_w34_i_noop_b | 0 | inherited from the handover, not reviewed |
+| `00159800` | enemy_w34_i_noop_c | 0 | inherited from the handover, not reviewed |
+| `00159808` | enemy_w34_i_neg_rot_init | 0 | inherited from the handover, not reviewed |
+| `00159828` | enemy_w34_i_noop_d | 0 | inherited from the handover, not reviewed |
+| `00159B20` | enemy_w34_i_matrix_fade_init | 0 | inherited from the handover, not reviewed |
+| `0015A0F8` | enemy_act_b_part_track_init | 0 | inherited from the handover, not reviewed |
+| `0015A228` | enemy_act_b_spin_init | 0 | inherited from the handover, not reviewed |
+| `0015A7F8` | enemy_act_b_noop | 0 | inherited from the handover, not reviewed |
+| `0015AB28` | enemy_act_b_ember_start | 0 | inherited from the handover, not reviewed |
+| `0015B178` | enemy_w44_i_noop | 0 | inherited from the handover, not reviewed |
+| `0015B638` | enemy_w39_a_activate_timer_a | 0 | inherited from the handover, not reviewed |
+| `0015B650` | enemy_w39_a_steer_orbit_step | 0 | inherited from the handover, not reviewed |
+| `0015B7D0` | enemy_w39_a_noop_a | 0 | inherited from the handover, not reviewed |
+| `0015B7D8` | enemy_w39_a_noop_b | 0 | inherited from the handover, not reviewed |
+| `0015B7E0` | enemy_w39_a_activate_timer_b | 0 | inherited from the handover, not reviewed |
+| `0015B8C8` | enemy_w39_a_noop_c | 0 | inherited from the handover, not reviewed |
+| `0015B8D0` | enemy_w39_a_noop_d | 0 | inherited from the handover, not reviewed |
+| `0015BA28` | enemy_w39_a_step_scatter | 0 | inherited from the handover, not reviewed |
+| `0015C510` | enemy_act_a_init_fall_fade | 0 | inherited from the handover, not reviewed |
+| `0015C5E0` | enemy_act_a_update_fall_fade | 0 | inherited from the handover, not reviewed |
+| `0015C6C0` | enemy_act_a_init_scale_pulse | 0 | inherited from the handover, not reviewed |
+| `0015C740` | enemy_act_a_init_bounce_fade | 0 | inherited from the handover, not reviewed |
+| `0015CDB8` | enemy_act_a_orient_from_vel | 0 | inherited from the handover, not reviewed |
+| `0015D210` | item_w44_g_enable_effect_timer | 0 | inherited from the handover, not reviewed |
+| `0015D240` | item_w44_g_reset_effect_timer | 0 | inherited from the handover, not reviewed |
+| `0015D250` | item_w44_g_disable_effect_timer | 0 | inherited from the handover, not reviewed |
+| `0015D280` | mapobj_act_b_noop_a | 0 | inherited from the handover, not reviewed |
+| `0015D3E0` | mapobj_act_b_noop_b | 0 | inherited from the handover, not reviewed |
+| `0015D3E8` | mapobj_act_b_drift_fade_init | 0 | inherited from the handover, not reviewed |
+| `0015D600` | mapobj_act_b_sphere_orbit_init | 0 | inherited from the handover, not reviewed |
+| `0015D6A0` | mapobj_act_b_sphere_orbit_update | 0 | inherited from the handover, not reviewed |
+| `0015D7C0` | mapobj_act_b_spiral_rise_init_a | 0 | inherited from the handover, not reviewed |
+| `0015D858` | mapobj_act_b_spiral_rise_update_a | 0 | inherited from the handover, not reviewed |
+| `0015DA68` | mapobj_act_b_spiral_rise_init_b | 0 | inherited from the handover, not reviewed |
+| `0015DDB8` | mapobj_act_b_bounce_init | 0 | inherited from the handover, not reviewed |
+| `0015E118` | mapobj_act_a_spawn_burst | 0 | inherited from the handover, not reviewed |
+| `0015E2C0` | mapobj_act_a_steer_toward | 0 | inherited from the handover, not reviewed |
+| `0015E4B8` | mapobj_act_a_offset_orbit_pos | 0 | inherited from the handover, not reviewed |
+| `0015E628` | mapobj_act_a_init_fade_on | 0 | inherited from the handover, not reviewed |
+| `0015E968` | mapobj_act_a_update_height | 0 | inherited from the handover, not reviewed |
+| `0015E988` | mapobj_act_a_init_fade_off | 0 | inherited from the handover, not reviewed |
+| `0015EA88` | mapobj_act_a_noop | 0 | inherited from the handover, not reviewed |
+| `0015EF70` | mapobj_act_a_update_vortex | 0 | inherited from the handover, not reviewed |
+| `0015F1A0` | mapobj_act_a_vortex_hover | 0 | inherited from the handover, not reviewed |
+| `0015F868` | item_w44_g_init_orb_slot | 0 | inherited from the handover, not reviewed |
+| `0015F880` | effect_emit_c_orb_slot_update | 0 | inherited from the handover, not reviewed |
+| `001602A0` | effect_emit_c_beam_init | 0 | inherited from the handover, not reviewed |
+| `001610B0` | effect_emit_c_glow_init | 0 | inherited from the handover, not reviewed |
+| `00161160` | effect_fx_sprite_expand_update | 0 | inherited from the handover, not reviewed |
+| `00161568` | effect_fx_glow_b_init | 0 | inherited from the handover, not reviewed |
+| `00161E00` | effect_fx_orient_from_vel | 0 | inherited from the handover, not reviewed |
+| `001621E0` | effect_fx_arc_update | 0 | inherited from the handover, not reviewed |
+| `00162698` | effect_fx_float_ember_init | 0 | inherited from the handover, not reviewed |
+| `00162940` | effect_fx_noop_a | 0 | inherited from the handover, not reviewed |
+| `00162948` | effect_fx_noop_b | 0 | inherited from the handover, not reviewed |
+| `00162950` | effect_fx_noop_c | 0 | inherited from the handover, not reviewed |
+| `00162958` | effect_fx_noop_d | 0 | inherited from the handover, not reviewed |
+| `00162960` | effect_fx_snap_behind_player | 0 | inherited from the handover, not reviewed |
+| `00162CB8` | item_w44_c_copy_block64 | 0 | inherited from the handover, not reviewed |
+| `00162D40` | item_w44_c_find_active_part | 0 | inherited from the handover, not reviewed |
+| `00163300` | item_w44_c_aim_effect_xz | 0 | inherited from the handover, not reviewed |
+| `001635E0` | item_w29_c_load_stage_data | 0 | inherited from the handover, not reviewed |
+| `001635F8` | item_w29_c_init_stage_model | 0 | inherited from the handover, not reviewed |
+| `001636A0` | item_w29_c_load_se_voice_bank | 0 | inherited from the handover, not reviewed |
+| `00163C08` | Sound_FreeExtraVoiceAndReset | 0 | inherited from the handover, not reviewed |
+| `00163C68` | Sound_FadeOutAndStopAll | 0 | inherited from the handover, not reviewed |
+| `00163FC8` | Sound_InitAudioSystem | 0 | inherited from the handover, not reviewed |
+| `001640C8` | Sound_StepAndPollBgm | 0 | inherited from the handover, not reviewed |
+| `00164220` | Sound_BeginBgmFadeOut | 0 | inherited from the handover, not reviewed |
+| `00164378` | Sound_QueueBgmPack | 0 | inherited from the handover, not reviewed |
+| `00164398` | sound_w41_i_step_load_bgm_pack | 0 | inherited from the handover, not reviewed |
+| `00164760` | Sound_ResetSpuAndReinit | 0 | inherited from the handover, not reviewed |
+| `00164868` | Sound_PlayStreamedChunk | 0 | inherited from the handover, not reviewed |
+| `00164890` | Sound_StartStreamSlot | 0 | inherited from the handover, not reviewed |
+| `00164928` | sound_ops_a_remote_stream_cmd | 0 | inherited from the handover, not reviewed |
+| `00164948` | Sound_ResumeStream | 0 | inherited from the handover, not reviewed |
+| `00164960` | Sound_StopStream | 0 | inherited from the handover, not reviewed |
+| `001649A0` | Sound_InitSePointers | 0 | inherited from the handover, not reviewed |
+| `001649C0` | Sound_ClearSeVoiceSlots | 0 | inherited from the handover, not reviewed |
+| `00164C08` | Sound_ForceFadeAllSeVoices | 0 | inherited from the handover, not reviewed |
+| `00164C50` | Sound_StopAllSeVoices | 0 | inherited from the handover, not reviewed |
+| `00165018` | Sound_ScaleSeVolume | 0 | inherited from the handover, not reviewed |
+| `00165080` | Sound_StopOrFadeSeSlot | 0 | inherited from the handover, not reviewed |
+| `001650E8` | sound_ops_a_play_se_simple | 0 | inherited from the handover, not reviewed |
+| `00165128` | sound_ops_a_play_se_loop | 0 | inherited from the handover, not reviewed |
+| `00165170` | sound_ops_a_play_se_3d | 0 | inherited from the handover, not reviewed |
+| `001651C0` | sound_ops_a_play_se_3d_loop | 0 | inherited from the handover, not reviewed |
+| `001652E8` | sound_ops_a_set_se_pos | 0 | inherited from the handover, not reviewed |
+| `00165340` | ring_update_prompt_param | 0 | inherited from the handover, not reviewed |
+| `00165388` | ring_format_item_code | 0 | inherited from the handover, not reviewed |
+| `00165670` | ring_draw_menu_prompts | 0 | inherited from the handover, not reviewed |
+| `00165CA0` | ring_build_owned_list | 0 | inherited from the handover, not reviewed |
+| `00165D68` | sound_w47_e_build_item_list | 0 | inherited from the handover, not reviewed |
+| `00165E08` | ring_build_magic_list | 0 | inherited from the handover, not reviewed |
+| `00165EA8` | sound_w49_a_build_ring_list | 0 | inherited from the handover, not reviewed |
+| `00165F68` | ring_build_shop_list | 0 | inherited from the handover, not reviewed |
+| `00166130` | ring_build_magic_menu_entries | 0 | inherited from the handover, not reviewed |
+| `00166370` | ring_format_accessory_name | 0 | inherited from the handover, not reviewed |
+| `001663D0` | ring_clear_menu_selection | 0 | inherited from the handover, not reviewed |
+| `001666D8` | ring_upload_64x64_texture | 0 | inherited from the handover, not reviewed |
+| `00166788` | ring_upload_256x64_texture | 0 | inherited from the handover, not reviewed |
+| `00166838` | ring_load_category_desc | 0 | inherited from the handover, not reviewed |
+| `001668A8` | ring_load_ring_desc | 0 | inherited from the handover, not reviewed |
+| `001668E0` | ring_load_magic_desc | 0 | inherited from the handover, not reviewed |
+| `00166AE8` | item_act_a_get_item_tier | 0 | inherited from the handover, not reviewed |
+| `001671A0` | item_act_a_draw_window_title | 0 | inherited from the handover, not reviewed |
+| `001672D8` | item_act_a_draw_category_label | 0 | inherited from the handover, not reviewed |
+| `001676C0` | item_act_a_draw_all_category_icons | 0 | inherited from the handover, not reviewed |
+| `00167858` | item_act_a_draw_category_icon | 0 | inherited from the handover, not reviewed |
+| `00167998` | item_act_a_draw_item_icon | 0 | inherited from the handover, not reviewed |
+| `00168328` | item_act_a_set_cursor_target | 0 | inherited from the handover, not reviewed |
+| `00168358` | item_act_a_move_cursor_to_slot | 0 | inherited from the handover, not reviewed |
+| `00168CD8` | item_act_b_draw_element_badge | 0 | inherited from the handover, not reviewed |
+| `00169480` | item_act_b_get_stat_color | 0 | inherited from the handover, not reviewed |
+| `00169D28` | sound_w49_i_draw_hline | 0 | inherited from the handover, not reviewed |
+| `0016B438` | effect_emit_a_draw_element_icon | 0 | inherited from the handover, not reviewed |
+| `0016B5D8` | effect_emit_a_noop | 0 | inherited from the handover, not reviewed |
+| `0016B6C8` | effect_emit_a_close_menu | 0 | inherited from the handover, not reviewed |
+| `0016BFB0` | item_w28_i_draw_item_preview | 0 | inherited from the handover, not reviewed |
+| `0016CA38` | item_act_c_reset_list_menu | 0 | inherited from the handover, not reviewed |
+| `0016E368` | item_act_c_upload_slot_icon | 0 | inherited from the handover, not reviewed |
+| `0016E390` | item_act_c_clear_ring_slots | 0 | inherited from the handover, not reviewed |
+| `0016E3C8` | item_act_d_reset_menu_slots | 0 | inherited from the handover, not reviewed |
+| `0016E408` | item_act_d_draw_page_tabs | 0 | inherited from the handover, not reviewed |
+| `001717A8` | item_act_d_close_ring_menu | 0 | inherited from the handover, not reviewed |
+| `001729E0` | item_act_e_menu_top | 0 | inherited from the handover, not reviewed |
+| `00172C20` | item_act_e_menu_sub | 0 | inherited from the handover, not reviewed |
+| `00175D38` | item_w44_h_poll_menu_choice | 0 | inherited from the handover, not reviewed |
+| `00175D90` | item_w44_h_set_label_text | 0 | inherited from the handover, not reviewed |
+| `00175DA8` | item_w44_h_format_label_text | 0 | inherited from the handover, not reviewed |
+| `00175DD0` | item_w44_h_draw_panel_default | 0 | inherited from the handover, not reviewed |
+| `00176370` | item_w44_h_clear_icon_flag | 0 | inherited from the handover, not reviewed |
+| `00176378` | item_w44_h_set_icon_flag | 0 | inherited from the handover, not reviewed |
+| `00176388` | item_w44_h_draw_footer_icons | 0 | inherited from the handover, not reviewed |
+| `00176410` | item_act_g_draw_element_icon | 0 | inherited from the handover, not reviewed |
+| `001766D0` | item_act_g_play_cancel_sfx | 0 | inherited from the handover, not reviewed |
+| `001766E0` | item_act_g_reset_cd_req | 0 | inherited from the handover, not reviewed |
+| `001766F8` | item_act_g_request_cd_read | 0 | inherited from the handover, not reviewed |
+| `00176738` | item_act_g_poll_cd_read | 0 | inherited from the handover, not reviewed |
+| `00176808` | item_act_g_noop_a | 0 | inherited from the handover, not reviewed |
+| `00176810` | item_act_g_noop_b | 0 | inherited from the handover, not reviewed |
+| `00176818` | item_act_g_interp_point | 0 | inherited from the handover, not reviewed |
+| `00176BA0` | item_act_g_spawn_particles | 0 | inherited from the handover, not reviewed |
+| `00176CE0` | item_act_g_init_particle_vel | 0 | inherited from the handover, not reviewed |
+| `00176D90` | item_act_g_init_particle_scatter | 0 | inherited from the handover, not reviewed |
+| `00176E78` | item_act_g_init_particle_drift | 0 | inherited from the handover, not reviewed |
+| `00176F18` | item_w44_h_update_particles | 0 | inherited from the handover, not reviewed |
+| `00176FF8` | item_act_h_step_particle_lerp | 0 | inherited from the handover, not reviewed |
+| `00177070` | item_act_h_step_particle_fall | 0 | inherited from the handover, not reviewed |
+| `001772D0` | item_act_h_reset_font_state | 0 | inherited from the handover, not reviewed |
+| `001772E8` | item_act_h_init_font_data | 0 | inherited from the handover, not reviewed |
+| `00177350` | item_act_h_upload_glyph_tex | 0 | inherited from the handover, not reviewed |
+| `00177480` | item_act_h_upload_small_glyph | 0 | inherited from the handover, not reviewed |
+| `001776D8` | item_act_h_draw_text_fmt_a | 0 | inherited from the handover, not reviewed |
+| `00177730` | item_act_h_draw_text_fmt_b | 0 | inherited from the handover, not reviewed |
+| `00177788` | item_act_h_draw_text_fmt_c | 0 | inherited from the handover, not reviewed |
+| `001777F0` | item_act_h_draw_text_fmt_d | 0 | inherited from the handover, not reviewed |
+| `00179A78` | item_act_f_set_digit_uv | 0 | inherited from the handover, not reviewed |
+| `0017A2E0` | item_act_f_close_quick_item_bar | 0 | inherited from the handover, not reviewed |
+| `0017A898` | effect_w28_e_draw_item_icon | 0 | inherited from the handover, not reviewed |
+| `0017C0C8` | menu_spell_move_3d | 0 | inherited from the handover, not reviewed |
+| `0017C1D0` | menu_spell_move_ground | 0 | inherited from the handover, not reviewed |
+| `0017C2C0` | menu_spell_move_gravity | 0 | inherited from the handover, not reviewed |
+| `0017C3D0` | menu_spell_noop_a | 0 | inherited from the handover, not reviewed |
+| `0017CA10` | menu_spell_apply_actor_damage | 0 | inherited from the handover, not reviewed |
+| `0017CB10` | menu_spell_apply_player_damage | 0 | inherited from the handover, not reviewed |
+| `0017CBD0` | effect_w46_e_check_actor_hit_a | 0 | inherited from the handover, not reviewed |
+| `0017CBF8` | effect_w46_e_check_actor_hit_b | 0 | inherited from the handover, not reviewed |
+| `0017CC20` | menu_spell_return_zero | 0 | inherited from the handover, not reviewed |
+| `0017CC28` | menu_spell_get_palette_color | 0 | inherited from the handover, not reviewed |
+| `0017CC98` | effect_w46_e_scale_vectors_by_life | 0 | inherited from the handover, not reviewed |
+| `0017CD10` | menu_spell_clear_extra | 0 | inherited from the handover, not reviewed |
+| `0017CE38` | menu_spell_find_matching_slot | 0 | inherited from the handover, not reviewed |
+| `0017CEC0` | menu_spell_bind_owner | 0 | inherited from the handover, not reviewed |
+| `0017CF08` | menu_spell_noop_b | 0 | inherited from the handover, not reviewed |
+| `0017CF10` | effect_w45_a_offset_pos_by_rot | 0 | inherited from the handover, not reviewed |
+| `0017CFF8` | effect_w45_a_place_behind_camera | 0 | inherited from the handover, not reviewed |
+| `0017D108` | effect_w33_c_spawn_camera_flash | 0 | inherited from the handover, not reviewed |
+| `0017D290` | effect_w33_c_copy_camera_ground_pos | 0 | inherited from the handover, not reviewed |
+| `0017D2D0` | effect_w33_c_find_spell_target | 0 | inherited from the handover, not reviewed |
+| `0017D328` | effect_w46_e_bind_spell_target | 0 | inherited from the handover, not reviewed |
+| `0017D398` | effect_w33_c_is_actor_hit | 0 | inherited from the handover, not reviewed |
+| `0017D3B8` | effect_w33_c_mark_actor_hit | 0 | inherited from the handover, not reviewed |
+| `0017D3E8` | effect_w33_c_is_player_hit | 0 | inherited from the handover, not reviewed |
+| `0017D3F8` | effect_w33_c_mark_player_hit | 0 | inherited from the handover, not reviewed |
+| `0017D598` | effect_w33_c_follow_target_center | 0 | inherited from the handover, not reviewed |
+| `0017D608` | effect_w29_b_copy_target_pos | 0 | inherited from the handover, not reviewed |
+| `0017D640` | effect_w29_b_copy_target_xz | 0 | inherited from the handover, not reviewed |
+| `0017D670` | effect_w29_b_check_floor | 0 | inherited from the handover, not reviewed |
+| `0017D6B8` | effect_w29_b_init_actor_target | 0 | inherited from the handover, not reviewed |
+| `0017D6F0` | effect_w29_b_init_player_target | 0 | inherited from the handover, not reviewed |
+| `0017D710` | effect_w29_b_max_actor_mark | 0 | inherited from the handover, not reviewed |
+| `0017D730` | effect_w29_b_set_active_actor_marks | 0 | inherited from the handover, not reviewed |
+| `0017D768` | effect_w29_b_max_actor_rank | 0 | inherited from the handover, not reviewed |
+| `0017D788` | effect_w29_b_get_actor_resist | 0 | inherited from the handover, not reviewed |
+| `0017D7A8` | effect_w29_b_get_target_bounds | 0 | inherited from the handover, not reviewed |
+| `0017D7F0` | effect_w29_b_calc_launch_pitch | 0 | inherited from the handover, not reviewed |
+| `0017D900` | effect_w29_b_set_spell_faction | 0 | inherited from the handover, not reviewed |
+| `0017D930` | effect_w45_a_is_special_spell | 0 | inherited from the handover, not reviewed |
+| `0017D968` | effect_w29_b_spawn_spell | 0 | inherited from the handover, not reviewed |
+| `0017DA38` | effect_w29_b_dispatch_init | 0 | inherited from the handover, not reviewed |
+| `0017DB98` | effect_w29_b_spell_0_init | 0 | inherited from the handover, not reviewed |
+| `0017DBE8` | effect_w29_b_spell_0_update | 0 | inherited from the handover, not reviewed |
+| `0017E578` | effect_w34_d_spell_b_init | 0 | inherited from the handover, not reviewed |
+| `0017E5C8` | effect_w34_d_spell_b_update | 0 | inherited from the handover, not reviewed |
+| `0017F3C0` | effect_w34_e_ring_burst_emit | 0 | inherited from the handover, not reviewed |
+| `0017F570` | effect_w34_e_spell_end | 0 | inherited from the handover, not reviewed |
+| `0017FAC8` | effect_w45_a_reset_spell_ground | 0 | inherited from the handover, not reviewed |
+| `0017FCA8` | effect_w33_b_spell_5_init | 0 | inherited from the handover, not reviewed |
+| `0017FE28` | effect_w33_b_spell_6_init | 0 | inherited from the handover, not reviewed |
+| `00180200` | effect_w33_b_spell_7_init | 0 | inherited from the handover, not reviewed |
+| `001808A0` | effect_w35_f_burst_spell_init | 0 | inherited from the handover, not reviewed |
+| `001812C8` | effect_emit_f_orb_a_update | 0 | inherited from the handover, not reviewed |
+| `00181310` | effect_emit_f_orb_a_fly | 0 | inherited from the handover, not reviewed |
+| `00181460` | effect_emit_f_orb_a_burst | 0 | inherited from the handover, not reviewed |
+| `001817F8` | effect_emit_f_orb_b_init | 0 | inherited from the handover, not reviewed |
+| `00181A58` | effect_emit_f_orb_c_init | 0 | inherited from the handover, not reviewed |
+| `00181AA8` | effect_emit_f_orb_c_update | 0 | inherited from the handover, not reviewed |
+| `001822C0` | effect_emit_f_orb_d_init | 0 | inherited from the handover, not reviewed |
+| `00182310` | effect_emit_f_orb_d_update | 0 | inherited from the handover, not reviewed |
+| `00182358` | effect_emit_f_orb_d_setup | 0 | inherited from the handover, not reviewed |
+| `00182ED8` | effect_emit_d_spell_a_init | 0 | inherited from the handover, not reviewed |
+| `00183150` | effect_emit_d_spell_b_init | 0 | inherited from the handover, not reviewed |
+| `001833D0` | effect_emit_d_spell_c_init | 0 | inherited from the handover, not reviewed |
+| `00183930` | effect_emit_d_burst_init | 0 | inherited from the handover, not reviewed |
+| `00183D78` | effect_emit_d_beam_init | 0 | inherited from the handover, not reviewed |
+| `00183D88` | effect_emit_d_beam_update | 0 | inherited from the handover, not reviewed |
+| `00183E90` | effect_emit_d_arc_init | 0 | inherited from the handover, not reviewed |
+| `00184328` | effect_emit_d_delay_init | 0 | inherited from the handover, not reviewed |
+| `00184338` | effect_w34_c_spawn_mist_trail | 0 | inherited from the handover, not reviewed |
+| `00184588` | effect_w34_c_wave_spell_init | 0 | inherited from the handover, not reviewed |
+| `00184820` | effect_w34_c_cluster_spell_init | 0 | inherited from the handover, not reviewed |
+| `00184E30` | effect_w34_c_cluster_burst_noop | 0 | inherited from the handover, not reviewed |
+| `00184E38` | effect_w45_a_drop_spell_a | 0 | inherited from the handover, not reviewed |
+| `001856C0` | effect_w45_a_drop_spell_b | 0 | inherited from the handover, not reviewed |
+| `00185D60` | effect_w35_c_beam_init | 0 | inherited from the handover, not reviewed |
+| `001866B8` | effect_w35_c_beam_noop_a | 0 | inherited from the handover, not reviewed |
+| `001866C0` | effect_w35_c_beam_noop_b | 0 | inherited from the handover, not reviewed |
+| `001866C8` | effect_w45_a_drop_spell_c | 0 | inherited from the handover, not reviewed |
+| `00186DD8` | effect_w33_e_update | 0 | inherited from the handover, not reviewed |
+| `00186E10` | effect_w33_e_state_0 | 0 | inherited from the handover, not reviewed |
+| `00187FD8` | effect_w31_g_spell_a_update | 0 | inherited from the handover, not reviewed |
+| `001882B8` | effect_w38_i_spell_init | 0 | inherited from the handover, not reviewed |
+| `00188308` | effect_w31_g_spell_b_update | 0 | inherited from the handover, not reviewed |
+| `00189198` | effect_w34_a_spell_init | 0 | inherited from the handover, not reviewed |
+| `001891C8` | effect_w34_a_spell_update | 0 | inherited from the handover, not reviewed |
+| `00189360` | effect_w34_a_spell_noop | 0 | inherited from the handover, not reviewed |
+| `001898F0` | effect_w49_g_pillar_init | 0 | inherited from the handover, not reviewed |
+| `00189948` | effect_w36_c_spell_update | 0 | inherited from the handover, not reviewed |
+| `0018A468` | effect_emit_e_orb_cleanup_a | 0 | inherited from the handover, not reviewed |
+| `0018A470` | effect_emit_e_orb_noop_a | 0 | inherited from the handover, not reviewed |
+| `0018A478` | effect_emit_e_orb_cleanup_b | 0 | inherited from the handover, not reviewed |
+| `0018A480` | effect_emit_e_orb_noop_b | 0 | inherited from the handover, not reviewed |
+| `0018A488` | effect_w40_j_spell_init | 0 | inherited from the handover, not reviewed |
+| `0018AAB8` | effect_emit_e_blast_init | 0 | inherited from the handover, not reviewed |
+| `0018AFD8` | effect_emit_e_beam_init | 0 | inherited from the handover, not reviewed |
+| `0018B198` | effect_emit_e_target_orb_init | 0 | inherited from the handover, not reviewed |
+| `0018B1B0` | effect_emit_e_target_orb_update | 0 | inherited from the handover, not reviewed |
+| `0018B8A8` | effect_w36_a_trail_init | 0 | inherited from the handover, not reviewed |
+| `0018BB80` | effect_w36_a_burst_init | 0 | inherited from the handover, not reviewed |
+| `0018BE70` | effect_w32_b_pillar_init | 0 | inherited from the handover, not reviewed |
+| `0018BE88` | effect_w32_b_pillar_update | 0 | inherited from the handover, not reviewed |
+| `0018C030` | effect_w32_b_pillar_active | 0 | inherited from the handover, not reviewed |
+| `0018C390` | effect_w35_g_flare_end | 0 | inherited from the handover, not reviewed |
+| `0018C3A0` | effect_w35_g_camera_flash_init | 0 | inherited from the handover, not reviewed |
+| `0018C540` | effect_w35_g_flash_end | 0 | inherited from the handover, not reviewed |
+| `0018C730` | effect_w31_h_spark_emitter_init | 0 | inherited from the handover, not reviewed |
+| `0018C938` | effect_w31_h_beam_emitter_init | 0 | inherited from the handover, not reviewed |
+| `0018C9E8` | effect_w31_h_beam_emitter_update | 0 | inherited from the handover, not reviewed |
+| `0018CA10` | effect_w31_h_clear_active_flag | 0 | inherited from the handover, not reviewed |
+| `0018CA18` | effect_w31_h_noop | 0 | inherited from the handover, not reviewed |
+| `0018CA20` | effect_w31_h_floor_spell_init | 0 | inherited from the handover, not reviewed |
+| `0018D168` | effect_w32_c_bolt_spell_init | 0 | inherited from the handover, not reviewed |
+| `0018D1D8` | effect_w32_c_bolt_spell_update | 0 | inherited from the handover, not reviewed |
+| `0018D2B0` | effect_w32_c_lightning_clear | 0 | inherited from the handover, not reviewed |
+| `0018D2C8` | effect_w32_c_lightning_update | 0 | inherited from the handover, not reviewed |
+| `0018D9C8` | effect_w35_a_spell_init | 0 | inherited from the handover, not reviewed |
+| `0018E180` | effect_emit_b_ring_init | 0 | inherited from the handover, not reviewed |
+| `0018E1C8` | effect_emit_b_ring_update | 0 | inherited from the handover, not reviewed |
+| `0018EDF0` | effect_emit_b_trail_init | 0 | inherited from the handover, not reviewed |
+| `0018EE38` | effect_emit_b_trail_update | 0 | inherited from the handover, not reviewed |
+| `0018F170` | effect_emit_b_orb_init | 0 | inherited from the handover, not reviewed |
+| `0018F1C8` | effect_emit_b_orb_update | 0 | inherited from the handover, not reviewed |
+| `0018FC10` | effect_emit_b_ground_init | 0 | inherited from the handover, not reviewed |
+| `001901A0` | player_w50_h_burst_spell_init | 0 | inherited from the handover, not reviewed |
+| `001901F0` | player_w30_g_spell_update | 0 | inherited from the handover, not reviewed |
+| `00190688` | player_w34_b_spell_init | 0 | inherited from the handover, not reviewed |
+| `001906D8` | player_w34_b_spell_update | 0 | inherited from the handover, not reviewed |
+| `00191440` | map_zone_a_heal_init_a | 0 | inherited from the handover, not reviewed |
+| `001918B8` | player_w40_a_spell_init | 0 | inherited from the handover, not reviewed |
+| `00191908` | map_zone_a_orb_update | 0 | inherited from the handover, not reviewed |
+| `00191DC8` | map_zone_a_cure_init | 0 | inherited from the handover, not reviewed |
+| `001923D0` | map_zone_a_heal_init_b | 0 | inherited from the handover, not reviewed |
+| `001929F0` | player_w31_e_screen_flash_init | 0 | inherited from the handover, not reviewed |
+| `00192D30` | player_w31_e_homing_spell_init | 0 | inherited from the handover, not reviewed |
+| `00192E18` | player_spell_track_update | 0 | inherited from the handover, not reviewed |
+| `00192EE8` | player_spell_rotate_dir_a | 0 | inherited from the handover, not reviewed |
+| `00192F88` | player_w48_g_reflect_target_spell | 0 | inherited from the handover, not reviewed |
+| `00193148` | player_spell_orb_init | 0 | inherited from the handover, not reviewed |
+| `00193230` | player_spell_orb_update | 0 | inherited from the handover, not reviewed |
+| `00193440` | player_spell_rotate_dir_b | 0 | inherited from the handover, not reviewed |
+| `00193608` | player_spell_burst_init | 0 | inherited from the handover, not reviewed |
+| `00193AA0` | player_spell_storm_init | 0 | inherited from the handover, not reviewed |
+| `00193B30` | player_spell_storm_update | 0 | inherited from the handover, not reviewed |
+| `001940F8` | player_spell_fade_color_a | 0 | inherited from the handover, not reviewed |
+| `00194440` | player_w38_f_target_spell_init | 0 | inherited from the handover, not reviewed |
+| `001944E8` | player_spell_barrage_update | 0 | inherited from the handover, not reviewed |
+| `00194858` | player_spell_fade_color_b | 0 | inherited from the handover, not reviewed |
+| `00194928` | player_w49_h_spell_a_init | 0 | inherited from the handover, not reviewed |
+| `00194978` | player_spell_homing_update | 0 | inherited from the handover, not reviewed |
+| `001949B0` | player_w37_f_burst_update | 0 | inherited from the handover, not reviewed |
+| `00194D08` | player_w37_f_calc_target_dir | 0 | inherited from the handover, not reviewed |
+| `00194DF8` | map_spell_sky_update | 0 | inherited from the handover, not reviewed |
+| `00194E40` | player_w37_i_sky_charge | 0 | inherited from the handover, not reviewed |
+| `001955D0` | map_spell_sky_fade | 0 | inherited from the handover, not reviewed |
+| `001956A0` | player_w49_h_spell_c_init | 0 | inherited from the handover, not reviewed |
+| `00195760` | map_spell_pillar_update | 0 | inherited from the handover, not reviewed |
+| `00195DA8` | map_spell_pillar_fade | 0 | inherited from the handover, not reviewed |
+| `00195E78` | map_spell_pillar_hide_target | 0 | inherited from the handover, not reviewed |
+| `00195E88` | map_spell_pillar_sync_target | 0 | inherited from the handover, not reviewed |
+| `00195EB0` | player_w49_h_spell_e_init | 0 | inherited from the handover, not reviewed |
+| `00195F70` | map_spell_drop_update | 0 | inherited from the handover, not reviewed |
+| `00195FA8` | map_spell_drop_emerge | 0 | inherited from the handover, not reviewed |
+| `001962F8` | map_spell_drop_flash | 0 | inherited from the handover, not reviewed |
+| `00196388` | map_spell_drop_fade | 0 | inherited from the handover, not reviewed |
+| `00196458` | map_spell_drop_hide_target | 0 | inherited from the handover, not reviewed |
+| `00196468` | map_spell_drop_offset_target | 0 | inherited from the handover, not reviewed |
+| `00196498` | player_w49_h_spell_g_init | 0 | inherited from the handover, not reviewed |
+| `00196538` | map_spell_vortex_update | 0 | inherited from the handover, not reviewed |
+| `00196570` | map_spell_vortex_charge | 0 | inherited from the handover, not reviewed |
+| `00196C00` | map_spell_vortex_fade | 0 | inherited from the handover, not reviewed |
+| `00196CD0` | ring_spell_snare_hide_target | 0 | inherited from the handover, not reviewed |
+| `00196CE0` | ring_spell_snare_release_target | 0 | inherited from the handover, not reviewed |
+| `00196D08` | ring_spell_snare_init | 0 | inherited from the handover, not reviewed |
+| `00196E08` | ring_spell_snare_update | 0 | inherited from the handover, not reviewed |
+| `00196E40` | ring_spell_snare_charge | 0 | inherited from the handover, not reviewed |
+| `00196F40` | ring_spell_snare_lock | 0 | inherited from the handover, not reviewed |
+| `00197288` | ring_spell_snare_fade | 0 | inherited from the handover, not reviewed |
+| `00197358` | ring_spell_snare_hide_actor | 0 | inherited from the handover, not reviewed |
+| `00197368` | ring_spell_snare_show_actor | 0 | inherited from the handover, not reviewed |
+| `00197390` | player_w38_b_heal_init | 0 | inherited from the handover, not reviewed |
+| `001977E8` | ring_spell_cure_init | 0 | inherited from the handover, not reviewed |
+| `00198158` | ring_spell_barrier_init | 0 | inherited from the handover, not reviewed |
+| `00198538` | ring_spell_missile_update | 0 | inherited from the handover, not reviewed |
+| `00198728` | player_w48_h_burst_trail_update | 0 | inherited from the handover, not reviewed |
+| `001989A8` | ring_spell_beam_init | 0 | inherited from the handover, not reviewed |
+| `00198A70` | ring_spell_beam_update | 0 | inherited from the handover, not reviewed |
+| `00198AA8` | player_w48_h_beam_charge_update | 0 | inherited from the handover, not reviewed |
+| `00198BB0` | ring_spell_beam_sustain | 0 | inherited from the handover, not reviewed |
+| `00198EA8` | player_w35_h_spell_init | 0 | inherited from the handover, not reviewed |
+| `00199718` | ring_cast_k_update_bolt | 0 | inherited from the handover, not reviewed |
+| `00199D48` | player_w39_c_spell_init | 0 | inherited from the handover, not reviewed |
+| `00199E08` | ring_cast_k_update_snare | 0 | inherited from the handover, not reviewed |
+| `0019A288` | ring_cast_k_snare_flash | 0 | inherited from the handover, not reviewed |
+| `0019A300` | ring_cast_k_snare_fade | 0 | inherited from the handover, not reviewed |
+| `0019A3D0` | ring_cast_k_hide_target | 0 | inherited from the handover, not reviewed |
+| `0019A3E0` | ring_cast_k_release_target | 0 | inherited from the handover, not reviewed |
+| `0019A470` | ring_cast_k_update_wave | 0 | inherited from the handover, not reviewed |
+| `0019A4A8` | ring_cast_k_wave_start | 0 | inherited from the handover, not reviewed |
+| `0019B610` | ring_act_aura_init | 0 | inherited from the handover, not reviewed |
+| `0019B998` | ring_act_aura_hold | 0 | inherited from the handover, not reviewed |
+| `0019B9A8` | ring_act_aura_noop | 0 | inherited from the handover, not reviewed |
+| `0019BA58` | ring_act_bind_update | 0 | inherited from the handover, not reviewed |
+| `0019BCD8` | ring_act_bind_hold | 0 | inherited from the handover, not reviewed |
+| `0019BCE0` | ring_act_bind_fade | 0 | inherited from the handover, not reviewed |
+| `0019BDB0` | ring_act_hide_target | 0 | inherited from the handover, not reviewed |
+| `0019BDC0` | ring_act_release_target | 0 | inherited from the handover, not reviewed |
+| `0019BDE8` | ring_act_seal_init | 0 | inherited from the handover, not reviewed |
+| `0019BE90` | ring_act_seal_update | 0 | inherited from the handover, not reviewed |
+| `0019C078` | ring_act_seal_hold | 0 | inherited from the handover, not reviewed |
+| `0019C080` | ring_act_seal_fade | 0 | inherited from the handover, not reviewed |
+| `0019C150` | ring_act_set_xy_velocity | 0 | inherited from the handover, not reviewed |
+| `0019CA20` | ring_act_steer_target | 0 | inherited from the handover, not reviewed |
+| `0019CC70` | ring_act_check_target_timeout | 0 | inherited from the handover, not reviewed |
+| `0019CE20` | ring_act_spawn_random_arc | 0 | inherited from the handover, not reviewed |
+| `0019D1F0` | player_w37_h_emit_floor_ring | 0 | inherited from the handover, not reviewed |
+| `0019D5C0` | ring_cast_f_probe_max_height | 0 | inherited from the handover, not reviewed |
+| `0019D620` | player_w50_d_emit_dual_burst | 0 | inherited from the handover, not reviewed |
+| `0019E1D0` | ring_cast_f_place_target_a | 0 | inherited from the handover, not reviewed |
+| `0019E3B0` | ring_cast_f_snap_to_ground_a | 0 | inherited from the handover, not reviewed |
+| `0019E438` | ring_cast_f_calc_rear_offset | 0 | inherited from the handover, not reviewed |
+| `0019E870` | ring_cast_f_place_target_b | 0 | inherited from the handover, not reviewed |
+| `0019EA50` | ring_cast_e_snap_ground_pos | 0 | inherited from the handover, not reviewed |
+| `0019EAD8` | ring_cast_e_check_ground_hit | 0 | inherited from the handover, not reviewed |
+| `0019EB60` | ring_cast_e_get_target_scale | 0 | inherited from the handover, not reviewed |
+| `0019EFC0` | ring_cast_e_emit_core_glow | 0 | inherited from the handover, not reviewed |
+| `0019F158` | ring_cast_e_orbit_follow_a | 0 | inherited from the handover, not reviewed |
+| `0019F958` | ring_cast_e_detonate_target | 0 | inherited from the handover, not reviewed |
+| `0019FA38` | ring_cast_e_orbit_follow_b | 0 | inherited from the handover, not reviewed |
+| `001A0148` | player_w40_c_check_target_hit | 0 | inherited from the handover, not reviewed |
+| `001A0208` | ring_cast_e_emit_ring_wave | 0 | inherited from the handover, not reviewed |
+| `001A06E0` | player_w33_d_emit_ring_burst | 0 | inherited from the handover, not reviewed |
+| `001A07F8` | player_w33_d_noop | 0 | inherited from the handover, not reviewed |
+| `001A0800` | player_w33_d_snap_target_to_floor | 0 | inherited from the handover, not reviewed |
+| `001A0858` | player_w33_d_snap_pos_to_floor | 0 | inherited from the handover, not reviewed |
+| `001A08E0` | player_w33_d_calc_cam_dist_atten | 0 | inherited from the handover, not reviewed |
+| `001A0C08` | player_w33_d_get_target_hp_ratio | 0 | inherited from the handover, not reviewed |
+| `001A0C60` | player_w33_d_emit_target_aura | 0 | inherited from the handover, not reviewed |
+| `001A0D90` | player_w33_d_get_target_scale | 0 | inherited from the handover, not reviewed |
+| `001A0DF8` | player_w33_d_snap_to_target_center | 0 | inherited from the handover, not reviewed |
+| `001A10E0` | player_w35_b_emit_scatter_spark | 0 | inherited from the handover, not reviewed |
+| `001A1838` | player_w35_b_snap_to_target | 0 | inherited from the handover, not reviewed |
+| `001A1E10` | ring_cast_d_spawn_ripple_rings | 0 | inherited from the handover, not reviewed |
+| `001A2000` | ring_cast_d_spawn_shockwave_rings | 0 | inherited from the handover, not reviewed |
+| `001A2438` | ring_cast_d_init_target_ground_pos | 0 | inherited from the handover, not reviewed |
+| `001A24A8` | ring_cast_d_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
+| `001A26E8` | player_w40_d_emit_beam_hit | 0 | inherited from the handover, not reviewed |
+| `001A2F58` | ring_cast_d_spawn_swirl_particle | 0 | inherited from the handover, not reviewed |
+| `001A3190` | ring_cast_d_spawn_pillar_burst | 0 | inherited from the handover, not reviewed |
+| `001A33B8` | ring_cast_d_spawn_aura_pulse | 0 | inherited from the handover, not reviewed |
+| `001A36E0` | ring_cast_h_init_target_pos_a | 0 | inherited from the handover, not reviewed |
+| `001A3738` | ring_cast_h_snap_pos_to_ground_a | 0 | inherited from the handover, not reviewed |
+| `001A3D00` | ring_cast_h_spawn_glow_a | 0 | inherited from the handover, not reviewed |
+| `001A3EC0` | ring_cast_h_init_target_pos_b | 0 | inherited from the handover, not reviewed |
+| `001A3F30` | ring_cast_h_snap_pos_to_ground_b | 0 | inherited from the handover, not reviewed |
+| `001A40A0` | ring_cast_h_spawn_rings_a | 0 | inherited from the handover, not reviewed |
+| `001A4710` | ring_cast_h_spawn_orb_a | 0 | inherited from the handover, not reviewed |
+| `001A4DC0` | ring_cast_c_snap_target_to_ground | 0 | inherited from the handover, not reviewed |
+| `001A4E18` | ring_cast_c_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
+| `001A5360` | ring_cast_c_calc_front_pos | 0 | inherited from the handover, not reviewed |
+| `001A5BA0` | ring_cast_c_spawn_random_spark | 0 | inherited from the handover, not reviewed |
+| `001A5DE0` | ring_cast_c_spawn_charge_orb | 0 | inherited from the handover, not reviewed |
+| `001A64E8` | ring_w50_i_spawn_cast_flash | 0 | inherited from the handover, not reviewed |
+| `001A65F0` | ring_cast_c_snap_target_floor | 0 | inherited from the handover, not reviewed |
+| `001A6640` | ring_cast_c_snap_pos_floor | 0 | inherited from the handover, not reviewed |
+| `001A6AD8` | ring_cast_b_emit_charge_ring | 0 | inherited from the handover, not reviewed |
+| `001A6BA0` | ring_w50_g_update_orbit_pos | 0 | inherited from the handover, not reviewed |
+| `001A7CA8` | ring_cast_b_sync_target_pos | 0 | inherited from the handover, not reviewed |
+| `001A7CE0` | ring_cast_b_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
+| `001A8A00` | ring_cast_a_spawn_random_bolt | 0 | inherited from the handover, not reviewed |
+| `001A8DC8` | ring_w37_g_spawn_floor_ripple | 0 | inherited from the handover, not reviewed |
+| `001A91A8` | ring_cast_a_probe_max_height | 0 | inherited from the handover, not reviewed |
+| `001A9210` | ring_cast_a_check_target_timeout | 0 | inherited from the handover, not reviewed |
+| `001AA4D8` | ring_cast_a_snap_to_target_center | 0 | inherited from the handover, not reviewed |
+| `001AB410` | ring_cast_i_sync_target_pos | 0 | inherited from the handover, not reviewed |
+| `001AB540` | ring_cast_i_spell_a_update | 0 | inherited from the handover, not reviewed |
+| `001AB5B0` | ring_cast_i_spell_a_seek | 0 | inherited from the handover, not reviewed |
+| `001ABB70` | ring_cast_i_spell_b_update | 0 | inherited from the handover, not reviewed |
+| `001AC1A8` | ring_cast_i_spell_c_update | 0 | inherited from the handover, not reviewed |
+| `001AC938` | ring_w49_j_init_bound_spell | 0 | inherited from the handover, not reviewed |
+| `001AC988` | ring_w34_g_update_spell | 0 | inherited from the handover, not reviewed |
+| `001AD750` | ring_w49_j_emit_triple_ring | 0 | inherited from the handover, not reviewed |
+| `001AD8F0` | ring_cast_g_spell_a_init | 0 | inherited from the handover, not reviewed |
+| `001AD948` | ring_cast_g_spell_a_update | 0 | inherited from the handover, not reviewed |
+| `001AE440` | ring_cast_g_spell_b_init | 0 | inherited from the handover, not reviewed |
+| `001AE490` | ring_cast_g_spell_b_update | 0 | inherited from the handover, not reviewed |
+| `001AEC58` | ring_cast_g_spell_c_init | 0 | inherited from the handover, not reviewed |
+| `001AEF18` | ring_w33_a_set_launch_vel | 0 | inherited from the handover, not reviewed |
+| `001AF2E8` | ring_w33_a_copy_particle_timer | 0 | inherited from the handover, not reviewed |
+| `001AF320` | ring_w49_b_burst_spell_update | 0 | inherited from the handover, not reviewed |
+| `001AF658` | ring_w33_a_init_beam_spell | 0 | inherited from the handover, not reviewed |
+| `001AF668` | ring_w33_a_update_beam_spell | 0 | inherited from the handover, not reviewed |
+| `001AF6A0` | ring_w33_a_beam_charge_update | 0 | inherited from the handover, not reviewed |
+| `001AF730` | ring_w33_a_beam_fire_update | 0 | inherited from the handover, not reviewed |
+| `001AFB30` | ring_w33_a_init_floor_spell | 0 | inherited from the handover, not reviewed |
+| `001B0270` | ui_panel_c_init_wind_blade | 0 | inherited from the handover, not reviewed |
+| `001B0510` | ui_panel_c_step_wind_blade | 0 | inherited from the handover, not reviewed |
+| `001B0600` | ui_panel_c_init_tornado | 0 | inherited from the handover, not reviewed |
+| `001B0650` | ui_panel_c_dispatch_tornado | 0 | inherited from the handover, not reviewed |
+| `001B1198` | ui_panel_c_init_cyclone | 0 | inherited from the handover, not reviewed |
+| `001B1200` | ui_panel_c_dispatch_cyclone | 0 | inherited from the handover, not reviewed |
+| `001B1960` | ui_panel_c_init_gale | 0 | inherited from the handover, not reviewed |
+| `001B19A8` | ui_panel_c_dispatch_gale | 0 | inherited from the handover, not reviewed |
+| `001B2230` | ui_panel_b_bolt_a_init | 0 | inherited from the handover, not reviewed |
+| `001B2280` | ui_panel_b_bolt_a_update | 0 | inherited from the handover, not reviewed |
+| `001B2E28` | ui_panel_b_bolt_b_init | 0 | inherited from the handover, not reviewed |
+| `001B2E78` | ui_panel_b_bolt_b_update | 0 | inherited from the handover, not reviewed |
+| `001B3440` | ui_panel_b_bolt_c_init | 0 | inherited from the handover, not reviewed |
+| `001B3498` | ui_panel_b_bolt_c_update | 0 | inherited from the handover, not reviewed |
+| `001B39E0` | ui_panel_d_init_meteor | 0 | inherited from the handover, not reviewed |
+| `001B3D80` | ui_panel_d_advance_pos | 0 | inherited from the handover, not reviewed |
+| `001B3E70` | ui_panel_d_init_spark_burst | 0 | inherited from the handover, not reviewed |
+| `001B4520` | ui_panel_d_init_pillar | 0 | inherited from the handover, not reviewed |
+| `001B4538` | ui_panel_d_update_pillar | 0 | inherited from the handover, not reviewed |
+| `001B4BE8` | ui_panel_d_init_core_orb | 0 | inherited from the handover, not reviewed |
+| `001B4C38` | ui_panel_d_update_core_orb | 0 | inherited from the handover, not reviewed |
+| `001B4DF8` | ui_w32_h_spell_update | 0 | inherited from the handover, not reviewed |
+| `001B4ED0` | ui_w32_h_spell_fly | 0 | inherited from the handover, not reviewed |
+| `001B5298` | ui_w32_f_spell_a_init | 0 | inherited from the handover, not reviewed |
+| `001B52F0` | ui_w32_f_spell_a_update | 0 | inherited from the handover, not reviewed |
+| `001B5568` | ui_w32_f_spell_b_init | 0 | inherited from the handover, not reviewed |
+| `001B5E68` | ui_panel_a_release_effect | 0 | inherited from the handover, not reviewed |
+| `001B6660` | ui_panel_a_update_shield_b | 0 | inherited from the handover, not reviewed |
+| `001B7230` | ui_panel_a_init_flame_orb | 0 | inherited from the handover, not reviewed |
+| `001B74F0` | ui_panel_a_step_flame_orb | 0 | inherited from the handover, not reviewed |
+| `001B75E0` | ui_panel_a_init_bolt | 0 | inherited from the handover, not reviewed |
+| `001B7B10` | ui_w35_e_noop_a | 0 | inherited from the handover, not reviewed |
+| `001B7B18` | ui_w35_e_noop_b | 0 | inherited from the handover, not reviewed |
+| `001B7B20` | ui_w35_e_noop_c | 0 | inherited from the handover, not reviewed |
+| `001B7B28` | ui_w35_e_noop_d | 0 | inherited from the handover, not reviewed |
+| `001B7B30` | ui_w35_e_noop_e | 0 | inherited from the handover, not reviewed |
+| `001B7B38` | ui_w35_e_noop_f | 0 | inherited from the handover, not reviewed |
+| `001B7B40` | ui_w35_e_noop_g | 0 | inherited from the handover, not reviewed |
+| `001B7B48` | ui_w35_e_noop_h | 0 | inherited from the handover, not reviewed |
+| `001B7B50` | ui_w35_e_noop_i | 0 | inherited from the handover, not reviewed |
+| `001B7B58` | ui_w35_e_noop_j | 0 | inherited from the handover, not reviewed |
+| `001B7B60` | ui_w35_e_noop_k | 0 | inherited from the handover, not reviewed |
+| `001B7B68` | ui_w35_e_noop_l | 0 | inherited from the handover, not reviewed |
+| `001B7B70` | ui_w35_e_noop_m | 0 | inherited from the handover, not reviewed |
+| `001B7B78` | ui_w35_e_noop_n | 0 | inherited from the handover, not reviewed |
+| `001B7B80` | ui_w35_e_ring_b_init | 0 | inherited from the handover, not reviewed |
+| `001B7B90` | ui_w35_e_ring_b_update | 0 | inherited from the handover, not reviewed |
+| `001B7D58` | ui_w34_j_spell_a_init | 0 | inherited from the handover, not reviewed |
+| `001B8020` | ui_w34_j_spell_b_init | 0 | inherited from the handover, not reviewed |
+| `001B8258` | ui_w34_j_spell_c_init | 0 | inherited from the handover, not reviewed |
+| `001B85F0` | ui_w34_j_noop_a | 0 | inherited from the handover, not reviewed |
+| `001B85F8` | ui_w34_j_noop_b | 0 | inherited from the handover, not reviewed |
+| `001B8600` | ui_w34_j_noop_c | 0 | inherited from the handover, not reviewed |
+| `001B8608` | ui_w34_j_noop_d | 0 | inherited from the handover, not reviewed |
+| `001B8610` | ui_w34_j_noop_e | 0 | inherited from the handover, not reviewed |
+| `001B8618` | ui_w34_j_noop_f | 0 | inherited from the handover, not reviewed |
+| `001B8620` | ui_w34_j_noop_g | 0 | inherited from the handover, not reviewed |
+| `001B8628` | ui_w34_j_noop_h | 0 | inherited from the handover, not reviewed |
+| `001B8630` | ui_w34_j_noop_i | 0 | inherited from the handover, not reviewed |
+| `001B8638` | ui_w34_j_noop_j | 0 | inherited from the handover, not reviewed |
+| `001B8640` | ui_w34_j_noop_k | 0 | inherited from the handover, not reviewed |
+| `001B8648` | ui_w34_j_noop_l | 0 | inherited from the handover, not reviewed |
+| `001B86A8` | ui_menu_effect_noop_a | 0 | inherited from the handover, not reviewed |
+| `001B86B0` | ui_menu_effect_clear_active_flag | 0 | inherited from the handover, not reviewed |
+| `001B86B8` | ui_menu_effect_noop_b | 0 | inherited from the handover, not reviewed |
+| `001B8BC0` | ui_menu_effect_sin_acos_a | 0 | inherited from the handover, not reviewed |
+| `001B8C50` | ui_menu_effect_probe_max_a | 0 | inherited from the handover, not reviewed |
+| `001B8CB0` | ui_menu_effect_check_target_flag40 | 0 | inherited from the handover, not reviewed |
+| `001B8CD8` | ui_menu_effect_sin_acos_b | 0 | inherited from the handover, not reviewed |
+| `001B8D68` | ui_menu_effect_probe_max_b | 0 | inherited from the handover, not reviewed |
+| `001B8DC8` | ui_menu_effect_check_target_flag20 | 0 | inherited from the handover, not reviewed |
+| `001B8DF0` | ui_menu_effect_calc_radial_offset | 0 | inherited from the handover, not reviewed |
+| `001B8F18` | ui_menu_effect_probe_bounds | 0 | inherited from the handover, not reviewed |
+| `001B8F58` | ui_menu_effect_has_active_sibling | 0 | inherited from the handover, not reviewed |
+| `001B8FC8` | ui_menu_effect_check_target_flag80 | 0 | inherited from the handover, not reviewed |
+| `001B8FF0` | ui_menu_effect_sin_acos_c | 0 | inherited from the handover, not reviewed |
+| `001B9080` | ui_menu_effect_probe_max_c | 0 | inherited from the handover, not reviewed |
+| `001B90E0` | ui_menu_effect_aim_player_bones | 0 | inherited from the handover, not reviewed |
+| `001B9268` | ui_menu_effect_step_back_by_rot | 0 | inherited from the handover, not reviewed |
+| `001B9918` | ui_menu_effect_is_above_ground | 0 | inherited from the handover, not reviewed |
+| `001B9938` | ui_menu_effect_snap_to_ground | 0 | inherited from the handover, not reviewed |
+| `001B99B0` | ui_menu_effect_spawn_core_orb | 0 | inherited from the handover, not reviewed |
+| `001B9A38` | ui_menu_effect_pulse_core_orb | 0 | inherited from the handover, not reviewed |
+| `001B9DB0` | ui_menu_effect_calc_pulse_scale | 0 | inherited from the handover, not reviewed |
+| `001B9E88` | ui_w36_j_spell_spawn_impact | 0 | inherited from the handover, not reviewed |
+| `001B9F20` | ui_w36_j_spell_align_to_target | 0 | inherited from the handover, not reviewed |
+| `001BAAA8` | ui_w28_j_draw_pulse_yellow | 0 | inherited from the handover, not reviewed |
+| `001BAB00` | ui_w28_j_draw_pulse_magenta | 0 | inherited from the handover, not reviewed |
+| `001BAD68` | ui_w29_g_sync_actor_model_flag | 0 | inherited from the handover, not reviewed |
+| `001BADC8` | libdev_noop | 0 | inherited from the handover, not reviewed |
+| `001BADD0` | ui_w29_g_reset_actor_and_update_range | 0 | inherited from the handover, not reviewed |
+| `001BAEE0` | actor_update_range_flag | 0 | inherited from the handover, not reviewed |
+| `001BBD40` | craft_clear_preview | 0 | inherited from the handover, not reviewed |
+| `001BBEB8` | player_award_enemy_exp | 0 | inherited from the handover, not reviewed |
+| `001BCBF0` | craft_roll_variant | 0 | inherited from the handover, not reviewed |
+| `001BCCF8` | player_add_hp | 0 | inherited from the handover, not reviewed |
+| `001BCD30` | player_add_mp | 0 | inherited from the handover, not reviewed |
+| `001BCF48` | script_vm_is_active | 0 | inherited from the handover, not reviewed |
+| `001BCFB0` | script_vm_skip_op | 0 | inherited from the handover, not reviewed |
+| `001BD258` | save_w41_a_update_slots | 0 | inherited from the handover, not reviewed |
+| `001BD370` | save_w41_a_step_vm | 0 | inherited from the handover, not reviewed |
+| `001BDB88` | save_w41_a_read_table_var | 0 | inherited from the handover, not reviewed |
+| `001BDC08` | save_w41_a_read_global_var | 0 | inherited from the handover, not reviewed |
+| `001BDC88` | save_w41_a_read_local_var | 0 | inherited from the handover, not reviewed |
+| `001BDD08` | save_w41_a_write_table_var | 0 | inherited from the handover, not reviewed |
+| `001BDD80` | save_w41_a_write_global_var | 0 | inherited from the handover, not reviewed |
+| `001BDDF8` | save_w41_a_write_cur_local_var | 0 | inherited from the handover, not reviewed |
+| `001BDE70` | save_w41_a_write_local_var | 0 | inherited from the handover, not reviewed |
+| `001BE018` | save_w32_j_write_target_s32 | 0 | inherited from the handover, not reviewed |
+| `001BE0B0` | save_w32_j_write_target_f32 | 0 | inherited from the handover, not reviewed |
+| `001BE150` | script_op_nop | 0 | inherited from the handover, not reviewed |
+| `001BE158` | script_op_wait | 0 | inherited from the handover, not reviewed |
+| `001BE178` | script_op_run_async_task | 0 | inherited from the handover, not reviewed |
+| `001BE1E0` | script_op_reset_state | 0 | inherited from the handover, not reviewed |
+| `001BE2C8` | script_op_set_pair | 0 | inherited from the handover, not reviewed |
+| `001BE2F8` | script_op_set_packed_pair | 0 | inherited from the handover, not reviewed |
+| `001BE338` | script_op_get_packed_pair | 0 | inherited from the handover, not reviewed |
+| `001BE380` | script_op_query_range_a | 0 | inherited from the handover, not reviewed |
+| `001BE3D0` | script_op_query_range_b | 0 | inherited from the handover, not reviewed |
+| `001BE420` | script_op_clear_flags | 0 | inherited from the handover, not reviewed |
+| `001BE448` | script_op_set_range_params | 0 | inherited from the handover, not reviewed |
+| `001BE488` | script_op_trigger_action_a | 0 | inherited from the handover, not reviewed |
+| `001BE4B0` | script_op_trigger_action_b | 0 | inherited from the handover, not reviewed |
+| `001BE6D8` | script_op_stop_effect | 0 | inherited from the handover, not reviewed |
+| `001BE700` | script_get_target_entity | 0 | inherited from the handover, not reviewed |
+| `001BE7A0` | script_op_stop | 0 | inherited from the handover, not reviewed |
+| `001BE7A8` | script_op_set_entity_state | 0 | inherited from the handover, not reviewed |
+| `001BE830` | script_op_wait_entity_done | 0 | inherited from the handover, not reviewed |
+| `001BE880` | script_op_enable_flag | 0 | inherited from the handover, not reviewed |
+| `001BE898` | script_op_disable_flag | 0 | inherited from the handover, not reviewed |
+| `001BE948` | script_op_fade_color_lerp | 0 | inherited from the handover, not reviewed |
+| `001BE9C0` | script_op_set_camera_params | 0 | inherited from the handover, not reviewed |
+| `001BEA20` | script_op_wait_input_mask | 0 | inherited from the handover, not reviewed |
+| `001BEA40` | script_op_set_entity_sub_flag | 0 | inherited from the handover, not reviewed |
+| `001BEAD0` | script_op_move_entity_to | 0 | inherited from the handover, not reviewed |
+| `001BEF10` | save_w32_i_clear_active | 0 | inherited from the handover, not reviewed |
+| `001BEF18` | save_w32_i_eval_atan2 | 0 | inherited from the handover, not reviewed |
+| `001BEF68` | save_w32_i_project_screen | 0 | inherited from the handover, not reviewed |
+| `001BEFD8` | save_w32_i_set_camera_anchor | 0 | inherited from the handover, not reviewed |
+| `001BF150` | save_w32_i_eval_rand_mod | 0 | inherited from the handover, not reviewed |
+| `001BF238` | save_w32_i_set_clock_pause | 0 | inherited from the handover, not reviewed |
+| `001BF260` | save_w45_f_set_fov_scale | 0 | inherited from the handover, not reviewed |
+| `001BF590` | script_op_set_fog_range | 0 | inherited from the handover, not reviewed |
+| `001BF5B0` | script_op_reset_fog_range | 0 | inherited from the handover, not reviewed |
+| `001BF748` | script_op_apply_camera_anchor | 0 | inherited from the handover, not reviewed |
+| `001BF808` | script_op_set_actor_motion | 0 | inherited from the handover, not reviewed |
+| `001BF990` | script_op_trigger_event_12a8c8 | 0 | inherited from the handover, not reviewed |
+| `001BF9C0` | script_op_trigger_event_121720 | 0 | inherited from the handover, not reviewed |
+| `001BF9E8` | script_op_start_dialog | 0 | inherited from the handover, not reviewed |
+| `001BFA90` | script_op_set_rumble | 0 | inherited from the handover, not reviewed |
+| `001BFEB8` | script_op_stop_actor_se | 0 | inherited from the handover, not reviewed |
+| `001BFF20` | script_op_clear_camera_offset | 0 | inherited from the handover, not reviewed |
+| `001BFF40` | script_op_noop_stub | 0 | inherited from the handover, not reviewed |
+| `001C0368` | script_op_spawn_effect | 0 | inherited from the handover, not reviewed |
+| `001C0570` | save_ui_a_camera_look_at_pos | 0 | inherited from the handover, not reviewed |
+| `001C0A10` | save_ui_a_calc_accel_frames | 0 | inherited from the handover, not reviewed |
+| `001C0A60` | save_ui_a_signf | 0 | inherited from the handover, not reviewed |
+| `001C10E0` | save_card_b_rotate_entity_yaw | 0 | inherited from the handover, not reviewed |
+| `001C12D0` | save_ui_a_deg_to_rad | 0 | inherited from the handover, not reviewed |
+| `001C1310` | save_ui_a_set_random_unit | 0 | inherited from the handover, not reviewed |
+| `001C1378` | save_card_b_get_entity_bone_pos | 0 | inherited from the handover, not reviewed |
+| `001C1420` | save_card_b_eval_sin | 0 | inherited from the handover, not reviewed |
+| `001C14C0` | save_card_b_eval_cos | 0 | inherited from the handover, not reviewed |
+| `001C1560` | save_card_b_cd_init | 0 | inherited from the handover, not reviewed |
+| `001C1580` | save_card_b_cd_search_file | 0 | inherited from the handover, not reviewed |
+| `001C15D0` | save_card_b_cd_seek_entry | 0 | inherited from the handover, not reviewed |
+| `001C1610` | save_card_b_cd_seek_last | 0 | inherited from the handover, not reviewed |
+| `001C1630` | save_card_b_cd_read_header | 0 | inherited from the handover, not reviewed |
+| `001C17D0` | CdArchive_PollSync | 0 | inherited from the handover, not reviewed |
+| `001C17F0` | CdArchive_UpdateRead | 0 | inherited from the handover, not reviewed |
+| `001C1880` | CdArchive_WaitAll | 0 | inherited from the handover, not reviewed |
+| `001C18C8` | McSave_InitWork | 0 | inherited from the handover, not reviewed |
+| `001C20B0` | McSave_RequestCardInfo | 0 | inherited from the handover, not reviewed |
+| `001C2400` | McSave_RequestDir | 0 | inherited from the handover, not reviewed |
+| `001C2440` | McSave_Noop | 0 | inherited from the handover, not reviewed |
+| `001C3030` | McSave_OpenWriteFile | 0 | inherited from the handover, not reviewed |
+| `001C3060` | McSave_OpenReadFile | 0 | inherited from the handover, not reviewed |
+| `001C3090` | McSave_WriteFile | 0 | inherited from the handover, not reviewed |
+| `001C30C0` | McSave_ReadFile | 0 | inherited from the handover, not reviewed |
+| `001C30F0` | McSave_CloseFile | 0 | inherited from the handover, not reviewed |
+| `001C40F0` | McSave_FormatCard | 0 | inherited from the handover, not reviewed |
+| `001C44E8` | McSave_ShowFormatFailed | 0 | inherited from the handover, not reviewed |
+| `001C4548` | McSave_ShowLoadFailed | 0 | inherited from the handover, not reviewed |
+| `001C45A8` | McSave_ShowNoSavedData | 0 | inherited from the handover, not reviewed |
+| `001C4608` | McSave_ShowInsertCard | 0 | inherited from the handover, not reviewed |
+| `001C4668` | McSave_ShowNoCard | 0 | inherited from the handover, not reviewed |
+| `001C4750` | McSave_DrawPromptBox | 0 | inherited from the handover, not reviewed |
+| `001C47C0` | McSave_DrawColoredPromptBox | 0 | inherited from the handover, not reviewed |
+| `001C49D0` | SaveData_UnpackBuffer | 0 | inherited from the handover, not reviewed |
+| `001C4DF0` | McSave_CallbackStubA | 0 | inherited from the handover, not reviewed |
+| `001C4DF8` | McSave_CallbackStubB | 0 | inherited from the handover, not reviewed |
+| `001C4E88` | McSave_UnformatCard | 0 | inherited from the handover, not reviewed |
+| `001C4F68` | MovieAlloc_Init | 0 | inherited from the handover, not reviewed |
+| `001C4F88` | MovieAlloc_Alloc | 0 | inherited from the handover, not reviewed |
+| `001C4FF0` | Movie_PlayFile | 0 | inherited from the handover, not reviewed |
+| `001C5120` | Movie_RunStream | 0 | inherited from the handover, not reviewed |
+| `001C53D0` | Movie_Yield | 0 | inherited from the handover, not reviewed (handover note: rotates EE ready thread queue for current priority) |
+| `001C56F0` | Movie_StopPlayback | 0 | inherited from the handover, not reviewed |
+| `001C5798` | Movie_IdleThread | 0 | inherited from the handover, not reviewed |
+| `001C57B0` | Movie_DebugPrint | 0 | inherited from the handover, not reviewed (handover note: prints movie debug status message) |
+| `001C57C0` | MovieAudio_Init | 0 | inherited from the handover, not reviewed (handover note: allocates IOP SPU2 ring buffer and initializes audio stream state) |
+| `001C5840` | MovieAudio_Reset | 0 | inherited from the handover, not reviewed (handover note: mutes SPU2 movie audio channels and resets stream counters) |
+| `001C5908` | MovieAudio_Delete | 0 | inherited from the handover, not reviewed (handover note: frees IOP SPU2 audio ring buffer) |
+| `001C5928` | MovieAudio_BeginPut | 0 | inherited from the handover, not reviewed (handover note: returns up to two contiguous write spans in movie audio ring) |
+| `001C59C8` | MovieAudio_EndPut | 0 | inherited from the handover, not reviewed (handover note: commits header or PCM bytes written to movie audio ring) |
+| `001C5A48` | MovieAudio_IsPreset | 0 | inherited from the handover, not reviewed (handover note: returns whether IOP audio ring has received initial fill) |
+| `001C5A60` | MovieAudio_Start | 0 | inherited from the handover, not reviewed (handover note: unmutes SPU2 channels and starts IOP audio block transfer) |
+| `001C5B38` | MovieAudio_SendToIop | 0 | inherited from the handover, not reviewed (handover note: streams decoded movie PCM to IOP SPU2 ring buffer) |
+| `001C5CD8` | MovieAudio_GetIopSpace | 0 | inherited from the handover, not reviewed (handover note: computes free 512-byte spans ahead of IOP play cursor) |
+| `001C5D80` | MovieAudio_SendTwoAreas | 0 | inherited from the handover, not reviewed (handover note: transfers split EE PCM spans to split IOP ring spans) |
+| `001C5EC8` | Movie_SendToIop | 0 | inherited from the handover, not reviewed (handover note: DMAs PCM block from EE to IOP memory via SIF) |
+| `001C5F40` | MovieDisplay_Init | 0 | inherited from the handover, not reviewed (handover note: configures GS dual-field movie display environment) |
+| `001C6158` | MovieDisplay_Delete | 0 | inherited from the handover, not reviewed (handover note: no-op movie display destructor) |
+| `001C6160` | MovieDisplay_BuildFieldPackets | 0 | inherited from the handover, not reviewed (handover note: builds GS GIF/DMA field packets for decoded movie frame) |
+| `001C64F8` | MovieDisplay_ShowField | 0 | inherited from the handover, not reviewed (handover note: switches displayed movie field framebuffer) |
+| `001C6530` | MovieDisplay_Clear | 0 | inherited from the handover, not reviewed (handover note: clears both GS movie field framebuffers to solid color) |
+| `001C6660` | GsPacket_AddTexturedSprite | 0 | inherited from the handover, not reviewed (handover note: adds textured sprite PRIM/UV/XYZ2 commands) |
+| `001C6720` | GsPacket_AddColorSprite | 0 | inherited from the handover, not reviewed (handover note: adds untextured colored sprite PRIM/RGBAQ/XYZ2 commands) |
+| `001C67D0` | GsPacket_AddDmaTag | 0 | inherited from the handover, not reviewed (handover note: writes source-chain DMA tag) |
+| `001C6828` | GsPacket_AddGifTag | 0 | inherited from the handover, not reviewed (handover note: writes GIF tag) |
+| `001C6880` | GsPacket_AddReg | 0 | inherited from the handover, not reviewed (handover note: writes A+D GS register setting) |
+| `001C68B0` | GsPacket_AddTexflush | 0 | inherited from the handover, not reviewed (handover note: writes GS TEXFLUSH A+D pair) |
+| `001C68D0` | GsPacket_AddTex1 | 0 | inherited from the handover, not reviewed (handover note: writes GS TEX1_1 A+D pair) |
+| `001C6938` | GsPacket_AddTex0 | 0 | inherited from the handover, not reviewed (handover note: writes GS TEX0_1 A+D pair) |
+| `001C69D8` | GsPacket_AddPrim | 0 | inherited from the handover, not reviewed (handover note: writes GS PRIM A+D pair) |
+| `001C6A60` | GsPacket_AddUv | 0 | inherited from the handover, not reviewed (handover note: writes GS UV A+D pair) |
+| `001C6A90` | GsPacket_AddRgbaq | 0 | inherited from the handover, not reviewed (handover note: writes GS RGBAQ A+D pair) |
+| `001C6AE0` | GsPacket_AddXyz2 | 0 | inherited from the handover, not reviewed (handover note: writes GS XYZ2 A+D pair) |
+| `001C6B18` | GsPacket_AddFrame | 0 | inherited from the handover, not reviewed (handover note: writes GS FRAME_1 A+D pair) |
+| `001C6B60` | GsPacket_AddTest | 0 | inherited from the handover, not reviewed (handover note: writes GS TEST_1 A+D pair) |
+| `001C6BD8` | GsPacket_AddScissor | 0 | inherited from the handover, not reviewed (handover note: writes GS SCISSOR_1 A+D pair) |
+| `001C6C18` | GsPacket_AddXyOffset | 0 | inherited from the handover, not reviewed (handover note: writes GS XYOFFSET_1 A+D pair) |
+| `001C6C48` | GsPacket_AddPrmodecont | 0 | inherited from the handover, not reviewed (handover note: writes GS PRMODECONT A+D pair) |
+| `001C6C70` | GsPacket_AddPrmode | 0 | inherited from the handover, not reviewed (handover note: writes GS PRMODE A+D pair) |
+| `001C6CE8` | GsPacket_AddClamp | 0 | inherited from the handover, not reviewed (handover note: writes GS CLAMP_1 A+D pair) |
+| `001C6D48` | GsPacket_AddBitbltbuf | 0 | inherited from the handover, not reviewed (handover note: writes GS BITBLTBUF A+D pair) |
+| `001C6D78` | GsPacket_AddTrxpos | 0 | inherited from the handover, not reviewed (handover note: writes GS TRXPOS A+D pair) |
+| `001C6DA8` | GsPacket_AddTrxreg | 0 | inherited from the handover, not reviewed (handover note: writes GS TRXREG A+D pair) |
+| `001C6DD8` | GsPacket_AddTrxdir | 0 | inherited from the handover, not reviewed (handover note: writes GS TRXDIR A+D pair) |
+| `001C6E00` | Movie_SendGifChain | 0 | inherited from the handover, not reviewed (handover note: starts GIF channel 2 chain DMA transfer) |
+| `001C6E30` | Movie_VblankHandler | 0 | inherited from the handover, not reviewed (handover note: movie vblank callback presenting decoded field packets) |
+| `001C6F50` | Movie_GifDmaHandler | 0 | inherited from the handover, not reviewed (handover note: movie GIF DMA end callback retiring displayed frame) |
+| `001C6F90` | Movie_StartDisplay | 0 | inherited from the handover, not reviewed (handover note: waits for field flip and enables movie presentation) |
+| `001C6FD0` | Movie_StopDisplay | 0 | inherited from the handover, not reviewed (handover note: disables movie picture presentation) |
+| `001C6FE0` | Movie_VideoCallback | 0 | inherited from the handover, not reviewed (handover note: libmpeg video stream callback copying data and queueing PTS/DTS) |
+| `001C7108` | Movie_AudioCallback | 0 | inherited from the handover, not reviewed (handover note: libmpeg audio stream callback copying PCM payload) |
+| `001C71E0` | Movie_CopyTwoAreas | 0 | inherited from the handover, not reviewed (handover note: copies split source spans into split ring spans) |
+| `001C7310` | MovieReadBuf_Init | 0 | inherited from the handover, not reviewed (handover note: initializes movie file read ring buffer) |
+| `001C7328` | MovieReadBuf_Delete | 0 | inherited from the handover, not reviewed (handover note: no-op read ring destructor) |
+| `001C7330` | MovieReadBuf_BeginPut | 0 | inherited from the handover, not reviewed (handover note: returns write pointer and free space in read ring) |
+| `001C7360` | MovieReadBuf_EndPut | 0 | inherited from the handover, not reviewed (handover note: commits bytes written to read ring) |
+| `001C73A8` | MovieReadBuf_BeginGet | 0 | inherited from the handover, not reviewed (handover note: returns read pointer and byte count in read ring) |
+| `001C73F0` | MovieReadBuf_EndGet | 0 | inherited from the handover, not reviewed (handover note: consumes bytes read from read ring) |
+| `001C7418` | Movie_LoadModule | 0 | inherited from the handover, not reviewed (handover note: loads IOP module with empty args and exits on error) |
+| `001C7470` | Movie_OpenFileWithSize | 0 | inherited from the handover, not reviewed (handover note: opens file and queries byte size via sceLseek) |
+| `001C7538` | MovieStream_GetBlockIndex | 0 | inherited from the handover, not reviewed (handover note: maps stream DMA address to 0x800-byte block index) |
+| `001C7578` | Movie_SetD3Chcr | 0 | inherited from the handover, not reviewed (handover note: writes D3_CHCR while holding DMAC) |
+| `001C75C0` | Movie_SetD4Chcr | 0 | inherited from the handover, not reviewed (handover note: writes D4_CHCR while holding DMAC) |
+| `001C7608` | Movie_SetDmaTag | 0 | inherited from the handover, not reviewed (handover note: formats source-chain DMA tag) |
+| `001C7630` | MovieStream_Init | 0 | inherited from the handover, not reviewed (handover note: initializes IPU video stream DMA ring and semaphore) |
+| `001C77A8` | MovieStream_Reset | 0 | inherited from the handover, not reviewed (handover note: resets video stream DMA ring and tags) |
+| `001C78A0` | MovieStream_BeginPut | 0 | inherited from the handover, not reviewed (handover note: returns up to two contiguous write spans in video stream ring) |
+| `001C7988` | MovieStream_EndPut | 0 | inherited from the handover, not reviewed (handover note: commits written bytes to video stream ring) |
+| `001C79D8` | MovieStream_AddDma | 0 | inherited from the handover, not reviewed (handover note: queues completed stream blocks for IPU DMA) |
+| `001C7BD8` | MovieStream_StopDma | 0 | inherited from the handover, not reviewed (handover note: stops IPU/D4/D3 DMA and saves controller state) |
+| `001C7CD8` | MovieStream_RestartDma | 0 | inherited from the handover, not reviewed (handover note: restores saved IPU/D4/D3 DMA state and resumes stream) |
+| `001C7FF0` | MovieStream_Delete | 0 | inherited from the handover, not reviewed (handover note: halts video stream DMA and deletes semaphore) |
+| `001C8040` | MovieStream_IsActive | 0 | inherited from the handover, not reviewed (handover note: returns whether video stream DMA is active) |
+| `001C8080` | MovieStream_GetCount | 0 | inherited from the handover, not reviewed (handover note: returns unconsumed byte count in video stream ring) |
+| `001C80D0` | MovieStream_Flush | 0 | inherited from the handover, not reviewed (handover note: pads partial final stream block to 0x800 bytes) |
+| `001C8120` | MovieStream_IsStampAt | 0 | inherited from the handover, not reviewed (handover note: checks whether a queued timestamp spans stream offset) |
+| `001C81C0` | MovieStream_TrimStamps | 0 | inherited from the handover, not reviewed (handover note: evicts or shortens overwritten timestamps) |
+| `001C8388` | MovieStream_PutStamp | 0 | inherited from the handover, not reviewed (handover note: queues PTS/DTS timestamp for incoming video stream span) |
+| `001C8460` | MovieStream_GetStamp | 0 | inherited from the handover, not reviewed (handover note: pops active PTS/DTS timestamp matching IPU read position) |
+| `001C8600` | MovieOut_Init | 0 | inherited from the handover, not reviewed (handover note: initializes decoded movie picture output ring) |
+| `001C8648` | MovieOut_Delete | 0 | inherited from the handover, not reviewed (handover note: no-op output ring destructor) |
+| `001C8650` | MovieOut_Reset | 0 | inherited from the handover, not reviewed (handover note: resets movie output ring counters) |
+| `001C8660` | MovieOut_IsFull | 0 | inherited from the handover, not reviewed (handover note: returns whether movie output ring is full) |
+| `001C8678` | MovieOut_Commit | 0 | inherited from the handover, not reviewed (handover note: commits decoded picture slot and advances write index) |
+| `001C8700` | MovieOut_GetWriteSlot | 0 | inherited from the handover, not reviewed (handover note: returns next writable MovieOutPicture slot or NULL) |
+| `001C8748` | MovieOut_IsEmpty | 0 | inherited from the handover, not reviewed (handover note: returns whether movie output ring is empty) |
+| `001C8758` | MovieOut_GetOldestTag | 0 | inherited from the handover, not reviewed (handover note: returns oldest queued MovieOutTag or NULL) |
+| `001C87C0` | MovieOut_DropOldest | 0 | inherited from the handover, not reviewed (handover note: drops oldest queued movie output frame) |
+| `001C87E0` | MovieVideo_Init | 0 | inherited from the handover, not reviewed (handover note: creates sceMpeg decoder, callbacks, and stream ring) |
+| `001C88F8` | MovieVideo_SetDecodeMode | 0 | inherited from the handover, not reviewed (handover note: sets sceMpeg picture type decode mask) |
+| `001C8900` | MovieVideo_SetStream | 0 | inherited from the handover, not reviewed (handover note: registers sceMpeg elementary stream callback) |
+| `001C8920` | MovieVideo_BeginPut | 0 | inherited from the handover, not reviewed (handover note: returns writable spans in video decoder stream ring) |
+| `001C8928` | MovieVideo_EndPut | 0 | inherited from the handover, not reviewed (handover note: commits bytes written to video decoder stream ring) |
+| `001C8930` | MovieVideo_ResetState | 0 | inherited from the handover, not reviewed (handover note: resets video decoder state to running) |
+| `001C8938` | MovieVideo_Delete | 0 | inherited from the handover, not reviewed (handover note: destroys stream ring and sceMpeg decoder) |
+| `001C8970` | MovieVideo_Abort | 0 | inherited from the handover, not reviewed (handover note: signals video decode loop to abort) |
+| `001C8980` | MovieVideo_GetState | 0 | inherited from the handover, not reviewed (handover note: returns current video decoder state) |
+| `001C8988` | MovieVideo_SetState | 0 | inherited from the handover, not reviewed (handover note: updates video decoder state and returns previous) |
+| `001C8998` | MovieVideo_PutStamp | 0 | inherited from the handover, not reviewed (handover note: queues PTS/DTS timestamp on video decoder stream) |
+| `001C89D8` | MovieVideo_GetInputCount | 0 | inherited from the handover, not reviewed (handover note: returns pending byte count in decoder stream ring) |
+| `001C89F8` | MovieVideo_GetInputSpace | 0 | inherited from the handover, not reviewed (handover note: returns free byte count in decoder stream ring) |
+| `001C8A30` | MovieVideo_Flush | 0 | inherited from the handover, not reviewed (handover note: appends MPEG sequence end code and flushes stream) |
+| `001C8B00` | MovieVideo_IsFlushed | 0 | inherited from the handover, not reviewed (handover note: checks if video input and reference buffers are empty) |
+| `001C8B48` | MovieVideo_Main | 0 | inherited from the handover, not reviewed (handover note: video decode thread entry point) |
+| `001C8BB8` | MovieVideo_DecodeAll | 0 | inherited from the handover, not reviewed (handover note: decodes MPEG frames until end or abort) |
+| `001C8C80` | Movie_OnMpegError | 0 | inherited from the handover, not reviewed (handover note: libmpeg error callback printing diagnostic message) |
+| `001C8CA8` | Movie_OnMpegNoData | 0 | inherited from the handover, not reviewed (handover note: libmpeg nodata callback pumping audio and queueing IPU DMA) |
+| `001C8CE0` | Movie_OnMpegStopDma | 0 | inherited from the handover, not reviewed (handover note: libmpeg stop-DMA callback) |
+| `001C8D08` | Movie_OnMpegRestartDma | 0 | inherited from the handover, not reviewed (handover note: libmpeg restart-DMA callback) |
+| `001C8D30` | Movie_OnMpegBackground | 0 | inherited from the handover, not reviewed (handover note: libmpeg background callback) |
+| `001C8D58` | Movie_OnMpegTimeStamp | 0 | inherited from the handover, not reviewed (handover note: libmpeg timestamp callback returning current PTS/DTS) |
+| `001C8DA0` | MovieVideo_CopyTwoAreas | 0 | inherited from the handover, not reviewed (handover note: copies split source buffers into split ring buffers) |
+| `001C8ED0` | Movie_PumpAudio | 0 | inherited from the handover, not reviewed (handover note: forwards waiting movie PCM samples to IOP audio) |
+| `001C9B18` | Vector_Copy | 0 | inherited from the handover, not reviewed (handover note: copies one 16-byte vector via quadword load/store) |
+| `001C9B28` | Vector_CopyQuadword | 0 | inherited from the handover, not reviewed (handover note: copies one 16-byte vector via quadword load/store) |
+| `001C9B38` | Vu0_LoadMatrix | 0 | inherited from the handover, not reviewed (handover note: loads 4x4 projection matrix into VU0 vf1-vf4) |
+| `001C9B50` | Vu0_LoadLightDirections | 0 | inherited from the handover, not reviewed (handover note: loads three light direction vectors into VU0 vf5-vf7) |
+| `001C9B60` | Vu0_LoadLightColors | 0 | inherited from the handover, not reviewed (handover note: loads light and ambient color rows into VU0 vf8-vf11) |
+| `001C9B78` | Vu0_LoadFogTerms | 0 | inherited from the handover, not reviewed (handover note: loads fog projection constants into VU0 vf12-vf13) |
+| `001C9B88` | Vu0_ProjectToScreen | 0 | inherited from the handover, not reviewed (handover note: projects vertex with vf1-vf4 and converts to 4-bit fixed point) |
+| `001C9BF0` | Vu0_ProjectToScreenFog | 0 | inherited from the handover, not reviewed (handover note: projects vertex with vf1-vf4 and computes fog weight in w) |
+| `001C9C58` | Vu0_ProjectToScreen3 | 0 | inherited from the handover, not reviewed (handover note: batch projects three vertices with vf1-vf4) |
+| `001C9D00` | Vu0_ProjectToScreenFog3 | 0 | inherited from the handover, not reviewed (handover note: batch projects three vertices with fog weights in w) |
+| `001C9DB0` | Vu0_LightColor | 0 | inherited from the handover, not reviewed (handover note: computes vertex lighting from loaded VU0 lights) |
+| `001C9E28` | Vu0_LightColor3 | 0 | inherited from the handover, not reviewed (handover note: batch computes vertex lighting for three vertices) |
+| `001C9EE8` | Matrix_Multiply | 0 | inherited from the handover, not reviewed (handover note: multiplies two 4x4 matrices on VU0) |
+| `001C9F60` | Vector_ApplyMatrix | 0 | inherited from the handover, not reviewed (handover note: transforms 4-component vector by 4x4 matrix on VU0) |
+| `001C9F90` | Vector_MultiplyComponents | 0 | inherited from the handover, not reviewed (handover note: multiplies two vectors componentwise on VU0) |
+| `001C9FA8` | Vector_ToFixed4 | 0 | inherited from the handover, not reviewed (handover note: converts float vector to 4-bit fixed-point integers on VU0) |
+| `001C9FB8` | Vector_ToInt | 0 | inherited from the handover, not reviewed (handover note: converts float vector to integer vector on VU0) |
+| `001C9FC8` | Vector_FromFixed4 | 0 | inherited from the handover, not reviewed (handover note: converts 4-bit fixed-point vector to floats on VU0) |
+| `001C9FD8` | Vector_FromInt | 0 | inherited from the handover, not reviewed (handover note: converts integer vector to float vector on VU0) |
+| `001C9FE8` | Vector_Add | 0 | inherited from the handover, not reviewed (handover note: adds xyz components of two vectors on VU0) |
+| `001CA000` | Vector_Add4 | 0 | inherited from the handover, not reviewed (handover note: adds all four components of two vectors on VU0) |
+| `001CA018` | Vector_Subtract | 0 | inherited from the handover, not reviewed (handover note: subtracts xyz components of two vectors on VU0) |
+| `001CA030` | Vector_Subtract4 | 0 | inherited from the handover, not reviewed (handover note: subtracts all four components of two vectors on VU0) |
+| `001CA048` | Vector_Scale | 0 | inherited from the handover, not reviewed (handover note: scales xyz components of vector by scalar float on VU0) |
+| `001CA060` | Vector_Scale4 | 0 | inherited from the handover, not reviewed (handover note: scales all four components of vector by scalar float on VU0) |
+| `001CA078` | Vector_Cross | 0 | inherited from the handover, not reviewed (handover note: computes 3D cross product of two vectors on VU0) |
+| `001CA090` | Vector_WeightedSum4 | 0 | inherited from the handover, not reviewed (handover note: computes weighted xyz linear combination of four vectors on VU0) |
+| `001CA0C0` | Vector_Normalize | 0 | inherited from the handover, not reviewed (handover note: normalizes xyz vector to unit length on VU0) |
+| `001CA0F0` | Timer_Setup | 0 | inherited from the handover, not reviewed (handover note: configures EE timer registers and registers INTC handler) |
+| `001CA170` | TextLog_LoadFont | 0 | inherited from the handover, not reviewed (handover note: uploads debug 4-bit font texture and CLUT to GS and flushes texture cache) |
+| `001CA370` | TextLog_SetWindow | 0 | inherited from the handover, not reviewed (handover note: configures debug text log screen window, depth, and resets buffer) |
+| `001CA408` | TextLog_PutChar | 0 | inherited from the handover, not reviewed (handover note: queues one debug font glyph sprite into the text log GIF packet) |
+| `001CA4F0` | TextLog_SendGsRegs | 0 | inherited from the handover, not reviewed (handover note: sends GS texture and alpha state registers for debug text rendering) |
+| `001CA630` | TextLog_AppendV | 0 | inherited from the handover, not reviewed (handover note: formats and appends a varargs string into the debug text log buffer) |
+| `001CA6B0` | TextLog_Printf | 0 | inherited from the handover, not reviewed (handover note: printf wrapper forwarding varargs to TextLog_AppendV) |
+| `001CA6E8` | TextLog_Flush | 0 | inherited from the handover, not reviewed (handover note: builds glyph sprites from buffered log text and submits GIF DMA transfer) |
+| `001CA8B0` | TextLog_SetColor | 0 | inherited from the handover, not reviewed (handover note: sets RGB color used for subsequent debug text log glyphs) |
+| `001CA8D8` | Pad_Read | 0 | inherited from the handover, not reviewed (handover note: reads controller report via scePadRead and inverts held button bits) |
+| `001CA9A8` | Pad_StepRepeat | 0 | inherited from the handover, not reviewed (handover note: updates per-button auto-repeat countdown timers for a pad slot) |
+| `001CAA58` | Pad_Init | 0 | inherited from the handover, not reviewed (handover note: clears all pad slot state and initializes libpad) |
+| `001CAAC0` | Pad_OpenPort | 0 | inherited from the handover, not reviewed (handover note: marks controller slot open and calls scePadPortOpen with its DMA buffer) |
+| `001CAB10` | Pad_Update | 0 | inherited from the handover, not reviewed (handover note: steps controller setup state machine, reads reports, and updates rumble) |
+| `001CB218` | Pad_GetState | 0 | inherited from the handover, not reviewed (handover note: returns cached scePadGetState value for a port and slot) |
+| `001CB240` | Pad_GetRequestState | 0 | inherited from the handover, not reviewed (handover note: returns cached scePadGetReqState value for a port and slot) |
+| `001CB268` | Pad_GetReport | 0 | inherited from the handover, not reviewed (handover note: returns pointer to the latest PadReport for a port and slot) |
+| `001CB288` | Pad_GetButtons | 0 | inherited from the handover, not reviewed (handover note: returns currently held button bitmask for a port and slot) |
+| `001CB2B0` | Pad_GetPressed | 0 | inherited from the handover, not reviewed (handover note: returns newly pressed button bitmask for a port and slot) |
+| `001CB2D8` | Pad_GetRepeated | 0 | inherited from the handover, not reviewed (handover note: returns auto-repeated button bitmask for a port and slot) |
+| `001CB300` | Pad_SetRepeat | 0 | inherited from the handover, not reviewed (handover note: enables auto-repeat delay and interval for selected buttons) |
+| `001CB388` | Pad_ClearRepeat | 0 | inherited from the handover, not reviewed (handover note: disables auto-repeat for selected buttons on a port and slot) |
+| `001CB3C0` | Pad_SetActuators | 0 | inherited from the handover, not reviewed (handover note: copies six actuator bytes into a pad slot rumble buffer) |
+| `001CB410` | Pad_SetRumble | 0 | inherited from the handover, not reviewed (handover note: sets DualShock large and small rumble motors from a power byte) |
+| `001CB450` | Pad_RequestDigital | 0 | inherited from the handover, not reviewed (handover note: requests digital controller mode and lock setting for a pad slot) |
+| `001CB478` | Pad_RequestAnalog | 0 | inherited from the handover, not reviewed (handover note: requests analog controller mode if supported by the connected pad) |
+| `001CB4C0` | Pad_RequestPressure | 0 | inherited from the handover, not reviewed (handover note: requests pressure-sensitive button mode if supported by the pad) |
+| `001CB500` | Pad_GetMode | 0 | inherited from the handover, not reviewed (handover note: returns active PAD_MODE_* state for a port and slot) |
+| `001CB528` | SoundDriver_Init | 0 | inherited from the handover, not reviewed (handover note: binds fssnd IOP RPC service and resets all sound driver slots) |
+| `001CB750` | SoundDriver_ReleaseAll | 0 | inherited from the handover, not reviewed (handover note: stops output and frees all loaded sequences, voices, and driver resources) |
+| `001CB808` | SoundDriver_Remote | 0 | inherited from the handover, not reviewed (handover note: sends varargs command packet to fssnd IOP server over SIF RPC) |
+| `001CB918` | SoundDriver_StartUpload | 0 | inherited from the handover, not reviewed (handover note: begins chunked SIF DMA upload of sound data to IOP memory) |
+| `001CBA08` | SoundDriver_StepUpload | 0 | inherited from the handover, not reviewed (handover note: advances active chunked SIF DMA upload to IOP memory) |
+| `001CBB48` | SoundDriver_EnableOutput | 0 | inherited from the handover, not reviewed (handover note: unmutes SPU2 master output volume via fssnd RPC) |
+| `001CBB88` | SoundDriver_DisableOutput | 0 | inherited from the handover, not reviewed (handover note: mutes SPU2 master output volume via fssnd RPC) |
+| `001CBBC0` | SoundDriver_SetMono | 0 | inherited from the handover, not reviewed (handover note: switches all loaded voices to mono output headers) |
+| `001CBD00` | SoundDriver_SetStereo | 0 | inherited from the handover, not reviewed (handover note: switches all loaded voices to stereo output headers) |
+| `001CBE48` | SoundDriver_FindFreeVoice | 0 | inherited from the handover, not reviewed (handover note: returns index of first unused voice slot or -1) |
+| `001CBE90` | SoundDriver_LoadVoiceFiles | 0 | inherited from the handover, not reviewed (handover note: loads HD/BD voice files directly from IOP filesystem into SPU2 memory) |
+| `001CC0C8` | SoundDriver_LoadVoice | 0 | inherited from the handover, not reviewed (handover note: uploads HD/BD voice buffers from EE memory into IOP and SPU2 memory) |
+| `001CC348` | SoundDriver_LoadVoiceBuffered | 0 | inherited from the handover, not reviewed (handover note: uploads HD/BD voice buffers using a temporary IOP streaming buffer) |
+| `001CC6A0` | SoundDriver_BindIopVoice | 0 | inherited from the handover, not reviewed (handover note: registers voice header and samples already resident in IOP memory) |
+| `001CC848` | SoundDriver_ResendVoiceSamples | 0 | inherited from the handover, not reviewed (handover note: re-transfers a voice slot sample buffer from IOP to SPU2 memory) |
+| `001CC8B0` | SoundDriver_MoveVoiceSamples | 0 | inherited from the handover, not reviewed (handover note: relocates a voice slot sample buffer to a new SPU2 address) |
+| `001CC988` | SoundDriver_IsTransferDone | 0 | inherited from the handover, not reviewed (handover note: queries whether SPU2 sample DMA transfer has completed) |
+| `001CC9B0` | SoundDriver_FreeVoice | 0 | inherited from the handover, not reviewed (handover note: frees IOP heap buffers for a voice slot and clears its state) |
+| `001CCAB0` | SoundDriver_FreeSampleBuffer | 0 | inherited from the handover, not reviewed (handover note: frees only the IOP sample buffer for a voice slot after SPU2 transfer) |
+| `001CCB08` | SoundDriver_CompactMemory | 0 | inherited from the handover, not reviewed (handover note: compacts remaining voice sample allocations down to SPU2 base address) |
+| `001CCD98` | SoundDriver_SetVoiceAddress | 0 | inherited from the handover, not reviewed (handover note: records a voice slot SPU2 sample base address) |
+| `001CCDC0` | SoundDriver_SetVoicePriority | 0 | inherited from the handover, not reviewed (handover note: sets playback priority for a voice slot) |
+| `001CCDE0` | SoundDriver_SetVoiceMaxPolyphony | 0 | inherited from the handover, not reviewed (handover note: sets maximum simultaneous polyphony for a voice slot) |
+| `001CCE00` | SoundDriver_SetVoiceVolume | 0 | inherited from the handover, not reviewed (handover note: sets playback volume for a voice slot via fssnd RPC) |
+| `001CCE58` | SoundDriver_SetVoiceMono | 0 | inherited from the handover, not reviewed (handover note: switches a single voice slot to mono header mode) |
+| `001CCF60` | SoundDriver_SetVoiceStereo | 0 | inherited from the handover, not reviewed (handover note: switches a single voice slot to stereo header mode) |
+| `001CD068` | SoundDriver_LoadSequenceFile | 0 | inherited from the handover, not reviewed (handover note: loads an SQ sequence file from IOP filesystem and binds it to a voice) |
+| `001CD1D0` | SoundDriver_LoadSequence | 0 | inherited from the handover, not reviewed (handover note: uploads an SQ sequence buffer from EE memory and binds it to a voice) |
+| `001CD360` | SoundDriver_BindIopSequence | 0 | inherited from the handover, not reviewed (handover note: binds an SQ sequence already resident in IOP memory to a voice) |
+| `001CD468` | SoundDriver_FreeSequence | 0 | inherited from the handover, not reviewed (handover note: frees IOP heap memory for a sequence slot and clears it) |
+| `001CD4C8` | SoundDriver_PlaySequence | 0 | inherited from the handover, not reviewed (handover note: starts playback of a loaded sequence slot via fssnd RPC) |
+| `001CD530` | SoundDriver_IsSequencePlaying | 0 | inherited from the handover, not reviewed (handover note: queries whether a sequence slot is currently playing) |
+| `001CD570` | SoundDriver_StopSequence | 0 | inherited from the handover, not reviewed (handover note: stops playback of a sequence slot via fssnd RPC) |
+| `001CD5C8` | SoundDriver_PauseSequence | 0 | inherited from the handover, not reviewed (handover note: pauses playback of a sequence slot via fssnd RPC) |
+| `001CD620` | SoundDriver_ResumeSequence | 0 | inherited from the handover, not reviewed (handover note: resumes playback of a paused sequence slot via fssnd RPC) |
+| `001CD680` | SoundDriver_SetSequenceVolume | 0 | inherited from the handover, not reviewed (handover note: sets playback volume for a sequence slot via fssnd RPC) |
+| `001CD6B8` | SoundDriver_NoteOn | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI note-on command into the per-frame sound command list) |
+| `001CD8D8` | SoundDriver_NoteOff | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI note-off command for an active note slot) |
+| `001CD9C8` | SoundDriver_SetNoteControl | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI volume, pan, or pitch-bend change for an active note slot) |
+| `001CDB60` | SoundDriver_ProgramChange | 0 | inherited from the handover, not reviewed (handover note: queues a MIDI program-change command for a voice slot and channel) |
+| `001CDC08` | SoundDriver_FlushCommands | 0 | inherited from the handover, not reviewed (handover note: DMAs queued MIDI commands to IOP and triggers fssnd processing) |
+| `001CDCE0` | SoundDriver_OpenStreamFile | 0 | inherited from the handover, not reviewed (handover note: opens an ADS stream file on IOP and allocates its stream buffer) |
+| `001CDDA0` | SoundDriver_PlayStreamFile | 0 | inherited from the handover, not reviewed (handover note: allocates a stream buffer and starts ADS stream playback from filename) |
+| `001CDE58` | SoundDriver_SetStreamSector | 0 | inherited from the handover, not reviewed (handover note: configures an ADS stream to read directly from a disc sector) |
+| `001CDEA0` | SoundDriver_AddReverb | 0 | inherited from the handover, not reviewed (handover note: stores SPU2 reverb parameters into the first free effect slot) |
+| `001CDF78` | SoundDriver_FreeReverb | 0 | inherited from the handover, not reviewed (handover note: releases a reverb effect slot) |
+| `001CDFD0` | SoundDriver_ApplyReverb | 0 | inherited from the handover, not reviewed (handover note: uploads a reverb effect slot to SPU2 via fssnd RPC) |
+| `001CE038` | SoundDriver_GetFileSize | 0 | inherited from the handover, not reviewed (handover note: opens an IOP file, measures its size, and rounds up to 64 bytes) |
+| `001CE0D8` | SoundDriver_LoadIopFile | 0 | inherited from the handover, not reviewed (handover note: loads a file into an IOP heap address via sceSifLoadIopHeap with retry) |
