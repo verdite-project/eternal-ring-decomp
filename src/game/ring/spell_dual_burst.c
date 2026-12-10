@@ -1,0 +1,40 @@
+#include "common.h"
+#include "actor.h"
+#include "particle.h"
+#include "sdk/string.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
+#include "game/ring.h"
+
+void func_001B9C28(Spell *spell) {
+    f32 work_rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 zero;
+
+    memset(work_rot, 0, sizeof(work_rot));
+    scale = D_00356020;
+    color = D_00356030;
+    zero = 0.0f;
+    effect_particle_params.life = 0xC;
+    effect_particle_params.fade = 4;
+    effect_particle_params.ctrl = 0;
+    work_rot[3] = 1.0f;
+    effect_particle_extra.unk_0C = zero;
+    effect_particle_extra.unk_08 = zero;
+    effect_particle_extra.unk_04 = zero;
+    menu_spell_get_palette_color(color.vec, 2, 0.5f);
+    menu_spell_get_palette_color(effect_particle_extra.color, 4, 1.0f);
+    Vector_Copy(work_rot, spell->rot);
+    work_rot[0] += HALF_PI;
+    work_rot[1] = zero;
+    scale.vec[0] = zero;
+    scale.vec[1] = 4.0f;
+    Particle_Spawn(0x17, 0x12, spell->pos, work_rot, scale.vec, color.vec);
+    scale.vec[0] = zero;
+    scale.vec[1] = 2.0f;
+    menu_spell_get_palette_color(effect_particle_extra.color, 2, 1.0f);
+    Particle_Spawn(0x3B, 0x12, spell->pos, work_rot, scale.vec, color.vec);
+}

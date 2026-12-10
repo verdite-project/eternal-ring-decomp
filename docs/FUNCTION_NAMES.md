@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 100 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 298 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 101 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 300 |
 | 1 | subsystem clear, exact role guessed | 109 |
 | 0 | best guess | 1815 |
 
@@ -545,6 +545,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001B86C0` | `func_001B86C0` - -> `SeekSpell_HoverAroundCaster` 2 | Eases the spell toward a point 384 units from the camera or its caster along its own angles, wobbling the angles; returns -1 when the caster is gone; called by the seek update of a seek-type spell |
 | 2026-12-10 | `001B8958` | `func_001B8958` - -> `SeekSpell_EmitGlow` 2 | Spawns the two glow sprites (kinds 0x62, 0x63) at the spell, scaled up over its first 60 frames; called every frame by SeekSpell_Chase |
 | 2026-12-10 | `001B8AF0` | `func_001B8AF0` - -> `SeekSpell_TrackTarget` 3 | Turns the spell toward its target spell; returns 1 and drops the target when it is gone or out of range of the camera, 2 when within 96 units, else 0 |
+| 2026-12-10 | `001B9338` | `func_001B9338` - -> `Spell_BlendCycleColor` 3 | Writes into color the blend of two neighbouring entries of spell_color_cycle chosen by the spell timer (20 frames per step, 60 per cycle) |
+| 2026-12-10 | `001B9458` | `func_001B9458` - -> `Spell_EmitSpark` 2 | Spawns one particle (kind 1) with fixed warm colours at a random point 32-128 units around the spell, life 15-19; spark spells call it each frame |
+| 2026-12-10 | `001B96C0` | `func_001B96C0` - -> `Spell_EmitPaletteSpark` 2 | Same spawn as Spell_EmitSpark but coloured from spell palette entry 0xA via menu_spell_get_palette_color |
 
 ## Functions
 
@@ -2538,6 +2541,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B9080` | ui_menu_effect_probe_max_c | 0 | inherited from the handover, not reviewed |
 | `001B90E0` | ui_menu_effect_aim_player_bones | 0 | inherited from the handover, not reviewed |
 | `001B9268` | ui_menu_effect_step_back_by_rot | 0 | inherited from the handover, not reviewed |
+| `001B9338` | Spell_BlendCycleColor | 3 | Writes into color the blend of two neighbouring entries of spell_color_cycle chosen by the spell timer (20 frames per step, 60 per cycle) |
+| `001B9458` | Spell_EmitSpark | 2 | Spawns one particle (kind 1) with fixed warm colours at a random point 32-128 units around the spell, life 15-19; spark spells call it each frame |
+| `001B96C0` | Spell_EmitPaletteSpark | 2 | Same spawn as Spell_EmitSpark but coloured from spell palette entry 0xA via menu_spell_get_palette_color |
 | `001B9918` | ui_menu_effect_is_above_ground | 0 | inherited from the handover, not reviewed |
 | `001B9938` | ui_menu_effect_snap_to_ground | 0 | inherited from the handover, not reviewed |
 | `001B99B0` | ui_menu_effect_spawn_core_orb | 0 | inherited from the handover, not reviewed |

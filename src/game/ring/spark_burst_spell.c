@@ -78,11 +78,11 @@ void func_001B3E80(Spell *spell) {
     }
     if (spell->timer < 0x2D || (game_frame_counter & 3)) {
         if (spell->timer & 7) {
-            func_001B9458(spell);
+            Spell_EmitSpark(spell);
         } else {
-            func_001B96C0(spell);
+            Spell_EmitPaletteSpark(spell);
         }
     } else {
-        func_001B96C0(spell);
+        Spell_EmitPaletteSpark(spell);
     }
 }

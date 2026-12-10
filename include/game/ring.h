@@ -82,6 +82,8 @@ extern s32 ring_menu_entry_count;
 extern RingDef *spell_entry_table;
 extern s8 ring_owned_counts[128];
 extern RingInfo *ring_info_table;
+/* The colours a cycling spell blends through, red, green, blue and red again. */
+extern Vec4 spell_color_cycle[];
 /* the equipped accessory's name, formatted for the status screen */
 extern char D_00344A60[];
 /* the level of each magic spell learned, 0 = not learned */
@@ -152,9 +154,9 @@ void func_0019F440(Spell *spell);
 s32 SeekSpell_HoverAroundCaster(Spell *spell);
 void SeekSpell_EmitGlow(Spell *spell);
 s32 SeekSpell_TrackTarget(Spell *spell);
-void func_001B9338(Spell *spell, f32 *color);
-void func_001B9458(Spell *spell);
-void func_001B96C0(Spell *spell);
+void Spell_BlendCycleColor(Spell *spell, f32 *color);
+void Spell_EmitSpark(Spell *spell);
+void Spell_EmitPaletteSpark(Spell *spell);
 void func_001B9C28(Spell *spell);
 void OrbSpell_SpawnRing(Spell *spell);
 Spell *TrackSpell_FindNearestSpell(Spell *self, s32 team);

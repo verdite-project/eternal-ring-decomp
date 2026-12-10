@@ -72,13 +72,13 @@ void func_001B2358(Spell *spell) {
         scale.vec[2] = 2.0f * size;
         scale.vec[1] = 2.0f * size;
         scale.vec[0] = 2.0f * size;
-        func_001B9338(spell, color.vec);
+        Spell_BlendCycleColor(spell, color.vec);
         Vector_Scale(color.vec, color.vec, glow * 0.25);
         Particle_Spawn(0x8B, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
         effect_particle_params.life = 1;
         effect_particle_params.fade = 0;
         effect_particle_params.ctrl = 0;
-        func_001B9338(spell, color.vec);
+        Spell_BlendCycleColor(spell, color.vec);
         Vector_Scale(color.vec, color.vec, glow);
         scale.vec[0] = scale.vec[1] = scale.vec[2] = size * 1.3f;
         rot[0] = PI - (f32)(game_frame_counter % 12) * TWO_PI / 12.0f;
@@ -96,7 +96,7 @@ void func_001B2358(Spell *spell) {
         effect_particle_params.ctrl = 0;
         effect_particle_extra.unk_10 = PI / 128.0f;
         scale.vec[2] = 0.0f;
-        func_001B9338(spell, color.vec);
+        Spell_BlendCycleColor(spell, color.vec);
         Vector_Scale(color.vec, color.vec, glow);
         effect_particle_extra.color[0] = color.vec[0] * 0.7f;
         effect_particle_extra.color[1] = color.vec[1] * 0.7f;
@@ -109,7 +109,7 @@ void func_001B2358(Spell *spell) {
         scale.vec[0] = size * 3.0f;
         scale.vec[1] = size;
         scale.vec[2] = 0.0f;
-        func_001B9338(spell, color.vec);
+        Spell_BlendCycleColor(spell, color.vec);
         Vector_Scale(color.vec, color.vec, glow);
         effect_particle_extra.color[0] = color.vec[0] * 0.7f;
         effect_particle_extra.color[1] = color.vec[1] * 0.7f;
