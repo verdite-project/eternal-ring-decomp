@@ -3,24 +3,14 @@
 #define ER_MAP_MAP_W35_I_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x38]; /* 0x40 */
-    u8 hidden; /* 0x78 */
-    u8 pad_79[0x27]; /* 0x79 */
-} MapW35IBone; /* 0xA0 */
-
-typedef struct {
-    MapW35IBone bones[32]; /* 0x000 */
-} MapW35IModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x00 */
     f32 pos[4]; /* 0x90 */
     f32 rot[4]; /* 0xA0 */
     u8 pad_B0[0x30]; /* 0xB0 */
-    MapW35IModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
 } MapW35IActor;
 
 typedef struct {

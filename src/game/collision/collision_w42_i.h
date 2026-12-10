@@ -3,20 +3,11 @@
 #define ER_COLLISION_COLLISION_W42_I_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x8C]; /* 0x00 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} CollisionW42IBone;
-
-typedef struct {
-    CollisionW42IBone bones[4]; /* 0x000 */
-} CollisionW42IModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE0]; /* 0x000 */
-    CollisionW42IModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 pad_E4[0x63]; /* 0x0E4 */
     u8 anim_flags; /* 0x147 */
 } CollisionW42IActor;

@@ -18,7 +18,7 @@ void enemy_act_c_lunge(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
 
         if (entity_motion_op_ba30(actor, 8) != 0) {
             entity_w31_d_queue_step_handler(ctrl, enemy_act_c_idle_turn);
-        } else if (actor->model->bones[0].state_id == 5) {
+        } else if (actor->model[0].frame_timer == 5) {
             func_0012F9C0(ctrl, 2);
         }
     } else {

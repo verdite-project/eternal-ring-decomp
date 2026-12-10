@@ -3,23 +3,13 @@
 #define ER_EFFECT_EFFECT_OPS_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad40[0x48]; /* 0x40 */
-    u8 visible; /* 0x88 */
-    u8 pad89[0x17]; /* 0x89 */
-} EffectBone;
-
-typedef struct {
-    EffectBone bones[16]; /* 0x000 */
-} EffectModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x90]; /* 0x00 */
     f32 pos[4]; /* 0x90 */
     u8 padA0[0x40]; /* 0xA0 */
-    EffectModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
 } EffectActor;
 
 typedef struct {

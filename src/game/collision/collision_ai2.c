@@ -18,7 +18,7 @@ extern void func_00144DE0(HoverEntityCtrl *ctrl, HoverActor *actor);
 void hover_entity_update(HoverEntityCtrl *ctrl, HoverActor *actor) {
     entity_act_c_step_ctrl(ctrl, actor);
     actor->rot[0] = ctrl->pitch;
-    actor->model->bones[1].euler[2] = ctrl->roll;
+    actor->model[1].rot[2] = ctrl->roll;
     if ((ctrl->active != 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_death)) {
         entity_alloc_voice(ctrl, 4, 0x7F, ctrl->actor->pos, 2000.0f);
         func_00144DE0(ctrl, actor);

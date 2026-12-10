@@ -94,8 +94,8 @@ s32 map_w31_b_select_action(MapW31BCtrl *ctrl) {
 }
 
 void map_w31_b_set_wing_bones_visible(MapW31BActor *actor, s32 visible) {
-    actor->model->bones[7].visible = visible;
-    actor->model->bones[6].visible = visible;
+    actor->model[7].skip_anim = visible;
+    actor->model[6].skip_anim = visible;
 }
 
 void map_w31_b_set_action(MapW31BCtrl *ctrl, MapW31BActionFn action_fn) {

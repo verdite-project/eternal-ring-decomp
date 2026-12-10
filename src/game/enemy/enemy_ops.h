@@ -3,20 +3,7 @@
 #define ER_ENEMY_ENEMY_OPS_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 (row 3 at 0x30 is world pos) */
-    f32 local_pos[4]; /* 0x40 */
-    u8 pad50[0x38]; /* 0x50 */
-    u8 visible; /* 0x88 */
-    u8 pad89[3]; /* 0x89 */
-    u16 state_id; /* 0x8C */
-    u8 pad8E[0x12]; /* 0x8E */
-} EnemyBone;
-
-typedef struct {
-    EnemyBone bones[41];
-} EnemyModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x70]; /* 0x00 */
@@ -26,7 +13,7 @@ typedef struct {
     f32 rot[4]; /* 0xA0 */
     f32 scale[4]; /* 0xB0 */
     u8 padC0[0x20]; /* 0xC0 */
-    EnemyModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
     u8 padE4[0x38]; /* 0xE4 */
     s32 user_data; /* 0x11C */
 } EnemyActor;

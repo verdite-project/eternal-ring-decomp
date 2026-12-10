@@ -3,19 +3,7 @@
 #define ER_MAP_MAP_BEHAV_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4];
-    u8 pad_40[0x10];
-    f32 rot[4];
-    u8 pad_60[0x2C];
-    u16 state_id;
-    u8 pad_8E[0x12];
-} MapBehavBone;
-
-typedef struct {
-    MapBehavBone bones[32];
-} MapBehavModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x20];
@@ -28,7 +16,7 @@ typedef struct {
     f32 rot[4];
     f32 scale[4];
     u8 pad_C0[0x20];
-    MapBehavModel *model;
+    Bone *model;
     u8 pad_E4[0x18];
     MapBehavInfo *info;
     u8 pad_100[0x2C];

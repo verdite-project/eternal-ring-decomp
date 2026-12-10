@@ -4,27 +4,13 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 (row 3 at 0x30 is world pos) */
-    u8 pad40[0x10]; /* 0x40 */
-    f32 wing_rot[4]; /* 0x50 */
-    u8 pad60[0x28]; /* 0x60 */
-    u8 visible; /* 0x88 */
-    u8 pad89[3]; /* 0x89 */
-    u16 state_id; /* 0x8C */
-    u8 pad8E[0x12]; /* 0x8E */
-} MapObjBone;
-
-typedef struct {
-    MapObjBone bones[41];
-} MapObjModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x70]; /* 0x000 */
     f32 forward[4]; /* 0x070 */
     u8 pad80[0x60]; /* 0x080 */
-    MapObjModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 padE4[0x48]; /* 0x0E4 */
     f32 clip_dist; /* 0x12C */
 } MapObjActor;

@@ -69,7 +69,7 @@ void map_w46_f_leap_approach(MapW46FCtrl *ctrl, MapW46FActor *actor) {
                     entity_w31_d_queue_step_handler(ctrl, func_00147100);
                 }
             } else {
-                bone_state = actor->model->bones[0].state_id;
+                bone_state = actor->model[0].frame_timer;
                 if ((bone_state == (s32)D_0035BD74) || (bone_state == (s32)D_0035BD78)) {
                     func_0012F9C0(ctrl, 5);
                 }

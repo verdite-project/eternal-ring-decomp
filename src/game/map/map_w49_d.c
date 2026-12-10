@@ -1,6 +1,7 @@
 /* Map lurker spit attack behavior (0x0014A708 - 0x0014A87C). */
 #include "common.h"
 #include "map/map_w49_d.h"
+#include "actor.h"
 
 // match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(
@@ -18,7 +19,7 @@ extern void map_lurker_action_attack(MapW49DCtrl *ctrl, MapW49DActor *actor);
 extern void map_lurker_action_step(MapW49DCtrl *ctrl, MapW49DActor *actor);
 
 void map_w49_d_lurker_spit(MapW49DCtrl *ctrl, MapW49DActor *actor) {
-    MapW49DModel *model;
+    Bone *model;
 
     switch (ctrl->step_state) {
     case 0:
@@ -32,8 +33,8 @@ void map_w49_d_lurker_spit(MapW49DCtrl *ctrl, MapW49DActor *actor) {
         entity_act_c_blend_or_play(ctrl, 0, 9, ctrl->step_timer, 0xF, blend_speed, 0);
         if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0xF, blend_speed, 0) != 0) {
             model = actor->model;
-            if (model->bones[10].state_id >= 0xBU) {
-                func_0012C360(ctrl, 0x92, 1, model->bones[13].mat[3], actor->rot);
+            if (model[10].frame_timer >= 0xBU) {
+                func_0012C360(ctrl, 0x92, 1, model[13].mat[3], actor->rot);
                 ctrl->step_timer = 0;
                 ctrl->step_state += 1;
             }

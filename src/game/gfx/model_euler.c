@@ -2,12 +2,13 @@
 #include "gfx/model_matrix.h"
 #include "core/game.h"
 #include "math/vu0.h"
+#include "actor.h"
 
-void ModelXform_BuildPartMatrix(void *unused, ModelPartNode *part, sceVu0FMATRIX out_mat) {
+void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat) {
     sceVu0RotMatrixX(out_mat, identity_matrix, WRAP_ANGLE(part->rot[0]));
     sceVu0RotMatrixZ(out_mat, out_mat, WRAP_ANGLE(part->rot[2]));
     sceVu0RotMatrixY(out_mat, out_mat, WRAP_ANGLE(part->rot[1]));
-    sceVu0TransMatrix(out_mat, out_mat, part->pos);
+    sceVu0TransMatrix(out_mat, out_mat, part->local_pos);
 }
 
 void ModelXform_BuildInstanceMatrix(ModelInstance *inst) {

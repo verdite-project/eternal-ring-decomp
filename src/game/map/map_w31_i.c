@@ -1,6 +1,7 @@
 /* Map flyer entity movement, callback dispatch, and wing animation (0x0014DDD8 - 0x0014E114). */
 #include "common.h"
 #include "map/map_w31_i.h"
+#include "actor.h"
 
 extern f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta);
 extern void entity_act_h_ease_f32_clamped(f32 *value, f32 target, f32 rate_up, f32 rate_down);
@@ -102,7 +103,7 @@ void map_w31_i_update_flyer(MapW31ICtrl *ctrl, MapW31IActor *actor) {
 }
 
 void map_w31_i_update_wings(MapW31IActor *actor) {
-    MapW31IModel *model;
+    Bone *model;
     f32 neg_angle;
 
     if (D_0035BEC0 != game_frame_counter) {
@@ -112,8 +113,8 @@ void map_w31_i_update_wings(MapW31IActor *actor) {
 
     neg_angle = -D_0035BEC4;
     model = actor->model;
-    model->bones[4].rot[1] = D_0035BEC4;
-    model->bones[5].rot[1] = D_0035BEC4;
-    model->bones[3].rot[1] = neg_angle;
-    model->bones[2].rot[1] = neg_angle;
+    model[4].rot[1] = D_0035BEC4;
+    model[5].rot[1] = D_0035BEC4;
+    model[3].rot[1] = neg_angle;
+    model[2].rot[1] = neg_angle;
 }

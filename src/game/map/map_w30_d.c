@@ -39,8 +39,8 @@ void map_w30_d_init(MapW30DCtrl *ctrl, MapW30DActor *init_arg) {
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x28, 0x32, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x34, 0x3E, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x21, 0x23, 4);
-    ctrl->actor->model->bones[51].visible = 1;
-    ctrl->actor->model->bones[39].visible = 1;
+    ctrl->actor->model[51].skip_anim = 1;
+    ctrl->actor->model[39].skip_anim = 1;
     ctrl->on_update = effect_behav_primary_update;
     ctrl->on_damage = effect_behav_retract_step;
     ctrl->flags |= 0xA;
@@ -106,9 +106,9 @@ void map_w30_d_swoop_step(MapW30DCtrl *ctrl, MapW30DActor *actor) {
 
         break;
     case 1:
-        if (actor->model->bones[0].state_id >= 0xAU) {
+        if (actor->model[0].frame_timer >= 0xAU) {
             ctrl->track_target = state;
-            bone_state = actor->model->bones[0].state_id;
+            bone_state = actor->model[0].frame_timer;
             if (bone_state == 0x19 || bone_state == 0x1E || bone_state == 0x2D) {
                 entity_ctrl_spawn_bone_back_fx(ctrl, 0xA3, 0, 0x23);
             }
@@ -129,7 +129,7 @@ void map_w30_d_swoop_step(MapW30DCtrl *ctrl, MapW30DActor *actor) {
     }
 
     if (ctrl->track_target != 0) {
-        if (actor->model->bones[40].state_id < 0x2DU) {
+        if (actor->model[40].frame_timer < 0x2DU) {
             entity_w31_d_turn_toward_target(ctrl, D_0035BFD4);
         } else {
             entity_w31_d_turn_toward_target(ctrl, D_0035BFD8);

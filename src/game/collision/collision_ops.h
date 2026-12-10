@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x90]; /* 0x00 */
@@ -52,26 +53,11 @@ struct SentryScoutCtrl {
 };
 
 typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    f32 local_pos[4]; /* 0x40 */
-    f32 bone_euler[4]; /* 0x50 */
-    u8 pad60[0x28]; /* 0x60 */
-    u8 visible; /* 0x88 */
-    u8 pad89[3]; /* 0x89 */
-    u16 state_id; /* 0x8C */
-    u8 pad8E[0x12]; /* 0x8E */
-} ColossusBone;
-
-typedef struct {
-    ColossusBone bones[16];
-} ColossusModel;
-
-typedef struct {
     u8 pad00[0x90]; /* 0x00 */
     f32 pos[4]; /* 0x90 */
     f32 rot[4]; /* 0xA0 */
     u8 padB0[0x30]; /* 0xB0 */
-    ColossusModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
     u8 padE4[0x63]; /* 0xE4 */
     u8 state_flags; /* 0x147 */
 } ColossusActor;

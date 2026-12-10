@@ -9,5 +9,5 @@ s32 player_behav_check_owner_hit(PlayerBehavCtrl *ctrl, PlayerBehavHitInfo *hit)
 }
 
 void player_behav_copy_parent_bone(PlayerBehavCtrl *ctrl, PlayerBehavActor *target) {
-    Vector_Copy(target->pos, ctrl->parent->actor->model->bones[21].mat[3]);
+    Vector_Copy(target->pos, ctrl->parent->actor->model[21].mat[3]);
 }

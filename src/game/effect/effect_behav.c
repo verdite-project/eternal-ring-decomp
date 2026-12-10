@@ -31,7 +31,7 @@ void effect_behav_emerge_step(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
 
         break;
     case 2:
-        if ((f32)actor->model->bones[40].state_id == D_0035BF64) {
+        if ((f32)actor->model[40].frame_timer == D_0035BF64) {
             map_w47_a_spawn_splash_fx(ctrl, actor);
             ctrl->step_state++;
         }

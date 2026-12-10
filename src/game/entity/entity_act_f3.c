@@ -107,10 +107,10 @@ s32 entity_act_f_jump_arc(
 }
 
 void entity_act_f_init_wings(EntityActFCtrl *ctrl) {
-    ctrl->actor->bones[0x14].hidden = 1;
-    ctrl->actor->bones[0x15].hidden = 1;
-    ctrl->actor->bones[0x17].hidden = 1;
-    ctrl->actor->bones[0x16].hidden = 1;
+    ctrl->actor->bones[0x14].skip_anim = 1;
+    ctrl->actor->bones[0x15].skip_anim = 1;
+    ctrl->actor->bones[0x17].skip_anim = 1;
+    ctrl->actor->bones[0x16].skip_anim = 1;
     ctrl->on_alt = effect_free_voice_cb;
     ctrl->on_damage = entity_w44_e_death_fall;
     ctrl->flags |= 8;

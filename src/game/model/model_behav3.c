@@ -59,7 +59,7 @@ void model_behav_stalk_retreat(ModelBehavCtrl *ctrl) {
 void model_behav_stalk_attack(ModelBehavCtrl *ctrl, ModelBehavActor *target) {
     func_001378D8(ctrl, ctrl->range_min);
     if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x14, 0, D_0035938C) != 0) {
-        if (target->skeleton->bone0_state == 0x12C) {
+        if (target->skeleton[0].frame_timer == 0x12C) {
             entity_w44_e_spawn_aimed_bone_spell(ctrl, 0x81, 1, 0x1E);
         }
 

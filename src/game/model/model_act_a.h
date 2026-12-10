@@ -3,13 +3,7 @@
 #define ER_MODEL_MODEL_ACT_A_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad00[0x8C]; /* 0x000 */
-    u16 bone0_state; /* 0x08C */
-    u8 pad8E[0x45E]; /* 0x08E */
-    u16 wing_state; /* 0x4EC */
-} ModelActASkeleton;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x1CA]; /* 0x000 */
@@ -21,7 +15,7 @@ typedef struct {
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 padB0[0x30]; /* 0x0B0 */
-    ModelActASkeleton *skeleton; /* 0x0E0 */
+    Bone *skeleton; /* 0x0E0 */
     u8 padE4[0x38]; /* 0x0E4 */
     ModelActAModel *model; /* 0x11C */
     u8 pad120[0x0C]; /* 0x120 */

@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 typedef struct {
     u16 frame_time; /* 0x00 */
@@ -37,25 +38,10 @@ typedef struct {
 } EntityActCAnimBank;
 
 typedef struct {
-    u8 pad_00[0x40]; /* 0x00 */
-    sceVu0FVECTOR pos; /* 0x40 */
-    sceVu0FVECTOR rot; /* 0x50 */
-    u8 pad_60[0x1C]; /* 0x60 */
-    s32 keyframe_idx; /* 0x7C */
-    u8 pad_80[0x08]; /* 0x80 */
-    u8 skip_anim; /* 0x88 */
-    u8 anim_id; /* 0x89 */
-    u8 channel_mask; /* 0x8A */
-    u8 pad_8B; /* 0x8B */
-    u16 frame_timer; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} EntityActCBoneNode; /* 0xA0 */
-
-typedef struct {
     u8 pad_00[0x04]; /* 0x000 */
     u16 bone_count; /* 0x004 */
     u8 pad_06[0xDA]; /* 0x006 */
-    EntityActCBoneNode *bones; /* 0x0E0 */
+    Bone *bones; /* 0x0E0 */
     EntityActCAnimBank *anim_bank; /* 0x0E4 */
     u16 flags; /* 0x0E8 */
     u8 pad_EA[0x5C]; /* 0x0EA */

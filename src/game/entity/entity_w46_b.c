@@ -1,10 +1,11 @@
 /* Player/unit idle effect step handler (0x00134160 - 0x00134298). */
 #include "common.h"
 #include "entity/entity_w46_b.h"
+#include "actor.h"
 
 void entity_w46_b_idle_effect_step(EntityW46BCtrl *ctrl, EntityW46BActor *actor) {
     s16 state;
-    EntityW46BModel *model;
+    Bone *model;
     f32 rot[4];
 
     state = ctrl->step_state;
@@ -13,12 +14,12 @@ void entity_w46_b_idle_effect_step(EntityW46BCtrl *ctrl, EntityW46BActor *actor)
         entity_w46_b_turn_bone_aim(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x1E, 0, D_003592B4) != 0) {
             model = actor->model;
-            if (model->effect_type == 0x1A) {
+            if (model[11].frame_timer == 0x1A) {
                 rot[0] = 0.0f;
-                rot[1] = model->yaw;
+                rot[1] = model[1].rot[1];
                 rot[2] = 0.0f;
                 rot[3] = 0.0f;
-                func_0012C360(ctrl, 0x80, 0, model->effect_pos, rot);
+                func_0012C360(ctrl, 0x80, 0, model[11].mat[3], rot);
                 ctrl->step_state++;
             }
         }

@@ -3,24 +3,14 @@
 #define ER_ENTITY_ENTITY_ACT_F_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    f32 local_pos[4]; /* 0x40 */
-    f32 rot[4]; /* 0x50 */
-    u8 pad_60[0x28]; /* 0x60 */
-    u8 hidden; /* 0x88 */
-    u8 pad_89[3]; /* 0x89 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} EntityActFBone; /* 0xA0 */
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    EntityActFBone *bones; /* 0x0E0 */
+    Bone *bones; /* 0x0E0 */
     u8 pad_E4[0x4C]; /* 0x0E4 */
     f32 clip_dist; /* 0x130 */
     u8 pad_134[0x13]; /* 0x134 */

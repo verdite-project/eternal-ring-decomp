@@ -20,7 +20,7 @@ void map_w35_i_fire_beam(MapW35ICtrl *ctrl, s32 anim_id, u16 effect_id, s32 atta
     aim_pos[1] = target_pos[1] + 50.0f;
     aim_pos[2] = target_pos[2];
     aim_pos[3] = 0.0f;
-    entity_calc_pitch_yaw_angles(angles, actor->model->bones[19].mat[3], aim_pos);
+    entity_calc_pitch_yaw_angles(angles, actor->model[19].mat[3], aim_pos);
     if (effect_id == 0x97) {
         angles[1] = actor->rot[1];
     } else {
@@ -28,6 +28,6 @@ void map_w35_i_fire_beam(MapW35ICtrl *ctrl, s32 anim_id, u16 effect_id, s32 atta
         angles[1] = wrapped_yaw - (f32)(s32)(wrapped_yaw / TWO_PI) * TWO_PI - PI;
     }
 
-    func_0012C360(ctrl, effect_id, attack_idx, actor->model->bones[19].mat[3], angles);
+    func_0012C360(ctrl, effect_id, attack_idx, actor->model[19].mat[3], angles);
     map_w35_i_set_eye_visible(ctrl, 0);
 }

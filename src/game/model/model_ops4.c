@@ -55,7 +55,7 @@ void model_combat_on_hit(ModelCtrl *ctrl, ModelActor *target) {
     speed = D_00359354;
     entity_act_c_blend_or_play(ctrl, 0, 2, ctrl->step_timer, 0x14, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 1, 2, ctrl->step_timer, 0x14, speed, 0) != 0) {
-        bone_state = target->skeleton->bones[0].state_id;
+        bone_state = target->skeleton[0].frame_timer;
         if (bone_state == 0x14) {
             func_0012F9C0(ctrl, 4);
         }

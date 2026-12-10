@@ -3,16 +3,7 @@
 #define ER_MAP_MAP_W44_A_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x8C]; /* 0x00 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} MapW44ABone; /* 0xA0 */
-
-typedef struct {
-    MapW44ABone bones[16]; /* 0x000 */
-} MapW44AModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x50]; /* 0x000 */
@@ -20,7 +11,7 @@ typedef struct {
     u8 pad_60[0x30]; /* 0x060 */
     f32 pos[4]; /* 0x090 */
     u8 pad_A0[0x40]; /* 0x0A0 */
-    MapW44AModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 pad_E4[0x40]; /* 0x0E4 */
     f32 height_limit; /* 0x124 */
 } MapW44AActor;

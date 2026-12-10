@@ -42,7 +42,7 @@ void collision_w47_i_boss_init(CollisionW47ICtrl *ctrl) {
     }
 
     collision_w31_f_init_parts(ctrl);
-    ctrl->actor->sub_e0->flag_308 = 1;
+    ctrl->actor->sub_e0[4].skip_anim = 1;
     actor = ctrl->actor;
     actor->scale[2] = actor->scale[1] = actor->scale[0] = 1.5f;
     func_0012B540(actor, 1, 0, 0);

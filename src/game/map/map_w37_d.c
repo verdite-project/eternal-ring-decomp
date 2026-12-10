@@ -35,7 +35,7 @@ void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, MapW37DActor *actor) {
     s32 bone_state;
 
     step_state = ctrl->step_state;
-    bone_state = actor->model->bones[0].state_id;
+    bone_state = actor->model[0].frame_timer;
     switch (step_state) {
     case 0:
         ctrl->step_state = 1;
@@ -151,7 +151,7 @@ void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, MapW37DActor *actor) {
             beam_rot[1] = ctrl->aim_yaw;
             beam_rot[2] = 0.0f;
             beam_rot[3] = 0.0f;
-            func_0012C360(ctrl, 0x8D, 1, actor->model->bones[14].mat[3], beam_rot);
+            func_0012C360(ctrl, 0x8D, 1, actor->model[14].mat[3], beam_rot);
         }
     }
 }

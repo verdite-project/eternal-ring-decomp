@@ -56,7 +56,7 @@ void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
 
         break;
     case 2: {
-        u16 state_id = actor->model->bones[9].state_id;
+        u16 state_id = actor->model[9].frame_timer;
         s8 flag_b;
 
         if ((state_id == 4) || (state_id == 0x11)) {
@@ -98,7 +98,7 @@ void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
         }
 
         if (mapobj_flyer_play_anim_a(ctrl, 0xC, 0x23, 0, 0.2f) != 0) {
-            if (actor->model->bones[9].state_id == 0xE) {
+            if (actor->model[9].frame_timer == 0xE) {
                 mapobj_flyer_spawn_proj(ctrl);
             }
 

@@ -3,16 +3,11 @@
 #define ER_COLLISION_COLLISION_W41_G_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x50]; /* 0x00 */
-    f32 rot[4]; /* 0x50 */
-    u8 pad_60[0x40]; /* 0x60 */
-} CollisionW41GBone; /* 0xA0 */
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE0]; /* 0x00 */
-    CollisionW41GBone *bones; /* 0xE0 */
+    Bone *bones; /* 0xE0 */
 } CollisionW41GActor;
 
 typedef struct {

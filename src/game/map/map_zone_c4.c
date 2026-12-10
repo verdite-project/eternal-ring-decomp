@@ -3,6 +3,7 @@
 #include "map/map_zone_c.h"
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 extern s32 effect_sfx_and_step_motion(MapZoneCCtrl *ctrl, s32 anim_base, s32 part_mask);
 extern s32 entity_act_c_blend_or_play(
@@ -13,7 +14,7 @@ extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void entity_set_step_state(MapZoneCCtrl *ctrl, void *handler, s32 wait_limit);
 extern void entity_w31_a_update_actor_matrices(MapZoneCActor *actor);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, MapZoneCBone *bone);
+extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out_euler, sceVu0FMATRIX mat);
 extern void func_0012F9C0(MapZoneCCtrl *ctrl, s32 channel);
 extern void func_00130D68(MapZoneCActor *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
@@ -67,7 +68,7 @@ void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
 
 void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
     MapZoneCActor *linked_actor;
-    MapZoneCBone *bones;
+    Bone *bones;
 
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);

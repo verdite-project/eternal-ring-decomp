@@ -1,6 +1,7 @@
 /* Wing flap voice update and voice release (0x0013E678 - 0x0013E75F). */
 #include "common.h"
 #include "collision/collision_act_a.h"
+#include "actor.h"
 
 extern void entity_free_voice(void *slot, s32 stop_flag);
 extern f32 entity_ping_pong_deg(
@@ -13,7 +14,7 @@ void collision_act_a_wing_flap_update(CollisionActACtrl *ctrl, CollisionActAActo
     s32 step_b;
     f32 angle_a;
     f32 angle_b;
-    CollisionActAModel *model;
+    Bone *model;
 
     if (ctrl->voice_active != 0) {
         step_a = entity_rand_range(0x1E, 0x32);
@@ -21,10 +22,10 @@ void collision_act_a_wing_flap_update(CollisionActACtrl *ctrl, CollisionActAActo
         angle_a = entity_ping_pong_deg(&ctrl->wing_angle_a, &ctrl->wing_dir_a, step_a, -0xA, 0x3B);
         angle_b = entity_ping_pong_deg(&ctrl->wing_angle_b, &ctrl->wing_dir_b, step_b, -0xA, 0x3B);
         model = actor->model;
-        model->bones[4].euler[1] = angle_b;
-        model->bones[14].euler[1] = -angle_a;
-        model->bones[3].euler[1] = -angle_b;
-        model->bones[24].euler[1] = angle_a;
+        model[4].rot[1] = angle_b;
+        model[14].rot[1] = -angle_a;
+        model[3].rot[1] = -angle_b;
+        model[24].rot[1] = angle_a;
         collision_act_a_alloc_voice(ctrl);
     } else {
         entity_free_voice(ctrl, 0);

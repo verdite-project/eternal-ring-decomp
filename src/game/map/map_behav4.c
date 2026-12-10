@@ -17,8 +17,8 @@ void map_beholder_spawn_beam(MapBehavCtrl *ctrl, MapBehavActor *actor, s32 play_
     f32 rot[4];
 
     entity_w31_a_bone_offset_to_world_neg(offset, actor, 2, D_0032FF80);
-    Vector_Add(offset, offset, actor->model->bones[2].mat[3]);
-    func_0012EBB0(rot, actor->model->bones[2].mat);
+    Vector_Add(offset, offset, actor->model[2].mat[3]);
+    func_0012EBB0(rot, actor->model[2].mat);
     if ((func_0012C360(ctrl, 0x93, 0, offset, rot) != NULL) && (play_sfx != 0)) {
         func_0012F9C0(ctrl, 2);
     }

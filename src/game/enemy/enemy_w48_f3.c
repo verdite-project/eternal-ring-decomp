@@ -24,7 +24,7 @@ void enemy_w48_f_caster_attack_b(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor) {
             ctrl->anim_sub_b = 1;
         }
 
-        if (actor->model->bones[0].state_id < 0x12U) {
+        if (actor->model[0].frame_timer < 0x12U) {
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035C09C, D_0035C0A0);
         }
 

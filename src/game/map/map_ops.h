@@ -3,24 +3,14 @@
 #define ER_MAP_MAP_OPS_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4];
-    u8 pad_40[0x4C];
-    u16 state_id;
-    u8 pad_8E[0x12];
-} MapEntityBone;
-
-typedef struct {
-    MapEntityBone bones[41];
-} MapEntityModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90];
     f32 pos[4];
     f32 rot[4];
     u8 pad_B0[0x30];
-    MapEntityModel *model;
+    Bone *model;
     u8 pad_E4[0x48];
     f32 turn_speed;
 } MapEntityActor;

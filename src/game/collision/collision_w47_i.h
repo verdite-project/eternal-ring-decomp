@@ -3,6 +3,7 @@
 #define ER_COLLISION_COLLISION_W47_I_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x36]; /* 0x00 */
@@ -10,15 +11,10 @@ typedef struct {
 } CollisionW47IModel;
 
 typedef struct {
-    u8 pad_00[0x308]; /* 0x000 */
-    u8 flag_308; /* 0x308 */
-} CollisionW47IActorSub;
-
-typedef struct {
     u8 pad_00[0xB0]; /* 0x00 */
     f32 scale[4]; /* 0xB0 */
     u8 pad_C0[0x20]; /* 0xC0 */
-    CollisionW47IActorSub *sub_e0; /* 0xE0 */
+    Bone *sub_e0; /* 0xE0 */
     u8 pad_E4[0x18]; /* 0xE4 */
     CollisionW47IModel *model; /* 0xFC */
 } CollisionW47IActor;

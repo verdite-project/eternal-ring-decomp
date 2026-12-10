@@ -3,6 +3,7 @@
 #define ER_COLLISION_COLLISION_W37_A_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x40]; /* 0x00 */
@@ -20,23 +21,11 @@ typedef struct {
 } CollisionW37AAnimBank;
 
 typedef struct {
-    u8 pad_00[0x50]; /* 0x00 */
-    f32 rot[4]; /* 0x50 */
-    u8 pad_60[0x28]; /* 0x60 */
-    u8 skip_anim; /* 0x88 */
-    u8 pad_89[0x17]; /* 0x89 */
-} CollisionW37ABone; /* 0xA0 */
-
-typedef struct {
-    CollisionW37ABone bones[36];
-} CollisionW37AModel;
-
-typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    CollisionW37AModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     CollisionW37AAnimBank *anim_bank; /* 0x0E4 */
 } CollisionW37AActor;
 

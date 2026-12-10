@@ -62,11 +62,11 @@ void script_behav_guard_reset_anim(ScriptBehavCtrl *ctrl) {
 }
 
 void script_behav_set_shield_flag(ScriptBehavCtrl *ctrl, s32 enabled) {
-    ctrl->actor->model->bones[16].sub_flag = (enabled == 0);
+    ctrl->actor->model[16].hidden = (enabled == 0);
 }
 
 s32 script_behav_is_shield_up(ScriptBehavCtrl *ctrl) {
-    return ctrl->actor->model->bones[16].sub_flag == 0;
+    return ctrl->actor->model[16].hidden == 0;
 }
 
 ScriptBehavEffect *script_behav_drop_shield(ScriptBehavCtrl *ctrl, f32 y_offset) {
@@ -80,7 +80,7 @@ ScriptBehavEffect *script_behav_drop_shield(ScriptBehavCtrl *ctrl, f32 y_offset)
     pos[2] = actor->rot[2];
     pos[3] = 0.0f;
 
-    return func_0012C360(ctrl, 0x85, 1, actor->model->bones[16].mat[3], pos);
+    return func_0012C360(ctrl, 0x85, 1, actor->model[16].mat[3], pos);
 }
 
 void script_behav_drop_shield_zero(ScriptBehavCtrl *ctrl) {

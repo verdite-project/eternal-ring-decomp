@@ -21,7 +21,7 @@ s32 collision_act_c_ease_tail_pitch_zero(
     s32 bone_idx;
 
     for (bone_idx = 0x11; bone_idx < 0x17; bone_idx++) {
-        ModelXform_BuildPartMatrix(actor, &actor->model->bones[bone_idx], bone_mat);
+        ModelXform_BuildPartMatrix(actor, &actor->model[bone_idx], bone_mat);
         func_0012EBB0(angles, bone_mat);
         if (angles[0] != 0.0f) {
             if (entity_act_h_step_angle_toward(&angles[0], 0.0f, rate) == 0.0f) {
@@ -30,7 +30,7 @@ s32 collision_act_c_ease_tail_pitch_zero(
 
             sceVu0RotMatrixX(bone_mat, identity_matrix, angles[0]);
             sceVu0RotMatrixY(bone_mat, bone_mat, angles[1]);
-            func_0012EEB0(actor->model->bones[bone_idx].euler, bone_mat);
+            func_0012EEB0(actor->model[bone_idx].rot, bone_mat);
             if (angles[0] != 0.0f) {
                 return 0;
             }
@@ -48,15 +48,15 @@ void collision_act_c_calc_head_target(
     offset[1] = 0.0f;
     offset[2] = 0.0f;
     offset[3] = 0.0f;
-    if (Vec_DistanceXZ(ctrl->target_pos, actor->model->bones[17].mat[3]) < D_0035BB50) {
+    if (Vec_DistanceXZ(ctrl->target_pos, actor->model[17].mat[3]) < D_0035BB50) {
         offset[1] = -D_0035BB40;
         offset[2] = -D_0035BB44 * 0.5f;
     } else {
         offset[2] = -D_0035BB44;
     }
 
-    Vector_ApplyMatrix(out_pos, actor->model->bones[23].mat, offset);
-    Vector_Add(out_pos, out_pos, actor->model->bones[23].mat[3]);
+    Vector_ApplyMatrix(out_pos, actor->model[23].mat, offset);
+    Vector_Add(out_pos, out_pos, actor->model[23].mat[3]);
     if (actor->pos[1] < out_pos[1]) {
         out_pos[1] = actor->pos[1];
     }
@@ -81,5 +81,5 @@ void collision_act_c_debug_move_head(
     debug_adjust_f32(
             pad_debug_buttons_held, 0x10, 0x40, &local_delta[2], 0, D_0035BB38, min_val, max_val);
     entity_actor_calc_local_delta(out_pos, actor, local_delta);
-    Vector_Add(out_pos, out_pos, actor->model->bones[23].mat[3]);
+    Vector_Add(out_pos, out_pos, actor->model[23].mat[3]);
 }

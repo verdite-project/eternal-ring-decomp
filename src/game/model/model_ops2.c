@@ -193,7 +193,7 @@ void model_combat_lunge(ModelCtrl *ctrl, ModelActor *target) {
 
     entity_act_c_blend_or_play(ctrl, 0, 0xF, ctrl->step_timer, 0xA, speed, 1);
     if (entity_act_c_blend_or_play(ctrl, 1, 0xF, ctrl->step_timer, 0xA, speed, 1) != 0) {
-        if (target->skeleton->bones[0].state_id == 0x5A) {
+        if (target->skeleton[0].frame_timer == 0x5A) {
             func_0012F9C0(ctrl, 4);
         }
     }

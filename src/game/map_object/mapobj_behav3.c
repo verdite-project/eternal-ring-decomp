@@ -4,6 +4,7 @@
 #include "effect/effect_ops.h"
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 extern f32 cosf(f32 x);
 extern f32 sinf(f32 x);
@@ -11,7 +12,7 @@ extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 an
         s16 blend, f32 speed, s32 unused);
 extern void entity_w31_a_update_actor_matrices(MapObjBehavActor *actor);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
-extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, MapObjBehavBone *bone);
+extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
 extern s32 entity_w46_h_clamp_and_check_pos(
         f32 *out, MapObjBehavCtrl *ctrl, f32 *pos); // match: out is f32 *vec
@@ -101,12 +102,12 @@ void mapobj_flyer_tilt_wings(MapObjBehavActor *actor, f32 pitch_angle) {
     Vector_Cross(basis[0], basis[1], basis[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, pitch_angle);
     Matrix_Multiply(basis, basis, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->model->bones[9]);
+    entity_act_h_transpose_matrix(bone_mat, &actor->model[9]);
     Matrix_Multiply(basis, bone_mat, basis);
     func_0012EEB0(euler, basis);
     for (i = 0; i < 4; i++) {
-        entity_act_h_ease_angle_toward(&actor->model->bones[26].rot[i], euler[i], 1.0f);
-        entity_act_h_ease_angle_toward(&actor->model->bones[10].rot[i], euler[i], 1.0f);
+        entity_act_h_ease_angle_toward(&actor->model[26].rot[i], euler[i], 1.0f);
+        entity_act_h_ease_angle_toward(&actor->model[10].rot[i], euler[i], 1.0f);
     }
 }
 

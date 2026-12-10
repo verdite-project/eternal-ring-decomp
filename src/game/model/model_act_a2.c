@@ -28,7 +28,7 @@ void model_act_a_attack_step(ModelActACtrl *ctrl, ModelActAActor *target) {
     }
 
     if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, D_00359458) != 0) {
-        if (target->skeleton->bone0_state == 0xF) {
+        if (target->skeleton[0].frame_timer == 0xF) {
             func_0012F9C0(ctrl, 2);
         }
 

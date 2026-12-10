@@ -4,16 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    sceVu0FMATRIX mat; /* 0x00 */
-    sceVu0FVECTOR pos; /* 0x40 */
-    sceVu0FVECTOR rot; /* 0x50 */
-    sceVu0FVECTOR scale; /* 0x60 */
-    u8 pad_70[0x08]; /* 0x70 */
-    u8 hidden; /* 0x78 */
-    u8 pad_79[0x27]; /* 0x79 */
-} EntityActABoneNode; /* 0xA0 */
+#include "actor.h"
 
 typedef struct {
     f32 x; /* 0x00 */
@@ -30,7 +21,7 @@ typedef struct {
     sceVu0FVECTOR rot; /* 0x0A0 */
     sceVu0FVECTOR scale; /* 0x0B0 */
     u8 pad_C0[0x20]; /* 0x0C0 */
-    EntityActABoneNode *part_nodes; /* 0x0E0 */
+    Bone *part_nodes; /* 0x0E0 */
     u8 pad_E4[0x18]; /* 0x0E4 */
     EntityActATexScroll *tex_scroll; /* 0x0FC */
     u8 pad_100[0x80]; /* 0x100 */

@@ -24,6 +24,6 @@ void map_w47_j_colossus_update_bone_fx(
     }
 
     pos_ref = fx_handle->pos_ref;
-    Vector_ApplyMatrix(local_pos, actor->model->bones[bone_index].mat, offset);
-    Vector_Add(pos_ref->pos, local_pos, actor->model->bones[bone_index].mat[3]);
+    Vector_ApplyMatrix(local_pos, actor->model[bone_index].mat, offset);
+    Vector_Add(pos_ref->pos, local_pos, actor->model[bone_index].mat[3]);
 }

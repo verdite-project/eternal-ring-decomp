@@ -4,19 +4,11 @@
 
 #include "common.h"
 #include "particle.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x60]; /* 0x40 */
-} MapW31JStalkerBone; /* 0xA0 */
-
-typedef struct {
-    MapW31JStalkerBone bones[16]; /* 0x000 */
-} MapW31JStalkerModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE0]; /* 0x00 */
-    MapW31JStalkerModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
 } MapW31JStalkerActor;
 
 typedef struct {

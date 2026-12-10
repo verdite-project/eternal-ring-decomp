@@ -31,7 +31,7 @@ s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, MapW44AActor *actor
     dir[1] = 0.0f;
     Vector_Normalize(dir, dir);
     ctrl->fx_timer_b += 1;
-    state_id = actor->model->bones[0].state_id;
+    state_id = actor->model[0].frame_timer;
     entity_act_c_blend_channels(ctrl, 3, 1, ctrl->fx_timer_b, 8, 1, 0.3f);
     switch (ctrl->work_timer) {
     case 0:

@@ -12,7 +12,7 @@ void enemy_w46_d_wyvern_takeoff_step(EnemyW46DCtrl *ctrl, EnemyW46DActor *actor)
     /* fall through */
     case 1:
         if (entity_act_c_blend_channels(ctrl, 0xF, 2, ctrl->step_timer, 0xA, 0, D_00359C14) != 0) {
-            if (actor->model->bones[11].state_id == 0x4E) {
+            if (actor->model[11].frame_timer == 0x4E) {
                 func_0012FA18(ctrl, 6, D_00359C18);
             }
 

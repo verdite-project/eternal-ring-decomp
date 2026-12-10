@@ -4,18 +4,12 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x5A];
     u8 flags_5a;
 } GfxSubFlagObj;
-
-typedef struct {
-    sceVu0FMATRIX mat;
-    u8 pad_40[0x39];
-    u8 flag_79;
-    u8 pad_7a[0x26];
-} GfxModelPartNode;
 
 typedef struct {
     u16 model_type;
@@ -28,7 +22,7 @@ typedef struct {
     sceVu0FVECTOR rot;
     sceVu0FVECTOR scale;
     u8 pad_c0[0x20];
-    GfxModelPartNode *part_nodes;
+    Bone *part_nodes;
     u8 pad_e4[6];
     u16 flags2;
     u8 *omd_packet_end;

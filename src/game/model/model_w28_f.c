@@ -1,6 +1,7 @@
 /* Model bipedal creature movement, attack, and sub-controller action states (0x00138BE0 - 0x00139650). */
 #include "common.h"
 #include "model/model_w28_f.h"
+#include "actor.h"
 
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern s32 entity_act_c_blend_or_play(
@@ -100,7 +101,7 @@ void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
 
     if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, D_003593FC) != 0) {
         ctrl->stance_flag = 1;
-        if (target->skeleton->bone3_state == 1) {
+        if (target->skeleton[3].frame_timer == 1) {
             func_0012F9C0(ctrl, 2);
         }
 
@@ -232,7 +233,7 @@ void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
 void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     s32 sub_state = ctrl->sub_state;
     s32 sub_timer = ctrl->sub_timer;
-    ModelW28FSkeleton *skel;
+    Bone *skel;
     u16 bone_state;
 
     switch (sub_state) {
@@ -251,11 +252,11 @@ void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         break;
     case 1:
         skel = target->skeleton;
-        bone_state = skel->sub_bone_state;
+        bone_state = skel[17].frame_timer;
         if (bone_state == 0x28) {
             func_0012F9C0(ctrl, 3);
         } else if (bone_state == 0x2D) {
-            entity_w30_e_spawn_aimed_spell_at_offset(ctrl, 0x84, 2, skel->mouth_pos, 0.0f,
+            entity_w30_e_spawn_aimed_spell_at_offset(ctrl, 0x84, 2, skel[18].mat[3], 0.0f,
                     entity_act_h_rand_signed_range_f32(0.0f, 100.0f));
         } else if (entity_act_c_is_anim_finished(target, 1, 0xB) != 0) {
             sub_timer = 0;
@@ -293,9 +294,9 @@ void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
 
     ctrl->sub_timer += 1;
     ctrl->sub_handler(ctrl, target);
-    Vector_Copy(saved_neck, target->skeleton->neck_pos);
-    Vector_Copy(saved_jaw, target->skeleton->jaw_pos);
-    target->skeleton->eye_flag = ctrl->aim_head_flag != 0;
+    Vector_Copy(saved_neck, target->skeleton[4].rot);
+    Vector_Copy(saved_jaw, target->skeleton[16].rot);
+    target->skeleton[4].skip_anim = ctrl->aim_head_flag != 0;
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);
     entity_w31_a_update_actor_matrices(target);
@@ -304,7 +305,7 @@ void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     }
 
     if (ctrl->aim_sub_flag != 0) {
-        Vector_Copy(target->skeleton->jaw_pos, saved_jaw);
+        Vector_Copy(target->skeleton[16].rot, saved_jaw);
         model_w32_a_aim_jaw(ctrl, target);
     }
 
@@ -347,7 +348,7 @@ s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         model_w28_f_face_target(ctrl, target, 20.0f);
         entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BA24, D_0035BA28);
         if (entity_motion_op_b890(ctrl, anim_id, walk_timer, (s16)D_0035BA18, 0, D_0035BA1C) != 0) {
-            if (target->skeleton->bone3_state == 0x1E) {
+            if (target->skeleton[3].frame_timer == 0x1E) {
                 walk_state = 2;
             }
         }

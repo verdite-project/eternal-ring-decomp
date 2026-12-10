@@ -3,15 +3,11 @@
 #define ER_MODEL_MODEL_W43_E_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x8C]; /* 0x000 */
-    u16 bone0_state; /* 0x08C */
-} ModelW43ESkeleton;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE0]; /* 0x000 */
-    ModelW43ESkeleton *skeleton; /* 0x0E0 */
+    Bone *skeleton; /* 0x0E0 */
 } ModelW43EActor;
 
 typedef struct {

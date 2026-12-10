@@ -4,16 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct EntityW31ABone {
-    sceVu0FMATRIX mat; /* 0x00 */
-    sceVu0FVECTOR pos; /* 0x40 */
-    sceVu0FVECTOR rot; /* 0x50 */
-    sceVu0FVECTOR scale; /* 0x60 */
-    struct EntityW31ABone *child; /* 0x70 */
-    struct EntityW31ABone *sibling; /* 0x74 */
-    u8 pad_78[0x28]; /* 0x78 */
-} EntityW31ABone; /* 0xA0 */
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x50]; /* 0x00 */
@@ -22,7 +13,7 @@ typedef struct {
     sceVu0FVECTOR rot; /* 0xA0 */
     sceVu0FVECTOR scale; /* 0xB0 */
     u8 pad_C0[0x20]; /* 0xC0 */
-    EntityW31ABone *bones; /* 0xE0 */
+    Bone *bones; /* 0xE0 */
 } EntityW31AActor;
 
 typedef struct {
@@ -57,8 +48,8 @@ void entity_w31_a_spawn_bone_spell_simple(
         s8 effect_id, EntityW31AActor *actor, s32 bone_idx, f32 *local_offset);
 void entity_w31_a_build_actor_view_matrix(EntityW31AActor *actor);
 void entity_w31_a_update_actor_matrices(EntityW31AActor *actor);
-void entity_w31_a_build_bone_matrix(EntityW31ABone *bone, sceVu0FMATRIX parent_mat);
-void entity_w31_a_update_bone_tree(EntityW31ABone *bone, sceVu0FMATRIX parent_mat);
+void entity_w31_a_build_bone_matrix(Bone *bone, sceVu0FMATRIX parent_mat);
+void entity_w31_a_update_bone_tree(Bone *bone, sceVu0FMATRIX parent_mat);
 void entity_w31_a_bone_offset_to_local(
         f32 *out_vec, EntityW31AActor *actor, s32 bone_idx, f32 *in_vec);
 void entity_w31_a_bone_offset_to_world_neg(

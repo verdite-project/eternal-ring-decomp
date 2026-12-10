@@ -4,19 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x48]; /* 0x40 */
-    u8 visible; /* 0x88 */
-    u8 pad_89[0x03]; /* 0x89 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} MapW46ABone; /* 0xA0 */
-
-typedef struct {
-    MapW46ABone bones[16]; /* 0x000 */
-} MapW46AModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x20]; /* 0x00 */
@@ -29,7 +17,7 @@ typedef struct {
     f32 rot[4]; /* 0x0A0 */
     f32 scale[4]; /* 0x0B0 */
     u8 pad_C0[0x20]; /* 0x0C0 */
-    MapW46AModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 pad_E4[0x18]; /* 0x0E4 */
     MapW46AActorInfo *info; /* 0x0FC */
 } MapW46AActor;

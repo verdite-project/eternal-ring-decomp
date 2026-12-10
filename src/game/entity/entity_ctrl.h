@@ -4,11 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x60]; /* 0x40 */
-} EntityCtrlBone; /* 0xA0 */
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x50]; /* 0x00 */
@@ -16,7 +12,7 @@ typedef struct {
     f32 pos[4]; /* 0x90 */
     f32 rot[4]; /* 0xA0 */
     u8 pad_B0[0x30]; /* 0xB0 */
-    EntityCtrlBone *bones; /* 0xE0 */
+    Bone *bones; /* 0xE0 */
 } EntityCtrlActor;
 
 typedef struct {

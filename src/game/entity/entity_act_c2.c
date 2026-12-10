@@ -1,6 +1,7 @@
 /* Entity animation seek, channel blending, completion check, and pose blend (0x0012B5F8 - 0x0012BCDF). */
 #include "common.h"
 #include "entity/entity_act_c.h"
+#include "actor.h"
 
 s32 entity_act_c_seek_anim(
         EntityActCActor *actor, s32 channel, s32 anim_id, u32 target_time, s32 loop) {
@@ -8,7 +9,7 @@ s32 entity_act_c_seek_anim(
     u32 duration;
     s32 channel_bit;
     s32 bone_idx;
-    EntityActCBoneNode *bone;
+    Bone *bone;
 
     if (anim_id < 0 || (anim_bank = actor->anim_bank, anim_id >= anim_bank->clip_count)) {
         return 0;
@@ -146,7 +147,7 @@ s32 entity_act_c_step_blend_and_play(EntityActCController *ctrl, s32 channel, s3
 s32 entity_act_c_is_anim_finished(EntityActCActor *actor, s32 channel, s32 anim_id) {
     s32 channel_bit;
     s32 bone_idx;
-    EntityActCBoneNode *bone;
+    Bone *bone;
     EntityActCAnimClip **clips;
 
     if (!(actor->flags & 1)) {
@@ -176,7 +177,7 @@ s32 entity_act_c_blend_pose(EntityActCActor *actor, s32 channel, s32 anim_id, f3
     s32 result;
     s32 channel_bit;
     s32 bone_idx;
-    EntityActCBoneNode *bone;
+    Bone *bone;
     EntityActCBoneTrack **tracks;
 
     tracks = actor->anim_bank->tracks;
@@ -204,13 +205,13 @@ s32 entity_act_c_blend_pose(EntityActCActor *actor, s32 channel, s32 anim_id, f3
                 rot_dz = keyframe->rot[2] - bone->rot[2];
                 bone->rot[2] += rot_dz * blend_speed;
                 bone->rot[3] = keyframe->rot[3];
-                pos_dx = keyframe->pos[0] - bone->pos[0];
-                bone->pos[0] += pos_dx * blend_speed;
-                pos_dy = keyframe->pos[1] - bone->pos[1];
-                bone->pos[1] += pos_dy * blend_speed;
-                pos_dz = keyframe->pos[2] - bone->pos[2];
-                bone->pos[2] += pos_dz * blend_speed;
-                bone->pos[3] = keyframe->pos[3];
+                pos_dx = keyframe->pos[0] - bone->local_pos[0];
+                bone->local_pos[0] += pos_dx * blend_speed;
+                pos_dy = keyframe->pos[1] - bone->local_pos[1];
+                bone->local_pos[1] += pos_dy * blend_speed;
+                pos_dz = keyframe->pos[2] - bone->local_pos[2];
+                bone->local_pos[2] += pos_dz * blend_speed;
+                bone->local_pos[3] = keyframe->pos[3];
                 if (rot_dx <= -0.001f || rot_dx >= 0.001f || rot_dy <= -0.001f ||
                         rot_dy >= 0.001f || rot_dz <= -0.001f || rot_dz >= 0.001f ||
                         pos_dx <= -1.0f || pos_dx >= 1.0f || pos_dy <= -1.0f || pos_dy >= 1.0f ||

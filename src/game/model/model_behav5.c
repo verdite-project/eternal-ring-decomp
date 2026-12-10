@@ -18,12 +18,12 @@ void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelBehavActor *target) 
     }
 
     if (ctrl->sub_phase != 0) {
-        target->skeleton->eye_flag = 1;
+        target->skeleton[4].skip_anim = 1;
         entity_act_c_step_ctrl(ctrl, target);
         entity_w31_a_update_actor_matrices(target);
         entity_aim_bone_clamped_deg(target, 4, 3, ctrl->target_pos, D_0032FE58, 10.0f);
     } else {
-        target->skeleton->eye_flag = 0;
+        target->skeleton[4].skip_anim = 0;
         entity_act_c_step_ctrl(ctrl, target);
     }
 }

@@ -1,6 +1,7 @@
 /* Entity caster AI hit/death callbacks, update, and bone aiming helpers. */
 #include "common.h"
 #include "entity/entity_ai.h"
+#include "actor.h"
 
 extern void entity_act_c_step_ctrl_masked(EntityAiCtrl *ctrl, s32 slot);
 extern void entity_w31_a_update_actor_matrices(EntityAiActor *actor);
@@ -32,17 +33,17 @@ void entity_caster_on_die(EntityAiCtrl *ctrl, void *target) {
 
 void entity_caster_update(EntityAiCtrl *ctrl, EntityAiActor *actor) {
     if (ctrl->track_target != 0) {
-        EntityAiModel *model;
+        Bone *model;
 
         entity_caster_aim_bones(ctrl, actor);
         model = actor->model;
-        model->bones[9].visible = 1;
-        model->bones[11].visible = 1;
+        model[9].skip_anim = 1;
+        model[11].skip_anim = 1;
     } else {
-        EntityAiModel *model = actor->model;
+        Bone *model = actor->model;
 
-        model->bones[9].visible = 0;
-        model->bones[11].visible = 0;
+        model[9].skip_anim = 0;
+        model[11].skip_anim = 0;
     }
 
     entity_act_c_step_ctrl_masked(ctrl, 2);

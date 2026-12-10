@@ -3,26 +3,14 @@
 #define ER_COLLISION_COLLISION_W39_H_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    f32 local[4]; /* 0x40 */
-    f32 rot[4]; /* 0x50 */
-    u8 pad_60[0x2C]; /* 0x60 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} CollisionW39HBone; /* 0xA0 */
-
-typedef struct {
-    CollisionW39HBone bones[16];
-} CollisionW39HModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    CollisionW39HModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
 } CollisionW39HActor;
 
 typedef struct {

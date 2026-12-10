@@ -3,17 +3,13 @@
 #define ER_MODEL_MODEL_W41_D_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0xA88]; /* 0x000 */
-    u8 jaw_aim_flag; /* 0xA88 */
-} ModelW41DSkeleton;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     u8 pad_A0[0x40]; /* 0x0A0 */
-    ModelW41DSkeleton *skeleton; /* 0x0E0 */
+    Bone *skeleton; /* 0x0E0 */
 } ModelW41DActor;
 
 typedef struct {

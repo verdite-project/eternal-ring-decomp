@@ -53,7 +53,7 @@ void colossus_on_death(ColossusCtrl *ctrl, ColossusActor *actor) {
 }
 
 void colossus_set_core_visible(ColossusActor *actor, s32 hidden) {
-    actor->model->bones[13].visible = (u32)hidden < 1;
+    actor->model[13].skip_anim = (u32)hidden < 1;
 }
 
 void colossus_aim_core_bone(ColossusActor *actor, f32 yaw) {
@@ -61,10 +61,10 @@ void colossus_aim_core_bone(ColossusActor *actor, f32 yaw) {
     sceVu0FMATRIX bone_mat;
 
     sceVu0RotMatrixY(rot_mat, identity_matrix, yaw);
-    Vector_Copy(rot_mat[3], actor->model->bones[13].mat[3]);
-    entity_act_h_transpose_matrix(bone_mat, &actor->model->bones[4]);
+    Vector_Copy(rot_mat[3], actor->model[13].mat[3]);
+    entity_act_h_transpose_matrix(bone_mat, &actor->model[4]);
     Matrix_Multiply(rot_mat, bone_mat, rot_mat);
-    func_0012EEB0(actor->model->bones[13].bone_euler, rot_mat);
+    func_0012EEB0(actor->model[13].rot, rot_mat);
 }
 
 void colossus_update_bone_fx(ColossusCtrl *ctrl, ColossusActor *actor) {

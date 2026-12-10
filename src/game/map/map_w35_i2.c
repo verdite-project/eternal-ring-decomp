@@ -3,9 +3,9 @@
 #include "map/map_w35_i.h"
 
 void map_w35_i_set_eye_visible(MapW35ICtrl *ctrl, s32 visible) {
-    ctrl->actor->model->bones[19].hidden = (visible == 0);
+    ctrl->actor->model[19].hidden = (visible == 0);
 }
 
 s32 map_w35_i_is_eye_visible(MapW35ICtrl *ctrl) {
-    return ctrl->actor->model->bones[19].hidden == 0;
+    return ctrl->actor->model[19].hidden == 0;
 }

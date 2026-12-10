@@ -3,20 +3,11 @@
 #define ER_ENEMY_ENEMY_W48_F_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x8C]; /* 0x00 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} EnemyW48FBone; /* 0xA0 */
-
-typedef struct {
-    EnemyW48FBone bones[16]; /* 0x000 */
-} EnemyW48FModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE0]; /* 0x00 */
-    EnemyW48FModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
 } EnemyW48FActor;
 
 typedef struct {

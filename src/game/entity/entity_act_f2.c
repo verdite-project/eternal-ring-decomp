@@ -13,7 +13,7 @@ void entity_act_f_idle_turn(EntityActFCtrl *ctrl, EntityActFActor *actor) {
 
         break;
     case 1:
-        if (actor->bones[0].state_id == 0x14 || actor->bones[0].state_id == 0x50) {
+        if (actor->bones[0].frame_timer == 0x14 || actor->bones[0].frame_timer == 0x50) {
             entity_w44_e_set_forward_velocity(ctrl, D_0035B9DC);
             if (entity_ctrl_get_target_band(ctrl) != 3) {
                 entity_w31_d_queue_step_handler(ctrl, entity_w42_h_select_band_action);
@@ -150,7 +150,7 @@ void entity_act_f_dash_attack(EntityActFCtrl *ctrl, EntityActFActor *actor) {
         ctrl->actor->anim_flags &= 0xFE;
         entity_w31_d_pick_step_handler(ctrl, (ctrl->hit_flag != 0) ? 0xA : 0x23, func_00133458,
                 entity_w42_h_select_band_action);
-    } else if (actor->bones[0].state_id == 0xA) {
+    } else if (actor->bones[0].frame_timer == 0xA) {
         func_0012F9C0(ctrl, 2);
     }
 }

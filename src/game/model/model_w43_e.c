@@ -35,7 +35,7 @@ void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelW43EActor *target) {
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 25.0f);
         entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BA60, D_0035BA64);
-        if (target->skeleton->bone0_state == 0xB) {
+        if (target->skeleton->frame_timer == 0xB) {
             ctrl->step_state += 1;
         }
 
@@ -47,7 +47,7 @@ void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelW43EActor *target) {
     case 4:
         entity_w31_d_turn_toward_target(ctrl, 25.0f);
         entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BA60, D_0035BA64);
-        if (target->skeleton->bone0_state == 0x2C) {
+        if (target->skeleton->frame_timer == 0x2C) {
             ctrl->step_state = 1;
         }
 

@@ -3,21 +3,7 @@
 #define ER_SCRIPT_SCRIPT_BEHAV_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4];
-    u8 pad_40[0x38];
-    u8 sub_flag;
-    u8 pad_79[0x0F];
-    u8 visible;
-    u8 pad_89[3];
-    u16 state_id;
-    u8 pad_8E[0x12];
-} ScriptBehavBone;
-
-typedef struct {
-    ScriptBehavBone bones[20];
-} ScriptBehavModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x36];
@@ -32,7 +18,7 @@ typedef struct {
     f32 rot[4];
     f32 scale[4];
     u8 pad_C0[0x20];
-    ScriptBehavModel *model;
+    Bone *model;
     u8 pad_E4[0x18];
     ScriptBehavActorSub *sub_fc;
     u8 pad_100[0x2C];

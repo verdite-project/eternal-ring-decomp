@@ -37,7 +37,7 @@ void enemy_behav_hit_react(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
     if (entity_motion_op_b890(ctrl, 2, ctrl->step_timer, 0xA, 0, 0.3f) != 0) {
         if (entity_motion_op_ba30(target, 2) != 0) {
             entity_act_e_deactivate(ctrl);
-        } else if (target->model->bones[0].state_id == (s32)D_0035BD70) {
+        } else if (target->model[0].frame_timer == (s32)D_0035BD70) {
             entity_play_sfx_1c6(ctrl);
         }
     }

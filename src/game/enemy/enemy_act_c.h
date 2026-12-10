@@ -3,23 +3,14 @@
 #define ER_ENEMY_ENEMY_ACT_C_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x8C]; /* 0x00 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} EnemyActCBone; /* 0xA0 */
-
-typedef struct {
-    EnemyActCBone bones[16]; /* 0x000 */
-} EnemyActCModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x00 */
     f32 pos[4]; /* 0x90 */
     f32 rot[4]; /* 0xA0 */
     u8 pad_B0[0x30]; /* 0xB0 */
-    EnemyActCModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
 } EnemyActCActor;
 
 typedef struct EnemyActCCtrl EnemyActCCtrl;

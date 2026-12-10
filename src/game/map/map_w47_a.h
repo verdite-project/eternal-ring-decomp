@@ -3,20 +3,14 @@
 #define ER_MAP_MAP_W47_A_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x48]; /* 0x40 */
-    u8 skip_anim; /* 0x88 */
-    u8 pad_89[0x17]; /* 0x89 */
-} MapW47ABone; /* 0xA0 */
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x00 */
     f32 pos[4]; /* 0x90 */
     f32 rot[4]; /* 0xA0 */
     u8 pad_B0[0x30]; /* 0xB0 */
-    MapW47ABone *bones; /* 0xE0 */
+    Bone *bones; /* 0xE0 */
 } MapW47AActor;
 
 typedef struct {

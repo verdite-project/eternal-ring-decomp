@@ -11,8 +11,7 @@ void entity_caster_ensure_summon(EntityAiCtrl *ctrl) {
 
     if (func_00154800(ctrl, ctrl->linked_entity) == 0) {
         actor = ctrl->actor;
-        ctrl->linked_entity =
-                func_0012C360(ctrl, 0xAE, 2, actor->model->bones[11].mat[3], actor->rot);
+        ctrl->linked_entity = func_0012C360(ctrl, 0xAE, 2, actor->model[11].mat[3], actor->rot);
     }
 }
 

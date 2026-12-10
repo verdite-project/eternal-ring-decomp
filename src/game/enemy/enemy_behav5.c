@@ -111,7 +111,7 @@ void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
         ctrl->step_state += 1;
     }
 
-    if ((target->model->bones[0].state_id == 0x64) || (target->model->bones[0].state_id == 0xBE)) {
+    if ((target->model[0].frame_timer == 0x64) || (target->model[0].frame_timer == 0xBE)) {
         func_0012F9C0(ctrl, 2);
     }
 

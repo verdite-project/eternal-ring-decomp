@@ -27,7 +27,7 @@ void map_w49_e_winged_hover(MapW49ECtrl *ctrl, MapW49EActor *actor) {
         break;
     case 1:
         if (entity_act_c_blend_or_play(ctrl, 0, 0xA, ctrl->step_timer, 0x1E, D_003599E4, 0) != 0) {
-            if (actor->model->bones[5].state_id == 2) {
+            if (actor->model[5].frame_timer == 2) {
                 mapobj_winged_spawn_bone14_fx(ctrl);
             } else if (entity_act_c_is_anim_finished(actor, 0, 0xA) != 0) {
                 remaining_bursts = ctrl->action_param - 1;

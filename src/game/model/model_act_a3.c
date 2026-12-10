@@ -27,7 +27,7 @@ void model_act_a_flyer_move(ModelActACtrl *ctrl) {
         }
     } else {
         if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x17, 1, D_00359490) != 0) {
-            if (actor->skeleton->wing_state == 5) {
+            if (actor->skeleton[7].frame_timer == 5) {
                 sound_ops_a_play_se_simple(ctrl->actor->model->model_id, 0x7F);
             }
         }
@@ -44,7 +44,8 @@ void model_act_a_flyer_move(ModelActACtrl *ctrl) {
                     abs_pitch = -abs_pitch;
                 }
 
-                if (abs_pitch <= (f64)((0.1f * PI) / 180.0f) && actor->skeleton->wing_state < 4) {
+                if (abs_pitch <= (f64)((0.1f * PI) / 180.0f) &&
+                        actor->skeleton[7].frame_timer < 4) {
                     ctrl->sub_phase = 1;
                     actor->rot[0] = (0.1f * PI) / 180.0f;
                     ctrl->step_timer = 0;

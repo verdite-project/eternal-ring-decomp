@@ -3,6 +3,7 @@
 #define ER_COLLISION_COLLISION_AI_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x10];
@@ -12,22 +13,11 @@ typedef struct {
 } BoneFxHandle;
 
 typedef struct {
-    f32 mat[4][4];
-    u8 pad40[0x10];
-    f32 euler[4];
-    u8 pad60[0x40];
-} BoneFxBone;
-
-typedef struct {
-    BoneFxBone bones[16];
-} BoneFxModel;
-
-typedef struct {
     u8 pad00[0x90];
     f32 pos[4];
     f32 rot[4];
     u8 padB0[0x30];
-    BoneFxModel *model;
+    Bone *model;
     u8 padE4[0x4C];
     f32 engage_range;
 } HoverActor;

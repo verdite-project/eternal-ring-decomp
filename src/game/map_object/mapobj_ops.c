@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map_object/mapobj_ops.h"
 #include "entity/entity_ctrl.h"
+#include "actor.h"
 
 extern void entity_act_c_step_ctrl_masked(MapObjCtrl *ctrl, s32 slot_mask);
 extern s32 entity_act_c_blend_or_play(
@@ -37,17 +38,17 @@ void mapobj_update_primary(MapObjCtrl *ctrl, MapObjActor *actor) {
     ctrl->action_fn(ctrl, actor);
     entity_act_c_step_ctrl_masked(ctrl, 2);
     if (ctrl->aim_enabled != 0) {
-        MapObjModel *model;
+        Bone *model;
 
         mapobj_aim_upper_bones(ctrl, actor);
         model = actor->model;
-        model->bones[5].visible = 1;
-        model->bones[3].visible = 1;
+        model[5].skip_anim = 1;
+        model[3].skip_anim = 1;
     } else {
-        MapObjModel *model = actor->model;
+        Bone *model = actor->model;
 
-        model->bones[5].visible = 0;
-        model->bones[3].visible = 0;
+        model[5].skip_anim = 0;
+        model[3].skip_anim = 0;
     }
 
     entity_act_c_step_ctrl_masked(ctrl, 1);
@@ -65,5 +66,5 @@ void mapobj_trigger_death_fx(MapObjCtrl *ctrl) {
 
 void mapobj_spawn_bone17_fx(MapObjCtrl *ctrl) {
     entity_w30_e_spawn_aimed_spell_at_offset(
-            ctrl, 0xA5, 1, ctrl->actor->model->bones[17].mat[3], 0.0f, 10.0f);
+            ctrl, 0xA5, 1, ctrl->actor->model[17].mat[3], 0.0f, 10.0f);
 }

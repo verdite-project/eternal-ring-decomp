@@ -3,6 +3,7 @@
 #define ER_GFX_TEX_OPS_C_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x0C]; /* 0x00 */
@@ -17,12 +18,8 @@ typedef struct {
 } TexOpsCAnimState;
 
 typedef struct {
-    u8 pad_00[0xA0]; /* 0x00 */
-} TexOpsCPartNode; /* 0xA0 */
-
-typedef struct {
     u8 pad_00[0xE0]; /* 0x00 */
-    TexOpsCPartNode *part_nodes; /* 0xE0 */
+    Bone *part_nodes; /* 0xE0 */
     TexOpsCAnimState *anim; /* 0xE4 */
 } TexOpsCModelInstance;
 

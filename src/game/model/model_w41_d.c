@@ -50,7 +50,7 @@ void model_w41_d_init_biped(ModelW41DCtrl *ctrl) {
     entity_set_part_flag(ctrl->actor, 0x11, 2);
     entity_set_part_flag(ctrl->actor, 0x10, 2);
     entity_set_part_flag(ctrl->actor, 0x12, 2);
-    ctrl->actor->skeleton->jaw_aim_flag = 1;
+    ctrl->actor->skeleton[16].skip_anim = 1;
     entity_w31_d_queue_step_handler(ctrl, model_w41_d_idle_or_approach);
     model_w32_a_set_sub_handler(ctrl, model_w28_f_sub_watch_target);
 }

@@ -3,17 +3,7 @@
 #define ER_MAP_MAP_W30_F_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x4C]; /* 0x40 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} MapW30FBone;
-
-typedef struct {
-    MapW30FBone bones[32]; /* 0x00 */
-} MapW30FModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x50]; /* 0x00 */
@@ -21,7 +11,7 @@ typedef struct {
     u8 pad_60[0x30]; /* 0x60 */
     f32 pos[4]; /* 0x90 */
     u8 pad_A0[0x40]; /* 0xA0 */
-    MapW30FModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
 } MapW30FActor;
 
 typedef struct {

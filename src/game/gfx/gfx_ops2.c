@@ -76,6 +76,6 @@ void gfx_hide_stage_prop_parts(void) {
 
     slot = (GfxModelSlot *)stage_actor_model_slots;
     for (idx = 0; idx < (s32)slot->part_count; idx++) {
-        slot->part_nodes[idx].flag_79 = 1;
+        slot->part_nodes[idx].unk_79 = 1;
     }
 }

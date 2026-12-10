@@ -4,13 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    f32 local_pos[4]; /* 0x40 */
-    f32 rot[4]; /* 0x50 */
-    u8 pad_60[0x40]; /* 0x60 */
-} EntityUtilBone; /* 0xA0 */
+#include "actor.h"
 
 typedef struct EntityUtilCtrl EntityUtilCtrl;
 
@@ -22,7 +16,7 @@ typedef struct {
     f32 pos[4]; /* 0x90 */
     f32 rot[4]; /* 0xA0 */
     u8 pad_B0[0x30]; /* 0xB0 */
-    EntityUtilBone *bones; /* 0xE0 */
+    Bone *bones; /* 0xE0 */
 } EntityUtilActor;
 
 typedef void (*EntityUtilStepFn)(EntityUtilCtrl *ctrl, EntityUtilActor *actor);
@@ -97,8 +91,8 @@ void entity_aim_bone_euler(EntityUtilActor *actor, s32 bone_idx, s32 parent_idx,
         EntityTurnRates *rates);
 void entity_aim_bone_clamped_deg(EntityUtilActor *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate);
-void entity_calc_aim_euler(f32 *out_euler, EntityUtilBone *parent_bone, f32 *local_offset,
-        f32 *target_pos, EntityAimLimits *limits);
+void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos,
+        EntityAimLimits *limits);
 f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
 void entity_set_step_state(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit);
 s32 entity_set_step_handler(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s32 call_now);

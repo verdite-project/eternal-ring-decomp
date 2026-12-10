@@ -54,7 +54,7 @@ s32 entity_motion_op_bae0(EntitySlot *slot, s32 anim_id) {
 }
 
 void entity_set_part_flag(EntitySlot *slot, s32 index, s8 flag) {
-    slot->parts[index].part_flag = flag;
+    slot->parts[index].channel_mask = flag;
 }
 
 s32 entity_play_sfx(EntitySlot *slot, s32 sfx_id, s32 param_lo, s32 param_hi, f32 volume) {

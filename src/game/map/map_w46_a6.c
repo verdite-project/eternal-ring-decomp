@@ -44,7 +44,7 @@ void map_w46_a_beholder_die_step(MapW46ACtrl *ctrl, MapW46AActor *actor) {
         ctrl->step_state += 1;
     /* fallthrough */
     case 3:
-        bone_state = actor->model->bones[0].state_id;
+        bone_state = actor->model[0].frame_timer;
         if ((bone_state == 0) || (bone_state == 0x10) || (bone_state == 0x20)) {
             map_beholder_spawn_beam(ctrl, actor, 0);
         }

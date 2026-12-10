@@ -3,22 +3,7 @@
 #define ER_PLAYER_PLAYER_BEHAV_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    f32 local_pos[4]; /* 0x40 */
-    f32 rot[4]; /* 0x50 */
-    u8 pad_60[0x28]; /* 0x60 */
-    u8 visible; /* 0x88 */
-    u8 anim_active; /* 0x89 */
-    u16 pad_8A; /* 0x8A */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} PlayerBehavBone; /* 0xA0 */
-
-typedef struct {
-    PlayerBehavBone bones[22]; /* 0x000 */
-} PlayerBehavModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x50]; /* 0x000 */
@@ -26,7 +11,7 @@ typedef struct {
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    PlayerBehavModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 pad_E4[0x63]; /* 0x0E4 */
     u8 anim_flags; /* 0x147 */
 } PlayerBehavActor;

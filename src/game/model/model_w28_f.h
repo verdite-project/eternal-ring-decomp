@@ -3,28 +3,14 @@
 #define ER_MODEL_MODEL_W28_F_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad00[0x26C]; /* 0x000 */
-    u16 bone3_state; /* 0x26C */
-    u8 pad26E[0x62]; /* 0x26E */
-    f32 neck_pos[4]; /* 0x2D0 */
-    u8 pad2E0[0x28]; /* 0x2E0 */
-    u8 eye_flag; /* 0x308 */
-    u8 pad309[0x747]; /* 0x309 */
-    f32 jaw_pos[4]; /* 0xA50 */
-    u8 padA60[0xCC]; /* 0xA60 */
-    u16 sub_bone_state; /* 0xB2C */
-    u8 padB2E[0x42]; /* 0xB2E */
-    f32 mouth_pos[4]; /* 0xB70 */
-} ModelW28FSkeleton;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 padB0[0x30]; /* 0x0B0 */
-    ModelW28FSkeleton *skeleton; /* 0x0E0 */
+    Bone *skeleton; /* 0x0E0 */
 } ModelW28FActor;
 
 typedef struct ModelW28FCtrl ModelW28FCtrl;

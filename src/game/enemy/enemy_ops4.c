@@ -40,7 +40,7 @@ s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub) {
     EnemyActor *actor = ctrl->actor;
     s8 step = ctrl->move_step;
     s32 timer = ctrl->move_timer + 1;
-    u16 bone_state = actor->model->bones[0].state_id;
+    u16 bone_state = actor->model[0].frame_timer;
     s8 anim = ctrl->anim_id;
     s32 anim_u8;
     s32 turn_ok;
@@ -66,7 +66,7 @@ s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub) {
     if (entity_act_c_blend_or_play(ctrl, 0, anim_u8, timer, 0xA, 0.25f, 0) != 0) {
         if (bone_state == 0x14) {
             func_0012F9C0(ctrl, 2);
-        } else if (actor->model->bones[0].state_id >= 0x15) {
+        } else if (actor->model[0].frame_timer >= 0x15) {
             turn_ok = 0;
         }
 

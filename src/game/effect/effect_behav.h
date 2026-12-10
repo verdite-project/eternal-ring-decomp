@@ -4,24 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    f32 mat[4][4];
-    f32 local_pos[4];
-    f32 wing_rot[4];
-    u8 pad_60[0x18];
-    u8 sub_flag;
-    u8 pad_79[0x0F];
-    u8 visible;
-    u8 anim_phase;
-    u8 pad_8A[2];
-    u16 state_id;
-    u8 pad_8E[0x12];
-} EffectBehavBone;
-
-typedef struct {
-    EffectBehavBone bones[52];
-} EffectBehavModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x1A4];
@@ -35,7 +18,7 @@ typedef struct {
     f32 pos[4];
     f32 rot[4];
     u8 pad_B0[0x30];
-    EffectBehavModel *model;
+    Bone *model;
     u8 pad_E4[0x38];
     EffectBehavActorData *data;
     u8 pad_120[0x0C];

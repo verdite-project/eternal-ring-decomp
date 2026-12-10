@@ -9,7 +9,7 @@ extern f32 hover_entity_apply_velocity(void *ctrl, void *actor);
 
 f32 map_w47_j_hover_knockback_step(MapW47JCtrl *ctrl, MapW47JActor *actor) {
     if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.3f) != 0) {
-        if (actor->model->bones[0].state_id == 2) {
+        if (actor->model[0].frame_timer == 2) {
             ctrl->move_speed += D_0035BC54;
             if (ctrl->move_speed > D_0035BC58) {
                 ctrl->move_speed = D_0035BC58;

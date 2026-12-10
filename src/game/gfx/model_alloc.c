@@ -2,6 +2,7 @@
 #include "gfx/model_load.h"
 #include "core/guard_stubs.h"
 #include "sdk/stdio.h"
+#include "actor.h"
 
 u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model) {
     sceVu0FVECTOR default_color = { 128.0f, 128.0f, 128.0f, 255.0f };
@@ -13,8 +14,8 @@ u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model) {
         arena_ptr += 0x10 - unaligned;
     }
 
-    model->part_nodes = (ModelPartNode *)arena_ptr;
-    arena_ptr += model->part_count * sizeof(ModelPartNode);
+    model->part_nodes = (Bone *)arena_ptr;
+    arena_ptr += model->part_count * sizeof(Bone);
 
     return arena_ptr;
 }

@@ -23,7 +23,7 @@ void map_w47_j_sentry_action_attack(MapW47JCtrl *ctrl, MapW47JActor *actor) {
 
         break;
     case 1:
-        if (actor->model->bones[0].state_id == 0x2A) {
+        if (actor->model[0].frame_timer == 0x2A) {
             func_0012F9C0(ctrl, 2);
             func_00158480(1, actor->pos, actor->rot, (s32)D_0035BDC4, D_0035BDC8, D_0035BDCC);
         }

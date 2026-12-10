@@ -47,7 +47,7 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, EnemyW37JActor *actor) {
 
         break;
     case 3:
-        if (actor->model->bones[11].state_id == 5) {
+        if (actor->model[11].frame_timer == 5) {
             enemy_w46_d_wyvern_spawn_breath(ctrl, actor);
         }
 

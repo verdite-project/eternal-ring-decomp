@@ -34,11 +34,11 @@ void script_op_set_entity_sub_flag(ScriptOpContext *cmd) {
     s32 sub_idx = func_00114450((s32)entity, cmd->slots[2].value.as_s32);
 
     if ((entity->flags & 0x8000) == 0) {
-        entity->sub_arr[sub_idx].flag_78 = cmd->slots[3].value.as_u8;
+        entity->sub_arr[sub_idx].hidden = cmd->slots[3].value.as_u8;
         cmd->active = 0;
     }
 
-    entity->sub_arr[sub_idx].flag_78 = cmd->slots[3].value.as_u8;
+    entity->sub_arr[sub_idx].hidden = cmd->slots[3].value.as_u8;
     cmd->active = 0;
 }
 

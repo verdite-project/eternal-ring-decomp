@@ -54,7 +54,7 @@ s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, MapW49DActor *actor, s32 sync
         }
     } break;
     case 2:
-        if (actor->model->bones[0].state_id < 0x1FU) {
+        if (actor->model[0].frame_timer < 0x1FU) {
             entity_w31_d_turn_toward_target(ctrl, 50.0f);
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BDDC, D_0035BDE0);
         } else if (entity_act_c_is_anim_finished(actor, 0, anim_id) != 0) {

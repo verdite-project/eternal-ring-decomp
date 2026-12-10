@@ -34,9 +34,9 @@ void map_w49_e_winged_init(MapW49ECtrl *ctrl) {
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x1A, 0x1D, 2);
     entity_set_part_flag(ctrl->actor, 6, 4);
     entity_set_part_flag(ctrl->actor, 7, 4);
-    ctrl->actor->model->bones[0x19].visible = 1;
-    ctrl->actor->model->bones[0x14].visible = 1;
-    ctrl->actor->model->bones[4].visible = 1;
+    ctrl->actor->model[0x19].skip_anim = 1;
+    ctrl->actor->model[0x14].skip_anim = 1;
+    ctrl->actor->model[4].skip_anim = 1;
     ctrl->status_flags |= 8;
     map_w31_b_select_action(ctrl);
     map_w31_b_set_action(ctrl, map_w31_b_move_forward_step);

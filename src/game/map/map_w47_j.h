@@ -4,24 +4,14 @@
 
 #include "common.h"
 #include "particle.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x4C]; /* 0x40 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} MapW47JBone;
-
-typedef struct {
-    MapW47JBone bones[32]; /* 0x0000 */
-} MapW47JModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    MapW47JModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 pad_E4[0x4C]; /* 0x0E4 */
     f32 engage_range; /* 0x130 */
 } MapW47JActor;

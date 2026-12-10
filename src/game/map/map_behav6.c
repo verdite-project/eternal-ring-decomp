@@ -82,7 +82,7 @@ void map_lurker_action_alert(MapBehavCtrl *ctrl, MapBehavActor *actor) {
                     func_00149EE8, func_00149EE8, map_lurker_action_step);
         }
 
-        if (actor->model->bones[0].state_id >= 0xA) {
+        if (actor->model[0].frame_timer >= 0xA) {
             entity_w31_d_turn_toward_target(ctrl, 20.0f);
         }
     }

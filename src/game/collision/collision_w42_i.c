@@ -72,7 +72,7 @@ void collision_w42_i_boss_strike(CollisionW42ICtrl *ctrl, CollisionW42IActor *ac
                 ctrl->hit_flag = 1;
             }
 
-            if (actor->model->bones[3].state_id == 0x14) {
+            if (actor->model[3].frame_timer == 0x14) {
                 func_0012F9C0(ctrl, 4);
             }
         }

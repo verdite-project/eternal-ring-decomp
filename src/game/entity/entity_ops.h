@@ -3,6 +3,7 @@
 #define ER_ENTITY_ENTITY_OPS_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad00[4]; /* 0x00 */
@@ -11,12 +12,6 @@ typedef struct {
     f32 min_val; /* 0x0C */
     f32 max_val; /* 0x10 */
 } TunerF32Field;
-
-typedef struct {
-    u8 pad00[0x8A]; /* 0x00 */
-    s8 part_flag; /* 0x8A */
-    u8 pad8B[0x15]; /* 0x8B */
-} EntityPart;
 
 typedef struct {
     u8 pad00[0x1A4]; /* 0x000 */
@@ -35,7 +30,7 @@ typedef struct {
     u8 pad04[0x75]; /* 0x004 */
     u8 voice_id; /* 0x079 */
     u8 pad7A[0x66]; /* 0x07A */
-    EntityPart *parts; /* 0x0E0 */
+    Bone *parts; /* 0x0E0 */
     u8 padE4[0x62]; /* 0x0E4 */
     u8 motion_mask; /* 0x146 */
     u8 pad147; /* 0x147 */

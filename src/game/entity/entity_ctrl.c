@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_ctrl.h"
 #include "math/vu0.h"
+#include "actor.h"
 
 // match: caller passes f32 *local_pos in $a1 instead of s32 bone_idx matching retail callsite
 extern void func_00113C30(EntityCtrlActor *actor, f32 *in_pos, f32 *out_pos);
@@ -47,7 +48,7 @@ void entity_ctrl_spawn_bone_offset_fx(EntityCtrl *ctrl, u16 effect_id, s32 flag,
 }
 
 void *entity_ctrl_spawn_bone_up_fx(EntityCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx) {
-    EntityCtrlBone *bone;
+    Bone *bone;
 
     bone = &ctrl->actor->bones[bone_idx];
 

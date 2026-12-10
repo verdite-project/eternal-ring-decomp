@@ -78,10 +78,10 @@ void effect_behav_primary_update(EffectBehavCtrl *ctrl, EffectBehavActor *actor)
 
     entity_act_c_step_ctrl_masked(ctrl, 2);
     if (ctrl->phase != 0) {
-        Vector_Add(actor->pos, actor->pos, actor->model->bones[0].local_pos);
-        actor->model->bones[0].local_pos[0] = 0.0f;
-        actor->model->bones[0].local_pos[1] = 0.0f;
-        actor->model->bones[0].local_pos[2] = 0.0f;
+        Vector_Add(actor->pos, actor->pos, actor->model[0].local_pos);
+        actor->model[0].local_pos[0] = 0.0f;
+        actor->model[0].local_pos[1] = 0.0f;
+        actor->model[0].local_pos[2] = 0.0f;
     }
 
     ctrl->phase = 0;

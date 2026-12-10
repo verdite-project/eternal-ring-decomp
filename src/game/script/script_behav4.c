@@ -71,11 +71,11 @@ void script_behav_guard_attack(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 4, 0, D_003594E0) != 0) {
-            if (actor->model->bones[0].state_id >= 0x1E) {
+            if (actor->model[0].frame_timer >= 0x1E) {
                 ctrl->hit_flag = 0;
                 ctrl->step_state++;
                 ctrl->wait_limit = 0;
-            } else if (actor->model->bones[0].state_id == 0xF) {
+            } else if (actor->model[0].frame_timer == 0xF) {
                 func_0012F9C0(ctrl, 2);
             }
 

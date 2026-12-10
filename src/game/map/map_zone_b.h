@@ -3,24 +3,14 @@
 #define ER_MAP_MAP_ZONE_B_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x4C]; /* 0x40 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} MapZoneBBone;
-
-typedef struct {
-    MapZoneBBone bones[32]; /* 0x00 */
-} MapZoneBModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x00 */
     f32 pos[4]; /* 0x90 */
     f32 rot[4]; /* 0xA0 */
     u8 pad_B0[0x30]; /* 0xB0 */
-    MapZoneBModel *model; /* 0xE0 */
+    Bone *model; /* 0xE0 */
 } MapZoneBActor;
 
 typedef struct {

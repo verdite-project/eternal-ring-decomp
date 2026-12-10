@@ -77,7 +77,7 @@ void effect_orb_on_damage(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
         entity_free_voice(ctrl, 0);
         enemy_w48_f_set_linked_progress(ctrl, 0.0f);
         enemy_w44_i_deactivate_spawns(ctrl);
-        actor->model->bones[21].sub_flag = 1;
+        actor->model[21].hidden = 1;
         ctrl->step_state++;
     /* fallthrough */
     case 1:

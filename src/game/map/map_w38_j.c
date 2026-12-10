@@ -2,11 +2,12 @@
 #include "common.h"
 #include "map/map_w38_j.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 extern void entity_act_c_step_ctrl_masked(MapW38JCtrl *ctrl, s32 channel_mask);
 extern void entity_aim_bone_clamped_deg(MapW38JActor *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, MapW38JAimLimits *limits, f32 rate);
-extern void entity_w31_a_build_bone_matrix(MapW38JBone *bone, sceVu0FMATRIX parent_mat);
+extern void entity_w31_a_build_bone_matrix(Bone *bone, sceVu0FMATRIX parent_mat);
 extern void entity_w31_a_update_actor_matrices(MapW38JActor *actor);
 extern void func_0012DF90(MapW38JActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         MapW38JAimLimits *limits, f32 rate, f32 pitch_offset);
@@ -35,8 +36,7 @@ void map_w38_j_drake_update(MapW38JCtrl *ctrl, MapW38JActor *actor) {
         for (i = 0; i < 4; i++, bone_idx++, parent_idx++) {
             entity_aim_bone_clamped_deg(
                     actor, bone_idx, parent_idx, aim_pos, &D_00330000[i], rates[i]);
-            entity_w31_a_build_bone_matrix(
-                    &actor->model->bones[bone_idx], actor->model->bones[parent_idx].mat);
+            entity_w31_a_build_bone_matrix(&actor->model[bone_idx], actor->model[parent_idx].mat);
         }
 
         func_0012DF90(actor, bone_idx, parent_idx, aim_pos, &D_00330000[i], rates[i],

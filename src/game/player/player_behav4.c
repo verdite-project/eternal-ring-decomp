@@ -33,7 +33,7 @@ void player_flyer_hover_attack(PlayerBehavCtrl *ctrl, PlayerBehavActor *target) 
     s32 next_sub;
 
     ctrl->sub_phase = 1;
-    if ((target->anim_flags == 0) || (target->model->bones[6].anim_active != 1)) {
+    if ((target->anim_flags == 0) || (target->model[6].anim_id != 1)) {
         entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.1f);
     }
 

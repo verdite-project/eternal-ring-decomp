@@ -64,7 +64,7 @@ void mapobj_drake_idle(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
     }
 
     entity_act_c_blend_or_play(ctrl, 0, 0, ctrl->step_timer, 0x14, 0.3f, 0);
-    if (actor->model->bones[3].state_id == 0x78) {
+    if (actor->model[3].frame_timer == 0x78) {
         func_0012FA18(ctrl, 2, 100000.0f);
     }
 

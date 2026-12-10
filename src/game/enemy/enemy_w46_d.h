@@ -5,22 +5,11 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "math/vu0.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 (row 3 at 0x30 is world pos) */
-    f32 local_pos[4]; /* 0x40 */
-    u8 pad_50[0x3C]; /* 0x50 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} EnemyW46DBone;
-
-typedef struct {
-    EnemyW46DBone bones[41];
-} EnemyW46DModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE0]; /* 0x000 */
-    EnemyW46DModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 pad_E4[0x38]; /* 0x0E4 */
     s32 user_data; /* 0x11C */
 } EnemyW46DActor;

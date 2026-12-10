@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 #define MODEL_PI 3.1415927f
 #define MODEL_TWO_PI 6.2831855f
@@ -82,16 +83,6 @@ typedef struct {
     u32 pad10[4]; /* 0x10 */
 } ModelHmdHeader; /* 0x20 */
 
-typedef struct {
-    sceVu0FMATRIX mat; /* 0x00 */
-    sceVu0FVECTOR pos; /* 0x40 */
-    sceVu0FVECTOR rot; /* 0x50 */
-    sceVu0FVECTOR scale; /* 0x60 */
-    u8 pad70[0x08]; /* 0x70 */
-    u8 hidden; /* 0x78 */
-    u8 pad79[0x27]; /* 0x79 */
-} ModelPartNode; /* 0xA0 */
-
 typedef struct ModelInstance {
     u16 flags0; /* 0x000 */
     u16 flags; /* 0x002 */
@@ -105,7 +96,7 @@ typedef struct ModelInstance {
     sceVu0FVECTOR rot; /* 0x0A0 */
     sceVu0FVECTOR scale; /* 0x0B0 */
     u8 padC0[0x20]; /* 0x0C0 */
-    ModelPartNode *part_nodes; /* 0x0E0 */
+    Bone *part_nodes; /* 0x0E0 */
     ModelAnimState *anim; /* 0x0E4 */
     u16 render_flags; /* 0x0E8 */
     u16 flags2; /* 0x0EA */
@@ -128,7 +119,7 @@ typedef struct ModelInstance {
     u8 tex_bank_shifted; /* 0x15B */
 } ModelInstance;
 
-void ModelXform_BuildPartMatrix(void *unused, ModelPartNode *part, sceVu0FMATRIX out_mat);
+void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
 void ModelXform_BuildInstanceMatrix(ModelInstance *inst);
 void ModelXform_BuildPlanarMatrix(ModelInstance *inst);
 void ModelXform_BuildShadowViewMatrix(ModelInstance *inst);

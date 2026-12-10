@@ -3,18 +3,14 @@
 #define ER_MODEL_MODEL_W32_A_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x26C]; /* 0x000 */
-    u16 bone3_state; /* 0x26C */
-} ModelW32ASkeleton;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    ModelW32ASkeleton *skeleton; /* 0x0E0 */
+    Bone *skeleton; /* 0x0E0 */
 } ModelW32AActor;
 
 typedef struct {

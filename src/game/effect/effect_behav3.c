@@ -29,9 +29,9 @@ void effect_behav_copy_spawn_pos(f32 *out_pos, EffectBehavCtrl *ctrl, s32 slot_i
 }
 
 void effect_behav_set_neck_visible(EffectBehavActor *actor, s32 visible) {
-    actor->model->bones[35].visible = visible;
-    actor->model->bones[34].visible = visible;
-    actor->model->bones[33].visible = visible;
+    actor->model[35].skip_anim = visible;
+    actor->model[34].skip_anim = visible;
+    actor->model[33].skip_anim = visible;
 }
 
 void effect_behav_aim_neck_bones(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
@@ -65,11 +65,11 @@ void effect_behav_aim_wing_bones(EffectBehavActor *actor, f32 tilt) {
     Vector_Cross(basis, basis[1], basis[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, tilt);
     Matrix_Multiply(basis, basis, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->model->bones[20]);
+    entity_act_h_transpose_matrix(bone_mat, &actor->model[20]);
     Matrix_Multiply(basis, bone_mat, basis);
     func_0012EEB0(euler, basis);
     for (i = 0; i < 3; i++) {
-        entity_act_h_ease_angle_toward(&actor->model->bones[51].wing_rot[i], euler[i], 10.0f);
-        entity_act_h_ease_angle_toward(&actor->model->bones[39].wing_rot[i], euler[i], 10.0f);
+        entity_act_h_ease_angle_toward(&actor->model[51].rot[i], euler[i], 10.0f);
+        entity_act_h_ease_angle_toward(&actor->model[39].rot[i], euler[i], 10.0f);
     }
 }

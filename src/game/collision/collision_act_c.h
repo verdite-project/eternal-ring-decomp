@@ -4,24 +4,14 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    f32 local_pos[4]; /* 0x40 */
-    f32 euler[4]; /* 0x50 */
-    u8 pad_60[0x40]; /* 0x60 */
-} CollisionActCBone; /* 0xA0 */
-
-typedef struct {
-    CollisionActCBone bones[25]; /* 0x000 */
-} CollisionActCModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    CollisionActCModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
 } CollisionActCActor;
 
 typedef struct CollisionActCCtrl CollisionActCCtrl;

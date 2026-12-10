@@ -3,22 +3,11 @@
 #define ER_MAP_MAP_W30_D_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x88];
-    u8 visible;
-    u8 pad_89[0x03];
-    u16 state_id;
-    u8 pad_8E[0x12];
-} MapW30DBone;
-
-typedef struct {
-    MapW30DBone bones[52];
-} MapW30DModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xE0];
-    MapW30DModel *model;
+    Bone *model;
 } MapW30DActor;
 
 typedef struct {

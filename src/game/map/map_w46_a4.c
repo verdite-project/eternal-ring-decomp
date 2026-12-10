@@ -24,6 +24,6 @@ void map_w46_a_beholder_init(MapW46ACtrl *ctrl) {
     ctrl->flags |= 8;
     ctrl->sub_param = 0x50;
     entity_w44_e_set_forward_velocity(ctrl, 0.0f);
-    ctrl->actor->model->bones[1].visible = 1;
+    ctrl->actor->model[1].skip_anim = 1;
     entity_w31_d_queue_step_handler(ctrl, enemy_hover_orbit);
 }

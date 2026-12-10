@@ -30,7 +30,7 @@ void collision_act_a_attack(CollisionActACtrl *ctrl, CollisionActAActor *actor) 
         if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, 0.1f) == 0) {
             ctrl->aim_pos[1] = ctrl->target_pos[1];
             entity_w31_d_turn_toward_target(ctrl, 8.0f);
-        } else if (actor->model->bones[0].state_id == 0x14) {
+        } else if (actor->model[0].frame_timer == 0x14) {
             func_0012F9C0(ctrl, 3);
         }
 

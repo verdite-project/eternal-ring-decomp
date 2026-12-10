@@ -3,23 +3,13 @@
 #define ER_MAP_MAP_W49_D_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x4C]; /* 0x40 */
-    u16 state_id; /* 0x8C */
-    u8 pad_8E[0x12]; /* 0x8E */
-} MapW49DBone; /* 0xA0 */
-
-typedef struct {
-    MapW49DBone bones[41];
-} MapW49DModel;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xA0]; /* 0x000 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    MapW49DModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 pad_E4[0x48]; /* 0x0E4 */
     f32 voice_range; /* 0x12C */
 } MapW49DActor;

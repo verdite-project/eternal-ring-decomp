@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "core/game.h"
+#include "actor.h"
 
 typedef union {
     s32 as_s32;
@@ -31,14 +32,8 @@ typedef struct {
 } ScriptTargetRef;
 
 typedef struct {
-    u8 pad_00[0x78]; /* 0x00 */
-    u8 flag_78; /* 0x78 */
-    u8 pad_79[0x27]; /* 0x79 */
-} ScriptEntitySub;
-
-typedef struct {
     u8 pad_00[0xE0]; /* 0x00 */
-    ScriptEntitySub *sub_arr; /* 0xE0 */
+    Bone *sub_arr; /* 0xE0 */
     u8 pad_e4[0x04]; /* 0xE4 */
     u16 flags; /* 0xE8 */
     u8 pad_ea[0x96]; /* 0xEA */

@@ -3,17 +3,7 @@
 #define ER_MODEL_MODEL_OPS_H
 
 #include "common.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad40[0x4C]; /* 0x40 */
-    u16 state_id; /* 0x8C */
-    u8 pad8E[0x12]; /* 0x8E */
-} ModelBone;
-
-typedef struct {
-    ModelBone bones[24]; /* 0x000 */
-} ModelSkeleton;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x90]; /* 0x000 */
@@ -21,7 +11,7 @@ typedef struct {
     f32 rot[4]; /* 0x0A0 */
     f32 radius; /* 0x0B0 */
     u8 padB4[0x2C]; /* 0x0B4 */
-    ModelSkeleton *skeleton; /* 0x0E0 */
+    Bone *skeleton; /* 0x0E0 */
     u8 padE4[0x63]; /* 0x0E4 */
     u8 actor_flags; /* 0x147 */
 } ModelActor;

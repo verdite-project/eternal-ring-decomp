@@ -34,7 +34,7 @@ void map_lurker_action_attack(MapBehavCtrl *ctrl, MapBehavActor *actor) {
             return;
         }
 
-        if (actor->model->bones[0].state_id == 1) {
+        if (actor->model[0].frame_timer == 1) {
             func_0012F9C0(ctrl, 3);
 
             return;

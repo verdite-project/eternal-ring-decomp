@@ -39,8 +39,8 @@ void map_w31_j_stalker_update_orb(MapW31JStalkerCtrl *ctrl, MapW31JStalkerActor 
     }
 
     entity_w31_a_update_actor_matrices(actor);
-    Vector_ApplyMatrix(world_offset, actor->model->bones[11].mat, D_0032FEC0);
-    Vector_Add(ctrl->orb_pos, world_offset, actor->model->bones[11].mat[3]);
+    Vector_ApplyMatrix(world_offset, actor->model[11].mat, D_0032FEC0);
+    Vector_Add(ctrl->orb_pos, world_offset, actor->model[11].mat[3]);
 }
 
 void map_w31_j_stalker_clear_orb(MapW31JStalkerCtrl *ctrl) {

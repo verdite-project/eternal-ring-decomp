@@ -69,7 +69,7 @@ void map_stalker_action_chase(MapEntityCtrl *ctrl, MapEntityActor *actor) {
     }
 
     if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x14, D_00359974, 0) != 0) {
-        if (actor->model->bones[3].state_id == 0x13) {
+        if (actor->model[3].frame_timer == 0x13) {
             func_0012F9C0(ctrl, 2);
         }
 

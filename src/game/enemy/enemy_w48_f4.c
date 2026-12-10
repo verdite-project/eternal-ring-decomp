@@ -29,7 +29,7 @@ s32 enemy_w48_f_caster_move(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor, s32 play
 
         break;
     case 2:
-        if (actor->model->bones[2].state_id < 0x22U) {
+        if (actor->model[2].frame_timer < 0x22U) {
             entity_w31_d_turn_toward_target(ctrl, 30.0f);
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035C084, D_0035C088);
         } else {

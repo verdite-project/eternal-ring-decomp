@@ -3,17 +3,9 @@
 #define ER_ENTITY_ENTITY_W46_B_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct EntityW46BCtrl EntityW46BCtrl;
-
-typedef struct {
-    u8 pad_00[0xF4]; /* 0x000 */
-    f32 yaw; /* 0x0F4 */
-    u8 pad_F8[0x618]; /* 0x0F8 */
-    f32 effect_pos[4]; /* 0x710 */
-    u8 pad_720[0x4C]; /* 0x720 */
-    u16 effect_type; /* 0x76C */
-} EntityW46BModel;
 
 typedef struct {
     u8 pad_00[0x1A2]; /* 0x000 */
@@ -25,7 +17,7 @@ typedef struct {
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 pad_B0[0x30]; /* 0x0B0 */
-    EntityW46BModel *model; /* 0x0E0 */
+    Bone *model; /* 0x0E0 */
     u8 pad_E4[0x38]; /* 0x0E4 */
     EntityW46BActorData *data; /* 0x11C */
     u8 pad_120[0x27]; /* 0x120 */

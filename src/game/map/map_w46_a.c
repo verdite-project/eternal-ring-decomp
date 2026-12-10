@@ -46,7 +46,7 @@ f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist) {
         entity_w31_d_scale_velocity_and_move(ctrl, D_0035BD40);
         break;
     case 1:
-        bone_state = actor->model->bones[0].state_id;
+        bone_state = actor->model[0].frame_timer;
         if ((bone_state == 0xC) || (bone_state == 0x1D)) {
             entity_act_h_ease_angle_toward(&actor->rot[1], yaw, 10.0f);
             sceVu0RotMatrixY(rot_mat, identity_matrix, yaw);

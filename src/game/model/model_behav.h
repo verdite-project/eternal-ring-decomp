@@ -3,22 +3,14 @@
 #define ER_MODEL_MODEL_BEHAV_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad00[0x8C]; /* 0x000 */
-    u16 bone0_state; /* 0x08C */
-    u8 pad8E[0x1DE]; /* 0x08E */
-    u16 bone3_state; /* 0x26C */
-    u8 pad26E[0x9A]; /* 0x26E */
-    u8 eye_flag; /* 0x308 */
-} ModelBehavSkeleton;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x90]; /* 0x000 */
     f32 pos[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
     u8 padB0[0x30]; /* 0x0B0 */
-    ModelBehavSkeleton *skeleton; /* 0x0E0 */
+    Bone *skeleton; /* 0x0E0 */
     u8 padE4[0x63]; /* 0x0E4 */
     u8 actor_flags; /* 0x147 */
 } ModelBehavActor;

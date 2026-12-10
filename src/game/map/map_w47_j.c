@@ -1,6 +1,7 @@
 /* Colossus slam attack state handler (0x00143D88 - 0x00143EB3). */
 #include "common.h"
 #include "map/map_w47_j.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -13,7 +14,7 @@ extern void func_0012F9C0(void *ctrl, s32 channel);
 extern void func_00143480(MapW47JCtrl *ctrl, MapW47JActor *actor);
 
 void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, MapW47JActor *actor) {
-    MapW47JModel *model;
+    Bone *model;
     s32 state_id;
 
     switch (ctrl->step_state) {
@@ -21,11 +22,11 @@ void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, MapW47JActor *actor) {
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x1E, 0, 0.08f) != 0) {
             model = actor->model;
-            state_id = model->bones[0].state_id;
+            state_id = model[0].frame_timer;
             if (state_id == 0x28) {
                 func_0012F9C0(ctrl, 3);
             } else if (state_id >= 0x29) {
-                func_0012C360(ctrl, 0x8E, 1, model->bones[10].mat[3], actor->rot);
+                func_0012C360(ctrl, 0x8E, 1, model[10].mat[3], actor->rot);
                 ctrl->wait_timer = 0;
                 ctrl->step_state += 1;
             }

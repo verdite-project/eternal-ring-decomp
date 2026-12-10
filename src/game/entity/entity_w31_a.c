@@ -1,6 +1,7 @@
 /* Entity bone transforms, aim angles, and spell spawn helpers (0x0012C630 - 0x0012CB70). */
 #include "common.h"
 #include "entity/entity_w31_a.h"
+#include "actor.h"
 
 void *entity_w31_a_spawn_aimed_bone_spell(
         EntityW31ACtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx, f32 *local_offset) {
@@ -35,7 +36,7 @@ void entity_w31_a_update_actor_matrices(EntityW31AActor *actor) {
     entity_w31_a_update_bone_tree(actor->bones, actor->world_mat);
 }
 
-void entity_w31_a_build_bone_matrix(EntityW31ABone *bone, sceVu0FMATRIX parent_mat) {
+void entity_w31_a_build_bone_matrix(Bone *bone, sceVu0FMATRIX parent_mat) {
     f32 angle_x;
     f32 angle_z;
     f32 angle_y;
@@ -47,11 +48,11 @@ void entity_w31_a_build_bone_matrix(EntityW31ABone *bone, sceVu0FMATRIX parent_m
     sceVu0RotMatrixZ(bone->mat, bone->mat, (angle_z - (f32)(s32)(angle_z / TWO_PI) * TWO_PI) - PI);
     angle_y = bone->rot[1] + PI;
     sceVu0RotMatrixY(bone->mat, bone->mat, (angle_y - (f32)(s32)(angle_y / TWO_PI) * TWO_PI) - PI);
-    sceVu0TransMatrix(bone->mat, bone->mat, bone->pos);
+    sceVu0TransMatrix(bone->mat, bone->mat, bone->local_pos);
     Matrix_Multiply(bone->mat, parent_mat, bone->mat);
 }
 
-void entity_w31_a_update_bone_tree(EntityW31ABone *bone, sceVu0FMATRIX parent_mat) {
+void entity_w31_a_update_bone_tree(Bone *bone, sceVu0FMATRIX parent_mat) {
     entity_w31_a_build_bone_matrix(bone, parent_mat);
     if (bone->sibling != NULL) {
         entity_w31_a_update_bone_tree(bone->sibling, parent_mat);

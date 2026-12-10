@@ -28,7 +28,7 @@ void enemy_act_c_wait_step(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
                     func_00154DD8, func_00154DD8, enemy_act_c_idle_turn);
         }
 
-        if (actor->model->bones[0].state_id >= 0x28U) {
+        if (actor->model[0].frame_timer >= 0x28U) {
             entity_w31_d_turn_toward_target(ctrl, 20.0f);
         }
     }
