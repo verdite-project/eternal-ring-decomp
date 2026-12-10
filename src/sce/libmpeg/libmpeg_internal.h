@@ -28,6 +28,14 @@ typedef struct { /* field names derived */
     unsigned int dynamic; /* 0x0C where the per-sequence allocations start */
 } MpegHeap; /* derived name */
 
+/* one sceMpegAddStrCallback entry: the stream id under its mask, and the callback */
+typedef struct StrCb {
+    long long id;
+    unsigned long long mask;
+    sceMpegCallback func;
+    void *arg;
+} StrCb;
+
 /* the decoder's own record, 0x118 bytes at the head of the work area
  * sceMpegCreate is given; the handle's sys field points at it.  Every field
  * name here, in MpegCb and in MpegHeap is ours. */

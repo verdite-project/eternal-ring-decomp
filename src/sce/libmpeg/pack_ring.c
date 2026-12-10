@@ -45,13 +45,6 @@ typedef struct {
     long long dts;
 } DemuxRec;
 
-typedef struct StrCb {
-    long long id;
-    unsigned long long mask;
-    sceMpegCallback func;
-    void *arg;
-} StrCb;
-
 int _pack_header(int *bs, PackHeader *pkt);
 int _PES_packet(int *bs, PesPkt *pkt);
 
