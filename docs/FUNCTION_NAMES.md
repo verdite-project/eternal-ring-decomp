@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 137 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 348 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 349 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -644,6 +644,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001132B0` | `func_001132B0` - -> `ModelAnim_StepActiveClip` 2 | Finds each bone's key in the active slot's track by the bank frame timer, Hermite-blends the bone rotation and position between that key and the next, then advances the bank timer and wraps it past the clip duration |
 | 2026-12-10 | `00113920` | `func_00113920` - -> `ModelAnim_CopyPartVerts` 2 | Aligns the arena to 16, copies every part's vertex vectors (part_defs[i].verts, vert_count) into it and points bones[i].verts at the copy; returns the arena end |
 | 2026-12-10 | `00112D30` | `func_00112D30` - -> `ModelAnim_BindPack` 2 | Takes a 0x110-byte AnimBank from the arena tail (16-aligned, zeroed), sets model->anim_bank, then binds each of the pack header's clip_count clips with func_001126A0 and returns the end |
+| 2026-12-10 | `00111348` | `func_00111348` - -> `Actor_FindNearestInRange` 2 | Scans the stage active actor slots for a live actor (health > 0, model flag 4 clear) whose squared distance to pos is under range squared and smallest; writes sqrtf of it to out_dist and returns the slot, NULL when none |
 
 ## Functions
 
@@ -726,6 +727,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00110948` | GsState_SetTexA | 0 | inherited from the handover, not reviewed (handover note: submits GS TEXA alpha expansion register packet) |
 | `001109C8` | GsState_SetFogColor | 0 | inherited from the handover, not reviewed (handover note: submits GS FOGCOL RGB register packet) |
 | `00110BB0` | TimeOfDay_Tick | 0 | inherited from the handover, not reviewed (handover note: advances in-game time-of-day frame counter when unpaused) |
+| `00111348` | Actor_FindNearestInRange | 2 | Scans the stage active actor slots for a live actor (health > 0, model flag 4 clear) whose squared distance to pos is under range squared and smallest; writes sqrtf of it to out_dist and returns the slot, NULL when none |
 | `00111480` | Vec_Distance3D | 3 | sqrtf of the squared x, y and z of the difference of its two vectors. |
 | `001114E8` | Vec_DistanceXZ | 3 | sqrtf of the squared x and z of the difference of its two vectors. |
 | `00111548` | Vec_AngleXZ | 3 | atan2f(dx, dz) of the difference of its two vectors: the heading in the ground plane. |

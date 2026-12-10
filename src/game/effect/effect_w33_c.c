@@ -44,7 +44,7 @@ void effect_w33_c_find_spell_target(Spell *spell) {
     f32 hit_pos[4];
 
     if (((spell->flags & 0x300) >> 8) == 1) {
-        target = func_00111348(spell->pos, hit_pos, spell->meta->range);
+        target = Actor_FindNearestInRange(spell->pos, hit_pos, spell->meta->range);
         if (target == NULL) {
             spell->target = NULL;
         } else {

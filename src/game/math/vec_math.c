@@ -1,8 +1,47 @@
-/* Vector distance, angle computation, step smoothing, and actor scoring helpers. */
+/* The nearest live actor in range, vector distance, angle computation, step smoothing, and actor
+   scoring helpers. */
 #include "sdk/math.h"
 #include "game/gfx.h"
 #include "game/math.h"
 #include "actor.h"
+#include "game_work.h"
+
+ActorCtrl *Actor_FindNearestInRange(f32 *pos, f32 *out_dist, f32 range) {
+    ActorCtrl *ctrl;
+    ActorCtrl *nearest;
+    f32 diff[4];
+    f32 dist_sq;
+    f32 nearest_sq;
+    f32 range_sq;
+    s32 n;
+    s32 i;
+    ModelInstance *actor;
+
+    nearest = NULL;
+    ctrl = active_actor_slots;
+    nearest_sq = 16777216.0f;
+    range_sq = range * range;
+    n = stage_control->active_slots;
+    for (i = 0; i < n; i++, ctrl++) {
+        actor = ctrl->actor;
+        if (ctrl->health > 0 && !(actor->flags & 4)) {
+            Vector_Subtract(diff, pos, actor->pos);
+            dist_sq = diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2];
+            if (dist_sq < range_sq && dist_sq < nearest_sq) {
+                nearest_sq = dist_sq;
+                nearest = ctrl;
+            }
+        }
+    }
+
+    if (nearest == NULL) {
+        return NULL;
+    }
+
+    *out_dist = sqrtf(nearest_sq);
+
+    return nearest;
+}
 
 f32 Vec_Distance3D(f32 *pos_a, f32 *pos_b) {
     f32 diff[4];
