@@ -6,7 +6,7 @@
 
 void gfx_w28_c_draw_center_flash_quad(void) {
     s32 color[4];
-    GfxW28CSpriteVertex verts[2];
+    SpriteVertex verts[2];
 
     color[2] = 0xFF;
     color[1] = 0xFF;

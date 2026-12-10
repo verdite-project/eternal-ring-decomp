@@ -5,7 +5,6 @@
 #include "game/gfx.h"
 
 extern void func_00108518(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
-extern void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
 
 static f32 backdrop_scroll_x;
 static f32 backdrop_scroll_y;

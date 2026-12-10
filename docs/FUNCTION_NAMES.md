@@ -11,9 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 153 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 376 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 154 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 378 |
 | 1 | subsystem clear, exact role guessed | 122 |
+| 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -690,6 +691,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001108B8` | `func_001108B8` - -> `GsState_SetZbuf` 3 | sends an A+D packet writing ZBUF_1 or ZBUF_2 (by the context argument) from zbp, psm and zmsk |
 | 2026-12-10 | `00110A50` | `func_00110A50` - -> `GsState_SetTex1` 3 | sends an A+D packet writing TEX1_1 or TEX1_2 (by the context argument) from the seven TEX1 fields |
 | 2026-12-10 | `00110B00` | `func_00110B00` - -> `GsState_SetTex2` 3 | sends an A+D packet writing TEX2_1 or TEX2_2 (by the context argument) from the six TEX2 fields |
+| 2026-12-10 | `0010F768` | `func_0010F768` - -> `Vram_BackupFrame` 2 | copies the 640x224 frame the GS draws into (page 0x8C0 or 0 by context1_buffer_half) to the spare area at 0x1180 in 64x32 blocks through func_00115CE8 |
+| 2026-12-10 | `0010F898` | `func_0010F898` - -> `Vram_RestoreFrame` 2 | copies the spare area at 0x1180 back to the frame the GS draws into (0x8C0 or 0 by context1_buffer_half), the reverse of Vram_BackupFrame |
+| 2026-12-10 | `0010E550` | `func_0010E550` - -> `Screen_DrawLetterbox` 3 | draws two black untextured sprites across the screen width, top lines from the screen top and bottom lines up from the screen bottom |
 
 ## Functions
 
@@ -771,9 +775,12 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0010E248` | Backdrop_DrawDepthFogLayers | 0 | inherited from the handover, not reviewed (handover note: updates fog scroll state and draws 32 depth-layered fullscreen fog quads) |
 | `0010E350` | Sprite_DrawFullscreenQuad | 0 | inherited from the handover, not reviewed (handover note: submits untextured fullscreen colored sprite quad) |
 | `0010E3C0` | Sprite_DrawFullscreenOverlayBoth | 0 | inherited from the handover, not reviewed (handover note: submits fullscreen colored sprite overlay to both GS contexts) |
+| `0010E550` | Screen_DrawLetterbox | 3 | draws two black untextured sprites across the screen width, top lines from the screen top and bottom lines up from the screen bottom |
 | `0010E600` | gfx_w28_c_draw_center_flash_quad | 0 | inherited from the handover, not reviewed |
 | `0010F1A0` | gfx_w32_g_copy_vram_1_to_0 | 0 | inherited from the handover, not reviewed |
 | `0010F488` | gfx_w32_g_copy_vram_0_to_1 | 0 | inherited from the handover, not reviewed |
+| `0010F768` | Vram_BackupFrame | 2 | copies the 640x224 frame the GS draws into (page 0x8C0 or 0 by context1_buffer_half) to the spare area at 0x1180 in 64x32 blocks through func_00115CE8 |
+| `0010F898` | Vram_RestoreFrame | 2 | copies the spare area at 0x1180 back to the frame the GS draws into (0x8C0 or 0 by context1_buffer_half), the reverse of Vram_BackupFrame |
 | `0010F9C8` | Vu1_UploadMicroprograms | 0 | inherited from the handover, not reviewed (handover note: uploads two VU1 microprogram VIF packets via DMA channel 1) |
 | `0010FE20` | tex_ops_b_select_lod_packet | 0 | inherited from the handover, not reviewed |
 | `0010FEB0` | tex_ops_b_check_depth_cull | 0 | inherited from the handover, not reviewed |

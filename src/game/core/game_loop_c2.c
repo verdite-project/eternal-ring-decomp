@@ -12,7 +12,7 @@ void game_loop_c_call_stage_hook(void) {
     u8 unused[0x110];
 
     (void)unused;
-    func_0010F768();
+    Vram_BackupFrame();
 }
 
 void game_loop_c_noop_c(void) {}

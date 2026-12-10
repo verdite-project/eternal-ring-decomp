@@ -222,6 +222,16 @@ typedef struct {
     u8 pad_03[0xD];
 } ModelPackEntry;
 
+/* One corner of a screen sprite: GS primitive coordinates (12.4 fixed point) and depth. */
+typedef struct {
+    s32 pos_x;
+    s32 pos_y;
+    s32 pos_z;
+    s32 pad;
+} SpriteVertex;
+
+void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
+void func_00109398(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
 void Backdrop_DrawSkyQuad(void);
 void Backdrop_DrawHorizonBand(void);
 void Backdrop_DrawDepthFogLayers(void);
@@ -350,6 +360,8 @@ void Texture_LoadTm2(TextureHeader *header);
 
 /* The texture table of the loaded model pack. */
 extern u8 *tex_table_base_ptr;
+/* Which half of the double-buffered frame the GS draws into this frame (context 1 or 2). */
+extern s32 context1_buffer_half;
 /* The A+D packet buffers of the GS state setters (GsAdCursor in gs_reg.h walks them). */
 extern u32 D_01ADD530[];
 extern u32 D_01ADD6C0[];
@@ -370,7 +382,8 @@ u8 *func_00112E18(u8 *data, ModelInstance *model);
 void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 void Texture_CaptureTableToSlot(void *buf, s32 slot_idx);
-void func_0010F768(void);
+void Vram_BackupFrame(void);
+void Vram_RestoreFrame(void);
 void ModelPacket_BindBoneMatrices(ModelInstance *model);
 void ModelPacket_BindLinkedBoneMatrices(ModelInstance *model);
 void ModelPacket_BindSubBoneMatrices(ModelInstance *model);

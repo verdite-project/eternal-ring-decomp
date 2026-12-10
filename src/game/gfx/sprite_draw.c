@@ -3,8 +3,6 @@
 #include "sdk/libgraph.h"
 #include "game/gfx.h"
 
-extern void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
-
 void Sprite_DrawFullscreenQuad(s32 red, s32 green, s32 blue, s32 alpha) {
     s32 color[4];
     SpriteVertex verts[2];
