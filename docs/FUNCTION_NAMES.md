@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 252 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 253 |
 | 1 | subsystem clear, exact role guessed | 51 |
 | 0 | best guess | 1815 |
 
@@ -440,6 +440,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00190238` | `func_00190238` - -> `WhirlSpell_Charge` 1 | State 0 of spell kind 0x38 (D_0034C1E8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 spins the spell where it struck. |
 | 2026-12-10 | `00190720` | `func_00190720` - -> `GroundRushSpell_Charge` 1 | State 0 of spell kind 0x39 (D_0034C1F8): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x1F7 and enters state 1, which runs the ground move step. |
 | 2026-12-10 | `001902C8` | `func_001902C8` - -> `WhirlSpell_Fly` 1 | State 1 of spell kind 0x38 (D_0034C1E8): runs the move step and spawns its trail; on a func_0017C738 hit plays SE 0x1F5 and enters state 2. |
+| 2026-12-10 | `0018C780` | `func_0018C780` - -> `SparkEmitter_Update` 2 | Update of spell kind 0x2A (init effect_w31_h_spark_emitter_init copies the spawn parameters into the spell): every interval frames spawns one particle of kind 0x27 with a random tilt and spin. |
 
 ## Functions
 
@@ -1974,6 +1975,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018C3A0` | effect_w35_g_camera_flash_init | 0 | inherited from the handover, not reviewed |
 | `0018C540` | effect_w35_g_flash_end | 0 | inherited from the handover, not reviewed |
 | `0018C730` | effect_w31_h_spark_emitter_init | 0 | inherited from the handover, not reviewed |
+| `0018C780` | SparkEmitter_Update | 2 | Update of spell kind 0x2A (init effect_w31_h_spark_emitter_init copies the spawn parameters into the spell): every interval frames spawns one particle of kind 0x27 with a random tilt and spin. |
 | `0018C938` | effect_w31_h_beam_emitter_init | 0 | inherited from the handover, not reviewed |
 | `0018C9E8` | effect_w31_h_beam_emitter_update | 0 | inherited from the handover, not reviewed |
 | `0018CA10` | effect_w31_h_clear_active_flag | 0 | inherited from the handover, not reviewed |

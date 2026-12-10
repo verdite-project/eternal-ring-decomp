@@ -14,7 +14,6 @@ typedef union {
 } EffectW31HSpellState;
 
 extern const Vec4 effect_scale_one_vec4;
-extern const Vec4 D_00355BF0;
 
 extern void item_w44_c_copy_block64(void *src, void *dst);
 #endif

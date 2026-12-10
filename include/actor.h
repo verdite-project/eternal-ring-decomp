@@ -799,6 +799,19 @@ typedef struct SpellExtraWords {
     u32 extra[8];
 } SpellExtraWords;
 
+/* The spark emitter (kind 0x2A): its init copies the spawn parameters and their extra floats
+   over the record from max_timer on (item_w44_c_copy_block64); the update spawns a spark
+   every  frames with them. */
+typedef struct SpellSparkEmitter {
+    u8 pad_00[0x10];
+    s32 unk_10;
+    s32 interval;
+    s32 life;
+    u8 pad_1C[0x14];
+    f32 scale;
+    f32 extra_00;
+} SpellSparkEmitter;
+
 /* Kinds that keep the handle of an effect they spawned where the others keep `state`. */
 typedef struct SpellEffectState {
     u8 pad_00[0x10];
