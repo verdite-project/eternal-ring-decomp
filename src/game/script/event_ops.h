@@ -37,7 +37,6 @@ typedef struct {
     s32 pad_08[2]; /* 0x08 */
 } ScriptExternalState;
 
-extern f32 game_camera[];
 extern u8 D_001FFAA4[];
 extern ScriptExternalState D_0034B6E0;
 extern ModelInstance *stage_model_slots;

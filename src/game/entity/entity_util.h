@@ -46,6 +46,5 @@ void entity_set_step_state(ActorCtrl *ctrl, EntityUtilStepFn handler, s16 wait_l
 s32 entity_set_step_handler(ActorCtrl *ctrl, EntityUtilStepFn handler, s32 call_now);
 ActorCtrl *entity_find_nearest_peer_node(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist);
 
-extern f32 game_camera[];
 extern sceVu0FVECTOR D_0032F530;
 #endif

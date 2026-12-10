@@ -37,8 +37,6 @@ typedef struct {
     f32 osc_amp; /* 0x8C */
 } MapObjActBEffect;
 
-extern f32 game_camera[];
-
 void mapobj_act_b_drift_fade_init(MapObjActBEffect *effect);
 void mapobj_act_b_sphere_orbit_init(MapObjActBEffect *effect);
 void mapobj_act_b_sphere_orbit_update(MapObjActBEffect *effect);

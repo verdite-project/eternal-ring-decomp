@@ -46,7 +46,6 @@ extern f32 D_0035C134;
 extern u8 D_00330360[];
 extern u8 D_00330370[];
 extern f32 D_0035C128;
-extern f32 game_camera[];
 extern s32 pad_debug_buttons_held;
 extern s32 pad_debug_buttons_pressed;
 extern f32 D_0035C138;

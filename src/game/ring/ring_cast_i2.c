@@ -29,7 +29,7 @@ void ring_cast_i_spell_a_seek(RingCastISpell *spell) {
     func_001B8958(spell);
     switch (mode) {
     case 1:
-        spell->target = func_0017CD20(spell, game_camera, 2, &dist);
+        spell->target = func_0017CD20(spell, game_camera.pos, 2, &dist);
         break;
     case 2:
         owner = spell->owner;

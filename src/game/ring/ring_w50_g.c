@@ -22,7 +22,7 @@ void ring_w50_g_update_orbit_pos(RingW50GSpell *spell, s32 step) {
     spell->pos[0] = (-radius * sin_cos_table[yaw_idx]) * sin_cos_table[pitch_idx + 0x400];
     spell->pos[1] = -radius * sin_cos_table[pitch_idx];
     spell->pos[2] = (-radius * sin_cos_table[yaw_idx + 0x400]) * sin_cos_table[pitch_idx + 0x400];
-    Vector_Add(spell->pos, spell->pos, game_camera);
+    Vector_Add(spell->pos, spell->pos, game_camera.pos);
     spell->rot[1] += ((f32)(0x3C - step) * PI) / 60.0f;
     spell->rot[0] = -spell->rot[0];
 }

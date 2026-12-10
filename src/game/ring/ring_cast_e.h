@@ -45,7 +45,6 @@ typedef struct {
 } RingCastESpell;
 
 extern f32 sin_cos_table[];
-extern f32 game_camera[];
 extern f32 player_eye_height_offset[];
 extern ParticleParams effect_particle_params;
 extern Vec4 D_0034BFB0[];

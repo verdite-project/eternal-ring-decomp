@@ -29,8 +29,6 @@ typedef struct {
     f32 target_yaw; /* 0xA0 */
 } SaveUiACmd;
 
-extern f32 game_camera[];
-
 extern void save_w32_j_write_target_f32(s32 *dst, f64 value);
 extern s32 func_001C0690(SaveUiACmd *cmd, f32 delta_x, f32 delta_y, f32 delta_z);
 extern void func_001C0900(SaveUiACmd *cmd);

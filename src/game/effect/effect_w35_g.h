@@ -17,7 +17,6 @@ typedef struct {
 } __attribute__((aligned(8))) EffectW35GSpell;
 
 extern f32 sin_cos_table[];
-extern Camera game_camera;
 extern ParticleParams effect_particle_params;
 extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;

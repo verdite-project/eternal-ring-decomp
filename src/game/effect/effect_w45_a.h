@@ -25,7 +25,6 @@ typedef struct {
 } __attribute__((aligned(8))) EffectW45ASpell;
 
 extern f32 sin_cos_table[];
-extern Camera game_camera;
 extern f32 player_eye_height_offset[];
 
 void effect_w45_a_offset_pos_by_rot(EffectW45ASpell *spell, f32 distance);

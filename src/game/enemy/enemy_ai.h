@@ -111,7 +111,6 @@ extern TunerF32Field D_00330660[];
 extern ActorTargetRange enemy_debug_transform;
 extern ShockwaveEffect D_00205B70[32];
 extern ShockwaveCallback D_003306E8[];
-extern f32 game_camera[];
 extern f32 sin_cos_table[];
 extern ParticleCallback D_00330738[];
 extern ParticleCallback D_00330830[];

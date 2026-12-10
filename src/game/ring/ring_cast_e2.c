@@ -52,9 +52,9 @@ void ring_cast_e_orbit_follow_a(RingCastESpell *spell, s32 mode) {
     center_pos[3] = 1.0f;
     switch ((spell->flags & 0x300) >> 8) {
     case 1:
-        Vector_Copy(center_pos, game_camera);
+        Vector_Copy(center_pos, game_camera.pos);
         if (mode == 1) {
-            Vector_Copy(spell->rot, &game_camera[4]);
+            Vector_Copy(spell->rot, &game_camera.rot[0]);
         } else {
             func_00162BF8(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
         }

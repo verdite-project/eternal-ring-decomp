@@ -78,7 +78,6 @@ typedef struct {
     u16 bend; /* 0x08 */
 } SeSpatialResult;
 
-extern f32 game_camera[];
 extern s32 D_00330940[][128];
 extern s32 D_00340940[];
 extern BgmDriverState bgm_driver_state_buf;

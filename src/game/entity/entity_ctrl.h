@@ -35,6 +35,5 @@ f32 entity_ctrl_abs_height_diff_ref(ActorCtrl *ctrl);
 f32 entity_ctrl_dist_xz_to_target(ActorCtrl *ctrl);
 s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 
-extern f32 game_camera[];
 extern f32 player_eye_height_offset[];
 #endif

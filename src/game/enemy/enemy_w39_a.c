@@ -20,7 +20,7 @@ void enemy_w39_a_steer_orbit_step(EnemyW39AEffect *effect) {
     yaw_idx = (s32)((effect->rot[1] * 4096.0f) / TWO_PI) & 0xFFF;
     target_pos[3] = 1.0f;
     if (effect->mode != 0) {
-        func_00162A40(effect->pos, effect->rot, game_camera, effect->vel[1]);
+        func_00162A40(effect->pos, effect->rot, game_camera.pos, effect->vel[1]);
     } else {
         target_pos[0] = effect_particle_extra.color[0];
         target_pos[1] = effect_particle_extra.color[1];

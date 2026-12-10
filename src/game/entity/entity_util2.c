@@ -10,7 +10,7 @@
 void entity_dir_from_player(f32 *out_dir, f32 *pos) {
     f32 diff[4];
 
-    Vector_Subtract(diff, pos, game_camera);
+    Vector_Subtract(diff, pos, game_camera.pos);
     Vector_Normalize(out_dir, diff);
 }
 

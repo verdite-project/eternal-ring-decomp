@@ -4,7 +4,6 @@
 
 #include "common.h"
 
-extern u32 game_camera[];
 extern u32 stage_world_flags[];
 extern u32 stage_field_state_b[];
 extern u32 stage_entity_spawn_flags[];

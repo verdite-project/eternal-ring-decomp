@@ -36,7 +36,6 @@ typedef struct {
 
 typedef void (*CoreW32DStageInitFunc)(void);
 
-extern Camera game_camera;
 extern CoreW32DRenderWork player_render_work;
 extern CoreW32DStageInitFunc stage_init_table[];
 extern s32 current_stage_id;

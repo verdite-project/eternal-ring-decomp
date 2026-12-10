@@ -15,5 +15,5 @@ void wind_zone_setup(ActorCtrl *wind, ModelInstance *actor) {
     actor->scale[0] = 1.0f;
     actor->scale[1] = 1.0f;
     actor->scale[2] = 1.0f;
-    entity_actor_world_to_local_delta(local_vec, actor, game_camera);
+    entity_actor_world_to_local_delta(local_vec, actor, game_camera.pos);
 }

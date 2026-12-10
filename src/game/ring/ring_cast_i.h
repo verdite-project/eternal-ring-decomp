@@ -38,7 +38,6 @@ typedef struct {
 
 typedef void (*RingCastIStateFunc)(RingCastISpell *spell);
 
-extern f32 game_camera[];
 extern RingCastIStateFunc D_0034C720[];
 extern RingCastIStateFunc D_0034C730[];
 extern RingCastIStateFunc D_0034C740[];

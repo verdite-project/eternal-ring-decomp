@@ -47,8 +47,8 @@ void mapobj_act_b_spiral_rise_update_a(MapObjActBEffect *effect) {
     effect->speed += effect->osc_base;
     effect->pos[1] += effect->drag;
     if (effect->sub_mode & 0xF0) {
-        effect->pos[0] = game_camera[0] + (effect->speed * sinf(effect->rot[1]));
-        effect->pos[2] = game_camera[2] + (effect->speed * cosf(effect->rot[1]));
+        effect->pos[0] = game_camera.pos[0] + (effect->speed * sinf(effect->rot[1]));
+        effect->pos[2] = game_camera.pos[2] + (effect->speed * cosf(effect->rot[1]));
     } else {
         effect->pos[0] = effect->motion.spiral.center_x + (effect->speed * sinf(effect->rot[1]));
         effect->pos[2] = effect->motion.spiral.center_z + (effect->speed * cosf(effect->rot[1]));

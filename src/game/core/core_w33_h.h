@@ -20,6 +20,5 @@ typedef struct {
     s16 recoil_timer; /* 0x1B2 */
 } CoreW33HRenderWork;
 
-extern Camera game_camera;
 extern CoreW33HRenderWork player_render_work;
 #endif

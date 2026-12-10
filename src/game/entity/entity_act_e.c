@@ -11,12 +11,12 @@ void entity_act_e_init_targets(ActorCtrl *ctrl) {
     f32 *target_b = ctrl->cam_rot;
 
     Vector_Copy(target_a, ctrl->actor->pos);
-    delta[0] = game_camera[0] - ctrl->target_a[0];
+    delta[0] = game_camera.pos[0] - ctrl->target_a[0];
     delta[1] = player_tilt_angle[0] - ctrl->target_a[1];
-    delta[2] = game_camera[2] - ctrl->target_a[2];
+    delta[2] = game_camera.pos[2] - ctrl->target_a[2];
     Vector_Scale(delta, delta, entity_rand_range_f32(0.2f, 0.99f));
     Vector_Add(target_a, target_a, delta);
-    Vector_Copy(target_b, &game_camera[4]);
+    Vector_Copy(target_b, &game_camera.rot[0]);
     ctrl->target_pos = target_a;
     ctrl->target_rot = target_b;
 }

@@ -152,7 +152,7 @@ s32 entity_ctrl_get_target_band(ActorCtrl *ctrl) {
 void entity_dir_xz_from_player(f32 *out_dir, f32 *from_pos) {
     f32 diff[4];
 
-    Vector_Subtract(diff, from_pos, game_camera);
+    Vector_Subtract(diff, from_pos, game_camera.pos);
     diff[1] = 0.0f;
     Vector_Normalize(out_dir, diff);
 }

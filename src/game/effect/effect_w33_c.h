@@ -35,7 +35,6 @@ typedef struct {
 } __attribute__((aligned(8))) EffectW33CSpell;
 
 extern f32 sin_cos_table[];
-extern Camera game_camera;
 extern f32 player_eye_height_offset[];
 extern ParticleParams effect_particle_params;
 extern ParticleExtra effect_particle_extra;

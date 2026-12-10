@@ -31,7 +31,6 @@ typedef struct {
 } EnemyW39AEffect;
 
 extern f32 sin_cos_table[];
-extern f32 game_camera[];
 extern ParticleExtra effect_particle_extra;
 
 extern void func_00162E28(EnemyW39AEffect *effect);

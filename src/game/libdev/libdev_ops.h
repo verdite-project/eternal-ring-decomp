@@ -19,7 +19,6 @@ typedef struct {
     u8 pad_002[0xC4A]; /* 0x002 */
 } ScriptVmContext;
 
-extern f32 game_camera[];
 extern CraftPreviewResult craft_preview_result;
 extern ScriptVmContext script_vm_contexts[24];
 

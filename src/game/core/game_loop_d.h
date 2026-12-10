@@ -12,7 +12,6 @@ typedef struct {
 } GameLoopDStageControl;
 
 extern f32 D_001F5900[];
-extern Camera game_camera;
 extern f32 game_camera_rot[];
 extern GameLoopDStageControl *stage_control;
 #endif

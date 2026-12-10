@@ -40,7 +40,6 @@ typedef struct {
 } CoreW43IRenderWork;
 
 extern sceVu0FMATRIX identity_matrix;
-extern Camera game_camera;
 extern CoreW43IRenderWork player_render_work;
 extern ModelInstance player_actor_data;
 extern GameWork game_work_state;

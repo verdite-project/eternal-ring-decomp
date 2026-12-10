@@ -26,7 +26,6 @@ typedef struct {
     f32 max_val; /* 0x10 */
 } EntityActETuneField;
 
-extern f32 game_camera[];
 extern f32 player_tilt_angle[];
 extern EntityActESoundField D_0032FB98[];
 extern EntityActETuneField entity_tuner_fields[];

@@ -9,10 +9,6 @@
 #include "actor.h"
 
 typedef struct {
-    f32 pos[4]; /* 0x00 */
-} PlayerW33DCamera;
-
-typedef struct {
     u8 pad_00[0x1A2]; /* 0x000 */
     s16 max_hp; /* 0x1A2 */
     u8 pad_1A4[0x5C]; /* 0x1A4 */
@@ -28,7 +24,6 @@ typedef struct {
     f32 vel[4]; /* 0x60 */
 } PlayerW33DSpell;
 
-extern PlayerW33DCamera game_camera;
 extern ParticleParams effect_particle_params;
 extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;

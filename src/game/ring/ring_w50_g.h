@@ -21,7 +21,6 @@ typedef struct {
 } __attribute__((aligned(8))) RingW50GSpell;
 
 extern f32 sin_cos_table[];
-extern f32 game_camera[];
 extern f32 game_camera_rot[];
 
 void ring_w50_g_update_orbit_pos(RingW50GSpell *spell, s32 step);

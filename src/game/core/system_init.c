@@ -10,7 +10,7 @@ static void System_UnusedStub(void);
 void System_ClearWorkBuffers(void) {
     s32 i;
 
-    Memory_ZeroWords(game_camera, 0x14);
+    Memory_ZeroWords(&game_camera, 0x14);
     Memory_ZeroWords(&game_work_state, 0x140);
     Memory_ZeroWords(&player_render_work, 0x80);
     core_w43_i_init_player_render();

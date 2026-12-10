@@ -20,7 +20,7 @@ void effect_emit_d_beam_update(EffectEmitDSpell *spell) {
     owner = spell->owner;
     pos[3] = 1.0f;
     if (owner != NULL && !(owner->flags & 0x80)) {
-        Vector_Copy(pos, game_camera);
+        Vector_Copy(pos, game_camera.pos);
         effect_particle_params.life = 0xF;
         effect_particle_params.unk_14 = 0x5A;
         effect_particle_params.unk_18 = 0;

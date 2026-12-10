@@ -32,4 +32,7 @@ typedef struct {
     f32 rot[4];
     /* 16-byte aligned like the sceVu0FVECTOR views of game_camera */
 } __attribute__((aligned(16))) Camera;
+
+/* The camera's position and rotation. */
+extern Camera game_camera;
 #endif

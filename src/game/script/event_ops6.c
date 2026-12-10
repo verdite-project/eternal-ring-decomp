@@ -17,11 +17,11 @@ void script_op_fade_color_lerp(ScriptOpContext *cmd) {
 void script_op_set_camera_params(ScriptOpContext *cmd) {
     func_00119458(cmd->slots[0].value.as_s32);
     cmd->active = 0;
-    game_camera[0] = cmd->slots[1].value.as_f32;
-    game_camera[1] = cmd->slots[2].value.as_f32;
-    game_camera[2] = cmd->slots[3].value.as_f32;
-    game_camera[4] = cmd->slots[4].value.as_f32;
-    game_camera[5] = cmd->slots[5].value.as_f32;
+    game_camera.pos[0] = cmd->slots[1].value.as_f32;
+    game_camera.pos[1] = cmd->slots[2].value.as_f32;
+    game_camera.pos[2] = cmd->slots[3].value.as_f32;
+    game_camera.rot[0] = cmd->slots[4].value.as_f32;
+    game_camera.rot[1] = cmd->slots[5].value.as_f32;
 }
 
 void script_op_wait_input_mask(ScriptOpContext *cmd) {
