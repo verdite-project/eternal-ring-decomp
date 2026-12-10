@@ -59,7 +59,7 @@ fetch_compiler() {
 fetch_compiler "ee-gcc 2.9-991111-01" "$CC_DIR/ee-gcc2.9-991111" \
     "$DECOMPME/ee-gcc2.9-991111-01.tar.xz" "$CC_DIR/ee-gcc2.9-991111/ee-gcc"
 fetch_compiler "ee-gcc 2.9-990721 (for SDK 1.6 archives)" "$CC_DIR/ee-gcc2.9-990721" \
-    "$DECOMPME/ee-gcc2.9-990721.tar.xz" "$CC_DIR/ee-gcc2.9-990721/bin/ee-gcc"
+    "$DECOMPME/ee-gcc2.9-990721.tar.xz" "$CC_DIR/ee-gcc2.9-990721/ee-gcc"
 fetch_compiler "ee-gcc 2.96 (for SCE ee-as 2.10)" "$CC_DIR/ee-gcc2.96" \
     "$DECOMPME/ee-gcc2.96.tar.xz" "$CC_DIR/ee-gcc2.96/bin/as"
 

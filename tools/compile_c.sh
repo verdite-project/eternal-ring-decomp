@@ -34,7 +34,9 @@ set -eu
 SRC="$1"; OUT="$2"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [ -n "${ER_CC_DIR:-}" ]; then
-    CC_ROOT="${ER_CC_DIR}"
+    # build.sh exports it relative to the checkout; the compile below runs
+    # from the source's directory
+    case "${ER_CC_DIR}" in /*) CC_ROOT="${ER_CC_DIR}" ;; *) CC_ROOT="${ROOT}/${ER_CC_DIR}" ;; esac
 elif [ ! -x "${ROOT}/tools/cc/ee-gcc2.9-991111/ee-gcc" ] && [ -x "/opt/ps2-decomp/cc/ee-gcc2.9-991111/ee-gcc" ]; then
     CC_ROOT="/opt/ps2-decomp/cc"
 else
@@ -43,7 +45,7 @@ fi
 CC_DIR="${CC_ROOT}/ee-gcc2.9-991111"
 SDK_CC_DIR=""
 for _d in "${CC_ROOT}/ee-gcc2.9-990721" "/opt/ps2-decomp/cc/ee-gcc2.9-990721" "/tmp/work/cc/ee-gcc2.9-990721"; do
-    if [ -x "${_d}/bin/ee-gcc" ]; then
+    if [ -x "${_d}/ee-gcc" ]; then
         SDK_CC_DIR="${_d}"
         break
     fi
@@ -82,8 +84,8 @@ case "${SRC}" in
         FLAGS="-G 0"; GNUM=0; AS="${AS_SDK}" ;;
     src/sce/*)
         [ -n "${SDK_CC_DIR}" ] || { echo "compile_c.sh: ee-gcc2.9-990721 not found (run tools/setup.sh)" >&2; exit 1; }
-        CC_BIN="${SDK_CC_DIR}/bin/ee-gcc"
-        CC_LIB="${SDK_CC_DIR}/lib/gcc-lib/ee/2.9-ee-990721/"
+        CC_BIN="${SDK_CC_DIR}/ee-gcc"
+        CC_LIB="${SDK_CC_DIR}/gcc-lib/ee/2.9-ee-990721/"
         FLAGS="-G 0"; GNUM=0; game_as; AS="${AS_GAME}" ;;
     *)
         FLAGS="${GAME_CFLAGS:--G 8}"; GNUM=8; game_as; AS="${AS_GAME}" ;;
