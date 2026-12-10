@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 228 |
-| 1 | subsystem clear, exact role guessed | 32 |
+| 1 | subsystem clear, exact role guessed | 33 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -394,6 +394,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00199E40` | `func_00199E40` - -> `TargetSnareSpell_Grow` 1 | State 0 of the kind updated by ring_cast_k_update_snare (state table D_0034C2C8): scales its effects up over 120 frames, then hides and releases the target. |
 | 2026-12-10 | `00199FC8` | `func_00199FC8` - -> `TargetSnareSpell_Strike` 1 | State 1 of the same kind: at timer 70 spawns the strike effects, tests the spell for hits (func_0017C738) and flashes the screen. |
 | 2026-12-10 | `00198C98` | `func_00198C98` - -> `BeamSpell_Fade` 1 | State 2 of the kind whose states are player_w48_h_beam_charge_update and ring_spell_beam_sustain (state table D_0034C2B0): the beam glow fades with the timer over 60 frames, with a screen flash, and at timer 60 the spell releases its marks. |
+| 2026-12-10 | `00197F40` | `func_00197F40` - -> `CureWaveSpell_SpawnSprites` 1 | spawns kind-0x35 screen sprites at random screen points; called only by the cure wave update while its timer is 0x59-0x68 |
 
 ## Functions
 
@@ -2036,6 +2037,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001973F8` | HealWaveSpell_Update | 2 | Update of the spell kind initialised by player_w38_b_heal_init (tables D_0034BB30/D_0034BD68): flashes the screen and at timer 60 adds HP computed by func_001BBC00 from the player's stats and the spell's element power. |
 | `00197590` | HealWaveSpell_SpawnSprites | 1 | Called by player_w38_b_heal_init: spawns 32 screen sprites (particle kind 0x35) in random places along the bottom of the screen in palette colour 4. |
 | `001977E8` | ring_spell_cure_init | 0 | inherited from the handover, not reviewed |
+| `00197F40` | CureWaveSpell_SpawnSprites | 1 | spawns kind-0x35 screen sprites at random screen points; called only by the cure wave update while its timer is 0x59-0x68 |
 | `00198158` | ring_spell_barrier_init | 0 | inherited from the handover, not reviewed |
 | `001984E8` | MissileSpell_Init | 1 | Init of the spell kind whose update is ring_spell_missile_update: offsets the spell 96 ahead of its caster and binds it to its target, then its states fly it at the target (func_00198618). |
 | `00198538` | ring_spell_missile_update | 0 | inherited from the handover, not reviewed |

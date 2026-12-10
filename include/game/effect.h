@@ -20,6 +20,7 @@ extern f32 D_0034C310[4];
 extern const Vec4 D_00354DA0;
 extern const Vec4 D_00354DB0;
 extern const Vec4 D_00354DD0;
+extern const Vec4 D_00355C30;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 D_00355D10;

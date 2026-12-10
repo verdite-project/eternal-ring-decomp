@@ -1,0 +1,48 @@
+/* The cure wave spell: its update, its screen flash and its screen sprites. */
+#include "common.h"
+#include "include_asm.h"
+#include "actor.h"
+#include "particle.h"
+#include "sdk/stdlib.h"
+#include "sdk/string.h"
+#include "game/core.h"
+#include "game/effect.h"
+#include "game/enemy.h"
+#include "game/item.h"
+#include "game/ring.h"
+
+INCLUDE_ASM(func_00197850);
+INCLUDE_ASM(func_00197B28);
+
+void CureWaveSpell_SpawnSprites(void) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = D_00355D10;
+    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_08 = 0x3C;
+    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_0C = 0x1E;
+    scale.vec[0] = 0.0f;
+    scale.vec[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 3.0f + 1.0f;
+    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_10 = 0;
+    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_14 = 0;
+    effect_particle_extra.unk_00 = 1e-06f;
+    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_18 = 0;
+    pos[2] = 16777200.0f;
+    effect_particle_extra.unk_04 = 1e-06f;
+    pos[3] = 0.0f;
+    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->tex0 = 0x6007E105DD40B5A0ULL;
+    effect_particle_extra.unk_08 = 0.999999f;
+    effect_particle_extra.unk_0C = 0.999999f;
+    menu_spell_get_palette_color(color.vec, 3, 0.5f);
+    menu_spell_get_palette_color(effect_particle_extra.color, 3, 0.5f);
+    pos[0] = (2368.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 640.0f) * 16.0f;
+    pos[1] = (2160.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 224.0f) * 16.0f;
+    Particle_Spawn(0x2A, 0x35, pos, rot, &scale, &color);
+}
