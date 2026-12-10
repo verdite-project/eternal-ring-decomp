@@ -359,6 +359,31 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   with the steps last stay 9 of 46 off); `Particle_InitFlyGrowFlipPitch` (`particle_fly_grow.c`)
   only with `rot[0] = -rot[0]` written right after the pitch index is taken from it.
 
+- **A loop that retail runs again from the top with its constants rebuilt is a `goto`.**
+  `Particle_UpdateArcBolt` (`particle_arc_bolt.c`) draws one more segment chain when a random
+  roll passes; as `do { ... } while (...)` gcc hoists the loop's float constants into saved
+  registers (a bigger frame, every use off), as a label at the top and `goto again;` it matches.
+- **`match.py diff` cannot see the operand order of two `$gp` loads.** `EnemyDebugMenu_RunMainPage`
+  (`debug_menu_main.c`) showed OK in the diff with `pad_debug_buttons_pressed & held`; the gate
+  failed on the two `lw` offsets, `held & pressed` passes. Gate every function that reads two
+  small-data globals before calling it matched.
+- **A call that retail made with no prototype in scope compiles as returning `int` even when
+  its value is dropped.** Giving `Memory_ZeroWords` one `void` prototype left three units
+  (`core_w28_a.c`, `core_w32_d.c`, `shockwave_spawn.c`) unplaced; their calls go through
+  `CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))` and the other callers use the
+  prototype.
+- **Two `switch` cases that end in the same call and `return` are cross-jumped.**
+  `Wyvern_FlyToGoalAndLand` (`wyvern_return.c`) queues the combo step from case 5 and case 6;
+  retail jumps from case 5 into case 6's copy. Written out in full in both cases it matches.
+  A store that retail makes after an `if` whose branch only sets a flag is outside the `if`
+  (`work->track_target = 0;` there).
+- **The free-slot search of a pool is a `for` with the busy test inside.** `Particle_Spawn`
+  (`particle_spawn.c`): `for (i = 0; i < 0x200; i++) { if (p->active == 0) break; p++; wrap; }`
+  then `if (i >= 0x200) return NULL;` gives retail's rotated loop with the `bnel` re-test;
+  `while (p->active != 0)` with the counter test inside is 81 of 87 off, and the same loop
+  with the spawn inside `if (i < 0x200) { ... } return NULL;` is further off than the early
+  return. The three stores of kind, index and model then go in the order active, type, model.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
