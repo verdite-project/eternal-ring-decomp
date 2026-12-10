@@ -67,7 +67,7 @@ void OrbSpell_SpawnRing(Spell *spell) {
                 menu_spell_get_palette_color(glow_color.vec, palettes.v[i % 4],
                         (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.5f + 0.5f);
                 Particle_Spawn(0x22, 9, pos, rot, glow_size.vec, glow_color.vec);
-                func_00193300(pos, effect_last_spawn_pos);
+                OrbSpell_EmitBeam(pos, effect_last_spawn_pos);
             }
         }
 

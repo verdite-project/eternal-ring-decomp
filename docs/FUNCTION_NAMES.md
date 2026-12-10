@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 278 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 279 |
 | 1 | subsystem clear, exact role guessed | 88 |
 | 0 | best guess | 1815 |
 
@@ -503,6 +503,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001AEFC0` | `func_001AEFC0` - -> `BurstShotSpell_Update` 1 | Moves the spell through the gravity step effect_spell_state_funcs[2] and func_0017C738; at frame 120 spawns four sparks (kind 0xC) a quarter turn apart round it, sized by the burst scale set in BurstShotSpell_Init |
 | 2026-12-10 | `001AF870` | `func_001AF870` - -> `Spell_EmitChargeFlashes` 1 | Called by ring_w33_a_beam_charge_update with a point before an actor: at timer 0x46, 0x41 and 0x2D spawns the flash and ring particles (0x19, 0x17, 0x21) of the charge |
 | 2026-12-10 | `001B0398` | `func_001B0398` - -> `WindBladeSpell_Update` 1 | Update between ui_panel_c_init_wind_blade and ui_panel_c_step_wind_blade (one retail unit): steps the blade with ui_panel_c_step_wind_blade, runs func_0017C738, grows the SpellWorkDrift scale by 0.1 and spawns a spinning particle (kind 4) |
+| 2026-12-10 | `00193300` | `func_00193300` - -> `OrbSpell_EmitBeam` 2 | Same body as WaveSpell_EmitBeam: a beam particle (kinds 0xB/0x2B) from one point toward another when they are 50 or more apart; the orb spell ring (OrbSpell_SpawnRing) calls it. |
 
 ## Functions
 
@@ -2114,6 +2115,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00193020` | TrackSpell_FindNearestSpell | 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_track_update stores it as its target spell |
 | `00193148` | player_spell_orb_init | 0 | inherited from the handover, not reviewed |
 | `00193230` | player_spell_orb_update | 0 | inherited from the handover, not reviewed |
+| `00193300` | OrbSpell_EmitBeam | 2 | Same body as WaveSpell_EmitBeam: a beam particle (kinds 0xB/0x2B) from one point toward another when they are 50 or more apart; the orb spell ring (OrbSpell_SpawnRing) calls it. |
 | `00193440` | player_spell_rotate_dir_b | 0 | inherited from the handover, not reviewed |
 | `001934E0` | OrbSpell_FindNearestSpell | 2 | returns the nearest active, enabled spell of the given team (smallest func_0017D408 value) other than itself; player_spell_orb_init/update store it as the target spell |
 | `00193608` | player_spell_burst_init | 0 | inherited from the handover, not reviewed |
