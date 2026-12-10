@@ -2216,6 +2216,7 @@ effect_w32_c_bolt_spell_init = 0x0018D168; // type:func
 effect_w32_c_bolt_spell_update = 0x0018D1D8; // type:func
 effect_w32_c_lightning_clear = 0x0018D2B0; // type:func
 effect_w32_c_lightning_update = 0x0018D2C8; // type:func
+LightningSpell_Aim = 0x0018D300; // type:func
 effect_w35_a_spell_init = 0x0018D9C8; // type:func
 effect_emit_b_ring_init = 0x0018E180; // type:func
 effect_emit_b_ring_update = 0x0018E1C8; // type:func

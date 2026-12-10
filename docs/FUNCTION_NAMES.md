@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 253 |
-| 1 | subsystem clear, exact role guessed | 51 |
+| 1 | subsystem clear, exact role guessed | 52 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -441,6 +441,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00190720` | `func_00190720` - -> `GroundRushSpell_Charge` 1 | State 0 of spell kind 0x39 (D_0034C1F8): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x1F7 and enters state 1, which runs the ground move step. |
 | 2026-12-10 | `001902C8` | `func_001902C8` - -> `WhirlSpell_Fly` 1 | State 1 of spell kind 0x38 (D_0034C1E8): runs the move step and spawns its trail; on a func_0017C738 hit plays SE 0x1F5 and enters state 2. |
 | 2026-12-10 | `0018C780` | `func_0018C780` - -> `SparkEmitter_Update` 2 | Update of spell kind 0x2A (init effect_w31_h_spark_emitter_init copies the spawn parameters into the spell): every interval frames spawns one particle of kind 0x27 with a random tilt and spin. |
+| 2026-12-10 | `0018D300` | `func_0018D300` - -> `LightningSpell_Aim` 1 | State 0 of spell kind 0x2F (D_0034C1B8): takes the nearest target (func_0017C500), places the strike point, spawns the bolt particle (kind 0x32) and enters state 1 when the target is within 1024. |
 
 ## Functions
 
@@ -1985,6 +1986,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018D1D8` | effect_w32_c_bolt_spell_update | 0 | inherited from the handover, not reviewed |
 | `0018D2B0` | effect_w32_c_lightning_clear | 0 | inherited from the handover, not reviewed |
 | `0018D2C8` | effect_w32_c_lightning_update | 0 | inherited from the handover, not reviewed |
+| `0018D300` | LightningSpell_Aim | 1 | State 0 of spell kind 0x2F (D_0034C1B8): takes the nearest target (func_0017C500), places the strike point, spawns the bolt particle (kind 0x32) and enters state 1 when the target is within 1024. |
 | `0018D9C8` | effect_w35_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `0018E180` | effect_emit_b_ring_init | 0 | inherited from the handover, not reviewed |
 | `0018E1C8` | effect_emit_b_ring_update | 0 | inherited from the handover, not reviewed |
