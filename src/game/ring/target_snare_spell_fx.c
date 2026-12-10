@@ -84,7 +84,66 @@ void TargetSnareSpell_SpawnSpinRing(Spell *spell, f32 scale_a, f32 scale_b) {
     Particle_Spawn(0x8B, 0xA, pos, rot, scale.vec, color.vec);
 }
 
-INCLUDE_ASM(func_001A75D0);
+void func_001A75D0(Spell *spell, f32 scale_a, f32 scale_b) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = D_00355EB0;
+    color = D_00355D90;
+    effect_particle_params.ctrl = 0;
+    effect_particle_params.life = 1;
+    PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 4;
+    effect_particle_params.fade = 0;
+    Vector_Scale(scale.vec, scale.vec, scale_a);
+    Vector_Scale(color.vec, color.vec, scale_b);
+    Vector_Copy(pos, spell->pos);
+    pos[1] -= 1024.0f;
+    rot[0] = 0.0f;
+    rot[1] = PI - (f32)(game_frame_counter & 0x1FF) * (2 * PI) * (1.0f / 512.0f);
+    rot[2] = 0.0f;
+    Particle_Spawn(0x93, 0xA, pos, rot, scale.vec, color.vec);
+    Vector_Scale(scale.vec, scale.vec, 1.25f);
+    rot[0] = 0.0f;
+    rot[1] = (f32)(game_frame_counter % 448) * (2 * PI) / 384.0f + -PI;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x93, 0xA, pos, rot, scale.vec, color.vec);
+    Vector_Scale(scale.vec, scale.vec, 1.25f);
+    rot[0] = 0.0f;
+    rot[1] = PI - (f32)(game_frame_counter % 384) * (2 * PI) / 384.0f;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x93, 0xA, pos, rot, scale.vec, color.vec);
+    Vector_Scale(scale.vec, scale.vec, 1.25f);
+    rot[0] = 0.0f;
+    rot[1] = (f32)(game_frame_counter % 320) * (2 * PI) / 384.0f + -PI;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x93, 0xA, pos, rot, scale.vec, color.vec);
+    Vector_Scale(scale.vec, scale.vec, 1.25f);
+    rot[0] = 0.0f;
+    rot[1] = PI - (f32)(game_frame_counter % 250) * (2 * PI) / 384.0f;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x93, 0xA, pos, rot, scale.vec, color.vec);
+    Vector_Scale(scale.vec, scale.vec, 1.25f);
+    rot[0] = 0.0f;
+    rot[1] = (f32)(game_frame_counter % 250) * (2 * PI) / 384.0f + -PI;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x93, 0xA, pos, rot, scale.vec, color.vec);
+    Vector_Scale(scale.vec, scale.vec, 1.25f);
+    rot[0] = 0.0f;
+    rot[1] = PI - (f32)(game_frame_counter % 250) * (2 * PI) / 384.0f;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x93, 0xA, pos, rot, scale.vec, color.vec);
+    Vector_Scale(scale.vec, scale.vec, 1.25f);
+    rot[0] = 0.0f;
+    rot[1] = (f32)(game_frame_counter % 250) * (2 * PI) / 384.0f + -PI;
+    rot[2] = 0.0f;
+    Particle_Spawn(0x93, 0xA, pos, rot, scale.vec, color.vec);
+}
 
 void func_001A7BD0(Spell *spell) {
     sceVu0FVECTOR rot = { 0.0f, spell->rot[1], 0.0f, 1.0f };
