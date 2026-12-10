@@ -1798,6 +1798,7 @@ enemy_act_b_part_track_init = 0x0015A0F8; // type:func
 enemy_act_b_spin_init = 0x0015A228; // type:func
 Particle_UpdateSwell = 0x0015A2A8; // type:func
 Particle_InitSpinGrow = 0x0015A440; // type:func
+Particle_UpdateGrowRoll = 0x0015A4F0; // type:func
 enemy_act_b_noop = 0x0015A7F8; // type:func
 enemy_act_b_ember_start = 0x0015AB28; // type:func
 Particle_UpdateJitterFall = 0x0015AB40; // type:func
