@@ -26,8 +26,6 @@ typedef struct {
     f32 pos[4]; /* 0x50 */
 } __attribute__((aligned(8))) PlayerW35BSpell;
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355D80;
 

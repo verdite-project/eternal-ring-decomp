@@ -43,8 +43,6 @@ typedef struct {
     u8 pad_7C[0x24]; /* 0x7C */
 } __attribute__((aligned(8))) PlayerW48HSpell;
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern f32 effect_last_spawn_pos[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;

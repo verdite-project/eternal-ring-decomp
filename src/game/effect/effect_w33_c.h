@@ -36,8 +36,6 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern f32 player_eye_height_offset[];
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern f32 effect_camera_spawn_pos[4];
 extern const Vec4 D_00355A50;
 

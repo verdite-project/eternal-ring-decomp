@@ -32,7 +32,6 @@ typedef struct {
 
 typedef void (*UiW32HStateFunc)(UiW32HSpell *spell);
 
-extern ParticleParams effect_particle_params;
 extern UiW32HStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 extern UiW32HStateFunc D_0034C838[];

@@ -21,9 +21,6 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) EffectW36ASpell;
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
-
 void effect_w36_a_trail_init(EffectW36ASpell *spell);
 void effect_w36_a_burst_init(EffectW36ASpell *spell);
 #endif

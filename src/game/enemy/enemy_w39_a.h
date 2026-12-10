@@ -31,7 +31,6 @@ typedef struct {
 } EnemyW39AEffect;
 
 extern f32 sin_cos_table[];
-extern ParticleExtra effect_particle_extra;
 
 extern void func_00162E28(EnemyW39AEffect *effect);
 extern void func_00163158(EnemyW39AEffect *effect);

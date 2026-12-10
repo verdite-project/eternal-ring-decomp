@@ -24,8 +24,6 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) UiW35ESpell;
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern const Vec4 D_003561A0;
 
 extern void effect_w29_b_set_spell_faction(UiW35ESpell *spell, s32 param);

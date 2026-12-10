@@ -38,7 +38,6 @@ typedef struct {
 
 typedef void (*RingW33AStateFunc)(RingW33ASpell *spell);
 
-extern ParticleParams effect_particle_params;
 extern RingW33AStateFunc D_0034C788[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_00356030;

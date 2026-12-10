@@ -31,7 +31,6 @@ typedef struct {
 typedef void (*UiPanelAFunc)(UiPanelASpell *spell);
 
 extern f32 sin_cos_table[];
-extern ParticleParams effect_particle_params;
 extern UiPanelAFunc D_0034C850[];
 
 extern void item_w44_c_copy_block64(s32 *params, void *dst);

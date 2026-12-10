@@ -37,7 +37,6 @@ typedef struct {
 } EffectFx;
 
 extern f32 sin_cos_table[];
-extern ParticleParams effect_particle_params;
 extern s32 D_003306F8[4][4];
 extern const Vec4 D_00354DA0;
 

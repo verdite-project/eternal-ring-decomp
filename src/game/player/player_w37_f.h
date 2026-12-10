@@ -36,7 +36,6 @@ typedef struct {
     u8 pad_70[0x30]; /* 0x70 */
 } __attribute__((aligned(8))) PlayerW37FSpell;
 
-extern ParticleParams effect_particle_params;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355DE0;
 

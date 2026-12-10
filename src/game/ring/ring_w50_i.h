@@ -29,7 +29,6 @@ typedef struct {
     f32 rot[4]; /* 0x60 */
 } __attribute__((aligned(8))) RingW50ISpell;
 
-extern ParticleParams effect_particle_params;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355D80;
 

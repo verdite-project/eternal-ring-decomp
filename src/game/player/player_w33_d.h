@@ -24,8 +24,6 @@ typedef struct {
     f32 vel[4]; /* 0x60 */
 } PlayerW33DSpell;
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 extern PlayerW33DEnemyDef *D_0035B8D4;

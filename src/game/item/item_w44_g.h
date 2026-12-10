@@ -21,8 +21,6 @@ typedef struct {
     s32 spell_id; /* 0x54 */
 } ItemW44GEffect;
 
-extern ParticleParams effect_particle_params;
-
 void item_w44_g_enable_effect_timer(ItemW44GEffect *effect);
 void item_w44_g_reset_effect_timer(ItemW44GEffect *effect);
 void item_w44_g_disable_effect_timer(ItemW44GEffect *effect);

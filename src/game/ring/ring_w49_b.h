@@ -23,8 +23,6 @@ typedef struct {
     u8 pad_70[0x30]; /* 0x70 */
 } __attribute__((aligned(8))) RingW49BSpell;
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern const Vec4 D_00356020;
 extern const Vec4 D_003560D0;
 

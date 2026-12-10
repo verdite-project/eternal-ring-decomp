@@ -20,8 +20,6 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern f32 player_eye_height_offset[];
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355D90;

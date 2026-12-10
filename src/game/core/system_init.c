@@ -26,8 +26,8 @@ void System_ClearWorkBuffers(void) {
     Memory_ZeroWords(ring_owned_counts, 0x20);
     Memory_ZeroWords(magic_level_table, 0x10);
     Memory_ZeroWords(memory_work_buf_primary, 0x4800);
-    Memory_ZeroWords(effect_particle_params, 8);
-    Memory_ZeroWords(effect_particle_extra, 8);
+    Memory_ZeroWords(&effect_particle_params, 8);
+    Memory_ZeroWords(&effect_particle_extra, 8);
     Memory_ZeroWords(active_actor_slots, 0x6000);
     Memory_ZeroWords(menu_spell_slots, 0x5000);
     Memory_ZeroWords(game_clock_state, 6);

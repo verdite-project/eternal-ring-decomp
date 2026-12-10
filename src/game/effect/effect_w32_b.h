@@ -29,8 +29,6 @@ typedef struct {
 
 typedef void (*EffectW32BStateFunc)(EffectW32BSpell *spell);
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern EffectW32BStateFunc D_0034C1A8[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;

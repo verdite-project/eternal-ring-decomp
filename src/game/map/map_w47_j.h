@@ -23,7 +23,6 @@ f32 map_w47_j_hover_knockback_step(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w47_j_hover_ease_pitch(ActorCtrl *ctrl, f32 target_y, f32 rate);
 void map_w47_j_sentry_action_attack(ActorCtrl *ctrl, ModelInstance *actor);
 
-extern ParticleParams effect_particle_params;
 extern f32 D_0035BC54;
 extern f32 D_0035BC58;
 extern f32 D_0035BDC4;

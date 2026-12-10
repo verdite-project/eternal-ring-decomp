@@ -25,8 +25,6 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) UiW34JSpell;
 
-extern ParticleParams effect_particle_params;
-
 extern void item_w44_c_copy_block64(void *src, void *dst);
 void ui_w34_j_spell_a_init(UiW34JSpell *spell);
 void ui_w34_j_spell_b_init(UiW34JSpell *spell);

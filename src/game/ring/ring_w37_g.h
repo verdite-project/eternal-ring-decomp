@@ -12,8 +12,6 @@ typedef struct {
     f32 pos[4]; /* 0x50 */
 } __attribute__((aligned(8))) RingW37GSpell;
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 

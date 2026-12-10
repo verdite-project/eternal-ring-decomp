@@ -24,4 +24,8 @@ typedef struct {
     f32 unk_10;
     f32 color[3];
 } ParticleExtra;
+
+/* The parameters the next particle effect spawns with. */
+extern ParticleParams effect_particle_params;
+extern ParticleExtra effect_particle_extra;
 #endif

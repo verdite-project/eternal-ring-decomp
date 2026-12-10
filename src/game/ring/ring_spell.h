@@ -49,7 +49,6 @@ typedef struct {
 
 typedef void (*RingSpellStateFunc)(RingSpell *spell);
 
-extern ParticleParams effect_particle_params;
 extern s32 D_001FF52C[];
 extern RingSpellStateFunc D_0034C290[];
 extern RingSpellStateFunc D_0034C2A0[];

@@ -43,8 +43,6 @@ typedef struct {
 
 typedef void (*MapObjActAStateFn)(MapObjActAEffect *effect);
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern MapObjActAStateFn D_00330928[];
 extern const Vec4 D_00354DB0;
 

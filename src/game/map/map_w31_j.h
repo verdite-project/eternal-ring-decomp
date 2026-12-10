@@ -28,6 +28,5 @@ void map_w31_j_stalker_clear_orb(ActorCtrl *ctrl);
 void map_w31_j_sentry_init(ActorCtrl *ctrl);
 void map_w31_j_sentry_action(ActorCtrl *ctrl);
 
-extern ParticleParams effect_particle_params;
 extern f32 D_0032FEC0[4];
 #endif

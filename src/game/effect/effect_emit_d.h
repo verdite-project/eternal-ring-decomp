@@ -26,8 +26,6 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) EffectEmitDSpell;
 
-extern ParticleParams effect_particle_params;
-extern ParticleExtra effect_particle_extra;
 extern u8 *spell_def_table;
 
 extern void item_w44_c_copy_block64(void *src, void *dst);

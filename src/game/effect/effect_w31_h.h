@@ -34,7 +34,6 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) EffectW31HSpell;
 
-extern ParticleParams effect_particle_params;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 D_00355BF0;
 
