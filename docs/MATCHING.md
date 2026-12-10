@@ -938,6 +938,22 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   before the else body (`func_001B1248`, `scatter_spell.c`); one `switch` with a `case 0:`
   puts the zero test inside the tree (70 off).
 
+- **A union member store has alias set 0.** One store in a loop made through a union member
+  (`u.f = x` with `u` of a union type) makes gcc reload a `u16` member it read before the loop
+  (`model->part_count` after the loop in `func_00113460`), exactly as `-fno-strict-aliasing`
+  does; plain `f32` stores keep the first load in a register (18 of 137 off -> 9).
+- **Scratchpad words: one constant address per access, not a struct through a constant pointer.**
+  `*(s32 *)0x70000098 = 0x41; *(s32 *)0x7000009C = 0;` (each in a header `#define`) gives
+  retail's `lui $1, 0x7000; sw $2, 0x98($1); lui $1, 0x7000; sw $0, 0x9C($1)`;
+  `((T *)0x70000000)->a = ...; ->b = ...` makes one `lui` base register that both stores use,
+  and a global symbol at 0x70000000 is worse (`la` held in a register). Inside a `for` loop
+  the per-address form is hoisted again (`lui`/`ori` of the full address before the loop),
+  so retail, which recomputes them, probably had no loop.c loop there (`func_001145F8`).
+- **Reusing a variable as a later loop counter can fix the allocation.** In `func_001141D0`,
+  `strip.head = defs[part].strips; part = defs[part].strip_count;` with `part` as the strip
+  counter (and a separate temp for a track's part index, then `part = n;`) took the function
+  from 31 to 12 off; a fresh `strips` local gave retail's registers to the wrong pseudos.
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).
