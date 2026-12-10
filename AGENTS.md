@@ -145,8 +145,6 @@ example function.
   keep link order. Explicit zero initialisers go to `.sdata`. Arrays and records align to 8.
 - `-G 8`: a known-size extern of 8 bytes or less is gp-relative; an incomplete-array extern
   forces `lui`/`addiu`.
-- Float literals reach `.lit4` through the assembler, one word per load site, no pooling; the
-  decimal spelling matters (`1.0f / 3.0f` vs a typed-out constant).
 - Independent constant stores come out in reverse source order. Switch layout follows source
   order. `movz`/`movn` sense follows the ternary orientation. The callee's declared return type
   moves registers (confirmed here, see `docs/MATCHING.md`). Reading fields into locals before a

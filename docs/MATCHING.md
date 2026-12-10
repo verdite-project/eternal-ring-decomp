@@ -58,6 +58,19 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   frame; the unused `u8 reserved[0x80]` local reproduces it (without it, 1 of 2 instructions
   differs). Its `volatile` is not needed: the plain array matches too.
 
+- **A float literal needs only its shortest exact decimal.** gcc writes the constant into a
+  `li.s` and the assembler parses that decimal back without loss: for each of the 50 distinct
+  `.lit4` values game C uses, the shortest decimal that rounds to the retail word gives that
+  word (`model_w46_i_sentinel_beam`, `model_w46_i.c`, adds `0.016666668f`). A constant
+  expression is folded in single precision first: `1.0f / 3.0f` and `0.33333334f` both give
+  0x3EAAAAAB, but `180.0f / PI` gives 0x42652EE0, one bit below the 0x42652EE1 of the typed-out
+  `57.29578f` that retail uses (`RAD_TO_DEG` in `common.h`). When a quotient does not
+  reproduce the word, write the decimal.
+- **A literal used several times in one function is loaded once.** gcc keeps the constant in
+  a register, so there is one load site and one `.lit4` word, as for a read of an extern
+  `f32`. `model_behav_sentinel_idle` (`model_behav4.c`) uses `TWO_PI` three times and
+  `HALF_PI` and `-HALF_PI` twice each; its `.lit4` piece is five words, as in retail.
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).
@@ -68,8 +81,6 @@ up with its example function.
   keep link order. Explicit zero initialisers go to `.sdata`. Arrays and records align to 8.
 - `-G 8`: a known-size extern of 8 bytes or less is gp-relative; an incomplete-array extern
   forces `lui`/`addiu`.
-- Float literals reach `.lit4` through the assembler, one word per load site, no pooling; the
-  decimal spelling matters (`1.0f / 3.0f` against a typed-out constant).
 - Independent constant stores come out in reverse source order. Switch layout follows source
   order. `movz`/`movn` sense follows the ternary orientation. Reading fields into locals before
   a `switch` stops hoisted loads.
