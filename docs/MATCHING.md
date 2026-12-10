@@ -413,6 +413,30 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `menu_spell_clear_extra(spell)`; with the void prototype gcc picks `$2` (3 of 174 differ).
   The call is written `CALL_UNPROTOTYPED(s32, menu_spell_clear_extra, (Spell *))(spell)`; the
   wrapper stays void (it also matches as `s32` with no `return`, which lint refuses).
+- **A dropped `rand() % N` is assigned to a local that is never read.** `WaveSpell_Strike`
+  (`wave_spell.c`) starts with `addiu $3, 0xA; beql $3, $0; break 7` and no `div`: gcc deletes
+  the dead division but keeps its divide-by-zero trap. As an expression statement (even with a
+  `(void)` cast) both go. The local takes a `(void)unused;` so clang does not warn.
+- **A double constant that is not a float value may still come from a float.**
+  `0x4002D97C88000000` in `WaveSpell_Strike` is `(f64)3.1415927f * 0.75`, not 3pi/4: write the
+  exact widened value (`2.356194555759429931640625`); the gate compares the unit's `.rodata`.
+- **A chained assignment of one constant to fields of different widths shares one register.**
+  `WaveSpell_Init` (`wave_spell_init.c`) stores the same `$2 = 1` with `sb` to `active_flag`
+  and `sw` to `timer` and `max_timer`: `spell->active_flag = spell->max_timer = spell->timer =
+  1;`. Separate statements (or a chain without the byte) load the 1 twice.
+- **The same chain store written in both branches beats one conditional value.**
+  `VortexSpell_Shrink` (`vortex_spell.c`) sets the orb colour from the timer; with a local
+  `level = cond ? a : b` and one chain store, the three stores interleave with the next call's
+  argument moves (4 differ); `if (cond) { c[0] = c[1] = c[2] = a; } else { c[0] = ... = b; }`
+  matches.
+- **A call nested inside an expression lets gcc compute the left operand first.**
+  `func_00198F08` (`scale = grow * 4.0f * (sinf(rot[2]) * 0.4f + 1.0f)`) computes `grow * 4`
+  before `jal sinf` into a saved FP register (retail saves `$f29`); taking `sinf` into a local
+  first saves one FP register less and shifts the whole frame.
+- **Loads above a store need different types (strict aliasing).** `effect_w29_b_spawn_spell`'s
+  4th argument, read from `Spell` +0x70 while `effect_particle_params.life` is stored, loads
+  before the store only when read as the `SpellElemPower` pointer (as in
+  `MissileSpell_Launch`); as `spell->kind` (s32) it stays after.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
