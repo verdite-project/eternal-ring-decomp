@@ -52,7 +52,57 @@ void HudMessage_AddPrefixed(const char *text, s32 color) {
     }
 }
 
-INCLUDE_ASM(func_0017B810);
+void HudMessage_Update(void) {
+    HudMessage tmp;
+    char text[0x100];
+    HudMessage *msg;
+    s32 removed;
+    s32 i;
+    s32 j;
+
+    removed = 0;
+    for (i = 0; i < 32; i++) {
+        if (hud_messages[i].active != 0) {
+            msg = &hud_messages[i];
+            sprintf(text, "@%1d_%03x%s", msg->fade / 2, msg->color, msg->text);
+            func_00178028((640 - strlen(msg->text) * 12) / 2, 0xC0, text);
+            if (msg->fade < 16 && msg->fading_out == 0) {
+                msg->fade++;
+                if (msg->fade == 16) {
+                    msg->fading_out = 1;
+                }
+            }
+
+            if (msg->fading_out == 1 && msg->timer < 0x33) {
+                msg->fade--;
+                if (msg->fade <= 0) {
+                    msg->fade = 0;
+                }
+            }
+
+            msg->timer--;
+            if (msg->timer <= 0) {
+                msg->timer = 0;
+                removed = 1;
+                msg->active = 0;
+            }
+
+            break;
+        }
+    }
+
+    if (removed) {
+        for (i = 0; i < 31; i++) {
+            for (j = i + 1; j < 32; j++) {
+                if (hud_messages[i].active == 0 && hud_messages[j].active == 1) {
+                    tmp = hud_messages[i];
+                    hud_messages[i] = hud_messages[j];
+                    hud_messages[j] = tmp;
+                }
+            }
+        }
+    }
+}
 
 void Hud_Reset(void) {
     s32 i;

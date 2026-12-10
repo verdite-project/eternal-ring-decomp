@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 133 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 340 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 341 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -632,6 +632,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C53D8` | `func_001C53D8` - -> `Movie_InitPlayback` 3 | sets up everything Movie_StopPlayback tears down: read buffer, display, video and audio decoders, output buffer and field packets, idle and decode threads, the file ("File open error") and the vblank / GIF DMA handlers (Sony ezmpeg initAll) |
 | 2026-12-10 | `001C5188` | `func_001C5188` - -> `Movie_PlayStream` 3 | the movie play loop (Sony ezmpeg playMpeg): reads the file into the read buffer, demuxes it, starts display and audio once both are preset, lets the pad skip after 16 frames, then flushes the decoder; called by Movie_RunStream between Movie_InitPlayback and Movie_StopPlayback |
 | 2026-12-10 | `00176F98` | `func_00176F98` - -> `MenuParticle_StepDrift` 2 | Menu particle step callback (step table entries 0 and 3): adds the velocity to the position, damps x/z by 0.99, scales y by 1.01 and lowers the alpha by 2 |
+| 2026-12-10 | `0017B810` | `func_0017B810` - -> `HudMessage_Update` 2 | Draws the first active hud_messages entry centred at y 0xC0 with its fade and colour, fades it in over 16 frames and out under 0x33 frames left, frees it when the timer runs out, then moves active entries to the front |
 
 ## Functions
 
@@ -2065,6 +2066,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017A898` | effect_w28_e_draw_item_icon | 0 | inherited from the handover, not reviewed |
 | `0017B708` | HudMessage_Add | 3 | Takes the first free line of hud_messages and fills it with the text and colour, 0xAA frames, no fade |
 | `0017B788` | HudMessage_AddPrefixed | 2 | Like HudMessage_Add but formats the text behind the font control byte 1 and shows it 0x80 frames |
+| `0017B810` | HudMessage_Update | 2 | Draws the first active hud_messages entry centred at y 0xC0 with its fade and colour, fades it in over 16 frames and out under 0x33 frames left, frees it when the timer runs out, then moves active entries to the front |
 | `0017BBB8` | Hud_Reset | 2 | Closes the message window and ring select bar, clears every message line, the ring charge and the regeneration frame count; called from main |
 | `0017BC40` | Hud_ClearOverlays | 2 | Closes the message window and ring select bar and clears every message line; the script reset command calls it |
 | `0017BCB8` | MessageWindow_Update | 3 | Opens, closes and fades message_window, advances its entries by button or timer, steps the command kinds (text, wait, speed) and draws the frame and text each frame |
