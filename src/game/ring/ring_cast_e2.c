@@ -57,7 +57,7 @@ void ring_cast_e_orbit_follow_a(Spell *spell, s32 mode) {
         if (mode == 1) {
             Vector_Copy(spell->rot, &game_camera.rot[0]);
         } else {
-            func_00162BF8(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
+            Effect_AimAngles(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
         }
 
         break;
@@ -71,7 +71,7 @@ void ring_cast_e_orbit_follow_a(Spell *spell, s32 mode) {
         if (mode == 1) {
             Vector_Copy(spell->rot, spell->owner->actor->rot);
         } else {
-            func_00162BF8(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
+            Effect_AimAngles(center_pos, target->pos, &spell->rot[0], &spell->rot[1]);
         }
 
         break;

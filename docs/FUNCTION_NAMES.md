@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 128 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
@@ -247,6 +247,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001634A0` | `func_001634A0` - -> `Particle_FlyDropMove` 2 | Moves the particle by minus its velocity; the fly phase of Particle_UpdateFlyDrop. |
 | 2026-12-10 | `001634D8` | `func_001634D8` - -> `Particle_FlyDropFall` 2 | Moves by the velocity, adds gravity to vel[1], damps the spin, bounces at floor_y (halves vel x/z, -1/4 vel y) and fades the colour to 0; the fall phase of Particle_UpdateFlyDrop. |
 | 2026-12-10 | `001624A0` | `func_001624A0` - -> `Particle_SteerArcBolt` 2 | Twin of mapobj_act_a_steer_toward: turns the arc bolt angles toward the target via func_00162A40 with a jitter scaled by distance over speed, returns 1 within 50 x scale[2] or past max_steps; effect_fx_arc_update calls it before spawning the next segment. |
+| 2026-12-10 | `00162BF8` | `func_00162BF8` - -> `Effect_AimAngles` 3 | Writes the pitch atan2f(-(dy), sqrtf(dx*dx + dz*dz)) and the yaw atan2f(-dx, -dz) of the direction from one point to another. |
+| 2026-12-10 | `00162A40` | `func_00162A40` - -> `Effect_TurnToward` 3 | Takes the pitch and yaw toward target from Effect_AimAngles and turns rot[0] and rot[1] toward them by at most max_angle per call, wrapping each into -PI..PI. |
 
 ## Functions
 
@@ -1464,6 +1466,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00162950` | effect_fx_noop_c | 0 | inherited from the handover, not reviewed |
 | `00162958` | effect_fx_noop_d | 0 | inherited from the handover, not reviewed |
 | `00162960` | effect_fx_snap_behind_player | 0 | inherited from the handover, not reviewed |
+| `00162A40` | Effect_TurnToward | 3 | Takes the pitch and yaw toward target from Effect_AimAngles and turns rot[0] and rot[1] toward them by at most max_angle per call, wrapping each into -PI..PI. |
+| `00162BF8` | Effect_AimAngles | 3 | Writes the pitch atan2f(-(dy), sqrtf(dx*dx + dz*dz)) and the yaw atan2f(-dx, -dz) of the direction from one point to another. |
 | `00162CB8` | item_w44_c_copy_block64 | 0 | inherited from the handover, not reviewed |
 | `00162D40` | item_w44_c_find_active_part | 0 | inherited from the handover, not reviewed |
 | `00163300` | item_w44_c_aim_effect_xz | 0 | inherited from the handover, not reviewed |

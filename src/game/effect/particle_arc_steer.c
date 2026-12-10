@@ -18,7 +18,7 @@ s32 Particle_SteerArcBolt(Particle *particle, f32 *target_pos, f32 *rot) {
     step_vel[0] = PARTICLE_WORK(particle, ParticleWorkArcBolt)->vel[0];
     step_vel[1] = PARTICLE_WORK(particle, ParticleWorkArcBolt)->vel[1];
     step_vel[2] = PARTICLE_WORK(particle, ParticleWorkArcBolt)->vel[2];
-    func_00162A40(target_pos, rot, step_vel, PI);
+    Effect_TurnToward(target_pos, rot, step_vel, PI);
     dist = Vec_Distance3D(step_vel, target_pos);
     if (PARTICLE_WORK(particle, ParticleWorkArcBolt)->speed <= 0.0f) {
         jitter = 0.0f;

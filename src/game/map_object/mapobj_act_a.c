@@ -45,7 +45,7 @@ s32 mapobj_act_a_steer_toward(MapObjActAEffect *effect, f32 *target_pos, f32 *ro
     step_vel[0] = effect->vel[0];
     step_vel[1] = effect->vel[1];
     step_vel[2] = effect->vel[2];
-    func_00162A40(target_pos, rot, step_vel, PI);
+    Effect_TurnToward(target_pos, rot, step_vel, PI);
     dist = Vec_Distance3D(step_vel, target_pos);
     if (effect->speed <= 0.0f) {
         jitter = 0.0f;
