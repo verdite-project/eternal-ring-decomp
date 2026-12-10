@@ -60,15 +60,15 @@ typedef struct {
 extern ItemInfo *item_info_table;
 extern MagicInfo *magic_info_table;
 
-/* The item menu's icon texture state (item_tex_state): the texture buffers, the eight ring slot
-   ids and the slot icon upload. */
+/* The ring craft menu state (item_tex_state): its state, the fade-in timer, the texture buffers,
+   eight step variables of the current state and the slot icon upload. */
 typedef struct {
     s32 state;
     s16 unk_04;
-    s16 slot_state;
+    s16 fade_timer;
     s32 frame_count;
     u8 *magic_tex_buf;
-    s16 slots[8];
+    s16 vars[8];
     s32 timer;
     u8 *icon_tex_buf;
     s32 unk_28;

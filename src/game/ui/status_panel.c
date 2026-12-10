@@ -578,8 +578,8 @@ void item_act_c_clear_ring_slots(void) {
     s16 *slot_ptr;
     s32 i;
 
-    item_tex_state->slot_state = 0;
-    slot_ptr = &item_tex_state->slots[7];
+    item_tex_state->fade_timer = 0;
+    slot_ptr = &item_tex_state->vars[7];
     for (i = 7; i >= 0; i--) {
         *slot_ptr-- = 0;
     }
@@ -656,7 +656,7 @@ void *func_0016E638(u8 *icon_tex_buf, void *buffer) {
 
     item_tex_state->state = 0;
     item_tex_state->icon_tex_buf = icon_tex_buf;
-    item_tex_state->slot_state = 0;
+    item_tex_state->fade_timer = 0;
     item_tex_state->frame_count = 0;
     item_tex_state->unk_04 = 0;
     item_tex_state->upload_active = 0;
@@ -698,7 +698,7 @@ s32 func_0016E7C8(void) {
 
     switch (item_tex_state->state) {
     case 0:
-        if (item_tex_state->slot_state == 0) {
+        if (item_tex_state->fade_timer == 0) {
             ListMenu_Open(20, 0);
         }
 
@@ -736,11 +736,11 @@ void func_0016FB60(void) {
     char text[0x80];
     s32 i;
 
-    if (item_tex_state->slots[0] == 0) {
+    if (item_tex_state->vars[0] == 0) {
         if (item_tex_state->backdrop_alpha > 0) {
             item_tex_state->backdrop_alpha -= 5;
         }
-    } else if (item_tex_state->slots[0] == 1) {
+    } else if (item_tex_state->vars[0] == 1) {
         ring_owned_counts[item_tex_state->timer]--;
         ring_owned_counts[item_tex_state->slot_idx]++;
         game_work_state.ring_seen_bits[item_tex_state->slot_idx / 32] |=
@@ -753,9 +753,9 @@ void func_0016FB60(void) {
             }
         }
 
-        item_tex_state->slots[1] = 0;
-        item_tex_state->slots[0]++;
-    } else if (item_tex_state->slots[0] == 2) {
+        item_tex_state->vars[1] = 0;
+        item_tex_state->vars[0]++;
+    } else if (item_tex_state->vars[0] == 2) {
         func_00167B20(96, 172, 384, 12, 0x80);
         sprintf(text, "_883%s", spell_entry_table[item_tex_state->slot_idx].name);
         item_act_h_draw_text_fmt_a(112, 178, text);
@@ -779,17 +779,17 @@ INCLUDE_ASM(func_0016FD70);
 void func_00170AC0(void) {
     char text[0x80];
 
-    if (item_tex_state->slots[0] == 0) {
+    if (item_tex_state->vars[0] == 0) {
         if (item_tex_state->backdrop_alpha > 0) {
             item_tex_state->backdrop_alpha -= 5;
         }
-    } else if (item_tex_state->slots[0] == 1) {
+    } else if (item_tex_state->vars[0] == 1) {
         ring_owned_counts[item_tex_state->slot_idx]++;
-        item_tex_state->slots[1] = 0;
+        item_tex_state->vars[1] = 0;
         game_work_state.ring_seen_bits[item_tex_state->slot_idx / 32] |=
                 1 << (item_tex_state->slot_idx % 32);
-        item_tex_state->slots[0]++;
-    } else if (item_tex_state->slots[0] == 2) {
+        item_tex_state->vars[0]++;
+    } else if (item_tex_state->vars[0] == 2) {
         func_00167B20(96, 172, 384, 12, 0x80);
         if (ring_owned_counts[item_tex_state->slot_idx] < 100) {
             sprintf(text, "_883%s", spell_entry_table[item_tex_state->slot_idx].name);
