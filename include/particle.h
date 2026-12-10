@@ -23,11 +23,13 @@ typedef struct {
 /* One byte of ParticleParams.ctrl, as the spawners that clear or set one flag reach it. */
 #define PARTICLE_CTRL_BYTE(params, index) (((ParticleCtrlBytes *)&(params)->ctrl)->byte[index])
 
-/* ParticleParams.ctrl as bit-fields: its top byte as one 8-bit field. Spawners that write or
-   rewrite that byte this way load it with lbu (and keep a self-assignment), where a store through
-   PARTICLE_CTRL_BYTE is a plain sb. */
+/* ParticleParams.ctrl as bit-fields: its third and top bytes as 8-bit fields. The same sb or
+   lbu/ori/sb as through PARTICLE_CTRL_BYTE, scheduled differently against the stores around it
+   (retail's spawners use both forms). A rewrite of the top byte loads it with lbu
+   (and keeps a self-assignment). */
 typedef struct {
-    u32 low : 24;
+    u32 low : 16;
+    u32 byte2 : 8;
     u32 top : 8;
 } ParticleCtrlBits;
 
