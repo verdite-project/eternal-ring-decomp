@@ -8,11 +8,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x19A]; /* 0x000 */
-    s16 timer_val; /* 0x19A */
-} RingCastATargetStats;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */

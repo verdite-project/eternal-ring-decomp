@@ -27,7 +27,7 @@ void model_act_a_flyer_move(ActorCtrl *ctrl) {
     } else {
         if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x17, 1, 0.18f) != 0) {
             if (actor->bones[7].frame_timer == 5) {
-                sound_ops_a_play_se_simple(((ModelActAModel *)ctrl->actor->data)->model_id, 0x7F);
+                sound_ops_a_play_se_simple(ctrl->actor->data->sfx_ids[19], 0x7F);
             }
         }
 

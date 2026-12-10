@@ -7,11 +7,6 @@
 
 typedef void (*EntityW49CStepFn)(ActorCtrl *ctrl, ModelInstance *actor);
 
-typedef struct {
-    u8 pad_00[0x0A]; /* 0x00 */
-    u8 entity_id; /* 0x0A */
-} EntityW49CActorData;
-
 extern u8 stage_entity_spawn_flags[][32];
 extern EntityW49CStepFn D_00330080[];
 extern s32 current_stage_id;

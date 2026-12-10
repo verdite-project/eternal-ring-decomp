@@ -6,11 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x0A]; /* 0x00 */
-    u8 motion_id; /* 0x0A */
-} EntityActEActorData;
-
-typedef struct {
     u8 pad_00[0x0C]; /* 0x00 */
     u32 flags; /* 0x0C */
 } EntityActEHitInfo;

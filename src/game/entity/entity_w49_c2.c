@@ -14,12 +14,12 @@ void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *a
     actor = actors;
     for (i = 0; i < count; i++, ctrl++, actor++) {
         params = actor->info;
-        if (((EntityW49CActorData *)actor->data)->entity_id >= 0x41) {
-            ((EntityW49CActorData *)actor->data)->entity_id = 0;
+        if (actor->data->entity_id >= 0x41) {
+            actor->data->entity_id = 0;
         }
 
         ctrl->bit_index = i;
-        func_00131930(ctrl, actor, ((EntityW49CActorData *)actor->data)->entity_id);
+        func_00131930(ctrl, actor, actor->data->entity_id);
         ctrl->unk_6A = params->init_param;
         if (params->spawn_mode == 2) {
             if ((stage_entity_spawn_flags[current_stage_id][i / 8] >> (i % 8)) & 1) {

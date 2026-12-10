@@ -14,12 +14,6 @@ typedef union {
 } EffectW29BSplitWord;
 
 typedef struct {
-    u8 pad_00[0x190]; /* 0x000 */
-    s16 resist_table[42]; /* 0x190 */
-    u16 guard_rate; /* 0x1E4 */
-} EffectW29BActorMeta;
-
-typedef struct {
     s16 resist_table[0x129]; /* 0x000 */
     u8 equip_data[0x20]; /* 0x252 */
 } EffectW29BPlayerStats;

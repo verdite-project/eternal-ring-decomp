@@ -25,11 +25,6 @@ typedef struct {
 } RingActMeta;
 
 typedef struct {
-    u8 pad_00[0x198];
-    s16 timer_val;
-} RingActTargetStats;
-
-typedef struct {
     u32 pad_00;
     f32 pos_x;
     f32 pos_y;

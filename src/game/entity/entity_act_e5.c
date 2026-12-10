@@ -4,6 +4,6 @@
 #include "actor.h"
 
 void entity_act_e_sync_entity_id(ActorCtrl *ctrl, ModelInstance *actor) {
-    ctrl->entity_id = ((EntityActEActorData *)actor->data)->motion_id;
+    ctrl->entity_id = actor->data->entity_id;
     entity_act_e_dispatch_actor_action(ctrl);
 }

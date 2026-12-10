@@ -49,11 +49,11 @@ s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y) {
 void effect_w29_b_init_actor_target(
         f32 *pos, EffectW29BDamageTarget *target, ActorCtrl *actor_slot) {
     if (actor_slot != NULL) {
-        EffectW29BActorMeta *meta = ((EffectW29BActorMeta *)actor_slot->actor->data);
+        ActorData *meta = actor_slot->actor->data;
 
         target->pos = pos;
-        target->resist_table = meta->resist_table;
-        target->guard_rate = meta->guard_rate;
+        target->resist_table = meta->stats;
+        target->guard_rate = meta->unk_1E4;
         target->extra_data = actor_slot->part_vals;
     }
 }
@@ -92,7 +92,7 @@ void effect_w29_b_max_actor_rank(ActorCtrl *actor_slot, s32 value) {
 }
 
 f32 effect_w29_b_get_actor_resist(ActorCtrl *actor_slot, s32 index) {
-    return ((EffectW29BActorMeta *)actor_slot->actor->data)->resist_table[index];
+    return actor_slot->actor->data->stats[index];
 }
 
 s32 effect_w29_b_get_target_bounds(

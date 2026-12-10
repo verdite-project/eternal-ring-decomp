@@ -3,15 +3,15 @@
 #include "game_work.h"
 #include "game/libdev.h"
 
-void player_award_enemy_exp(FieldActorRecord *actor) {
+void player_award_enemy_exp(ActorData *data) {
     GameWork *stats;
     s32 reward;
     s32 diff_bonus;
     s32 gained_exp;
 
-    player_add_mp(actor->hit_points);
+    player_add_mp(data->mp_reward);
     stats = &game_work_state;
-    reward = actor->exp_reward;
+    reward = data->exp_reward;
     diff_bonus = (reward - stats->level) * 4;
     if (diff_bonus < 0) {
         diff_bonus = 0;

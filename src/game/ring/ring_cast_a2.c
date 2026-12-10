@@ -27,5 +27,5 @@ s32 ring_cast_a_check_target_timeout(RingCastASpell *spell) {
 
     actor = target_slot->actor;
 
-    return (D_001FF8B8[1] - ((RingCastATargetStats *)actor->data)->timer_val) >= 0x32;
+    return (D_001FF8B8[1] - actor->data->stats[5]) >= 0x32;
 }

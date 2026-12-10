@@ -483,4 +483,21 @@ struct ActorCtrl {
 /* The controllers of the actors on the stage, and the player's. */
 extern ActorCtrl active_actor_slots[0x40];
 extern ActorCtrl player_actor_slot;
+
+/* A model's actor data (ModelInstance.data): its entity id, the s16 stats the damage code reads
+   by index (EffectW29BDamageTarget.resist_table points at stats; how far it reads is not
+   known), the experience and MP it gives when killed, its starting health and 32 sound ids
+   (each entry also carries a bone tag: kind in bits 13..15, bone index in bits 0..7). */
+struct ActorData {
+    u8 pad_00[0xA];
+    u8 entity_id;
+    u8 pad_0B[0x185];
+    s16 stats[8];
+    s16 exp_reward;
+    s16 init_hp;
+    s16 sfx_ids[32];
+    u16 unk_1E4;
+    u8 pad_1E6[6];
+    s16 mp_reward;
+};
 #endif

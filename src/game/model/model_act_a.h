@@ -5,11 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad00[0x1CA]; /* 0x000 */
-    s16 model_id; /* 0x1CA */
-} ModelActAModel;
-
 void model_act_a_init_handlers(ActorCtrl *ctrl);
 void model_act_a_idle_anim(ActorCtrl *ctrl);
 void model_act_a_patrol_turn(ActorCtrl *ctrl, ModelInstance *target);

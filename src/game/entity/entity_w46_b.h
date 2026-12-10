@@ -5,11 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x1A2]; /* 0x000 */
-    u16 init_hp; /* 0x1A2 */
-} EntityW46BActorData;
-
 extern u8 player_combat_flag[];
 
 extern s32 entity_act_c_blend_or_play(

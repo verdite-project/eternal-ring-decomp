@@ -7,11 +7,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x1E4]; /* 0x000 */
-    u16 flags; /* 0x1E4 */
-} GameLoopDActorModel;
-
-typedef struct {
     u8 pad_00[0x04]; /* 0x00 */
     u16 active_slots; /* 0x04 */
 } GameLoopDStageControl;

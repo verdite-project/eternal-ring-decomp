@@ -9,19 +9,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x02]; /* 0x000 */
-    u16 flags; /* 0x002 */
-    u8 pad_04[0x8C]; /* 0x004 */
-    f32 position[4]; /* 0x090 */
-    u8 pad_A0[0x70]; /* 0x0A0 */
-    f32 range_sq; /* 0x110 */
-    u8 pad_114[0x8C]; /* 0x114 */
-    s16 exp_reward; /* 0x1A0 */
-    u8 pad_1A2[0x4A]; /* 0x1A2 */
-    s16 hit_points; /* 0x1EC */
-} FieldActorRecord;
-
-typedef struct {
     s16 damage; /* 0x00 */
     u16 event_flags; /* 0x02 */
     u8 pad_04[0x2C]; /* 0x04 */
@@ -37,5 +24,5 @@ extern CraftPreviewResult craft_preview_result;
 extern ScriptVmContext script_vm_contexts[24];
 
 s32 actor_update_range_flag(ActorCtrl *slot);
-void player_award_enemy_exp(FieldActorRecord *actor);
+void player_award_enemy_exp(ActorData *data);
 #endif

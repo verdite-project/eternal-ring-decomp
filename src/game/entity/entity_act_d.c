@@ -70,5 +70,5 @@ void entity_act_d_set_mode(ActorCtrl *ctrl, u8 mode) {
 }
 
 s32 entity_act_d_is_past_anim_end(ActorCtrl *ctrl, s16 frame) {
-    return frame >= ((EntityActDAnimData *)ctrl->actor->data)->max_frame;
+    return frame >= ctrl->actor->data->stats[7];
 }

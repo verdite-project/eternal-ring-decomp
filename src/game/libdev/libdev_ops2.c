@@ -5,9 +5,9 @@
 
 s32 actor_update_range_flag(ActorCtrl *slot) {
     f32 diff[4];
-    FieldActorRecord *actor = ((FieldActorRecord *)slot->actor);
+    ModelInstance *actor = slot->actor;
 
-    Vector_Subtract(diff, actor->position, game_camera);
+    Vector_Subtract(diff, actor->pos, game_camera);
     if (actor->range_sq < diff[0] * diff[0] + diff[2] * diff[2]) {
         actor->flags |= 0x40;
 

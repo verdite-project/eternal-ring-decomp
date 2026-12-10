@@ -13,11 +13,6 @@ typedef struct {
     f32 max_val; /* 0x10 */
 } TunerF32Field;
 
-typedef struct {
-    u8 pad00[0x1A4]; /* 0x000 */
-    s16 sfx_ids[32]; /* 0x1A4 */
-} EntityActorData;
-
 void debug_tune_f32_default(TunerF32Field *entries, s32 count);
 s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
 s32 entity_motion_op_b5f8(ModelInstance *actor, s32 anim_id, s32 blend, s32 loop);

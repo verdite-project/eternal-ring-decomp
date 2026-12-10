@@ -14,7 +14,7 @@ void game_loop_d_sync_actor_saved_camera(void) {
     slot = active_actor_slots;
     if (active_count != 0) {
         for (i = active_count; i != 0; i--) {
-            if (!(((GameLoopDActorModel *)slot->actor->data)->flags & 8)) {
+            if (!(slot->actor->data->unk_1E4 & 8)) {
                 slot->target_pos = D_001F5900;
                 slot->target_rot = game_camera_rot;
                 Vector_Copy(slot->target_a, D_001F5900);

@@ -55,5 +55,5 @@ s32 ring_act_check_target_timeout(RingActSpell *spell) {
 
     actor = target_slot->actor;
 
-    return (D_001FF8B8[0] - ((RingActTargetStats *)actor->data)->timer_val) >= 0x32;
+    return (D_001FF8B8[0] - actor->data->stats[4]) >= 0x32;
 }

@@ -4,7 +4,7 @@
 #include "game/math.h"
 #include "actor.h"
 
-s32 entity_w30_e_is_point_in_front(EntityW30EActor *actor, f32 *point) {
+s32 entity_w30_e_is_point_in_front(ModelInstance *actor, f32 *point) {
     f32 delta[4];
 
     Vector_Subtract(delta, actor->pos, point);
@@ -14,7 +14,7 @@ s32 entity_w30_e_is_point_in_front(EntityW30EActor *actor, f32 *point) {
 
 s32 entity_w30_e_is_target_visible(ActorCtrl *ctrl) {
     f32 hit_pos[4];
-    EntityW30EActor *actor = ((EntityW30EActor *)ctrl->actor);
+    ModelInstance *actor = ctrl->actor;
 
     if ((entity_w36_h_clamp_pos_xz_box(hit_pos, ctrl, ctrl->target_pos) |
                 entity_w47_d_clamp_pos_radius(0, ctrl, hit_pos)) == 0) {
