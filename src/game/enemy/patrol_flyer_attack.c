@@ -27,7 +27,7 @@ void PatrolFlyer_Engage(ActorCtrl *ctrl, ModelInstance *actor) {
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer++;
         if (ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer <
                 ACTOR_WORK(ctrl, ActorWorkAim)->action_timer) {
-            entity_w31_d_queue_step_handler(ctrl, func_0013DCF0);
+            entity_w31_d_queue_step_handler(ctrl, PatrolFlyer_Hover);
 
             return;
         }

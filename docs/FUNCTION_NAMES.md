@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 184 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 185 |
 | 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
@@ -317,6 +317,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013CE28` | `func_0013CE28` - -> `PatrolBoss_Die` 2 | on_damage step of the collision_w47_i boss: waits for its active flag to clear, plays the death animation and sound, deactivates 60 frames after the animation ends |
 | 2026-12-10 | `0013DF90` | `func_0013DF90` - -> `PatrolFlyer_Engage` 1 | PatrolFlyer step queued by its hover step when it engages: strafes around the target (PatrolFlyer_PickStrafeSpeed), queues collision_w47_h_flyer_attack when close in height, returns to the hover step after a random 120-240 frames in range |
 | 2026-12-10 | `0013E2F0` | `func_0013E2F0` - -> `PatrolFlyer_PickStrafeSpeed` 2 | returns the given speed signed toward the side of the target; within 15 degrees of it the sign follows the nearest peer velocity or the own velocity instead |
+| 2026-12-10 | `0013DCF0` | `func_0013DCF0` - -> `PatrolFlyer_Hover` 2 | PatrolFlyer step: drifts randomly around its anchor (effect_set_origin at the start), keeping off the nearest peer; when collision_w36_b_should_engage_target fires it waits 1-120 frames and queues PatrolFlyer_Engage |
 
 ## Functions
 
@@ -896,6 +897,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013D820` | collision_w31_f_on_damage | 0 | inherited from the handover, not reviewed |
 | `0013D828` | collision_w31_f_reset_motion_timers | 0 | inherited from the handover, not reviewed |
 | `0013DBC0` | PatrolFlyer_Init | 1 | AI kind 15 init (kind init table): wing-flap flyer callbacks, home yaw from the actor, default clip and engage ranges, deactivates when the parent is dead, else queues its hover step around the anchor |
+| `0013DCF0` | PatrolFlyer_Hover | 2 | PatrolFlyer step: drifts randomly around its anchor (effect_set_origin at the start), keeping off the nearest peer; when collision_w36_b_should_engage_target fires it waits 1-120 frames and queues PatrolFlyer_Engage |
 | `0013DEE8` | collision_w36_b_should_engage_target | 0 | inherited from the handover, not reviewed |
 | `0013DF90` | PatrolFlyer_Engage | 1 | PatrolFlyer step queued by its hover step when it engages: strafes around the target (PatrolFlyer_PickStrafeSpeed), queues collision_w47_h_flyer_attack when close in height, returns to the hover step after a random 120-240 frames in range |
 | `0013E2F0` | PatrolFlyer_PickStrafeSpeed | 2 | returns the given speed signed toward the side of the target; within 15 degrees of it the sign follows the nearest peer velocity or the own velocity instead |
