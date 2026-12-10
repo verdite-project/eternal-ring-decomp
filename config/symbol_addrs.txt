@@ -2163,6 +2163,7 @@ effect_w33_b_spell_5_init = 0x0017FCA8; // type:func
 FanSpell_Update = 0x0017FCE8; // type:func
 effect_w33_b_spell_6_init = 0x0017FE28; // type:func
 effect_w33_b_spell_7_init = 0x00180200; // type:func
+SparkBurstSpell_Update = 0x00180228; // type:func
 effect_w35_f_burst_spell_init = 0x001808A0; // type:func
 OrbBoltSpell_Init = 0x00181210; // type:func
 effect_emit_f_orb_a_update = 0x001812C8; // type:func

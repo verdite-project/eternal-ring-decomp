@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 118 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 321 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 322 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -597,6 +597,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017C3D8` | `func_0017C3D8` - -> `Spell_SteerToTarget` 2 | the homing step of menu_spell_move_3d: while timer < max_timer turns the spell toward its target actor (mid-height) or, for team 2, the camera, at most PI / meta->turn_rate a frame; returns 1 when a team-1 spell has lost its target |
 | 2026-12-10 | `0017C500` | `func_0017C500` - -> `Spell_FindAimedActor` 2 | of the active actors (D_0034C320) within PI/8 pitch and PI/4 yaw of the camera view returns the nearest (distance less its radius, also written to out_dist); the casters take it as the target of a new spell |
 | 2026-12-10 | `0017D408` | `func_0017D408` - -> `Spell_CheckInView` 2 | returns -1 when the camera-to-spell pitch is off by more than PI/8 or the yaw by more than PI/4, 0 otherwise; writes the camera distance; callers pick the nearest spell in view |
+| 2026-12-10 | `00180228` | `func_00180228` - -> `SparkBurstSpell_Update` 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
 
 ## Functions
 
@@ -2088,6 +2089,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017FCE8` | FanSpell_Update | 1 | update of spell 4 (D_0034BD68[4]): spawns the cast effect 0xD at timer 0x28, then from timer 24 down every eighth frame spawns a spell 5 at its position, its yaw stepped by a quarter pi each time and given its own parameters |
 | `0017FE28` | effect_w33_b_spell_6_init | 0 | inherited from the handover, not reviewed |
 | `00180200` | effect_w33_b_spell_7_init | 0 | inherited from the handover, not reviewed |
+| `00180228` | SparkBurstSpell_Update | 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
 | `001808A0` | effect_w35_f_burst_spell_init | 0 | inherited from the handover, not reviewed |
 | `00181210` | OrbBoltSpell_Init | 2 | entry 8 of the spell init table D_0034BB30 (kind 8, whose update is effect_emit_f_orb_a_update); binds the target and starts 32 back along its direction like BoltSpell_Init |
 | `001812C8` | effect_emit_f_orb_a_update | 0 | inherited from the handover, not reviewed |

@@ -390,6 +390,7 @@ void BeamSpell_Fade(Spell *spell);
 void func_001A6D30(Spell *spell);
 void BoltSpell_Init(Spell *spell);
 void OrbBoltSpell_Init(Spell *spell);
+void SparkBurstSpell_Update(Spell *spell);
 void OrbBoltSpell_Impact(Spell *spell);
 void func_0019BA90(Spell *spell);
 void ring_w33_a_set_launch_vel(Spell *spell);
