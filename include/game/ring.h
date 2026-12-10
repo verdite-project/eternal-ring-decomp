@@ -363,6 +363,7 @@ void func_00199760(Spell *spell);
 void func_00199AE0(Spell *spell);
 void func_0019A4C0(Spell *spell);
 void WaveSpell_OrbitPointPair(Spell *spell, f32 *pos_a, f32 *pos_b, f32 radius);
+void func_0019D380(f32 *pos, f32 *rot, f32 *scale, f32 alpha);
 void func_001A8F58(f32 *dst, f32 *src, f32 *scale, f32 size);
 void WaveSpell_EmitBeam(Spell *spell, f32 *from, f32 *to);
 void BoltStormSpell_Update(Spell *spell);
