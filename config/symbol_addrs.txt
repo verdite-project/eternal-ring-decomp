@@ -2395,6 +2395,7 @@ player_w33_d_noop = 0x001A07F8; // type:func
 player_w33_d_snap_target_to_floor = 0x001A0800; // type:func
 player_w33_d_snap_pos_to_floor = 0x001A0858; // type:func
 player_w33_d_calc_cam_dist_atten = 0x001A08E0; // type:func
+Spell_EmitFloorSplash = 0x001A0960; // type:func
 player_w33_d_get_target_hp_ratio = 0x001A0C08; // type:func
 player_w33_d_emit_target_aura = 0x001A0C60; // type:func
 player_w33_d_get_target_scale = 0x001A0D90; // type:func

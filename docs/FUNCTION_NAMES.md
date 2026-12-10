@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 242 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 243 |
 | 1 | subsystem clear, exact role guessed | 40 |
 | 0 | best guess | 1815 |
 
@@ -419,6 +419,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001A1B90` | `func_001A1B90` - -> `Spell_EmitGroundRing` 2 | spawns 16 particles (kind 0xC) whose yaw steps round the circle, at the floor height of the given point; SkySpell_Fall runs it at its ground point |
 | 2026-12-10 | `001A21B8` | `func_001A21B8` - -> `Spell_EmitGroundSpray` 2 | spawns 32 particles (kind 0x57) 16 units off the given point at random headings and upward pitches; SkySpell_Fall runs it at its ground point |
 | 2026-12-10 | `001A1880` | `func_001A1880` - -> `Spell_EmitGroundDust` 2 | spawns 2 particles (kind 0x58) at random points up to 128 round and 150 below the given point, then one particle (kind 0x89) at the point itself; SkySpell_Fall runs it at the spell position |
+| 2026-12-10 | `001A0960` | `func_001A0960` - -> `Spell_EmitFloorSplash` 2 | spawns 16 particles (kind 0x57) 16 units off the given point at random headings and upward pitches, clipped at the floor below the point (the floorless Spell_EmitGroundSpray spawns 32) |
 
 ## Functions
 
@@ -2142,6 +2143,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A0800` | player_w33_d_snap_target_to_floor | 0 | inherited from the handover, not reviewed |
 | `001A0858` | player_w33_d_snap_pos_to_floor | 0 | inherited from the handover, not reviewed |
 | `001A08E0` | player_w33_d_calc_cam_dist_atten | 0 | inherited from the handover, not reviewed |
+| `001A0960` | Spell_EmitFloorSplash | 2 | spawns 16 particles (kind 0x57) 16 units off the given point at random headings and upward pitches, clipped at the floor below the point (the floorless Spell_EmitGroundSpray spawns 32) |
 | `001A0C08` | player_w33_d_get_target_hp_ratio | 0 | inherited from the handover, not reviewed |
 | `001A0C60` | player_w33_d_emit_target_aura | 0 | inherited from the handover, not reviewed |
 | `001A0D90` | player_w33_d_get_target_scale | 0 | inherited from the handover, not reviewed |
