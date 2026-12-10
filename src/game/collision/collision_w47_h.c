@@ -6,8 +6,8 @@
 #include "game/math.h"
 #include "game/collision.h"
 #include "game/core.h"
+#include "sdk/math.h"
 
-extern f32 sqrtf(f32 value);
 extern void collision_act_a_steer_approach(void *ctrl, void *actor);
 extern void effect_set_origin(void *ctrl, f32 *pos);
 extern f32 entity_ctrl_add_forward_xz_vel(void *ctrl, f32 speed, f32 max_speed);

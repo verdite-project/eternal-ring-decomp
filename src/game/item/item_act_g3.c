@@ -1,6 +1,7 @@
 /* Particle pool allocation and particle velocity/position initializers. */
 #include "common.h"
 #include "item/item_act_g.h"
+#include "sdk/stdlib.h"
 
 void item_act_g_spawn_particles(s32 count, s32 type, ItemActGVec4 *pos, s32 extra_0, s32 extra_1,
         s32 extra_2, s32 extra_3) {

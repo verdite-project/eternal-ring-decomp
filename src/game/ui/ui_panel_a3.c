@@ -1,6 +1,7 @@
 /* Flame orb spell initialization (part 3: 0x001B7230). */
 #include "common.h"
 #include "ui/ui_panel_a.h"
+#include "sdk/stdlib.h"
 
 void ui_panel_a_init_flame_orb(UiPanelASpell *spell) {
     f32 angle;

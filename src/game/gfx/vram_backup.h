@@ -23,7 +23,6 @@ typedef struct sceGsLoadImage {
 extern u8 D_002CEAC0[];
 extern u8 D_002EEAC0[];
 
-extern void FlushCache(s32 mode);
 extern void sceGsSetDefStoreImage(sceGsStoreImage *transfer, s16 vram_addr, s16 buf_width,
         s16 pixel_mode, s16 origin_x, s16 origin_y, s16 width, s16 height);
 extern s32 sceGsExecStoreImage(sceGsStoreImage *transfer, void *dst);

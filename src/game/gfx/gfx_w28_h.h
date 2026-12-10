@@ -18,6 +18,5 @@ typedef struct {
     f32 vec_40[4]; /* 0x40 */
 } GfxW28HPartDraw;
 
-extern void FlushCache(s32 mode);
 void gfx_w28_h_send_vif1_part(GfxW28HPartDraw *part);
 #endif

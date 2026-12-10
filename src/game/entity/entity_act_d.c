@@ -3,11 +3,10 @@
 #include "entity/entity_act_d.h"
 #include "sdk/math.h"
 #include "game/entity.h"
+#include "sdk/stdlib.h"
 
 extern f32 entity_act_h_ease_angle_toward(
         f32 *value, f32 target, f32 rate); /* match: retail returns f32 step delta */
-extern s32 rand(void);
-extern f32 sinf(f32 angle);
 extern f64 fabs(f64 value);
 
 u16 entity_act_d_get_parent_id(EntityActDCtrl *ctrl) {

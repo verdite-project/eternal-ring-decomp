@@ -2,6 +2,7 @@
 #include "common.h"
 #include "save/save_w32_i.h"
 #include "game/math.h"
+#include "sdk/math.h"
 
 void save_w32_i_clear_active(SaveW32ICmd *cmd) {
     cmd->active = 0;

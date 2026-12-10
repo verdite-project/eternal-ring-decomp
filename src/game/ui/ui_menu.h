@@ -64,7 +64,6 @@ extern const Vec4 D_003560D0;
 extern ModelInstance *stage_actor_model_slots;
 
 extern s32 effect_w29_b_get_target_bounds(void *probe_pos, f32 *out_a, f32 *out_b, f32 radius);
-extern f32 acosf(f32 value);
 void ui_menu_effect_clear_active_flag(UiMenuSpell *spell);
 s32 ui_menu_effect_check_target_flag40(UiMenuSpell *spell);
 s32 ui_menu_effect_check_target_flag20(UiMenuSpell *spell);

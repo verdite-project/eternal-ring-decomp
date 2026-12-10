@@ -4,10 +4,8 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "sdk/math.h"
 
-extern f32 cosf(f32 angle);
-extern f32 sinf(f32 angle);
-extern f32 sqrtf(f32 value);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
 

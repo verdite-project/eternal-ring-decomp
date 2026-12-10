@@ -1,6 +1,7 @@
 /* Ring spell meteor effect initializer (part 1: 0x001B39E0). */
 #include "common.h"
 #include "ui/ui_panel_d.h"
+#include "sdk/stdlib.h"
 
 void ui_panel_d_init_meteor(UiPanelDSpell *spell) {
     f32 angle;

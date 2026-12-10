@@ -20,8 +20,5 @@ extern TexOpsCStageControl *stage_control;
 extern TexOpsCCallback model_slot_callbacks[];
 
 extern void Vu0_ApplyMatrixNoTranslate(f32 *dst, void *matrix, f32 *vec);
-extern f32 atan2f(f32 y, f32 x);
-extern void *memset(void *dst, s32 fill, u32 size);
-extern f32 sqrtf(f32 value);
 s32 tex_ops_c_is_anim_finished(ModelInstance *model);
 #endif

@@ -3,6 +3,7 @@
 #include "entity/entity_act_f.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "sdk/stdlib.h"
 
 void entity_act_f_idle_turn(EntityActFCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {

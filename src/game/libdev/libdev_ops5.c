@@ -2,6 +2,7 @@
 #include "libdev/libdev_ops.h"
 #include "game_work.h"
 #include "game/libdev.h"
+#include "sdk/stdlib.h"
 
 s32 craft_roll_variant(s32 mode, s32 tier) {
     u32 idx;

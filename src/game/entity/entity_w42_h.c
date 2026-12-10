@@ -1,6 +1,7 @@
 /* Wing-boss distance-band action selection dispatch (0x00132CF8 - 0x00132E7F). */
 #include "common.h"
 #include "entity/entity_w42_h.h"
+#include "sdk/stdlib.h"
 
 void entity_w42_h_select_band_action(EntityW42HCtrl *ctrl) {
     s32 roll;

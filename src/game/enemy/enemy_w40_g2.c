@@ -4,6 +4,7 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "sdk/math.h"
 
 void enemy_w40_g_update_tail_aim(EnemyW40GCtrl *ctrl, ModelInstance *actor) {
     f32 aim_pos[4];

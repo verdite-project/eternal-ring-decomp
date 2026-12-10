@@ -25,6 +25,4 @@ typedef struct {
 extern GameLoopADisplayEnv *stage_control;
 extern u32 D_01ADC700[];
 extern u32 D_01ADC890[];
-
-extern void FlushCache(s32 mode);
 #endif

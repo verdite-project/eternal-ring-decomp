@@ -2,6 +2,7 @@
 #include "common.h"
 #include "sdk/eeregs.h"
 #include "gfx/gfx_w28_h.h"
+#include "sdk/eekernel.h"
 
 void gfx_w28_h_send_vif1_part(GfxW28HPartDraw *part) {
     u32 chain[32];

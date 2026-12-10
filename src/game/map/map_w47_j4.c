@@ -2,8 +2,8 @@
 #include "common.h"
 #include "map/map_w47_j.h"
 #include "actor.h"
+#include "sdk/math.h"
 
-extern f32 atan2f(f32 y, f32 x);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
 

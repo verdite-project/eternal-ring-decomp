@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui/ui_ops.h"
 #include "game/ui.h"
+#include "sdk/eekernel.h"
 
 /* Polls CDVD transfer completion without blocking. */
 s32 CdArchive_PollSync(void) {

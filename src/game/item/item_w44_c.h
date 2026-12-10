@@ -30,7 +30,6 @@ typedef struct {
     u8 pad_84[0x0C]; /* 0x84 */
 } ItemW44CEffect;
 
-extern f32 atan2f(f32 y, f32 x);
 void item_w44_c_copy_block64(ItemW44CBlock64 *src, ItemW44CBlock64 *dst);
 s32 item_w44_c_find_active_part(ItemW44CPartModel *model);
 void item_w44_c_aim_effect_xz(ItemW44CEffect *effect, f32 *target_pos);

@@ -41,7 +41,6 @@ extern TexOpsAMemoryArena *memory_arena;
 extern s32 D_0035B8E4;
 extern sceGsLoadImage tex_gs_load_image;
 
-extern void FlushCache(s32 mode);
 extern s32 System_GuardCheckStubA(s32 guard_flag, u8 *target);
 extern s32 printf(const s8 *fmt, ...);
 extern u8 *func_001126A0(u8 *data, TexOpsAModelInstance *model, s32 relocate);

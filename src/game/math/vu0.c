@@ -10,6 +10,7 @@
 #include "game/math.h"
 #include "game/math.h"
 #include "game/math.h"
+#include "game/math.h"
 
 static f32 s_vu0_vf[32][4] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },

@@ -60,7 +60,6 @@ extern CdArchiveEntry cd_archive_entries[];
 extern McSaveWork mc_save_work;
 extern u8 D_00356550[];
 
-extern void FlushCache(s32 mode);
 /* match: func_001C16C0 returns s32 busy status (boot_data.c/texture_upload.c ignore return) */
 extern s32 func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 #endif

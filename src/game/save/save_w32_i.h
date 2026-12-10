@@ -35,8 +35,6 @@ extern GameWork game_work_state;
 extern u8 D_001FFAA3[];
 extern SaveW32ICameraAnchor save_camera_anchor;
 
-extern f32 atan2f(f32 y, f32 x);
-extern s32 rand(void);
 extern void save_w32_j_write_target_s32(s32 *target, s32 value);
 extern void save_w32_j_write_target_f32(s32 *dst, f64 value);
 void save_w32_i_clear_active(SaveW32ICmd *cmd);

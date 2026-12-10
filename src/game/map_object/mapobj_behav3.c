@@ -8,9 +8,8 @@
 #include "game/map_object.h"
 #include "game/math.h"
 #include "game/entity.h"
+#include "sdk/math.h"
 
-extern f32 cosf(f32 x);
-extern f32 sinf(f32 x);
 extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);

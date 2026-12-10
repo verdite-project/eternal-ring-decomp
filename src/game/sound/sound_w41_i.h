@@ -40,6 +40,4 @@ extern SoundW41IBgmPack *bgm_pack_header;
 extern s32 bgm_load_step;
 extern s32 bgm_transfer_substep;
 extern s32 bgm_voice_upload_substep;
-
-extern void FlushCache(s32 mode);
 #endif

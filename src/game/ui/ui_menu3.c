@@ -4,6 +4,7 @@
 #include "game/ui.h"
 #include "game/gfx.h"
 #include "game/math.h"
+#include "sdk/math.h"
 
 u64 ui_menu_effect_check_target_flag80(UiMenuSpell *spell) {
     UiMenuTargetSlot *target;

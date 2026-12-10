@@ -4,9 +4,6 @@
 #include "sdk/math.h"
 #include "game/collision.h"
 
-extern f32 sqrtf(f32 value);
-extern f32 atan2f(f32 y, f32 x);
-
 #define WRAP_SIGNED_ANGLE(expr) \
     (((expr) + TWO_PI) - (f32)(s32)(((expr) + TWO_PI) / TWO_PI) * TWO_PI - PI)
 

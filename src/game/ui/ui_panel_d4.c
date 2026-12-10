@@ -1,6 +1,8 @@
 /* Ring spell core orb initializer and update handler (part 4: 0x001B4BE8 - 0x001B4DA8). */
 #include "common.h"
 #include "ui/ui_panel_d.h"
+#include "sdk/math.h"
+#include "sdk/string.h"
 
 void ui_panel_d_init_core_orb(UiPanelDSpell *spell) {
     item_w44_c_copy_block64((s32 *)&effect_particle_params, &spell->max_timer);

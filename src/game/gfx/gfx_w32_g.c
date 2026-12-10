@@ -4,6 +4,7 @@
 #include "gfx/gs.h"
 #include "gfx/gfx_w32_g.h"
 #include "game/gfx.h"
+#include "sdk/eekernel.h"
 
 void gfx_w32_g_copy_vram_1_to_0(void) {
     GfxW32GGifPacket packet;

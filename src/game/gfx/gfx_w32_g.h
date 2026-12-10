@@ -20,6 +20,4 @@ typedef struct {
     GfxW32GGifTag tag;
     u32 data[128];
 } GfxW32GGifPacket;
-
-extern void FlushCache(s32 mode);
 #endif

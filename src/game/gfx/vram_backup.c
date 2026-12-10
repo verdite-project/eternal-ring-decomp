@@ -3,6 +3,7 @@
 #include "sdk/eeregs.h"
 #include "gfx/vram_backup.h"
 #include "game/gfx.h"
+#include "sdk/eekernel.h"
 
 #define VRAM_WAIT_TRANSFER_IDLE()                                                       \
     do {                                                                                \

@@ -34,7 +34,6 @@ extern s32 D_0035C548;
 extern s8 item_format_text_buf[];
 extern u8 D_01ADEEB0[];
 
-extern void FlushCache(s32 mode);
 extern u8 *Texture_UploadTableMode1(s32 guard_flag, u8 *base, s32 upload);
 extern void func_001C16C0(s32 guard_flag, u8 *base, s32 flags, s32 mode);
 void item_act_h_step_particle_lerp(ItemActHParticle *particle);

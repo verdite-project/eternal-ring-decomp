@@ -24,8 +24,6 @@ typedef struct {
     f32 *target_pos; /* 0x130 */
 } EnemyW40GCtrl;
 
-extern f32 cosf(f32 angle);
-extern f32 sinf(f32 angle);
 extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, EnemyW40GAimLimits *limits, f32 rate);
 extern void func_0012DF90(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,

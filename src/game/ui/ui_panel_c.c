@@ -1,6 +1,7 @@
 /* Wind blade spell initialization (part 1: 0x001B0270). */
 #include "common.h"
 #include "ui/ui_panel_c.h"
+#include "sdk/stdlib.h"
 
 void ui_panel_c_init_wind_blade(UiPanelCSpell *spell) {
     f32 rot_x;

@@ -3,6 +3,8 @@
 #include "gfx/tex_ops_c.h"
 #include "actor.h"
 #include "game/gfx.h"
+#include "sdk/math.h"
+#include "sdk/string.h"
 
 void tex_ops_c_calc_part_angles(ModelInstance *model, s32 part_id, f32 *out_angles) {
     s8 unused_buf[0x40];

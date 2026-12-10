@@ -3,9 +3,7 @@
 #include "map/map_w46_f.h"
 #include "actor.h"
 #include "game/entity.h"
-
-extern f32 cosf(f32 angle);
-extern f32 sinf(f32 angle);
+#include "sdk/math.h"
 
 void map_w46_f_calc_swoop_arc(MapW46FCtrl *ctrl) {
     f32 goal[4];

@@ -61,8 +61,6 @@ extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
 extern void func_00178700(
         s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
 extern void func_001C16C0(s32 entry_index, s8 *dst_buf, s32 sector_count, s32 sync_wait);
-extern f32 sinf(f32 angle);
-extern s32 rand(void);
 extern s32 printf(const s8 *fmt, ...);
 void item_act_g_interp_point(ItemActGInterp *interp);
 void item_act_g_spawn_particles(
