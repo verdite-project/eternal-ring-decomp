@@ -1702,6 +1702,7 @@ enemy_wyvern_action_hover = 0x00156E08; // type:func
 enemy_wyvern_action_descend = 0x00156F28; // type:func
 enemy_wyvern_action_recoil = 0x00156F80; // type:func
 enemy_w40_g_update_wing_aim = 0x00157018; // type:func
+enemy_wyvern_aim_body_chain = 0x001570F8; // type:func
 enemy_w40_g_update_tail_aim = 0x00157258; // type:func
 enemy_wyvern_aim_wing = 0x001573D0; // type:func
 enemy_wyvern_reset_swim = 0x00157440; // type:func

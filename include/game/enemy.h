@@ -11,6 +11,10 @@ extern f32 D_0035BF90;
 extern f32 D_003302A0[4];
 
 extern void (*D_003306D8[])(void *wave);
+
+extern f32 D_00330380[7][4];
+extern f32 D_003303F0[7];
+
 void enemy_act_b_noop(void);
 void enemy_debug_menu_noop(void);
 void shockwave_update_all(void);
@@ -101,6 +105,7 @@ void enemy_w30_a_wyvern_alert(ActorCtrl *ctrl);
 void enemy_w30_a_wyvern_chase(ActorCtrl *ctrl);
 void enemy_w40_g_update_wing_aim(ActorCtrl *ctrl);
 void enemy_w40_g_update_tail_aim(ActorCtrl *ctrl, ModelInstance *actor);
+void enemy_wyvern_aim_body_chain(ModelInstance *actor, f32 (*targets)[4]);
 s32 enemy_w44_i_count_active_spawns(ActorCtrl *ctrl);
 void enemy_w44_i_deactivate_spawns(ActorCtrl *ctrl);
 void enemy_w44_i_hop_step(ActorCtrl *ctrl);

@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 70 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 54 |
-| 1 | subsystem clear, exact role guessed | 1 |
+| 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -161,6 +161,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00159830` | `func_00159830` - -> `Particle_InitColorFade` 2 | Sets the timer to duration and turns the target colour in the work area into a per-frame step over the frames from duration to fade_start. |
 | 2026-12-10 | `00152980` | `func_00152980` - -> `Orb_Init` 2 | effect_orb_enter queues it as the first step; it installs the orb update, hit, child-hit and damage handlers, clears the linked bone effect and picks the first mode with effect_orb_choose_mode. |
 | 2026-12-10 | `00158480` | `func_00158480` - -> `shockwave_spawn` 2 | takes the first free entry of the 32-entry shockwave pool (D_00205B70, run by shockwave_update_all), fills type, position, direction, strength, radius and duration, calls the type init from D_003306D8 and returns the entry (NULL when full) |
+| 2026-12-10 | `001570F8` | `func_001570F8` - -> `enemy_wyvern_aim_body_chain` 1 | the wyvern update (on_update set by func_00155CA8) fills seven points from bones 13-18 at ground height and passes them here; it aims bones 12-18 one after another, each from its parent bone, at the point mirrored through the bone, with per-bone limits and rates, rebuilding each bone matrix |
 
 ## Functions
 
@@ -1191,6 +1192,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00156F28` | enemy_wyvern_action_descend | 0 | inherited from the handover, not reviewed |
 | `00156F80` | enemy_wyvern_action_recoil | 0 | inherited from the handover, not reviewed |
 | `00157018` | enemy_w40_g_update_wing_aim | 0 | inherited from the handover, not reviewed |
+| `001570F8` | enemy_wyvern_aim_body_chain | 1 | the wyvern update (on_update set by func_00155CA8) fills seven points from bones 13-18 at ground height and passes them here; it aims bones 12-18 one after another, each from its parent bone, at the point mirrored through the bone, with per-bone limits and rates, rebuilding each bone matrix |
 | `00157258` | enemy_w40_g_update_tail_aim | 0 | inherited from the handover, not reviewed |
 | `001573D0` | enemy_wyvern_aim_wing | 0 | inherited from the handover, not reviewed |
 | `00157440` | enemy_wyvern_reset_swim | 0 | inherited from the handover, not reviewed |
