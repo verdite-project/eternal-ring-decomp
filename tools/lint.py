@@ -975,8 +975,18 @@ def main():
             findings[name] = [f for f in findings[name] if mine(f[0])]
             findings["sdk:" + name] = sdk_part
 
+    # A D_ placeholder for data no unit owns yet is honest (rule 5), also in new code: in a
+    # file that is not legacy it is reported on the info line, not held to the floor.
+    legacy_files = read_legacy()
+    new_d_refs = 0
+    if legacy_files is not None and "d_refs" in findings:
+        kept = [f for f in findings["d_refs"] if f[0] not in game_set or f[0] in legacy_files]
+        new_d_refs = len(findings["d_refs"]) - len(kept)
+        findings["d_refs"] = kept
+
     counts = {k: len(findings[k]) for k in DESCRIPTIONS if k in findings}
-    extra = {"c_files": sum(s.rel.endswith(".c") and s.rel.startswith("src/game/") for s in game),
+    extra = {"d_refs_new": new_d_refs,
+             "c_files": sum(s.rel.endswith(".c") and s.rel.startswith("src/game/") for s in game),
              "func_names": sum(len(re.findall(r"\bfunc_[0-9A-F]{8}\b", s.code)) for s in game)}
     for name, fn in info.items():
         extra[name] = sum(len(fn(s)) for s in game)

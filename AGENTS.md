@@ -129,7 +129,10 @@ checks arrived, and they only go down:
 
 `--update` never raises a floor. Raising one is a hand edit to `config/lint_floors.txt`, with
 the reason in the commit message. A game `.c` or `.h` that is not listed in
-`config/lint_legacy.txt` is new and must have no finding at all.
+`config/lint_legacy.txt` is new and must have no finding at all. The one exception is a
+`D_<ADDR>` placeholder for data no unit owns yet (rule 5): in a new file it is counted on the
+info line as `d_refs_new`, not as a finding. Name the object instead whenever the code shows
+what it is.
 
 ## Notes on ee-gcc carried over from another project
 
