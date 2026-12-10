@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 83 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 176 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 177 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1815 |
 
@@ -302,6 +302,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00169D28` | `sound_w49_i_draw_hline` 0 -> `UiBorder_DrawHLine` 2 | Horizontal twin of UiBorder_DrawVLine: a strip of UI image 6 one pixel tall and width wide at (x, y); StatusPanel_DrawStats draws its separator lines with it |
 | 2026-12-10 | `00168CD8` | `item_act_b_draw_element_badge` 0 -> `StatusPanel_DrawStatBadge` 2 | Draws the 16x8 badge image 11 + stat index (indices 1 and 3 swapped) at (x, y); func_001694A0 calls it for the seven stat rows of the status panel |
 | 2026-12-10 | `00169480` | `item_act_b_get_stat_color` 0 -> `StatusPanel_PickStatColor` 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; func_001694A0 colours each stat value with it |
+| 2026-12-10 | `00165B48` | `func_00165B48` - -> `RingMenu_BuildCategoryList` 2 | Fills ring_menu_list_entries with the owned rings whose RingDef.unk_06 equals the given category, the count reduced by the copies in game_work_state.equipped_rings when asked; same list layout as ring_build_owned_list |
 
 ## Functions
 
@@ -1601,6 +1602,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00165420` | RingMenu_Init | 2 | Sets ring_menu_work to the start state of the given mode, resets the menu cursor, sums the learned magic levels, clears the equip slots and the ring menu buffer it is given and points ring_menu_list_entries into it |
 | `00165580` | RingMenu_Update | 2 | Calls the ring_menu_state_handlers entry for ring_menu_work.state each frame, draws the menu prompts and counts frames while the result is not negative, returns ring_menu_work.result |
 | `00165670` | ring_draw_menu_prompts | 0 | inherited from the handover, not reviewed |
+| `00165B48` | RingMenu_BuildCategoryList | 2 | Fills ring_menu_list_entries with the owned rings whose RingDef.unk_06 equals the given category, the count reduced by the copies in game_work_state.equipped_rings when asked; same list layout as ring_build_owned_list |
 | `00165CA0` | ring_build_owned_list | 0 | inherited from the handover, not reviewed |
 | `00165D68` | sound_w47_e_build_item_list | 0 | inherited from the handover, not reviewed |
 | `00165E08` | ring_build_magic_list | 0 | inherited from the handover, not reviewed |

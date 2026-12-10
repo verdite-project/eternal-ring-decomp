@@ -64,10 +64,6 @@ typedef struct {
     char desc[0xA8];
 } RingDef;
 
-/* spell_entry_table is read as bytes: ring id << 8 is added to the table, which indexing a
-   RingDef array does not reproduce (as SPELL_DEF in actor.h). */
-#define RING_DEF(id) ((RingDef *)(spell_entry_table + ((id) << 8)))
-
 /* A ring menu step, called once a frame for the current ring_menu_work.state. */
 typedef void (*RingMenuStateFn)(void);
 
@@ -76,7 +72,7 @@ extern RingMenuStateFn ring_menu_state_handlers[];
 extern RingMenuBuffer *ring_menu_buffer;
 extern RingMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
-extern u8 *spell_entry_table;
+extern RingDef *spell_entry_table;
 extern s8 ring_owned_counts[128];
 /* the level of each magic spell learned, 0 = not learned */
 extern s8 magic_level_table[64];
@@ -100,6 +96,7 @@ void ring_format_item_code(s32 param0, s32 param1, s8 *suffix, s32 code_num);
 void RingMenu_Init(s32 mode, void *buffer);
 s32 RingMenu_Update(void);
 void ring_draw_menu_prompts(void);
+void RingMenu_BuildCategoryList(s32 category, s32 skip_equipped);
 void ring_build_owned_list(void);
 void ring_build_magic_list(void);
 void ring_build_shop_list(s32 shop_idx);

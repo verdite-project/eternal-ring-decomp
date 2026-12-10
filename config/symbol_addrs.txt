@@ -1971,6 +1971,7 @@ Ui_InitImageTable = 0x001653E0; // type:func
 RingMenu_Init = 0x00165420; // type:func
 RingMenu_Update = 0x00165580; // type:func
 ring_draw_menu_prompts = 0x00165670; // type:func
+RingMenu_BuildCategoryList = 0x00165B48; // type:func
 ring_build_owned_list = 0x00165CA0; // type:func
 sound_w47_e_build_item_list = 0x00165D68; // type:func
 ring_build_magic_list = 0x00165E08; // type:func

@@ -25,29 +25,29 @@ void core_w32_d_reset_stage_and_spells(void) {
     func_001220A0();
     if (player_render_work.aura_timer_a != 0) {
         saved_timer = player_render_work.aura_timer_a;
-        effect_w29_b_spawn_spell(SPELL_DEF(RING_DEF(0x55)->spell_idx)->spell_id, game_camera.pos,
-                game_camera.rot, (s32)RING_DEF(0x55)->payload, 0x100);
+        effect_w29_b_spawn_spell(SPELL_DEF(spell_entry_table[0x55].spell_idx)->spell_id,
+                game_camera.pos, game_camera.rot, (s32)spell_entry_table[0x55].payload, 0x100);
         player_render_work.aura_timer_a = saved_timer;
     }
 
     if (player_render_work.aura_timer_b != 0) {
         saved_timer = player_render_work.aura_timer_b;
-        effect_w29_b_spawn_spell(SPELL_DEF(RING_DEF(0x2F)->spell_idx)->spell_id, game_camera.pos,
-                game_camera.rot, (s32)RING_DEF(0x2F)->payload, 0x100);
+        effect_w29_b_spawn_spell(SPELL_DEF(spell_entry_table[0x2F].spell_idx)->spell_id,
+                game_camera.pos, game_camera.rot, (s32)spell_entry_table[0x2F].payload, 0x100);
         player_render_work.aura_timer_b = saved_timer;
     }
 
     if (player_render_work.aura_timer_c != 0) {
         saved_timer = player_render_work.aura_timer_c;
-        effect_w29_b_spawn_spell(SPELL_DEF(RING_DEF(0x42)->spell_idx)->spell_id, game_camera.pos,
-                game_camera.rot, (s32)RING_DEF(0x42)->payload, 0x100);
+        effect_w29_b_spawn_spell(SPELL_DEF(spell_entry_table[0x42].spell_idx)->spell_id,
+                game_camera.pos, game_camera.rot, (s32)spell_entry_table[0x42].payload, 0x100);
         player_render_work.aura_timer_c = saved_timer;
     }
 
     if (player_render_work.aura_timer_d != 0) {
         saved_timer = player_render_work.aura_timer_d;
-        effect_w29_b_spawn_spell(SPELL_DEF(RING_DEF(0x44)->spell_idx)->spell_id, game_camera.pos,
-                game_camera.rot, (s32)RING_DEF(0x44)->payload, 0x100);
+        effect_w29_b_spawn_spell(SPELL_DEF(spell_entry_table[0x44].spell_idx)->spell_id,
+                game_camera.pos, game_camera.rot, (s32)spell_entry_table[0x44].payload, 0x100);
         player_render_work.aura_timer_d = saved_timer;
     }
 }

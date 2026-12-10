@@ -23,7 +23,6 @@ typedef struct {
     s32 pad; /* 0x0C */
 } CoreW44BSpriteVertex;
 
-extern u8 D_001FFAF2[];
 extern u8 D_00204360[];
 extern u32 memory_work_buf_primary[];
 extern u32 memory_arena_primary_size;

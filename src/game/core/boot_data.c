@@ -47,7 +47,7 @@ void Boot_LoadCommonArchive(u8 *archive_buf) {
     Ui_InitImageTable(archive_buf + entries[1]->offset);
     D_0035B8D4 = archive_buf + entries[2]->offset;
     spell_def_table = archive_buf + entries[3]->offset;
-    spell_entry_table = archive_buf + entries[4]->offset;
+    spell_entry_table = (RingDef *)(archive_buf + entries[4]->offset);
     ring_info_table = archive_buf + entries[5]->offset;
     item_info_table = archive_buf + entries[6]->offset;
     magic_info_table = archive_buf + entries[7]->offset;
