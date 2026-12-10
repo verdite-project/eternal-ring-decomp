@@ -128,9 +128,9 @@ typedef struct ScriptVm {
 /* A script variable at a byte address, read or written at the width of its type word. */
 #define SCRIPT_VAR(addr, type) (*(type *)(addr))
 
-extern s8 D_001FF990;
-extern s8 D_001FF991;
-extern s8 D_001FF992;
+extern s8 D_001FF990[];
+extern s8 D_001FF991[];
+extern s8 D_001FF992[];
 extern s8 D_001FF993[];
 extern s8 D_001FF994[];
 extern s8 D_001FF99A[];
@@ -153,6 +153,9 @@ void func_001BE250(ScriptCmd *cmd);
 s32 script_vm_is_active(s32 slot_idx);
 u32 *script_vm_skip_op(u32 *code);
 s32 func_001BCF68(ScriptVm *script);
+s32 func_001BD028(void);
+s32 func_001BD0C0(void);
+s32 func_001BD158(ScriptVm *vm);
 s32 save_w41_a_update_slots(ScriptVm *script);
 s32 save_w41_a_step_vm(ScriptVm *script);
 s32 func_001BD4C0(ScriptVm *script, u32 *code);

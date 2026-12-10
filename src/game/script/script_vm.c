@@ -66,8 +66,50 @@ u32 *script_vm_skip_op(u32 *code) {
     return code;
 }
 
-INCLUDE_ASM(func_001BD028);
-INCLUDE_ASM(func_001BD0C0);
+s32 func_001BD028(void) {
+    u8 reserved[0x30]; /* unused: retail reserves the stack space */
+    ScriptVm *vm;
+    s32 i;
+
+    (void)reserved;
+    D_0035C54C = 0;
+    for (i = 0; i < 24; i++) {
+        vm = &script_vm_contexts[i];
+        if (vm->script_id != 0) {
+            script_vm_current = vm;
+            do {
+                if (func_001BD158(vm) != 0) {
+                    break;
+                }
+            } while (save_w41_a_step_vm(vm) != 0);
+        }
+    }
+
+    return D_0035C54C;
+}
+
+s32 func_001BD0C0(void) {
+    u8 reserved[0x30]; /* unused: retail reserves the stack space */
+    ScriptVm *vm;
+    s32 i;
+
+    (void)reserved;
+    D_0035C54C = 0;
+    for (i = 0; i < 24; i++) {
+        vm = &script_vm_contexts[i];
+        if (vm->script_id != 0) {
+            script_vm_current = vm;
+            do {
+                if (save_w41_a_update_slots(vm) != 0) {
+                    break;
+                }
+            } while (save_w41_a_step_vm(vm) != 0);
+        }
+    }
+
+    return D_0035C54C;
+}
+
 INCLUDE_ASM(func_001BD158);
 
 s32 save_w41_a_update_slots(ScriptVm *script) {
