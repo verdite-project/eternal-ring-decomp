@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 263 |
-| 1 | subsystem clear, exact role guessed | 62 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 264 |
+| 1 | subsystem clear, exact role guessed | 63 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -462,6 +462,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001AC280` | `func_001AC280` - -> `FactionPillarSpell_Fly` 2 | State 1 of the faction pillar spell (state table D_0034C740): as FactionSpell_Fly with two extra spark particles (0x22) and target data flag 0x20 blocking the hit. |
 | 2026-12-10 | `001AC4C8` | `func_001AC4C8` - -> `FactionPillarSpell_RingTarget` 1 | State 2 of the faction pillar spell: FactionSpell_RingTarget with the second probe and sine helpers, plus one tall particle (0x56) at the target each frame. |
 | 2026-12-10 | `001ADA10` | `func_001ADA10` - -> `LastingSpell_Fly` 2 | State 1 of the lasting spell (state table D_0034C760): runs the move step, trail particles 0x5E and every 8 frames 0x5F; on a hit unless the target data has flag 0x80 or the spell already has a sibling it plays sound 0x1F5 and starts state 2 for 901 frames, otherwise state 4. |
+| 2026-12-10 | `001AB760` | `func_001AB760` - -> `SeekSpell_DestroyTarget` 2 | State 2 of the seek spell (after SeekSpell_Chase reaches its target spell): clears the target spell, stops its sound slot, and bursts 24 sparks (0x22) and 4 flashes (kind 1) at the spell. |
+| 2026-12-10 | `001AB1C8` | `func_001AB1C8` - -> `RingSeal_EmitSideGlows` 1 | Called by ring_act_seal_hold with the timer: spawns two particles (kind 0x76) 32 above the spell, turned 90 degrees either side of its yaw, faded in over the first 60 frames. |
 
 ## Functions
 
@@ -2259,11 +2261,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A91A8` | ring_cast_a_probe_max_height | 0 | inherited from the handover, not reviewed |
 | `001A9210` | ring_cast_a_check_target_timeout | 0 | inherited from the handover, not reviewed |
 | `001AA4D8` | ring_cast_a_snap_to_target_center | 0 | inherited from the handover, not reviewed |
+| `001AB1C8` | RingSeal_EmitSideGlows | 1 | Called by ring_act_seal_hold with the timer: spawns two particles (kind 0x76) 32 above the spell, turned 90 degrees either side of its yaw, faded in over the first 60 frames. |
 | `001AB410` | ring_cast_i_sync_target_pos | 0 | inherited from the handover, not reviewed |
 | `001AB480` | SeekSpell_Init | 2 | Init table entry of the seek spell (its update and states are ring_cast_i_spell_a_update/_seek): offsets and binds the spell, 600-frame timer, random pitch and yaw. |
 | `001AB540` | ring_cast_i_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `001AB5B0` | ring_cast_i_spell_a_seek | 0 | inherited from the handover, not reviewed |
 | `001AB6C8` | SeekSpell_Chase | 2 | Seek spell state 1 (after ring_cast_i_spell_a_seek): runs the move step, then func_001B8AF0: lost target goes back to seeking with the saved timer, a reach starts state 2 with sound 0x1F5. |
+| `001AB760` | SeekSpell_DestroyTarget | 2 | State 2 of the seek spell (after SeekSpell_Chase reaches its target spell): clears the target spell, stops its sound slot, and bursts 24 sparks (0x22) and 4 flashes (kind 1) at the spell. |
 | `001ABB20` | FactionSpell_Init | 1 | Init table entry whose states are func_001ABBB8 (launch), func_001ABC48 (flight, blocked by target data flag 0x40) and func_001ABE20 (hit effect that calls effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
 | `001ABB70` | ring_cast_i_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `001ABBB8` | FactionSpell_Launch | 1 | State 0 of the faction spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |

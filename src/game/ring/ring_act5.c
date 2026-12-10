@@ -11,7 +11,7 @@
 extern f32 effect_w29_b_calc_launch_pitch();
 
 void ring_act_seal_hold(Spell *spell) {
-    func_001AB1C8(spell, spell->timer);
+    RingSeal_EmitSideGlows(spell, spell->timer);
 }
 
 void ring_act_seal_fade(Spell *spell) {
