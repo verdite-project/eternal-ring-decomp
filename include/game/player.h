@@ -34,7 +34,7 @@ void player_motion_idle_blend(ActorCtrl *ctrl);
 void player_idle_enter(ActorCtrl *ctrl);
 void player_idle_wait(ActorCtrl *ctrl);
 void func_00134488(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00134790(ActorCtrl *ctrl, ModelInstance *actor);
+void Player_DebugMove(ActorCtrl *ctrl, ModelInstance *actor);
 void player_combat_pause(ActorCtrl *ctrl);
 void player_combat_check_reset(ActorCtrl *ctrl);
 void player_combat_on_event(ActorCtrl *ctrl);

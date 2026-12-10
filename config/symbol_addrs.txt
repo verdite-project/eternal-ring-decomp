@@ -1069,6 +1069,7 @@ player_enable_hit_handler = 0x00134690; // type:func
 player_record_hit = 0x001346D0; // type:func
 entity_w46_b_on_hit_reset_hp = 0x00134718; // type:func
 player_enter_debug_move = 0x00134730; // type:func
+Player_DebugMove = 0x00134790; // type:func
 player_init_combat = 0x001348B8; // type:func
 entity_w46_b_combat_wander = 0x00134958; // type:func
 player_find_alert_node = 0x00134B60; // type:func

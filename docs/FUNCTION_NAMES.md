@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 95 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 96 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -212,6 +212,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001378D8` | `func_001378D8` - -> `Stalker_KeepDistance` 2 | turns toward the target, damps the move speed when it points the wrong way, accelerates away (to -3) inside target_dist and toward (to 4) outside it, and moves forward; the stalker steps call it with their range thresholds and 210 |
 | 2026-12-10 | `001318D8` | `func_001318D8` - -> `Actor_AttachChild` 2 | appends child to the end of the parent child/sibling chain unless it is already there (as a node or a node child); entity_w49_c_init_controllers links each controller to its parent with it |
 | 2026-12-10 | `00136D88` | `func_00136D88` - -> `ModelCombat_TriggerArenaEffects` 2 | while channel 0 plays animation 1 it calls model_combat_arena_push for bone 21 at its frame 10 and for bone 18 at its frame 40 (bone effect inside the arena, sound either way); model_combat_pause calls it each frame |
+| 2026-12-10 | `00134790` | `func_00134790` - -> `Player_DebugMove` 2 | debug-pad free move: steps the actor 50 units forward/back/sideways/up/down and turns it by one degree per button, saves its position to anchor_pos and restores it on a button press; player_enter_debug_move starts it |
 
 ## Functions
 
@@ -609,6 +610,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001346D0` | player_record_hit | 0 | inherited from the handover, not reviewed |
 | `00134718` | entity_w46_b_on_hit_reset_hp | 0 | inherited from the handover, not reviewed |
 | `00134730` | player_enter_debug_move | 0 | inherited from the handover, not reviewed |
+| `00134790` | Player_DebugMove | 2 | debug-pad free move: steps the actor 50 units forward/back/sideways/up/down and turns it by one degree per button, saves its position to anchor_pos and restores it on a button press; player_enter_debug_move starts it |
 | `001348B8` | player_init_combat | 0 | inherited from the handover, not reviewed |
 | `00134958` | entity_w46_b_combat_wander | 0 | inherited from the handover, not reviewed |
 | `00134B60` | player_find_alert_node | 0 | inherited from the handover, not reviewed |
