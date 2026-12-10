@@ -957,10 +957,7 @@ src/game/save/save_menu4.c
 src/game/save/save_menu5.c
 src/game/save/save_menu6.c
 src/game/save/save_menu7.c
-src/game/save/save_ops.c
 src/game/save/save_ops.h
-src/game/save/save_ops2.c
-src/game/save/save_ops3.c
 src/game/save/save_ops4.c
 src/game/save/save_ops5.c
 src/game/save/save_ops6.c
@@ -1017,8 +1014,6 @@ src/game/ui/ui_ops.c
 src/game/ui/ui_ops.h
 src/game/ui/ui_ops2.c
 src/game/ui/ui_ops3.c
-src/game/ui/ui_ops4.c
-src/game/ui/ui_ops5.c
 src/game/ui/ui_panel_a.c
 src/game/ui/ui_panel_a.h
 src/game/ui/ui_panel_a2.c
