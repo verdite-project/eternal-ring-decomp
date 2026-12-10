@@ -215,12 +215,14 @@ typedef struct {
 } ParticleWorkScalePulse;
 
 /* Kinds thrown along pitch_idx and yaw_idx that fall under gravity (thousandths of the base fall
-   per frame), shrink and fade in, then out from fade_start on: the gravity, the launch speed and
-   the velocity it gives, the shrink of the scale per frame and the colour change per frame. */
+   per frame), shrink and fade in, then out from fade_start on: the gravity, the flags (bit 8: no
+   quarter-turn on rot[0]), the launch speed and the velocity it gives, the shrink of the scale
+   per frame and the colour change per frame. */
 typedef struct {
     u8 pad_00[0x58];
     s32 gravity;
-    u8 pad_5C[0x14];
+    u8 pad_5C[0x10];
+    u32 flags;
     f32 speed;
     f32 vel[3];
     f32 shrink;

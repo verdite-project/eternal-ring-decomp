@@ -1854,6 +1854,7 @@ effect_fx_sprite_expand_update = 0x00161160; // type:func
 effect_fx_glow_b_init = 0x00161568; // type:func
 Particle_InitToss = 0x00161898; // type:func
 Particle_UpdateToss = 0x00161968; // type:func
+Particle_InitOrientedToss = 0x00161BC0; // type:func
 effect_fx_orient_from_vel = 0x00161E00; // type:func
 effect_fx_arc_update = 0x001621E0; // type:func
 effect_fx_float_ember_init = 0x00162698; // type:func

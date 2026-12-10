@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 100 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 101 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -218,6 +218,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015D2E0` | `func_0015D2E0` - -> `Particle_UpdateScalePulse` 3 | Sets scale[0..2] to base + amplitude * sin(2 pi * (frame counter mod period) / period) |
 | 2026-12-10 | `00161898` | `func_00161898` - -> `Particle_InitToss` 2 | Init callback of particle kind 55: sets pitch_idx/yaw_idx from rot[0..1] and the launch velocity speed * direction that Particle_UpdateToss moves it by |
 | 2026-12-10 | `00161968` | `func_00161968` - -> `Particle_UpdateToss` 2 | Update callback of kind 55: moves by the velocity, adds gravity (thousandths of 0.294) to it, shrinks the scale to zero, fades the colour in until fade_start and out after |
+| 2026-12-10 | `00161BC0` | `func_00161BC0` - -> `Particle_InitOrientedToss` 2 | Init callback of particle kind 56: launch velocity as Particle_InitToss, then a quarter turn on rot[0] unless flags bit 8 and rot[0] negated; the kind 56 update falls like Particle_UpdateToss and turns the particle along its velocity (effect_fx_orient_from_vel) |
 
 ## Functions
 
@@ -1400,6 +1401,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00161568` | effect_fx_glow_b_init | 0 | inherited from the handover, not reviewed |
 | `00161898` | Particle_InitToss | 2 | Init callback of particle kind 55: sets pitch_idx/yaw_idx from rot[0..1] and the launch velocity speed * direction that Particle_UpdateToss moves it by |
 | `00161968` | Particle_UpdateToss | 2 | Update callback of kind 55: moves by the velocity, adds gravity (thousandths of 0.294) to it, shrinks the scale to zero, fades the colour in until fade_start and out after |
+| `00161BC0` | Particle_InitOrientedToss | 2 | Init callback of particle kind 56: launch velocity as Particle_InitToss, then a quarter turn on rot[0] unless flags bit 8 and rot[0] negated; the kind 56 update falls like Particle_UpdateToss and turns the particle along its velocity (effect_fx_orient_from_vel) |
 | `00161E00` | effect_fx_orient_from_vel | 0 | inherited from the handover, not reviewed |
 | `001621E0` | effect_fx_arc_update | 0 | inherited from the handover, not reviewed |
 | `00162698` | effect_fx_float_ember_init | 0 | inherited from the handover, not reviewed |
