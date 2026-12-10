@@ -761,6 +761,13 @@ typedef struct SpellEffectState {
     Particle *effect;
 } SpellEffectState;
 
+/* Kinds spawned with a pointer to the eight element values they act with, where the others keep
+   `kind` (the heal spells pass it to func_001BBC00). */
+typedef struct SpellElemPower {
+    u8 pad_00[0x70];
+    s16 *elem_power;
+} SpellElemPower;
+
 /* Kinds whose target is another spell (a homing or absorbing spell). */
 typedef struct SpellTargetSpell {
     u8 pad_00[0x20];

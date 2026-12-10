@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 215 |
-| 1 | subsystem clear, exact role guessed | 13 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 219 |
+| 1 | subsystem clear, exact role guessed | 16 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -362,6 +362,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001942C8` | `func_001942C8` - -> `BarrierSpell_Update` 2 | update of spell kind 0x45 (D_0034BD68), whose init is BarrierSpell_Init: keeps the spell at the camera and draws the aura particle, faded in and out over the aura timer |
 | 2026-12-10 | `00191E10` | `func_00191E10` - -> `CureSpell_Update` 2 | update of spell kind 0x3D (D_0034BD68) whose init is map_zone_a_cure_init: spawns its two bursts at frames 110 and 80, plays its sounds, runs the flash and clears game_work_state.unk_272[0] (a status gate) at frame 60 |
 | 2026-12-10 | `001922C0` | `func_001922C0` - -> `CureSpell_Flash` 2 | called by CureSpell_Update below frame 80: a camera flash of colour (0, 24, 16) that rises over 16 frames and falls over 64 |
+| 2026-12-10 | `00191F10` | `func_00191F10` - -> `CureSpell_SpawnGlow` 1 | called once by CureSpell_Update at frame 110: spawns one screen sprite (particle kind 0x69/0x35, GS TEX0 in the spawn parameters) at the screen centre in palette colour 4 |
+| 2026-12-10 | `00192088` | `func_00192088` - -> `CureSpell_SpawnRings` 1 | called once by CureSpell_Update at frame 80: spawns three screen sprites (kind 0x2A/0x35) at the screen centre, growing to scale 4, 8 and 10, in palette colour 3 |
+| 2026-12-10 | `00192438` | `func_00192438` - -> `HealSpell_Update` 2 | update of spell kind 0x3E (init map_zone_a_heal_init_b): camera flash rising then falling, and at frame 60 player_add_hp with the element power of the spell (func_001BBC00) times 3.2 |
+| 2026-12-10 | `00192AB0` | `func_00192AB0` - -> `ScreenFlashSpell_Update` 2 | update of spell kind 0x3F (init player_w31_e_screen_flash_init): camera flash faded over player_render_work.aura_timer_b, a sprite every 32 frames (ScreenFlashSpell_SpawnSprite), ends with the timer |
+| 2026-12-10 | `00192BB0` | `func_00192BB0` - -> `ScreenFlashSpell_SpawnSprite` 1 | called every 32 frames by ScreenFlashSpell_Update: spawns one screen sprite (kind 0x69/0x35) at the screen centre in palette colour 4 |
+| 2026-12-10 | `001959D8` | `func_001959D8` - -> `PillarSpell_Swirl` 2 | state 1 of the pillar spell (D_0034C250[1], dispatched by map_spell_pillar_update): pillar burst at its start, swirl particles widening over 65 frames, sound at frame 60, then state 2 |
+| 2026-12-10 | `00195AD8` | `func_00195AD8` - -> `PillarSpell_Burst` 2 | state 2 of the pillar spell (D_0034C250[2]): func_001A2BE0 pairs every 4 frames, func_001A2820 and two sounds at frame 4, then state 3 |
 
 ## Functions
 
@@ -1922,9 +1929,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00191908` | map_zone_a_orb_update | 0 | inherited from the handover, not reviewed |
 | `00191DC8` | map_zone_a_cure_init | 0 | inherited from the handover, not reviewed |
 | `00191E10` | CureSpell_Update | 2 | update of spell kind 0x3D (D_0034BD68) whose init is map_zone_a_cure_init: spawns its two bursts at frames 110 and 80, plays its sounds, runs the flash and clears game_work_state.unk_272[0] (a status gate) at frame 60 |
+| `00191F10` | CureSpell_SpawnGlow | 1 | called once by CureSpell_Update at frame 110: spawns one screen sprite (particle kind 0x69/0x35, GS TEX0 in the spawn parameters) at the screen centre in palette colour 4 |
+| `00192088` | CureSpell_SpawnRings | 1 | called once by CureSpell_Update at frame 80: spawns three screen sprites (kind 0x2A/0x35) at the screen centre, growing to scale 4, 8 and 10, in palette colour 3 |
 | `001922C0` | CureSpell_Flash | 2 | called by CureSpell_Update below frame 80: a camera flash of colour (0, 24, 16) that rises over 16 frames and falls over 64 |
 | `001923D0` | map_zone_a_heal_init_b | 0 | inherited from the handover, not reviewed |
+| `00192438` | HealSpell_Update | 2 | update of spell kind 0x3E (init map_zone_a_heal_init_b): camera flash rising then falling, and at frame 60 player_add_hp with the element power of the spell (func_001BBC00) times 3.2 |
 | `001929F0` | player_w31_e_screen_flash_init | 0 | inherited from the handover, not reviewed |
+| `00192AB0` | ScreenFlashSpell_Update | 2 | update of spell kind 0x3F (init player_w31_e_screen_flash_init): camera flash faded over player_render_work.aura_timer_b, a sprite every 32 frames (ScreenFlashSpell_SpawnSprite), ends with the timer |
+| `00192BB0` | ScreenFlashSpell_SpawnSprite | 1 | called every 32 frames by ScreenFlashSpell_Update: spawns one screen sprite (kind 0x69/0x35) at the screen centre in palette colour 4 |
 | `00192D30` | player_w31_e_homing_spell_init | 0 | inherited from the handover, not reviewed |
 | `00192E18` | player_spell_track_update | 0 | inherited from the handover, not reviewed |
 | `00192EE8` | player_spell_rotate_dir_a | 0 | inherited from the handover, not reviewed |
@@ -1954,6 +1966,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001955D0` | map_spell_sky_fade | 0 | inherited from the handover, not reviewed |
 | `001956A0` | player_w49_h_spell_c_init | 0 | inherited from the handover, not reviewed |
 | `00195760` | map_spell_pillar_update | 0 | inherited from the handover, not reviewed |
+| `001959D8` | PillarSpell_Swirl | 2 | state 1 of the pillar spell (D_0034C250[1], dispatched by map_spell_pillar_update): pillar burst at its start, swirl particles widening over 65 frames, sound at frame 60, then state 2 |
+| `00195AD8` | PillarSpell_Burst | 2 | state 2 of the pillar spell (D_0034C250[2]): func_001A2BE0 pairs every 4 frames, func_001A2820 and two sounds at frame 4, then state 3 |
 | `00195DA8` | map_spell_pillar_fade | 0 | inherited from the handover, not reviewed |
 | `00195E78` | map_spell_pillar_hide_target | 0 | inherited from the handover, not reviewed |
 | `00195E88` | map_spell_pillar_sync_target | 0 | inherited from the handover, not reviewed |

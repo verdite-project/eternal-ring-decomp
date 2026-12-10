@@ -15,6 +15,20 @@ typedef struct {
     u32 ctrl;
 } ParticleParams;
 
+/* The spawn parameters as the screen sprite kind (0x35) reads them: the GS TEX0 register of the
+   sprite where the others keep life and fade (reached with PARTICLE_PARAMS_AS). */
+typedef struct {
+    u64 tex0;
+    s32 unk_08;
+    s32 unk_0C;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    u32 ctrl;
+} ParticleParamsSprite;
+
+#define PARTICLE_PARAMS_AS(params, type) ((type *)(params))
+
 /* The float spawn parameters that go with ParticleParams. */
 typedef struct {
     f32 unk_00;
