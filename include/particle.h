@@ -90,6 +90,13 @@ typedef struct Particle {
 /* A kind's init or update callback. */
 typedef void (*ParticleFn)(Particle *particle);
 
+/* Sprite kinds (flag 0x20): duration and fade_start read as one double word, passed to the sprite
+   draw func_00108798 where func_00109398 takes a GS TEX0 value. */
+typedef struct {
+    u8 pad_00[0x50];
+    u64 tex0;
+} ParticleWorkSprite;
+
 /* Kinds that fly along an angle: speed and its change per frame, the spin added to rot[2] per
    frame, and the cosine and sine of rot[0] (pitch) and rot[1] (yaw). */
 typedef struct {
@@ -513,6 +520,12 @@ extern ParticleParams effect_particle_params;
 extern ParticleExtra effect_particle_extra;
 /* The particle pool. */
 extern Particle memory_work_buf_primary[0x200];
+/* The particles in use this frame, as the draw passes collect them, and their count. */
+extern Particle *D_01ADCD30[0x200];
+extern s32 D_0035C48C;
+
+void Particle_DrawAll(void);
+
 /* Where the next spawn starts looking for a free particle. */
 extern s32 D_0035C1BC;
 /* Init and update callbacks, indexed by kind. */

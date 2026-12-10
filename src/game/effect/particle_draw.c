@@ -1,0 +1,172 @@
+/* The particle pool's draw passes. */
+#include "common.h"
+#include "actor.h"
+#include "particle.h"
+#include "sdk/libvu0.h"
+#include "game/gfx.h"
+#include "game/math.h"
+#include "include_asm.h"
+
+INCLUDE_ASM(func_0010E690);
+
+void Particle_DrawAll(void) {
+    sceVu0IVECTOR verts[2];
+    sceVu0IVECTOR color;
+    Particle *particle;
+    ModelInstance *model;
+    s32 i;
+    s32 j;
+
+    D_0035C48C = 0;
+    particle = memory_work_buf_primary;
+    for (i = 0; i < 0x200; i++) {
+        if (particle->active != 0) {
+            D_0035C48C++;
+            D_01ADCD30[D_0035C48C - 1] = particle;
+        }
+
+        particle++;
+    }
+
+    GsState_SetTest(1, 2, 0xFF, 0, 0, 0, 1, 3, 2);
+    D_0035B940 = 0;
+    for (i = 0; i < D_0035C48C; i++) {
+        particle = D_01ADCD30[i];
+        if (particle->flags & 0x20) {
+            continue;
+        }
+
+        if (!(particle->flags & 0x10)) {
+            continue;
+        }
+
+        model = particle->model;
+        if (particle->sub_state == 0) {
+            if (particle->flags & 8) {
+                ModelXform_BuildZyxViewMatrix(model, particle->pos, particle->rot, particle->scale);
+            } else {
+                ModelXform_BuildXyzViewMatrix(model, particle->pos, particle->rot, particle->scale);
+            }
+        } else {
+            ModelXform_BuildBillboardViewMatrix(
+                    model, particle->pos, particle->rot, particle->scale);
+        }
+
+        for (j = 0; j < model->part_count; j++) {
+            CALL_UNPROTOTYPED(s32, ModelXform_BuildPartMatrix, (void *, Bone *, sceVu0FMATRIX))(
+                    model, &model->bones[j], model->bones[j].mat);
+        }
+
+        if (model->render_flags & 1) {
+            for (j = 0; j < model->part_count; j++) {
+                func_00107A60(&model->bones[j]);
+            }
+        }
+
+        if (model->render_flags & 1) {
+            for (j = 0; j < model->part_count; j++) {
+                Matrix_Multiply(model->bones[j].mat, model->world_mat, model->bones[j].mat);
+            }
+
+            func_00106230(model, 0);
+        } else {
+            func_0010A530(model, particle->color);
+        }
+
+        if (particle->timer == 0) {
+            particle->active = 0;
+        }
+    }
+
+    CALL_UNPROTOTYPED(s32, GsState_SetFogColor, (s32, s32, s32))(0, 0, 0);
+    CALL_UNPROTOTYPED(s32, GsState_SetTest, (s32, s32, s32, s32, s32, s32, s32, s32, s32))(
+            1, 0, 0xFF, 1, 0, 0, 1, 3, 2);
+    for (i = 0; i < D_0035C48C; i++) {
+        particle = D_01ADCD30[i];
+        if (particle->flags & 0x20) {
+            continue;
+        }
+
+        if (particle->flags & 4) {
+            continue;
+        }
+
+        if (particle->flags & 0x10) {
+            continue;
+        }
+
+        model = particle->model;
+        if (particle->sub_state == 0) {
+            if (particle->flags & 8) {
+                ModelXform_BuildZyxViewMatrix(model, particle->pos, particle->rot, particle->scale);
+            } else {
+                ModelXform_BuildXyzViewMatrix(model, particle->pos, particle->rot, particle->scale);
+            }
+        } else {
+            ModelXform_BuildBillboardViewMatrix(
+                    model, particle->pos, particle->rot, particle->scale);
+        }
+
+        for (j = 0; j < model->part_count; j++) {
+            CALL_UNPROTOTYPED(s32, ModelXform_BuildPartMatrix, (void *, Bone *, sceVu0FMATRIX))(
+                    model, &model->bones[j], model->bones[j].mat);
+        }
+
+        func_00109FD8(model, particle->color);
+        if (particle->timer == 0) {
+            particle->active = 0;
+        }
+    }
+
+    for (i = 0; i < D_0035C48C; i++) {
+        particle = D_01ADCD30[i];
+        if (particle->flags & 0x20) {
+            Vector_ToInt(color, particle->color);
+            Vector_ToInt(verts[0], particle->pos);
+            Vector_ToInt(verts[1], particle->rot);
+            func_00108798(color, verts, PARTICLE_WORK(particle, ParticleWorkSprite)->tex0,
+                    particle->work, 0x312B4000);
+            if (particle->timer == 0) {
+                particle->active = 0;
+            }
+        }
+    }
+
+    GsState_SetAlpha(2, 0, 0, 1, 0, 2);
+    for (i = 0; i < D_0035C48C; i++) {
+        particle = D_01ADCD30[i];
+        if (particle->flags & 0x20) {
+            continue;
+        }
+
+        if (!(particle->flags & 4)) {
+            continue;
+        }
+
+        if (particle->flags & 0x10) {
+            continue;
+        }
+
+        model = particle->model;
+        if (particle->sub_state == 0) {
+            if (particle->flags & 8) {
+                ModelXform_BuildZyxViewMatrix(model, particle->pos, particle->rot, particle->scale);
+            } else {
+                ModelXform_BuildXyzViewMatrix(model, particle->pos, particle->rot, particle->scale);
+            }
+        } else {
+            ModelXform_BuildBillboardViewMatrix(
+                    model, particle->pos, particle->rot, particle->scale);
+        }
+
+        for (j = 0; j < model->part_count; j++) {
+            CALL_UNPROTOTYPED(s32, ModelXform_BuildPartMatrix, (void *, Bone *, sceVu0FMATRIX))(
+                    model, &model->bones[j], model->bones[j].mat);
+        }
+
+        func_00109FD8(model, particle->color);
+        if (particle->timer == 0) {
+            particle->active = 0;
+        }
+    }
+}

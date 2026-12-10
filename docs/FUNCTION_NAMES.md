@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 154 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 382 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 383 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
@@ -698,6 +698,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00110198` | `func_00110198` - -> `ModelCull_TestWide` 2 | the ModelCull_Test checks with a wider mid-distance band (2400 instead of 1800) and screen margins |
 | 2026-12-10 | `00110418` | `func_00110418` - -> `ModelCull_TestSmall` 2 | for models of radius under 200 only: returns 1 when off screen or too deep beyond 1200 units, and sets flag 0x80 beyond 3600 |
 | 2026-12-10 | `0010CE20` | `func_0010CE20` - -> `LightMatrix_Build` 2 | light and colour matrices for a model: tinted toward ModelInstance.point_light when flags bit 3, flashed by flash_timer/32, else LightMatrix_BuildScaled body; the model draw paths pass the results to the VIF light packet |
+| 2026-12-10 | `0010EC20` | `func_0010EC20` - -> `Particle_DrawAll` 2 | collects the active particles of memory_work_buf_primary into a list, then draws them in passes: model particles with flag 0x10, plain models, sprites (flag 0x20, func_00108798), additive models (flag 4) after GsState_SetAlpha; clears particles whose timer ran out |
 
 ## Functions
 
@@ -782,6 +783,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0010E3C0` | Sprite_DrawFullscreenOverlayBoth | 0 | inherited from the handover, not reviewed (handover note: submits fullscreen colored sprite overlay to both GS contexts) |
 | `0010E550` | Screen_DrawLetterbox | 3 | draws two black untextured sprites across the screen width, top lines from the screen top and bottom lines up from the screen bottom |
 | `0010E600` | gfx_w28_c_draw_center_flash_quad | 0 | inherited from the handover, not reviewed |
+| `0010EC20` | Particle_DrawAll | 2 | collects the active particles of memory_work_buf_primary into a list, then draws them in passes: model particles with flag 0x10, plain models, sprites (flag 0x20, func_00108798), additive models (flag 4) after GsState_SetAlpha; clears particles whose timer ran out |
 | `0010F1A0` | gfx_w32_g_copy_vram_1_to_0 | 0 | inherited from the handover, not reviewed |
 | `0010F488` | gfx_w32_g_copy_vram_0_to_1 | 0 | inherited from the handover, not reviewed |
 | `0010F768` | Vram_BackupFrame | 2 | copies the 640x224 frame the GS draws into (page 0x8C0 or 0 by context1_buffer_half) to the spare area at 0x1180 in 64x32 blocks through func_00115CE8 |

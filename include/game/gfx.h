@@ -421,6 +421,15 @@ s32 tex_ops_c_is_anim_finished(ModelInstance *model);
 s32 func_00113460(s32 entity, u8 param, f32 amount);
 void LightMatrix_BuildScaled(
         ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
+
+/* Cleared before the particle passes; the model draws read it. */
+extern u64 D_0035B940;
+
+void func_00107A60(Bone *bone);
+void func_00106230(ModelInstance *model, s32 arg);
+void func_0010A530(ModelInstance *model, f32 *color);
+s32 func_00109FD8(ModelInstance *model, f32 *color);
+s32 func_00108798(s32 *color, sceVu0IVECTOR *verts, u64 tex0, void *work, u32 arg);
 void LightMatrix_Build(ModelInstance *model, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
 u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);

@@ -756,6 +756,7 @@ Sprite_DrawFullscreenQuad = 0x0010E350; // type:func (submits untextured fullscr
 Sprite_DrawFullscreenOverlayBoth = 0x0010E3C0; // type:func (submits fullscreen colored sprite overlay to both GS contexts)
 Screen_DrawLetterbox = 0x0010E550; // type:func
 gfx_w28_c_draw_center_flash_quad = 0x0010E600; // type:func
+Particle_DrawAll = 0x0010EC20; // type:func
 gfx_w32_g_copy_vram_1_to_0 = 0x0010F1A0; // type:func
 gfx_w32_g_copy_vram_0_to_1 = 0x0010F488; // type:func
 Vram_BackupFrame = 0x0010F768; // type:func
