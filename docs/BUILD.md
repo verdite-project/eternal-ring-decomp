@@ -68,7 +68,11 @@ assembler gets `-I asm`. `asm/funcs/<name>.s` holds:
   - its strings (`.rdata`, `.align 3`; strings of 8 bytes or less go to
     `.sdata`) and jump tables (`.rdata`, `.align 4`, entries are the local
     `.L` labels) are written ahead of the code under local labels with the
-    names the code uses (`D_XXXXXXXX`, `jtbl_XXXXXXXX`).
+    names the code uses (`D_XXXXXXXX`, `jtbl_XXXXXXXX`);
+  - a local array initialiser (copied to the stack) is referenced only at
+    its start: a string piece followed by unreferenced non-zero bytes up to
+    the function's next piece is such a block, and the function owns all of
+    it (`func_001694A0`'s 0x80 bytes of element names at 0x354ED0).
 
 A piece belongs to the lowest-address function that references it, if
 only functions reference it, only by address (`lui`/`addiu`, `la`), and it
@@ -170,4 +174,5 @@ boundary and is recorded here.
 | --- | --- | --- |
 | core/memory.c 0x101160-0x101370 | Memory_InitArenas + memory.c + INCLUDE_ASM Memory_ResetArenas, Memory_ConfigureArenas | accepted |
 | entity/entity_ops5.c 0x12FBE8-0x12FCA0 | entity_try_apply + func_0012FC38 (inlines entity_try_apply, so one unit) | accepted |
+| ui/status_panel.c 0x168CD8-0x16B438 | item_act_b.c + text_001694A0 (asm) + sound_w49_i.c + status_panel.c: `.sdata` literals `"~%3d"`, `"~/%3d"`, `"~%7d"`, `" H P"`, ... of StatusPanel_DrawStats (0x169020) are read by func_001694A0 and func_0016A808; with func_0016A808 in C the compiled unit's `.sdata` is retail's 0x5A bytes (one `"~%3d"`) | accepted; the retail unit continues to at least 0x1748E0 (same literals in func_0016CAC0 .. func_0016DFF8, `"r"` in func_001746C0), pending |
 | save/save_ops.c 0x1C4240-0x1C46C4 | INCLUDE_ASM func_001C4240, func_001C4390 + the five McSave_Show functions (.rodata 0x356788, 0xC2 bytes) | accepted |

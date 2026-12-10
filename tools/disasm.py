@@ -273,6 +273,18 @@ def analyse(funcs, n2a, retail):
             pieces.setdefault(owner.name, []).append(Piece(sec, tgt, "string", sl, 8, owner))
             continue
         # anything else is an object: file scope
+    # A string piece followed by unreferenced non-zero bytes up to the next
+    # piece of the same function is the start of a local initialiser block
+    # (func_001694A0 copies 0x80 bytes of element names from it): the
+    # function emitted the whole stretch, so it owns all of it.
+    for owned in pieces.values():
+        for sec in (".rodata", ".sdata"):
+            ps = sorted((p for p in owned if p.sec == sec), key=lambda p: p.addr)
+            vbase, data = retail[sec]
+            for p, q in zip(ps, ps[1:]):
+                if (p.kind == "string" and next_start(sec, p.addr) == q.addr
+                        and any(data[p.end - vbase:q.addr - vbase])):
+                    p.kind, p.size = "block", q.addr - p.addr
     return pieces, lit4, problems
 
 

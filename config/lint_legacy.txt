@@ -521,8 +521,6 @@ src/game/item/item_act_a.h
 src/game/item/item_act_a2.c
 src/game/item/item_act_a3.c
 src/game/item/item_act_a4.c
-src/game/item/item_act_b.c
-src/game/item/item_act_b.h
 src/game/item/item_act_b2.c
 src/game/item/item_act_c.c
 src/game/item/item_act_c.h
@@ -1012,8 +1010,6 @@ src/game/sound/sound_w47_e.c
 src/game/sound/sound_w47_e.h
 src/game/sound/sound_w49_a.c
 src/game/sound/sound_w49_a.h
-src/game/sound/sound_w49_i.c
-src/game/sound/sound_w49_i.h
 src/game/ui/ui_menu.c
 src/game/ui/ui_menu.h
 src/game/ui/ui_menu2.c

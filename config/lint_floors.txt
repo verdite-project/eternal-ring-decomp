@@ -4,13 +4,13 @@
 extern_in_c               114   # `extern` declarations in a .c file (a kept one, with its reason above, is info)
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
-game_headers_in_src       281   # header files under src/game (they belong in include/game/<subsystem>.h)
-legacy_include            848   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
+game_headers_in_src       279   # header files under src/game (they belong in include/game/<subsystem>.h)
+legacy_include            846   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
 label_types               108   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
-label_funcs               969   # game function names in symbol_addrs.txt with a work-batch or file label
-label_files               683   # game .c file names with a work-batch label, fragment letter or fragment number
+label_funcs               967   # game function names in symbol_addrs.txt with a work-batch or file label
+label_files               681   # game .c file names with a work-batch label, fragment letter or fragment number
 d_refs                   1339   # references to D_XXXXXXXX placeholders
-raw_offset                 67   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
+raw_offset                 60   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
 ptr_casts                 284   # pointer casts (rough)
 fn_casts                    9   # casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)
 volatile                   37   # `volatile` without a comment on the same or the previous line
