@@ -377,7 +377,7 @@ typedef struct ActorWorkStalker {
 
 typedef struct ActorWorkEffect {
     u8 pad_00[0x14];
-    struct MapW30CEffect *effect;
+    struct Spell *effect;
     u8 pad_18[0x28];
     f32 goal_pos[3];
     f32 breath_scale;

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 75 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 77 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -191,6 +191,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0014D930` | `func_0014D930` - -> `WingedFlyer_Init` 2 | clears the map_w31_i pitch/yaw/move speeds, hides the wing bones 2-5 from animation, installs map_w31_i_update_flyer and the map_w30_c flyer hit/death handlers, defaults height_limit/clip_dist, queues map_w31_b_nop_init and sets the map_w31_i pitch/yaw/move callbacks |
 | 2026-12-10 | `0014B528` | `func_0014B528` - -> `Guardian_TurnToTarget` 3 | fifth band handler of the guardian (map_ops5.c table); turns at once when the target is within 10 degrees, else plays turn anim 0xF and lerps the yaw toward the target over 30 frames, then map_guardian_check_transitions or back to map_guardian_action_idle |
 | 2026-12-10 | `00143480` | `func_00143480` - -> `Colossus_TurnToTarget` 3 | fifth band handler set by colossus_walk_alert; turns at once when the target is within 10 degrees, else plays anim 0xD and lerps the yaw toward the target over 40 frames, then back to colossus_walk_alert (same shape as Guardian_TurnToTarget) |
+| 2026-12-10 | `00144DE0` | `func_00144DE0` - -> `HoverEntity_UpdateTrailFx` 2 | hover_entity_update calls it every frame while active; spawns effect 0x70 at the actor once, keeps the handle that hover_entity_release_trail_fx releases, and moves the effect to the actor |
+| 2026-12-10 | `0014E258` | `func_0014E258` - -> `WingedFlyer_UpdateFx` 2 | map_w31_i_update_flyer (the on_update WingedFlyer_Init installs) calls it every frame; spawns effect 0x6C at the actor once, keeps the handle that map_w30_c_clear_effect releases, and moves the effect's particle to the actor |
 
 ## Functions
 
@@ -863,6 +865,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00144BF0` | HoverEntity_TurnToward | 2 | sits among the hover_entity_* functions; adds entity_actor_yaw_turn_step toward target_pos to the work turn_rate, clamps it to +-max_rate and damps it by 0.9 on overshoot or once the facing is within max_rate of the target yaw |
 | `00144D18` | hover_entity_apply_velocity | 0 | inherited from the handover, not reviewed |
 | `00144D78` | map_w47_j_hover_ease_pitch | 0 | inherited from the handover, not reviewed |
+| `00144DE0` | HoverEntity_UpdateTrailFx | 2 | hover_entity_update calls it every frame while active; spawns effect 0x70 at the actor once, keeps the handle that hover_entity_release_trail_fx releases, and moves the effect to the actor |
 | `00144E48` | hover_entity_release_trail_fx | 0 | inherited from the handover, not reviewed |
 | `00144E68` | SentinelBeacon_Init | 2 | Arms a sentinel beacon whose child is entity 0x19: installs the beacon update, alert and shrink handlers, defaults and shares its engage range with the child, queues sentinel_beacon_idle. |
 | `00144F10` | sentinel_beacon_idle | 0 | inherited from the handover, not reviewed |
@@ -1068,6 +1071,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014E160` | map_w30_c_fall_and_deactivate | 0 | inherited from the handover, not reviewed |
 | `0014E248` | map_w30_c_nop_hit | 0 | inherited from the handover, not reviewed |
 | `0014E250` | map_w30_c_nop_die | 0 | inherited from the handover, not reviewed |
+| `0014E258` | WingedFlyer_UpdateFx | 2 | map_w31_i_update_flyer (the on_update WingedFlyer_Init installs) calls it every frame; spawns effect 0x6C at the actor once, keeps the handle that map_w30_c_clear_effect releases, and moves the effect's particle to the actor |
 | `0014E2C8` | map_w30_c_clear_effect | 0 | inherited from the handover, not reviewed |
 | `0014E2E8` | Flyer_Init | 3 | installs the flyer callbacks (mapobj_flyer_on_hit, mapobj_flyer_check_aggro, flyer on_update), sets the flyer goal to the anchor and queues map_w41_h_flyer_hover for entity 0x26, else map_w30_c_flyer_idle_setup |
 | `0014E3E8` | map_w30_c_flyer_idle_setup | 0 | inherited from the handover, not reviewed |

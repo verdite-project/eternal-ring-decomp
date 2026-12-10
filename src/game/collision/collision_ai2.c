@@ -4,6 +4,7 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/effect.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
 
@@ -19,7 +20,7 @@ void hover_entity_update(ActorCtrl *ctrl, ModelInstance *actor) {
     actor->bones[1].rot[2] = ACTOR_WORK(ctrl, ActorWorkAnchor)->aim_pos[2];
     if ((ctrl->active != 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_damage)) {
         entity_alloc_voice(ctrl, 4, 0x7F, ctrl->actor->pos, 2000.0f);
-        func_00144DE0(ctrl, actor);
+        HoverEntity_UpdateTrailFx(ctrl, actor);
     }
 }
 

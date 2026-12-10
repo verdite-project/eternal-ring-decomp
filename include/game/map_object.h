@@ -65,5 +65,6 @@ void mapobj_winged_on_damage(ActorCtrl *ctrl, s32 hit_info);
 void func_0014C110(ActorCtrl *ctrl, ModelInstance *actor);
 void Flyer_Init(ActorCtrl *ctrl);
 void WingedFlyer_Init(ActorCtrl *ctrl);
+void WingedFlyer_UpdateFx(ActorCtrl *ctrl, ModelInstance *actor);
 void Flyer_Update(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

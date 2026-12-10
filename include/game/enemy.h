@@ -136,4 +136,5 @@ void Beholder_StepWrappedAngle(f32 *angle, f32 *rate, f32 limit);
 void Beholder_DriftTowardTarget(ActorCtrl *ctrl, ModelInstance *actor);
 void HoverGuard_Init(ActorCtrl *ctrl);
 void HoverEntity_TurnToward(ActorCtrl *ctrl, f32 *target_pos, f32 turn_step, f32 max_rate);
+void HoverEntity_UpdateTrailFx(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

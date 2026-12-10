@@ -4,6 +4,7 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/map.h"
+#include "game/map_object.h"
 
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(ActorCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
@@ -97,7 +98,7 @@ void map_w31_i_update_flyer(ActorCtrl *ctrl, ModelInstance *actor) {
             actor->rot[1], ACTOR_WORK(ctrl, ActorWorkCallbacks)->yaw_speed);
     entity_actor_move_forward(actor, ACTOR_WORK(ctrl, ActorWorkCallbacks)->move_speed);
     if (entity_w31_d_get_step_handler(ctrl) != ctrl->on_damage) {
-        func_0014E258(ctrl, actor);
+        WingedFlyer_UpdateFx(ctrl, actor);
         entity_alloc_voice(ctrl, 2, 0x7F, ctrl->actor->pos, 1200.0f);
     }
 }
