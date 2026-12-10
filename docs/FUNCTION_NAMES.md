@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 296 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 100 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 298 |
 | 1 | subsystem clear, exact role guessed | 109 |
 | 0 | best guess | 1815 |
 
@@ -542,6 +542,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00186E28` | `func_00186E28` - -> `ArcBurstSpell_Fly` 1 | Kind 0x1A state 1 (D_0034C150[1]): moves by the state table with two points orbiting it joined by beams (Spell_OrbitPointPair, Spell_EmitBeam); on contact it expires (wrong faction, lost target or wall hit 0x100), sets timer 1 when ring_cast_f_probe_max_height finds room, else enters state 2 with timer 0xD3 and marks the target |
 | 2026-12-10 | `001AEDB8` | `func_001AEDB8` - -> `LobSpell_Fly` 1 | Update of the thrown spell LobSpell_Init sets up: at frame 300 sets the launch velocity (ring_w33_a_set_launch_vel), moves through the gravity step effect_spell_state_funcs[2], ends with SE 0x1773 on landing or on a func_0017C738 hit, else spawns its trail particle (kind 0x8E) |
 | 2026-12-10 | `0012A450` | `func_0012A450` - -> `ItemDrop_Spawn` 2 | Takes a free item_drops slot, copies the stage item model whose model_id matches into its model at pos/rot and builds its world matrix; kind 1 drops it to the floor height (func_00121438); ItemDrop_Update in the same unit updates these drops |
+| 2026-12-10 | `001B86C0` | `func_001B86C0` - -> `SeekSpell_HoverAroundCaster` 2 | Eases the spell toward a point 384 units from the camera or its caster along its own angles, wobbling the angles; returns -1 when the caster is gone; called by the seek update of a seek-type spell |
+| 2026-12-10 | `001B8958` | `func_001B8958` - -> `SeekSpell_EmitGlow` 2 | Spawns the two glow sprites (kinds 0x62, 0x63) at the spell, scaled up over its first 60 frames; called every frame by SeekSpell_Chase |
+| 2026-12-10 | `001B8AF0` | `func_001B8AF0` - -> `SeekSpell_TrackTarget` 3 | Turns the spell toward its target spell; returns 1 and drops the target when it is gone or out of range of the camera, 2 when within 96 units, else 0 |
 
 ## Functions
 
@@ -2518,6 +2521,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B86A8` | ui_menu_effect_noop_a | 0 | inherited from the handover, not reviewed |
 | `001B86B0` | ui_menu_effect_clear_active_flag | 0 | inherited from the handover, not reviewed |
 | `001B86B8` | ui_menu_effect_noop_b | 0 | inherited from the handover, not reviewed |
+| `001B86C0` | SeekSpell_HoverAroundCaster | 2 | Eases the spell toward a point 384 units from the camera or its caster along its own angles, wobbling the angles; returns -1 when the caster is gone; called by the seek update of a seek-type spell |
+| `001B8958` | SeekSpell_EmitGlow | 2 | Spawns the two glow sprites (kinds 0x62, 0x63) at the spell, scaled up over its first 60 frames; called every frame by SeekSpell_Chase |
+| `001B8AF0` | SeekSpell_TrackTarget | 3 | Turns the spell toward its target spell; returns 1 and drops the target when it is gone or out of range of the camera, 2 when within 96 units, else 0 |
 | `001B8BC0` | ui_menu_effect_sin_acos_a | 0 | inherited from the handover, not reviewed |
 | `001B8C50` | ui_menu_effect_probe_max_a | 0 | inherited from the handover, not reviewed |
 | `001B8CB0` | ui_menu_effect_check_target_flag40 | 0 | inherited from the handover, not reviewed |

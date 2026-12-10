@@ -18,8 +18,8 @@ void SeekSpell_Chase(Spell *spell) {
 
     effect_spell_state_funcs[0](spell);
     spell->timer = 0x3C;
-    func_001B8958(spell);
-    result = func_001B8AF0(spell);
+    SeekSpell_EmitGlow(spell);
+    result = SeekSpell_TrackTarget(spell);
     switch (result) {
     case 1:
         spell->state = 0;

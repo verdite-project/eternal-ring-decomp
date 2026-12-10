@@ -22,13 +22,13 @@ void ring_cast_i_spell_a_seek(Spell *spell) {
 
     prev_target = SPELL_AS(spell, SpellTargetAny)->target_any;
     mode = (spell->flags & 0x300) >> 8;
-    if (func_001B86C0() != 0) {
+    if (SeekSpell_HoverAroundCaster(spell) != 0) {
         spell->active = 0;
 
         return;
     }
 
-    func_001B8958(spell);
+    SeekSpell_EmitGlow(spell);
     switch (mode) {
     case 1:
         SPELL_AS(spell, SpellTargetAny)->target_any =

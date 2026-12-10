@@ -668,7 +668,9 @@ typedef struct SpellParams {
     f32 height_b;
     f32 range;
     f32 speed;
-    u8 pad_1C[0x10];
+    u8 pad_1C[4];
+    u16 turn_rate;
+    u8 pad_22[0xA];
     u8 enabled;
     u8 mp_cost;
     u8 pad_2E[0x12];
