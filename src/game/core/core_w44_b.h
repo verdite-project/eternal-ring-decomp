@@ -30,7 +30,6 @@ extern u32 memory_arena_tail_size;
 extern u32 memory_arena_main_offset;
 extern u32 memory_arena_sub_offset;
 extern u8 *D_0035B864;
-extern u8 *tex_table_base_ptr;
 extern u32 memory_main_pool_addr;
 extern u8 *stage_asset_buf_a;
 extern u8 *stage_asset_buf_b;
@@ -40,7 +39,5 @@ extern u8 D_0185C700[];
 extern u8 D_018BC700[];
 
 extern void item_w29_c_init_stage_model(void *model, u8 *buf, s32 stage_id);
-extern u8 *Texture_UploadTable(u8 *base, s32 upload);
-extern s32 func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 extern void func_00108518(s32 *color, CoreW44BSpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
 #endif

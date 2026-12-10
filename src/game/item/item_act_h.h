@@ -33,8 +33,6 @@ extern s32 D_0035C544;
 extern s32 D_0035C548;
 extern char item_format_text_buf[];
 
-extern u8 *Texture_UploadTableMode1(s32 guard_flag, u8 *base, s32 upload);
-extern s32 func_001C16C0(s32 guard_flag, void *base, s32 flags, s32 mode);
 void item_act_h_step_particle_lerp(ItemActHParticle *particle);
 void item_act_h_step_particle_fall(ItemActHParticle *particle);
 void item_act_h_init_font_data(u8 *font_buf);

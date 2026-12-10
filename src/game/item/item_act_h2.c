@@ -6,6 +6,7 @@
 #include "game/item.h"
 #include "game/ui.h"
 #include "sdk/eekernel.h"
+#include "game/gfx.h"
 
 void item_act_h_reset_font_state(void) {
     D_0035C544 = 0;

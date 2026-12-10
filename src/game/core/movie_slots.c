@@ -3,10 +3,9 @@
 #include "core/game.h"
 #include "core/memory.h"
 #include "game/core.h"
+#include "game/gfx.h"
 #include "game/item.h"
 #include "game/save.h"
-
-extern char *Texture_UploadTable(char *base, s32 upload);
 
 s32 Movie_PlayText0(void) {
     volatile u8 reserved[0xA0];

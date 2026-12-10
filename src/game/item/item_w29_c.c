@@ -4,6 +4,7 @@
 #include "game/item.h"
 #include "game/sound.h"
 #include "sdk/eekernel.h"
+#include "game/ui.h"
 
 void item_w29_c_load_stage_data(void *dst_buf, s32 stage_id) {
     func_001C16C0(stage_id + 0x320, dst_buf, 0, 1);

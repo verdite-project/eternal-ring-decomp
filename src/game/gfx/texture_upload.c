@@ -9,8 +9,6 @@
 
 #define TEXFLUSH_TAG_QWC 2
 
-extern s32 func_001C16C0(int guard_flag, char *base, int flags, int mode);
-
 static u32 texflush_packet[0xC];
 
 void Texture_SendTexFlush(void) {
@@ -38,8 +36,8 @@ void Texture_SendTexFlush(void) {
     *D2_CHCR = D_CHCR_STR | D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN;
 }
 
-char *Texture_UploadTableGuarded(int guard_flag, char *base, int upload) {
-    char *cursor;
+u8 *Texture_UploadTableGuarded(int guard_flag, u8 *base, int upload) {
+    u8 *cursor;
     TextureTableHeader *header;
     TextureTableEntry *entry;
     u32 i;
@@ -51,14 +49,14 @@ char *Texture_UploadTableGuarded(int guard_flag, char *base, int upload) {
     entry = (TextureTableEntry *)cursor;
     cursor += header->entry_count * sizeof(TextureTableEntry);
     for (i = 0; i < header->entry_count; i++) {
-        cursor = Texture_UploadChunk((char *)(entry[i].offset + (int)base), upload);
+        cursor = Texture_UploadChunk((u8 *)(entry[i].offset + (int)base), upload);
     }
 
     return cursor;
 }
 
-char *Texture_UploadTableMode1(int guard_flag, char *base, int upload) {
-    char *cursor;
+u8 *Texture_UploadTableMode1(int guard_flag, u8 *base, int upload) {
+    u8 *cursor;
     TextureTableHeader *header;
     TextureTableEntry *entry;
     u32 i;
@@ -71,14 +69,14 @@ char *Texture_UploadTableMode1(int guard_flag, char *base, int upload) {
     entry = (TextureTableEntry *)cursor;
     cursor += header->entry_count * sizeof(TextureTableEntry);
     for (i = 0; i < header->entry_count; i++) {
-        cursor = Texture_UploadChunk((char *)(entry[i].offset + (int)base), upload);
+        cursor = Texture_UploadChunk((u8 *)(entry[i].offset + (int)base), upload);
     }
 
     return cursor;
 }
 
-char *Texture_UploadTable(char *base, int upload) {
-    char *cursor;
+u8 *Texture_UploadTable(u8 *base, int upload) {
+    u8 *cursor;
     TextureTableHeader *header;
     TextureTableEntry *entry;
     u32 i;
@@ -89,7 +87,7 @@ char *Texture_UploadTable(char *base, int upload) {
     entry = (TextureTableEntry *)cursor;
     cursor += header->entry_count * sizeof(TextureTableEntry);
     for (i = 0; i < header->entry_count; i++) {
-        cursor = Texture_UploadChunk((char *)(entry[i].offset + (int)base), upload);
+        cursor = Texture_UploadChunk((u8 *)(entry[i].offset + (int)base), upload);
     }
 
     return cursor;

@@ -36,6 +36,21 @@ extern u64 game_dbuff_clear_rgbaq[];
 extern u64 game_dbuff_context2_clear_rgbaq[];
 
 void Light_SetBrightnessMode(s32 mode);
+
+/* A model pack: the models to bind into entity_model_slots, then their texture table. */
+typedef struct {
+    s32 count;
+    s32 tex_offset;
+    u8 pad_08[8];
+} ModelPackHeader;
+
+typedef struct {
+    u8 slot;
+    u8 pad_01;
+    u8 kind;
+    u8 pad_03[0xD];
+} ModelPackEntry;
+
 void Backdrop_DrawSkyQuad(void);
 void Backdrop_DrawHorizonBand(void);
 void Backdrop_DrawDepthFogLayers(void);
@@ -146,12 +161,16 @@ void tex_ops_a_select_anim_slot(s32 entity, s32 slot);
 void tex_ops_c_calc_part_angles(ModelInstance *model, s32 part_id, f32 *out_angles);
 void tex_ops_c_nop(void);
 void tex_ops_c_run_active_callbacks(void);
-char *Texture_UploadChunkGuarded(s32 guard_flag, char *chunk, s32 upload);
-char *Texture_UploadChunk(char *chunk, s32 upload);
+u8 *Texture_UploadChunkGuarded(s32 guard_flag, u8 *chunk, s32 upload);
+u8 *Texture_UploadChunk(u8 *chunk, s32 upload);
 void Texture_SendTexFlush(void);
 void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);
 void Texture_UploadStagePage(s32 unused, s32 page);
-char *Texture_UploadTableGuarded(s32 guard_flag, char *base, s32 upload);
+u8 *Texture_UploadTableGuarded(s32 guard_flag, u8 *base, s32 upload);
+u8 *Texture_UploadTableMode1(s32 guard_flag, u8 *base, s32 upload);
+u8 *Texture_UploadTable(u8 *base, s32 upload);
+/* The texture table of the loaded model pack. */
+extern u8 *tex_table_base_ptr;
 void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
 void Vu1_UploadMicroprograms(void);
@@ -163,6 +182,8 @@ void func_0010CA48(ModelInstance *model);
 s32 func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 u8 *func_00103598(u8 *data, ModelInstance *model, s32 skip_alloc);
 u8 *func_00103CD8(u8 *data, ModelInstance *model);
+u8 *func_001036D0(u8 *data, ModelInstance *model, u8 **tex_cursor);
+u8 *func_001129B0(u8 *data, ModelInstance *model, u8 **tex_cursor);
 u8 *func_00103EC8(u8 *data, ModelInstance *model);
 s32 MovieAudio_SendTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest,
         s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,

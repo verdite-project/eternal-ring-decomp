@@ -24,10 +24,8 @@ typedef struct {
 extern u32 memory_main_pool_addr;
 extern u8 *D_0035B8CC;
 
-extern s32 func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 extern u8 *func_001038F8(u8 *data, void *model, s32 skip_alloc);
 extern u8 *core_w28_a_bind_anim_pack_static(u8 *data, void *model);
-extern u8 *Texture_UploadTable(u8 *base, s32 upload);
 extern void core_w29_a_set_packet_prim_bits(void *model, s32 param, s32 size);
 void item_w29_c_init_stage_model(ItemW29CModelInstance *model, u8 *model_buf, s32 anim_slot);
 void item_w29_c_load_se_voice_bank(void);

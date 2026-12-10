@@ -44,6 +44,4 @@ typedef struct {
 } TextureTableEntry;
 
 void Texture_LoadTm2(TextureHeader *header);
-char *Texture_UploadTableMode1(int guard_flag, char *base, int upload);
-char *Texture_UploadTable(char *base, int upload);
 #endif

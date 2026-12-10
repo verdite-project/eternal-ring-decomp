@@ -5,6 +5,7 @@
 #include "game/item.h"
 #include "game/gfx.h"
 #include "game/ring.h"
+#include "game/ui.h"
 
 void core_w44_b_init_stage_resources(void) {
     s32 slot_idx;

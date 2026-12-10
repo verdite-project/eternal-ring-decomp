@@ -9,5 +9,4 @@
 #include "game/core.h"
 
 extern u32 game_frame_counter;
-extern char *tex_table_base_ptr;
 #endif

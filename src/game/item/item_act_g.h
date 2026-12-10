@@ -46,7 +46,6 @@ extern const s8 D_003559B0[];
 extern ItemActGParticle *D_0035B8D8;
 extern ItemActGCdReq item_cd_req;
 
-extern s32 func_001C16C0(s32 entry_index, s8 *dst_buf, s32 sector_count, s32 sync_wait);
 extern s32 printf(const s8 *fmt, ...);
 void item_act_g_spawn_particles(
         s32 count, s32 type, ItemActGVec4 *pos, s32 extra_0, s32 extra_1, s32 extra_2, s32 extra_3);
