@@ -8,21 +8,6 @@
 #include "actor.h"
 #include "game_work.h"
 
-typedef struct {
-    sceVu0FVECTOR pos; /* 0x00 */
-    sceVu0FVECTOR rot; /* 0x10 */
-    u8 pad_20[0x10]; /* 0x20 */
-    u8 active; /* 0x30 */
-    u8 pad_31[0x1F]; /* 0x31 */
-} CoreW44DPlacementEntry; /* 0x50 */
-
-typedef struct {
-    u8 pad_00[0x6F]; /* 0x00 */
-    u8 entry_index; /* 0x6F */
-} CoreW44DModelInfo;
-
-extern CoreW44DPlacementEntry stage_prop_placements[];
-extern CoreW44DPlacementEntry stage_actor_placements[];
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
 #endif

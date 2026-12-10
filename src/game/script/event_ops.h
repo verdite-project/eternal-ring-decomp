@@ -42,7 +42,6 @@ extern ScriptExternalState D_0034B6E0;
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
-extern s32 D_0035B8AC;
 extern ScriptTargetRef *D_0035C380;
 
 extern s32 tex_ops_c_is_anim_finished(s32 entity);

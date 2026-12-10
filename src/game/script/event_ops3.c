@@ -16,7 +16,7 @@ s32 script_get_target_entity(s32 kind, s32 index) {
     case 2:
         return (s32)&stage_actor_model_slots[index];
     case 3:
-        return D_0035B8AC + index * 0x180;
+        return (s32)&stage_item_model_slots[index];
     case -1:
         return D_0035C380->target;
     }

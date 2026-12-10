@@ -7,7 +7,7 @@
 
 void core_w44_d_sync_slot_transforms(void) {
     ModelInstance *slot;
-    CoreW44DPlacementEntry *entry;
+    StagePlacement *entry;
     u16 prop_count;
     u16 active_slots;
     s32 remaining;
@@ -18,8 +18,8 @@ void core_w44_d_sync_slot_transforms(void) {
     if (prop_count != 0) {
         remaining = prop_count;
         do {
-            if (((CoreW44DModelInfo *)slot->info)->entry_index != 0) {
-                entry = &stage_prop_placements[((CoreW44DModelInfo *)slot->info)->entry_index];
+            if (slot->info->placement_index != 0) {
+                entry = &stage_prop_placements[slot->info->placement_index];
                 if (entry->active != 0) {
                     Vector_Copy(entry->pos, slot->pos);
                     Vector_Copy(entry->rot, slot->rot);
@@ -35,8 +35,8 @@ void core_w44_d_sync_slot_transforms(void) {
     if (active_slots != 0) {
         remaining = active_slots;
         do {
-            if (((CoreW44DModelInfo *)slot->info)->entry_index != 0) {
-                entry = &stage_actor_placements[((CoreW44DModelInfo *)slot->info)->entry_index];
+            if (slot->info->placement_index != 0) {
+                entry = &stage_actor_placements[slot->info->placement_index];
                 if (entry->active != 0) {
                     Vector_Copy(entry->pos, slot->pos);
                     Vector_Copy(entry->rot, slot->rot);

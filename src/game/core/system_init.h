@@ -8,13 +8,8 @@
 #include "actor.h"
 
 extern u32 stage_world_flags[];
-extern u32 stage_field_state_b[];
 extern u32 stage_entity_spawn_flags[];
-extern u32 stage_prop_placements[];
-extern u32 stage_actor_placements[];
 extern u32 D_00210370[];
-extern u32 D_00210F30[];
-extern u32 D_00212730[];
 extern u32 memory_work_buf_primary[];
 extern s32 D_0035B8E4;
 #endif

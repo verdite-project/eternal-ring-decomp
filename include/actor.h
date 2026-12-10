@@ -97,8 +97,8 @@ struct ActorInfo {
     u16 default_flags2;
     u8 pad_3A[0x34];
     u8 parent_index;
-    u8 pad_6F;
-    u16 init_param;
+    u8 placement_index;
+    s16 init_param;
 };
 
 /* An effect attached to a bone of a model. */
@@ -593,6 +593,9 @@ extern ActorCtrl player_actor_slot;
 /* The entity model pool, set up by System_Init. */
 extern ModelInstance entity_model_slots[0x100];
 extern ModelInstance *stage_prop_model_slots;
+/* The stage's item models (StageControl.item_count of them): hidden once taken, and the
+   templates item drops are copied from. */
+extern ModelInstance *stage_item_model_slots;
 
 /* A model's actor data (ModelInstance.data): its entity id, the s16 stats the damage code reads
    by index (EffectW29BDamageTarget.resist_table points at stats; how far it reads is not

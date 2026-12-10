@@ -139,13 +139,14 @@ typedef struct StageFog {
     f32 fog_far;
 } StageFog;
 
-/* The stage's control record (stage_control): how many model, prop and active actor slots it
-   uses, its fog and fog colour, and whether the profiler display is on. */
+/* The stage's control record (stage_control): how many model, prop, active actor and item
+   slots it uses, its fog and fog colour, and whether the profiler display is on. */
 typedef struct StageControl {
     u16 slot_count;
     u16 prop_count;
     u16 active_slots;
-    u8 pad_06[0x7A];
+    u16 item_count;
+    u8 pad_08[0x78];
     StageFog fog;
     s32 fog_red;
     s32 fog_green;

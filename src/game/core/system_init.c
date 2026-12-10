@@ -21,8 +21,8 @@ void System_ClearWorkBuffers(void) {
     Memory_ZeroWords(stage_entity_spawn_flags, 0x320);
     Memory_ZeroWords(stage_prop_placements, 0x1400);
     Memory_ZeroWords(stage_actor_placements, 0x1400);
-    Memory_ZeroWords(D_00210F30, 0x600);
-    Memory_ZeroWords(D_00212730, 0x3000);
+    Memory_ZeroWords(item_drops, 0x600);
+    Memory_ZeroWords(item_drop_models, 0x3000);
     Memory_ZeroWords(ring_icon_flags, 4);
     Memory_ZeroWords(item_icon_flags, 0x20);
     Memory_ZeroWords(ring_owned_counts, 0x20);

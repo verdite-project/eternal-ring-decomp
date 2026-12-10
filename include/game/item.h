@@ -40,6 +40,23 @@ typedef struct {
 extern IconImage icon_images[];
 extern u8 *magic_info_table;
 
+/* An item dropped by a killed enemy: its model (a copy of the stage item model with the same
+   id), frames alive, slot number + 1 while in use (0: free) and kind (1: falls to the floor,
+   bouncing). state[0] counts the bounces; fall holds the floor height, the fall speed and the
+   sideways drift on x and z. */
+typedef struct ItemDrop {
+    ModelInstance *model;
+    s32 timer;
+    u16 active;
+    u8 kind;
+    u8 pad_0B[5];
+    s32 state[4];
+    f32 fall[4];
+} ItemDrop;
+
+extern ItemDrop item_drops[128];
+extern ModelInstance item_drop_models[128];
+
 s32 item_act_a_get_item_tier(s32 item_id);
 void item_act_a_draw_window_title(s32 pos_x, s32 pos_y);
 void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y);

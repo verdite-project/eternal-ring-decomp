@@ -40,6 +40,21 @@ typedef struct GameClock {
     u32 unk_0C[3];
 } GameClock;
 
+/* Where a stage prop or actor was placed (ActorInfo.placement_index picks the entry; saved with
+   the game). */
+typedef struct StagePlacement {
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR rot;
+    s32 unk_20;
+    u8 pad_24[0xC];
+    u8 active;
+    u8 pad_31[0x1F];
+} StagePlacement;
+
+extern StagePlacement stage_prop_placements[];
+extern StagePlacement stage_actor_placements[];
+/* Per stage, one bit per item model (StageControl.item_count): set once the item is taken. */
+extern u8 stage_field_state_b[][16];
 extern MemoryArena memory_arena_work;
 extern MemoryArena *memory_arena;
 extern GameClock game_clock_state;
