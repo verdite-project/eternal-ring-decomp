@@ -8,6 +8,7 @@
 #include "game/script.h"
 #include "game/ui.h"
 #include "actor.h"
+#include "game/effect.h"
 
 void core_w32_d_reset_stage_and_spells(void) {
     s32 saved_timer;

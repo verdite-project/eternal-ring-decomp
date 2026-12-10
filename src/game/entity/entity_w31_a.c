@@ -5,6 +5,7 @@
 #include "game/entity.h"
 #include "game/gfx.h"
 #include "game/math.h"
+#include "game/effect.h"
 
 void *entity_w31_a_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx, f32 *local_offset) {

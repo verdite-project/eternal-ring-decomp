@@ -12,5 +12,4 @@ extern UiW36JStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 
 extern s32 func_0017C738(Spell *spell, s32 param, f32 scale);
-extern Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
 #endif

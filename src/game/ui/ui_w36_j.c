@@ -4,6 +4,7 @@
 #include "actor.h"
 #include "game/math.h"
 #include "game/ui.h"
+#include "game/effect.h"
 
 s32 ui_w36_j_spell_spawn_impact(Spell *spell) {
     Spell *spawned;

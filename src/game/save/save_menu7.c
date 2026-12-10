@@ -2,6 +2,7 @@
 #include "common.h"
 #include "save/save_menu.h"
 #include "sdk/string.h"
+#include "game/effect.h"
 
 void script_op_spawn_effect(ScriptMenuCmd *cmd) {
     f32 pos[4];
@@ -17,6 +18,8 @@ void script_op_spawn_effect(ScriptMenuCmd *cmd) {
     rot[0] = cmd->slots[4].value.as_f32;
     rot[1] = cmd->slots[5].value.as_f32;
     rot[2] = cmd->slots[6].value.as_f32;
-    effect_w29_b_spawn_spell(cmd->slots[0].value.as_s32, pos, rot, 0, cmd->slots[7].value.as_s32);
+    /* retail calls it without the prototype: the id goes as a whole word */
+    CALL_UNPROTOTYPED(Spell *, effect_w29_b_spawn_spell, ())
+    (cmd->slots[0].value.as_s32, pos, rot, 0, cmd->slots[7].value.as_s32);
     cmd->active = 0;
 }

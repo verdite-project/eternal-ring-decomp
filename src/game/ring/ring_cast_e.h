@@ -34,5 +34,4 @@ extern const Vec4 D_00355DA0;
 extern u32 game_frame_counter;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
-extern void *effect_w29_b_spawn_spell(s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
 #endif

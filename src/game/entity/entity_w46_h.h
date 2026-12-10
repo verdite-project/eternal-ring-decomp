@@ -5,5 +5,4 @@
 #include "common.h"
 #include "actor.h"
 
-extern Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
 #endif

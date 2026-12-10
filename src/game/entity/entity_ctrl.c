@@ -4,12 +4,11 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/effect.h"
 
 extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 // match: caller omits trailing s32 arg to match callsite register allocation
 extern void entity_w31_a_get_bone_pos_and_angles(f32 *out_pos, f32 *out_rot, ModelInstance *actor);
-// match: caller passes s32 args while definition takes s16/u32
-extern Spell *effect_w29_b_spawn_spell(s32 effect_id, f32 *pos, f32 *rot, s32 param_a, s32 param_b);
 
 void *entity_ctrl_spawn_effect_at_actor(ActorCtrl *ctrl, u16 effect_id, s32 flag) {
     f32 pos[4];

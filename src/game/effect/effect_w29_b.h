@@ -43,5 +43,4 @@ void effect_w29_b_init_actor_target(
         f32 *pos, EffectW29BDamageTarget *target, ActorCtrl *actor_slot);
 void effect_w29_b_init_player_target(f32 *pos, EffectW29BDamageTarget *target);
 f32 effect_w29_b_calc_launch_pitch(Spell *spell);
-Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
 #endif

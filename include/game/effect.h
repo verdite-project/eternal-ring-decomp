@@ -75,6 +75,8 @@ void effect_guardian_spawn(ActorCtrl *ctrl);
 void effect_w29_b_max_actor_mark(ActorCtrl *actor_slot, s32 value);
 void effect_w29_b_max_actor_rank(ActorCtrl *actor_slot, s32 value);
 f32 effect_w29_b_get_actor_resist(ActorCtrl *actor_slot, s32 index);
+/* Spawns spell spell_id at pos/rot in a free menu_spell_slots entry, keeping kind and flags. */
+Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
 void effect_emit_b_ring_init(Spell *spell);
 void effect_emit_b_ring_update(Spell *spell);
 void effect_emit_b_trail_init(Spell *spell);

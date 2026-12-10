@@ -3,6 +3,7 @@
 #include "entity/entity_w46_h.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/effect.h"
 
 Spell *entity_w46_h_spawn_spell_params(f32 *pos, s32 max_timer, s32 sub_timer, f32 move_speed) {
     Spell *spell;
