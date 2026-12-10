@@ -5,14 +5,13 @@
 
 s32 entity_act_c_seek_anim(
         ModelInstance *actor, s32 channel, s32 anim_id, u32 target_time, s32 loop) {
-    EntityActCAnimBank *anim_bank;
+    AnimBank *anim_bank;
     u32 duration;
     s32 channel_bit;
     s32 bone_idx;
     Bone *bone;
 
-    if (anim_id < 0 || (anim_bank = ((EntityActCAnimBank *)actor->anim_bank),
-                               anim_id >= anim_bank->clip_count)) {
+    if (anim_id < 0 || (anim_bank = actor->anim_bank, anim_id >= anim_bank->clip_count)) {
         return 0;
     }
 
@@ -149,7 +148,7 @@ s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id
     s32 channel_bit;
     s32 bone_idx;
     Bone *bone;
-    EntityActCAnimClip **clips;
+    AnimClip **clips;
 
     if (!(actor->render_flags & 1)) {
         return 1;
@@ -160,7 +159,7 @@ s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id
     }
 
     channel_bit = (s16)(1 << channel);
-    clips = ((EntityActCAnimBank *)actor->anim_bank)->clips;
+    clips = actor->anim_bank->clips;
     bone = actor->bones;
     for (bone_idx = 0; bone_idx < actor->part_count; bone_idx++, bone++) {
         if ((bone->channel_mask & channel_bit) && bone->skip_anim == 0 &&
@@ -179,17 +178,17 @@ s32 entity_act_c_blend_pose(ModelInstance *actor, s32 channel, s32 anim_id, f32 
     s32 channel_bit;
     s32 bone_idx;
     Bone *bone;
-    EntityActCBoneTrack **tracks;
+    AnimTrack **tracks;
 
-    tracks = ((EntityActCAnimBank *)actor->anim_bank)->tracks;
+    tracks = actor->anim_bank->tracks;
     result = 1;
     channel_bit = (s16)(1 << channel);
     anim_id &= 0xFF;
     bone = actor->bones;
     for (bone_idx = 0; bone_idx < actor->part_count; bone_idx++, bone++) {
         if (bone->skip_anim == 0 && (bone->channel_mask & channel_bit)) {
-            EntityActCBoneTrack *track = &tracks[anim_id][bone_idx];
-            EntityActCKeyframe *keyframe = track->keyframes;
+            AnimTrack *track = &tracks[anim_id][bone_idx];
+            EntityActCKeyframe *keyframe = ((EntityActCKeyframe *)track->keyframes);
 
             if (keyframe != NULL && track->keyframe_count != 0) {
                 f32 rot_dx;

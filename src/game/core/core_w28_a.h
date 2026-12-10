@@ -15,11 +15,7 @@ typedef struct {
     u32 pad_04[3]; /* 0x04 */
 } CoreW28AAnimPackEntry; /* 0x10 */
 
-typedef struct {
-    u8 pad_00[0x110]; /* 0x000 */
-} CoreW28AAnimState; /* 0x110 */
-
-extern CoreW28AAnimState D_002044E0;
+extern AnimBank D_002044E0;
 
 // match: s32 return preserves caller register allocation ($v1) in core_w28_a_bind_anim_pack_static
 extern s32 Memory_ZeroWords(void *dst, s32 word_count);

@@ -11,16 +11,6 @@ typedef struct {
 } CollisionW37AKeyframe;
 
 typedef struct {
-    u8 pad_00[0x30]; /* 0x00 */
-    CollisionW37AKeyframe *keyframes; /* 0x30 */
-} CollisionW37ABoneTrack;
-
-typedef struct {
-    u8 pad_00[0x80]; /* 0x000 */
-    CollisionW37ABoneTrack *tracks[32]; /* 0x080 */
-} CollisionW37AAnimBank;
-
-typedef struct {
     ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0B]; /* 0x004 */
     s8 track_flag; /* 0x00F */

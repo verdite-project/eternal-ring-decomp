@@ -6,18 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x0C]; /* 0x00 */
-    u32 duration; /* 0x0C */
-} TexOpsCAnimHeader;
-
-typedef struct {
-    TexOpsCAnimHeader *headers[32]; /* 0x000 */
-    u8 pad_80[0x81]; /* 0x080 */
-    u8 active_slot; /* 0x101 */
-    u16 frame_timer; /* 0x102 */
-} TexOpsCAnimState;
-
-typedef struct {
     u16 slot_count; /* 0x00 */
     u16 prop_count; /* 0x02 */
     u16 active_slots; /* 0x04 */

@@ -4,10 +4,9 @@
 #include "actor.h"
 
 s32 entity_act_c_get_anim_duration(ModelInstance *actor, s32 anim_id) {
-    EntityActCAnimBank *anim_bank;
+    AnimBank *anim_bank;
 
-    if (anim_id < 0 || (anim_bank = ((EntityActCAnimBank *)actor->anim_bank),
-                               anim_id >= anim_bank->clip_count)) {
+    if (anim_id < 0 || (anim_bank = actor->anim_bank, anim_id >= anim_bank->clip_count)) {
         return 0;
     }
 

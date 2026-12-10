@@ -61,21 +61,6 @@ typedef struct {
 } ModelOmdSlot; /* 0x10 */
 
 typedef struct {
-    u32 pad00; /* 0x00 */
-    u16 part_index; /* 0x04 */
-    u16 pad06; /* 0x06 */
-    u8 pad08[0x38]; /* 0x08 */
-} ModelAnimEntry; /* 0x40 */
-
-typedef struct {
-    u8 pad00[0x80]; /* 0x000 */
-    ModelAnimEntry *tracks[32]; /* 0x080 */
-    u8 pad100; /* 0x100 */
-    u8 active_slot; /* 0x101 */
-    u8 pad102[2]; /* 0x102 */
-} ModelAnimState;
-
-typedef struct {
     u32 group_count; /* 0x00 */
     u8 *groups_ptr; /* 0x04 */
     u8 *tail_ptr; /* 0x08 */

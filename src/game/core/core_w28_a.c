@@ -15,8 +15,8 @@ u8 *core_w28_a_bind_anim_pack_static(u8 *data, ModelInstance *model) {
     pack_loop = (CoreW28AAnimPackHeader *)cursor;
     cursor += sizeof(CoreW28AAnimPackHeader);
     cursor += pack->anim_count * sizeof(CoreW28AAnimPackEntry);
-    model->anim_bank = (AnimBank *)&D_002044E0;
-    Memory_ZeroWords(&D_002044E0, sizeof(CoreW28AAnimState) / sizeof(u32));
+    model->anim_bank = &D_002044E0;
+    Memory_ZeroWords(&D_002044E0, sizeof(AnimBank) / sizeof(u32));
     if (pack->anim_count != 0) {
         do {
             i++;

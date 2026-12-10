@@ -110,4 +110,32 @@ typedef struct {
     u8 pad_60[4];
     f32 unk_64;
 } BoneFxHandle;
+
+typedef struct AnimKeyframe AnimKeyframe;
+
+/* The header of one animation clip of an AnimBank. */
+typedef struct {
+    u8 pad_00[0xC];
+    u32 duration;
+} AnimClip;
+
+/* The keyframes of one bone in an animation. */
+typedef struct {
+    u16 keyframe_count;
+    u8 pad_02[2];
+    u16 part_index;
+    u8 pad_06[0x2A];
+    AnimKeyframe *keyframes;
+    u8 pad_34[0xC];
+} AnimTrack;
+
+/* A model's loaded animations (ModelInstance.anim_bank). */
+struct AnimBank {
+    AnimClip *clips[32];
+    AnimTrack *tracks[32];
+    u8 clip_count;
+    u8 active_slot;
+    u16 frame_timer;
+    u8 pad_104[0xC];
+};
 #endif

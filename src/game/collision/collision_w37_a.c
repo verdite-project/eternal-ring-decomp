@@ -93,7 +93,7 @@ void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate)
     f32 rot_x;
     f32 rot_z;
 
-    keyframe = ((CollisionW37AAnimBank *)actor->anim_bank)->tracks[0]->keyframes;
+    keyframe = ((CollisionW37AKeyframe *)actor->anim_bank->tracks[0]->keyframes);
     bone = &actor->bones[bone_idx];
     rot_x = bone->rot[0];
     rot_z = bone->rot[2];

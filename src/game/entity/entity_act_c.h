@@ -20,24 +20,6 @@ typedef struct {
 } EntityActCKeyframe; /* 0x80 */
 
 typedef struct {
-    u16 keyframe_count; /* 0x00 */
-    u8 pad_02[0x2E]; /* 0x02 */
-    EntityActCKeyframe *keyframes; /* 0x30 */
-    u8 pad_34[0x0C]; /* 0x34 */
-} EntityActCBoneTrack; /* 0x40 */
-
-typedef struct {
-    u8 pad_00[0x0C]; /* 0x00 */
-    u32 duration; /* 0x0C */
-} EntityActCAnimClip;
-
-typedef struct {
-    EntityActCAnimClip *clips[32]; /* 0x000 */
-    EntityActCBoneTrack *tracks[32]; /* 0x080 */
-    u8 clip_count; /* 0x100 */
-} EntityActCAnimBank;
-
-typedef struct {
     ModelInstance *actor; /* 0x00 */
     u8 pad_04[0xB0]; /* 0x04 */
     f32 anim_speed; /* 0xB4 */
