@@ -37,7 +37,7 @@ typedef struct {
     RingMenuList list;
     RingMenuListEntry list_items[128];
     RingMenuList name_list;
-    s8 names[64][20];
+    char names[64][20];
     u8 pad_0740[0xF00];
     u8 icon_ids[64];
     u8 pad_1680[0xC0];
@@ -69,7 +69,7 @@ typedef struct {
     s32 frame_count;
     s32 result;
     s16 page_index;
-    u8 pad_012[2];
+    s16 unk_12;
     s16 sub_menu_a;
     s16 sub_menu_b;
     s16 card_port_sel; /* the memory card port picked in the load/save menu, the list row to reopen */
@@ -160,6 +160,7 @@ void RingMenu_FormatEquippedLabels(void);
 void ring_format_accessory_name(void);
 void ring_clear_menu_selection(void);
 void item_act_c_reset_list_menu(RingMenuList *list);
+s32 func_0016CAC0(RingMenuList *list);
 void ring_upload_64x64_texture(s32 tex_vram, void *tex_data);
 void ring_upload_256x64_texture(s32 tex_vram, void *tex_data);
 void ring_load_category_desc(s32 category, s32 item_id);

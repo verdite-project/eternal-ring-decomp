@@ -109,6 +109,8 @@ extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
 /* the memory card port the load/save menu works on (0 slot 1, 1 slot 2) */
 extern s32 mc_menu_port;
+/* the names of the four button layouts of the controller configuration screen */
+extern char button_config_names[4][0x40];
 
 void ui_menu_effect_noop_a(void);
 void ui_menu_effect_noop_b(void);
@@ -126,7 +128,12 @@ s32 CdArchive_UpdateRead(void);
 void CdArchive_WaitAll(void);
 /* Puts text in a free slot of the 32 on-screen message slots. */
 void McSave_InitWork(s32 port, s32 mode);
+void func_001694A0(s32 pos_x, s32 mode);
+void func_0016C2D8(s32 kind, s32 id, s32 pos_x, s32 pos_y, s32 mode);
 void func_0016AFB8(s32 pos_x, s32 pos_y, s32 mode);
+void RingMenu_UpdateMainList(void);
+void StatusMenu_ShowDetail(void);
+void MagGemMenu_Update(void);
 void LoadMenu_PickCard(void);
 void LoadMenu_Run(void);
 void SaveMenu_PickCard(void);

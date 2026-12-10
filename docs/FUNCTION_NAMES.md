@@ -651,6 +651,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00174C30` | `func_00174C30` - -> `SaveMenu_PickCard` 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |
 | 2026-12-10 | `00174DC0` | `func_00174DC0` - -> `SaveMenu_Run` 2 | draws Save Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 0) / McSave_UpdateScreen |
 | 2026-12-10 | `00174F08` | `func_00174F08` - -> `ShopMenu_Init` 2 | clears the ring menu buffer, records the shop index, builds the list with ring_build_shop_list and sets up the five-row name list |
+| 2026-12-10 | `001727D0` | `func_001727D0` - -> `StatusMenu_ShowDetail` 2 | draws the Status Detail title bar and slides the detail page (func_001694A0) in and out until cancel |
+| 2026-12-10 | `00171880` | `func_00171880` - -> `RingMenu_UpdateMainList` 2 | opens list menu 0 and turns its five choices into the sub-menu states (lists 5, 1, 4), choice 9 closes |
+| 2026-12-10 | `001734F8` | `func_001734F8` - -> `MagGemMenu_Update` 2 | draws the Mag Gems title, builds the list with ring_build_magic_list and shows the picked gem description |
 
 ## Functions
 
@@ -2051,8 +2054,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0016E3C8` | item_act_d_reset_menu_slots | 0 | inherited from the handover, not reviewed |
 | `0016E408` | item_act_d_draw_page_tabs | 0 | inherited from the handover, not reviewed |
 | `001717A8` | item_act_d_close_ring_menu | 0 | inherited from the handover, not reviewed |
+| `00171880` | RingMenu_UpdateMainList | 2 | opens list menu 0 and turns its five choices into the sub-menu states (lists 5, 1, 4), choice 9 closes |
+| `001727D0` | StatusMenu_ShowDetail | 2 | draws the Status Detail title bar and slides the detail page (func_001694A0) in and out until cancel |
 | `001729E0` | item_act_e_menu_top | 0 | inherited from the handover, not reviewed |
 | `00172C20` | item_act_e_menu_sub | 0 | inherited from the handover, not reviewed |
+| `001734F8` | MagGemMenu_Update | 2 | draws the Mag Gems title, builds the list with ring_build_magic_list and shows the picked gem description |
 | `001748E0` | LoadMenu_PickCard | 2 | draws the Load Data title, opens list menu 6 and stores the chosen memory card port before switching to the load screen |
 | `00174AD0` | LoadMenu_Run | 2 | draws Load Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 1) / McSave_UpdateScreen |
 | `00174C30` | SaveMenu_PickCard | 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |
