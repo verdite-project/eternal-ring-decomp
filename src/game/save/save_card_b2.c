@@ -8,10 +8,11 @@
 
 void save_card_b_get_entity_bone_pos(SaveCardBCmd *cmd) {
     f32 pos[4];
-    s32 entity = script_get_target_entity(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
+    ModelInstance *entity =
+            script_get_target_entity(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
 
-    if (entity != 0) {
-        func_00113ED8(entity, cmd->slots[2].value.as_s32, pos, cmd->slots[3].value.as_s32);
+    if (entity != NULL) {
+        func_00113ED8((s32)entity, cmd->slots[2].value.as_s32, pos, cmd->slots[3].value.as_s32);
         save_w32_j_write_target_f32(&cmd->slots[3].target, pos[0]);
         save_w32_j_write_target_f32(&cmd->slots[4].target, pos[1]);
         save_w32_j_write_target_f32(&cmd->slots[5].target, pos[2]);

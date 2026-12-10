@@ -11,7 +11,7 @@ label_funcs               966   # game function names in symbol_addrs.txt with a
 label_files               680   # game .c file names with a work-batch label, fragment letter or fragment number
 d_refs                   1301   # references to D_XXXXXXXX placeholders
 raw_offset                 54   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
-ptr_casts                 252   # pointer casts (rough)
+ptr_casts                 251   # pointer casts (rough)
 fn_casts                    9   # casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)
 volatile                   36   # `volatile` without a comment on the same or the previous line
 aligned                    12   # `__attribute__((aligned` without a comment on the same or the previous line
@@ -33,7 +33,7 @@ hex_names                   0   # offset-style names (f1B4, s44, p0C)
 match_artifacts             0   # permuter leftovers (new_var, dummy)
 raw_types                 239   # raw C types in code (int, unsigned, short, long, float, double)
 inline_address              0   # raw addresses in code ((u32 *)0x1000B000, 0x7000xxxx) outside a #define
-proto_conflict             25   # a prototype that disagrees with the definition (or most declarations)
+proto_conflict             24   # a prototype that disagrees with the definition (or most declarations)
 data_conflict               1   # a global declared with another type/shape than its definition (or most declarations)
 symbol_table                0   # config/symbol_addrs.txt: a name twice, two names for one address, game section out of order
 stale_names                 0   # func_/D_XXXXXXXX in code where symbol_addrs.txt names the address

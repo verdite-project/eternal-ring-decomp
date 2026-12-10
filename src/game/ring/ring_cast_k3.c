@@ -42,6 +42,6 @@ void ring_cast_k_release_target(Spell *spell) {
 
     actor = SPELL_WORK(spell, SpellWorkVel)->active_slot->model;
     if (actor->render_flags & 1) {
-        func_001132B0((s32)actor);
+        func_001132B0(actor);
     }
 }

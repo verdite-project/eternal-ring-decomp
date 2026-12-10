@@ -44,6 +44,6 @@ void map_spell_drop_offset_target(Spell *spell, f32 offset_y) {
     actor = slot->model;
     slot->pos[1] = spell->pos[1] - offset_y;
     if (actor->render_flags & 1) {
-        func_001132B0((s32)actor);
+        func_001132B0(actor);
     }
 }

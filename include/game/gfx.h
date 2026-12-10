@@ -199,7 +199,8 @@ s32 Movie_CopyTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest, s32
 s32 MovieVideo_CopyTwoAreas(u8 *dest0, s32 dest0_size, u8 *dest1, s32 dest1_size, u8 *source0,
         s32 source0_size, u8 *source1, s32 source1_size);
 s32 func_00114450(s32 entity, s32 param);
-void func_001132B0(s32 entity);
+void func_001132B0(ModelInstance *model);
+s32 tex_ops_c_is_anim_finished(ModelInstance *model);
 s32 func_00113460(s32 entity, u8 param, f32 amount);
 void LightMatrix_BuildScaled(
         ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);

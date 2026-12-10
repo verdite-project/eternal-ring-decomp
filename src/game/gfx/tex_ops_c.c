@@ -2,6 +2,7 @@
 #include "common.h"
 #include "gfx/tex_ops_c.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 s32 tex_ops_c_is_anim_finished(ModelInstance *model) {
     AnimBank *anim = model->anim_bank;

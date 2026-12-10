@@ -7,8 +7,8 @@
 #include "game/gfx.h"
 
 void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
-    ModelInstance *entity = (ModelInstance *)script_get_target_entity(
-            cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
+    ModelInstance *entity =
+            script_get_target_entity(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
     f32 prev_rem;
     f32 yaw;
 
@@ -48,7 +48,7 @@ void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
     }
 
     if (cmd->slots[5].value.as_s32 & 0xF) {
-        func_001132B0((s32)entity);
+        func_001132B0(entity);
     }
 
     prev_rem = cmd->remaining_yaw;

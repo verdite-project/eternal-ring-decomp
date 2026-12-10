@@ -14,5 +14,4 @@ extern ModelInstance *stage_actor_model_slots;
 extern TexOpsCCallback model_slot_callbacks[];
 
 extern void Vu0_ApplyMatrixNoTranslate(f32 *dst, void *matrix, f32 *vec);
-s32 tex_ops_c_is_anim_finished(ModelInstance *model);
 #endif

@@ -50,7 +50,7 @@ void StormSpell_Strike(Spell *spell) {
     Spell_EmitWaveSpark(spell, 0xB4);
     effect = SPELL_WORK(spell, SpellWorkMove)->effect;
     if (effect != NULL && (effect->model->render_flags & 1)) {
-        func_001132B0((s32)effect->model);
+        func_001132B0(effect->model);
     }
 
     if (spell->timer == 1) {
@@ -76,7 +76,8 @@ void StormSpell_Strike(Spell *spell) {
         Vector_Copy(pos, spell_pos);
         pos[0] += dist * sin_cos_table[yaw_idx];
         pos[2] += dist * sin_cos_table[yaw_idx + 0x400];
-        SPELL_WORK(spell, SpellWorkMove)->effect = Particle_Spawn(0x77, 0x15, pos, rot, &scale, &color);
+        SPELL_WORK(spell, SpellWorkMove)->effect =
+                Particle_Spawn(0x77, 0x15, pos, rot, &scale, &color);
         sound_ops_a_play_se_3d(0x211, 0x48006C, spell_pos, 2560.0f);
         player_w33_d_emit_ring_burst(pos);
         player_w33_d_noop(pos);
@@ -90,7 +91,6 @@ void StormSpell_Strike(Spell *spell) {
         menu_spell_clear_extra(spell);
     }
 }
-
 
 void StormSpell_FadeOut(Spell *spell) {
     Vec4 color = D_00355D90;
