@@ -2203,6 +2203,7 @@ effect_w40_j_spell_init = 0x0018A488; // type:func
 BlastBoltSpell_Update = 0x0018A4D8; // type:func
 BlastBoltSpell_PickTrailPoint = 0x0018A8B0; // type:func
 effect_emit_e_blast_init = 0x0018AAB8; // type:func
+BlastSpell_Update = 0x0018AAE0; // type:func
 effect_emit_e_beam_init = 0x0018AFD8; // type:func
 effect_emit_e_target_orb_init = 0x0018B198; // type:func
 effect_emit_e_target_orb_update = 0x0018B1B0; // type:func

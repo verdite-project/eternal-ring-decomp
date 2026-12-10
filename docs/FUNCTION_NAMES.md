@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 275 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 276 |
 | 1 | subsystem clear, exact role guessed | 76 |
 | 0 | best guess | 1815 |
 
@@ -488,6 +488,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018A8B0` | `func_0018A8B0` - -> `BlastBoltSpell_PickTrailPoint` 2 | picks a random angle round the reverse of the spell rot, wraps it, and returns that rot and the point 32 units along it from the spell; BlastBoltSpell_Update spawns a trail sprite there |
 | 2026-12-10 | `0018B8E8` | `func_0018B8E8` - -> `TrailEmitter_Update` 1 | kind 0x25 update (D_0034BD68): in the first sub_timer frames of every max_timer frames (set by its init from the spawn parameters) spawns a flickering sprite at a random offset across the spell heading, spread over its work scale |
 | 2026-12-10 | `0018BBA0` | `func_0018BBA0` - -> `BurstEmitter_Update` 1 | kind 0x26 update (D_0034BD68): spawns four sprites of kind 0x20 at random pitch and size from the spell, then one of kind 0x1A on the floor height its legacy init stored in state |
+| 2026-12-10 | `0018AAE0` | `func_0018AAE0` - -> `BlastSpell_Update` 2 | kind 0x22 update (D_0034BD68), the blast BlastBoltSpell_Update spawns on a hit: each frame two blast sprites (0xA) round the reversed spell yaw and two sparks (0xE) |
 
 ## Functions
 
@@ -2019,6 +2020,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018A4D8` | BlastBoltSpell_Update | 1 | kind 0x21 update (D_0034BD68): flies with a looping sound and trail sprites and on a hit spawns a kind 0x22 spell (the blast) with its parameters |
 | `0018A8B0` | BlastBoltSpell_PickTrailPoint | 2 | picks a random angle round the reverse of the spell rot, wraps it, and returns that rot and the point 32 units along it from the spell; BlastBoltSpell_Update spawns a trail sprite there |
 | `0018AAB8` | effect_emit_e_blast_init | 0 | inherited from the handover, not reviewed |
+| `0018AAE0` | BlastSpell_Update | 2 | kind 0x22 update (D_0034BD68), the blast BlastBoltSpell_Update spawns on a hit: each frame two blast sprites (0xA) round the reversed spell yaw and two sparks (0xE) |
 | `0018AFD8` | effect_emit_e_beam_init | 0 | inherited from the handover, not reviewed |
 | `0018B198` | effect_emit_e_target_orb_init | 0 | inherited from the handover, not reviewed |
 | `0018B1B0` | effect_emit_e_target_orb_update | 0 | inherited from the handover, not reviewed |
