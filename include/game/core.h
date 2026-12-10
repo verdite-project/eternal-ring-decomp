@@ -39,11 +39,20 @@ typedef struct MemoryArena {
     u8 *tail_base;
     u8 *primary_cursor;
     u8 *tail_cursor;
-    u32 pad_14;
+    u32 *script_code; /* the stage's event script code (Script_InitVms) */
     u8 *tex_table; /* the stage texture table, uploaded when the stage loads */
     u8 *alt_tex_table; /* the stage texture table loaded but not uploaded with it */
     u8 *mid_base;
     u8 *vram_buf_b;
+    u32 pad_28[2];
+    /* the stage model slot arrays, laid out one after the other when the stage loads */
+    ModelInstance *model_slots;
+    ModelInstance *prop_slots;
+    ModelInstance *actor_slots;
+    ModelInstance *item_slots;
+    ModelInstance *linked_slots; /* the linked model of each model slot */
+    u32 pad_44;
+    ModelInstance *actor_linked_slots; /* the linked model of each actor slot */
 } MemoryArena;
 
 /* The in-game clock (6 words, saved whole). */
@@ -161,6 +170,8 @@ void GsVram_CopyRectReverse(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s3
 void Memory_ConfigureArenas(s32 reset_defaults);
 void func_00110C00(s32 param0, s32 param1, s32 param2);
 void Stage_SelectTextureTable(s32 table);
+u8 *func_00118FF8(u8 *end);
+void Stage_BeginPlay(void);
 void Stage_CullModelsByArea(void);
 ActorCtrl *Actor_FindNearestInRange(f32 *pos, f32 *out_pos, f32 range);
 s32 CdArchive_ReadEntry(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);

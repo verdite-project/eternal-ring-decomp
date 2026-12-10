@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 147 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 368 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 369 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -675,6 +675,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00116298` | `func_00116298` - -> `GsVram_ShiftUp` 3 | Stores the top shift_y rows of a VRAM area to the scratchpad, copies the rest up by shift_y with the GS local-to-local copy and loads the saved rows back at the bottom, as gs_vram_shift_down/right do for the other directions |
 | 2026-12-10 | `00116140` | `func_00116140` - -> `GsVram_CopyRect` 3 | Builds a BITBLTBUF/TRXPOS/TRXREG/TRXDIR=2 A+D GIF packet from its source and destination rectangle arguments (transmission from the top left), sends it and waits for the GIF |
 | 2026-12-10 | `00115CE8` | `func_00115CE8` - -> `GsVram_CopyRectReverse` 3 | Same GS local-to-local copy packet as GsVram_CopyRect but with TRXPOS direction 3 (from the lower right), used by gs_vram_shift_down/right for overlapping copies |
+| 2026-12-10 | `00117418` | `func_00117418` - -> `Stage_BeginPlay` 2 | Called by main after the stage load: points stage_control and the stage slot globals at the arrays memory_arena laid out, starts the script VMs on the stage script, places the camera at the saved camera anchor, links each model to its linked model and restores the saved prop and actor placements |
 
 ## Functions
 
@@ -811,6 +812,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00116140` | GsVram_CopyRect | 3 | Builds a BITBLTBUF/TRXPOS/TRXREG/TRXDIR=2 A+D GIF packet from its source and destination rectangle arguments (transmission from the top left), sends it and waits for the GIF |
 | `00116298` | GsVram_ShiftUp | 3 | Stores the top shift_y rows of a VRAM area to the scratchpad, copies the rest up by shift_y with the GS local-to-local copy and loads the saved rows back at the bottom, as gs_vram_shift_down/right do for the other directions |
 | `001163F8` | stage_debug_guard_log | 0 | inherited from the handover, not reviewed |
+| `00117418` | Stage_BeginPlay | 2 | Called by main after the stage load: points stage_control and the stage slot globals at the arrays memory_arena laid out, starts the script VMs on the stage script, places the camera at the saved camera anchor, links each model to its linked model and restores the saved prop and actor placements |
 | `00117F88` | stage_shift_overlay_queue | 0 | inherited from the handover, not reviewed |
 | `00119458` | Stage_SelectTextureTable | 2 | Uploads memory_arena tex_table (argument 1) or alt_tex_table (otherwise) with Texture_UploadTableAll, stores the VRAM texture pages and records which one is active in game_work_state; called from the script camera opcode |
 | `001194B8` | stage_clear_effect_slots | 0 | inherited from the handover, not reviewed |

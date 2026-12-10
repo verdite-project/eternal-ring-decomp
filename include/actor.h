@@ -656,6 +656,9 @@ extern ModelInstance *stage_actor_model_slots;
 /* The stage's item models (StageControl.item_count of them): hidden once taken, and the
    templates item drops are copied from. */
 extern ModelInstance *stage_item_model_slots;
+/* The linked models of the stage models and of the stage actors (ModelInstance.linked_model). */
+extern ModelInstance *stage_linked_model_slots;
+extern ModelInstance *stage_actor_linked_slots;
 
 /* A model's actor data (ModelInstance.data): its entity id, the s16 stats the damage code reads
    by index (DamageTarget.resist_table points at stats; how far it reads is not
