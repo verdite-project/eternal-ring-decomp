@@ -512,6 +512,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `func_00125A38` (`stage_model_color.c`) and `func_00125EA0` (`stage_init_particles.c`) keep
   the store first (4-5 instructions off); as `void *` (or `u32`) both match and every other
   user of the field builds the same.
+- **A three-store chain `a = b = c = x;` stores a, then c, then b.** In the orb timeline steps
+  (`stage_orb_hooks.c`) retail stores `effect_particle_extra` 0x04, 0x0C, 0x08, written
+  `unk_04 = unk_08 = unk_0C = 0.0f` (every other order of the chain, and separate statements,
+  differ), and a scale vector 0x20, 0x28, 0x24, written `scale[0] = scale[1] = scale[2] = ...`.
+  Three separate stores of one value come out rotated the other way: written `[2]`, `[1]`, `[0]`
+  they store `[0]`, `[2]`, `[1]` (`func_00128478`).
 - **A chained float zero stays in an FPU register.** `rot[0] = rot[1] = 0.0f;` stores
   `swc1 $fN` of an `mtc1 $0` register; separate statements store `sw $0`.
 - **A value read back from a member just stored gives retail's store-then-reload.** In the trap
