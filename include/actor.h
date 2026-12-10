@@ -153,7 +153,7 @@ struct AnimBank {
     u8 pad_104[0xC];
 };
 
-/* The range test an actor applies to its target (func_0012D138): height, angle and four
+/* The range test an actor applies to its target (Actor_CalcTargetBand): height, angle and four
    distance thresholds. */
 typedef struct ActorTargetRange {
     f32 max_y;

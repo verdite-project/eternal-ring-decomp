@@ -198,7 +198,7 @@ void entity_ctrl_spawn_bone_offset_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, 
 void *entity_ctrl_spawn_bone_up_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx);
 void *entity_ctrl_spawn_local_effect(
         ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx, f32 *rot);
-s32 func_0012D138(ActorCtrl *ctrl, ActorTargetRange *range);
+s32 Actor_CalcTargetBand(ActorCtrl *ctrl, ActorTargetRange *range);
 f32 entity_ctrl_abs_target_angle(ActorCtrl *ctrl, f32 *pos);
 f32 entity_ctrl_yaw_diff_to_target(ActorCtrl *ctrl);
 f32 entity_ctrl_abs_yaw_diff_to_target(ActorCtrl *ctrl);

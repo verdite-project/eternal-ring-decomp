@@ -6,7 +6,7 @@
 
 s32 entity_w41_b_pick_band_value(
         ActorCtrl *ctrl, s32 val0, s32 val1, s32 val2, s32 val3, s32 val4) {
-    switch (func_0012D138(ctrl, &ctrl->target_range)) {
+    switch (Actor_CalcTargetBand(ctrl, &ctrl->target_range)) {
     case 0:
         return val0;
     case 1:
@@ -27,7 +27,7 @@ ActorStepFn entity_w41_b_set_band_step_handler(ActorCtrl *ctrl, ActorStepFn fn0,
     ActorStepFn selected;
 
     selected = fn4;
-    switch (func_0012D138(ctrl, &ctrl->target_range)) {
+    switch (Actor_CalcTargetBand(ctrl, &ctrl->target_range)) {
     case 0:
         selected = fn0;
         break;
@@ -57,7 +57,7 @@ ActorStepFn entity_w41_b_call_band_handler(ActorCtrl *ctrl, ActorStepFn fn0, Act
     ActorStepFn selected;
 
     selected = fn4;
-    switch (func_0012D138(ctrl, &ctrl->target_range)) {
+    switch (Actor_CalcTargetBand(ctrl, &ctrl->target_range)) {
     case 0:
         selected = fn0;
         break;
@@ -91,7 +91,7 @@ ActorStepFn entity_w41_b_change_band_step_handler(ActorCtrl *ctrl, ActorStepFn f
     ActorStepFn selected;
 
     selected = fn4;
-    switch (func_0012D138(ctrl, &ctrl->target_range)) {
+    switch (Actor_CalcTargetBand(ctrl, &ctrl->target_range)) {
     case 0:
         selected = fn0;
         break;

@@ -142,7 +142,7 @@ f32 entity_ctrl_dist_xz_to_target(ActorCtrl *ctrl) {
 }
 
 s32 entity_ctrl_get_target_band(ActorCtrl *ctrl) {
-    return func_0012D138(ctrl, &ctrl->target_range);
+    return Actor_CalcTargetBand(ctrl, &ctrl->target_range);
 }
 
 void entity_dir_xz_from_player(f32 *out_dir, f32 *from_pos) {

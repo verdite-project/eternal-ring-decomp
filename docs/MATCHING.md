@@ -338,6 +338,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`actor_local_point.c`) carries the body of `entity_actor_world_to_local_delta`
   (`entity_ctrl2.c`): with the call, or the body written out, the matrix address stays in a
   saved register (35 of 36 differ); with the body as a `static inline` it matches.
+  An inlined body also keeps its constants apart: `Actor_CalcTargetBand` (`target_range.c`)
+  takes the absolute height difference through `entity_ctrl_abs_height_diff_ref`
+  (`entity_ctrl3.c`) inlined, and its `fabs` then compares with the literal double zero while
+  the later `fabs` of the yaw difference materialises its own zero; with both `fabs` written in
+  the function, gcse shares one zero register for the two (3 instructions differ).
 - **The colour-step statements of an init callback are part of the store-order search.**
   `Particle_InitGrowTumble` (`particle_tumble.c`) matches only with its three colour-step
   divides between the growth store and the scale stores (all 5,040 orders of the other stores
