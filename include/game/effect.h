@@ -167,6 +167,8 @@ void Particle_UpdateSwell(Particle *particle);
 void effect_fx_snap_behind_player(Particle *particle);
 void Particle_InitSpinGrow(Particle *particle);
 void Particle_UpdateGrowRoll(Particle *particle);
+void Particle_InitGrowTumble(Particle *particle);
+void Particle_UpdateGrowTumble(Particle *particle);
 void Particle_InitFlyGrow(Particle *particle);
 void Particle_InitScatter(Particle *particle);
 void Particle_InitBounce(Particle *particle);
