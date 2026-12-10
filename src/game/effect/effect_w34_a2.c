@@ -6,8 +6,8 @@
 void effect_w34_a_spell_noop(EffectW34ASpell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
-    EffectW34AVec4 scale;
-    EffectW34AVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(work_vec, 0, sizeof(work_vec));
     work_vec[3] = 1.0f;

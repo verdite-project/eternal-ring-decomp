@@ -7,8 +7,8 @@
 void player_w35_b_emit_scatter_spark(PlayerW35BSpell *spell) {
     f32 spawn_pos[4];
     f32 work_rot[4];
-    PlayerW35BVec4 scale;
-    PlayerW35BVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(spawn_pos, 0, sizeof(spawn_pos));
     spawn_pos[3] = 1.0f;

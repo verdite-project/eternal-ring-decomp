@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} RingCastEVec4;
-
-typedef struct {
     u8 pad_00[0x90]; /* 0x000 */
     f32 position[4]; /* 0x090 */
     f32 rot[4]; /* 0x0A0 */
@@ -83,10 +79,10 @@ extern f32 sin_cos_table[];
 extern f32 game_camera[];
 extern f32 player_eye_height_offset[];
 extern RingCastEParticleParams effect_particle_params;
-extern RingCastEVec4 D_0034BFB0[];
-extern const RingCastEVec4 effect_scale_one_vec4;
-extern const RingCastEVec4 effect_color_128_vec4;
-extern const RingCastEVec4 D_00355DA0;
+extern Vec4 D_0034BFB0[];
+extern const Vec4 effect_scale_one_vec4;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 D_00355DA0;
 extern u32 game_frame_counter;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);

@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} UiW32HVec4;
-
-typedef struct {
     u32 pad_0 : 18;
     u32 flag_18 : 1;
 } UiW32HParticleFlags;
@@ -50,8 +46,8 @@ extern UiW32HParticleParams effect_particle_params;
 extern UiW32HStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 extern UiW32HStateFunc D_0034C838[];
-extern const UiW32HVec4 D_00356020;
-extern const UiW32HVec4 D_00356030;
+extern const Vec4 D_00356020;
+extern const Vec4 D_00356030;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 func_0017C738(UiW32HSpell *spell, s32 param, f32 scale);

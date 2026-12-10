@@ -73,7 +73,7 @@ void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
     entity_act_c_step_ctrl_masked(ctrl, 2);
     entity_act_c_step_ctrl_masked(ctrl, 4);
     if (ctrl->active_flag != 0) {
-        MapZoneCVec4 offset = D_00354A90;
+        Vec4 offset = D_00354A90;
 
         func_00130D68(actor, 5, 4, offset.vec, 0.0f);
     } else {

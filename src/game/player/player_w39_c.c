@@ -3,8 +3,8 @@
 #include "player/player_w39_c.h"
 
 void player_w39_c_spell_init(PlayerW39CSpell *spell) {
-    PlayerW39CVec4 unused_scale;
-    PlayerW39CVec4 unused_color;
+    Vec4 unused_scale;
+    Vec4 unused_color;
     f32 dist;
     PlayerW39CActorSlot *target_actor;
 

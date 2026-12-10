@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} EffectW35GVec4;
-
-typedef struct {
     f32 pos[4]; /* 0x00 */
     f32 rot[4]; /* 0x10 */
 } EffectW35GCamera;
@@ -48,8 +44,8 @@ extern f32 sin_cos_table[];
 extern EffectW35GCamera game_camera;
 extern EffectW35GParticleParams effect_particle_params;
 extern EffectW35GParticleExtra effect_particle_extra;
-extern const EffectW35GVec4 effect_scale_one_vec4;
-extern const EffectW35GVec4 effect_color_128_vec4;
+extern const Vec4 effect_scale_one_vec4;
+extern const Vec4 effect_color_128_vec4;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);

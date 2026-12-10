@@ -6,8 +6,8 @@
 void ring_cast_d_spawn_ripple_rings(f32 *pos) {
     f32 spawn_pos[4];
     f32 vel[4];
-    RingCastDVec4 scale;
-    RingCastDVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(spawn_pos, 0, sizeof(spawn_pos));
     spawn_pos[3] = 1.0f;
@@ -48,8 +48,8 @@ void ring_cast_d_spawn_ripple_rings(f32 *pos) {
 void ring_cast_d_spawn_shockwave_rings(f32 *pos) {
     f32 spawn_pos[4];
     f32 vel[4];
-    RingCastDVec4 scale;
-    RingCastDVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(spawn_pos, 0, sizeof(spawn_pos));
     spawn_pos[3] = 1.0f;

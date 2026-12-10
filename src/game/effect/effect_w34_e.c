@@ -6,8 +6,8 @@
 void effect_w34_e_ring_burst_emit(EffectW34ESpell *spell) {
     f32 work_pos[4];
     f32 work_rot[4];
-    EffectW34EVec4 scale;
-    EffectW34EVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 zero;
 
     memset(work_pos, 0, sizeof(work_pos));

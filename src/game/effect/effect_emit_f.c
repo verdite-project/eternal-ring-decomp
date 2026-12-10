@@ -11,8 +11,8 @@ void effect_emit_f_orb_a_update(EffectEmitFSpell *spell) {
 void effect_emit_f_orb_a_fly(EffectEmitFSpell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
-    EffectEmitFVec4 scale;
-    EffectEmitFVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(work_vec, 0, sizeof(work_vec));
     work_vec[3] = 1.0f;
@@ -44,8 +44,8 @@ void effect_emit_f_orb_a_fly(EffectEmitFSpell *spell) {
 void effect_emit_f_orb_a_burst(EffectEmitFSpell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
-    EffectEmitFVec4 scale;
-    EffectEmitFVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(work_vec, 0, sizeof(work_vec));
     work_vec[3] = 1.0f;

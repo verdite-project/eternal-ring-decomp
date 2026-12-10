@@ -3,9 +3,9 @@
 #include "ring/ring_cast_h.h"
 
 void ring_cast_h_spawn_glow_a(RingCastHSpell *spell, f32 color_scale) {
-    RingCastHVec4 rot_vec;
-    RingCastHVec4 scale;
-    RingCastHVec4 color;
+    Vec4 rot_vec;
+    Vec4 scale;
+    Vec4 color;
 
     rot_vec = D_00355E60;
     scale = D_00355E70;

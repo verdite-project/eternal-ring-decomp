@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} EffectFxVec4;
-
-typedef struct {
     s32 tag_low; /* 0x00 */
     s32 tag_high; /* 0x04 */
     s32 life; /* 0x08 */
@@ -54,7 +50,7 @@ extern f32 sin_cos_table[];
 extern f32 game_camera[];
 extern EffectFxParticleParams effect_particle_params;
 extern s32 D_003306F8[4][4];
-extern const EffectFxVec4 D_00354DA0;
+extern const Vec4 D_00354DA0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 func_001624A0(EffectFx *effect, f32 *pos, f32 *rot);

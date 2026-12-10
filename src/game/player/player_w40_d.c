@@ -3,8 +3,8 @@
 #include "player/player_w40_d.h"
 
 void player_w40_d_emit_beam_hit(PlayerW40DSpell *spell, f32 *pos, f32 *target_pos) {
-    PlayerW40DVec4 scale;
-    PlayerW40DVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 dist;
 
     scale = effect_scale_one_vec4;

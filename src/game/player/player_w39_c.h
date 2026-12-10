@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} PlayerW39CVec4;
-
-typedef struct {
     u8 pad_00[0x180]; /* 0x000 */
 } PlayerW39CActorSlot;
 
@@ -24,8 +20,8 @@ typedef struct {
     u8 pad_24[0x7C]; /* 0x24 */
 } __attribute__((aligned(8))) PlayerW39CSpell;
 
-extern const PlayerW39CVec4 effect_color_128_vec4;
-extern const PlayerW39CVec4 player_spell_scale_vec4;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 player_spell_scale_vec4;
 
 extern PlayerW39CActorSlot *func_0017C500(f32 *out_dist);
 extern void effect_w29_b_set_active_actor_marks(s32 value);

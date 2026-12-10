@@ -6,8 +6,8 @@
 void gfx_spawn_stage_particles_c(void) {
     f32 pos[4];
     f32 vel[4];
-    GfxVec4 scale;
-    GfxVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(pos, 0, sizeof(pos));
     pos[3] = 1.0f;

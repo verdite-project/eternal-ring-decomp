@@ -7,8 +7,8 @@
 void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius) {
     f32 spawn_pos[4];
     f32 vel[4];
-    RingCastDVec4 scale;
-    RingCastDVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 angle;
     f32 size;
     s32 angle_idx;
@@ -42,8 +42,8 @@ void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius) {
 void ring_cast_d_spawn_pillar_burst(RingCastDSpell *spell) {
     f32 spawn_pos[4];
     f32 vel[4];
-    RingCastDVec4 scale;
-    RingCastDVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 *spell_pos;
 
     spell_pos = spell->pos;
@@ -82,8 +82,8 @@ void ring_cast_d_spawn_pillar_burst(RingCastDSpell *spell) {
 
 void ring_cast_d_spawn_aura_pulse(RingCastDSpell *spell, f32 scale_factor) {
     f32 vel[4];
-    RingCastDVec4 scale;
-    RingCastDVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(vel, 0, sizeof(vel));
     effect_particle_params.life = 1;

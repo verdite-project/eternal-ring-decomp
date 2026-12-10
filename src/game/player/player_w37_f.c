@@ -6,8 +6,8 @@
 void player_w37_f_burst_update(PlayerW37FSpell *spell) {
     f32 work_pos[4];
     f32 work_rot[4];
-    PlayerW37FVec4 scale;
-    PlayerW37FVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 scale_ratio;
 
     scale_ratio = (f32)(0x3C - spell->timer) / 60.0f;

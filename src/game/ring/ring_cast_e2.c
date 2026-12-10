@@ -4,9 +4,9 @@
 #include "sdk/string.h"
 
 void ring_cast_e_emit_core_glow(RingCastESpell *spell) {
-    RingCastEVec4 scale;
-    RingCastEVec4 color;
-    RingCastEVec4 next_color;
+    Vec4 scale;
+    Vec4 color;
+    Vec4 next_color;
     u32 timer;
     f32 fade_scale;
     f32 blend_t;

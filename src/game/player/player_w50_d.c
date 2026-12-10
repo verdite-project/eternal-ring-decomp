@@ -5,8 +5,8 @@
 
 void player_w50_d_emit_dual_burst(PlayerW50DSpell *spell) {
     f32 work_rot[4];
-    PlayerW50DVec4 scale;
-    PlayerW50DVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 zero;
 
     memset(work_rot, 0, sizeof(work_rot));

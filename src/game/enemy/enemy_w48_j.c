@@ -5,7 +5,7 @@
 #include "sdk/stdlib.h"
 
 void enemy_w48_j_scatter_init(EnemyW48JParticle *particle) {
-    EnemyW48JColorVec default_color = D_00354D70;
+    Vec4 default_color = D_00354D70;
 
     particle->work.origin[0] = particle->pos[0];
     particle->work.origin[1] = particle->pos[1];

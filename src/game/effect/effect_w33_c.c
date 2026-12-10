@@ -5,7 +5,7 @@
 
 void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha) {
     f32 pos[4];
-    EffectW33CVec4 scale;
+    Vec4 scale;
     s32 pitch_idx;
     s32 yaw_idx;
     f32 horiz;

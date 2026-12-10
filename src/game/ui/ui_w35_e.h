@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} UiW35EVec4;
-
-typedef struct {
     s32 life; /* 0x00 */
     s32 fade; /* 0x04 */
     s32 param_08; /* 0x08 */
@@ -49,7 +45,7 @@ typedef struct {
 
 extern UiW35EParticleParams effect_particle_params;
 extern UiW35EParticleExtra effect_particle_extra;
-extern const UiW35EVec4 D_003561A0;
+extern const Vec4 D_003561A0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void effect_w29_b_set_spell_faction(UiW35ESpell *spell, s32 param);

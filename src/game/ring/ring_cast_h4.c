@@ -6,8 +6,8 @@
 void ring_cast_h_spawn_rings_a(RingCastHSpell *spell) {
     f32 probe[4];
     f32 vel[4];
-    RingCastHVec4 scale;
-    RingCastHVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 *spell_pos;
 
     spell_pos = spell->pos;

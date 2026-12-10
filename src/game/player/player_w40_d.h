@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} PlayerW40DVec4;
-
-typedef struct {
     u8 pad_00[0x1F];
     u8 flags_hi;
 } PlayerW40DParticleCtrlBytes;
@@ -54,8 +50,8 @@ typedef struct {
 
 extern PlayerW40DParticleParams effect_particle_params;
 extern PlayerW40DParticleExtra effect_particle_extra;
-extern const PlayerW40DVec4 effect_scale_one_vec4;
-extern const PlayerW40DVec4 effect_color_128_vec4;
+extern const Vec4 effect_scale_one_vec4;
+extern const Vec4 effect_color_128_vec4;
 
 extern f32 Vec_Distance3D(f32 *pos_a, f32 *pos_b);
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *rot, void *scale, void *color);

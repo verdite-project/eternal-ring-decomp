@@ -5,7 +5,7 @@
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
 
-const ParticleColorVec D_00354D70 = { { 128.0f, 128.0f, 128.0f, 128.0f } };
+const Vec4 D_00354D70 = { { 128.0f, 128.0f, 128.0f, 128.0f } };
 
 void particle_dispatch_init(ParticleEffect *particle) {
     D_00330738[particle->type](particle);
@@ -29,7 +29,7 @@ void particle_update_all(void) {
 }
 
 void particle_init_flash(ParticleEffect *particle) {
-    ParticleColorVec default_color = D_00354D70;
+    Vec4 default_color = D_00354D70;
 
     particle->timer = 2;
     particle->sub_state = 0;
@@ -50,7 +50,7 @@ void particle_init_orbit(ParticleEffect *particle) {
 }
 
 void particle_update_reset_color(ParticleEffect *particle) {
-    ParticleColorVec default_color = D_00354D70;
+    Vec4 default_color = D_00354D70;
 
     Vector_Copy(particle->color, default_color.vec);
 }

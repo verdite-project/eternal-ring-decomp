@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} PlayerW48HVec4;
-
-typedef struct {
     u32 pad_0 : 20;
     u32 flag_20 : 1;
 } PlayerW48HParticleFlags;
@@ -69,10 +65,10 @@ typedef struct {
 extern PlayerW48HParticleParams effect_particle_params;
 extern PlayerW48HParticleExtra effect_particle_extra;
 extern f32 effect_last_spawn_pos[];
-extern const PlayerW48HVec4 effect_scale_one_vec4;
-extern const PlayerW48HVec4 effect_color_128_vec4;
-extern const PlayerW48HVec4 D_00355EF0;
-extern const PlayerW48HVec4 D_00355F00;
+extern const Vec4 effect_scale_one_vec4;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 D_00355EF0;
+extern const Vec4 D_00355F00;
 extern u32 game_frame_counter;
 
 extern void func_001132B0(s32 entity);

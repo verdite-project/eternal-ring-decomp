@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} PlayerW33DVec4;
-
-typedef struct {
     s32 life; /* 0x00 */
     s32 fade; /* 0x04 */
     s32 param_08; /* 0x08 */
@@ -68,8 +64,8 @@ typedef struct {
 extern PlayerW33DCamera game_camera;
 extern PlayerW33DParticleParams effect_particle_params;
 extern PlayerW33DParticleExtra effect_particle_extra;
-extern const PlayerW33DVec4 effect_scale_one_vec4;
-extern const PlayerW33DVec4 effect_color_128_vec4;
+extern const Vec4 effect_scale_one_vec4;
+extern const Vec4 effect_color_128_vec4;
 extern PlayerW33DEnemyDef *D_0035B8D4;
 
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);

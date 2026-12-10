@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} EffectW34AVec4;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 spell_id; /* 0x02 */
     s32 timer; /* 0x04 */
@@ -34,8 +30,8 @@ typedef struct {
 typedef void (*EffectW34AUpdateFunc)(EffectW34ASpell *spell);
 
 extern EffectW34AUpdateFunc D_0034C180[];
-extern const EffectW34AVec4 effect_scale_one_vec4;
-extern const EffectW34AVec4 effect_color_128_vec4;
+extern const Vec4 effect_scale_one_vec4;
+extern const Vec4 effect_color_128_vec4;
 
 void effect_w34_a_spell_init(EffectW34ASpell *spell);
 void effect_w34_a_spell_update(EffectW34ASpell *spell);

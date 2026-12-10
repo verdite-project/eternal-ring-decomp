@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    f32 vec[4];
-} __attribute__((aligned(16))) MapZoneCVec4;
-
-typedef struct {
     f32 mat[4][4]; /* 0x00 */
     f32 local_pos[4]; /* 0x40 */
     f32 rot[4]; /* 0x50 */
@@ -91,7 +87,7 @@ void map_zone_c_guardian_on_hit(MapZoneCCtrl *ctrl);
 
 extern f32 D_0035BF24;
 extern sceVu0FMATRIX identity_matrix;
-extern const MapZoneCVec4 D_00354A90;
+extern const Vec4 D_00354A90;
 extern f32 D_0035BF2C;
 extern f32 D_0035BF30;
 extern f32 D_0035BF54;

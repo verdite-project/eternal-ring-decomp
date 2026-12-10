@@ -3,8 +3,8 @@
 #include "player/player_w49_h.h"
 
 void player_w49_h_spell_e_init(PlayerW49HSpell *spell) {
-    PlayerW49HVec4 unused_scale;
-    PlayerW49HVec4 unused_color;
+    Vec4 unused_scale;
+    Vec4 unused_color;
     f32 dist;
     ActiveActorSlot *target_actor;
 

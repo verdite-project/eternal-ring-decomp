@@ -5,8 +5,8 @@
 
 void ring_w50_i_spawn_cast_flash(RingW50ISpell *spell) {
     f32 vel[4];
-    RingW50IVec4 scale;
-    RingW50IVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(vel, 0, sizeof(vel));
     vel[3] = 1.0f;

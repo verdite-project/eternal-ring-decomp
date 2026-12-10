@@ -7,8 +7,8 @@
 void ring_w37_g_spawn_floor_ripple(RingW37GSpell *spell) {
     f32 pos[4];
     f32 rot[4];
-    RingW37GVec4 scale;
-    RingW37GVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 floor_y;
 
     memset(pos, 0, sizeof(pos));

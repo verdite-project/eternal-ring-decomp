@@ -13,8 +13,8 @@ void ui_panel_d_init_core_orb(UiPanelDSpell *spell) {
 void ui_panel_d_update_core_orb(UiPanelDSpell *spell) {
     f32 pos[4];
     f32 vel[4];
-    UiPanelDVec4 scale;
-    UiPanelDVec4 color;
+    Vec4 scale;
+    Vec4 color;
     UiPanelDOrbNode *orb;
     f32 pulse_scale;
 

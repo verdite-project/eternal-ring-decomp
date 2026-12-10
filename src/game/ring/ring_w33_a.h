@@ -8,10 +8,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} RingW33AVec4;
-
-typedef struct {
     s32 life; /* 0x00 */
     s32 fade; /* 0x04 */
     s32 param_08; /* 0x08 */
@@ -53,8 +49,8 @@ typedef void (*RingW33AStateFunc)(RingW33ASpell *spell);
 
 extern RingW33AParticleParams effect_particle_params;
 extern RingW33AStateFunc D_0034C788[];
-extern const RingW33AVec4 D_00356020;
-extern const RingW33AVec4 D_00356030;
+extern const Vec4 D_00356020;
+extern const Vec4 D_00356030;
 extern s32 stage_actor_model_slots;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);

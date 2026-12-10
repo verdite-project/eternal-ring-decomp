@@ -3,8 +3,8 @@
 #include "ring/ring_spell.h"
 
 void ring_spell_beam_init(RingSpell *spell) {
-    RingSpellVec4 unused_vec;
-    RingSpellVec4 color;
+    Vec4 unused_vec;
+    Vec4 color;
     RingSpellTargetSlot *effect_slot;
 
     spell->state = 0;

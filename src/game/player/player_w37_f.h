@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} PlayerW37FVec4;
-
-typedef struct {
     s32 life; /* 0x00 */
     s32 fade; /* 0x04 */
     s32 param_08; /* 0x08 */
@@ -51,8 +47,8 @@ typedef struct {
 } __attribute__((aligned(8))) PlayerW37FSpell;
 
 extern PlayerW37FParticleParams effect_particle_params;
-extern const PlayerW37FVec4 effect_color_128_vec4;
-extern const PlayerW37FVec4 D_00355DE0;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 D_00355DE0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void player_w35_b_emit_scatter_spark(PlayerW37FSpell *spell);

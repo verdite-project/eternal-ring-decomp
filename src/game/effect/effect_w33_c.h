@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} EffectW33CVec4;
-
-typedef struct {
     f32 pos[4]; /* 0x00 */
     f32 rot[4]; /* 0x10 */
 } EffectW33CCamera;
@@ -82,7 +78,7 @@ extern f32 player_eye_height_offset[];
 extern EffectW33CParticleParams effect_particle_params;
 extern EffectW33CParticleExtra effect_particle_extra;
 extern f32 effect_camera_spawn_pos[4];
-extern const EffectW33CVec4 D_00355A50;
+extern const Vec4 D_00355A50;
 
 extern EffectW33CActorSlot *func_00111348(f32 *pos, f32 *out_pos, f32 range);
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);

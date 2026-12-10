@@ -3,8 +3,8 @@
 #include "player/player_w48_h.h"
 
 void player_w48_h_beam_charge_update(PlayerW48HSpell *spell) {
-    PlayerW48HVec4 scale;
-    PlayerW48HVec4 color;
+    Vec4 scale;
+    Vec4 color;
     PlayerW48HEffectSlot *effect_slot;
 
     scale = D_00355F00;

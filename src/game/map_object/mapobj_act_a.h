@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} MapObjActAVec4;
-
-typedef struct {
     s32 tag_low; /* 0x00 */
     s32 tag_high; /* 0x04 */
     s32 life; /* 0x08 */
@@ -69,7 +65,7 @@ typedef void (*MapObjActAStateFn)(MapObjActAEffect *effect);
 extern MapObjActAParticleParams effect_particle_params;
 extern MapObjActAParticleExtra effect_particle_extra;
 extern MapObjActAStateFn D_00330928[];
-extern const MapObjActAVec4 D_00354DB0;
+extern const Vec4 D_00354DB0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void func_00162A40(f32 *pos, f32 *rot, f32 *vel, f32 max_angle);

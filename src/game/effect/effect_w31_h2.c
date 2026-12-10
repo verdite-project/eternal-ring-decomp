@@ -4,8 +4,8 @@
 #include "sdk/string.h"
 
 void effect_w31_h_beam_emitter_init(EffectW31HSpell *spell) {
-    EffectW31HVec4 scale;
-    EffectW31HVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     scale = effect_scale_one_vec4;
     color = D_00355BF0;

@@ -6,8 +6,8 @@
 void ring_w49_j_emit_triple_ring(RingW49JSpell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
-    RingW49JVec4 scale;
-    RingW49JVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 zero;
 
     memset(work_vec, 0, sizeof(work_vec));

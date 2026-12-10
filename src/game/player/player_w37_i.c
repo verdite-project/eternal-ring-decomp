@@ -5,9 +5,9 @@
 
 void player_w37_i_sky_charge(PlayerW37ISpell *spell) {
     f32 work_vec[4];
-    PlayerW37IVec4 scale_vec;
-    PlayerW37IVec4 aux_color;
-    PlayerW37IVec4 base_color;
+    Vec4 scale_vec;
+    Vec4 aux_color;
+    Vec4 base_color;
 
     memset(work_vec, 0, sizeof(work_vec));
     work_vec[3] = 1.0f;

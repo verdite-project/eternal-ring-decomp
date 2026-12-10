@@ -6,8 +6,8 @@
 
 void ring_w49_b_burst_spell_update(RingW49BSpell *spell) {
     f32 rot_vec[4];
-    RingW49BVec4 scale;
-    RingW49BVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(rot_vec, 0, sizeof(rot_vec));
     rot_vec[3] = 1.0f;

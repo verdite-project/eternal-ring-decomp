@@ -15,7 +15,7 @@ void map_spell_vortex_update(MapSpellInstance *spell) {
 }
 
 void map_spell_vortex_charge(MapSpellInstance *spell) {
-    MapSpellVec4 color;
+    Vec4 color;
     f32 scale;
 
     color = D_00355E90;

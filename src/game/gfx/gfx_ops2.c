@@ -19,7 +19,7 @@ void gfx_trigger_scene_subflag_group(void) {
 }
 
 void gfx_reset_all_model_colors(void) {
-    GfxVec4 color = D_003543A0;
+    Vec4 color = D_003543A0;
     GfxModelSlot *slot;
     s32 count;
     u8 *alloc_ptr;

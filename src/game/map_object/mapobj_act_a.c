@@ -9,7 +9,7 @@
 
 void mapobj_act_a_spawn_burst(MapObjActAEffect *effect) {
     f32 pos[4];
-    MapObjActAVec4 scale;
+    Vec4 scale;
 
     memset(pos, 0, sizeof(pos));
     pos[3] = 1.0f;

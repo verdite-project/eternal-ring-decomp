@@ -30,8 +30,8 @@ void ring_w33_a_beam_charge_update(RingW33ASpell *spell) {
 
 void ring_w33_a_beam_fire_update(RingW33ASpell *spell) {
     f32 rot[4];
-    RingW33AVec4 scale;
-    RingW33AVec4 color;
+    Vec4 scale;
+    Vec4 color;
     u32 timer;
     f32 scale_factor;
 

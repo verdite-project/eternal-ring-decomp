@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} EnemyW48JColorVec;
-
-typedef struct {
     s16 active_id; /* 0x00 */
     u8 active; /* 0x02 */
     u8 flags; /* 0x03 */
@@ -27,7 +23,7 @@ typedef struct {
     u8 pad_7C[0x14]; /* 0x7C */
 } EnemyW48JParticle; /* 0x90 */
 
-extern const EnemyW48JColorVec D_00354D70;
+extern const Vec4 D_00354D70;
 
 void enemy_w48_j_scatter_init(EnemyW48JParticle *particle);
 #endif

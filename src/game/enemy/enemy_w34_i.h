@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} EnemyW34IColorVec;
-
-typedef struct {
     u8 pad_00[2]; /* 0x00 */
     u8 active; /* 0x02 */
     u8 flags; /* 0x03 */
@@ -47,7 +43,7 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern sceVu0FMATRIX D_001FF180;
-extern const EnemyW34IColorVec D_00354D70;
+extern const Vec4 D_00354D70;
 
 void enemy_w34_i_burst_init_b(EnemyW34IParticle *particle);
 void enemy_w34_i_noop_a(void);

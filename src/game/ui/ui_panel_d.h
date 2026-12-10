@@ -9,10 +9,6 @@
 #include "sdk/string.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} UiPanelDVec4;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u8 pad_04[0x8]; /* 0x04 */
@@ -59,8 +55,8 @@ typedef void (*UiPanelDFunc)(UiPanelDSpell *spell);
 extern f32 sin_cos_table[];
 extern UiPanelDParticleParams effect_particle_params;
 extern UiPanelDFunc D_0034C830[];
-extern const UiPanelDVec4 D_00356020;
-extern const UiPanelDVec4 D_003560D0;
+extern const Vec4 D_00356020;
+extern const Vec4 D_003560D0;
 extern u32 game_frame_counter;
 
 extern void item_w44_c_copy_block64(s32 *params, void *dst);

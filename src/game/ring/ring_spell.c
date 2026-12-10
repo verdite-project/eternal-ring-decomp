@@ -18,8 +18,8 @@ void ring_spell_snare_release_target(RingSpell *spell) {
 
 void ring_spell_snare_init(RingSpell *spell) {
     f32 pos[4];
-    RingSpellVec4 unused_scale;
-    RingSpellVec4 unused_color;
+    Vec4 unused_scale;
+    Vec4 unused_color;
     f32 dist;
     s32 hit_flag;
     ActiveActorSlot *target_actor;

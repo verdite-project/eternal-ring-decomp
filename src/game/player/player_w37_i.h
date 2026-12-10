@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} PlayerW37IVec4;
-
-typedef struct {
     u8 pad_00[0x04]; /* 0x00 */
     u32 timer; /* 0x04 */
     u8 pad_08[0x10]; /* 0x08 */
@@ -24,9 +20,9 @@ typedef struct {
     s8 se_slot; /* 0x7B */
 } __attribute__((aligned(8))) PlayerW37ISpell;
 
-extern const PlayerW37IVec4 effect_color_128_vec4;
-extern const PlayerW37IVec4 D_00355DA0;
-extern const PlayerW37IVec4 D_00355DF0;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 D_00355DA0;
+extern const Vec4 D_00355DF0;
 
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern s32 func_00165280(

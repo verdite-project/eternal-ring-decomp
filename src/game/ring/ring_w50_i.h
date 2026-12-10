@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} RingW50IVec4;
-
-typedef struct {
     u32 pad_0 : 20;
     u32 flag_20 : 1;
 } RingW50IParticleFlags;
@@ -44,8 +40,8 @@ typedef struct {
 } __attribute__((aligned(8))) RingW50ISpell;
 
 extern RingW50IParticleParams effect_particle_params;
-extern const RingW50IVec4 effect_color_128_vec4;
-extern const RingW50IVec4 D_00355D80;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 D_00355D80;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 void ring_w50_i_spawn_cast_flash(RingW50ISpell *spell);

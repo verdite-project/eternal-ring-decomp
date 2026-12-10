@@ -7,8 +7,8 @@
 void player_w37_h_emit_floor_ring(PlayerW37HSpell *spell) {
     f32 ring_pos[4];
     f32 ring_rot[4];
-    PlayerW37HVec4 scale;
-    PlayerW37HVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 floor_y;
 
     memset(ring_pos, 0, sizeof(ring_pos));

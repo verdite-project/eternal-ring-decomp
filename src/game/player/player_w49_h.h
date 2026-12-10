@@ -7,10 +7,6 @@
 #include "core/game.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} PlayerW49HVec4;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
@@ -34,8 +30,8 @@ typedef struct {
     u8 pad_79[0x27]; /* 0x79 */
 } __attribute__((aligned(8))) PlayerW49HSpell;
 
-extern const PlayerW49HVec4 effect_color_128_vec4;
-extern const PlayerW49HVec4 player_spell_scale_vec4;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 player_spell_scale_vec4;
 
 extern ActiveActorSlot *func_0017C500(f32 *out_dist);
 extern void effect_w29_b_set_active_actor_marks(s32 value);

@@ -58,8 +58,8 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern UiMenuSpell menu_spell_slots[];
-extern const RingSpellVec4 D_00356020;
-extern const RingSpellVec4 D_003560D0;
+extern const Vec4 D_00356020;
+extern const Vec4 D_003560D0;
 extern s32 stage_actor_model_slots;
 
 extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);

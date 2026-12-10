@@ -5,8 +5,8 @@
 
 void player_w33_d_emit_ring_burst(f32 *pos) {
     f32 work_vec[4];
-    PlayerW33DVec4 scale;
-    PlayerW33DVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(work_vec, 0, sizeof(work_vec));
     scale = effect_scale_one_vec4;

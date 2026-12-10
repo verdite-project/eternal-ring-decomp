@@ -3,8 +3,8 @@
 #include "ring/ring_spell.h"
 
 void ring_spell_beam_sustain(RingSpell *spell) {
-    RingSpellVec4 unused_vec;
-    RingSpellVec4 color;
+    Vec4 unused_vec;
+    Vec4 color;
 
     unused_vec = D_00355F00;
     color = effect_color_128_vec4;

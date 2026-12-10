@@ -6,8 +6,8 @@
 void ring_cast_e_emit_ring_wave(RingCastESpell *spell, s32 angle) {
     f32 unused_pos[4];
     f32 rot[4];
-    RingCastEVec4 scale;
-    RingCastEVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 ratio;
 
     ratio = (f32)angle / 180.0f;

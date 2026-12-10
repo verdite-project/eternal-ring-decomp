@@ -74,10 +74,6 @@ typedef struct {
 } EnemyDebugCtrl;
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} ParticleColorVec;
-
-typedef struct {
     s8 active_id; /* 0x00 */
     s8 type; /* 0x01 */
     u8 pad02[2]; /* 0x02 */

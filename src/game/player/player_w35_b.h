@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} PlayerW35BVec4;
-
-typedef struct {
     s32 life; /* 0x00 */
     s32 fade; /* 0x04 */
     s32 param_08; /* 0x08 */
@@ -51,8 +47,8 @@ typedef struct {
 
 extern PlayerW35BParticleParams effect_particle_params;
 extern PlayerW35BParticleExtra effect_particle_extra;
-extern const PlayerW35BVec4 effect_color_128_vec4;
-extern const PlayerW35BVec4 D_00355D80;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 D_00355D80;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);

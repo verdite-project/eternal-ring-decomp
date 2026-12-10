@@ -6,8 +6,8 @@
 void ui_w32_h_spell_fly(UiW32HSpell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
-    UiW32HVec4 scale;
-    UiW32HVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(work_vec, 0, sizeof(work_vec));
     work_vec[3] = 1.0f;

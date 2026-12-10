@@ -8,10 +8,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} RingCastBVec4;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */
@@ -24,8 +20,8 @@ typedef struct {
 } __attribute__((aligned(8))) RingCastBSpell;
 
 extern f32 player_eye_height_offset[];
-extern const RingCastBVec4 effect_scale_one_vec4;
-extern const RingCastBVec4 effect_color_128_vec4;
+extern const Vec4 effect_scale_one_vec4;
+extern const Vec4 effect_color_128_vec4;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);

@@ -5,7 +5,7 @@
 
 void ring_cast_h_spawn_orb_a(RingCastHSpell *spell, f32 *color) {
     f32 vel[4];
-    RingCastHVec4 scale;
+    Vec4 scale;
 
     memset(vel, 0, sizeof(vel));
     vel[3] = 1.0f;

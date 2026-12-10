@@ -7,10 +7,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} RingW49JVec4;
-
-typedef struct {
     s32 life; /* 0x00 */
     s32 fade; /* 0x04 */
     s32 param_08; /* 0x08 */
@@ -51,8 +47,8 @@ typedef struct {
 
 extern RingW49JParticleParams effect_particle_params;
 extern RingW49JParticleExtra effect_particle_extra;
-extern const RingW49JVec4 D_00356020;
-extern const RingW49JVec4 D_00356030;
+extern const Vec4 D_00356020;
+extern const Vec4 D_00356030;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void effect_w45_a_offset_pos_by_rot(RingW49JSpell *spell, f32 radius);

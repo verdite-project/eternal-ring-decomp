@@ -21,4 +21,9 @@
 /* 1 / 2^31: scales rand() (0..0x7FFFFFFF) to 0..1 */
 #define RAND_SCALE (1.0f / 2147483648.0f)
 
+/* A vector as one record, so that it can be copied and initialised by assignment. */
+typedef struct {
+    f32 vec[4];
+    /* 16-byte aligned like sceVu0FVECTOR: copies are lq/sq */
+} __attribute__((aligned(16))) Vec4;
 #endif

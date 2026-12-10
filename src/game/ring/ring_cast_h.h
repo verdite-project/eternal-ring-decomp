@@ -8,10 +8,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} RingCastHVec4;
-
-typedef struct {
     s32 life; /* 0x00 */
     s32 fade; /* 0x04 */
     s32 param_08; /* 0x08 */
@@ -64,12 +60,12 @@ typedef struct {
 extern f32 player_eye_height_offset[];
 extern RingCastHParticleParams effect_particle_params;
 extern RingCastHParticleExtra effect_particle_extra;
-extern const RingCastHVec4 effect_color_128_vec4;
-extern const RingCastHVec4 D_00355E20;
-extern const RingCastHVec4 D_00355E30;
-extern const RingCastHVec4 D_00355E60;
-extern const RingCastHVec4 D_00355E70;
-extern const RingCastHVec4 D_00355EB0;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 D_00355E20;
+extern const Vec4 D_00355E30;
+extern const Vec4 D_00355E60;
+extern const Vec4 D_00355E70;
+extern const Vec4 D_00355EB0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);

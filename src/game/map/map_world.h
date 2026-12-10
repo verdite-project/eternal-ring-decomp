@@ -6,10 +6,6 @@
 #include "sdk/libvu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} MapSpellVec4;
-
-typedef struct {
     u8 pad_00[0xE8];
     u16 flags;
 } MapSpellActor;
@@ -62,7 +58,7 @@ void map_spell_vortex_fade(MapSpellInstance *spell);
 extern MapSpellStateFunc D_0034C238[];
 extern MapSpellStateFunc D_0034C250[];
 extern MapSpellStateFunc D_0034C268[];
-extern const MapSpellVec4 effect_color_128_vec4;
+extern const Vec4 effect_color_128_vec4;
 extern MapSpellStateFunc D_0034C278[];
-extern const MapSpellVec4 D_00355E90;
+extern const Vec4 D_00355E90;
 #endif

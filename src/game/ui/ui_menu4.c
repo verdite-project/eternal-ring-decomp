@@ -21,8 +21,8 @@ s32 ui_menu_effect_snap_to_ground(UiMenuSpell *spell, f32 *out_pos) {
 }
 
 void ui_menu_effect_spawn_core_orb(UiMenuSpell *spell) {
-    RingSpellVec4 scale;
-    RingSpellVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     scale = D_00356020;
     color = D_003560D0;

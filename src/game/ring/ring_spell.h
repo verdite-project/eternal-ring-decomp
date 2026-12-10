@@ -8,10 +8,6 @@
 #include "math/vu0.h"
 
 typedef struct {
-    sceVu0FVECTOR vec;
-} RingSpellVec4;
-
-typedef struct {
     u8 pad_00[0xE8]; /* 0x00 */
     u16 flags; /* 0xE8 */
 } RingSpellActor;
@@ -74,9 +70,9 @@ extern s32 D_001FF52C[];
 extern RingSpellStateFunc D_0034C290[];
 extern RingSpellStateFunc D_0034C2A0[];
 extern RingSpellStateFunc D_0034C2B0[];
-extern const RingSpellVec4 effect_color_128_vec4;
-extern const RingSpellVec4 player_spell_scale_vec4;
-extern const RingSpellVec4 D_00355F00;
+extern const Vec4 effect_color_128_vec4;
+extern const Vec4 player_spell_scale_vec4;
+extern const Vec4 D_00355F00;
 
 extern void tex_ops_a_select_anim_slot(s32 entity, s32 param);
 extern void func_001132B0(s32 entity);

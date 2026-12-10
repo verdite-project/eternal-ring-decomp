@@ -7,8 +7,8 @@
 void effect_w34_c_spawn_mist_trail(EffectW34CSpell *spell) {
     f32 spawn_pos[4];
     f32 work_vec[4];
-    EffectW34CVec4 scale;
-    EffectW34CVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(spawn_pos, 0, sizeof(spawn_pos));
     spawn_pos[3] = 1.0f;

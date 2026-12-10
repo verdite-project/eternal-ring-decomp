@@ -9,7 +9,7 @@ void effect_fx_arc_update(EffectFx *effect) {
     f32 pos[4];
     f32 rot[4];
     f32 scale[4];
-    EffectFxVec4 base_color;
+    Vec4 base_color;
     u32 timer;
     f32 intensity;
     s32 pitch_idx;

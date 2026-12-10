@@ -41,7 +41,7 @@ void ui_w35_e_ring_b_update(UiW35ESpell *spell) {
     f32 work_pos[4];
     f32 work_vel[4];
     f32 work_scale[4];
-    UiW35EVec4 color;
+    Vec4 color;
     f32 scale_val;
     f32 zero;
 

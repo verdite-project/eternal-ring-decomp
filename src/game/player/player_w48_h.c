@@ -7,8 +7,8 @@
 void player_w48_h_burst_trail_update(PlayerW48HSpell *spell) {
     f32 spawn_pos[4];
     f32 work_rot[4];
-    PlayerW48HVec4 scale;
-    PlayerW48HVec4 color;
+    Vec4 scale;
+    Vec4 color;
 
     memset(spawn_pos, 0, sizeof(spawn_pos));
     spawn_pos[3] = 1.0f;

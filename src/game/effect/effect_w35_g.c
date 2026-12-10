@@ -11,8 +11,8 @@ void effect_w35_g_flare_end(EffectW35GSpell *spell) {
 void effect_w35_g_camera_flash_init(EffectW35GSpell *spell) {
     f32 spawn_pos[4];
     f32 spawn_rot[4];
-    EffectW35GVec4 scale;
-    EffectW35GVec4 color;
+    Vec4 scale;
+    Vec4 color;
     s32 angle_idx;
 
     memset(spawn_pos, 0, sizeof(spawn_pos));

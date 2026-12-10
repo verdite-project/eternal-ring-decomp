@@ -7,8 +7,8 @@
 void effect_w32_b_pillar_active(EffectW32BSpell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
-    EffectW32BVec4 scale;
-    EffectW32BVec4 color;
+    Vec4 scale;
+    Vec4 color;
     f32 cur_scale;
     f32 bright;
 

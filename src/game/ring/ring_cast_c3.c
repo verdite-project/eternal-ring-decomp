@@ -8,9 +8,9 @@ void ring_cast_c_spawn_random_spark(f32 *pos) {
     s32 kind_idx = rand() % 2;
     s32 kinds[2] = { 0x22, 0x57 };
     f32 emit_pos[4];
-    RingCastCVec4 vel;
-    RingCastCVec4 scale;
-    RingCastCVec4 color;
+    Vec4 vel;
+    Vec4 scale;
+    Vec4 color;
     s32 angle_idx;
     f32 dist;
 
@@ -42,8 +42,8 @@ void ring_cast_c_spawn_random_spark(f32 *pos) {
 void ring_cast_c_spawn_charge_orb(RingCastCSpell *spell, f32 scale) {
     f32 pos[4];
     f32 vel[4];
-    RingCastCVec4 scale_vec;
-    RingCastCVec4 color;
+    Vec4 scale_vec;
+    Vec4 color;
 
     memset(pos, 0, sizeof(pos));
     pos[3] = 1.0f;
