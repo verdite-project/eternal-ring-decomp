@@ -16,7 +16,7 @@ void RingSeal_Strike(Spell *spell) {
 
     spell->state = 1;
     spell->timer = 0x9C;
-    func_001AA548(spell);
+    RingSeal_EmitStarBurst(spell);
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     result = func_0017C738(spell, 2, 0.75f);
     if (result == 0) {
@@ -43,7 +43,7 @@ void RingSeal_Restrike(Spell *spell) {
 
     spell->timer = 0x5B;
     spell->state = 2;
-    func_001AA548(spell);
+    RingSeal_EmitStarBurst(spell);
     menu_spell_clear_extra(spell);
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     result = func_0017C738(spell, 2, 0.25f);

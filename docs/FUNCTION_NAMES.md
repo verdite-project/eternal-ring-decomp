@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 264 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 267 |
 | 1 | subsystem clear, exact role guessed | 63 |
 | 0 | best guess | 1815 |
 
@@ -464,6 +464,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001ADA10` | `func_001ADA10` - -> `LastingSpell_Fly` 2 | State 1 of the lasting spell (state table D_0034C760): runs the move step, trail particles 0x5E and every 8 frames 0x5F; on a hit unless the target data has flag 0x80 or the spell already has a sibling it plays sound 0x1F5 and starts state 2 for 901 frames, otherwise state 4. |
 | 2026-12-10 | `001AB760` | `func_001AB760` - -> `SeekSpell_DestroyTarget` 2 | State 2 of the seek spell (after SeekSpell_Chase reaches its target spell): clears the target spell, stops its sound slot, and bursts 24 sparks (0x22) and 4 flashes (kind 1) at the spell. |
 | 2026-12-10 | `001AB1C8` | `func_001AB1C8` - -> `RingSeal_EmitSideGlows` 1 | Called by ring_act_seal_hold with the timer: spawns two particles (kind 0x76) 32 above the spell, turned 90 degrees either side of its yaw, faded in over the first 60 frames. |
+| 2026-12-10 | `001A9248` | `func_001A9248` - -> `RingBind_EmitStarBurst` 2 | RingBind_Strike calls it at each hit (timers 0x38/0x62/0x94); body is the Spell_EmitStarBurst shape: 24 rays, 12 sparks, flash, se 0x216 |
+| 2026-12-10 | `001A95C8` | `func_001A95C8` - -> `RingBind_EmitFinalStarBurst` 2 | RingBind_Strike calls it at timer 0xC before the power-4 hit; longer-lived star burst (life 0x14, 32 sparks) of the same shape |
+| 2026-12-10 | `001AA548` | `func_001AA548` - -> `RingSeal_EmitStarBurst` 2 | RingSeal_Strike/Restrike call it when the seal lands; 40-ray star burst, 24 sparks, flash, se 0x216 |
 
 ## Functions
 
@@ -2260,7 +2263,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A8DC8` | ring_w37_g_spawn_floor_ripple | 0 | inherited from the handover, not reviewed |
 | `001A91A8` | ring_cast_a_probe_max_height | 0 | inherited from the handover, not reviewed |
 | `001A9210` | ring_cast_a_check_target_timeout | 0 | inherited from the handover, not reviewed |
+| `001A9248` | RingBind_EmitStarBurst | 2 | RingBind_Strike calls it at each hit (timers 0x38/0x62/0x94); body is the Spell_EmitStarBurst shape: 24 rays, 12 sparks, flash, se 0x216 |
+| `001A95C8` | RingBind_EmitFinalStarBurst | 2 | RingBind_Strike calls it at timer 0xC before the power-4 hit; longer-lived star burst (life 0x14, 32 sparks) of the same shape |
 | `001AA4D8` | ring_cast_a_snap_to_target_center | 0 | inherited from the handover, not reviewed |
+| `001AA548` | RingSeal_EmitStarBurst | 2 | RingSeal_Strike/Restrike call it when the seal lands; 40-ray star burst, 24 sparks, flash, se 0x216 |
 | `001AB1C8` | RingSeal_EmitSideGlows | 1 | Called by ring_act_seal_hold with the timer: spawns two particles (kind 0x76) 32 above the spell, turned 90 degrees either side of its yaw, faded in over the first 60 frames. |
 | `001AB410` | ring_cast_i_sync_target_pos | 0 | inherited from the handover, not reviewed |
 | `001AB480` | SeekSpell_Init | 2 | Init table entry of the seek spell (its update and states are ring_cast_i_spell_a_update/_seek): offsets and binds the spell, 600-frame timer, random pitch and yaw. |
