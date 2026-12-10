@@ -158,6 +158,7 @@ void ScriptOp_SpinEntityY(ScriptCmd *cmd);
 void ScriptOp_SpinEntityZ(ScriptCmd *cmd);
 f32 ScriptCameraAim_GetRemainingSq(ScriptCmd *cmd);
 void ScriptOp_MoveEntityBy(ScriptCmd *cmd);
+void ScriptOp_WalkEntityToPoint(ScriptCmd *cmd);
 void ScriptOp_TurnEntityToCamera(ScriptCmd *cmd);
 void ScriptOp_AimCameraAtEntity(ScriptCmd *cmd);
 s32 ScriptCameraAim_Start(ScriptCmd *cmd, f32 delta_x, f32 delta_y, f32 delta_z);

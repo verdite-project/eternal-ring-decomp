@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 117 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 314 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 315 |
 | 1 | subsystem clear, exact role guessed | 110 |
 | 0 | best guess | 1815 |
 
@@ -579,6 +579,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C1928` | `func_001C1928` - -> `McSave_UpdateScreen` 2 | called each frame by the save and load menus; clears the busy icon, runs the handler for mc_save_work.current_op, draws the Load/Save Data failed prompt, pumps sceMcSync and returns -1 on cancel, 1 when finished |
 | 2026-12-10 | `001C1CA8` | `func_001C1CA8` - -> `McSave_CheckDirectory` 2 | returns 10000 for no card, 20000 for a card of the wrong type, else requests the card directory with McSave_RequestDir and maps the libmc result to the next screen state, storing the file count |
 | 2026-12-10 | `001C1E38` | `func_001C1E38` - -> `McSave_WatchPorts` 2 | called from main and the main loop; alternates between the two card ports, requests card info, records whether a formatted card is present and its free space, bumps op_seq after each port |
+| 2026-12-10 | `001C0BB8` | `func_001C0BB8` - -> `ScriptOp_WalkEntityToPoint` 2 | turns the target entity toward the point in operands 8 and 9 by the operand 5 angle step, moves it forward by the operand 3 speed with operand 2 and 4 ramp-ups, inside the operand 10 radius slides it onto the point (mode 1) or stops (mode 2), ends after the operand 6 frame count |
 
 ## Functions
 
@@ -2679,6 +2680,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C0A60` | save_ui_a_signf | 0 | inherited from the handover, not reviewed |
 | `001C0A90` | ScriptCameraAim_GetRemainingSq | 2 | Returns the sum of the squared pitch and yaw differences, each wrapped to -PI..PI, between game_camera.rot and the aim command target angles. |
 | `001C0B28` | ScriptOp_MoveEntityBy | 3 | Adds its three float operands to the script target entity position each frame for the given frame count, stepping the model when its flag operand is set. |
+| `001C0BB8` | ScriptOp_WalkEntityToPoint | 2 | turns the target entity toward the point in operands 8 and 9 by the operand 5 angle step, moves it forward by the operand 3 speed with operand 2 and 4 ramp-ups, inside the operand 10 radius slides it onto the point (mode 1) or stops (mode 2), ends after the operand 6 frame count |
 | `001C0EE8` | ScriptOp_TurnEntityToCamera | 3 | Turns the script target entity yaw toward atan2 of the camera position over the given frames, then snaps to that yaw (the save_card_b_rotate_entity_yaw shape). |
 | `001C10E0` | save_card_b_rotate_entity_yaw | 0 | inherited from the handover, not reviewed |
 | `001C12D0` | save_ui_a_deg_to_rad | 0 | inherited from the handover, not reviewed |

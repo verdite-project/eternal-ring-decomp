@@ -2772,6 +2772,7 @@ save_ui_a_calc_accel_frames = 0x001C0A10; // type:func
 save_ui_a_signf = 0x001C0A60; // type:func
 ScriptCameraAim_GetRemainingSq = 0x001C0A90; // type:func
 ScriptOp_MoveEntityBy = 0x001C0B28; // type:func
+ScriptOp_WalkEntityToPoint = 0x001C0BB8; // type:func
 ScriptOp_TurnEntityToCamera = 0x001C0EE8; // type:func
 save_card_b_rotate_entity_yaw = 0x001C10E0; // type:func
 save_ui_a_deg_to_rad = 0x001C12D0; // type:func
