@@ -123,6 +123,10 @@ void item_w44_h_set_icon_flag(void);
 void item_w44_h_draw_footer_icons(s32 mode);
 void item_w44_h_update_particles(void);
 void func_001689C0(s32 pos_x, s32 pos_y, char *str, s32 color, s32 scale);
+
+/* The spell colours (RGB, 0-255) menu_spell_get_palette_color scales, by palette index. */
+extern Vec4 D_0034BFB0[];
+
 void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 ActorCtrl *func_0017C500(f32 *out_dist);
 s32 menu_spell_move_3d(Spell *spell);

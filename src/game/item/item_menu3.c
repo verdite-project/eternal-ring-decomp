@@ -8,23 +8,23 @@ s32 menu_spell_return_zero(void) {
 }
 
 void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale) {
-    MenuColorEntry *entry;
+    Vec4 *entry;
     f32 comp;
 
     entry = &D_0034BFB0[palette_index];
-    comp = entry->red * scale;
+    comp = entry->vec[0] * scale;
     if (comp > 255.0f) {
         comp = 255.0f;
     }
 
     dst_color[0] = comp;
-    comp = entry->green * scale;
+    comp = entry->vec[1] * scale;
     if (comp > 255.0f) {
         comp = 255.0f;
     }
 
     dst_color[1] = comp;
-    comp = entry->blue * scale;
+    comp = entry->vec[2] * scale;
     if (comp > 255.0f) {
         comp = 255.0f;
     }

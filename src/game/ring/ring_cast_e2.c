@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/effect.h"
 #include "game/enemy.h"
+#include "game/item.h"
 #include "game/math.h"
 #include "actor.h"
 #include "game/ring.h"

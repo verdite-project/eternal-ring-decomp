@@ -136,6 +136,7 @@ void func_0019F440(Spell *spell);
 void func_0019FD10(Spell *spell);
 Spell *TrackSpell_FindNearestSpell(Spell *self, s32 team);
 Spell *OrbSpell_FindNearestSpell(Spell *self, s32 team);
+void HealOrbSpell_Sparkle(Spell *spell);
 void CureSpell_Update(Spell *spell);
 void CureSpell_SpawnGlow(void);
 void CureSpell_SpawnRings(void);

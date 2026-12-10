@@ -16,13 +16,5 @@ typedef union {
     } parts;
 } MenuSplitWord;
 
-typedef struct {
-    f32 red;
-    f32 green;
-    f32 blue;
-    f32 alpha;
-} MenuColorEntry;
-
 extern f32 sin_cos_table[];
-extern MenuColorEntry D_0034BFB0[];
 #endif
