@@ -2,6 +2,7 @@
 #include "common.h"
 #include "eeregs.h"
 #include "item/item_act_b.h"
+#include "include_asm.h"
 
 void item_act_b_draw_element_badge(s32 elem_idx, s32 pos_x, s32 pos_y) {
     s32 pos[8];
@@ -34,4 +35,11 @@ void item_act_b_draw_element_badge(s32 elem_idx, s32 pos_x, s32 pos_y) {
     func_00178700(rgba, pos, 0x4007880511306640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
+}
+
+INCLUDE_ASM(func_00168E28);
+INCLUDE_ASM(func_00169020);
+
+s32 item_act_b_get_stat_color(s32 value) {
+    return (value > 0) ? 0 : ((value == 0) ? 1 : 2);
 }
