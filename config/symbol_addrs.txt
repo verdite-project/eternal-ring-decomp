@@ -2314,6 +2314,7 @@ player_w38_b_heal_init = 0x00197390; // type:func
 HealWaveSpell_Update = 0x001973F8; // type:func
 HealWaveSpell_SpawnSprites = 0x00197590; // type:func
 ring_spell_cure_init = 0x001977E8; // type:func
+CureWaveSpell_SpawnCastSprites = 0x00197B28; // type:func
 CureWaveSpell_SpawnSprites = 0x00197F40; // type:func
 ring_spell_barrier_init = 0x00198158; // type:func
 MissileSpell_Init = 0x001984E8; // type:func

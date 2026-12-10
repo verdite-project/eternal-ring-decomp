@@ -18,5 +18,5 @@ void ring_spell_cure_init(Spell *spell) {
     spell->timer = 0x70;
     spell->active_flag = 0;
     sound_ops_a_play_se_simple(0x204, 0x3C006C);
-    func_00197B28();
+    CureWaveSpell_SpawnCastSprites();
 }

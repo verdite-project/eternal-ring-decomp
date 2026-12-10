@@ -138,7 +138,7 @@ void player_w40_d_emit_beam_hit(Spell *spell, f32 *pos, f32 *target_pos);
 void func_001A1B90(f32 *pos);
 void func_001A21B8(f32 *pos);
 void func_00197850(Spell *spell);
-void func_00197B28(void);
+void CureWaveSpell_SpawnCastSprites(void);
 void CureWaveSpell_SpawnSprites(void);
 void func_0019E590(Spell *spell);
 void func_001A3DD8(Spell *spell);
