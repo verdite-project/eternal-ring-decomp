@@ -21,7 +21,7 @@ void core_w44_b_init_stage_resources(void) {
         entry = &spell_entry_table[game_work_state.equipped_rings[slot_idx]];
         if (entry->load_flag > 0) {
             CdArchive_ReadEntry(entry->spell_idx + 0x5DC, stage_asset_buf_a, 1, 1);
-            func_001122E8(stage_asset_buf_a, slot_idx);
+            Texture_CaptureTableToSlot(stage_asset_buf_a, slot_idx);
         }
     }
 }

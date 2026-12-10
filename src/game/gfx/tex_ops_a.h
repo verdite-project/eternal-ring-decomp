@@ -29,8 +29,8 @@ typedef struct {
     TexOpsAAnimState *anim; /* 0xE4 */
 } TexOpsAModelInstance;
 
-extern u8 D_002748C0[];
-extern u8 D_002C48C0[];
+extern u8 tex_slot_page_bufs[];
+extern u8 tex_slot_clut_bufs[];
 extern const s8 D_003541B0[];
 extern const s8 D_003541C8[];
 extern s32 D_0035B8E4;

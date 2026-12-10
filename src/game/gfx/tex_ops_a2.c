@@ -10,17 +10,17 @@ void tex_ops_a_load_slot_buffers(s32 slot) {
     if (D_0035B8E4 != 0) {
         sceGsSetDefLoadImage(&load_img, 0x3C20, 1, 0, 0, 0, 0x40, 0x20);
         FlushCache(0);
-        sceGsExecLoadImage(&load_img, D_002C48C0 + (slot << 13));
+        sceGsExecLoadImage(&load_img, tex_slot_clut_bufs + (slot << 13));
         sceGsSetDefLoadImage(&load_img, 0x2340, 8, 0, 0, 0, 0x200, 0x20);
         FlushCache(0);
-        sceGsExecLoadImage(&load_img, D_002748C0 + (slot << 16));
+        sceGsExecLoadImage(&load_img, tex_slot_page_bufs + (slot << 16));
     } else {
         sceGsSetDefLoadImage(&load_img, 0x3C00, 1, 0, 0, 0, 0x40, 0x20);
         FlushCache(0);
-        sceGsExecLoadImage(&load_img, D_002C48C0 + (slot << 13));
+        sceGsExecLoadImage(&load_img, tex_slot_clut_bufs + (slot << 13));
         sceGsSetDefLoadImage(&load_img, 0x2240, 8, 0, 0, 0, 0x200, 0x20);
         FlushCache(0);
-        sceGsExecLoadImage(&load_img, D_002748C0 + (slot << 16));
+        sceGsExecLoadImage(&load_img, tex_slot_page_bufs + (slot << 16));
     }
 
     D_0035B8E4 = (D_0035B8E4 == 0);

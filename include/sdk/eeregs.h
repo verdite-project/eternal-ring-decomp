@@ -25,6 +25,7 @@
 
 /* Scratchpad RAM: 16 KB at this address. */ /* derived name */
 #define EE_SPR_BASE 0x70000000
+#define EE_SPR ((void *)EE_SPR_BASE) /* the scratchpad as a transfer address */
 
 /* Timers. */ /* derived name */
 #define T0_COUNT ((volatile int *)0x10000000)

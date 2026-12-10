@@ -114,6 +114,15 @@ typedef struct {
     TextureTableEntry entries[0];
 } TextureTableHeader;
 
+/* A texture chunk address, summed as an integer: the table start plus the entry offset. */
+typedef union {
+    u32 addr;
+    u8 *ptr;
+} TextureChunkAddr;
+
+/* The second half of a GS area save buffer: the pages at 0x2240 go to buffer + this. */
+#define VRAM_SAVE_HALF 0x40000
+
 /* A model's draw packet. Each mesh starts with three quadwords; each of its strips with a
    ModelStripHead whose DMA tag gives the vertex count (its quadword count less five, over four),
    then the ModelVertex records and one closing quadword. */
@@ -295,6 +304,7 @@ void tex_ops_c_nop(void);
 void tex_ops_c_run_active_callbacks(void);
 u8 *Texture_UploadChunkGuarded(s32 guard_flag, u8 *chunk, s32 upload);
 u8 *Texture_UploadChunk(u8 *chunk, s32 upload);
+void Texture_UploadTableAll(u8 *base);
 void Texture_SendTexFlush(void);
 void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);
 void Texture_UploadStagePage(s32 unused, s32 page);
@@ -314,7 +324,7 @@ u8 *ModelAnim_BindPack(u8 *data, ModelInstance *model, s32 relocate);
 u8 *func_00112E18(u8 *data, ModelInstance *model);
 void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
-void func_001122E8(void *buf, s32 slot_idx);
+void Texture_CaptureTableToSlot(void *buf, s32 slot_idx);
 void func_0010F768(void);
 void func_0010CA48(ModelInstance *model);
 s32 func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

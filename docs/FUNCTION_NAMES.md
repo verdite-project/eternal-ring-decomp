@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 137 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 349 |
-| 1 | subsystem clear, exact role guessed | 120 |
+| 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -645,6 +645,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00113920` | `func_00113920` - -> `ModelAnim_CopyPartVerts` 2 | Aligns the arena to 16, copies every part's vertex vectors (part_defs[i].verts, vert_count) into it and points bones[i].verts at the copy; returns the arena end |
 | 2026-12-10 | `00112D30` | `func_00112D30` - -> `ModelAnim_BindPack` 2 | Takes a 0x110-byte AnimBank from the arena tail (16-aligned, zeroed), sets model->anim_bank, then binds each of the pack header's clip_count clips with func_001126A0 and returns the end |
 | 2026-12-10 | `00111348` | `func_00111348` - -> `Actor_FindNearestInRange` 2 | Scans the stage active actor slots for a live actor (health > 0, model flag 4 clear) whose squared distance to pos is under range squared and smallest; writes sqrtf of it to out_dist and returns the slot, NULL when none |
+| 2026-12-10 | `001122E8` | `func_001122E8` - -> `Texture_CaptureTableToSlot` 1 | Saves the GS area at 0x3C00/0x2240 to the scratchpad and stage_asset_buf_a+0x40000, uploads every chunk of the texture table, stores the result into the slot buffers D_002C48C0/D_002748C0 at slot, then loads the saved area back |
 
 ## Functions
 
@@ -750,6 +751,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00111D28` | tex_ops_a_load_vram_pair | 0 | inherited from the handover, not reviewed |
 | `00111F50` | tex_ops_a_store_vram_pair | 0 | inherited from the handover, not reviewed |
 | `00112160` | tex_ops_a_load_vram_half | 0 | inherited from the handover, not reviewed |
+| `001122E8` | Texture_CaptureTableToSlot | 1 | Saves the GS area at 0x3C00/0x2240 to the scratchpad and stage_asset_buf_a+0x40000, uploads every chunk of the texture table, stores the result into the slot buffers D_002C48C0/D_002748C0 at slot, then loads the saved area back |
 | `001124E8` | tex_ops_a_load_slot_buffers | 0 | inherited from the handover, not reviewed |
 | `00112638` | tex_ops_a_bind_anim_guarded | 0 | inherited from the handover, not reviewed |
 | `00112CC8` | tex_ops_a_bind_anim_pack_guarded | 0 | inherited from the handover, not reviewed |

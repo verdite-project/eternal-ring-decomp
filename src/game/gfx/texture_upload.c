@@ -93,3 +93,24 @@ u8 *Texture_UploadTable(u8 *base, int upload) {
 
     return cursor;
 }
+
+void Texture_UploadTableAll(u8 *base) {
+    u8 *cursor;
+    void *raw;
+    TextureTableHeader *header;
+    TextureTableEntry *entry;
+    TextureChunkAddr chunk;
+    u32 i;
+
+    cursor = base;
+    raw = cursor;
+    header = raw;
+    cursor += sizeof(TextureTableHeader);
+    raw = cursor;
+    entry = raw;
+    cursor += header->entry_count * sizeof(TextureTableEntry);
+    for (i = 0; i < header->entry_count; i++) {
+        chunk.addr = entry[i].offset + (u32)base;
+        cursor = Texture_UploadChunk(chunk.ptr, 1);
+    }
+}
