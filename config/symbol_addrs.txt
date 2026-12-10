@@ -1,6 +1,7 @@
 // Symbols for SLUS_200.15 (Eternal Ring, USA retail).
 // Keep game symbols in strict ascending address order after "// game:".
-// Populated by tools/match_kfiv_and_sdk.py using verified SDK/CRT matches only.
+// Game function names, with certainty and evidence, are recorded in docs/FUNCTION_NAMES.md;
+// rename them with tools/rename.py.
 
 // sce
 _start = 0x00100008; // type:func

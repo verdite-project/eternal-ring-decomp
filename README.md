@@ -13,8 +13,9 @@ Compilers: the game is built with `ee-gcc 2.9-ee-991111-01` (`-O2 -G 8`); most S
 **Linux / WSL2 prerequisites (Ubuntu/Debian — path must not contain spaces):**
 ```sh
 sudo dpkg --add-architecture i386 && sudo apt update
-sudo apt install -y libc6:i386 libstdc++6:i386 build-essential flex bison curl git python3-venv binutils-mips-linux-gnu
+sudo apt install -y libc6:i386 libstdc++6:i386 build-essential flex bison curl git python3-venv binutils-mips-linux-gnu clang uncrustify
 ```
+(`clang` and `uncrustify` are for `tools/lint.py` and `tools/format.py`; the build does not need them.)
 
 **Linux / WSL2 (full byte-for-byte matching `ee-gcc` + `ld 2.10` build & SHA-1 verification):**
 ```sh
@@ -39,26 +40,73 @@ cp "/path/to/Eternal Ring.iso" baserom/er_us.iso
 | `build.sh` & `tools/compile_c.sh` | Runs the period `ee-gcc` / `gas` + `binutils-2.10-ee` pipeline cleanly to SHA-1-verified `build/er.ok` |
 | `tools/carve.py` & `tools/split.py` | Carves matched `src/` TUs from `SLUS_200.15` and disassembles remaining code/data into `asm/` |
 | `tools/gen_ninja.py` & `tools/check.py` | Generates `build.ninja`, runs per-object & full-ROM SHA-1 verification (`build/er.ok`), and produces `build/report.json` |
-| `tools/lint_symbols.py` & `tools/lint_readability.py` | Enforces naming and code-clarity checks |
+| `tools/format.py` | Formats every `.c`/`.h` under `src/` and `include/` (clang-format 21.1.8 + uncrustify) |
+| `tools/lint.py` | Counts rule violations and holds each count to its floor in `config/lint_floors.txt` |
+| `tools/rename.py` | Renames a function everywhere and records it in `docs/FUNCTION_NAMES.md` |
 
 ## Layout
 
 ```text
-config/    er.us.yaml, er.us.ld.in, sha1sums.txt, symbol_addrs.txt
-include/   macro.inc
-src/       Matched GNU C99 / EE assembly sources:
-             src/sce/   Sony SDK 1.6.x, libc, libm, libgcc, crt0
-             src/game/  Game subsystems (collision, core, debug, effect, enemy, entity, gfx, input,
-                        item, libdev, map, map_object, math, model, player, ring, save, script, sound, ui)
-tools/     Period compiler setup, carver, splitter, Ninja generator, SHA-1 verifier, linters & extraction scripts
-docs/      Roadmap, ELF anatomy, game data notes, function index
+src/game/<subsystem>/   the game: collision, core, debug, effect, enemy, entity, gfx, input, item,
+                        libdev, map, map_object, math, model, player, ring, save, script, sound, ui
+src/sce/<library>/      Sony's SDK 1.6.x libraries, libc, libm, libgcc, crt0
+include/                types.h (base types), common.h (shared constants), macro.inc (asm macros)
+include/game/           one header per game subsystem (being filled: the per-file headers under
+                        src/game still hold the game's types and prototypes)
+include/sdk/            the SDK's and libc's public headers that game code includes
+config/                 splat config, linker script template, symbols, SHA-1s, lint floors
+tools/                  setup, extraction, build generation, checks, formatter, lint
+docs/                   function names, compiler notes, ELF and disc notes
 asm/  baserom/  build/  tools/cc/  .venv/    generated or local, gitignored
 ```
 
+## Conventions
+
+The full rules are in [`AGENTS.md`](AGENTS.md); `tools/lint.py` checks the mechanical ones.
+
+- **Names.** Functions are `Module_VerbNoun`; a static inline copy of code retail inlined is
+  `<Function>Inline`. Types are PascalCase; globals, struct members, parameters and locals are
+  snake_case, with no `g` prefix and no address, certainty or work-batch label. Unknowns stay
+  honest placeholders: `func_<ADDR>`, `D_<ADDR>`, `unk_<offset>`, `pad_<offset>`.
+- **Names are claims backed by evidence.** How sure each function's name is (0, a best guess, to
+  3, clear evidence in the function itself) and why is recorded in one place,
+  [`docs/FUNCTION_NAMES.md`](docs/FUNCTION_NAMES.md), which also logs every rename. Only this
+  repository's code and the retail disc count; matching another game's decompilation does not.
+  The names that came with the handover are all at certainty 0 until reviewed.
+- **One declaration each.** A function has one prototype, in the header of the subsystem that
+  defines it (`include/game/<subsystem>.h`); a global is defined in the unit that owns it and
+  declared in that header; SDK functions are declared once in `include/sdk/`. The tree is not
+  there yet: `tools/lint.py` counts the `extern`s and per-file headers that remain, and the
+  counts may only fall.
+- **Formatting.** Every `.c` and `.h` under `src/` and `include/` is laid out by
+  `tools/format.py` (clang-format 21.1.8 behind a pre-pass that decides line breaks and blank
+  lines from the tokens alone, then uncrustify for blank lines between statements); nothing is
+  formatted by hand. Run `FORMAT_UNCRUSTIFY=1 .venv/bin/python tools/format.py` before
+  committing; `--check` must pass.
+- **Renaming.** `tools/rename.py OLD NEW --certainty N --evidence "..."` renames a function as a
+  whole identifier in `src/`, `include/` and `config/symbol_addrs.txt`, and updates its row and
+  the change log in `docs/FUNCTION_NAMES.md`. Rebuild afterwards.
+
+### Spelled that way for the match
+
+A few things look odd on purpose: the plain spelling compiles to different code. The categories
+found so far, with one example each (the reasons are in [`docs/MATCHING.md`](docs/MATCHING.md)):
+
+- File-local declarations that disagree with the callee's definition: retail callers passed an
+  argument the callee does not take (`collision_ops.c` declares `entity_motion_op_b6b0` with a
+  fourth `f32`), or saw another return type (`model_w46_i.c` declares `func_0012F9C0` as
+  returning `s32`, which moves registers in the caller).
+- Locals that are never read but hold stack space (`u8 reserved[0x80]` in `guard_stubs.c`).
+- `volatile` and `__attribute__((aligned))` in a number of places. Most still lack a recorded
+  reason; `tools/lint.py` counts the uncommented ones.
+- Each of these carries a one-line comment saying why. Comments in the older `// match:` form
+  are being reworded; several of them name a reason that a build shows is not one (see
+  `docs/MATCHING.md`).
+
 ## Progress
 
-See [`docs/ROADMAP.md`](docs/ROADMAP.md). `ninja progress` (after `./build.sh`) prints the current numbers from the objdiff report (`build/report.json`); `tools/progress.py --write` writes the pages to `docs/progress/`, which is not committed.
+`ninja progress` (after `./build.sh`) prints the current numbers from the objdiff report (`build/report.json`); `tools/progress.py --write` writes the pages to `docs/progress/`, which is not committed. Still to do: the 915 game functions that are not C yet, and the four VU1 microprograms in the ELF's `.DVP.overlay` sections.
 
 ## Credits & Licence
 
-MIT-licensed ([`LICENSE`](LICENSE)). Toolchain scripts and build architecture follow the `kfiv-decomp` and `ico` decompilation conventions. No game assets or disc data are included.
+MIT-licensed ([`LICENSE`](LICENSE)). Toolchain scripts and build architecture follow the `kfiv-decomp` and `ico` decompilation conventions; `tools/format.py`, `.clang-format`, `.uncrustify.cfg` and the inline-asm policy in `tools/lint.py` come from the Shadow Tower Abyss decompilation. No game assets or disc data are included.
