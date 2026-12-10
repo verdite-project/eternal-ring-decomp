@@ -103,8 +103,12 @@ def walk(*dirs, skip=()):
     return files
 
 
+# build machinery under include/ that is not game code (INCLUDE_ASM's asm is the point of it)
+NOT_GAME = {"include/include_asm.h"}
+
+
 def game_files():
-    return walk("src/game", "include", skip=("include/sdk",))
+    return [f for f in walk("src/game", "include", skip=("include/sdk",)) if f not in NOT_GAME]
 
 
 def sdk_files():
