@@ -268,6 +268,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `map_w39_g_idle_step` and `Stalker_Idle` keep the `jal`, the move of `$v0` and the epilogue,
   so they are written returning that call's value (`s32` and `ActorStepFn`) and passed through
   `ACTOR_VALUE_STEP` (`actor.h`). Written `void`, `map_w39_g_idle_step` differs in 41 of 63.
+- **The spell step table returns a value.** Called through `void (*)(Spell *)`,
+  `effect_spell_state_funcs[0](spell)` in `BoltStormSpell_Update` (`bolt_storm_spell.c`) loads
+  the pointer into `$3` and jumps through it; retail uses `$2` (3 differ). Declared as
+  `SpellMoveFn` (`s32 (*)(Spell *)`, the move steps' result) it matches, and no other unit
+  moved (gate). It is a different kind of table from the per-kind state tables: those
+  (`SpellStateFunc`, `void (*)(Spell *)`, the 21 legacy per-file copies now one type) are called
+  as `table[spell->state](spell)` and their functions match as `void`, while the four entries of
+  the move table (`menu_spell_move_3d`, `_ground`, `_gravity` and a no-op) return the move's
+  outcome. `ui_w32_h_spell_fly` (`ui_w32_h2.c`), which drops that result, matches through either
+  type.
 - **A prototype order every caller agrees with is the real one.** `entity_act_c_try_play_anim`
   and `entity_act_c_step_blend_and_play` take the `f32` blend speed before the `s32` loop flag:
   with that order all callers match, while with the old int-first order four units
@@ -437,11 +447,6 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   4th argument, read from `Spell` +0x70 while `effect_particle_params.life` is stored, loads
   before the store only when read as the `SpellElemPower` pointer (as in
   `MissileSpell_Launch`); as `spell->kind` (s32) it stays after.
-- **The spell step table returns a value.** Called through `void (*)(Spell *)`,
-  `effect_spell_state_funcs[0](spell)` in `BoltStormSpell_Update` (`bolt_storm_spell.c`) loads
-  the pointer into `$3` and jumps through it; retail uses `$2` (3 differ). Declared as
-  `SpellMoveFn` (`s32 (*)(Spell *)`, the move steps' result) it matches, and no other unit
-  moved (gate).
 - **A byte self-store survives only through a bit-field.** `func_0019DD48` re-stores the top
   byte of a particle's `ctrl` (`lbu` + `sb` of the same value); `p[3] = p[3]`, `|= 0` and
   `&= 0xFF` on a `u8` are all folded away. Through `PARTICLE_CTRL_BITS(params)->top` (an 8-bit

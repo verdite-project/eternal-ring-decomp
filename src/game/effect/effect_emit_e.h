@@ -6,7 +6,5 @@
 #include "core/game.h"
 #include "actor.h"
 
-typedef void (*EffectEmitEStateFunc)(Spell *spell);
-
-extern EffectEmitEStateFunc D_0034C1A0[];
+extern SpellStateFunc D_0034C1A0[];
 #endif

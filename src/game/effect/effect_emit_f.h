@@ -8,12 +8,10 @@
 #include "particle.h"
 #include "actor.h"
 
-typedef void (*EffectEmitFStateFunc)(Spell *spell);
-
 extern f32 effect_last_spawn_pos[];
-extern EffectEmitFStateFunc D_0034C100[];
-extern EffectEmitFStateFunc D_0034C110[];
-extern EffectEmitFStateFunc D_0034C120[];
+extern SpellStateFunc D_0034C100[];
+extern SpellStateFunc D_0034C110[];
+extern SpellStateFunc D_0034C120[];
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355C30;

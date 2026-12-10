@@ -5,9 +5,7 @@
 #include "common.h"
 #include "actor.h"
 
-typedef void (*RingW34GStateFunc)(Spell *spell);
-
-extern RingW34GStateFunc D_0034C750[];
+extern SpellStateFunc D_0034C750[];
 
 extern void effect_w33_c_find_spell_target(Spell *spell);
 #endif

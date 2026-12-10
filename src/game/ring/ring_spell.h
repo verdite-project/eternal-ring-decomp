@@ -14,12 +14,10 @@ typedef struct {
     u32 flag_20 : 1;
 } RingParticleFlags;
 
-typedef void (*RingSpellStateFunc)(Spell *spell);
-
 extern s32 D_001FF52C[];
-extern RingSpellStateFunc D_0034C290[];
-extern RingSpellStateFunc D_0034C2A0[];
-extern RingSpellStateFunc D_0034C2B0[];
+extern SpellStateFunc D_0034C290[];
+extern SpellStateFunc D_0034C2A0[];
+extern SpellStateFunc D_0034C2B0[];
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355F00;
 

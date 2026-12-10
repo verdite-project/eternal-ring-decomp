@@ -5,9 +5,7 @@
 #include "common.h"
 #include "actor.h"
 
-typedef void (*EffectW34DSpellFunc)(Spell *spell);
-
-extern EffectW34DSpellFunc D_0034C0F0[];
+extern SpellStateFunc D_0034C0F0[];
 
 extern void effect_w33_c_find_spell_target(Spell *spell);
 #endif

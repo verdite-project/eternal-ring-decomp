@@ -9,9 +9,7 @@
 #include "particle.h"
 #include "actor.h"
 
-typedef void (*RingW33AStateFunc)(Spell *spell);
-
-extern RingW33AStateFunc D_0034C788[];
+extern SpellStateFunc D_0034C788[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_00356030;
 extern ModelInstance *stage_actor_model_slots;

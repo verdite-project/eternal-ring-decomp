@@ -6,9 +6,7 @@
 #include "game/math.h"
 #include "actor.h"
 
-typedef void (*UiW32FStateFunc)(Spell *spell);
-
-extern UiW32FStateFunc D_0034C848[];
+extern SpellStateFunc D_0034C848[];
 
 extern void effect_w33_c_find_spell_target(void);
 #endif

@@ -10,10 +10,8 @@
 #include "particle.h"
 #include "actor.h"
 
-typedef void (*UiPanelDFunc)(Spell *spell);
-
 extern f32 sin_cos_table[];
-extern UiPanelDFunc D_0034C830[];
+extern SpellStateFunc D_0034C830[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_003560D0;
 extern u32 game_frame_counter;

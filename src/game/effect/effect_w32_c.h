@@ -7,10 +7,8 @@
 #include "game/math.h"
 #include "actor.h"
 
-typedef void (*EffectW32CStateFunc)(Spell *spell);
-
 extern f32 effect_last_spawn_pos[];
-extern EffectW32CStateFunc D_0034C1B8[];
+extern SpellStateFunc D_0034C1B8[];
 extern u32 game_frame_counter;
 
 extern void effect_w33_c_find_spell_target(void);

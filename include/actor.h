@@ -854,9 +854,11 @@ typedef struct Spell {
     /* 8-aligned: whole-record copies are ld/sd pairs (player_w31_e_screen_flash_init) */
 } __attribute__((aligned(8))) Spell;
 
-/* A spell's per-kind init, update or state function. */
+/* A spell kind's init, update or state function; its tables are called as
+   `table[spell->state](spell)` and nothing reads a result. */
 typedef void (*SpellStateFunc)(Spell *spell);
-/* A spell's move step (menu_spell_move_3d, _ground, _gravity, ...): how the move ended. */
+/* A move step of effect_spell_state_funcs (menu_spell_move_3d, _ground, _gravity): its
+   result says how the move ended, and the update functions branch on it. */
 typedef s32 (*SpellMoveFn)(Spell *spell);
 
 /* The hit report a spell's hit callbacks get with the spell (a scratchpad record built by

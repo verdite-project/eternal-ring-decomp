@@ -6,7 +6,7 @@
 #include "game/enemy.h"
 #include "game/math.h"
 
-void ui_w32_h_spell_fly(UiW32HSpell *spell) {
+void ui_w32_h_spell_fly(Spell *spell) {
     f32 work_vec[4];
     f32 rot_vec[4];
     Vec4 scale;

@@ -5,10 +5,8 @@
 #include "common.h"
 #include "actor.h"
 
-typedef void (*EffectEmitBStateFunc)(Spell *spell);
-
-extern EffectEmitBStateFunc D_0034C1C0[];
-extern EffectEmitBStateFunc D_0034C1D0[];
-extern EffectEmitBStateFunc D_0034C1D8[];
+extern SpellStateFunc D_0034C1C0[];
+extern SpellStateFunc D_0034C1D0[];
+extern SpellStateFunc D_0034C1D8[];
 
 #endif
