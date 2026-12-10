@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 293 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 294 |
 | 1 | subsystem clear, exact role guessed | 107 |
 | 0 | best guess | 1815 |
 
@@ -537,6 +537,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00186258` | `func_00186258` - -> `BurstOrbSpell_Burst` 1 | burst_orb_spell_bursts[0], set off by BurstOrbSpell_Update: sound 0x202 at the orb, a flash, two spinning flares, a spark and two smoke puffs at the given point |
 | 2026-12-10 | `001856F0` | `func_001856F0` - -> `ShockwaveRing_Update` 2 | Update of spell kind 0x17 (entity_spawn_effect_simple(0x17, ...) spawns it): flat ring sprites (0x17, pitch 90 degrees) sized by SpellWorkScale.scale at timer 0, 12 and 24 and two flashes at 40; two ring puffs 50-200 out at timers 10-13; from timer 39 a ring of eight sparks (2) thrown outward each frame |
 | 2026-12-10 | `001866F8` | `func_001866F8` - -> `ForwardShockwave_Update` 2 | Update of spell kind 0x19, the larger sibling of ShockwaveRing_Update (kind 0x17): four ring puffs 250-550 out at timers 0-3, two flat ring flashes and a wave (0x24) along its yaw at timer 40, and from timer 36 six flares (0x22) a frame thrown backward along its yaw within PI/8 either side |
+| 2026-12-10 | `00182720` | `func_00182720` - -> `FloatOrbSpell_SpinRings` 2 | Kind 0xB state 2 (FloatOrbSpell_Fly sets state 2, timer 0x12D): on its first frame (timer 0x12C) a burst of eight smoke puffs and 24 sparks; then five ring sprites turning about the orb at periods 60, 96, 128, 256 and 384 frames, 4 to 6 across and growing in over the first 30 frames, fading in over the first 120 and out over the last 60 (the timer counts down) |
 
 ## Functions
 
@@ -2027,6 +2028,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00182310` | effect_emit_f_orb_d_update | 0 | inherited from the handover, not reviewed |
 | `00182358` | effect_emit_f_orb_d_setup | 0 | inherited from the handover, not reviewed |
 | `001823F0` | FloatOrbSpell_Fly | 1 | State 1 of spell kind 0xB (D_0034C120, init effect_emit_f_orb_d_init): moves by the 3D move step bobbing on a sine of the frame counter with a palette-1 glow and two sparks; a hit or the end of its time plays sounds 0x200/0x201 and starts state 2 |
+| `00182720` | FloatOrbSpell_SpinRings | 2 | Kind 0xB state 2 (FloatOrbSpell_Fly sets state 2, timer 0x12D): on its first frame (timer 0x12C) a burst of eight smoke puffs and 24 sparks; then five ring sprites turning about the orb at periods 60, 96, 128, 256 and 384 frames, 4 to 6 across and growing in over the first 30 frames, fading in over the first 120 and out over the last 60 (the timer counts down) |
 | `00182ED8` | effect_emit_d_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `00182F00` | CastRing_Update | 1 | Update of spell kind 0xC, the cast effect BoltStormSpell_Update spawns with its palette in params.life (kept as max_timer by effect_emit_d_spell_a_init): at timer 5 a spinning ring in that palette and a grey glow, at timer 1 a smaller grey glow |
 | `00183150` | effect_emit_d_spell_b_init | 0 | inherited from the handover, not reviewed |

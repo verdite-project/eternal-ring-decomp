@@ -2162,6 +2162,7 @@ effect_emit_f_orb_d_init = 0x001822C0; // type:func
 effect_emit_f_orb_d_update = 0x00182310; // type:func
 effect_emit_f_orb_d_setup = 0x00182358; // type:func
 FloatOrbSpell_Fly = 0x001823F0; // type:func
+FloatOrbSpell_SpinRings = 0x00182720; // type:func
 effect_emit_d_spell_a_init = 0x00182ED8; // type:func
 CastRing_Update = 0x00182F00; // type:func
 effect_emit_d_spell_b_init = 0x00183150; // type:func
