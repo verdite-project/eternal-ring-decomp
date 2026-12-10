@@ -8,6 +8,8 @@
 /* Sine of 4096 steps of a full turn; the cosine of step i is entry i + 0x400. */
 extern f32 sin_cos_table[];
 extern sceVu0FMATRIX identity_matrix;
+/* All sixteen elements zero: what a model's hidden parts are drawn with. */
+extern sceVu0FMATRIX zero_matrix;
 
 f32 Vec_Distance3D(f32 *pos_a, f32 *pos_b);
 f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);

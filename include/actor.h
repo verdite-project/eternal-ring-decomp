@@ -96,7 +96,7 @@ typedef struct ModelInstance {
     f32 engage_range;
     u8 *alt_packet_end;
     struct ModelInstance *linked_model;
-    void *sub_omd_slots;
+    ModelOmdSlot *sub_omd_slots;
     void *point_light;
     u8 pad_144[2];
     u8 loop_mask;

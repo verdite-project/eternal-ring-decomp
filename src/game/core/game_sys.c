@@ -60,7 +60,7 @@ void stage_model_draw_alt_pass(ModelInstance *model) {
     sceVu0CopyMatrix(view_mat, world_view_matrix);
     view_mat[3][2] += 5000.0f;
     LightMatrix_BuildScaled(model, light_mat, color_mat);
-    func_0010CA48(model);
+    ModelPacket_BindAltBoneMatrices(model);
     sceGsSyncPath(0, 0);
     game_loop_a_send_vif1_light_packet(model->alt_packet_end, &view_mat, light_mat, color_mat);
 }

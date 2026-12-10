@@ -194,6 +194,13 @@ typedef union {
     ModelVertex *vert;
 } ModelPacketCursor;
 
+/* The word of a model's draw packet that gives a mesh the matrix of its bone: the mesh's offset
+   summed as an integer with the start of the packet's matrix words. */
+typedef union {
+    u32 addr;
+    f32 (**matrix)[4];
+} ModelPacketMatrixSlot;
+
 /* A model pack: the models to bind into entity_model_slots, then their texture table. */
 typedef struct {
     s32 count;
@@ -349,7 +356,10 @@ void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 void Texture_CaptureTableToSlot(void *buf, s32 slot_idx);
 void func_0010F768(void);
-void func_0010CA48(ModelInstance *model);
+void ModelPacket_BindBoneMatrices(ModelInstance *model);
+void ModelPacket_BindLinkedBoneMatrices(ModelInstance *model);
+void ModelPacket_BindSubBoneMatrices(ModelInstance *model);
+void ModelPacket_BindAltBoneMatrices(ModelInstance *model);
 s32 func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 s32 func_001107F8(s32 alpha_test, s32 alpha_method, s32 alpha_ref, s32 alpha_fail,
         s32 dest_alpha_test, s32 dest_alpha_mode, s32 depth_test, s32 depth_method, s32 context);

@@ -9,7 +9,7 @@ u8 *Model_BindSubOmd(u8 *data, ModelInstance *model) {
     ModelOmdHeader *header = (ModelOmdHeader *)data;
     u8 *cursor = data + sizeof(ModelOmdHeader);
 
-    model->sub_omd_slots = (void *)(ModelOmdSlot *)cursor;
+    model->sub_omd_slots = (ModelOmdSlot *)cursor;
     model->part_count = header->part_count;
     model->mesh_count = model->part_count;
     cursor += model->part_count * sizeof(ModelOmdSlot);

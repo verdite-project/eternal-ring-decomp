@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 148 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 372 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 376 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -681,6 +681,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001032D8` | `func_001032D8` - -> `McSave_RunUnformatLoop` 2 | Shows the memory card screen and steps McSave_UpdateUnformat every frame (pad poll, sound, GS sync, frame counter in mc_save_work) until it returns -1 |
 | 2026-12-10 | `00101A58` | `func_00101A58` - -> `RingMenu_Run` 2 | main calls it to open the ring menu (mode 0 or 1); it runs RingMenu_Init then frames of RingMenu_Update until that returns -1 or -2, saving and restoring the display frame buffer pages around it |
 | 2026-12-10 | `00100C30` | `func_00100C30` - -> `GameLoop_BeginFrame` 1 | main calls it once per frame: it clears the per-frame hit and damage fields of every active actor, counts down the status and aura timers unless the clock is paused, and recomputes elem_power (70 percent while status 3 lasts) |
+| 2026-12-10 | `0010C790` | `func_0010C790` - -> `ModelPacket_BindBoneMatrices` 2 | writes each part bone matrix (the zero matrix for hidden parts) into the matrix words of the model near-LOD draw packet; tex_ops_b_select_lod_packet calls it before returning omd_packet_end |
+| 2026-12-10 | `0010C970` | `func_0010C970` - -> `ModelPacket_BindSubBoneMatrices` 2 | writes each part bone matrix (the zero matrix for hidden parts) into the matrix words of the sub packet; tex_ops_b_select_lod_packet calls it before returning sub_packet_end |
+| 2026-12-10 | `0010CA48` | `func_0010CA48` - -> `ModelPacket_BindAltBoneMatrices` 2 | writes each part bone matrix into the matrix words of the model alt packet (alt_packet_end, alt omd slots) |
+| 2026-12-10 | `0010C8C0` | `func_0010C8C0` - -> `ModelPacket_BindLinkedBoneMatrices` 2 | writes each own part bone matrix into the matrix words of the linked model draw packet |
 
 ## Functions
 
@@ -740,6 +744,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0010C4C0` | DrawEnv_PutOffscreen | 0 | inherited from the handover, not reviewed (handover note: copies 128x128 offscreen source and sets 256x128 draw env) |
 | `0010C630` | DrawEnv_PutScreen | 0 | inherited from the handover, not reviewed (handover note: restores active context1 draw environment) |
 | `0010C6C8` | gfx_w29_h_project_vertices | 0 | inherited from the handover, not reviewed |
+| `0010C790` | ModelPacket_BindBoneMatrices | 2 | writes each part bone matrix (the zero matrix for hidden parts) into the matrix words of the model near-LOD draw packet; tex_ops_b_select_lod_packet calls it before returning omd_packet_end |
+| `0010C8C0` | ModelPacket_BindLinkedBoneMatrices | 2 | writes each own part bone matrix into the matrix words of the linked model draw packet |
+| `0010C970` | ModelPacket_BindSubBoneMatrices | 2 | writes each part bone matrix (the zero matrix for hidden parts) into the matrix words of the sub packet; tex_ops_b_select_lod_packet calls it before returning sub_packet_end |
+| `0010CA48` | ModelPacket_BindAltBoneMatrices | 2 | writes each part bone matrix into the matrix words of the model alt packet (alt_packet_end, alt omd slots) |
 | `0010CAF0` | ModelXform_BuildPartMatrix | 0 | inherited from the handover, not reviewed (handover note: builds articulated model part local matrix on scratchpad and appends transform) |
 | `0010CBF8` | ModelXform_BuildInstanceMatrix | 0 | inherited from the handover, not reviewed (handover note: builds model instance world and view matrices on scratchpad) |
 | `0010CD98` | LightMatrix_BuildScaled | 0 | inherited from the handover, not reviewed (handover note: copies and scales directional lighting matrices via sceVu0DivVectorXYZ) |

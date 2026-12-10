@@ -2,7 +2,7 @@
 #include "common.h"
 #include "gfx/tex_ops_b.h"
 
-u8 *tex_ops_b_select_lod_packet(TexOpsBModelInstance *inst) {
+u8 *tex_ops_b_select_lod_packet(ModelInstance *inst) {
     __asm__ volatile("lqc2 $vf25, 0x30(%2)\n"
                      "lqc2 $vf1, 0x0(%1)\n"
                      "lqc2 $vf2, 0x10(%1)\n"
@@ -17,18 +17,18 @@ u8 *tex_ops_b_select_lod_packet(TexOpsBModelInstance *inst) {
             : "r"(inst->view_mat), "r"(world_view_matrix), "r"(inst->world_mat)
             : "memory");
     if (inst->view_mat[3][3] < 1024.0f) {
-        func_0010C790(inst);
+        ModelPacket_BindBoneMatrices(inst);
 
         return inst->omd_packet_end;
     }
 
-    func_0010C970(inst);
+    ModelPacket_BindSubBoneMatrices(inst);
 
     return inst->sub_packet_end;
 }
 
-s32 tex_ops_b_check_depth_cull(TexOpsBModelInstance *inst) {
-    if (inst->lod_dist > 400.0f) {
+s32 tex_ops_b_check_depth_cull(ModelInstance *inst) {
+    if (inst->radius > 400.0f) {
         return 1;
     }
 
@@ -45,7 +45,7 @@ s32 tex_ops_b_check_depth_cull(TexOpsBModelInstance *inst) {
             :
             : "r"(inst->view_mat), "r"(world_view_matrix), "r"(inst->world_mat)
             : "memory");
-    if (inst->view_mat[3][3] < inst->cull_depth) {
+    if (inst->view_mat[3][3] < inst->tune_scale) {
         return 1;
     }
 
