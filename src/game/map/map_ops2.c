@@ -3,6 +3,7 @@
 #include "map/map_ops.h"
 #include "effect/effect_ops.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern void entity_act_c_step_ctrl_masked(MapEntityCtrl *ctrl, s32 slot);
@@ -11,7 +12,6 @@ extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 extern s32 entity_act_c_blend_or_play(
         MapEntityCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(MapEntityCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(MapEntityCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
@@ -21,7 +21,6 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(MapEntityCtrl *ctrl, void *branch_a, void *branch_b,
         void *branch_c, void *branch_d, void *branch_e);
-extern s32 entity_act_d_rand_percent(void);
 extern void entity_act_e_deactivate(MapEntityCtrl *ctrl);
 extern s32 map_w49_d_stalker_swim_step(MapEntityCtrl *ctrl, ModelInstance *actor, s32 sync_sub);
 

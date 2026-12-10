@@ -2,6 +2,7 @@
 #include "common.h"
 #include "player/player_w37_f.h"
 #include "sdk/string.h"
+#include "game/sound.h"
 
 void player_w37_f_burst_update(PlayerW37FSpell *spell) {
     f32 work_pos[4];

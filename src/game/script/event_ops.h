@@ -46,27 +46,19 @@ extern ModelInstance *stage_actor_model_slots;
 extern s32 D_0035B8AC;
 extern ScriptTargetRef *D_0035C380;
 
-extern void tex_ops_a_select_anim_slot(s32 entity, s32 param);
 extern s32 tex_ops_c_is_anim_finished(s32 entity);
 extern void func_001132B0(s32 entity);
 extern s32 func_00113460(s32 entity, u8 param, f32 amount);
 extern s32 func_00114450(s32 entity, s32 param);
 extern void func_00119458(s32 param);
-extern void Sound_FadeOutAndStopAll(void);
 extern void func_00164198(void);
-extern void Sound_BeginBgmFadeOut(void);
-extern void Sound_StopStream(void);
-extern void Sound_StopOrFadeSeSlot(s32 param0, s32 param1);
 extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
-extern s32 sound_ops_a_play_se_loop(s32 param0, s32 param1);
 extern s32 func_00165218(
         s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
 extern s32 func_00165280(
         s32 param0, s32 param1, s32 param2, f32 param3, f32 param4, f32 param5, f32 param6);
-extern void sound_ops_a_set_se_pos(s32 param0, f32 param1, f32 param2, f32 param3, f32 param4);
 extern void func_0017BC40(void);
 extern s32 func_001BCE20(s32 param0, s32 param1);
-extern s32 script_vm_is_active(s32 handle);
 extern void save_w32_j_write_target_s32(s32 *target, s32 value);
 void script_op_nop(ScriptOpContext *cmd);
 void script_op_wait(ScriptOpContext *cmd);
@@ -82,7 +74,6 @@ void script_op_set_range_params(ScriptOpContext *cmd);
 void script_op_trigger_action_a(ScriptOpContext *cmd);
 void script_op_trigger_action_b(ScriptOpContext *cmd);
 void script_op_stop_effect(ScriptOpContext *cmd);
-s32 script_get_target_entity(s32 kind, s32 index);
 void script_op_stop(ScriptOpContext *cmd);
 void script_op_set_entity_state(ScriptOpContext *cmd);
 void script_op_wait_entity_done(ScriptOpContext *cmd);

@@ -22,11 +22,4 @@ extern u32 memory_work_buf_primary[];
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern void func_0010F768(void);
-void game_loop_c_clear_effect_slots(void);
-void game_loop_c_noop_a(void);
-void game_loop_c_noop_b(void);
-void game_loop_c_call_stage_hook(void);
-void game_loop_c_noop_c(void);
-void game_loop_c_noop_d(void);
-void game_loop_c_set_render_masks(void);
 #endif

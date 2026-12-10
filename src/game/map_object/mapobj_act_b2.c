@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map_object/mapobj_act_b.h"
 #include "sdk/math.h"
+#include "game/map_object.h"
 
 void mapobj_act_b_noop_b(void) {}
 

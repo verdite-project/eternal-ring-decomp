@@ -3,6 +3,7 @@
 #include "effect/effect_behav.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/effect.h"
 
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(EffectBehavCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);

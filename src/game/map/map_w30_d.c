@@ -2,9 +2,9 @@
 #include "common.h"
 #include "map/map_w30_d.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/entity.h"
 
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
-extern s32 entity_act_d_rand_percent(void);
 extern void entity_act_c_set_bone_channel_mask_range(
         ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_act_c_blend_channels(
@@ -17,7 +17,6 @@ extern void func_0012B0D0(void *init_arg);
 extern f32 entity_w31_d_turn_toward_target(MapW30DCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(MapW30DCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(MapW30DCtrl *ctrl, void *handler);
-extern s32 effect_behav_rand_slot(void);
 extern void effect_behav_init_slot(MapW30DCtrl *ctrl, ModelInstance *actor, s32 slot_idx);
 extern void effect_behav_emerge_step(MapW30DCtrl *ctrl, ModelInstance *actor);
 extern void effect_behav_raise_head(MapW30DCtrl *ctrl, ModelInstance *actor);

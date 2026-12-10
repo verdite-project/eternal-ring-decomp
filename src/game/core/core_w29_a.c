@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w29_a.h"
 #include "actor.h"
+#include "game/core.h"
 
 void core_w29_a_set_packet_tex0_context2(ModelInstance *model, u8 *packet_data, s64 tex0) {
     u8 unused_stack[0x80];

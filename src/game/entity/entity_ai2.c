@@ -3,12 +3,11 @@
 #include "entity/entity_ai.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/entity.h"
 
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void entity_w30_e_spawn_aimed_spell_at_offset(
         EntityAiCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
-extern f32 entity_act_h_rand_signed_range_f32(f32 base_val, f32 range_val);
 // match: caller passes target pos and volume ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(EntityAiCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern f32 entity_w31_d_move_forward_xz_velocity(EntityAiCtrl *ctrl, f32 min_dist, f32 max_dist);

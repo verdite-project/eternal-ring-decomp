@@ -3,6 +3,7 @@
 #include "core/game.h"
 #include "core/memory.h"
 #include "input/pad.h"
+#include "game/input.h"
 
 void GamePad_Init(void) {
     Pad_Init(0);

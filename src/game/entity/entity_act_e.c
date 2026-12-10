@@ -1,6 +1,7 @@
 /* Entity target initialization, action dispatch, and deactivation (0x00132108 - 0x001321FC). */
 #include "common.h"
 #include "entity/entity_act_e.h"
+#include "game/entity.h"
 
 void entity_act_e_init_targets(EntityActECtrl *ctrl) {
     f32 delta[4];

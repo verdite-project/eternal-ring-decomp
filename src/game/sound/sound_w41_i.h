@@ -42,5 +42,4 @@ extern s32 bgm_transfer_substep;
 extern s32 bgm_voice_upload_substep;
 
 extern void FlushCache(s32 mode);
-s32 sound_w41_i_step_load_bgm_pack(void);
 #endif

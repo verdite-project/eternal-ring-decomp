@@ -29,14 +29,5 @@ extern ItemActACursorInterp item_cursor_interp;
 
 extern void func_00110748(s32 param0, s32 param1, s32 param2, s32 param3, s32 param4, s32 param5);
 extern void func_00166410(s32 tex_id, s32 param1, s32 param2);
-extern void effect_emit_a_draw_element_icon(s32 mode, s32 pos_x, s32 pos_y, s32 width, s32 height);
 extern void func_00178700(s32 *rgba, s32 *pos, u64 tex0, f32 *tex_uv, s32 prim_z, s32 count);
-s32 item_act_a_get_item_tier(s32 item_id);
-void item_act_a_draw_window_title(s32 pos_x, s32 pos_y);
-void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y);
-void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y);
-void item_act_a_draw_category_icon(s32 tex_offset, s32 pos_x, s32 pos_y);
-void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y);
-void item_act_a_set_cursor_target(s32 target_x, s32 target_y, s32 duration);
-void item_act_a_move_cursor_to_slot(s32 slot_idx, s32 row_idx, s32 duration);
 #endif

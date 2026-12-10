@@ -1,6 +1,7 @@
 /* Memory pool clearing and initial arena partition setup (0x00101160 - 0x00101200). */
 #include "common.h"
 #include "core/core_w44_b.h"
+#include "game/core.h"
 
 void Memory_InitArenas(void) {
     u8 *pool;

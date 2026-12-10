@@ -2,8 +2,8 @@
 #include "common.h"
 #include "model/model_behav.h"
 #include "entity/entity_ctrl.h"
+#include "game/math.h"
 
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void func_0012F9C0(void *ctrl, s32 channel);
 
 void model_behav_arena_effect(ModelBehavCtrl *ctrl, f32 *pos) {

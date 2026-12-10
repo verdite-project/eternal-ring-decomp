@@ -1,13 +1,12 @@
 /* Map object and flyer entity lifecycle helpers (0x0014E118 - 0x0014E258). */
 #include "common.h"
 #include "map/map_w30_c.h"
+#include "game/map.h"
 
 extern void entity_act_e_deactivate(MapW30CCtrl *ctrl);
 extern s32 entity_ctrl_apply_vertical_step(MapW30CCtrl *ctrl, f32 delta_y);
 extern void entity_free_voice(MapW30CCtrl *ctrl, s32 stop_flag);
 extern s32 entity_w31_d_queue_step_handler(MapW30CCtrl *ctrl, void *handler);
-extern void map_w31_b_nop_init(void);
-extern void map_w31_b_nop_b(void);
 extern void map_w31_i_set_cb_b(MapW30CCtrl *ctrl, void *callback);
 extern void map_w31_i_set_cb_a(MapW30CCtrl *ctrl, void *callback);
 extern void map_w31_i_set_cb_c(MapW30CCtrl *ctrl, void *callback);

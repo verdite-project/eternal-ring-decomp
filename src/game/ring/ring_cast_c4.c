@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_c.h"
 #include "sdk/string.h"
+#include "game/ring.h"
 
 s32 ring_cast_c_snap_target_floor(RingCastCSpell *spell, f32 dist) {
     ActiveActorSlot *target_actor;

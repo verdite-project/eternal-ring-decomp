@@ -2,10 +2,10 @@
 #include "common.h"
 #include "map/map_w46_f.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern f32 cosf(f32 angle);
 extern f32 sinf(f32 angle);
-extern s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 gravity);
 
 void map_w46_f_calc_swoop_arc(MapW46FCtrl *ctrl) {
     f32 goal[4];

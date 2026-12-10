@@ -3,6 +3,7 @@
 #include "entity/entity_ai.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void entity_act_c_set_bone_channel_mask_range(
         void *actor, s32 param1, s32 param2, s32 param3);
@@ -10,13 +11,11 @@ extern s32 entity_act_c_blend_channels(
         EntityAiCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_free_voice(EntityAiCtrl *ctrl, s32 stop_flag);
-extern void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         EntityAiCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 extern s32 entity_w41_b_has_entity_id(EntityAiCtrl *ctrl, s32 entity_id);
-extern f32 entity_act_d_sin_quarter_turn(s32 timer, s32 duration);
 extern void entity_act_e_deactivate(EntityAiCtrl *ctrl);
 extern void enemy_w48_f_caster_decide(EntityAiCtrl *ctrl, ModelInstance *actor);
 

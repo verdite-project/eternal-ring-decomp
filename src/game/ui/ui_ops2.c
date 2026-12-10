@@ -1,6 +1,7 @@
 /* Memory card info request helper. */
 #include "common.h"
 #include "ui/ui_ops.h"
+#include "game/ui.h"
 
 /* Issues an asynchronous sceMcGetInfo request for the active port/slot. */
 s32 McSave_RequestCardInfo(void) {

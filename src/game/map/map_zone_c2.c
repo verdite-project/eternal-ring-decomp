@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_zone_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void effect_beam_set_mode(MapZoneCCtrl *ctrl, s32 mode);
 extern void effect_beam_play_voice(MapZoneCCtrl *ctrl, s32 index, s32 param_a);
@@ -9,7 +10,6 @@ extern void effect_beam_recover(MapZoneCCtrl *ctrl);
 extern s32 entity_act_c_blend_or_play(
         MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern f32 entity_act_d_sin_quarter_turn(s32 step, s32 total);
 extern s32 entity_ctrl_get_target_band(MapZoneCCtrl *ctrl);
 extern void entity_free_voice(MapZoneCCtrl *ctrl, s32 stop_flag);
 // match: caller passes s32 args and ignores return value to match original codegen

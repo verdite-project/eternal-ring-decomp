@@ -1,6 +1,7 @@
 /* No-op spell callback stubs (0x001B85F0 - 0x001B864F). */
 #include "common.h"
 #include "ui/ui_w34_j.h"
+#include "game/ui.h"
 
 void ui_w34_j_noop_a(void) {}
 

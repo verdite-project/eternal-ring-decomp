@@ -43,11 +43,7 @@ typedef struct {
     int disabled;
 } TextureTableEntry;
 
-char *Texture_UploadChunkGuarded(int guard_flag, char *chunk, int upload);
-char *Texture_UploadChunk(char *chunk, int upload);
 void Texture_LoadTm2(TextureHeader *header);
-void Texture_SendTexFlush(void);
-char *Texture_UploadTableGuarded(int guard_flag, char *base, int upload);
 char *Texture_UploadTableMode1(int guard_flag, char *base, int upload);
 char *Texture_UploadTable(char *base, int upload);
 #endif

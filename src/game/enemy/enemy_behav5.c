@@ -2,11 +2,11 @@
 #include "common.h"
 #include "enemy/enemy_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_try_apply(void *ctrl, s32 mode);
 extern s32 effect_push_and_step_motion(void *ctrl, s32 anim_base, s32 part_mask);
 extern void effect_burst_trigger(void *ctrl, void *target);

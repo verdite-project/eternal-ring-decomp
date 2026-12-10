@@ -22,13 +22,4 @@ extern s32 D_0035C4E8;
 
 extern void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 extern s32 func_0016B6F0(s32 mode, s32 param1);
-extern void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y);
-s32 item_w44_h_poll_menu_choice(s32 mode);
-void item_w44_h_set_label_text(s32 slot_idx, const s8 *text);
-void item_w44_h_format_label_text(s32 slot_idx, const s8 *text);
-void item_w44_h_draw_panel_default(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
-void item_w44_h_clear_icon_flag(void);
-void item_w44_h_set_icon_flag(void);
-void item_w44_h_draw_footer_icons(s32 mode);
-void item_w44_h_update_particles(void);
 #endif

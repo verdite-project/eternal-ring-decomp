@@ -2,10 +2,10 @@
 #include "common.h"
 #include "map/map_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_play_sfx_1c4(MapBehavCtrl *ctrl);
 extern s32 effect_push_step_primary(MapBehavCtrl *ctrl, s32 anim_base);
-extern f32 entity_act_h_rand_signed_range_f32(f32 base_val, f32 range_val);
 extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
 extern void map_w46_a_beholder_hover_step(MapBehavCtrl *ctrl, ModelInstance *actor);
 

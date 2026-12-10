@@ -2,6 +2,8 @@
 #include "common.h"
 #include "player/player_w33_d.h"
 #include "sdk/string.h"
+#include "game/math.h"
+#include "game/player.h"
 
 void player_w33_d_emit_ring_burst(f32 *pos) {
     f32 work_vec[4];

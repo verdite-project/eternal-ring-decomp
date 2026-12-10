@@ -63,7 +63,6 @@ typedef struct {
 } GuardianEntityCtrl;
 
 void bone_fx_release_all(BoneFxSetCtrl *ctrl);
-void bone_fx_release(BoneFxHandle **handle_ptr);
 void hover_entity_update(HoverEntityCtrl *ctrl, ModelInstance *actor);
 void hover_entity_free_voice(HoverEntityCtrl *ctrl);
 void hover_entity_on_hit(HoverEntityCtrl *ctrl, ModelInstance *actor);
@@ -72,12 +71,9 @@ void hover_entity_on_death(HoverEntityCtrl *ctrl, ModelInstance *actor);
 s32 hover_entity_beacon_alerted(HoverEntityCtrl *ctrl);
 f32 hover_entity_apply_velocity(HoverEntityCtrl *ctrl, ModelInstance *actor);
 void hover_entity_release_trail_fx(HoverEntityCtrl *ctrl);
-void sentinel_beacon_idle(void);
 void sentinel_beacon_update(SentinelBeaconCtrl *ctrl, ModelInstance *actor);
 s32 sentinel_beacon_linked_active(SentinelBeaconCtrl *ctrl);
 void guardian_entity_step(GuardianEntityCtrl *ctrl);
-void guardian_entity_enter_a(void *ctrl);
-void guardian_entity_enter_b(void *ctrl);
 
 extern f32 D_0035BC50;
 #endif

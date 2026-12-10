@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w45_d.h"
 #include "math/vu0.h"
+#include "game/core.h"
 
 void core_w45_d_drop_onto_triangle(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *point) {
     f32 foot[4];

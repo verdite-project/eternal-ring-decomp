@@ -2,6 +2,7 @@
 #include "common.h"
 #include "sdk/eeregs.h"
 #include "item/item_act_a.h"
+#include "game/item.h"
 
 void item_act_a_draw_window_title(s32 pos_x, s32 pos_y) {
     s32 pos[8];

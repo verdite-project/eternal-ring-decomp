@@ -1,6 +1,7 @@
 /* Spell color palette scaling and zero-stub helpers. */
 #include "common.h"
 #include "item/item_menu.h"
+#include "game/item.h"
 
 s32 menu_spell_return_zero(void) {
     return 0;

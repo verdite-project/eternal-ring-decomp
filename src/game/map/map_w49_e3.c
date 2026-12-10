@@ -2,11 +2,11 @@
 #include "common.h"
 #include "map/map_w49_e.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_act_c_blend_or_play(MapW49ECtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern f32 entity_act_h_rand_signed_range_f32(f32 base_val, f32 range_val);
 extern void *entity_w30_e_spawn_aimed_spell_at_offset(MapW49ECtrl *ctrl, u16 effect_id,
         s32 attack_idx, f32 *spawn_pos, f32 offset_y, f32 offset_xz);
 extern void func_0012F9C0(void *ctrl, s32 channel);

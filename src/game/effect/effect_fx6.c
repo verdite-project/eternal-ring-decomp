@@ -1,6 +1,7 @@
 /* Effect no-op callbacks and player-relative positioning (0x00162940 - 0x00162A3C). */
 #include "common.h"
 #include "effect/effect_fx.h"
+#include "game/effect.h"
 
 void effect_fx_noop_a(void) {}
 

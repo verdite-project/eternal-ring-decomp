@@ -28,13 +28,11 @@ struct EnemyW30ACtrl {
     f32 *target_pos; /* 0x130 */
 };
 
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void entity_w31_d_call_step_handler(void *ctrl, void *handler);
 // match: entity_w31_d_queue_step_handler returns s32 in retail, used as tail return in enemy_w30_a_dispatch_by_band
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_ctrl_get_target_band(EnemyW30ACtrl *ctrl);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(EnemyW30ACtrl *ctrl);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_act_c_blend_channels(EnemyW30ACtrl *ctrl, u32 channel_mask, s32 anim_id,
         s32 timer, s16 blend, s32 loop, f32 blend_speed);
 extern void enemy_act_c_lunge(EnemyW30ACtrl *ctrl, ModelInstance *actor);
@@ -50,8 +48,6 @@ extern f32 D_0035C0F8;
 extern f32 D_0035C114;
 
 f32 enemy_w30_a_linked_dist_xz(EnemyW30ACtrl *ctrl);
-void enemy_w30_a_nop_a(void);
-void enemy_w30_a_nop_b(void);
 s32 enemy_w30_a_dispatch_by_band(EnemyW30ACtrl *ctrl, void *mid_handler, void *far_handler);
 void enemy_w30_a_enter_wyvern_init(EnemyW30ACtrl *ctrl);
 void enemy_w30_a_wyvern_alert(EnemyW30ACtrl *ctrl);

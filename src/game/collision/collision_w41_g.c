@@ -2,10 +2,9 @@
 #include "common.h"
 #include "collision/collision_w41_g.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
-extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(
-        ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 extern void *entity_w31_d_get_step_handler(CollisionW41GCtrl *ctrl);
 extern void script_behav_boss_idle(CollisionW41GCtrl *ctrl);
 

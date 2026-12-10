@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_act_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
 s32 entity_act_c_get_anim_duration(ModelInstance *actor, s32 anim_id) {
     AnimBank *anim_bank;

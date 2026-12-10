@@ -2,8 +2,8 @@
 #include "common.h"
 #include "effect/effect_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 func_0012B540(ModelInstance *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_act_c_blend_channels(
         EffectBehavCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);

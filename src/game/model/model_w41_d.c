@@ -2,12 +2,11 @@
 #include "common.h"
 #include "model/model_w41_d.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ModelW41DCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 entity_w31_d_queue_step_handler(ModelW41DCtrl *ctrl, void *handler);
 extern void func_00137CE0(ModelW41DCtrl *ctrl, ModelInstance *target);

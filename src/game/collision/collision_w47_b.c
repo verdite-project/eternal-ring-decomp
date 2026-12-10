@@ -2,11 +2,11 @@
 #include "common.h"
 #include "collision/collision_w47_b.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void collision_act_b_sync_parent_flag(void *ctrl);
 extern void entity_act_e_deactivate(void *ctrl);
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
-extern f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val);
 extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
 extern s32 entity_play_sfx_1c6(void *slot);
 

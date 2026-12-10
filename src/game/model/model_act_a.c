@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_act_a.h"
 #include "actor.h"
+#include "game/entity.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b6b0
 extern s32 entity_motion_op_b6b0(ModelActACtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
@@ -11,8 +12,6 @@ extern s32 entity_motion_op_b890(
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b930
 extern s32 entity_motion_op_b930(
         ModelActACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
-extern s32 entity_rand_signed_range(s32 min_val, s32 max_val);
 extern s32 entity_lerp_actor_yaw(
         ModelActACtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 extern f32 entity_w31_d_abs_turn_toward_target(ModelActACtrl *ctrl, f32 speed);

@@ -1,5 +1,6 @@
 /* Owned magic menu list builder. */
 #include "ring/ring_ops.h"
+#include "game/ring.h"
 
 void ring_build_magic_list(void) {
     s32 i;

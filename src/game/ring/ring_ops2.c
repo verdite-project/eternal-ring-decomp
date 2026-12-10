@@ -1,5 +1,7 @@
 /* Ring menu button prompt layout switch. */
 #include "ring/ring_ops.h"
+#include "game/item.h"
+#include "game/ring.h"
 
 void ring_draw_menu_prompts(void) {
     s16 menu_mode;

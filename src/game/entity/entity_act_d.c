@@ -2,8 +2,8 @@
 #include "common.h"
 #include "entity/entity_act_d.h"
 #include "sdk/math.h"
+#include "game/entity.h"
 
-extern f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b);
 extern f32 entity_act_h_ease_angle_toward(
         f32 *value, f32 target, f32 rate); /* match: retail returns f32 step delta */
 extern s32 rand(void);

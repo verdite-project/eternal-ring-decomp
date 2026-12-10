@@ -89,7 +89,6 @@ extern EffectW29BActorSlot *D_0034C320[];
 extern s32 D_0035C370;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern f32 asinf(f32 value);
 extern f32 atan2f(f32 y, f32 x);
@@ -99,7 +98,6 @@ extern EffectW29BSpell *func_0017D0B8(s32 *out_slot_id);
 extern void effect_w33_c_find_spell_target(void);
 extern void effect_w46_e_bind_spell_target(EffectW29BSpell *spell);
 extern void menu_spell_bind_owner(EffectW29BSpell *spell);
-extern void menu_spell_noop_b(void);
 s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell);
 s32 effect_w29_b_copy_target_xz(EffectW29BSpell *spell);
 s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
@@ -107,7 +105,6 @@ void effect_w29_b_init_actor_target(
         f32 *pos, EffectW29BDamageTarget *target, EffectW29BActorSlot *actor_slot);
 void effect_w29_b_init_player_target(f32 *pos, EffectW29BDamageTarget *target);
 void effect_w29_b_max_actor_mark(EffectW29BActorSlot *actor_slot, s32 value);
-void effect_w29_b_set_active_actor_marks(s32 value);
 void effect_w29_b_max_actor_rank(EffectW29BActorSlot *actor_slot, s32 value);
 f32 effect_w29_b_get_actor_resist(EffectW29BActorSlot *actor_slot, s32 index);
 s32 effect_w29_b_get_target_bounds(

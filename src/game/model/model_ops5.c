@@ -2,8 +2,8 @@
 #include "common.h"
 #include "model/model_ops.h"
 #include "actor.h"
+#include "game/math.h"
 
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 // match: caller declares s32 effect_id to match callsite argument promotion
 extern void entity_w31_a_spawn_bone_spell_simple(
         s32 effect_id, ModelInstance *actor, s32 bone_idx, f32 *offset);

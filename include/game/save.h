@@ -1,0 +1,30 @@
+#ifndef ER_GAME_SAVE_H
+#define ER_GAME_SAVE_H
+
+#include "common.h"
+
+void save_card_b_cd_init(void);
+void save_card_b_cd_seek_entry(s32 entry_index);
+s32 McSave_ShowFormatFailed(void);
+s32 McSave_ShowLoadFailed(void);
+s32 McSave_ShowNoSavedData(void);
+s32 McSave_ShowInsertCard(void);
+s32 McSave_ShowNoCard(void);
+void McSave_DrawPromptBox(const s8 *text, s32 text_y, s32 char_count);
+void McSave_DrawColoredPromptBox(const s8 *text, s32 text_y, s32 char_count);
+s32 SaveData_UnpackBuffer(void);
+void McSave_CallbackStubA(void);
+void McSave_CallbackStubB(void);
+s32 McSave_UnformatCard(void);
+void MovieAlloc_Init(u32 base, u32 size);
+u32 MovieAlloc_Alloc(s32 size, u32 align);
+s32 Movie_PlayFile(const s8 *name, u32 buffer, u32 size, s32 allow_skip);
+s32 Movie_RunStream(const s8 *name, s32 allow_skip);
+void Movie_Yield(void);
+void Movie_StopPlayback(void);
+void Movie_IdleThread(void);
+void Movie_DebugPrint(char *message);
+s32 save_ui_a_calc_accel_frames(f32 step, f32 target_dist);
+s32 save_ui_a_signf(f32 value);
+f32 save_ui_a_deg_to_rad(f32 deg);
+#endif

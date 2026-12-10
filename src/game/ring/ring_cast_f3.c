@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_f.h"
 #include "sdk/stdlib.h"
+#include "game/math.h"
 
 void ring_cast_f_place_target_b(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
     ActiveActorSlot *target_slot;

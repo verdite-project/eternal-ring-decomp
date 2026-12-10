@@ -21,6 +21,4 @@ extern SoundW49ARenderWork player_render_work;
 extern u32 ring_icon_flags[];
 extern SoundW49AMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
-
-void sound_w49_a_build_ring_list(s32 mode);
 #endif

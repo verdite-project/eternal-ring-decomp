@@ -1,8 +1,8 @@
 /* Entity fixed-slot SFX and voice allocation helpers. */
 #include "entity/entity_ops.h"
+#include "game/item.h"
+#include "game/sound.h"
 
-extern void Sound_StopOrFadeSeSlot(s32 voice_id, s32 stop_flag);
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 // match: wrapper omits trailing pos/volume parameters passed implicitly by caller
 extern s32 sound_ops_a_play_se_3d_loop();
 

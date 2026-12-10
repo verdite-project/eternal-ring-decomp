@@ -1,6 +1,7 @@
 /* Wyvern boss alert and chase state machine (0x00155ED8 - 0x00156177). */
 #include "common.h"
 #include "enemy/enemy_w30_a.h"
+#include "game/entity.h"
 
 void enemy_w30_a_wyvern_alert(EnemyW30ACtrl *ctrl) {
     s32 band;

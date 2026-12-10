@@ -20,12 +20,8 @@ struct EnemyW47CDebugMenu {
     s32 sub_selected; /* 0x10 */
 };
 
-extern s32 debug_adjust_s32(u16 buttons, u16 inc_mask, u16 dec_mask, s32 *target, s32 step,
-        s32 min_val, s32 max_val, s32 wrap);
 extern void enemy_debug_menu_set_state(EnemyW47CDebugMenu *menu, EnemyW47CDebugMenuFn handler);
 extern void entity_free_voice(EnemyW47CCtrl *ctrl, s32 stop_flag);
-extern s32 entity_w46_h_step_u8_range(u16 flags, u16 inc_mask, u16 dec_mask, u8 *value, u8 step,
-        u8 min_val, u8 max_val, s32 wrap);
 extern void func_0012F9C0(EnemyW47CCtrl *ctrl, s32 channel);
 extern void func_00157B60(EnemyW47CDebugMenu *menu);
 

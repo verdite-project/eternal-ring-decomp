@@ -2,18 +2,14 @@
 #include "common.h"
 #include "model/model_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
-extern s32 entity_rand_signed_range(s32 min_val, s32 max_val);
-extern f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b);
 extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, ModelBehavCtrl *ctrl, f32 *pos);
-extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_00137CE0(ModelBehavCtrl *ctrl, ModelInstance *target);
 extern void func_001381D0(ModelBehavCtrl *ctrl, ModelInstance *target);
 extern void model_w46_i_sentinel_beam(ModelBehavCtrl *ctrl, ModelInstance *target);
-extern s32 model_behav_step_wing_flap(ModelBehavCtrl *ctrl);
 extern void model_w41_d_sentinel_start_dash(ModelBehavCtrl *ctrl, s32 band);
 
 void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target) {

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "entity/entity_act_a.h"
 #include "actor.h"
+#include "game/core.h"
+#include "game/entity.h"
 
 void entity_act_a_scroll_tex_and_shift_vram(void) {
     ModelInstance *slots;

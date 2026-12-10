@@ -8,6 +8,7 @@
 #include "sdk/sifrpc.h"
 #include "sdk/sifdev.h"
 #include "sdk/string.h"
+#include "game/sound.h"
 
 /* SoundDriver_SetNoteControl's kind: the note control change it queues */
 #define SOUND_NOTE_CONTROL_VOLUME 0

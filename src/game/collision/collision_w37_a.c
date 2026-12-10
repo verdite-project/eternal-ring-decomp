@@ -2,6 +2,8 @@
 #include "common.h"
 #include "collision/collision_w37_a.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/entity.h"
 
 extern void collision_act_b_idle_nop(void *ctrl);
 extern void collision_act_b_on_die(void *ctrl);
@@ -17,10 +19,7 @@ extern void entity_free_voice(void *slot, s32 stop_flag);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern f32 entity_ping_pong_deg(
-        s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
 extern s32 entity_play_sfx_1c6(void *slot);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void collision_w37_a_fall_step(CollisionW37ACtrl *ctrl, ModelInstance *actor) {

@@ -1,6 +1,7 @@
 /* Enemy ambush behavior init and idle step handlers (0x00146FE0 - 0x001470FF). */
 #include "common.h"
 #include "map/map_w39_g.h"
+#include "game/entity.h"
 
 extern void enemy_behav_recover_push(void *ctrl);
 extern void enemy_behav_step_sub(void *ctrl, void *target);
@@ -10,7 +11,6 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_w47_d_project_check_bounds(f32 *pos, s32 half_w, s32 half_h);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);

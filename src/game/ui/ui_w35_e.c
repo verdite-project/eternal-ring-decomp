@@ -3,6 +3,7 @@
 #include "ui/ui_w35_e.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/ui.h"
 
 void ui_w35_e_noop_a(void) {}
 

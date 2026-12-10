@@ -5,7 +5,4 @@
 #include "common.h"
 
 extern s32 pad_enabled;
-
-void Debug_ClearPadFlag(void);
-void Debug_PrintVector4(f32 *coords);
 #endif

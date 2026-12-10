@@ -1,6 +1,7 @@
 /* GS VRAM slot buffer restore and guarded animation binding wrapper. */
 #include "common.h"
 #include "gfx/tex_ops_a.h"
+#include "game/gfx.h"
 
 void tex_ops_a_load_slot_buffers(s32 slot) {
     sceGsLoadImage load_img;

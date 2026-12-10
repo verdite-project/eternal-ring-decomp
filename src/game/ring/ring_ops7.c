@@ -4,6 +4,9 @@
 #include "sdk/eeregs.h"
 #include "sdk/libgraph.h"
 #include "sdk/eekernel.h"
+#include "game/gfx.h"
+#include "game/item.h"
+#include "game/ring.h"
 
 void ring_upload_64x64_texture(s32 tex_vram, void *tex_data) {
     sceGsLoadImage load_img;

@@ -22,18 +22,8 @@ extern void FlushCache(s32 mode);
 extern void LightMatrix_BuildScaled(void *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern s32 System_GuardCheckStubA();
-extern void game_loop_a_send_vif1_light_packet(
-        void *packet, sceVu0FMATRIX *view_mat, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 extern void func_0010CA48(ModelInstance *model);
 extern void func_00115CE8(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height,
         s32 dbp, s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
 extern s32 printf(const s8 *fmt, ...);
-void stage_model_step_scroll_phase(ModelInstance *model);
-void stage_model_wave_scroll_phase(ModelInstance *model);
-void stage_model_draw_alt_pass(ModelInstance *model);
-void gs_vram_shift_down(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_y);
-void gs_vram_shift_right(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_x);
-s32 stage_debug_guard_log(s32 code, s32 result_val);
-void stage_shift_overlay_queue(void);
-void stage_clear_effect_slots(void);
 #endif

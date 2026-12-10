@@ -2,8 +2,8 @@
 #include "common.h"
 #include "map/map_w44_a.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern s32 entity_act_h_add_clamped_f32(f32 *value_ptr, f32 delta, f32 limit);
 extern void map_w31_i_ease_move_speed(void *ctrl);
 extern void map_w31_i_set_cb_c_if_changed(void *ctrl, MapW44AFlyerCb callback);
 extern void map_w31_i_step_move_speed(void *ctrl);

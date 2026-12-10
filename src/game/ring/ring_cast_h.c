@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_h.h"
 #include "sdk/string.h"
+#include "game/ring.h"
 
 s32 ring_cast_h_init_target_pos_a(RingCastHSpell *spell) {
     RingCastHTargetSlot *target;

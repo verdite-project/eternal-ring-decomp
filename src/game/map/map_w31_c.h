@@ -17,5 +17,4 @@ void map_w31_c_on_wake(MapW31CCtrl *ctrl);
 void map_w31_c_init_hit_react(MapW31CCtrl *ctrl);
 void map_w31_c_init_burst_die(MapW31CCtrl *ctrl);
 void map_w31_c_state_ambush(MapW31CCtrl *ctrl);
-void map_w31_c_noop(void);
 #endif

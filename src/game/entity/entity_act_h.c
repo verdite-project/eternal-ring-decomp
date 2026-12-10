@@ -3,6 +3,8 @@
 #include "entity/entity_act_h.h"
 #include "sdk/libvu0.h"
 #include "sdk/stdlib.h"
+#include "game/entity.h"
+#include "game/math.h"
 
 f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val) {
     f32 value;

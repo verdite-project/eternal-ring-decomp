@@ -17,7 +17,6 @@ typedef struct {
 
 extern void Vector_ApplyMatrix(f32 *dst, void *matrix, f32 *src);
 extern void entity_ctrl_calc_aim_angles(EntityW44ECtrl *ctrl, f32 *out_angles, f32 *from_pos);
-extern void entity_w31_a_build_actor_view_matrix(ModelInstance *actor);
 extern void entity_free_voice(EntityW44ECtrl *ctrl, s32 stop_flag);
 extern s32 entity_play_sfx_1c6(EntityW44ECtrl *ctrl);
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);

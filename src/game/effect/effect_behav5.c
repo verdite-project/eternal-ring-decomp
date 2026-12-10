@@ -2,8 +2,8 @@
 #include "common.h"
 #include "effect/effect_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_ctrl_get_target_band(EffectBehavCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void map_w39_e_orb_sweep_attack(EffectBehavCtrl *ctrl, ModelInstance *actor);

@@ -3,6 +3,7 @@
 #include "core/guard_stubs.h"
 #include "sdk/stdio.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model) {
     sceVu0FVECTOR default_color = { 128.0f, 128.0f, 128.0f, 255.0f };

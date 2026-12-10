@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_w28_f.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern s32 entity_act_c_blend_or_play(
@@ -11,8 +12,6 @@ extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 extern s32 entity_act_c_try_play_anim(
         ModelW28FCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
-extern f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val);
-extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(ModelW28FCtrl *ctrl);
 extern s32 entity_ctrl_apply_vertical_step(ModelW28FCtrl *ctrl, f32 delta_y);
 extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
@@ -20,7 +19,6 @@ extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
 extern s32 entity_motion_op_b890(
         ModelW28FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern f32 entity_set_velocity_toward(ModelW28FCtrl *ctrl, f32 *target_pos, f32 speed);
 extern s32 effect_burst_run(ModelW28FCtrl *ctrl, void *target);
 extern s32 effect_push_step_primary(ModelW28FCtrl *ctrl, s32 anim_base);
@@ -28,8 +26,6 @@ extern s32 effect_push_step_primary(ModelW28FCtrl *ctrl, s32 anim_base);
 extern void entity_w30_e_spawn_aimed_spell_at_offset(
         ModelW28FCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 extern void entity_w31_a_update_actor_matrices(void *actor);
-extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(
-        ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 extern void func_0012F9C0(ModelW28FCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ModelW28FCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_w44_e_set_forward_velocity(ModelW28FCtrl *ctrl, f32 param);

@@ -43,7 +43,6 @@ void collision_w37_a_wing_flap_update(CollisionW37ACtrl *ctrl, ModelInstance *ac
 void collision_w37_a_free_voice(CollisionW37ACtrl *ctrl);
 void collision_w37_a_alloc_voice(CollisionW37ACtrl *ctrl);
 void collision_w37_a_stop_voice(CollisionW37ACtrl *ctrl, s32 stop_flag);
-void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate);
 void collision_w37_a_set_wings_active(CollisionW37ACtrl *ctrl, s32 active);
 void collision_w37_a_init_serpent(CollisionW37ACtrl *ctrl);
 #endif

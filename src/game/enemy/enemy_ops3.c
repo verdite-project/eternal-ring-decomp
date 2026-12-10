@@ -1,11 +1,11 @@
 /* Wyvern boss hover, descend, and recoil action callbacks. */
 #include "enemy/enemy_ops.h"
 #include "entity/entity_ops.h"
+#include "game/entity.h"
 
 extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 extern s32 entity_act_c_blend_or_play(
         EnemyCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 void enemy_wyvern_action_hover(EnemyCtrl *ctrl) {

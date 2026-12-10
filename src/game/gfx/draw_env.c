@@ -3,6 +3,7 @@
 #include "gfx/packet.h"
 #include "sdk/eekernel.h"
 #include "sdk/libgraph.h"
+#include "game/gfx.h"
 
 void DrawEnv_PutScreen(void) {
     GsDrawPacket packet;

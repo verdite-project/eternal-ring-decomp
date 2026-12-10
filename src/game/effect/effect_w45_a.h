@@ -30,7 +30,6 @@ extern f32 player_eye_height_offset[];
 
 void effect_w45_a_offset_pos_by_rot(EffectW45ASpell *spell, f32 distance);
 void effect_w45_a_place_behind_camera(EffectW45ASpell *spell, f32 distance);
-s32 effect_w45_a_is_special_spell(s32 spell_id);
 void effect_w45_a_reset_spell_ground(EffectW45ASpell *spell);
 void effect_w45_a_drop_spell_a(EffectW45ASpell *spell);
 void effect_w45_a_drop_spell_b(EffectW45ASpell *spell);

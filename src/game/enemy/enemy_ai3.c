@@ -1,6 +1,7 @@
 /* Enemy debug menu idle callback and shockwave pool update loop. */
 #include "common.h"
 #include "enemy/enemy_ai.h"
+#include "game/enemy.h"
 
 void enemy_debug_menu_noop(void) {}
 

@@ -3,6 +3,7 @@
 #include "gfx/gfx_ops.h"
 #include "core/memory.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 void gfx_trigger_scene_subflag_group(void) {
     GfxWorldFlags *world;

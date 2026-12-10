@@ -24,7 +24,6 @@ typedef struct {
     f32 burst_scale; /* 0x0B4 */
 } EffectController;
 
-s32 effect_get_burst_count(void);
 void effect_burst_trigger(EffectController *ctrl, void *target);
 s32 effect_burst_run(EffectController *ctrl, void *target);
 s32 effect_burst_step(EffectController *ctrl, void *target, s32 anim_id);
@@ -34,7 +33,6 @@ s32 effect_motion_mask_primary(EffectController *ctrl, s32 anim_base);
 s32 effect_push_and_step_motion(EffectController *ctrl, s32 anim_base, s32 part_mask);
 s32 effect_sfx_and_step_motion(EffectController *ctrl, s32 anim_base, s32 part_mask);
 void effect_free_voice_cb(EffectController *ctrl);
-s32 effect_is_within_arena(f32 *pos);
 void effect_set_origin(EffectController *ctrl, f32 *vec);
 s32 effect_beam_on_trigger_a(EffectController *ctrl);
 s32 effect_beam_on_trigger_b(EffectController *ctrl);

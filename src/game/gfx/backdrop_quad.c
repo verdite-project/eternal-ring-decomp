@@ -2,6 +2,7 @@
 #include "gfx/backdrop_quad.h"
 #include "core/game.h"
 #include "gfx/sprite_draw.h"
+#include "game/gfx.h"
 
 extern void func_00108518(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
 extern void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);

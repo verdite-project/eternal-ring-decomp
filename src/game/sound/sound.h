@@ -113,59 +113,6 @@ typedef struct {
     char pad4D8[0x08]; /* the block in .bss is 0x4E0 bytes */
 } SoundState;
 
-/* sound/sound.c */
-int SoundDriver_Init(void);
-void SoundDriver_ReleaseAll(void);
-int SoundDriver_Remote(int blocking, ...);
-int SoundDriver_StartUpload(int dest, int src, u32 size);
-int SoundDriver_StepUpload(void);
-void SoundDriver_EnableOutput(void);
-void SoundDriver_SetMono(void);
-void SoundDriver_SetStereo(void);
-int SoundDriver_FindFreeVoice(void);
-int SoundDriver_LoadVoiceFiles(int voice_id, char *header_name, char *sample_name, int voice_flags);
-int SoundDriver_LoadVoice(int voice_id, int header_data, int header_size, int sample_data,
-        int sample_size, int voice_flags);
-int SoundDriver_LoadVoiceBuffered(int voice_id, int header_data, int header_size, int sample_data,
-        int sample_size, int voice_flags);
-int SoundDriver_BindIopVoice(int voice_id, int header_block, int header_size, int sample_block,
-        int sample_size, int voice_flags);
-int SoundDriver_ResendVoiceSamples(int voice_index, int channel);
-int SoundDriver_MoveVoiceSamples(int voice_index, char channel, u32 spu_addr);
-int SoundDriver_IsTransferDone(int channel);
-int SoundDriver_FreeVoice(u32 voice_index);
-int SoundDriver_FreeSampleBuffer(int voice_index);
-int SoundDriver_CompactMemory(void);
-int SoundDriver_SetVoiceAddress(u32 voice_index, int address);
-void SoundDriver_SetVoicePriority(int voice_index, u8 priority);
-void SoundDriver_SetVoiceMaxPolyphony(int voice_index, u8 max_voices);
-int SoundDriver_SetVoiceVolume(u32 voice_index, s16 value);
-int SoundDriver_SetVoiceMono(int voice_index);
-int SoundDriver_SetVoiceStereo(int voice_index);
-int SoundDriver_LoadSequenceFile(int bank_id, int voice_index, char *name);
-int SoundDriver_LoadSequence(int bank_id, int voice_index, int data, int size);
-int SoundDriver_BindIopSequence(int bank_id, int voice_index, int iop_heap, int size);
-int SoundDriver_FreeSequence(int bank_index);
-int SoundDriver_PlaySequence(u32 bank_index, int value);
-int SoundDriver_IsSequencePlaying(u32 bank_index);
-int SoundDriver_StopSequence(u32 bank_index);
-int SoundDriver_PauseSequence(u32 bank_index);
-int SoundDriver_ResumeSequence(u32 bank_index);
-int SoundDriver_SetSequenceVolume(int bank_index, s16 value);
-int SoundDriver_NoteOn(u32 slot, int voice_index, char channel, char program, char note,
-        char volume, s16 bend, char pan);
-int SoundDriver_NoteOff(u32 key_index);
-int SoundDriver_SetNoteControl(int kind, u32 slot, int value);
-int SoundDriver_ProgramChange(int voice_index, char first_value, char second_value);
-int SoundDriver_FlushCommands(void);
-int SoundDriver_OpenStreamFile(int stream, char *file_name, int value);
-int SoundDriver_PlayStreamFile(int stream, char *file_name, int value);
-int SoundDriver_SetStreamSector(int stream, int sector, int buffer_size);
-int SoundDriver_AddReverb(int effect_flags, s16 depth_l, s16 depth_r, s16 delay, s16 feedback,
-        s16 aux_level_l, s16 aux_level_r);
-int SoundDriver_FreeReverb(u32 effect_index);
-void SoundDriver_ApplyReverb(u32 effect_index);
-
 /* shared COMMON filename buffer (0x01B7B900) */
 extern char sound_rpc_file_name[];
 #endif

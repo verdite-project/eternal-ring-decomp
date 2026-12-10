@@ -1,6 +1,7 @@
 /* Shop and magic menu entry builders. */
 #include "ring/ring_ops.h"
 #include "sdk/string.h"
+#include "game/ring.h"
 
 void ring_build_shop_list(s32 shop_idx) {
     s32 i;

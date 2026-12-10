@@ -1,6 +1,7 @@
 /* Stage reset and spell aura re-initialization helpers (0x00125330 - 0x001254F7). */
 #include "common.h"
 #include "core/core_w32_d.h"
+#include "game/core.h"
 
 void core_w32_d_reset_stage_and_spells(void) {
     s32 saved_timer;

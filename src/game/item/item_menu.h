@@ -70,15 +70,12 @@ extern MenuSpellSlot menu_spell_slots[0x200];
 s32 menu_spell_move_3d(MenuSpellSlot *spell);
 s32 menu_spell_move_ground(MenuSpellSlot *spell);
 s32 menu_spell_move_gravity(MenuSpellSlot *spell);
-void menu_spell_noop_a(void);
 s32 menu_spell_apply_actor_damage(MenuSpellSlot *spell, MenuActorSlot *actor_slot, f32 power_scale);
 s32 menu_spell_apply_player_damage(MenuSpellSlot *spell, s32 kind, f32 power_scale);
-s32 menu_spell_return_zero(void);
 void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 void menu_spell_clear_extra(MenuSpellSlot *spell);
 MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell);
 void menu_spell_bind_owner(MenuSpellSlot *spell);
-void menu_spell_noop_b(void);
 
 extern f32 sin_cos_table[];
 extern u8 spell_damage_attacker_buf[];

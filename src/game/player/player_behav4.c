@@ -2,12 +2,12 @@
 #include "common.h"
 #include "player/player_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern void entity_turn_toward_pos(void *ctrl, f32 *target_pos, f32 turn_rate);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);

@@ -1,8 +1,8 @@
 /* Player orb spell initialization and update handlers. */
 #include "common.h"
 #include "player/player_act.h"
+#include "game/sound.h"
 
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 extern SpellProjectile *menu_spell_find_matching_slot(SpellProjectile *spell);
 extern void effect_w45_a_offset_pos_by_rot(SpellProjectile *spell, f32 speed);
 extern void effect_w46_e_bind_spell_target(SpellProjectile *spell);

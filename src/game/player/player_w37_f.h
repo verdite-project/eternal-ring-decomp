@@ -42,7 +42,6 @@ extern const Vec4 D_00355DE0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void player_w35_b_emit_scatter_spark(PlayerW37FSpell *spell);
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 void player_w37_f_burst_update(PlayerW37FSpell *spell);
 s32 player_w37_f_calc_target_dir(PlayerW37FSpell *spell);
 #endif

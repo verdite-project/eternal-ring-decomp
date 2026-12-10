@@ -61,8 +61,5 @@ extern EntityModelSlot entity_model_slots[0x100];
 extern ActiveActorSlot active_actor_slots[0x40];
 extern u32 game_frame_counter;
 extern SplitWord pad_buttons_held;
-
-void Movie_UnusedStub(void);
-
 extern char *tex_table_base_ptr;
 #endif

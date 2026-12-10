@@ -3,6 +3,7 @@
 #include "math/vu0.h"
 #include "collision/collision_w47_h.h"
 #include "actor.h"
+#include "game/math.h"
 
 extern f32 sqrtf(f32 value);
 extern void collision_act_a_steer_approach(void *ctrl, void *actor);

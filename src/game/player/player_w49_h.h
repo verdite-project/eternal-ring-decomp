@@ -34,7 +34,6 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 player_spell_scale_vec4;
 
 extern ActiveActorSlot *func_0017C500(f32 *out_dist);
-extern void effect_w29_b_set_active_actor_marks(s32 value);
 extern void effect_w45_a_offset_pos_by_rot(PlayerW49HSpell *spell, f32 radius);
 extern void effect_w46_e_bind_spell_target(PlayerW49HSpell *spell);
 extern PlayerW49HSpell *menu_spell_find_matching_slot(PlayerW49HSpell *spell);

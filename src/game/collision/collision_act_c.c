@@ -4,13 +4,11 @@
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
 
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void ModelXform_BuildPartMatrix(void *unused, void *part, sceVu0FMATRIX out_mat);
 extern void entity_actor_calc_local_delta(f32 *out_delta, void *actor, f32 *local_delta);
-extern s32 debug_adjust_f32(u16 buttons, u16 inc_mask, u16 dec_mask, f32 *target, s32 wrap,
-        f32 step, f32 min_val, f32 max_val);
-extern f32 entity_act_h_step_angle_toward(f32 *value, f32 target, f32 rate);
 extern void func_0012EBB0(f32 *out, sceVu0FMATRIX mat);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 

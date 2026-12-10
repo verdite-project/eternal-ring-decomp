@@ -1,6 +1,7 @@
 /* Memory card file open, read, write, and close wrappers. */
 #include "common.h"
 #include "ui/ui_ops.h"
+#include "game/ui.h"
 
 /* Opens a memory card file for writing/creation. */
 s32 McSave_OpenWriteFile(char *path) {

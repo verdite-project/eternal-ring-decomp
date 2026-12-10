@@ -1,6 +1,7 @@
 /* Ring spell target flag 0x80, bone aim, and rotation step helpers (part 3: 0x001B8FC8 - 0x001B9268). */
 #include "common.h"
 #include "ui/ui_menu.h"
+#include "game/ui.h"
 
 u64 ui_menu_effect_check_target_flag80(UiMenuSpell *spell) {
     UiMenuTargetSlot *target;

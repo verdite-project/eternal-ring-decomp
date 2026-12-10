@@ -34,7 +34,6 @@ extern UiPanelCFunc D_0034C790[];
 extern UiPanelCFunc D_0034C7A0[];
 extern UiPanelCFunc D_0034C7A8[];
 
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 extern void effect_w45_a_offset_pos_by_rot(UiPanelCSpell *spell, f32 speed);
 extern void effect_w33_c_find_spell_target(void);
 extern void effect_w46_e_bind_spell_target(UiPanelCSpell *spell);

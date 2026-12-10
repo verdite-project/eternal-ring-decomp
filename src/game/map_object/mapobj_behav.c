@@ -4,9 +4,10 @@
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
 
 extern f32 entity_ctrl_add_local_velocity(MapObjBehavCtrl *ctrl, f32 *local_delta, f32 max_speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern MapObjBehavCtrl *entity_w31_a_spawn_aimed_bone_spell(
         MapObjBehavCtrl *ctrl, u16 effect_id, s32 param1, s32 param2, void *cfg);

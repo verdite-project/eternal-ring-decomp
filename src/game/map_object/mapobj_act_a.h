@@ -56,7 +56,6 @@ void mapobj_act_a_offset_orbit_pos(MapObjActAEffect *effect, MapObjActATarget *t
 void mapobj_act_a_init_fade_on(MapObjActAEffect *effect);
 void mapobj_act_a_update_height(MapObjActAEffect *effect);
 void mapobj_act_a_init_fade_off(MapObjActAEffect *effect);
-void mapobj_act_a_noop(void);
 void mapobj_act_a_update_vortex(MapObjActAEffect *effect);
 void mapobj_act_a_vortex_hover(MapObjActAEffect *effect);
 #endif

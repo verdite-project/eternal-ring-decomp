@@ -2,6 +2,7 @@
 #include "common.h"
 #include "item/item_act_h.h"
 #include "sdk/stdio.h"
+#include "game/item.h"
 
 void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b) {
     sprintf(item_format_text_buf, D_0035C340, val_a, val_b);

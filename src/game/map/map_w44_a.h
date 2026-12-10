@@ -46,7 +46,6 @@ void map_w44_a_reset_action(MapW44AGuardianCtrl *ctrl);
 void map_w44_a_reset_timers(MapW44AGuardianCtrl *ctrl);
 s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, ModelInstance *actor);
 void map_w44_a_wing_play_idle(MapW44AWingCtrl *ctrl);
-void map_w44_a_wing_nop(void);
 void map_w44_a_wing_strafe_step(MapW44AWingCtrl *ctrl, ModelInstance *actor);
 f32 map_w44_a_wing_calc_strafe_sign(MapW44AWingCtrl *ctrl, ModelInstance *actor);
 void map_w44_a_flyer_pitch_step(MapW44AFlyerCtrl *ctrl, ModelInstance *actor);

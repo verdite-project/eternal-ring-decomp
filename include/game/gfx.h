@@ -1,0 +1,126 @@
+#ifndef ER_GAME_GFX_H
+#define ER_GAME_GFX_H
+
+#include "common.h"
+#include "sdk/libmpeg.h"
+#include "sdk/libvu0.h"
+#include "actor.h"
+
+void Backdrop_DrawSkyQuad(void);
+void Backdrop_DrawHorizonBand(void);
+void Backdrop_DrawDepthFogLayers(void);
+void DrawEnv_PutScreen(void);
+void gfx_enable_stage_model_groups(void);
+void gfx_enable_stage_model_range(void);
+void gfx_trigger_scene_subflag_group(void);
+void gfx_reset_all_model_colors(void);
+void gfx_set_primary_subflag(void);
+void gfx_alloc_stage_slot_14700(void);
+void gfx_mark_special_prop_models(void);
+void gfx_hide_stage_prop_parts(void);
+void gfx_spawn_stage_particles_c(void);
+void gfx_stage_nop_a(void);
+void gfx_stage_nop_b(void);
+void gfx_update_ambient_lightning(void);
+void gfx_rotate_stage_gears(void);
+void gfx_stage_nop_c(void);
+void gfx_update_pendulum_stage(void);
+void gfx_scroll_stage_slot_14700(void);
+void gfx_w28_c_draw_center_flash_quad(void);
+void gfx_w29_h_project_vertices(sceVu0FVECTOR *dst, sceVu0FVECTOR *src, s32 count);
+void gfx_w32_g_copy_vram_1_to_0(void);
+void gfx_w32_g_copy_vram_0_to_1(void);
+void GsState_SetTexA(s32 ta0, s32 aem, s32 ta1);
+void GsState_SetFogColor(s32 red, s32 green, s32 blue);
+u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model);
+void Model_ResetTransform(ModelInstance *model);
+u8 *Model_LoadOmdFile(char *filename, u8 *buf, ModelInstance *model, s32 skip_alloc);
+void ModelXform_BuildInstanceMatrix(ModelInstance *inst);
+void ModelXform_BuildPlanarMatrix(ModelInstance *inst);
+void ModelXform_BuildShadowViewMatrix(ModelInstance *inst);
+void ModelXform_BuildXyzViewMatrix(
+        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
+void ModelXform_BuildZyxViewMatrix(
+        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
+void ModelXform_BuildWorldMatrixScaled(
+        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
+void ModelXform_BuildBillboardViewMatrix(
+        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
+void ModelXform_BuildSkyBillboardMatrix(
+        ModelInstance *inst, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
+void Matrix_BuildEulerZyx(sceVu0FMATRIX out_mat, sceVu0FVECTOR rot);
+void Matrix_Multiply3x3(sceVu0FMATRIX dst, sceVu0FMATRIX lhs, sceVu0FMATRIX rhs);
+u8 *Model_BindSubOmd(u8 *data, ModelInstance *model);
+u8 *Model_LoadOmdHeaderOnlyFile(char *filename, u8 *buf, ModelInstance *model, s32 unused);
+u8 *Model_BindOmdHeaderOnly(u8 *data, ModelInstance *model, s32 unused);
+u8 *Model_LoadOp2File(char *filename, u8 *buf, ModelInstance *model);
+u8 *Model_LoadTp2File(char *filename, u8 *buf, ModelInstance *model, s32 skip_alloc);
+u8 *Model_LoadVmdFile(char *filename, u8 *buf, ModelInstance *model);
+u8 *Model_ParseVmd(u8 *data, ModelInstance *model);
+u8 *Model_LoadHmdFile(char *filename, u8 *buf, ModelInstance *model);
+s32 Movie_SendToIop(void *dest, void *src, s32 size);
+void Movie_LoadModule(const char *path);
+s32 Movie_OpenFileWithSize(char *path, s32 *size);
+s32 GsPacket_AddTexturedSprite(s32 packet, s32 *screen_rect, s32 *texture_rect);
+s32 GsPacket_AddColorSprite(s32 packet, s32 *rect, u32 color);
+s32 GsPacket_AddDmaTag(s32 packet, u32 spr, u32 addr, u32 irq, u32 tag_id, u32 pce, u32 qwc);
+s32 GsPacket_AddGifTag(
+        s32 packet, s64 regs, s32 nreg, s32 flg, s32 prim, s32 pre, s32 eop, s32 nloop);
+s32 GsPacket_AddReg(s32 packet, s32 reg, s64 value);
+s32 GsPacket_AddTexflush(s32 packet);
+s32 GsPacket_AddTex1(
+        s64 packet, u32 lcm, u32 mxl, u32 mmag, u32 mmin, u32 mtba, u32 lod_l, u64 lod_k);
+s32 GsPacket_AddTex0(s64 packet, u32 tbp0, u32 tbw, u32 psm, u32 tex_width_log2,
+        u32 tex_height_log2, u32 tcc, u32 tfx, u32 cbp, u32 cpsm, u32 csm, u32 csa, u32 cld);
+s32 GsPacket_AddPrim(s32 packet, u32 prim, u32 iip, u32 tme, u32 fge, u32 abe, u32 aa1, u32 fst,
+        u32 ctxt, u32 fix);
+s32 GsPacket_AddUv(s32 packet, u32 tex_u, u32 tex_v);
+s32 GsPacket_AddRgbaq(s64 packet, u32 red, u32 green, u32 blue, u32 alpha, u64 q_value);
+s32 GsPacket_AddXyz2(s32 packet, u32 pos_x, u32 pos_y, u32 depth);
+s32 GsPacket_AddFrame(s64 packet, u32 fbp, u32 fbw, u32 psm, u64 fbmsk);
+s32 GsPacket_AddTest(
+        s32 packet, u32 ate, u32 atst, u32 aref, u32 afail, u32 date, u32 datm, u32 zte, u32 ztst);
+s32 GsPacket_AddScissor(s64 packet, u32 scax0, u32 scax1, u32 scay0, u64 scay1);
+s32 GsPacket_AddXyOffset(s32 packet, u32 offset_x, u32 offset_y);
+s32 GsPacket_AddPrmodecont(s32 packet, u32 use_prim);
+s32 GsPacket_AddPrmode(
+        s32 packet, u32 iip, u32 tme, u32 fge, u32 abe, u32 aa1, u32 fst, u32 ctxt, u32 fix);
+s32 GsPacket_AddClamp(s64 packet, u64 wms, u64 wmt, u64 minu, u64 maxu, u64 minv, u64 maxv);
+s32 GsPacket_AddBitbltbuf(s32 packet, u32 dest_base, u32 dest_width, u32 dest_format);
+s32 GsPacket_AddTrxpos(s32 packet, u32 direction, u32 dest_x, u32 dest_y);
+s32 GsPacket_AddTrxreg(s32 packet, u32 width, u32 height);
+s32 GsPacket_AddTrxdir(s32 packet, u32 direction);
+void Movie_PumpAudio(void);
+void Movie_SetD3Chcr(s32 chcr);
+void Movie_SetD4Chcr(s32 chcr);
+void Movie_SendGifChain(u32 chain);
+s32 Movie_VblankHandler(s32 cause);
+s32 Movie_GifDmaHandler(s32 channel);
+void Movie_StartDisplay(s32 field);
+void Movie_StopDisplay(void);
+void MovieVideo_Main(void *decoder_argument);
+s32 Movie_OnMpegError(sceMpeg *mpeg, void *callback_data, void *user_data);
+s32 Movie_OnMpegNoData(sceMpeg *mpeg, void *callback_data, void *user_data);
+s32 Movie_OnMpegStopDma(sceMpeg *mpeg, void *callback_data, void *user_data);
+s32 Movie_OnMpegRestartDma(sceMpeg *mpeg, void *callback_data, void *user_data);
+s32 Movie_OnMpegBackground(sceMpeg *mpeg, void *callback_data, void *user_data);
+void Sprite_DrawFullscreenQuad(s32 red, s32 green, s32 blue, s32 alpha);
+void Sprite_DrawFullscreenOverlayBoth(s32 red, s32 green, s32 blue, s32 alpha);
+void tex_ops_a_load_vram_pair(s32 use_alt);
+void tex_ops_a_store_vram_pair(s32 use_alt);
+void tex_ops_a_load_vram_half(s32 slot);
+void tex_ops_a_load_slot_buffers(s32 slot);
+void tex_ops_a_hermite_blend(
+        void *dst, void *vector0, void *vector1, void *vector2, void *vector3, f32 blend_t);
+void tex_ops_a_select_anim_slot(s32 entity, s32 slot);
+void tex_ops_c_calc_part_angles(ModelInstance *model, s32 part_id, f32 *out_angles);
+void tex_ops_c_nop(void);
+void tex_ops_c_run_active_callbacks(void);
+char *Texture_UploadChunkGuarded(s32 guard_flag, char *chunk, s32 upload);
+char *Texture_UploadChunk(char *chunk, s32 upload);
+void Texture_SendTexFlush(void);
+char *Texture_UploadTableGuarded(s32 guard_flag, char *base, s32 upload);
+void Vram_SaveTexturePages(void);
+void Vram_RestoreTexturePages(void);
+void Vu1_UploadMicroprograms(void);
+#endif

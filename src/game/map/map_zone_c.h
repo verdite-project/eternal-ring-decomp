@@ -57,7 +57,6 @@ void map_zone_c_guardian_wake(MapZoneCCtrl *ctrl, ModelInstance *actor);
 void map_zone_c_guardian_idle(MapZoneCCtrl *ctrl);
 void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, ModelInstance *actor);
 void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, ModelInstance *actor);
-void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad);
 void map_zone_c_guardian_on_hit(MapZoneCCtrl *ctrl);
 
 extern f32 D_0035BF24;

@@ -2,13 +2,14 @@
 #include "common.h"
 #include "map/map_w37_d.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/entity.h"
 
 extern f64 fabs(f64 value);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 extern f32 entity_ctrl_yaw_diff_to_target(void *ctrl);
@@ -26,8 +27,6 @@ extern void colossus_idle_sleep(MapW37DCtrl *ctrl);
 extern void colossus_patrol_step(MapW37DCtrl *ctrl, ModelInstance *actor);
 extern void colossus_select_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
 extern void colossus_hover_track(MapW37DCtrl *ctrl);
-extern void colossus_set_core_visible(ModelInstance *actor, s32 hidden);
-extern void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
 extern void func_00143480(MapW37DCtrl *ctrl, ModelInstance *actor);
 extern void map_w47_j_colossus_slam_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
 

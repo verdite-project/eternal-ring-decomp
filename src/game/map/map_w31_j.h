@@ -54,7 +54,6 @@ struct MapW31JSentryCtrl {
 };
 
 void map_w31_j_stalker_update(MapW31JStalkerCtrl *ctrl, ModelInstance *actor);
-void map_w31_j_stalker_nop(void);
 void *map_w31_j_stalker_get_chase_fn(void);
 void map_w31_j_stalker_update_orb(MapW31JStalkerCtrl *ctrl, ModelInstance *actor);
 void map_w31_j_stalker_clear_orb(MapW31JStalkerCtrl *ctrl);

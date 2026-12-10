@@ -27,5 +27,4 @@ extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *sca
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 void ring_cast_b_emit_charge_ring(RingCastBSpell *spell);
 s32 ring_cast_b_sync_target_pos(RingCastBSpell *spell);
-void ring_cast_b_snap_pos_to_ground(f32 *pos);
 #endif

@@ -35,8 +35,5 @@ extern void save_w32_j_write_target_f32(s32 *dst, f64 value);
 extern s32 func_001C0690(SaveUiACmd *cmd, f32 delta_x, f32 delta_y, f32 delta_z);
 extern void func_001C0900(SaveUiACmd *cmd);
 void save_ui_a_camera_look_at_pos(SaveUiACmd *cmd);
-s32 save_ui_a_calc_accel_frames(f32 step, f32 target_dist);
-s32 save_ui_a_signf(f32 value);
-f32 save_ui_a_deg_to_rad(f32 deg);
 void save_ui_a_set_random_unit(SaveUiACmd *cmd);
 #endif

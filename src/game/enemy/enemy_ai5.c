@@ -4,6 +4,7 @@
 #include "enemy/enemy_ai.h"
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
+#include "game/enemy.h"
 
 const Vec4 D_00354D70 = { { 128.0f, 128.0f, 128.0f, 128.0f } };
 

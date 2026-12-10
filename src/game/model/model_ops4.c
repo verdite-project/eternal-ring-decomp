@@ -4,6 +4,8 @@
 #include "entity/entity_ctrl.h"
 #include "model/model_behav.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/entity.h"
 
 extern void Vector_Add(void *out, void *vec_a, void *vec_b);
 extern void Vector_Scale(void *out, void *vec, f32 scale);
@@ -21,7 +23,6 @@ extern void entity_act_e_deactivate(ModelCtrl *ctrl);
 extern void func_00136D88(ModelCtrl *ctrl);
 extern void entity_free_voice(ModelCtrl *ctrl, s32 stop_flag);
 extern s32 effect_push_step_primary(ModelCtrl *ctrl, s32 anim_base);
-extern s32 effect_is_within_arena(f32 *pos);
 
 void model_combat_pause(ModelCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 2);

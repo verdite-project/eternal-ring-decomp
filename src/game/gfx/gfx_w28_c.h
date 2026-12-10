@@ -12,5 +12,4 @@ typedef struct {
 } GfxW28CSpriteVertex;
 
 extern void func_00108A18(s32 *color, GfxW28CSpriteVertex *verts, u32 prim);
-void gfx_w28_c_draw_center_flash_quad(void);
 #endif

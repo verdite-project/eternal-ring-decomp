@@ -2,12 +2,12 @@
 #include "common.h"
 #include "script/script_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void func_0012F9C0(ScriptBehavCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ScriptBehavCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_ctrl_get_target_band(ScriptBehavCtrl *ctrl);

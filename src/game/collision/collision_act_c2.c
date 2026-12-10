@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_act_c.h"
 #include "sdk/math.h"
+#include "game/collision.h"
 
 extern f32 sqrtf(f32 value);
 extern f32 atan2f(f32 y, f32 x);

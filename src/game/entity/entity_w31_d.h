@@ -37,7 +37,6 @@ f32 entity_w31_d_turn_toward_target(EntityW31DCtrl *ctrl, f32 turn_rate);
 f32 entity_w31_d_abs_turn_toward_target(EntityW31DCtrl *ctrl, f32 turn_rate);
 void entity_w31_d_build_aim_basis(sceVu0FMATRIX out_basis, void *parent_bone, f32 *local_offset,
         f32 *target_pos, EntityW31DAimLimits *limits);
-f32 entity_w31_d_wrap_and_clamp_angle(f32 *angle_ptr, f32 min_angle, f32 max_angle);
 s32 entity_w31_d_call_step_handler(EntityW31DCtrl *ctrl, EntityW31DStepFn handler);
 s32 entity_w31_d_queue_step_handler(EntityW31DCtrl *ctrl, EntityW31DStepFn handler);
 EntityW31DStepFn entity_w31_d_pick_step_handler(

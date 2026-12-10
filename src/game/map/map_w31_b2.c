@@ -2,6 +2,7 @@
 #include "common.h"
 #include "map/map_w31_b.h"
 #include "actor.h"
+#include "game/map.h"
 
 extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 extern f32 entity_w31_d_turn_toward_target(MapW31BCtrl *ctrl, f32 speed);

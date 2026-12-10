@@ -49,7 +49,6 @@ extern RingCastIStateFunc D_0034C720[];
 extern RingCastIStateFunc D_0034C730[];
 extern RingCastIStateFunc D_0034C740[];
 
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 extern void *func_0017CD20(RingCastISpell *spell, f32 *pos, s32 mode, f32 *out_dist);
 extern void effect_w33_c_find_spell_target(void);
 extern s32 func_001B86C0(void);

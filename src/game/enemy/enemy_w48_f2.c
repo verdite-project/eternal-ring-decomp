@@ -2,6 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_w48_f.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void enemy_w48_f_caster_decide(EnemyW48FCtrl *ctrl, ModelInstance *actor) {
     entity_caster_ensure_summon(ctrl);

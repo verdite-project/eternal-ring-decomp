@@ -36,10 +36,6 @@ extern SoundOpsASeVoiceSlot se_voice_slots[64];
 extern SoundOpsASeVoiceSlot *se_voice_scratch_ptr;
 
 extern s32 func_00164CA0(void);
-s32 sound_ops_a_remote_stream_cmd(void);
 s32 sound_ops_a_play_se_simple(s32 se_id, s32 packed_param);
-s32 sound_ops_a_play_se_loop(s32 se_id, s32 packed_param);
-s32 sound_ops_a_play_se_3d(s32 se_id, s32 packed_param, f32 *pos, f32 range);
 s32 sound_ops_a_play_se_3d_loop(s32 se_id, s32 packed_param, f32 *pos, f32 range);
-void sound_ops_a_set_se_pos(s32 slot_index, f32 pos_x, f32 pos_y, f32 pos_z, f32 range);
 #endif

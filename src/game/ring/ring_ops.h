@@ -94,21 +94,5 @@ extern u8 *magic_info_table;
 extern u8 *ring_info_table;
 
 extern s32 func_00166A60(s32 ring_id);
-extern void item_act_a_draw_item_icon(s32 kind, s32 button, s32 pos_x, s32 pos_y);
-extern void item_act_g_request_cd_read(s32 id, void *dst);
 extern void func_00177858(s32 param0, s32 param1, s8 *name);
-void ring_update_prompt_param(s32 slot_idx, s32 item_id, f32 scale);
-void ring_format_item_code(s32 param0, s32 param1, s8 *suffix, s32 code_num);
-void ring_draw_menu_prompts(void);
-void ring_build_owned_list(void);
-void ring_build_magic_list(void);
-void ring_build_shop_list(s32 shop_idx);
-void ring_build_magic_menu_entries(void);
-void ring_format_accessory_name(void);
-void ring_clear_menu_selection(void);
-void ring_upload_64x64_texture(s32 tex_vram, void *tex_data);
-void ring_upload_256x64_texture(s32 tex_vram, void *tex_data);
-void ring_load_category_desc(s32 category, s32 item_id);
-void ring_load_ring_desc(s32 ring_id, void *dst);
-void ring_load_magic_desc(s32 magic_id);
 #endif

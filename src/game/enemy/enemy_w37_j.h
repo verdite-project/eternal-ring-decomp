@@ -25,8 +25,6 @@ typedef struct {
 extern s32 entity_act_c_blend_channels(EnemyW37JCtrl *ctrl, u32 channel_mask, s32 anim_id,
         s32 timer, s16 blend, s32 loop, f32 blend_speed);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern void entity_act_h_ease_f32_clamped(f32 *value_ptr, f32 target, f32 factor, f32 max_step);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w31_d_queue_step_handler(EnemyW37JCtrl *ctrl, void *handler);
 extern void enemy_w30_a_wyvern_alert(EnemyW37JCtrl *ctrl);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation

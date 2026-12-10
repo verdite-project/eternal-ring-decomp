@@ -1,6 +1,8 @@
 /* Hermite spline vector blending and animation slot selection helpers. */
 #include "common.h"
 #include "gfx/tex_ops_a.h"
+#include "game/gfx.h"
+#include "game/math.h"
 
 void tex_ops_a_hermite_blend(
         void *dst, void *vector0, void *vector1, void *vector2, void *vector3, f32 blend_t) {

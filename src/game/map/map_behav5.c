@@ -2,15 +2,14 @@
 #include "common.h"
 #include "map/map_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_lerp_actor_yaw(
         MapBehavCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(MapBehavCtrl *ctrl);
-extern f32 entity_calc_xz_yaw(f32 *pos_a, f32 *pos_b);
 extern s32 entity_w31_d_call_step_handler(MapBehavCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef

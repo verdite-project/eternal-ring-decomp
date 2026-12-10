@@ -4,10 +4,9 @@
 #include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern f64 fabs(f64 value);
-extern void entity_w31_a_bone_offset_to_local(
-        f32 *out_vec, ModelInstance *actor, s32 bone_idx, f32 *in_vec);
 
 s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTargetRange *range) {
     f32 delta[4];

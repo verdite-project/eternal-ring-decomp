@@ -46,11 +46,5 @@ extern Camera game_camera;
 extern f32 player_eye_height_offset[];
 
 extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
-extern void core_w45_d_cylinder_cylinder(
-        f32 *actor_pos, f32 *spell_pos, f32 radius, f32 height, f32 reach, f32 reach_height);
-extern void core_w45_d_point_cylinder(f32 *pos_a, f32 *pos_b, f32 radius_sq, f32 height);
-extern void game_loop_b_sphere_cylinder(f32 *base, f32 *centre, f32 radius, f32 height, f32 reach);
-void core_w33_i_noop(void);
-s32 core_w33_i_check_bone_player_hit(s32 actor, s32 bone_id, s32 mode, f32 radius, f32 height);
 s32 core_w33_i_check_spell_actor_hit(CoreW33IActorSlot *slot, CoreW33ISpell *spell, s32 mode);
 #endif

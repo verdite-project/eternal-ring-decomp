@@ -1,6 +1,7 @@
 /* Enemy debug menu SFX parameter editor (0x00158280 - 0x001583EF). */
 #include "common.h"
 #include "enemy/enemy_w47_c.h"
+#include "game/entity.h"
 
 void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, EnemyW47CCtrl *ctrl) {
     s32 selected;

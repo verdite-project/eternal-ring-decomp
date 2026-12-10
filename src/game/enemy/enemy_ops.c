@@ -1,6 +1,7 @@
 /* Wyvern boss hit range, hit response, and death transition helpers. */
 #include "enemy/enemy_ops.h"
 #include "math/vec_math.h"
+#include "game/math.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 effect_sfx_and_step_motion(EnemyCtrl *ctrl, s32 unused_a, s32 unused_b);

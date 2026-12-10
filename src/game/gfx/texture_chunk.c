@@ -1,6 +1,7 @@
 /* Single TM2 texture chunk traversal and guarded upload entry. */
 #include "gfx/texture.h"
 #include "core/guard_stubs.h"
+#include "game/gfx.h"
 
 static void Texture_UnusedStub(void);
 

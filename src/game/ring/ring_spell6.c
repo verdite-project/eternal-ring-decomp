@@ -1,6 +1,7 @@
 /* Ring beam spell initialization and state dispatcher. */
 #include "common.h"
 #include "ring/ring_spell.h"
+#include "game/gfx.h"
 
 void ring_spell_beam_init(RingSpell *spell) {
     Vec4 unused_vec;

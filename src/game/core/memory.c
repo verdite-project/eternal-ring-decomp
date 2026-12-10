@@ -1,5 +1,6 @@
 /* Core 32-bit word zero and copy helpers. */
 #include "core/memory.h"
+#include "game/core.h"
 
 void Memory_ZeroWords(void *dst, s32 word_count) {
     u32 *cursor = (u32 *)dst;

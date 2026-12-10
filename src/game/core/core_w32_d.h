@@ -66,9 +66,4 @@ extern void entity_w49_c_init_controllers(
 extern void func_001BAE58(void);
 extern s32 func_001BCE20(s32 param0, s32 param1);
 extern void *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
-void core_w32_d_reset_stage_and_spells(void);
-void core_w32_d_noop_a(void);
-void core_w32_d_noop_b(void);
-void core_w32_d_load_stage_model_pair(void);
-void core_w32_d_load_stage_model_slot_12(void);
 #endif

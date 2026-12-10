@@ -2,6 +2,10 @@
 #include "common.h"
 #include "ring/ring_spell.h"
 #include "sdk/string.h"
+#include "game/effect.h"
+#include "game/gfx.h"
+#include "game/ring.h"
+#include "game/sound.h"
 
 void ring_spell_snare_hide_target(RingSpell *spell) {
     tex_ops_a_select_anim_slot((s32)spell->active_slot->actor, 0);

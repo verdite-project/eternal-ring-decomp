@@ -60,13 +60,9 @@ typedef struct {
 } EntityTurnRates;
 
 s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTargetRange *range);
-void entity_dir_from_player(f32 *out_dir, f32 *pos);
-void entity_actor_move_local(ModelInstance *actor, f32 *local_delta);
 void entity_actor_move_forward(ModelInstance *actor, f32 speed);
-void entity_actor_move_strafe(ModelInstance *actor, f32 strafe_speed, f32 forward_speed);
 f32 entity_set_velocity_toward(EntityUtilCtrl *ctrl, f32 *target_pos, f32 speed);
 f32 entity_ctrl_add_local_velocity(EntityUtilCtrl *ctrl, f32 *local_delta, f32 max_speed);
-f32 entity_clamp_vector_length(f32 *vec, f32 max_len);
 f32 entity_ctrl_add_forward_xz_vel(EntityUtilCtrl *ctrl, f32 speed, f32 max_speed);
 f32 entity_ctrl_add_strafe_xz_vel(
         EntityUtilCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
@@ -74,21 +70,16 @@ s32 entity_ctrl_apply_vertical_step(EntityUtilCtrl *ctrl, f32 delta_y);
 s32 entity_lerp_actor_yaw(
         EntityUtilCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 void entity_turn_toward_pos(EntityUtilCtrl *ctrl, f32 *target_pos, f32 turn_rate);
-void entity_build_xz_basis(f32 (*out_mat)[4], f32 *from_pos, f32 *to_pos);
 void entity_aim_bone_euler(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         EntityTurnRates *rates);
 void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate);
 void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos,
         EntityAimLimits *limits);
-f32 entity_ping_pong_deg(s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
 void entity_set_step_state(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s16 wait_limit);
 s32 entity_set_step_handler(EntityUtilCtrl *ctrl, EntityUtilStepFn handler, s32 call_now);
 EntityUtilCtrl *entity_find_nearest_peer_node(
         EntityUtilCtrl *ctrl, EntityUtilCtrl *node, f32 *best_dist);
-s32 entity_rand_range(s32 min_val, s32 max_val);
-s32 entity_rand_signed_range(s32 min_val, s32 max_val);
-f32 entity_rand_range_f32(f32 min_val, f32 max_val);
 
 extern f32 game_camera[];
 extern sceVu0FVECTOR D_0032F530;

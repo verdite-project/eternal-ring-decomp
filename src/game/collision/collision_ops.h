@@ -97,12 +97,9 @@ void colossus_patrol_step(ColossusCtrl *ctrl, ModelInstance *actor);
 void colossus_select_attack(ColossusCtrl *ctrl, ModelInstance *actor);
 void colossus_hover_track(ColossusCtrl *ctrl);
 void colossus_update(ColossusCtrl *ctrl, ModelInstance *actor);
-void colossus_on_die_fx(void);
 void colossus_on_push(ColossusCtrl *ctrl, ModelInstance *actor);
 void colossus_on_wake(ColossusCtrl *ctrl);
 void colossus_on_death(ColossusCtrl *ctrl, ModelInstance *actor);
-void colossus_set_core_visible(ModelInstance *actor, s32 hidden);
-void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
 void colossus_update_bone_fx(ColossusCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BC2C;

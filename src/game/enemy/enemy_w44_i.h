@@ -30,5 +30,4 @@ extern s32 entity_w41_b_has_entity_id(EnemyW44ICtrl *ctrl, s32 entity_id);
 s32 enemy_w44_i_count_active_spawns(EnemyW44ICtrl *ctrl);
 void enemy_w44_i_deactivate_spawns(EnemyW44ICtrl *ctrl);
 void enemy_w44_i_hop_step(EnemyW44ICtrl *ctrl);
-void enemy_w44_i_noop(void);
 #endif

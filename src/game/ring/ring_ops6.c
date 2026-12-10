@@ -1,6 +1,7 @@
 /* Accessory name formatting and ring menu selection reset. */
 #include "ring/ring_ops.h"
 #include "sdk/stdio.h"
+#include "game/ring.h"
 
 void ring_format_accessory_name(void) {
     s8 unused_buf[0x20];

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "map/map_w30_b.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/map.h"
 
 extern s32 entity_act_c_blend_or_play(MapW30BCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
@@ -10,8 +12,6 @@ extern void entity_act_c_set_bone_channel_mask_range(
         ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
-extern void entity_w31_a_world_to_bone_local(
-        f32 *out_pos, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 extern void func_0012F9C0(MapW30BCtrl *ctrl, s32 channel);
 extern s32 mapobj_register_callbacks(MapW30BCtrl *ctrl);
 extern void mapobj_set_action(MapW30BCtrl *ctrl, MapW30BActionFn action_fn);

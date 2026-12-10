@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w46_b.h"
 #include "actor.h"
+#include "game/entity.h"
 
 f32 entity_w46_b_turn_bone_aim(EntityW46BCtrl *ctrl, f32 turn_rate) {
     ModelInstance *actor;

@@ -51,24 +51,6 @@ typedef struct {
     MovieReadBuffer *read_buf; /* 0x28 */
 } MovieWorkBuffers;
 
-s32 McSave_ShowFormatFailed(void);
-s32 McSave_ShowLoadFailed(void);
-s32 McSave_ShowNoSavedData(void);
-s32 McSave_ShowInsertCard(void);
-s32 McSave_ShowNoCard(void);
-void McSave_DrawPromptBox(const s8 *text, s32 text_y, s32 char_count);
-void McSave_DrawColoredPromptBox(const s8 *text, s32 text_y, s32 char_count);
-s32 SaveData_UnpackBuffer(void);
-void McSave_CallbackStubA(void);
-void McSave_CallbackStubB(void);
-s32 McSave_UnformatCard(void);
-void MovieAlloc_Init(u32 base, u32 size);
-u32 MovieAlloc_Alloc(s32 size, u32 align);
-s32 Movie_PlayFile(const s8 *name, u32 buffer, u32 size, s32 allow_skip);
-s32 Movie_RunStream(const s8 *name, s32 allow_skip);
-void Movie_StopPlayback(void);
-void Movie_IdleThread(void);
-
 extern const s8 D_003567F0[];
 extern const s8 D_00356810[];
 extern const s8 D_00356850[];

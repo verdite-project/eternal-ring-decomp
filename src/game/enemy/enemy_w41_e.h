@@ -31,7 +31,6 @@ extern s32 entity_act_c_blend_or_play(EnemyW41ECtrl *ctrl, s32 channel, s32 anim
 extern s32 entity_act_c_is_anim_finished(EnemyW41EActor *actor, s32 channel, s32 anim_id);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(EnemyW41ECtrl *ctrl);
 extern f32 entity_ctrl_dist_xz_to_target(EnemyW41ECtrl *ctrl);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_try_apply(EnemyW41ECtrl *ctrl, s32 mode);
 extern s32 entity_w31_d_queue_step_handler(EnemyW41ECtrl *ctrl, void *handler);
 extern f32 entity_w31_d_turn_toward_target(EnemyW41ECtrl *ctrl, f32 speed);

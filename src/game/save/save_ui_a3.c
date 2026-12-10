@@ -2,6 +2,7 @@
 #include "common.h"
 #include "save/save_ui_a.h"
 #include "sdk/stdlib.h"
+#include "game/save.h"
 
 f32 save_ui_a_deg_to_rad(f32 deg) {
     if (deg > 180.0f) {

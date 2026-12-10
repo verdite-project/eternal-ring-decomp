@@ -38,30 +38,17 @@ void *entity_ctrl_spawn_local_effect(
 EntityEffectNode *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
 EntityEffectNode *entity_actor_spawn_local_effect(
         ModelInstance *actor, s8 effect_id, f32 *local_pos);
-void entity_spawn_effect_type_7e(f32 *pos, s32 param_a);
 void entity_actor_calc_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);
-void entity_actor_calc_forward_delta(f32 *out_delta, ModelInstance *actor, f32 speed);
-void entity_actor_calc_strafe_delta(
-        f32 *out_delta, ModelInstance *actor, f32 strafe_speed, f32 forward_speed);
-void entity_bone_offset_xz_to_world(
-        f32 *out_pos, ModelInstance *actor, s32 bone_idx, f32 offset_x, f32 offset_z);
-void entity_bone_offset_yz_to_world(
-        f32 *out_pos, ModelInstance *actor, s32 bone_idx, f32 offset_y, f32 offset_z);
 void entity_actor_world_to_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);
 f32 entity_ctrl_abs_target_angle(EntityCtrl *ctrl, f32 *pos);
 f32 entity_ctrl_yaw_diff_to_target(EntityCtrl *ctrl);
 f32 entity_ctrl_abs_yaw_diff_to_target(EntityCtrl *ctrl);
-f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
-f32 entity_actor_yaw_diff_to_pos(ModelInstance *actor, f32 *target_pos);
-f32 entity_actor_yaw_turn_sign(ModelInstance *actor, f32 *target_pos);
 f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
-void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos);
 void entity_ctrl_calc_aim_angles(EntityCtrl *ctrl, f32 *out_angles, f32 *from_pos);
 f32 entity_ctrl_dist_3d_to_target(EntityCtrl *ctrl);
 f32 entity_ctrl_abs_height_diff_ref(EntityCtrl *ctrl);
 f32 entity_ctrl_dist_xz_to_target(EntityCtrl *ctrl);
 s32 entity_ctrl_get_target_band(EntityCtrl *ctrl);
-void entity_dir_xz_from_player(f32 *out_dir, f32 *from_pos);
 
 extern f32 game_camera[];
 extern f32 player_eye_height_offset[];

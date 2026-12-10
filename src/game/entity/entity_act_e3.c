@@ -2,6 +2,8 @@
 #include "common.h"
 #include "entity/entity_act_e.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/sound.h"
 
 void entity_act_e_debug_motion_stub(EntityActECtrl *ctrl, ModelInstance *actor) {
     func_00132A08(ctrl, actor);

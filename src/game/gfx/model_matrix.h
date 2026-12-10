@@ -69,21 +69,6 @@ typedef struct {
 } ModelHmdHeader; /* 0x20 */
 
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
-void ModelXform_BuildInstanceMatrix(ModelInstance *inst);
-void ModelXform_BuildPlanarMatrix(ModelInstance *inst);
-void ModelXform_BuildShadowViewMatrix(ModelInstance *inst);
-void ModelXform_BuildXyzViewMatrix(
-        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
-void ModelXform_BuildZyxViewMatrix(
-        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
-void ModelXform_BuildWorldMatrixScaled(
-        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
-void ModelXform_BuildBillboardViewMatrix(
-        ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
-void ModelXform_BuildSkyBillboardMatrix(
-        ModelInstance *inst, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
-void Matrix_BuildEulerZyx(sceVu0FMATRIX out_mat, sceVu0FVECTOR rot);
-void Matrix_Multiply3x3(sceVu0FMATRIX dst, sceVu0FMATRIX lhs, sceVu0FMATRIX rhs);
 
 extern sceVu0FMATRIX identity_matrix;
 extern sceVu0FMATRIX D_001F57C0;

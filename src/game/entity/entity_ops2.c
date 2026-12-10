@@ -1,5 +1,6 @@
 /* Debug parameter tuning and adjustment helpers. */
 #include "entity/entity_ops.h"
+#include "game/entity.h"
 
 void debug_tune_f32_default(TunerF32Field *entries, s32 count) {
     func_0012F418(entries, count, D_0035B9A0, 0);

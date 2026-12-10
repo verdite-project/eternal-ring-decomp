@@ -20,10 +20,6 @@ extern s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW46HCtrl *ctrl, f32
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EntityW46HCtrl *ctrl, f32 *pos);
 extern EntityW46HSpell *effect_w29_b_spawn_spell(
         s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
-s32 entity_w46_h_step_s16_range(u16 flags, u16 inc_mask, u16 dec_mask, s16 *value, s16 step,
-        s16 min_val, s16 max_val, s32 wrap);
-s32 entity_w46_h_step_u8_range(u16 flags, u16 inc_mask, u16 dec_mask, u8 *value, u8 step,
-        u8 min_val, u8 max_val, s32 wrap);
 s32 entity_w46_h_clamp_and_check_pos(f32 *out_pos, EntityW46HCtrl *ctrl, f32 *target_pos);
 EntityW46HSpell *entity_w46_h_spawn_spell_params(
         f32 *pos, s32 max_timer, s32 sub_timer, f32 move_speed);

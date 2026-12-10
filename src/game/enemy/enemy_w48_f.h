@@ -36,7 +36,6 @@ extern void entity_ai_reset_sub_timers(EnemyW48FCtrl *ctrl);
 extern void entity_caster_attack_a(EnemyW48FCtrl *ctrl, ModelInstance *actor);
 extern void entity_caster_ensure_summon(EnemyW48FCtrl *ctrl);
 extern void entity_caster_idle(EnemyW48FCtrl *ctrl);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern f32 entity_w31_d_move_forward_xz_velocity(EnemyW48FCtrl *ctrl, f32 speed, f32 max_speed);
 extern s32 entity_w31_d_queue_step_handler(EnemyW48FCtrl *ctrl, void *handler);
 extern f32 entity_w31_d_scale_xz_velocity_and_move(EnemyW48FCtrl *ctrl, f32 scale);

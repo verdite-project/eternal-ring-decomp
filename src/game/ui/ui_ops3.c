@@ -1,6 +1,7 @@
 /* Memory card directory request and callback stub. */
 #include "common.h"
 #include "ui/ui_ops.h"
+#include "game/ui.h"
 
 /* Requests the Eternal Ring save directory listing from the memory card. */
 s32 McSave_RequestDir(void) {

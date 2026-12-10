@@ -5,12 +5,6 @@
 #include "common.h"
 #include "core/game.h"
 
-f32 Vec_Distance3D(f32 *pos_a, f32 *pos_b);
-f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
-f32 Vec_AngleXZ(f32 *pos_a, f32 *pos_b);
-f32 Vec_AnglePitch(f32 *pos_a, f32 *pos_b);
-void Math_StepTowardZero(f32 *value, f32 offset);
-void Vu0_SetModelMatrix(void *matrix, void *vec);
 s32 Actor_SelectBestSlot(ActorState *actor);
 
 extern u8 world_view_matrix[];

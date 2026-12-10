@@ -2,6 +2,7 @@
 #include "core/timer.h"
 #include "sdk/eeregs.h"
 #include "sdk/eekernel.h"
+#include "game/core.h"
 
 int Timer_Setup(u32 timer, int mode, int compare, void *handler) {
     if (timer >= 4) {

@@ -1,6 +1,7 @@
 /* HUD digit UV lookup helper. */
 #include "common.h"
 #include "item/item_act_f.h"
+#include "game/item.h"
 
 void item_act_f_set_digit_uv(f32 *tex_uv, u8 digit_char) {
     s32 digit;

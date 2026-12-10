@@ -1,6 +1,7 @@
 /* Masked value range step helpers (0x0012F688 - 0x0012F7E0). */
 #include "common.h"
 #include "entity/entity_w46_h.h"
+#include "game/entity.h"
 
 s32 entity_w46_h_step_s16_range(u16 flags, u16 inc_mask, u16 dec_mask, s16 *value, s16 step,
         s16 min_val, s16 max_val, s32 wrap) {

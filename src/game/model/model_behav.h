@@ -90,7 +90,6 @@ void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelInstance *target);
 void model_behav_sentinel_clear_beam(ModelBehavCtrl *ctrl);
 void model_behav_sentinel_on_damage(ModelBehavCtrl *ctrl);
 void model_behav_sentinel_on_death(ModelBehavCtrl *ctrl, ModelInstance *target);
-void model_behav_calc_beam_origin(f32 *out_pos, ModelInstance *actor);
 void model_behav_update_beam_pos(ModelBehavCtrl *ctrl);
 f32 model_behav_get_beam_alpha(ModelBehavCtrl *ctrl);
 s32 model_behav_step_wing_flap(ModelBehavCtrl *ctrl);

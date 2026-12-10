@@ -2,8 +2,8 @@
 #include "common.h"
 #include "map/map_w45_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern s32 entity_act_h_add_clamped_f32(f32 *value_ptr, f32 delta, f32 limit);
 extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
 extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, MapW45CFlyerCtrl *ctrl, f32 *pos);
 

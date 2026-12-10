@@ -1,6 +1,7 @@
 /* Ring beam spell sustain state handler. */
 #include "common.h"
 #include "ring/ring_spell.h"
+#include "game/item.h"
 
 void ring_spell_beam_sustain(RingSpell *spell) {
     Vec4 unused_vec;

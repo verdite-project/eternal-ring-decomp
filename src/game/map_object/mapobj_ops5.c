@@ -5,6 +5,9 @@
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/map.h"
+#include "game/map_object.h"
+#include "game/math.h"
 
 extern void entity_act_c_step_ctrl_masked(MapObjCtrl *ctrl, s32 slot_mask);
 extern s32 entity_act_c_blend_or_play(
@@ -18,9 +21,7 @@ extern void entity_aim_bone_clamped_deg(
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
-extern void map_w44_a_wing_nop(void);
 extern s32 map_w31_b_select_action(MapObjCtrl *ctrl);
-extern void map_w31_b_set_wing_bones_visible(ModelInstance *actor, s32 flag);
 extern void map_w31_b_set_action_if_changed(MapObjCtrl *ctrl, void *handler);
 
 void mapobj_winged_spawn_bone14_fx(MapObjCtrl *ctrl) {

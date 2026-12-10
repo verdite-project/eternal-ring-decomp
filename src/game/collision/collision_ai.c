@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_ai.h"
 #include "actor.h"
+#include "game/collision.h"
 
 void bone_fx_release_all(BoneFxSetCtrl *ctrl) {
     bone_fx_release(&ctrl->primary_fx[0]);

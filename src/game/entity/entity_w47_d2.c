@@ -1,6 +1,8 @@
 /* Entity screen-space projection bounds check (0x0012C098 - 0x0012C127). */
 #include "common.h"
 #include "entity/entity_w47_d.h"
+#include "game/entity.h"
+#include "game/math.h"
 
 s32 entity_w47_d_project_check_bounds(f32 *world_pos, s32 half_w, s32 half_h) {
     s32 screen_pos[4];

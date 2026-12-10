@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w31_a.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void entity_w31_a_world_to_bone_local(
         f32 *out_vec, ModelInstance *actor, s32 bone_idx, f32 *world_pos) {

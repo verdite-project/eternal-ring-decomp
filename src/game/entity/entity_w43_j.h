@@ -22,7 +22,5 @@ extern s32 entity_w31_d_queue_step_handler(EntityW43JCtrl *ctrl, EntityW43JStepF
 extern void entity_act_e_init_targets(EntityW43JCtrl *ctrl);
 s32 entity_w43_j_run_step_and_check_changed(EntityW43JCtrl *ctrl);
 s32 entity_w43_j_tick_wait_timer(EntityW43JCtrl *ctrl);
-void entity_w43_j_noop_a(void);
-void entity_w43_j_noop_b(void);
 void entity_w43_j_dispatch_event(EntityW43JCtrl *ctrl, u16 event_flags);
 #endif

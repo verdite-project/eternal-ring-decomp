@@ -54,7 +54,4 @@ extern ModelInstance player_actor_data;
 extern GameWork game_work_state;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
-extern void game_loop_c_set_render_masks(void);
-void core_w43_i_init_player_render(void);
-void core_w43_i_reset_camera_vectors(void);
 #endif

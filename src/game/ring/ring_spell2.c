@@ -1,6 +1,7 @@
 /* Ring snare spell fade and actor visibility helpers. */
 #include "common.h"
 #include "ring/ring_spell.h"
+#include "game/gfx.h"
 
 void ring_spell_snare_fade(RingSpell *spell) {
     f32 color[4];

@@ -1,6 +1,7 @@
 /* Particle pool clearing helpers (0x00129ED8 - 0x00129F74). */
 #include "common.h"
 #include "entity/entity_act_b.h"
+#include "game/entity.h"
 
 void entity_act_b_clear_owner_particles(s32 owner_id) {
     EntityActBParticle *particle;

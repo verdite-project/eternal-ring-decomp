@@ -30,20 +30,6 @@ extern const Vec4 D_003561A0;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void effect_w29_b_set_spell_faction(UiW35ESpell *spell, s32 param);
-void ui_w35_e_noop_a(void);
-void ui_w35_e_noop_b(void);
-void ui_w35_e_noop_c(void);
-void ui_w35_e_noop_d(void);
-void ui_w35_e_noop_e(void);
-void ui_w35_e_noop_f(void);
-void ui_w35_e_noop_g(void);
-void ui_w35_e_noop_h(void);
-void ui_w35_e_noop_i(void);
-void ui_w35_e_noop_j(void);
-void ui_w35_e_noop_k(void);
-void ui_w35_e_noop_l(void);
-void ui_w35_e_noop_m(void);
-void ui_w35_e_noop_n(void);
 void ui_w35_e_ring_b_init(UiW35ESpell *spell);
 void ui_w35_e_ring_b_update(UiW35ESpell *spell);
 #endif

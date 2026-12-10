@@ -31,6 +31,4 @@ extern CoreW44DPlacementEntry stage_actor_placements[];
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
 extern CoreW44DStageControl *stage_control;
-
-void core_w44_d_sync_slot_transforms(void);
 #endif

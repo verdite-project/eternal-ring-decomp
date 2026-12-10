@@ -3,23 +3,21 @@
 #include "collision/collision_act_b.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
 
 extern f64 fabs(f64 value);
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern void Vector_ApplyMatrix(f32 *dst, f32 matrix[4][4], f32 *src);
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern void entity_aim_bone_euler(
         ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
-extern void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos);
 extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);
 extern void entity_act_c_step_ctrl_masked(CollisionActBCtrl *ctrl, s32 slot);
 extern s32 func_0012B540(ModelInstance *actor, s32 param_a, s32 param_b, s32 param_c);
 extern s32 entity_act_c_blend_or_play(CollisionActBCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
 extern void *func_0012C360(CollisionActBCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(
-        ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 extern void func_00130D68(ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);

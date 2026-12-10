@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w32_d.h"
 #include "actor.h"
+#include "game/core.h"
 
 void core_w32_d_load_stage_model_pair(void) {
     u8 *alloc_ptr;

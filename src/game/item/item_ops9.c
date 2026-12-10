@@ -1,4 +1,6 @@
 #include "item/item_ops.h"
+#include "game/item.h"
+#include "game/sound.h"
 
 s32 Sound_ScaleSeVolume(s32 volume) {
     s32 scaled;

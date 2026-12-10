@@ -2,8 +2,8 @@
 #include "common.h"
 #include "map/map_world.h"
 #include "math/vu0.h"
+#include "game/sound.h"
 
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 extern void ring_spell_snare_hide_target(MapSpellInstance *spell);
 extern void ring_spell_snare_release_target(MapSpellInstance *spell);
 extern void func_001A3FC8(MapSpellInstance *spell);

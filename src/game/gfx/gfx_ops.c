@@ -2,6 +2,7 @@
 #include "common.h"
 #include "gfx/gfx_ops.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 void gfx_enable_stage_model_groups(void) {
     ModelInstance *slot;

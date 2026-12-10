@@ -3,6 +3,8 @@
 #include "core/game.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/gfx.h"
+#include "game/math.h"
 
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat) {
     sceVu0RotMatrixX(out_mat, identity_matrix, WRAP_ANGLE(part->rot[0]));

@@ -1,6 +1,7 @@
 /* Player spell reflection helper (0x00192F88 - 0x0019301B). */
 #include "common.h"
 #include "player/player_w48_g.h"
+#include "game/sound.h"
 
 void player_w48_g_reflect_target_spell(PlayerW48GSpell *spell) {
     PlayerW48GSpell *target;

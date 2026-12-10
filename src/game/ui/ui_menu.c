@@ -1,6 +1,7 @@
 /* Ring spell noop and flag reset stubs (part 1: 0x001B86A8 - 0x001B86B8). */
 #include "common.h"
 #include "ui/ui_menu.h"
+#include "game/ui.h"
 
 void ui_menu_effect_noop_a(void) {}
 

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "model/model_w46_i.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/model.h"
 
 extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
@@ -10,12 +12,10 @@ extern s32 entity_motion_op_b890(
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern f32 entity_w31_d_turn_toward_target(ModelW46ICtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(ModelW46ICtrl *ctrl, void *handler);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void *func_0012C360(ModelW46ICtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(ModelW46ICtrl *ctrl, s32 channel);
 extern void model_behav_sentinel_idle(ModelW46ICtrl *ctrl, ModelInstance *target);
-extern void model_behav_calc_beam_origin(f32 *out_pos, ModelInstance *actor);
 extern f32 model_behav_get_beam_alpha(ModelW46ICtrl *ctrl);
 
 void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelInstance *target) {

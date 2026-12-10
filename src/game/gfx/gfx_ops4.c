@@ -1,6 +1,7 @@
 /* Stage graphics no-op handler stubs. */
 #include "common.h"
 #include "gfx/gfx_ops.h"
+#include "game/gfx.h"
 
 void gfx_stage_nop_a(void) {}
 

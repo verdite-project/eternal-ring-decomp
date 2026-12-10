@@ -1,6 +1,7 @@
 /* Player spell initialization helper (0x00199D48 - 0x00199E03). */
 #include "common.h"
 #include "player/player_w39_c.h"
+#include "game/effect.h"
 
 void player_w39_c_spell_init(PlayerW39CSpell *spell) {
     Vec4 unused_scale;

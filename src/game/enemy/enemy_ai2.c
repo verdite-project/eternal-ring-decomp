@@ -3,6 +3,8 @@
 #include "enemy/enemy_ai.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/enemy.h"
+#include "game/entity.h"
 
 extern f32 entity_ctrl_dist_xz_to_target(EnemyDebugCtrl *ctrl);
 extern void entity_act_e_dispatch_actor_action(EnemyDebugCtrl *ctrl);

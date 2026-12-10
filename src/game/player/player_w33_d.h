@@ -42,14 +42,10 @@ extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 extern PlayerW33DEnemyDef *D_0035B8D4;
 
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
-void player_w33_d_emit_ring_burst(f32 *pos);
-void player_w33_d_noop(void);
 s32 player_w33_d_snap_target_to_floor(PlayerW33DSpell *spell);
-s32 player_w33_d_snap_pos_to_floor(f32 *pos);
 f32 player_w33_d_calc_cam_dist_atten(PlayerW33DSpell *spell, f32 max_dist);
 f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell);
 void player_w33_d_emit_target_aura(PlayerW33DSpell *spell, f32 scale_factor);

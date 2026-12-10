@@ -2,6 +2,7 @@
 #include "gfx/movie.h"
 #include "sdk/eeregs.h"
 #include "sdk/libgraph.h"
+#include "game/gfx.h"
 
 void Movie_SendGifChain(u32 chain) {
     *D2_TADR = chain & EE_PHYSICAL_ADDRESS_MASK;

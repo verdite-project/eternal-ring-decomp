@@ -1,6 +1,7 @@
 /* EE timer 0 counter and overflow tracking. */
 #include "core/timer.h"
 #include "sdk/eeregs.h"
+#include "game/core.h"
 
 void Timer_CountOverflow(void) {
     timer_overflow_count++;

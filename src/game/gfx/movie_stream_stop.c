@@ -2,6 +2,7 @@
 #include "gfx/movie.h"
 #include "sdk/eekernel.h"
 #include "sdk/eeregs.h"
+#include "game/gfx.h"
 
 int MovieStream_StopDma(MovieStreamBuffer *stream) {
     WaitSema(stream->sema);

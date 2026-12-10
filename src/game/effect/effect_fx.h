@@ -51,9 +51,5 @@ void effect_fx_glow_b_init(EffectFx *effect);
 void effect_fx_orient_from_vel(EffectFx *effect);
 void effect_fx_arc_update(EffectFx *effect);
 void effect_fx_float_ember_init(EffectFx *effect);
-void effect_fx_noop_a(void);
-void effect_fx_noop_b(void);
-void effect_fx_noop_c(void);
-void effect_fx_noop_d(void);
 void effect_fx_snap_behind_player(EffectFx *effect);
 #endif

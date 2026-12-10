@@ -43,10 +43,7 @@ extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *sca
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell);
-s32 ring_cast_c_snap_pos_to_ground(f32 *pos);
 void ring_cast_c_calc_front_pos(RingCastCSpell *spell, f32 *out_pos);
-void ring_cast_c_spawn_random_spark(f32 *pos);
 void ring_cast_c_spawn_charge_orb(RingCastCSpell *spell, f32 scale);
 s32 ring_cast_c_snap_target_floor(RingCastCSpell *spell, f32 dist);
-void ring_cast_c_snap_pos_floor(f32 *pos);
 #endif

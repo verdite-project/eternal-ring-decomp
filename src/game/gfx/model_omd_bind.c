@@ -3,6 +3,7 @@
 #include "core/guard_stubs.h"
 #include "sdk/stdio.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 u8 *Model_BindSubOmd(u8 *data, ModelInstance *model) {
     ModelOmdHeader *header = (ModelOmdHeader *)data;

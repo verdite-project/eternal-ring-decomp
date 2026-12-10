@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_behav.h"
 #include "actor.h"
+#include "game/model.h"
 
 extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
 extern s32 effect_burst_run(void *ctrl, void *target);

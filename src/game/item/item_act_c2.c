@@ -1,6 +1,8 @@
 /* Ring slot icon upload and slot reset helpers. */
 #include "common.h"
 #include "item/item_act_c.h"
+#include "game/item.h"
+#include "game/ring.h"
 
 void item_act_c_upload_slot_icon(void) {
     item_tex_state->upload_active = 1;

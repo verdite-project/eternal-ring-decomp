@@ -39,8 +39,6 @@ typedef struct {
 
 extern f32 game_camera[];
 
-void mapobj_act_b_noop_a(void);
-void mapobj_act_b_noop_b(void);
 void mapobj_act_b_drift_fade_init(MapObjActBEffect *effect);
 void mapobj_act_b_sphere_orbit_init(MapObjActBEffect *effect);
 void mapobj_act_b_sphere_orbit_update(MapObjActBEffect *effect);

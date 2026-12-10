@@ -35,7 +35,6 @@ extern f32 effect_last_spawn_pos[];
 extern EffectW32CStateFunc D_0034C1B8[];
 extern u32 game_frame_counter;
 
-extern void Sound_StopOrFadeSeSlot(s32 slot_index, s32 fade);
 extern s32 sound_ops_a_play_se_3d_loop(s32 se_id, s32 packed_param, f32 *pos, f32 range);
 extern s32 func_0017C738(EffectW32CSpell *spell, s32 param, f32 scale);
 extern void effect_w45_a_offset_pos_by_rot(EffectW32CSpell *spell, f32 radius);

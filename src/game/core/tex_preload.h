@@ -7,6 +7,4 @@
 
 extern char *tex_preload_cursor;
 extern char *tex_preload_limit;
-
-void Texture_PreloadArea(void);
 #endif

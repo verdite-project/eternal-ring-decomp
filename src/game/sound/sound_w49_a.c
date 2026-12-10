@@ -1,6 +1,7 @@
 /* Ring menu list builder (0x00165EA8). */
 #include "common.h"
 #include "sound/sound_w49_a.h"
+#include "game/sound.h"
 
 void sound_w49_a_build_ring_list(s32 mode) {
     s32 i;

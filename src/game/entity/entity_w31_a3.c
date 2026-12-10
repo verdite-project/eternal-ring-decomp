@@ -3,6 +3,7 @@
 #include "entity/entity_w31_a.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 f32 entity_w31_a_calc_bone_aim_yaw_wrapped(ModelInstance *actor, s32 bone_idx, f32 *target_pos) {
     sceVu0FMATRIX bone_mat;

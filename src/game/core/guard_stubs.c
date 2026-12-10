@@ -1,5 +1,6 @@
 /* Reserved-stack guard check stubs. */
 #include "core/guard_stubs.h"
+#include "game/core.h"
 
 s32 System_GuardCheckStubA(s32 guard_flag, char *target) {
     volatile u8 reserved[0x80];

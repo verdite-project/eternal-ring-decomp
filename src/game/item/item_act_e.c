@@ -1,6 +1,9 @@
 /* Top and sub-category menu navigation handlers. */
 #include "common.h"
 #include "item/item_act_e.h"
+#include "game/effect.h"
+#include "game/item.h"
+#include "game/ring.h"
 
 void item_act_e_menu_top(void) {
     s8 unused_buf[0x50];

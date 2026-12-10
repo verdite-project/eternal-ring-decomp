@@ -2,6 +2,7 @@
 #include "common.h"
 #include "sdk/eeregs.h"
 #include "gfx/vram_backup.h"
+#include "game/gfx.h"
 
 #define VRAM_WAIT_TRANSFER_IDLE()                                                       \
     do {                                                                                \

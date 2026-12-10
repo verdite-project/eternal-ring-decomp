@@ -43,20 +43,11 @@ extern sceGsLoadImage tex_gs_load_image;
 
 extern void FlushCache(s32 mode);
 extern s32 System_GuardCheckStubA(s32 guard_flag, u8 *target);
-extern void Vector_WeightedSum4(
-        void *dst, void *vector0, void *vector1, void *vector2, void *vector3, f32 *weights);
 extern s32 printf(const s8 *fmt, ...);
 extern u8 *func_001126A0(u8 *data, TexOpsAModelInstance *model, s32 relocate);
 extern u8 *func_00112D30(u8 *data, TexOpsAModelInstance *model, s32 relocate);
-void tex_ops_a_load_vram_pair(s32 use_alt);
-void tex_ops_a_store_vram_pair(s32 use_alt);
-void tex_ops_a_load_vram_half(s32 slot);
-void tex_ops_a_load_slot_buffers(s32 slot);
 u8 *tex_ops_a_bind_anim_guarded(
         s32 guard_flag, u8 *data, TexOpsAModelInstance *model, s32 relocate);
 u8 *tex_ops_a_bind_anim_pack_guarded(
         s32 guard_flag, u8 *data, TexOpsAModelInstance *model, s32 relocate);
-void tex_ops_a_hermite_blend(
-        void *dst, void *vector0, void *vector1, void *vector2, void *vector3, f32 blend_t);
-void tex_ops_a_select_anim_slot(s32 entity, s32 slot);
 #endif

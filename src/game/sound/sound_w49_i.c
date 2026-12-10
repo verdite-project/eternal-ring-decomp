@@ -2,6 +2,7 @@
 #include "common.h"
 #include "sdk/eeregs.h"
 #include "sound/sound_w49_i.h"
+#include "game/sound.h"
 
 void sound_w49_i_draw_hline(s32 pos_x, s32 pos_y, s32 width, s32 alpha) {
     s32 pos[8];

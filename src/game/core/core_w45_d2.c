@@ -3,6 +3,7 @@
 #include "sdk/libvu0.h"
 #include "core/core_w45_d.h"
 #include "math/vu0.h"
+#include "game/core.h"
 
 void core_w45_d_cylinder_cylinder(
         f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height) {

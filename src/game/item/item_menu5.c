@@ -1,6 +1,7 @@
 /* Spell slot lookup and owner binding helpers. */
 #include "common.h"
 #include "item/item_menu.h"
+#include "game/item.h"
 
 MenuSpellSlot *menu_spell_find_matching_slot(MenuSpellSlot *spell) {
     MenuSpellSlot *slot;

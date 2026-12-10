@@ -1,6 +1,7 @@
 /* Special spell ID predicate (0x0017D930 - 0x0017D967). */
 #include "common.h"
 #include "effect/effect_w45_a.h"
+#include "game/effect.h"
 
 s32 effect_w45_a_is_special_spell(s32 spell_id) {
     switch (spell_id) {

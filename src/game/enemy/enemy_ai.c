@@ -1,6 +1,7 @@
 /* Enemy debug menu flags and motion parameter editors. */
 #include "common.h"
 #include "enemy/enemy_ai.h"
+#include "game/entity.h"
 
 extern void func_0012F1D8(EnemyDebugEditField *entries, s32 count, s32 *selected, s32 wrap);
 extern void func_00157B60(EnemyDebugMenu *menu);

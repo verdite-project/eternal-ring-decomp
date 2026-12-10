@@ -7,6 +7,7 @@
 #include "sdk/eekernel.h"
 #include "sdk/stdio.h"
 #include "sdk/string.h"
+#include "game/debug.h"
 
 char text_log_font_palette[0x40] = {
     0x00,

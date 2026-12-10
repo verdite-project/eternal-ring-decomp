@@ -2,11 +2,11 @@
 #include "common.h"
 #include "map/map_w38_h.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_act_c_blend_or_play(
         void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 turn_rate);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller declares s32 return matching retail callsite; model_behav3.c uses void

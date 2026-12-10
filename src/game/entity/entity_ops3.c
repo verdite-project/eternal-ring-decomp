@@ -1,5 +1,6 @@
 /* Entity motion, part flag, and direct SFX helpers. */
 #include "entity/entity_ops.h"
+#include "game/sound.h"
 
 extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 extern s32 entity_act_c_seek_anim(EntitySlot *slot, s32 channel, s32 anim_id, u32 blend, s32 loop);
@@ -14,7 +15,6 @@ extern s32 entity_act_c_step_blend_and_play(
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern s32
 entity_act_c_blend_pose(); /* match: wrapper omits unused $f12 speed parameter passed implicitly by caller */
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 
 s32 entity_motion_op_b540(EntitySlot *slot, s32 anim_id, s32 flags) {
     return func_0012B540(slot, 0, anim_id, flags);

@@ -3,6 +3,7 @@
 #include "script/script_behav.h"
 #include "math/vec_math.h"
 #include "actor.h"
+#include "game/math.h"
 
 extern void collision_w39_h_flyer_update(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 extern void collision_w47_g_flyer_fall_step(ScriptBehavCtrl *ctrl, ModelInstance *actor);

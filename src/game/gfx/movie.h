@@ -173,8 +173,6 @@ extern volatile s32 movie_picture_shown;
 extern volatile s32 movie_start_field;
 extern volatile s32 movie_path3_busy;
 
-void Movie_Yield(void);
-void Movie_DebugPrint(char *message);
 int MovieAudio_Init(MovieAudio *audio, u8 *data, int size, int iop_buffer_size);
 void MovieAudio_Reset(MovieAudio *audio);
 int MovieAudio_Delete(MovieAudio *audio);
@@ -189,7 +187,6 @@ void MovieAudio_GetIopSpace(int *first, int *first_size, int *second, int *secon
 int MovieAudio_SendTwoAreas(u8 *first_dest, int first_dest_size, u8 *second_dest,
         int second_dest_size, u8 *first_src, int first_src_size, u8 *second_src,
         int second_src_size);
-int Movie_SendToIop(void *dest, void *src, int size);
 void MovieDisplay_Init(MovieDisplay *display, s32 screen_x, s32 screen_y, s32 width, s32 height,
         s32 picture_width, s32 picture_height);
 void MovieDisplay_Delete(MovieDisplay *display);
@@ -197,54 +194,18 @@ void MovieDisplay_BuildFieldPackets(
         MovieDisplay *display, u32 packet_start, u32 picture, s32 field);
 void MovieDisplay_ShowField(MovieDisplay *display, s32 second);
 void MovieDisplay_Clear(MovieDisplay *display, u32 color);
-int GsPacket_AddTexturedSprite(int packet, s32 *screen_rect, s32 *texture_rect);
-int GsPacket_AddColorSprite(int packet, s32 *rect, u32 color);
-void Movie_SendGifChain(u32 chain);
-int Movie_VblankHandler(int cause);
-int Movie_GifDmaHandler(int channel);
-void Movie_StartDisplay(s32 field);
-void Movie_StopDisplay(void);
 int Movie_VideoCallback(
         sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer);
 int Movie_AudioCallback(
         sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer);
 int Movie_CopyTwoAreas(u8 *first_dest, int first_dest_size, u8 *second_dest, int second_dest_size,
         u8 *first_src, int first_src_size, u8 *second_src, int second_src_size);
-void Movie_LoadModule(const char *path);
-int Movie_OpenFileWithSize(char *path, int *size);
-int GsPacket_AddDmaTag(int packet, u32 spr, u32 addr, u32 irq, u32 tag_id, u32 pce, u32 qwc);
-int GsPacket_AddGifTag(
-        int packet, s64 regs, s32 nreg, s32 flg, s32 prim, s32 pre, s32 eop, s32 nloop);
-int GsPacket_AddReg(int packet, s32 reg, s64 value);
-int GsPacket_AddTexflush(int packet);
-int GsPacket_AddTex1(
-        s64 packet, u32 lcm, u32 mxl, u32 mmag, u32 mmin, u32 mtba, u32 lod_l, u64 lod_k);
-int GsPacket_AddTex0(s64 packet, u32 tbp0, u32 tbw, u32 psm, u32 tex_width_log2,
-        u32 tex_height_log2, u32 tcc, u32 tfx, u32 cbp, u32 cpsm, u32 csm, u32 csa, u32 cld);
-int GsPacket_AddPrim(int packet, u32 prim, u32 iip, u32 tme, u32 fge, u32 abe, u32 aa1, u32 fst,
-        u32 ctxt, u32 fix);
-int GsPacket_AddUv(int packet, u32 tex_u, u32 tex_v);
-int GsPacket_AddRgbaq(s64 packet, u32 red, u32 green, u32 blue, u32 alpha, u64 q_value);
-int GsPacket_AddXyz2(int packet, u32 pos_x, u32 pos_y, u32 depth);
-int GsPacket_AddFrame(s64 packet, u32 fbp, u32 fbw, u32 psm, u64 fbmsk);
-int GsPacket_AddTest(
-        int packet, u32 ate, u32 atst, u32 aref, u32 afail, u32 date, u32 datm, u32 zte, u32 ztst);
 
 typedef int (*GsPacketScissor32Fn)(s32, u32, u32, u32, u32);
 
 #define GS_PACKET_ADD_SCISSOR_32(packet, x0, x1, y0, y1) \
     ((GsPacketScissor32Fn)GsPacket_AddScissor)(packet, x0, x1, y0, y1)
 
-int GsPacket_AddScissor(s64 packet, u32 scax0, u32 scax1, u32 scay0, u64 scay1);
-int GsPacket_AddXyOffset(int packet, u32 offset_x, u32 offset_y);
-int GsPacket_AddPrmodecont(int packet, u32 use_prim);
-int GsPacket_AddPrmode(
-        int packet, u32 iip, u32 tme, u32 fge, u32 abe, u32 aa1, u32 fst, u32 ctxt, u32 fix);
-int GsPacket_AddClamp(s64 packet, u64 wms, u64 wmt, u64 minu, u64 maxu, u64 minv, u64 maxv);
-int GsPacket_AddBitbltbuf(int packet, u32 dest_base, u32 dest_width, u32 dest_format);
-int GsPacket_AddTrxpos(int packet, u32 direction, u32 dest_x, u32 dest_y);
-int GsPacket_AddTrxreg(int packet, u32 width, u32 height);
-int GsPacket_AddTrxdir(int packet, u32 direction);
 void MovieReadBuf_Init(MovieReadBuffer *buffer);
 void MovieReadBuf_Delete(MovieReadBuffer *buffer);
 int MovieReadBuf_BeginPut(MovieReadBuffer *buffer, u8 **dest);
@@ -261,8 +222,6 @@ s32 MovieOut_IsEmpty(MovieOutBuffer *buffer);
 MovieOutTag *MovieOut_GetOldestTag(MovieOutBuffer *buffer);
 void MovieOut_DropOldest(MovieOutBuffer *buffer);
 int MovieStream_GetBlockIndex(MovieStreamBuffer *stream, u32 address);
-void Movie_SetD3Chcr(int chcr);
-void Movie_SetD4Chcr(int chcr);
 void Movie_SetDmaTag(MovieDmaTag *dma_tag, u32 address, u32 tag_id, u32 qwc);
 int MovieStream_Init(MovieStreamBuffer *stream, u8 *data, MovieDmaTag *tags, int block_count,
         MovieTimeStamp *stamps, int stamp_capacity);
@@ -300,17 +259,10 @@ int MovieVideo_GetInputCount(MovieVideoDecoder *decoder);
 int MovieVideo_GetInputSpace(MovieVideoDecoder *decoder);
 int MovieVideo_Flush(MovieVideoDecoder *decoder);
 int MovieVideo_IsFlushed(MovieVideoDecoder *decoder);
-void MovieVideo_Main(void *decoder_argument);
 int MovieVideo_DecodeAll(MovieVideoDecoder *decoder);
-int Movie_OnMpegError(sceMpeg *mpeg, void *callback_data, void *user_data);
-int Movie_OnMpegNoData(sceMpeg *mpeg, void *callback_data, void *user_data);
-int Movie_OnMpegStopDma(sceMpeg *mpeg, void *callback_data, void *user_data);
-int Movie_OnMpegRestartDma(sceMpeg *mpeg, void *callback_data, void *user_data);
-int Movie_OnMpegBackground(sceMpeg *mpeg, void *callback_data, void *user_data);
 int Movie_OnMpegTimeStamp(sceMpeg *mpeg, MovieStampCallbackData *callback_data, void *user_data);
 int MovieVideo_CopyTwoAreas(u8 *dest0, s32 dest0_size, u8 *dest1, s32 dest1_size, u8 *source0,
         s32 source0_size, u8 *source1, s32 source1_size);
-void Movie_PumpAudio(void);
 
 extern char movie_empty_arg[];
 #endif

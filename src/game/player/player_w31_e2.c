@@ -1,6 +1,7 @@
 /* Player homing spell initialization (0x00192D30 - 0x00192E13). */
 #include "common.h"
 #include "player/player_w31_e.h"
+#include "game/sound.h"
 
 void player_w31_e_homing_spell_init(PlayerW31ESpell *spell) {
     PlayerW31ESpell *preset;

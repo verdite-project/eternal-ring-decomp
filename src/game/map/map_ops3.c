@@ -1,9 +1,9 @@
 /* Map guardian idle state and branch dispatcher helpers. */
 #include "map/map_ops.h"
+#include "game/entity.h"
 
 extern s32 entity_act_c_blend_channels(
         MapEntityCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(MapEntityCtrl *ctrl, void *branch_a, void *branch_b,

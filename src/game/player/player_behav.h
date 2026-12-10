@@ -47,8 +47,6 @@ void player_flyer_return_anchor(PlayerBehavCtrl *ctrl, ModelInstance *target);
 void player_flyer_hover_attack(PlayerBehavCtrl *ctrl, ModelInstance *target);
 void player_flyer_on_hit(PlayerBehavCtrl *ctrl);
 void player_flyer_on_die(PlayerBehavCtrl *ctrl);
-void player_flyer_noop_a(void);
-void player_flyer_noop_b(void);
 void player_stalker_idle(PlayerBehavCtrl *ctrl);
 void player_stalker_hover_pause(PlayerBehavCtrl *ctrl);
 void player_stalker_calc_leap_vel(PlayerBehavCtrl *ctrl);

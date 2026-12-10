@@ -1,0 +1,67 @@
+#ifndef ER_GAME_ITEM_H
+#define ER_GAME_ITEM_H
+
+#include "common.h"
+
+s32 item_act_a_get_item_tier(s32 item_id);
+void item_act_a_draw_window_title(s32 pos_x, s32 pos_y);
+void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y);
+void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y);
+void item_act_a_draw_category_icon(s32 tex_offset, s32 pos_x, s32 pos_y);
+void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y);
+void item_act_a_set_cursor_target(s32 target_x, s32 target_y, s32 duration);
+void item_act_a_move_cursor_to_slot(s32 slot_idx, s32 row_idx, s32 duration);
+void item_act_b_draw_element_badge(s32 elem_idx, s32 pos_x, s32 pos_y);
+s32 item_act_b_get_stat_color(s32 value);
+void item_act_c_upload_slot_icon(void);
+void item_act_c_clear_ring_slots(void);
+void item_act_d_reset_menu_slots(void);
+void item_act_d_draw_page_tabs(s32 page, s32 show_all);
+void item_act_d_close_ring_menu(void);
+void item_act_e_menu_top(void);
+void item_act_e_menu_sub(void);
+void item_act_f_set_digit_uv(f32 *tex_uv, u8 digit_char);
+void item_act_f_close_quick_item_bar(void);
+void item_act_g_draw_element_icon(
+        s32 elem_idx, s32 pos_x, s32 pos_y, s32 depth_z, s32 shade, s32 alpha);
+void item_act_g_play_cancel_sfx(s32 sfx_id);
+void item_act_g_reset_cd_req(void);
+void item_act_g_request_cd_read(s32 entry_id, void *dst_buf);
+s32 item_act_g_poll_cd_read(void);
+void item_act_g_noop_a(void);
+void item_act_g_noop_b(void);
+void item_act_h_reset_font_state(void);
+void item_act_h_upload_glyph_tex(void *glyph_data, void *clut_data, s32 flags);
+void item_act_h_upload_small_glyph(s32 glyph_idx, s32 load_clut);
+void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
+void item_act_h_draw_text_fmt_d(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
+void menu_spell_noop_a(void);
+s32 menu_spell_return_zero(void);
+void menu_spell_noop_b(void);
+void Sound_FreeExtraVoiceAndReset(void);
+void Sound_FadeOutAndStopAll(void);
+void Sound_InitAudioSystem(void);
+void Sound_StepAndPollBgm(void);
+void Sound_BeginBgmFadeOut(void);
+void Sound_ResetSpuAndReinit(void);
+void Sound_PlayStreamedChunk(s32 table_row);
+void Sound_StartStreamSlot(s32 table_row, s32 table_col);
+void Sound_ResumeStream(void);
+void Sound_StopStream(void);
+void Sound_InitSePointers(void);
+void Sound_ClearSeVoiceSlots(void);
+void Sound_ForceFadeAllSeVoices(void);
+void Sound_StopAllSeVoices(void);
+s32 Sound_ScaleSeVolume(s32 volume);
+void Sound_StopOrFadeSeSlot(s32 slot_index, s32 fade);
+void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y);
+void item_w29_c_load_stage_data(void *dst_buf, s32 stage_id);
+s32 item_w44_h_poll_menu_choice(s32 mode);
+void item_w44_h_set_label_text(s32 slot_idx, const s8 *text);
+void item_w44_h_format_label_text(s32 slot_idx, const s8 *text);
+void item_w44_h_draw_panel_default(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
+void item_w44_h_clear_icon_flag(void);
+void item_w44_h_set_icon_flag(void);
+void item_w44_h_draw_footer_icons(s32 mode);
+void item_w44_h_update_particles(void);
+#endif

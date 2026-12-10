@@ -52,6 +52,5 @@ extern s32 item_w44_c_find_active_part(EnemyActBModel *model);
 extern void func_00162D80(EnemyActBModel *model);
 void enemy_act_b_part_track_init(EnemyActBEffect *effect);
 void enemy_act_b_spin_init(EnemyActBEffect *effect);
-void enemy_act_b_noop(void);
 void enemy_act_b_ember_start(EnemyActBEffect *effect);
 #endif

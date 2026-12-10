@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_emit_a.h"
 #include "sdk/eeregs.h"
+#include "game/effect.h"
 
 void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha) {
     s32 coords[2][4];

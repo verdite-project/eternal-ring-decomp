@@ -1,6 +1,7 @@
 #include "common.h"
 #include "libdev/libdev_ops.h"
 #include "game_work.h"
+#include "game/libdev.h"
 
 void player_award_enemy_exp(FieldActorRecord *actor) {
     GameWork *stats;

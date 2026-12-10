@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w45_e.h"
 #include "sdk/math.h"
+#include "game/entity.h"
 
 void entity_w45_e_dir_to_angles(f32 *out_angles, f32 *dir) {
     out_angles[0] = atan2f(-dir[1], sqrtf(dir[0] * dir[0] + dir[2] * dir[2]));

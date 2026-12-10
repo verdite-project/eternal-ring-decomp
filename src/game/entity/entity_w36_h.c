@@ -1,6 +1,7 @@
 /* Entity anchor-relative position clamping helpers (0x0012BCE0 - 0x0012BF04). */
 #include "common.h"
 #include "entity/entity_w36_h.h"
+#include "game/math.h"
 
 s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW36HCtrl *ctrl, f32 *target_pos) {
     f32 clamped_pos[4];

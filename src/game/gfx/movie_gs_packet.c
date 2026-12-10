@@ -1,6 +1,7 @@
 /* Low-level GIF, DMA tag, and GS register packet builders for the movie display pipeline. */
 #include "gfx/movie.h"
 #include "gfx/gs.h"
+#include "game/gfx.h"
 
 #define GS_PACKET_ADD_REG_64 ((int (*)(s64, s64, s64))GsPacket_AddReg)
 

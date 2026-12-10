@@ -1,6 +1,7 @@
 /* Player spell E initialization (0x00195EB0 - 0x00195F6F). */
 #include "common.h"
 #include "player/player_w49_h.h"
+#include "game/effect.h"
 
 void player_w49_h_spell_e_init(PlayerW49HSpell *spell) {
     Vec4 unused_scale;

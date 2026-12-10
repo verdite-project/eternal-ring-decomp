@@ -52,7 +52,6 @@ extern void func_001AF870(RingW33ASpell *spell, f32 *pos, f32 *rot);
 extern f32 effect_w29_b_calc_launch_pitch(RingW33ASpell *spell);
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
 extern void ui_menu_effect_aim_player_bones(RingW33ASpell *spell);
-extern void ui_menu_effect_step_back_by_rot(f32 *pos, f32 *rot);
 void ring_w33_a_set_launch_vel(RingW33ASpell *spell);
 void ring_w33_a_copy_particle_timer(RingW33ASpell *spell);
 void ring_w33_a_init_beam_spell(RingW33ASpell *spell);

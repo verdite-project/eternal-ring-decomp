@@ -2,6 +2,7 @@
 #include "common.h"
 #include "sdk/eeregs.h"
 #include "core/game_loop_a.h"
+#include "game/core.h"
 
 void game_loop_a_set_spr_gif_tag(void) {
     GameLoopASpr *spr = GAME_LOOP_A_SPR;

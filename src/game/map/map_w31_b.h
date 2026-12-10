@@ -30,14 +30,10 @@ void map_w31_b_move_forward_step(MapW31BCtrl *ctrl, ModelInstance *actor);
 void map_w31_b_rise_step(MapW31BCtrl *ctrl, ModelInstance *actor);
 void map_w31_b_descend_step(MapW31BCtrl *ctrl, ModelInstance *actor);
 s32 map_w31_b_select_action(MapW31BCtrl *ctrl);
-void map_w31_b_set_wing_bones_visible(ModelInstance *actor, s32 visible);
 void map_w31_b_set_action(MapW31BCtrl *ctrl, MapW31BActionFn action_fn);
 void map_w31_b_set_action_if_changed(MapW31BCtrl *ctrl, MapW31BActionFn action_fn);
 f32 map_w31_b_get_target_height_diff(MapW31BCtrl *ctrl);
-void map_w31_b_nop_init(void);
 void map_w31_b_approach_step(MapW31BCtrl *ctrl, ModelInstance *actor);
-void map_w31_b_nop_a(void);
-void map_w31_b_nop_b(void);
 
 extern f32 D_0035BE4C;
 extern f32 D_0035BE50;

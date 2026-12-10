@@ -3,6 +3,8 @@
 #include "effect/effect_w29_b.h"
 #include "sdk/string.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/math.h"
 
 s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
     EffectW29BActorSlot *target = spell->target;

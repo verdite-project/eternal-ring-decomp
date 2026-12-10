@@ -1,6 +1,7 @@
 /* Point-capsule collision test (0x00122988 - 0x00122B67). */
 #include "common.h"
 #include "core/core_w45_h.h"
+#include "game/core.h"
 
 void core_w45_h_test_point_capsule(
         f32 *point, f32 *base, f32 *axis, f32 reach_squared, f32 length) {

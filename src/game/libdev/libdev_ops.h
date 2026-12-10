@@ -41,13 +41,6 @@ extern CraftPreviewResult craft_preview_result;
 extern ScriptVmContext script_vm_contexts[24];
 
 extern void func_001BBF40(s32 exp_gain, s32 play_se);
-void libdev_noop(void);
 s32 actor_update_range_flag(FieldActorSlot *slot);
-void craft_clear_preview(void);
 void player_award_enemy_exp(FieldActorRecord *actor);
-s32 craft_roll_variant(s32 mode, s32 tier);
-void player_add_hp(s32 amount);
-void player_add_mp(s32 amount);
-s32 script_vm_is_active(s32 slot_idx);
-u32 *script_vm_skip_op(u32 *code_ptr);
 #endif

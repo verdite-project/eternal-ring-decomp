@@ -2,6 +2,8 @@
 #include "common.h"
 #include "save/save_card_b.h"
 #include "actor.h"
+#include "game/save.h"
+#include "game/script.h"
 
 void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
     ModelInstance *entity = (ModelInstance *)script_get_target_entity(

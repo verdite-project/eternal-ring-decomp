@@ -2,10 +2,10 @@
 #include "common.h"
 #include "player/player_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern s32 effect_burst_run(void *ctrl, void *target);
-extern s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 gravity);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller passes 2 args ignored by map_w31_j_stalker_get_chase_fn

@@ -1,6 +1,7 @@
 /* Player spell beam hit particle emitter (0x001A26E8 - 0x001A281F). */
 #include "common.h"
 #include "player/player_w40_d.h"
+#include "game/math.h"
 
 void player_w40_d_emit_beam_hit(PlayerW40DSpell *spell, f32 *pos, f32 *target_pos) {
     Vec4 scale;

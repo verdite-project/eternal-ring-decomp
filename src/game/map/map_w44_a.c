@@ -2,13 +2,12 @@
 #include "common.h"
 #include "map/map_w44_a.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
 
-extern void Vector_Normalize(void *dst, void *src);
 extern void Vector_Subtract(void *out, void *lhs, void *rhs);
 extern s32 entity_act_c_blend_channels(MapW44AGuardianCtrl *ctrl, u32 channel, s32 anim_id,
         s32 timer, s16 blend, s32 loop, f32 speed);
-extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
-extern f32 entity_clamp_vector_length(f32 *vec, f32 max_len);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 
 void map_w44_a_reset_action(MapW44AGuardianCtrl *ctrl) {

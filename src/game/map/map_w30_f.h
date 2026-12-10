@@ -25,7 +25,6 @@ typedef struct {
     f32 jump_dist; /* 0x14C */
 } MapW30FCtrl;
 
-void map_w30_f_idle_nop(void);
 void map_w30_f_patrol_step(MapW30FCtrl *ctrl, ModelInstance *actor);
 f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, ModelInstance *actor);
 void map_w30_f_alert_dispatch(MapW30FCtrl *ctrl);

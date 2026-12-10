@@ -19,8 +19,4 @@ extern void func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 extern void func_00178700(
         s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
-extern s32 item_act_g_poll_cd_read(void);
-extern void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
-extern void ring_upload_64x64_texture(s32 tex_vram, void *tex_data);
-void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y);
 #endif

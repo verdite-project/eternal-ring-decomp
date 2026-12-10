@@ -36,9 +36,5 @@ typedef struct {
 
 extern ItemActCTexState *item_tex_state;
 
-extern void item_act_a_set_cursor_target(s32 target_x, s32 target_y, s32 duration);
-extern void ring_upload_64x64_texture(s32 tex_vram, void *tex_data);
 void item_act_c_reset_list_menu(ItemActCListMenu *menu);
-void item_act_c_upload_slot_icon(void);
-void item_act_c_clear_ring_slots(void);
 #endif

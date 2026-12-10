@@ -35,12 +35,6 @@ struct EntityActDCtrl {
 
 u16 entity_act_d_get_parent_id(EntityActDCtrl *ctrl);
 s32 entity_act_d_has_parent_id(EntityActDCtrl *ctrl, s32 target_id);
-s32 entity_act_d_rand_percent(void);
-f32 entity_act_d_sin_quarter_turn(s32 step, s32 total);
-f32 entity_act_d_sin_half_turn(s32 step, s32 total);
-f32 entity_act_d_abs_angle_diff(f32 angle_a, f32 angle_b);
-f32 entity_act_d_abs_turn_step(f32 *value, f32 target, f32 rate);
-f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta);
 void entity_act_d_set_mode(EntityActDCtrl *ctrl, u8 mode);
 s32 entity_act_d_is_past_anim_end(EntityActDCtrl *ctrl, s16 frame);
 EntityActDCtrl *entity_act_d_find_first_child(

@@ -14,6 +14,4 @@ typedef struct {
 } GameLoopBCollisionResult;
 
 extern f32 D_0035B974[];
-
-void game_loop_b_sphere_cylinder(f32 *base, f32 *centre, f32 radius, f32 height, f32 reach);
 #endif

@@ -3,8 +3,8 @@
 #include "map_object/mapobj_behav.h"
 #include "effect/effect_ops.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void func_0012B0D0(void *init_arg);
 extern void entity_act_c_set_bone_channel_mask_range(
         ModelInstance *actor, s32 param1, s32 param2, s32 param3);

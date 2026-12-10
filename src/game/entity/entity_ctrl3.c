@@ -5,11 +5,12 @@
 #include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
 
 extern f64 fabs(f64 value);
 extern f32 entity_w31_a_calc_target_yaw_diff(EntityCtrl *ctrl, f32 *pos);
 extern s32 func_0012D138(EntityCtrl *ctrl, EntityCtrlTargetRange *range);
-extern f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b);
 
 f32 entity_ctrl_abs_target_angle(EntityCtrl *ctrl, f32 *pos) {
     return (f32)fabs((f64)entity_w31_a_calc_target_yaw_diff(ctrl, pos));

@@ -2,6 +2,9 @@
 #include "common.h"
 #include "entity/entity_w31_a.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/gfx.h"
+#include "game/math.h"
 
 void *entity_w31_a_spawn_aimed_bone_spell(
         EntityW31ACtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx, f32 *local_offset) {

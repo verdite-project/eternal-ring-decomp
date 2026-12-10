@@ -2,11 +2,11 @@
 #include "common.h"
 #include "map/map_zone_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_act_c_blend_or_play(
         MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_act_d_rand_percent(void);
 extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
 extern void map_w47_a_guardian_attack_a(MapZoneCCtrl *ctrl, ModelInstance *actor);
 extern s32 func_00151330(MapZoneCCtrl *ctrl, s32 flag);

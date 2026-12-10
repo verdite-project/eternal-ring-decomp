@@ -38,12 +38,9 @@ typedef void (*EffectEmitEStateFunc)(EffectEmitESpell *spell);
 
 extern EffectEmitEStateFunc D_0034C1A0[];
 
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 extern void effect_w45_a_offset_pos_by_rot(EffectEmitESpell *spell, f32 radius);
 void effect_emit_e_orb_cleanup_a(EffectEmitESpell *spell);
-void effect_emit_e_orb_noop_a(void);
 void effect_emit_e_orb_cleanup_b(EffectEmitESpell *spell);
-void effect_emit_e_orb_noop_b(void);
 void effect_emit_e_blast_init(EffectEmitESpell *spell);
 void effect_emit_e_beam_init(EffectEmitESpell *spell);
 void effect_emit_e_target_orb_init(EffectEmitESpell *spell);

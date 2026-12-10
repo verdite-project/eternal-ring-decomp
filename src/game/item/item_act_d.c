@@ -1,6 +1,8 @@
 /* Item menu slot reset and tab prompt drawing. */
 #include "common.h"
 #include "item/item_act_d.h"
+#include "game/effect.h"
+#include "game/item.h"
 
 void item_act_d_reset_menu_slots(void) {
     ItemActDSlot **slot_ptr;

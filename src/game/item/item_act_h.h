@@ -34,19 +34,13 @@ extern s32 D_0035C548;
 extern s8 item_format_text_buf[];
 extern u8 D_01ADEEB0[];
 
-extern void CdArchive_WaitAll(void);
 extern void FlushCache(s32 mode);
 extern u8 *Texture_UploadTableMode1(s32 guard_flag, u8 *base, s32 upload);
 extern void func_00177858(s32 pos_x, s32 pos_y, s8 *text);
 extern void func_001C16C0(s32 guard_flag, u8 *base, s32 flags, s32 mode);
 void item_act_h_step_particle_lerp(ItemActHParticle *particle);
 void item_act_h_step_particle_fall(ItemActHParticle *particle);
-void item_act_h_reset_font_state(void);
 void item_act_h_init_font_data(u8 *font_buf);
-void item_act_h_upload_glyph_tex(void *glyph_data, void *clut_data, s32 flags);
-void item_act_h_upload_small_glyph(s32 glyph_idx, s32 load_clut);
 void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
-void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
-void item_act_h_draw_text_fmt_d(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 #endif

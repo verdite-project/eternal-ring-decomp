@@ -1,6 +1,7 @@
 /* Enemy linked action callbacks: hover wait (0x001550C8 - 0x001551E7). */
 #include "common.h"
 #include "enemy/enemy_act_c.h"
+#include "game/entity.h"
 
 void enemy_act_c_hover_wait(EnemyActCCtrl *ctrl) {
     s32 band;

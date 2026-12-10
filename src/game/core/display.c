@@ -2,6 +2,8 @@
 #include "core/display.h"
 #include "sdk/eeregs.h"
 #include "sdk/eekernel.h"
+#include "game/core.h"
+#include "game/gfx.h"
 
 #define DMA_SPR_BANK_BIT 0x80000000U
 #define DMA_PHYSICAL_ADDR_MASK 0x7FFFFFFFU

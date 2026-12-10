@@ -3,6 +3,7 @@
 #include "ring/ring_cast_c.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/ring.h"
 
 void ring_cast_c_spawn_random_spark(f32 *pos) {
     s32 kind_idx = rand() % 2;

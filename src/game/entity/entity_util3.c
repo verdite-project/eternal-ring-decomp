@@ -4,8 +4,7 @@
 #include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
-
-extern void entity_w31_a_build_actor_view_matrix(ModelInstance *actor);
+#include "game/entity.h"
 
 f32 entity_ctrl_add_forward_xz_vel(EntityUtilCtrl *ctrl, f32 speed, f32 max_speed) {
     f32 world_delta[4];

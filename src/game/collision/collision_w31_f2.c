@@ -1,9 +1,9 @@
 /* Collision entity behavior initialization (0x0013D5D0 - 0x0013D687). */
 #include "common.h"
 #include "collision/collision_w31_f.h"
+#include "game/map_object.h"
 
 extern void effect_free_voice_cb(CollisionW31FCtrl *ctrl);
-extern s32 mapobj_behav_get_default_mode(void);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void collision_w47_i_part_idle(CollisionW31FCtrl *ctrl);
 

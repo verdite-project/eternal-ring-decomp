@@ -1,6 +1,7 @@
 /* Map object / spell particle fade init and height helpers (0x0015E968 - 0x0015EA8F). */
 #include "common.h"
 #include "map_object/mapobj_act_a.h"
+#include "game/map_object.h"
 
 void mapobj_act_a_update_height(MapObjActAEffect *effect) {
     effect->pos[1] = (f32)effect->variant - (effect->drag * effect->scale[1]);

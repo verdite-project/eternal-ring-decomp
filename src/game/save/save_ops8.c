@@ -5,6 +5,7 @@
 #include "sdk/eekernel.h"
 #include "sdk/sifdev.h"
 #include "sdk/stdio.h"
+#include "game/save.h"
 
 void Movie_StopPlayback(void) {
     MovieDisplay_Delete(&movie_display);

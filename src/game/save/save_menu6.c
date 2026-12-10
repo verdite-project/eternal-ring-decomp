@@ -1,6 +1,7 @@
 /* Scripted SE stop, camera offset clear, and no-op stub opcode handlers. */
 #include "common.h"
 #include "save/save_menu.h"
+#include "game/item.h"
 
 void script_op_stop_actor_se(ScriptMenuCmd *cmd) {
     SaveMenuActorSlot *slot = &active_actor_slots[cmd->slots[0].value.as_s32];

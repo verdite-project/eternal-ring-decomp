@@ -2,10 +2,11 @@
 #include "common.h"
 #include "core/game.h"
 #include "core/memory.h"
+#include "game/core.h"
+#include "game/item.h"
+#include "game/save.h"
 
 extern char *Texture_UploadTable(char *base, s32 upload);
-extern void Sound_ResetSpuAndReinit(void);
-extern s32 Movie_PlayFile(const s8 *name, u32 buffer, u32 size, s32 allow_skip);
 
 s32 Movie_PlayText0(void) {
     volatile u8 reserved[0xA0];

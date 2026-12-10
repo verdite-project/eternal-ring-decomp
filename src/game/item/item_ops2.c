@@ -1,6 +1,8 @@
 #include "item/item_ops.h"
 #include "sdk/eekernel.h"
 #include "sdk/libgraph.h"
+#include "game/item.h"
+#include "game/sound.h"
 
 void Sound_InitAudioSystem(void) {
     SoundDriver_Init();

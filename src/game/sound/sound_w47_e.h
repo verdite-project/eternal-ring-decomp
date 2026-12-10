@@ -19,6 +19,4 @@ extern s8 item_icon_flags[];
 extern SoundW47EItemCategoryEntry D_00348140[];
 extern SoundW47ERingMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
-
-void sound_w47_e_build_item_list(void);
 #endif

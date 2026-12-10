@@ -2,11 +2,12 @@
 #include "common.h"
 #include "map/map_w31_b.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/map.h"
 
 extern s32 entity_act_c_blend_or_play(
         MapW31BCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern void entity_act_h_ease_f32_clamped(f32 *value_ptr, f32 target, f32 factor, f32 max_step);
 extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 extern f32 entity_w31_d_turn_toward_target(MapW31BCtrl *ctrl, f32 speed);

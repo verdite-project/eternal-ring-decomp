@@ -66,14 +66,6 @@ extern void func_001C16C0(s32 entry_index, s8 *dst_buf, s32 sector_count, s32 sy
 extern f32 sinf(f32 angle);
 extern s32 rand(void);
 extern s32 printf(const s8 *fmt, ...);
-void item_act_g_draw_element_icon(
-        s32 elem_idx, s32 pos_x, s32 pos_y, s32 depth_z, s32 shade, s32 alpha);
-void item_act_g_play_cancel_sfx(s32 sfx_id);
-void item_act_g_reset_cd_req(void);
-void item_act_g_request_cd_read(s32 entry_id, void *dst_buf);
-s32 item_act_g_poll_cd_read(void);
-void item_act_g_noop_a(void);
-void item_act_g_noop_b(void);
 void item_act_g_interp_point(ItemActGInterp *interp);
 void item_act_g_spawn_particles(
         s32 count, s32 type, ItemActGVec4 *pos, s32 extra_0, s32 extra_1, s32 extra_2, s32 extra_3);

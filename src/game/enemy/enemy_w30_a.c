@@ -1,6 +1,8 @@
 /* Enemy linked distance, empty stubs, target-band dispatch, and wyvern init entry (0x00155BA0 - 0x00155CA7). */
 #include "common.h"
 #include "enemy/enemy_w30_a.h"
+#include "game/enemy.h"
+#include "game/math.h"
 
 f32 enemy_w30_a_linked_dist_xz(EnemyW30ACtrl *ctrl) {
     EnemyW30ACtrl *linked = ctrl->linked_ctrl;

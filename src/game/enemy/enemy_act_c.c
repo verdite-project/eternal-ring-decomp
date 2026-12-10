@@ -2,6 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_act_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
 void enemy_act_c_init(EnemyActCCtrl *ctrl) {
     ctrl->track_target = 0;

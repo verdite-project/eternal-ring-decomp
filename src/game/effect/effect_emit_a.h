@@ -29,7 +29,4 @@ extern void func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);
 extern void func_00178700(
         s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
-void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha);
-void effect_emit_a_noop(void);
-void effect_emit_a_close_menu(s32 menu_id);
 #endif

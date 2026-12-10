@@ -1,6 +1,7 @@
 /* Particle rotation inversion init and noop callbacks (0x00159800 - 0x0015982F). */
 #include "common.h"
 #include "enemy/enemy_w34_i.h"
+#include "game/enemy.h"
 
 void enemy_w34_i_noop_c(void) {}
 

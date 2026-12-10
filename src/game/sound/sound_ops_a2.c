@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sound/sound_ops_a.h"
+#include "game/sound.h"
 
 s32 sound_ops_a_play_se_simple(s32 se_id, s32 packed_param) {
     s32 program;

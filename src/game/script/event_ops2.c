@@ -1,4 +1,6 @@
 #include "script/event_ops.h"
+#include "game/item.h"
+#include "game/sound.h"
 
 void script_op_set_pair(ScriptOpContext *cmd) {
     Sound_StopOrFadeSeSlot(cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);

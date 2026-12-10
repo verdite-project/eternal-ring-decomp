@@ -4,6 +4,7 @@
 #include "sdk/sifdev.h"
 #include "sdk/sifrpc.h"
 #include "sdk/stdio.h"
+#include "game/gfx.h"
 
 void Movie_LoadModule(const char *path) {
     if (sceSifLoadModule(path, 0, movie_empty_arg) < 0) {

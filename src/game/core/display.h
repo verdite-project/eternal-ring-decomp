@@ -25,11 +25,4 @@ extern s32 context1_buffer_half;
 extern s32 context2_buffer_half;
 extern DisplayPerfControl *stage_control;
 extern s32 vsync_even_field;
-
-extern void tex_ops_a_load_vram_half(s32 phase);
-void Display_SwapMainBuffer(void);
-void Display_SwapBuffers(void);
-void GifDma_SendSprChain(u32 addr, u32 qwc);
-void GifDma_SendNormal(u32 addr, u32 qwc);
-void GifDma_SendChainWithTag(u32 addr, u32 qwc);
 #endif

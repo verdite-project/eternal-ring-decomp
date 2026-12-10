@@ -2,6 +2,7 @@
 #include "common.h"
 #include "gfx/gfx_ops.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 void gfx_scroll_stage_slot_14700(void) {
     ModelInstance *slot;

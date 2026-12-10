@@ -31,7 +31,6 @@ typedef struct {
 } ItemW44CEffect;
 
 extern f32 atan2f(f32 y, f32 x);
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 void item_w44_c_copy_block64(ItemW44CBlock64 *src, ItemW44CBlock64 *dst);
 s32 item_w44_c_find_active_part(ItemW44CPartModel *model);
 void item_w44_c_aim_effect_xz(ItemW44CEffect *effect, f32 *target_pos);

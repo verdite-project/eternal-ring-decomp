@@ -21,6 +21,5 @@ typedef struct PlayerW48GSpell {
     u8 pad_70[0x30]; /* 0x70 */
 } __attribute__((aligned(8))) PlayerW48GSpell;
 
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 void player_w48_g_reflect_target_spell(PlayerW48GSpell *spell);
 #endif

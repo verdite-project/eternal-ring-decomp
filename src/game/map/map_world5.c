@@ -1,8 +1,8 @@
 /* Map drop spell state dispatcher and emerge phase. */
 #include "common.h"
 #include "map/map_world.h"
+#include "game/sound.h"
 
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 extern void ring_cast_h_spawn_glow_a(MapSpellInstance *spell, f32 scale);
 extern void func_001A3DD8(MapSpellInstance *spell);
 

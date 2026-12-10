@@ -2,6 +2,7 @@
 #include "gfx/movie.h"
 #include "sdk/eekernel.h"
 #include "sdk/eeregs.h"
+#include "game/gfx.h"
 
 int MovieStream_Delete(MovieStreamBuffer *stream) {
     Movie_SetD4Chcr(D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN);

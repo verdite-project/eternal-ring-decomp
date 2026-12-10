@@ -1,6 +1,7 @@
 /* Item list menu reset helper. */
 #include "common.h"
 #include "item/item_act_c.h"
+#include "game/item.h"
 
 void item_act_c_reset_list_menu(ItemActCListMenu *menu) {
     s32 cursor_off;

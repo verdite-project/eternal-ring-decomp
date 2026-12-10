@@ -1,10 +1,10 @@
 /* Player storm spell initialization and state dispatch. */
 #include "common.h"
 #include "player/player_act.h"
+#include "game/effect.h"
 
 extern ActiveActorSlot *func_0017C500(f32 *out_dist);
 extern SpellProjectile *menu_spell_find_matching_slot(SpellProjectile *spell);
-extern void effect_w29_b_set_active_actor_marks(s32 sfx_id);
 // match: caller passes unused f32 dist arg matching retail callsite
 extern s32 player_w33_d_snap_target_to_floor(SpellProjectile *spell, f32 dist);
 extern void (*D_0034C218[])(SpellProjectile *spell);

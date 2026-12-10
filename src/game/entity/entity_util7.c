@@ -3,6 +3,8 @@
 #include "entity/entity_util.h"
 #include "math/vec_math.h"
 #include "sdk/stdlib.h"
+#include "game/entity.h"
+#include "game/math.h"
 
 EntityUtilCtrl *entity_find_nearest_peer_node(
         EntityUtilCtrl *ctrl, EntityUtilCtrl *node, f32 *best_dist) {

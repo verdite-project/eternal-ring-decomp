@@ -68,9 +68,6 @@ extern f32 D_0035C498;
 extern void Vector_Copy(void *dst, void *src);
 extern void Vector_Add(void *dst, void *lhs, void *rhs);
 extern void Vector_Scale(void *dst, void *src, f32 scale);
-extern f32 entity_rand_range_f32(f32 min_val, f32 max_val);
-extern s32 debug_adjust_s32(u16 buttons, u16 inc_mask, u16 dec_mask, s32 *target, s32 step,
-        s32 min_val, s32 max_val, s32 wrap);
 extern void debug_tune_f32_default(EntityActETuneField *entries, s32 count);
 extern void entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_00131930(EntityActECtrl *ctrl, ModelInstance *actor, u16 entity_id);
@@ -79,7 +76,6 @@ extern void func_001325E8(EntityActECtrl *ctrl, ModelInstance *actor);
 extern s32 func_00132938(EntityActECtrl *ctrl);
 extern void func_00132A08(EntityActECtrl *ctrl, ModelInstance *actor);
 extern void sound_ops_a_play_se_simple(s32 sfx_id, s32 packed_param);
-extern s32 sound_ops_a_play_se_3d(s32 sfx_id, s32 packed_param, f32 *pos, f32 volume);
 void entity_act_e_init_targets(EntityActECtrl *ctrl);
 void entity_act_e_dispatch_actor_action(EntityActECtrl *ctrl);
 void entity_act_e_deactivate(EntityActECtrl *ctrl);

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/hw_init.h"
 #include "core/iop_boot.h"
+#include "game/core.h"
 
 /* Boots IOP drivers, mounts ERDATA.BIN, and resets PS2 GS, DMAC, VIF/VU, MC, and audio hardware. */
 void Boot_InitHardware(void) {

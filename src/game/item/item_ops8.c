@@ -1,4 +1,6 @@
 #include "item/item_ops.h"
+#include "game/item.h"
+#include "game/sound.h"
 
 void Sound_ForceFadeAllSeVoices(void) {
     SeVoiceSlot *slot;

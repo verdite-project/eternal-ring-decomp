@@ -1,6 +1,7 @@
 /* Stage loop no-op stubs and stage hook wrapper. */
 #include "common.h"
 #include "core/game_loop_c.h"
+#include "game/core.h"
 
 void game_loop_c_noop_a(void) {}
 

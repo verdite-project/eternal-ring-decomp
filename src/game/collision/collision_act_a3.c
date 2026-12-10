@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_act_a.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern f32 cosf(f32 angle);
 extern f32 sinf(f32 angle);
@@ -9,8 +10,6 @@ extern f32 sqrtf(f32 value);
 extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern void Vector_Scale(f32 *dst, f32 *src, f32 scale);
-extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
-extern f32 entity_rand_range_f32(f32 min_val, f32 max_val);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
 

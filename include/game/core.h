@@ -1,0 +1,76 @@
+#ifndef ER_GAME_CORE_H
+#define ER_GAME_CORE_H
+
+#include "common.h"
+#include "sdk/libvu0.h"
+#include "actor.h"
+
+void Boot_InitSubsystems(void);
+void Boot_LoadCommonArchive(u8 *archive_buf);
+void core_w29_a_set_packet_tex0_context2(ModelInstance *model, u8 *packet_data, s64 tex0);
+void core_w32_d_reset_stage_and_spells(void);
+void core_w32_d_noop_a(void);
+void core_w32_d_noop_b(void);
+void core_w32_d_load_stage_model_pair(void);
+void core_w32_d_load_stage_model_slot_12(void);
+void core_w33_h_apply_platform_delta(void);
+void core_w33_h_decay_camera_recoil(void);
+void core_w33_i_noop(void);
+s32 core_w33_i_check_bone_player_hit(s32 actor, s32 bone_id, s32 mode, f32 radius, f32 height);
+void core_w43_i_init_player_render(void);
+void core_w43_i_reset_camera_vectors(void);
+void core_w44_b_init_stage_resources(void);
+void Memory_InitArenas(void);
+void core_w44_b_draw_menu_overlay(void);
+void core_w44_d_sync_slot_transforms(void);
+void core_w45_d_drop_onto_triangle(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *point);
+void core_w45_d_cylinder_cylinder(
+        f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height);
+void core_w45_d_point_cylinder(f32 *point, f32 *origin, f32 radius_squared, f32 height);
+void core_w45_h_test_point_capsule(f32 *point, f32 *base, f32 *axis, f32 reach_squared, f32 length);
+void Debug_ClearPadFlag(void);
+void Debug_PrintVector4(f32 *coords);
+void Display_SwapMainBuffer(void);
+void Display_SwapBuffers(void);
+void GifDma_SendSprChain(u32 addr, u32 qwc);
+void GifDma_SendNormal(u32 addr, u32 qwc);
+void GifDma_SendChainWithTag(u32 addr, u32 qwc);
+void TimeOfDay_Tick(void);
+void game_loop_a_set_spr_gif_tag(void);
+void game_loop_a_send_vif1_light_packet(
+        void *call_addr, sceVu0FMATRIX *view_mat, sceVu0FMATRIX light_mat, sceVu0FMATRIX color_mat);
+void game_loop_a_send_vif1_matrix_packet(u32 call_addr, u32 ref_addr);
+void game_loop_a_noop_a(void);
+void game_loop_a_noop_b(void);
+void game_loop_b_sphere_cylinder(f32 *base, f32 *centre, f32 radius, f32 height, f32 reach);
+void game_loop_c_clear_effect_slots(void);
+void game_loop_c_noop_a(void);
+void game_loop_c_noop_b(void);
+void game_loop_c_call_stage_hook(void);
+void game_loop_c_noop_c(void);
+void game_loop_c_noop_d(void);
+void game_loop_c_set_render_masks(void);
+void game_loop_d_sync_actor_saved_camera(void);
+void game_loop_d_sync_actor_camera(void);
+void stage_model_step_scroll_phase(ModelInstance *model);
+void stage_model_wave_scroll_phase(ModelInstance *model);
+void stage_model_draw_alt_pass(ModelInstance *model);
+void gs_vram_shift_down(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_y);
+void gs_vram_shift_right(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_x);
+s32 stage_debug_guard_log(s32 code, s32 result_val);
+void stage_shift_overlay_queue(void);
+void stage_clear_effect_slots(void);
+s32 System_GuardCheckStubB(void);
+void Boot_InitHardware(void);
+void Boot_InitIopAndModules(void);
+void Memory_CopyWords(void *dst, const void *src, s32 word_count);
+s32 Movie_PlayText0(void);
+s32 Movie_PlayEndingStaff(void);
+void Movie_UnusedStub(void);
+void System_ClearWorkBuffers(void);
+void Texture_PreloadArea(void);
+void Timer_CountOverflow(void);
+void Timer_Restart(void);
+s32 Timer_GetTicks(void);
+s32 Timer_Setup(u32 timer, s32 mode, s32 compare, void *handler);
+#endif

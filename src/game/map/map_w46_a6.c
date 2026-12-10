@@ -2,8 +2,8 @@
 #include "common.h"
 #include "map/map_w46_a.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern f32 entity_act_d_sin_quarter_turn(s32 step, s32 total);
 extern void entity_act_e_deactivate(MapW46ACtrl *ctrl);
 extern void entity_free_voice(MapW46ACtrl *ctrl, s32 stop_flag);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12

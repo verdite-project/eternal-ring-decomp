@@ -3,6 +3,8 @@
 #include "sdk/eeregs.h"
 #include "item/item_act_h.h"
 #include "sdk/libgraph.h"
+#include "game/item.h"
+#include "game/ui.h"
 
 void item_act_h_reset_font_state(void) {
     D_0035C544 = 0;

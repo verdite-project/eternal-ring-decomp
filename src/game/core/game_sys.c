@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/game_sys.h"
 #include "actor.h"
+#include "game/core.h"
 
 void stage_model_step_scroll_phase(ModelInstance *model) {
     u32 phase;

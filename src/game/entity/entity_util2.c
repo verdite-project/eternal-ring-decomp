@@ -4,8 +4,8 @@
 #include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
-
-extern void entity_w31_a_build_actor_view_matrix(ModelInstance *actor);
+#include "game/entity.h"
+#include "game/math.h"
 
 void entity_dir_from_player(f32 *out_dir, f32 *pos) {
     f32 diff[4];

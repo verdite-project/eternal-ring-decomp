@@ -1,6 +1,8 @@
 /* IOP reset, SIF RPC startup, and IOP module loading for Eternal Ring. */
 #include "common.h"
 #include "core/iop_boot.h"
+#include "game/core.h"
+#include "game/save.h"
 
 /* Reboots the IOP with IOPRP165.IMG, initializes SIF/CD-DVD/FS, and loads all game IRX drivers. */
 void Boot_InitIopAndModules(void) {

@@ -1,6 +1,7 @@
 /* Blast emitter initializer (0x0018AAB8 - 0x0018AADF). */
 #include "common.h"
 #include "effect/effect_emit_e.h"
+#include "game/sound.h"
 
 void effect_emit_e_blast_init(EffectEmitESpell *spell) {
     spell->timer = 0xA;

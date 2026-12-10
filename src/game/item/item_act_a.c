@@ -1,6 +1,7 @@
 /* Item tier lookup helper. */
 #include "common.h"
 #include "item/item_act_a.h"
+#include "game/item.h"
 
 s32 item_act_a_get_item_tier(s32 item_id) {
     if (item_id == 0 || item_id == 0x7F) {

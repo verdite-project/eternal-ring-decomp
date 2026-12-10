@@ -1,6 +1,7 @@
 /* Player spell direction rotation helper. */
 #include "common.h"
 #include "player/player_act.h"
+#include "game/player.h"
 
 void player_spell_rotate_dir_b(f32 *vec, f32 angle) {
     sceVu0FMATRIX inv_mat;

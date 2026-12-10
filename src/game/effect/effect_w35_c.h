@@ -25,6 +25,4 @@ typedef struct {
 extern void effect_w45_a_offset_pos_by_rot(EffectW35CSpell *spell, f32 radius);
 extern void effect_w46_e_bind_spell_target(EffectW35CSpell *spell);
 void effect_w35_c_beam_init(EffectW35CSpell *spell);
-void effect_w35_c_beam_noop_a(void);
-void effect_w35_c_beam_noop_b(void);
 #endif

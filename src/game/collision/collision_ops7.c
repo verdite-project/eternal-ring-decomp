@@ -4,6 +4,8 @@
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/collision.h"
+#include "game/math.h"
 
 extern s32 effect_burst_run(void *ctrl, void *target);
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);

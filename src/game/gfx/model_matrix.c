@@ -6,6 +6,8 @@
 #include "sdk/math.h"
 #include "sdk/string.h"
 #include "actor.h"
+#include "game/gfx.h"
+#include "game/math.h"
 
 void ModelXform_BuildPlanarMatrix(ModelInstance *inst) {
     sceVu0FMATRIX mat;

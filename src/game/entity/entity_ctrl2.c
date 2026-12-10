@@ -3,8 +3,8 @@
 #include "entity/entity_ctrl.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern void entity_w31_a_build_actor_view_matrix(ModelInstance *actor);
 extern void entity_w31_a_bone_offset_to_world_neg(
         f32 *out, ModelInstance *actor, s32 bone_idx, f32 *offset);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);

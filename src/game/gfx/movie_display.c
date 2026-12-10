@@ -3,6 +3,7 @@
 #include "gfx/gs.h"
 #include "sdk/eeregs.h"
 #include "sdk/libgraph.h"
+#include "game/gfx.h"
 
 volatile s32 movie_pictures_enabled = 0;
 volatile s32 movie_picture_vblanks = 0;

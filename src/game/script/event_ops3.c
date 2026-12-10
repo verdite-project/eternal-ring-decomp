@@ -1,4 +1,6 @@
 #include "script/event_ops.h"
+#include "game/item.h"
+#include "game/script.h"
 
 void script_op_stop_effect(ScriptOpContext *cmd) {
     Sound_StopStream();

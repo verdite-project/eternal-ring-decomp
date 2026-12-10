@@ -2,6 +2,7 @@
 #include "gfx/movie.h"
 #include "sdk/eekernel.h"
 #include "sdk/eeregs.h"
+#include "game/gfx.h"
 
 #define IS_IN_REGION(index, start, count, size) \
     (((index) + (size) - (start)) % (size) >= 0 && ((index) + (size) - (start)) % (size) < (count))

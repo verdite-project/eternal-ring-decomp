@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w44_d.h"
 #include "actor.h"
+#include "game/core.h"
 
 void core_w44_d_sync_slot_transforms(void) {
     ModelInstance *slot;

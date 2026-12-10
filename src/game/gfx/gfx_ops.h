@@ -41,20 +41,4 @@ extern void func_00115408(ModelInstance *slot, u8 *packet_end, s32 limit, f32 st
 extern void func_00115700(ModelInstance *slot, u8 *packet_end, Vec4 *color);
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void func_001BBD78(s32 sound_id);
-void gfx_enable_stage_model_groups(void);
-void gfx_enable_stage_model_range(void);
-void gfx_trigger_scene_subflag_group(void);
-void gfx_reset_all_model_colors(void);
-void gfx_set_primary_subflag(void);
-void gfx_alloc_stage_slot_14700(void);
-void gfx_mark_special_prop_models(void);
-void gfx_hide_stage_prop_parts(void);
-void gfx_spawn_stage_particles_c(void);
-void gfx_stage_nop_a(void);
-void gfx_stage_nop_b(void);
-void gfx_update_ambient_lightning(void);
-void gfx_rotate_stage_gears(void);
-void gfx_stage_nop_c(void);
-void gfx_update_pendulum_stage(void);
-void gfx_scroll_stage_slot_14700(void);
 #endif

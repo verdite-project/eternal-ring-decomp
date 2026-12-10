@@ -3,6 +3,8 @@
 #include "core/game.h"
 #include "core/memory.h"
 #include "save/save_ops.h"
+#include "game/core.h"
+#include "game/save.h"
 
 s32 SaveData_UnpackBuffer(void) {
     SavePackBuffer *pack_buf = (SavePackBuffer *)stage_asset_buf_a;

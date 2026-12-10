@@ -2,14 +2,14 @@
 #include "common.h"
 #include "map/map_w30_f.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/map.h"
 
 extern void Vector_Subtract(void *dst, void *lhs, void *rhs);
 extern s32 entity_act_c_blend_channels(
         MapW30FCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern s32 entity_act_d_rand_percent(void);
 extern s32 entity_ctrl_get_target_band(MapW30FCtrl *ctrl);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void guardian_entity_step(MapW30FCtrl *ctrl);
 extern s32 map_zone_b_dispatch_enter_a(MapW30FCtrl *ctrl);
 // match: map_zone_b.h omits unused 2nd actor parameter

@@ -1,6 +1,7 @@
 /* Ring cast K target-snare flash, fade, and target visibility helpers (0x0019A288 - 0x0019A408). */
 #include "common.h"
 #include "ring/ring_cast_k.h"
+#include "game/gfx.h"
 
 void ring_cast_k_snare_flash(RingCastKSpell *spell) {
     f32 color[4];

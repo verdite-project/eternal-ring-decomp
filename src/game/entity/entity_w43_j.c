@@ -1,6 +1,7 @@
 /* Entity step-state dispatch, wait timer, no-op callbacks, and event dispatch (0x00132020 - 0x00132108). */
 #include "common.h"
 #include "entity/entity_w43_j.h"
+#include "game/entity.h"
 
 s32 entity_w43_j_run_step_and_check_changed(EntityW43JCtrl *ctrl) {
     ctrl->step_fn(ctrl);

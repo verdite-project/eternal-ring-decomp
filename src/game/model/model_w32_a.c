@@ -3,6 +3,7 @@
 #include "model/model_w32_a.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
@@ -12,7 +13,6 @@ extern f32 entity_w31_d_scale_velocity_and_move(ModelW32ACtrl *ctrl, f32 scale);
 extern f32 entity_w31_d_turn_toward_target(ModelW32ACtrl *ctrl, f32 turn_rate);
 extern f32 entity_w31_a_calc_target_yaw_diff(ModelW32ACtrl *ctrl, f32 *from_pos);
 extern f32 entity_ctrl_yaw_diff_to_target(ModelW32ACtrl *ctrl);
-extern f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta);
 extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate);
 extern s32 entity_ctrl_get_target_band(ModelW32ACtrl *ctrl);

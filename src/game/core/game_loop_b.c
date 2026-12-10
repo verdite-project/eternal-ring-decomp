@@ -3,6 +3,7 @@
 #include "sdk/libvu0.h"
 #include "core/game_loop_b.h"
 #include "math/vu0.h"
+#include "game/core.h"
 
 void game_loop_b_sphere_cylinder(f32 *base, f32 *centre, f32 radius, f32 height, f32 reach) {
     f32 delta[4];

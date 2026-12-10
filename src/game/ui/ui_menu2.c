@@ -1,6 +1,7 @@
 /* Ring spell target flag, probe, radial offset, and sibling helpers (part 2: 0x001B8BC0 - 0x001B8F58). */
 #include "common.h"
 #include "ui/ui_menu.h"
+#include "game/ui.h"
 
 f32 ui_menu_effect_sin_acos_a(f32 value) {
     f32 angle;

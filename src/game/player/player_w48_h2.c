@@ -1,6 +1,7 @@
 /* Player beam charge spell update (0x00198AA8 - 0x00198BAF). */
 #include "common.h"
 #include "player/player_w48_h.h"
+#include "game/sound.h"
 
 void player_w48_h_beam_charge_update(PlayerW48HSpell *spell) {
     Vec4 scale;

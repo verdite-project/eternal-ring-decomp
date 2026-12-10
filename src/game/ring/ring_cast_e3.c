@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_cast_e.h"
 #include "sdk/string.h"
+#include "game/libdev.h"
+#include "game/sound.h"
 
 void ring_cast_e_detonate_target(RingCastESpell *spell) {
     f32 rot[4];

@@ -4,11 +4,11 @@
 #include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void func_0012F9C0(ScriptBehavCtrl *ctrl, s32 channel);
 extern f32 entity_ctrl_dist_xz_to_target(ScriptBehavCtrl *ctrl);
 extern s32 entity_ctrl_get_target_band(ScriptBehavCtrl *ctrl);

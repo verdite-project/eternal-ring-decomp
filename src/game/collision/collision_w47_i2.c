@@ -1,6 +1,7 @@
 /* Collision entity part idle behavior (0x0013D688 - 0x0013D7A3). */
 #include "common.h"
 #include "collision/collision_w47_i.h"
+#include "game/entity.h"
 
 // match: caller passes anchor_buf and volume ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(CollisionW47ICtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
@@ -8,7 +9,6 @@ extern s32 entity_act_c_blend_or_play(CollisionW47ICtrl *ctrl, s32 channel, s32 
         s16 blend, f32 blend_speed, s32 loop);
 extern void collision_w31_f_reset_motion_timers(CollisionW47ICtrl *ctrl);
 extern s32 func_0013D838(CollisionW47ICtrl *ctrl);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 
 void collision_w47_i_part_idle(CollisionW47ICtrl *ctrl) {
     s32 timer;

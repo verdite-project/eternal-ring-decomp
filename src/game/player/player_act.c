@@ -1,6 +1,7 @@
 /* Player spell projectile tracking update and camera-relative rotation. */
 #include "common.h"
 #include "player/player_act.h"
+#include "game/player.h"
 
 extern void player_w48_g_reflect_target_spell(SpellProjectile *spell);
 extern SpellProjectile *func_00193020(SpellProjectile *self, s32 team);

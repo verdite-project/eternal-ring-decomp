@@ -2,6 +2,8 @@
 #include "effect/effect_ops.h"
 #include "entity/entity_ops.h"
 #include "math/vec_math.h"
+#include "game/effect.h"
+#include "game/math.h"
 
 void effect_free_voice_cb(EffectController *ctrl) {
     entity_free_voice((EntitySlot *)ctrl, 0);

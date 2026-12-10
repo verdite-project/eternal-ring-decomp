@@ -7,6 +7,7 @@
 #ifndef __mips__
 #include "sdk/math.h"
 #include "sdk/string.h"
+#include "game/math.h"
 
 static f32 s_vu0_vf[32][4] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },

@@ -1,6 +1,7 @@
 /* Sub-menu fullscreen overlay quad draw helper (0x00101C00 - 0x00101CC0). */
 #include "common.h"
 #include "core/core_w44_b.h"
+#include "game/core.h"
 
 void core_w44_b_draw_menu_overlay(void) {
     s32 color[4];

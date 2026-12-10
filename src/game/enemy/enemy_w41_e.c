@@ -1,6 +1,7 @@
 /* Wyvern boss close-range combo attack step handler (0x00156420 - 0x00156677). */
 #include "common.h"
 #include "enemy/enemy_w41_e.h"
+#include "game/entity.h"
 
 void enemy_w41_e_wyvern_combo_step(EnemyW41ECtrl *ctrl, EnemyW41EActor *actor) {
     // match: preserves retail 0x10-byte stack frame slot at 0x0($sp) and epilogue layout

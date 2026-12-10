@@ -1,6 +1,7 @@
 /* Stage overlay queue shift helper. */
 #include "common.h"
 #include "core/game_sys.h"
+#include "game/core.h"
 
 void stage_shift_overlay_queue(void) {
     s32 i;

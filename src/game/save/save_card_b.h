@@ -35,14 +35,11 @@ extern sceCdRMode D_001F6BB0[];
 
 extern void func_001132B0(s32 entity);
 extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
-extern s32 script_get_target_entity(s32 kind, s32 index);
 void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd);
 void save_card_b_get_entity_bone_pos(SaveCardBCmd *cmd);
 void save_card_b_eval_sin(SaveCardBCmd *cmd);
 void save_card_b_eval_cos(SaveCardBCmd *cmd);
-void save_card_b_cd_init(void);
 s32 save_card_b_cd_search_file(const s8 *archive_path);
-void save_card_b_cd_seek_entry(s32 entry_index);
 void save_card_b_cd_seek_last(void);
 s32 save_card_b_cd_read_header(s32 start_sector, void *header_buf);
 #endif

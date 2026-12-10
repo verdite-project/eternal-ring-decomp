@@ -81,12 +81,10 @@ struct EntityAiCtrl {
     s8 ai_kind; /* 0x151 */
 };
 
-void entity_clamp_arena_pos(ModelInstance *actor);
 void entity_sentinel_spawn_wait(EntityAiCtrl *ctrl, ModelInstance *target);
 void entity_sentinel_idle_or_attack(EntityAiCtrl *ctrl, ModelInstance *target);
 void entity_sentinel_pursue_action(EntityAiCtrl *ctrl, ModelInstance *target);
 void entity_sentinel_stop_move(EntityAiCtrl *ctrl);
-void entity_sentinel_nop(void);
 void entity_sentinel_update(EntityAiCtrl *ctrl, ModelInstance *actor);
 s32 entity_sentinel_check_owner_hit(EntityAiCtrl *ctrl, EntityAiHitInfo *hit);
 void entity_sentinel_on_hit(EntityAiCtrl *ctrl);
@@ -128,5 +126,3 @@ extern u8 D_00330320[];
 extern f32 D_0035C070;
 extern f32 D_0035C074;
 #endif
-
-extern void entity_build_xz_basis(f32 (*mat)[4], f32 *target_pos, f32 *pos);

@@ -1,6 +1,7 @@
 /* Preload texture chunk table upload helper. */
 #include "common.h"
 #include "core/tex_preload.h"
+#include "game/core.h"
 
 extern char *Texture_UploadTableMode1(s32 guard_flag, char *base, s32 upload);
 

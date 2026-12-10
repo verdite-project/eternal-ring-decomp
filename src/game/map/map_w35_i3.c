@@ -2,8 +2,8 @@
 #include "common.h"
 #include "map/map_w35_i.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 extern void *func_0012C360(MapW35ICtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
 

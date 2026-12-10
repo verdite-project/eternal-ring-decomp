@@ -2,6 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_w39_a.h"
 #include "sdk/string.h"
+#include "game/enemy.h"
 
 void enemy_w39_a_activate_timer_a(EnemyW39AEffect *effect) {
     effect->active = 1;

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "sdk/eeregs.h"
 #include "item/item_w28_i.h"
+#include "game/item.h"
+#include "game/ring.h"
 
 void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y) {
     s32 coords[2][4];

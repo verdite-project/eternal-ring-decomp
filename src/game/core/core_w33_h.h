@@ -26,6 +26,4 @@ extern CoreW33HRenderWork player_render_work;
 extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern void Vector_Subtract(f32 *dst, f32 *lhs, f32 *rhs);
-void core_w33_h_apply_platform_delta(void);
-void core_w33_h_decay_camera_recoil(void);
 #endif

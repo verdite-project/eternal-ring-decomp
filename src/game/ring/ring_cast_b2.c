@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_b.h"
 #include "sdk/string.h"
+#include "game/ring.h"
 
 s32 ring_cast_b_sync_target_pos(RingCastBSpell *spell) {
     ActiveActorSlot *target_actor;

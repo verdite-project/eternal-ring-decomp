@@ -2,12 +2,12 @@
 #include "common.h"
 #include "map/map_zone_b.h"
 #include "actor.h"
+#include "game/entity.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapZoneBCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void *func_0012C360(MapZoneBCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern void func_0012F9C0(MapZoneBCtrl *ctrl, s32 channel);
 extern f32 entity_w31_d_turn_toward_target(MapZoneBCtrl *ctrl, f32 speed);

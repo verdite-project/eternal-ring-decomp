@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_act_c.h"
 #include "actor.h"
+#include "game/collision.h"
 
 extern s32 entity_act_d_is_past_anim_end(void *ctrl, s16 frame);
 extern void entity_act_e_deactivate(void *ctrl);

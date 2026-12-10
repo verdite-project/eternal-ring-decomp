@@ -1,5 +1,6 @@
 #include "common.h"
 #include "libdev/libdev_ops.h"
+#include "game/libdev.h"
 
 u32 *script_vm_skip_op(u32 *code_ptr) {
     u8 *bytes = (u8 *)code_ptr;

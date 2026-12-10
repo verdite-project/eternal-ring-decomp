@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sound/sound_w47_e.h"
+#include "game/sound.h"
 
 void sound_w47_e_build_item_list(void) {
     s32 i;

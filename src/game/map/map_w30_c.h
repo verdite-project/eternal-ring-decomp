@@ -27,12 +27,9 @@ typedef struct {
     f32 rise_accel; /* 0x0B0 */
 } MapW30CCtrl;
 
-void map_w30_c_nop_init(void);
 void map_w30_c_cleanup_voice(MapW30CCtrl *ctrl);
 void map_w30_c_enter_state_a(MapW30CCtrl *ctrl);
 void map_w30_c_fall_and_deactivate(MapW30CCtrl *ctrl);
-void map_w30_c_nop_hit(void);
-void map_w30_c_nop_die(void);
 void map_w30_c_clear_effect(MapW30CCtrl *ctrl);
 void map_w30_c_flyer_idle_setup(MapW30CCtrl *ctrl, ModelInstance *actor);
 #endif

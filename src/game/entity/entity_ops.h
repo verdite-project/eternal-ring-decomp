@@ -31,12 +31,7 @@ typedef struct {
     u8 sfx_params[4][2]; /* 0x150 */
 } EntitySlot;
 
-void entity_get_target_vec(f32 *out);
 void debug_tune_f32_default(TunerF32Field *entries, s32 count);
-s32 debug_adjust_f32(u16 buttons, u16 inc_mask, u16 dec_mask, f32 *target, s32 wrap, f32 step,
-        f32 min_val, f32 max_val);
-s32 debug_adjust_s32(u16 buttons, u16 inc_mask, u16 dec_mask, s32 *target, s32 step, s32 min_val,
-        s32 max_val, s32 wrap);
 s32 entity_motion_op_b540(EntitySlot *slot, s32 anim_id, s32 flags);
 s32 entity_motion_op_b5f8(EntitySlot *slot, s32 anim_id, s32 blend, s32 loop);
 s32 entity_motion_slot_b5f8(EntitySlot *slot, s32 idx, s32 blend);

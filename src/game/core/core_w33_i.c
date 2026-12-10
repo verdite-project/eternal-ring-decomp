@@ -1,6 +1,7 @@
 /* Bone and spell collision queries against player and actor bounds (0x00120C78 - 0x00120D9F). */
 #include "common.h"
 #include "core/core_w33_i.h"
+#include "game/core.h"
 
 void core_w33_i_noop(void) {}
 

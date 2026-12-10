@@ -38,7 +38,6 @@ struct MapW30BCtrl {
     f32 *target_pos; /* 0x130 */
 };
 
-void map_w30_b_nop(void);
 void map_w30_b_init(MapW30BCtrl *ctrl);
 void map_w30_b_special_action(MapW30BCtrl *ctrl, ModelInstance *actor);
 void map_w30_b_attack_action(MapW30BCtrl *ctrl);

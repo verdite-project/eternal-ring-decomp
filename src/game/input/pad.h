@@ -77,23 +77,7 @@ typedef struct {
     u8 open_slots[2];
 } PadSystem;
 
-int Pad_Init(int mode);
-int Pad_OpenPort(int port, int slot);
-void Pad_Update(void);
-int Pad_GetState(int port, int slot);
-int Pad_GetRequestState(int port, int slot);
 PadReport *Pad_GetReport(int port, int slot);
-int Pad_GetButtons(int port, int slot);
-int Pad_GetPressed(int port, int slot);
-int Pad_GetRepeated(int port, int slot);
-void Pad_SetRepeat(int port, int slot, u16 buttons, u16 delay, u16 interval);
-void Pad_ClearRepeat(int port, int slot, u16 buttons);
-void Pad_SetActuators(int port, int slot, u8 *values);
-void Pad_SetRumble(int port, int slot, int power);
-void Pad_RequestDigital(int port, int slot, int lock);
-int Pad_RequestAnalog(int port, int slot, int lock);
-int Pad_RequestPressure(int port, int slot);
-int Pad_GetMode(int port, int slot);
 
 extern s32 pad_enabled;
 extern s32 pad_buttons_pressed;

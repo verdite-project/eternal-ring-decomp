@@ -1,8 +1,9 @@
 /* Ring bind hold/fade, target hide/release, and seal init/dispatch handlers. */
 #include "common.h"
 #include "ring/ring_act.h"
+#include "game/gfx.h"
+#include "game/ring.h"
 
-extern void tex_ops_a_select_anim_slot(s32 entity, s32 param);
 extern void func_001132B0(s32 entity);
 extern s32 ring_cast_i_sync_target_pos(RingActSpell *spell);
 

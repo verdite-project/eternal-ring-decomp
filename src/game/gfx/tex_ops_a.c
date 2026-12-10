@@ -2,6 +2,7 @@
 #include "common.h"
 #include "sdk/eeregs.h"
 #include "gfx/tex_ops_a.h"
+#include "game/gfx.h"
 
 void tex_ops_a_load_vram_pair(s32 use_alt) {
     sceGsLoadImage load_img;

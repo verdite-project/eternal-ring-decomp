@@ -1,6 +1,7 @@
 /* Spell projectile 3D, ground-following, and ballistic movement helpers. */
 #include "common.h"
 #include "item/item_menu.h"
+#include "game/item.h"
 
 extern s32 func_00121438(f32 *pos, f32 *out_y);
 extern s32 func_0017C3D8(MenuSpellSlot *spell);

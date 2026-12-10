@@ -42,9 +42,7 @@ extern u8 D_0185C700[];
 extern u8 D_018BC700[];
 extern u32 memory_work_buf_primary[];
 
-void Memory_InitArenas(void);
 void Memory_ZeroWords(void *dst, s32 word_count);
-void Memory_CopyWords(void *dst, const void *src, s32 word_count);
 void Memory_ResetArenas(void);
 void Memory_ConfigureArenas(s32 reset_defaults);
 #endif

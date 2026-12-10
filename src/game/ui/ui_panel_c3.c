@@ -1,6 +1,7 @@
 /* Cyclone spell initialization and dispatch (part 3: 0x001B1198 - 0x001B1200). */
 #include "common.h"
 #include "ui/ui_panel_c.h"
+#include "game/sound.h"
 
 void ui_panel_c_init_cyclone(UiPanelCSpell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

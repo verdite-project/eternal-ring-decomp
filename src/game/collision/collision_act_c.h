@@ -36,9 +36,6 @@ struct CollisionActCCtrl {
 s32 collision_act_c_ease_tail_pitch_zero(CollisionActCCtrl *ctrl, ModelInstance *actor, f32 rate);
 void collision_act_c_calc_head_target(f32 *out_pos, CollisionActCCtrl *ctrl, ModelInstance *actor);
 void collision_act_c_debug_move_head(f32 *out_pos, CollisionActCCtrl *ctrl, ModelInstance *actor);
-void collision_act_c_clamp_bone_euler(
-        f32 *out_euler, f32 *dir, f32 max_pitch, f32 max_yaw, f32 unused_roll);
-void collision_act_c_part_idle(void);
 void collision_act_c_part_update(CollisionActCCtrl *ctrl, ModelInstance *actor);
 void collision_act_c_part_on_hit(CollisionActCCtrl *ctrl);
 

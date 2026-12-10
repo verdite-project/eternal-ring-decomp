@@ -4,12 +4,14 @@
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/map.h"
+#include "game/math.h"
 
 extern s32 effect_sfx_and_step_motion(MapZoneCCtrl *ctrl, s32 anim_base, s32 part_mask);
 extern s32 entity_act_c_blend_or_play(
         MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern void entity_act_c_step_ctrl_masked(MapZoneCCtrl *ctrl, s32 channel_mask);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 // match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
 extern void entity_set_step_state(MapZoneCCtrl *ctrl, void *handler, s32 wait_limit);
 extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);

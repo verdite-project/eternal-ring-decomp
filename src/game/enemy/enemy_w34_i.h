@@ -46,15 +46,11 @@ extern sceVu0FMATRIX D_001FF180;
 extern const Vec4 D_00354D70;
 
 void enemy_w34_i_burst_init_b(EnemyW34IParticle *particle);
-void enemy_w34_i_noop_a(void);
 void enemy_w34_i_rise_init(EnemyW34IParticle *particle);
 void enemy_w34_i_rise_update(EnemyW34IParticle *particle);
 void enemy_w34_i_orbit_init(EnemyW34IParticle *particle);
 void enemy_w34_i_orbit_update(EnemyW34IParticle *particle);
 void enemy_w34_i_spray_init_b(EnemyW34IParticle *particle);
-void enemy_w34_i_noop_b(void);
-void enemy_w34_i_noop_c(void);
 void enemy_w34_i_neg_rot_init(EnemyW34IParticle *particle);
-void enemy_w34_i_noop_d(void);
 void enemy_w34_i_matrix_fade_init(EnemyW34IParticle *particle);
 #endif

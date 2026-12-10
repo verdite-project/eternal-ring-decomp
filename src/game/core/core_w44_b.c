@@ -1,6 +1,8 @@
 /* Stage model, texture table, and spell slot archive initialization (0x00100E00 - 0x00100EC0). */
 #include "common.h"
 #include "core/core_w44_b.h"
+#include "game/core.h"
+#include "game/item.h"
 
 void core_w44_b_init_stage_resources(void) {
     s32 slot_idx;

@@ -108,9 +108,6 @@ void enemy_debug_menu_edit_scale(
 void enemy_debug_menu_edit_transform(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl);
 void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl);
 void enemy_debug_menu_reset_pose(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl);
-void enemy_debug_menu_noop(void);
-void shockwave_update_all(void);
-void shockwave_init_none(void);
 void shockwave_init_expand_3d(ShockwaveEffect *wave);
 void shockwave_init_ring_rise(ShockwaveEffect *wave);
 void shockwave_init_ring_fade(ShockwaveEffect *wave);
@@ -118,11 +115,8 @@ void shockwave_update_push_3d(ShockwaveEffect *wave);
 void shockwave_update_expand_3d(ShockwaveEffect *wave);
 void shockwave_update_ring_rise(ShockwaveEffect *wave);
 void shockwave_update_ring_fade(ShockwaveEffect *wave);
-void shockwave_clear_all(void);
 void particle_dispatch_init(ParticleEffect *particle);
-void particle_update_all(void);
 void particle_init_flash(ParticleEffect *particle);
-void particle_update_noop(void);
 void particle_init_orbit(ParticleEffect *particle);
 void particle_update_reset_color(ParticleEffect *particle);
 

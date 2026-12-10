@@ -1,6 +1,7 @@
 /* Memory card format helper. */
 #include "common.h"
 #include "ui/ui_ops.h"
+#include "game/ui.h"
 
 /* Issues an asynchronous memory card format request. */
 s32 McSave_FormatCard(void) {

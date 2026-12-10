@@ -1,8 +1,8 @@
 /* Target engagement check for flying collision-action entities (0x0013DEE8 - 0x0013DF8F). */
 #include "common.h"
 #include "collision/collision_w36_b.h"
+#include "game/math.h"
 
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern s32 collision_act_a_has_active_track(CollisionW36BCtrl *ctrl);
 extern s32 entity_ctrl_get_target_band(void *ctrl);
 // match: caller passes 0 (NULL) as s32 for optional f32 * out-vector

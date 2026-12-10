@@ -2,13 +2,13 @@
 #include "common.h"
 #include "collision/collision_ops.h"
 #include "actor.h"
+#include "game/entity.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
 extern void entity_actor_move_forward(void *actor, f32 speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern f32 entity_ctrl_abs_target_angle(void *ctrl, f32 *pos);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
@@ -17,7 +17,6 @@ extern s32 entity_w31_d_pick_step_handler(void *ctrl, s32 weight, void *handler_
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern s32 entity_act_d_rand_percent(void);
 extern void map_w37_d_colossus_melee_attack(ColossusCtrl *ctrl, ModelInstance *actor);
 extern void map_w37_d_colossus_beam_attack(ColossusCtrl *ctrl, ModelInstance *actor);
 extern void map_w37_d_colossus_hover_wait(ColossusCtrl *ctrl);

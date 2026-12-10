@@ -2,8 +2,8 @@
 #include "common.h"
 #include "core/game.h"
 #include "save/save_ops.h"
-
-extern void item_w44_h_draw_footer_icons(s32 mode);
+#include "game/item.h"
+#include "game/save.h"
 
 s32 McSave_ShowFormatFailed(void) {
     s32 result = 0;

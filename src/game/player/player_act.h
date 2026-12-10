@@ -49,10 +49,8 @@ struct SpellProjectile {
 } __attribute__((aligned(8)));
 
 void player_spell_track_update(SpellProjectile *spell);
-void player_spell_rotate_dir_a(f32 *vec, f32 angle);
 void player_spell_orb_init(SpellProjectile *spell);
 void player_spell_orb_update(SpellProjectile *spell);
-void player_spell_rotate_dir_b(f32 *vec, f32 angle);
 void player_spell_burst_init(SpellProjectile *spell);
 void player_spell_storm_init(SpellProjectile *spell);
 void player_spell_storm_update(SpellProjectile *spell);

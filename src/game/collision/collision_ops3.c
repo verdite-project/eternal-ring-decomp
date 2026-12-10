@@ -1,9 +1,9 @@
 /* Sentry scout death callback and cooldown helpers (0x00143230 - 0x001432D8). */
 #include "common.h"
 #include "collision/collision_ops.h"
+#include "game/entity.h"
 
 extern s32 effect_burst_run(void *ctrl, void *target);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
 void sentry_scout_on_death(SentryScoutCtrl *ctrl, void *target) {

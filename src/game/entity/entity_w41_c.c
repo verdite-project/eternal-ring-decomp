@@ -1,6 +1,7 @@
 /* Player HP, MP, and elemental level recovery helpers (0x0012B020 - 0x0012B0D0). */
 #include "common.h"
 #include "entity/entity_w41_c.h"
+#include "game/entity.h"
 
 void entity_w41_c_add_hp(s32 amount) {
     game_work_state.cur_hp += amount;

@@ -1,6 +1,7 @@
 /* CD stream request helpers, no-op stubs, and sine-eased point interpolation. */
 #include "common.h"
 #include "item/item_act_g.h"
+#include "game/item.h"
 
 void item_act_g_play_cancel_sfx(s32 sfx_id) {
     sound_ops_a_play_se_simple(sfx_id, 0x3C0080);

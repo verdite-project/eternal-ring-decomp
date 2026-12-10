@@ -80,7 +80,6 @@ s32 mapobj_flyer_is_idle_state(MapObjBehavCtrl *ctrl);
 s32 mapobj_flyer_get_alert_level(MapObjBehavCtrl *ctrl);
 s32 mapobj_flyer_play_anim_a(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed);
 s32 mapobj_flyer_play_anim_b(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed);
-void mapobj_flyer_tilt_wings(ModelInstance *actor, f32 pitch_angle);
 void mapobj_flyer_set_goal_pos(MapObjBehavCtrl *ctrl, f32 pos_x, f32 pos_y, f32 pos_z);
 void mapobj_flyer_set_orbit_goal(MapObjBehavCtrl *ctrl, f32 angle, f32 height, f32 radius);
 void mapobj_flyer_start_death(MapObjBehavCtrl *ctrl);
@@ -92,7 +91,6 @@ void mapobj_drake_set_aim_target(MapObjBehavCtrl *ctrl, f32 y_offset);
 void mapobj_drake_emit_breath(MapObjBehavCtrl *ctrl, ModelInstance *actor);
 s32 mapobj_leap_move_step(
         MapObjBehavCtrl *ctrl, ModelInstance *actor, MapObjBehavMoveCfg *move_cfg);
-s32 mapobj_behav_get_default_mode(void);
 
 extern u8 D_0032FFF0[];
 extern f32 D_0035BED4;

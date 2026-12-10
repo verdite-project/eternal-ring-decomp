@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w47_d.h"
 #include "actor.h"
+#include "game/math.h"
 
 s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, EntityW47DCtrl *ctrl, f32 *target_pos) {
     f32 clamped_pos[4];

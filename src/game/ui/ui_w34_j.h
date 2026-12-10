@@ -31,16 +31,4 @@ extern void item_w44_c_copy_block64(void *src, void *dst);
 void ui_w34_j_spell_a_init(UiW34JSpell *spell);
 void ui_w34_j_spell_b_init(UiW34JSpell *spell);
 void ui_w34_j_spell_c_init(UiW34JSpell *spell);
-void ui_w34_j_noop_a(void);
-void ui_w34_j_noop_b(void);
-void ui_w34_j_noop_c(void);
-void ui_w34_j_noop_d(void);
-void ui_w34_j_noop_e(void);
-void ui_w34_j_noop_f(void);
-void ui_w34_j_noop_g(void);
-void ui_w34_j_noop_h(void);
-void ui_w34_j_noop_i(void);
-void ui_w34_j_noop_j(void);
-void ui_w34_j_noop_k(void);
-void ui_w34_j_noop_l(void);
 #endif

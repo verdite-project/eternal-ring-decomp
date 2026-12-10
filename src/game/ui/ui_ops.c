@@ -1,6 +1,7 @@
 /* CD archive polling and memory card initialization. */
 #include "common.h"
 #include "ui/ui_ops.h"
+#include "game/ui.h"
 
 /* Polls CDVD transfer completion without blocking. */
 s32 CdArchive_PollSync(void) {

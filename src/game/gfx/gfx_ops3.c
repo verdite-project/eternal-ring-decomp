@@ -2,6 +2,7 @@
 #include "common.h"
 #include "gfx/gfx_ops.h"
 #include "sdk/string.h"
+#include "game/gfx.h"
 
 void gfx_spawn_stage_particles_c(void) {
     f32 pos[4];

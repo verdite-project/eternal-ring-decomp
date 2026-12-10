@@ -2,14 +2,13 @@
 #include "common.h"
 #include "map/map_w46_f.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val);
 extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapW46FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void *entity_w31_d_get_step_handler(MapW46FCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(MapW46FCtrl *ctrl, void *handler);
 extern void *entity_w41_b_set_band_step_handler(

@@ -22,9 +22,4 @@ extern EntityActBParticle menu_spell_slots[];
 extern s32 D_0035B81C;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
-void entity_act_b_nop_a(void);
-void entity_act_b_nop_b(void);
-void entity_act_b_clear_owner_particles(s32 owner_id);
-void entity_act_b_clear_particle_pool_b(void);
-void entity_act_b_set_light_colors(f32 *color0, f32 *color1, f32 *color2);
 #endif

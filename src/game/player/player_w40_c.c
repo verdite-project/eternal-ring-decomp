@@ -2,6 +2,7 @@
 #include "common.h"
 #include "player/player_w40_c.h"
 #include "sdk/string.h"
+#include "game/math.h"
 
 s32 player_w40_c_check_target_hit(PlayerW40CSpell *spell) {
     f32 work_vec[4];

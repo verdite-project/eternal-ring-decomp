@@ -73,7 +73,6 @@ s32 enemy_wyvern_check_dead(EnemyCtrl *ctrl);
 void enemy_wyvern_set_action(EnemyCtrl *ctrl, EnemyActionFn action_fn);
 void wind_zone_setup(WindZoneCtrl *wind, ModelInstance *actor);
 void wind_zone_think(WindZoneCtrl *wind, ModelInstance *actor);
-void enemy_debug_menu_init(void);
 void enemy_debug_menu_set_state(EnemyDebugMenu *menu, EnemyDebugMenuFn handler);
 
 extern f32 D_0035C134;

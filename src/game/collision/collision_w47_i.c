@@ -2,6 +2,8 @@
 #include "common.h"
 #include "collision/collision_w47_i.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/map_object.h"
 
 extern s32 entity_act_d_has_parent_id(CollisionW47ICtrl *ctrl, s32 target_id);
 extern void collision_w31_f_init_parts(CollisionW47ICtrl *ctrl);
@@ -15,8 +17,6 @@ extern void collision_w29_d_on_alert(CollisionW47ICtrl *ctrl);
 extern s32 collision_w29_d_check_guard(
         CollisionW47ICtrl *ctrl, ModelInstance *actor, void *hit_span);
 extern void func_0013CE28(CollisionW47ICtrl *ctrl, ModelInstance *actor);
-extern s32 mapobj_behav_get_default_mode(void);
-extern s32 effect_get_burst_count(void);
 extern void script_behav_boss_idle(CollisionW47ICtrl *ctrl);
 
 void collision_w47_i_boss_init(CollisionW47ICtrl *ctrl) {

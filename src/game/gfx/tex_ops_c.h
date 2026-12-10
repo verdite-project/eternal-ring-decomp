@@ -25,7 +25,4 @@ extern void *memset(void *dst, s32 fill, u32 size);
 extern f32 sqrtf(f32 value);
 extern s32 func_00114450(s32 entity, s32 param);
 s32 tex_ops_c_is_anim_finished(ModelInstance *model);
-void tex_ops_c_calc_part_angles(ModelInstance *model, s32 part_id, f32 *out_angles);
-void tex_ops_c_nop(void);
-void tex_ops_c_run_active_callbacks(void);
 #endif

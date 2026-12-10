@@ -1,6 +1,7 @@
 /* Item menu cursor target setup helpers. */
 #include "common.h"
 #include "item/item_act_a.h"
+#include "game/item.h"
 
 void item_act_a_set_cursor_target(s32 target_x, s32 target_y, s32 duration) {
     item_cursor_interp.start_x = D_0035C504;

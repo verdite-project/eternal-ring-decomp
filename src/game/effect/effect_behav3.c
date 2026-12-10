@@ -4,8 +4,10 @@
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/entity.h"
+#include "game/math.h"
 
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);

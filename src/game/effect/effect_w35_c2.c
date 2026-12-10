@@ -1,6 +1,7 @@
 /* Beam spell no-op callbacks (0x001866B8 - 0x001866C7). */
 #include "common.h"
 #include "effect/effect_w35_c.h"
+#include "game/effect.h"
 
 void effect_w35_c_beam_noop_a(void) {}
 

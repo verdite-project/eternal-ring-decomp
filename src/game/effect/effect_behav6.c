@@ -2,21 +2,19 @@
 #include "common.h"
 #include "effect/effect_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void entity_free_voice(EffectBehavCtrl *ctrl, s32 stop_flag);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         EffectBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_ctrl_apply_vertical_step(EffectBehavCtrl *ctrl, f32 delta_y);
-extern void entity_clamp_arena_pos(ModelInstance *actor);
 extern void entity_act_c_step_ctrl(EffectBehavCtrl *ctrl, ModelInstance *actor);
 extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern f32 func_0012CE88(EffectBehavCtrl *ctrl, s32 param);
 extern void func_0012DDA0(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-extern void entity_act_h_ease_f32_clamped(f32 *value, f32 target, f32 rate_up, f32 rate_down);
-extern s32 entity_act_h_add_clamped_f32(f32 *value, f32 target, f32 rate);
 extern s32 entity_w46_h_clamp_and_check_pos(f32 *param, EffectBehavCtrl *ctrl, f32 *pos);
 extern void entity_w44_e_set_strafe_velocity(EffectBehavCtrl *ctrl, f32 vel_x, f32 vel_z);
 extern f32 entity_w31_d_turn_toward_target(EffectBehavCtrl *ctrl, f32 speed);

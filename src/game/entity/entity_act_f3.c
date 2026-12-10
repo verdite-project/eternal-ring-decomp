@@ -2,6 +2,8 @@
 #include "common.h"
 #include "entity/entity_act_f.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
 
 void entity_act_f_launch_jump(EntityActFCtrl *ctrl) {
     f32 gravity;

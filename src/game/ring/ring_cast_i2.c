@@ -1,6 +1,7 @@
 /* Ring cast spell A update and seek helpers (0x001AB540 - 0x001AB6C8). */
 #include "common.h"
 #include "ring/ring_cast_i.h"
+#include "game/sound.h"
 
 void ring_cast_i_spell_a_update(RingCastISpell *spell) {
     D_0034C720[spell->state](spell);

@@ -2,12 +2,11 @@
 #include "common.h"
 #include "map/map_w39_e.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void effect_orb_choose_mode(MapW39ECtrl *ctrl);
 extern void effect_orb_set_linked_param(MapW39ECtrl *ctrl, f32 value);
 extern void effect_orb_steer_hover(MapW39ECtrl *ctrl, ModelInstance *actor);
-extern f32 entity_act_d_sin_quarter_turn(s32 step, s32 total);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void *func_0012C360(MapW39ECtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
 extern s32 enemy_w48_f_set_linked_progress(MapW39ECtrl *ctrl, f32 scale);
 

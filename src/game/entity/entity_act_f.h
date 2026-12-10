@@ -78,10 +78,7 @@ extern s32 rand(void);
 extern f32 cosf(f32 angle);
 extern f32 sinf(f32 angle);
 extern void Vector_Copy(f32 *dst, f32 *src);
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
-extern void entity_actor_move_strafe(ModelInstance *actor, f32 strafe_speed, f32 forward_speed);
-extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern s32 entity_ctrl_get_target_band(EntityActFCtrl *ctrl);
 extern f32 entity_ctrl_dist_xz_to_target(EntityActFCtrl *ctrl);
 extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
@@ -94,9 +91,6 @@ extern s32 entity_motion_op_b890(
 extern s32 entity_motion_op_b930(
         EntityActFCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern s32 entity_rand_signed_range(s32 min_val, s32 max_val);
-extern f32 entity_ping_pong_deg(
-        s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
 // match: caller passes target pos and volume ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(EntityActFCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_try_apply(EntityActFCtrl *ctrl, s32 mode);
@@ -105,7 +99,6 @@ extern void entity_act_c_step_ctrl(EntityActFCtrl *ctrl, ModelInstance *actor);
 extern f32 entity_w36_h_clamp_y(EntityActFCtrl *ctrl, f32 target_y);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EntityActFCtrl *ctrl, f32 *pos);
 extern f32 entity_w31_a_calc_target_yaw_diff(EntityActFCtrl *ctrl, f32 *pos);
-extern s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 gravity);
 extern void entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void func_0012F9C0(EntityActFCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(EntityActFCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
@@ -119,7 +112,6 @@ extern s32 entity_w31_d_pick_step_handler(
 extern void *entity_w31_d_get_step_handler(EntityActFCtrl *ctrl);
 extern s32 entity_w41_b_set_band_step_handler(
         EntityActFCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern f32 entity_act_d_sin_quarter_turn(s32 elapsed, s32 duration);
 extern void entity_w42_h_select_band_action(EntityActFCtrl *ctrl, ModelInstance *actor);
 extern void func_00133458(EntityActFCtrl *ctrl, ModelInstance *actor);
 extern void func_00133A60(EntityActFCtrl *ctrl, ModelInstance *actor);

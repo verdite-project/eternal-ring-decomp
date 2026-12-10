@@ -33,6 +33,4 @@ extern GameLoopDActorSlot active_actor_slots[0x40];
 extern GameLoopDStageControl *stage_control;
 
 extern void Vector_Copy(void *dst, void *src);
-void game_loop_d_sync_actor_saved_camera(void);
-void game_loop_d_sync_actor_camera(void);
 #endif

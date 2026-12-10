@@ -2,12 +2,12 @@
 #include "common.h"
 #include "map/map_w49_e.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_act_c_blend_or_play(MapW49ECtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_ctrl_get_target_band(MapW49ECtrl *ctrl);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w31_d_queue_step_handler(MapW49ECtrl *ctrl, void *handler);
 extern f32 entity_w31_d_turn_toward_target(MapW49ECtrl *ctrl, f32 speed);
 extern void map_w31_b_rise_step(MapW49ECtrl *ctrl, ModelInstance *actor);

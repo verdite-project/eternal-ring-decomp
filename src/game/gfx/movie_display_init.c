@@ -3,6 +3,7 @@
 #include "gfx/gs.h"
 #include "sdk/eeregs.h"
 #include "sdk/libgraph.h"
+#include "game/gfx.h"
 
 static u32 movie_init_display_packet[0x50];
 s32 movie_idle_vblanks = 0;

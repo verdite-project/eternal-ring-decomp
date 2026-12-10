@@ -2,10 +2,11 @@
 #include "effect/effect_ops.h"
 #include "entity/entity_ops.h"
 #include "actor.h"
+#include "game/effect.h"
+#include "game/entity.h"
 
 extern s32 entity_act_c_blend_or_play(EffectController *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
-extern void entity_dir_xz_from_player(f32 *out_dir, f32 *pos);
 extern void entity_act_e_deactivate(EffectController *ctrl);
 extern s32 func_001500C8(EffectController *ctrl, s32 anim_base, s32 part_mask);
 

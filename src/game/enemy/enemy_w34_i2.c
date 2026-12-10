@@ -2,6 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_w34_i.h"
 #include "sdk/math.h"
+#include "game/enemy.h"
 
 void enemy_w34_i_spray_init_b(EnemyW34IParticle *particle) {
     f32 target_scale;

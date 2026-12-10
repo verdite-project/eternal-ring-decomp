@@ -41,7 +41,6 @@ extern void Vector_Subtract(void *dst, void *lhs, void *rhs);
 extern s32 entity_w36_h_clamp_pos_xz_box(f32 *out_pos, EntityW30ECtrl *ctrl, f32 *target_pos);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EntityW30ECtrl *ctrl, f32 *pos);
 extern void *func_0012C360(EntityW30ECtrl *ctrl, s32 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
-extern void entity_w45_e_dir_to_wrapped_angles(f32 *out_rot, f32 *dir);
 s32 entity_w30_e_is_point_in_front(EntityW30EActor *actor, f32 *point);
 s32 entity_w30_e_is_target_visible(EntityW30ECtrl *ctrl);
 s32 entity_w30_e_has_bone_state_in_range(

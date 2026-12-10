@@ -2,6 +2,7 @@
 #include "common.h"
 #include "gfx/tex_ops_c.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 void tex_ops_c_nop(void) {}
 

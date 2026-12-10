@@ -23,5 +23,4 @@ extern void sceGsResetPath(void);
 extern void sceGsResetGraph(s16 mode, s16 interlace, s16 out_mode, s16 frame_mode);
 extern s32 sceSdRemoteInit(void);
 extern void sceSifInitIopHeap(void);
-void Boot_InitHardware(void);
 #endif

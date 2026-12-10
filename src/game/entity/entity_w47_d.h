@@ -13,8 +13,5 @@ typedef struct {
 } EntityW47DCtrl;
 
 extern void Vector_Copy(void *dst, void *src);
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
-extern void Vu0_SetModelMatrix(void *matrix, void *vec);
 s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, EntityW47DCtrl *ctrl, f32 *target_pos);
-s32 entity_w47_d_project_check_bounds(f32 *world_pos, s32 half_w, s32 half_h);
 #endif

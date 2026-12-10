@@ -22,6 +22,4 @@ typedef struct {
 } GfxW32GGifPacket;
 
 extern void FlushCache(s32 mode);
-void gfx_w32_g_copy_vram_1_to_0(void);
-void gfx_w32_g_copy_vram_0_to_1(void);
 #endif

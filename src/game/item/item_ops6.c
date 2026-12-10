@@ -2,6 +2,8 @@
 #include "sdk/eekernel.h"
 #include "sdk/libgraph.h"
 #include "sdk/libsdr.h"
+#include "game/item.h"
+#include "game/sound.h"
 
 void Sound_ResetSpuAndReinit(void) {
     sceSdRemote(1, 0x8010, 0x800, 0xFCC);

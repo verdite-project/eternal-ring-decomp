@@ -4,6 +4,7 @@
 #include "save/save_ops.h"
 #include "sdk/eekernel.h"
 #include "sdk/stdio.h"
+#include "game/save.h"
 
 extern s32 func_001C5188(MovieVideoDecoder *decoder, MovieReadBuffer *read_buf, s32 file_fd,
         s32 file_size, s32 allow_skip);

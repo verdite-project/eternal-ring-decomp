@@ -39,10 +39,6 @@ extern void func_00162E28(EnemyW39AEffect *effect);
 extern void func_00163158(EnemyW39AEffect *effect);
 void enemy_w39_a_activate_timer_a(EnemyW39AEffect *effect);
 void enemy_w39_a_steer_orbit_step(EnemyW39AEffect *effect);
-void enemy_w39_a_noop_a(void);
-void enemy_w39_a_noop_b(void);
 void enemy_w39_a_activate_timer_b(EnemyW39AEffect *effect);
-void enemy_w39_a_noop_c(void);
-void enemy_w39_a_noop_d(void);
 void enemy_w39_a_step_scatter(EnemyW39AEffect *effect);
 #endif

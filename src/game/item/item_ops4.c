@@ -1,4 +1,5 @@
 #include "item/item_ops.h"
+#include "game/item.h"
 
 void Sound_BeginBgmFadeOut(void) {
     if (bgm_driver_state->current_slot != -1) {

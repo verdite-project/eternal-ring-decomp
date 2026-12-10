@@ -1,6 +1,7 @@
 /* Primary map object aim and action state helpers (0x0014C748 - 0x0014C820). */
 #include "map_object/mapobj_ops.h"
 #include "actor.h"
+#include "game/map_object.h"
 
 extern s32 entity_act_c_blend_or_play(
         MapObjCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);

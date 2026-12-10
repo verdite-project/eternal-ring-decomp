@@ -3,8 +3,8 @@
 #include "effect/effect_behav.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern s32 entity_act_c_get_anim_duration(ModelInstance *actor, s32 param);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_00152980(EffectBehavCtrl *ctrl, ModelInstance *actor);
 

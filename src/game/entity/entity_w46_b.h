@@ -50,7 +50,6 @@ extern s32 entity_act_c_step_blend_and_play(
 // match: retail caller passes speed before trailing s32 loop in $f12
 extern s32 entity_act_c_try_play_anim(
         EntityW46BCtrl *ctrl, s32 channel, s32 anim_id, f32 speed, s32 loop);
-extern f32 entity_act_d_abs_turn_step(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern void entity_act_e_dispatch_actor_action(EntityW46BCtrl *ctrl);
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 extern s32 entity_ctrl_get_target_band(EntityW46BCtrl *ctrl);
@@ -62,12 +61,8 @@ extern s32 entity_lerp_actor_yaw(
 extern s32 entity_motion_op_b890(
         EntityW46BCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
-extern s32 entity_rand_signed_range(s32 min_val, s32 max_val);
 // match: retail caller passes s32 return of entity_rand_range without s16 cast
 extern void entity_set_step_state(EntityW46BCtrl *ctrl, void *handler, s32 timer);
-extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(
-        ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 extern s32 entity_w31_d_queue_step_handler(EntityW46BCtrl *ctrl, void *handler);
 extern void entity_w37_e_combat_advance(EntityW46BCtrl *ctrl, ModelInstance *actor);
 extern void entity_w37_e_recover_push(EntityW46BCtrl *ctrl, ModelInstance *actor);

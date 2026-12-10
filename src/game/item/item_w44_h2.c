@@ -1,6 +1,7 @@
 /* Item menu icon flag setters and footer icon rendering helper. */
 #include "common.h"
 #include "item/item_w44_h.h"
+#include "game/item.h"
 
 void item_w44_h_clear_icon_flag(void) {
     D_0035C4E8 = 0;

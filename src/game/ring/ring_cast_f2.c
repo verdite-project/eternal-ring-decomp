@@ -3,6 +3,7 @@
 #include "ring/ring_cast_f.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "game/math.h"
 
 void ring_cast_f_place_target_a(RingCastFSpell *spell, f32 *out_pos, f32 dist) {
     ActiveActorSlot *target_slot;

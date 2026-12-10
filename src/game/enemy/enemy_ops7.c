@@ -1,6 +1,7 @@
 /* Wind zone controller think callback and enemy debug menu init. */
 #include "enemy/enemy_ops.h"
 #include "actor.h"
+#include "game/enemy.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);

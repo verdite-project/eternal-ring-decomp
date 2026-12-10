@@ -1,6 +1,7 @@
 /* Acceleration frame count and float sign helpers. */
 #include "common.h"
 #include "save/save_ui_a.h"
+#include "game/save.h"
 
 s32 save_ui_a_calc_accel_frames(f32 step, f32 target_dist) {
     s32 count = 0;

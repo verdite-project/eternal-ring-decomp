@@ -63,17 +63,4 @@ extern u8 D_00356550[];
 extern void FlushCache(s32 mode);
 /* match: func_001C16C0 returns s32 busy status (boot_data.c/texture_upload.c ignore return) */
 extern s32 func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
-s32 CdArchive_PollSync(void);
-s32 CdArchive_UpdateRead(void);
-void CdArchive_WaitAll(void);
-void McSave_InitWork(s32 port, s32 mode);
-s32 McSave_RequestCardInfo(void);
-s32 McSave_RequestDir(void);
-void McSave_Noop(void);
-s32 McSave_OpenWriteFile(char *path);
-s32 McSave_OpenReadFile(char *path);
-s32 McSave_WriteFile(void *buf, s32 size);
-s32 McSave_ReadFile(void *buf, s32 size);
-s32 McSave_CloseFile(void);
-s32 McSave_FormatCard(void);
 #endif

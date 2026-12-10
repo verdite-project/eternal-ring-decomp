@@ -1,4 +1,6 @@
 #include "script/event_ops.h"
+#include "game/gfx.h"
+#include "game/script.h"
 
 void script_op_stop(ScriptOpContext *cmd) {
     cmd->active = 0;

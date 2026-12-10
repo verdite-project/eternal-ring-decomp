@@ -3,6 +3,8 @@
 #include "entity/entity_util.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
 
 extern s32 func_0012D600(
         f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);

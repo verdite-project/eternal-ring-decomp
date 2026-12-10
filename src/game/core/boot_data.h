@@ -17,9 +17,6 @@ typedef struct {
     s32 pad0C; /* 0x0C */
 } CommonArchiveEntry;
 
-void Boot_InitSubsystems(void);
-void Boot_LoadCommonArchive(u8 *archive_buf);
-
 extern u8 common_archive_buf[];
 extern u8 *common_archive_ptr;
 extern u8 *item_info_table;

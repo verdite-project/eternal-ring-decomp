@@ -2,6 +2,7 @@
 #include "gfx/movie.h"
 #include "sdk/eekernel.h"
 #include "sdk/sifrpc.h"
+#include "game/gfx.h"
 
 int Movie_SendToIop(void *dest, void *src, int size) {
     sceSifDmaData dma;

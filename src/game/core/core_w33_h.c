@@ -1,6 +1,7 @@
 /* Player platform delta application and camera recoil decay helpers (0x0011C518 - 0x0011C61B). */
 #include "common.h"
 #include "core/core_w33_h.h"
+#include "game/core.h"
 
 void core_w33_h_apply_platform_delta(void) {
     f32 delta[8];

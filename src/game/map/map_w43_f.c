@@ -1,12 +1,12 @@
 /* Enemy ambush wait step handler (0x001475E0 - 0x001476FF). */
 #include "common.h"
 #include "map/map_w43_f.h"
+#include "game/entity.h"
 
 extern s32 entity_ctrl_get_target_band(MapW43FCtrl *ctrl);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapW43FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w30_e_is_target_visible(MapW43FCtrl *ctrl);
 extern void *entity_w31_d_pick_step_handler(
         MapW43FCtrl *ctrl, s32 chance, void *handler_a, void *handler_b);

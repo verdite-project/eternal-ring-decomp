@@ -1,6 +1,7 @@
 /* Particle pool update loop. */
 #include "common.h"
 #include "item/item_w44_h.h"
+#include "game/item.h"
 
 void item_w44_h_update_particles(void) {
     s32 remaining;

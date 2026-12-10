@@ -6,8 +6,6 @@
 #include "gfx/packet.h"
 #include "sdk/libgraph.h"
 
-void DrawEnv_PutScreen(void);
-
 extern int context1_buffer_half;
 extern sceGsDBuff game_dbuff;
 #endif

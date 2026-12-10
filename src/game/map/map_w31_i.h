@@ -37,7 +37,6 @@ void map_w31_i_set_cb_a(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
 void map_w31_i_set_cb_c(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
 void map_w31_i_set_cb_c_if_changed(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
 void map_w31_i_update_flyer(MapW31ICtrl *ctrl, ModelInstance *actor);
-void map_w31_i_update_wings(ModelInstance *actor);
 
 extern u32 game_frame_counter;
 extern f32 D_0035BEA8;

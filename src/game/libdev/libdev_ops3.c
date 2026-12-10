@@ -1,5 +1,6 @@
 #include "common.h"
 #include "libdev/libdev_ops.h"
+#include "game/libdev.h"
 
 void craft_clear_preview(void) {
     u32 *words = (u32 *)&craft_preview_result;

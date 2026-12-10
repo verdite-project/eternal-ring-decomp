@@ -2,6 +2,7 @@
 #include "common.h"
 #include "gfx/gfx_w28_c.h"
 #include "sdk/libgraph.h"
+#include "game/gfx.h"
 
 void gfx_w28_c_draw_center_flash_quad(void) {
     s32 color[4];

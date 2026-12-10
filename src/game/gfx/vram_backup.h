@@ -30,6 +30,4 @@ extern s32 sceGsExecStoreImage(sceGsStoreImage *transfer, void *dst);
 extern void sceGsSetDefLoadImage(sceGsLoadImage *transfer, s16 vram_addr, s16 buf_width,
         s16 pixel_mode, s16 origin_x, s16 origin_y, s16 width, s16 height);
 extern s32 sceGsExecLoadImage(sceGsLoadImage *transfer, const void *src);
-void Vram_SaveTexturePages(void);
-void Vram_RestoreTexturePages(void);
 #endif

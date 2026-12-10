@@ -2,8 +2,8 @@
 #include "common.h"
 #include "effect/effect_behav.h"
 #include "actor.h"
+#include "game/ring.h"
 
-extern void ring_update_prompt_param(s32 slot_idx, s32 item_id, f32 scale);
 extern s32 entity_w41_b_has_entity_id(EffectBehavCtrl *ctrl, s32 entity_id);
 extern s32 enemy_w44_i_count_active_spawns(EffectBehavCtrl *ctrl);
 

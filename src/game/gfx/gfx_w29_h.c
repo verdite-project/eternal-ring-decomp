@@ -1,6 +1,8 @@
 /* Batch screen-space vertex projection helper. */
 #include "common.h"
 #include "gfx/gfx_w29_h.h"
+#include "game/gfx.h"
+#include "game/math.h"
 
 void gfx_w29_h_project_vertices(sceVu0FVECTOR *dst, sceVu0FVECTOR *src, s32 count) {
     s32 batch;

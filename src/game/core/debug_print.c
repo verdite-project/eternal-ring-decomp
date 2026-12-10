@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/debug_print.h"
 #include "sdk/stdio.h"
+#include "game/core.h"
 
 void Debug_ClearPadFlag(void) {
     pad_enabled = 0;

@@ -1,6 +1,7 @@
 /* Effect slot pool clearing helper. */
 #include "common.h"
 #include "core/game_loop_c.h"
+#include "game/core.h"
 
 void game_loop_c_clear_effect_slots(void) {
     u8 *slot;

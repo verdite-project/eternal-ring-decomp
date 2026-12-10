@@ -40,7 +40,6 @@ extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EnemyActCCtrl *ctrl, f32 *po
 extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void func_0012DDA0(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-extern f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(EnemyActCCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(EnemyActCCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
@@ -50,13 +49,10 @@ extern void *entity_w31_d_get_step_handler(EnemyActCCtrl *ctrl);
 extern s32 entity_w41_b_set_band_step_handler(
         EnemyActCCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
-extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern s32 entity_lerp_actor_yaw(
         EnemyActCCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 extern void entity_set_step_state();
-extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_ctrl_get_target_band(EnemyActCCtrl *ctrl);
-extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern s32 effect_push_and_step_motion(EnemyActCCtrl *ctrl, s32 anim_base, s32 part_mask);
 extern void func_00154DD8(EnemyActCCtrl *ctrl, ModelInstance *actor);
 extern void func_001554F8(EnemyActCCtrl *ctrl, ModelInstance *actor);

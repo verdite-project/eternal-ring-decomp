@@ -4,6 +4,8 @@
 #include "math/vu0.h"
 #include "sdk/string.h"
 #include "include_asm.h"
+#include "game/core.h"
+#include "game/math.h"
 
 void core_w43_i_init_player_render(void) {
     f32 zero_val = 0.0f;

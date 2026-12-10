@@ -1,6 +1,7 @@
 /* Player spell G initialization (0x00196498 - 0x00196533). */
 #include "common.h"
 #include "player/player_w49_h.h"
+#include "game/effect.h"
 
 void player_w49_h_spell_g_init(PlayerW49HSpell *spell) {
     f32 dist;

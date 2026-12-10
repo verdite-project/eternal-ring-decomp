@@ -2,6 +2,8 @@
 #include "gfx/gs_state.h"
 #include "gfx/gs.h"
 #include "core/display.h"
+#include "game/core.h"
+#include "game/gfx.h"
 
 void GsState_SetTexA(s32 ta0, s32 aem, s32 ta1) {
     u32 *cursor = D_01ADD9D0;

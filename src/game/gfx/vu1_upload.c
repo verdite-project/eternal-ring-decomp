@@ -3,6 +3,7 @@
 #include "sdk/eeregs.h"
 #include "sdk/libdma.h"
 #include "gfx/vu1_upload.h"
+#include "game/gfx.h"
 
 #define SEND_VU1_PROGRAM(program_addr)        \
     channel = sceDmaGetChan(1);               \

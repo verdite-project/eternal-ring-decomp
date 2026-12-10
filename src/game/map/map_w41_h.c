@@ -3,12 +3,12 @@
 #include "core/game.h"
 #include "map/map_w41_h.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void Vector_Copy(void *dst, void *src);
 extern s32 entity_act_c_blend_or_play(MapW41HCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern s32 entity_act_d_rand_percent(void);
 extern s32 entity_w31_d_queue_step_handler(MapW41HCtrl *ctrl, void *handler);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(MapW41HCtrl *ctrl, s32 channel);
