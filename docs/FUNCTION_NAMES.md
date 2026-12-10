@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 277 |
-| 1 | subsystem clear, exact role guessed | 77 |
+| 1 | subsystem clear, exact role guessed | 78 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -491,6 +491,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018AAE0` | `func_0018AAE0` - -> `BlastSpell_Update` 2 | kind 0x22 update (D_0034BD68), the blast BlastBoltSpell_Update spawns on a hit: each frame two blast sprites (0xA) round the reversed spell yaw and two sparks (0xE) |
 | 2026-12-10 | `0018B3E8` | `func_0018B3E8` - -> `TargetOrbSpell_Burst` 1 | kind 0x24 state 1 (D_0034C1A0[1]): follows the target, ends on func_0017C738 == 0x100, otherwise plays se 0x1FD and bursts a cross of ring sprites (0x17), a flash (0x22) and 32 sparks (2) |
 | 2026-12-10 | `00187640` | `func_00187640` - -> `ArcBurstSpell_Strike` 2 | kind 0x1A state 3 (D_0034C150[3]); same body as WaveSpell_Strike (target damage at timer 0x3C, flashes, spark burst at 0x2D, sparks pulled in from a sphere) with palettes 4/8 |
+| 2026-12-10 | `00188AA8` | `func_00188AA8` - -> `MarkSpell_Hold` 1 | kind 0x1C state 2 (D_0034C170[2]), entered from state 1 on a hit (timer 0x78, effect_w29_b_max_actor_mark): looping se 0x1F6 and effect_w29_b_set_spell_faction at timer 0x60, sparkle sprites, at timer 1 stops the loop and bursts six sparks |
 
 ## Functions
 
@@ -2007,6 +2008,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001882B8` | effect_w38_i_spell_init | 0 | inherited from the handover, not reviewed |
 | `00188308` | effect_w31_g_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `00188350` | MarkSpell_Charge | 1 | kind 0x1C state 0 (D_0034C170): the shared spell charge shape, starting a looping flight sound; its fly state marks the actor it hits (effect_w29_b_max_actor_mark) |
+| `00188AA8` | MarkSpell_Hold | 1 | kind 0x1C state 2 (D_0034C170[2]), entered from state 1 on a hit (timer 0x78, effect_w29_b_max_actor_mark): looping se 0x1F6 and effect_w29_b_set_spell_faction at timer 0x60, sparkle sprites, at timer 1 stops the loop and bursts six sparks |
 | `00189198` | effect_w34_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `001891C8` | effect_w34_a_spell_update | 0 | inherited from the handover, not reviewed |
 | `00189360` | effect_w34_a_spell_noop | 0 | inherited from the handover, not reviewed |

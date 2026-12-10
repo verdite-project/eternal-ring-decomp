@@ -158,6 +158,7 @@ void SpinSpell_Init(Spell *spell);
 void SpinSpell_Charge(Spell *spell);
 void SpinSpell_Fly(Spell *spell);
 void MarkSpell_Charge(Spell *spell);
+void MarkSpell_Hold(Spell *spell);
 void HoverOrbSpell_Charge(Spell *spell);
 void HoverOrbSpell_Land(Spell *spell);
 void GlowPillarSpell_FadeIn(Spell *spell);

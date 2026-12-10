@@ -2188,6 +2188,7 @@ SpinSpell_Fly = 0x001880B8; // type:func
 effect_w38_i_spell_init = 0x001882B8; // type:func
 effect_w31_g_spell_b_update = 0x00188308; // type:func
 MarkSpell_Charge = 0x00188350; // type:func
+MarkSpell_Hold = 0x00188AA8; // type:func
 effect_w34_a_spell_init = 0x00189198; // type:func
 effect_w34_a_spell_update = 0x001891C8; // type:func
 effect_w34_a_spell_noop = 0x00189360; // type:func
