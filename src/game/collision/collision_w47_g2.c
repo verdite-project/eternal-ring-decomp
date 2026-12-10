@@ -15,7 +15,7 @@ s32 collision_w47_g_steer_from_front_peer(ActorCtrl *ctrl, ModelInstance *actor)
     f32 max_turn;
     f32 clamped_rate;
 
-    if ((peer_root = func_001313A8(ctrl)) == NULL) {
+    if ((peer_root = Actor_FindRoot(ctrl)) == NULL) {
         return 0;
     }
 

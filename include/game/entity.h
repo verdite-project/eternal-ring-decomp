@@ -98,7 +98,7 @@ void entity_actor_calc_local_delta(f32 *out_delta, ModelInstance *actor, f32 *lo
 void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
-ActorCtrl *func_001313A8(ActorCtrl *ctrl);
+ActorCtrl *Actor_FindRoot(ActorCtrl *ctrl);
 f32 func_0012CE88(ActorCtrl *ctrl, s32 param);
 void entity_act_c_advance_ctrl_masked(ActorCtrl *ctrl, s32 channel_mask, s32 step_delta);
 void entity_act_c_advance_ctrl(ActorCtrl *ctrl, s32 step_delta);

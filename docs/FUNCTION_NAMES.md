@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 70 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 71 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 54 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
@@ -164,6 +164,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001570F8` | `func_001570F8` - -> `enemy_wyvern_aim_body_chain` 1 | the wyvern update (on_update set by func_00155CA8) fills seven points from bones 13-18 at ground height and passes them here; it aims bones 12-18 one after another, each from its parent bone, at the point mirrored through the bone, with per-bone limits and rates, rebuilding each bone matrix |
 | 2026-12-10 | `00158480` | `shockwave_spawn` 2 -> `Shockwave_Spawn` 2 | takes the first free entry of the 32-entry shockwave pool (D_00205B70, run by shockwave_update_all), fills type, position, direction, strength, radius and duration, calls the type init from D_003306D8 and returns the entry (NULL when full) |
 | 2026-12-10 | `001570F8` | `enemy_wyvern_aim_body_chain` 1 -> `Wyvern_AimBodyChain` 1 | the wyvern update (on_update set by func_00155CA8) fills seven points from bones 13-18 at ground height and passes them here; it aims bones 12-18 one after another, each from its parent bone, at the point mirrored through the bone, with per-bone limits and rates, rebuilding each bone matrix |
+| 2026-12-10 | `001313A8` | `func_001313A8` - -> `Actor_FindRoot` 3 | Returns NULL for NULL, otherwise follows ctrl->parent until an actor without a parent and returns that actor |
 
 ## Functions
 
@@ -496,6 +497,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00131140` | entity_w41_b_set_band_step_handler | 0 | inherited from the handover, not reviewed |
 | `00131208` | entity_w41_b_call_band_handler | 0 | inherited from the handover, not reviewed |
 | `001312D0` | entity_w41_b_change_band_step_handler | 0 | inherited from the handover, not reviewed |
+| `001313A8` | Actor_FindRoot | 3 | Returns NULL for NULL, otherwise follows ctrl->parent until an actor without a parent and returns that actor |
 | `001313F0` | entity_w41_b_is_at_or_above_max_height | 0 | inherited from the handover, not reviewed |
 | `00131418` | entity_w41_b_get_entity_id | 0 | inherited from the handover, not reviewed |
 | `00131430` | entity_w41_b_has_entity_id | 0 | inherited from the handover, not reviewed |

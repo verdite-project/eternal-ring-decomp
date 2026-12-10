@@ -28,9 +28,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   Cygnus options of its own (`-fedge-lcm`, on by default; `-fedge-lm`, `-fedge-sm`,
   `-flive-range`, `-fsched-interblock`, `-fsched-spec`, `-foptimize-comparisons`; 990721's cc1
   has no `-fedge-lcm`). Retail game code keeps loads and address arithmetic that the default
-  edge-based LCM removes: `Shockwave_Spawn` (`shockwave_spawn.c`) keeps its free-slot loop
-  exit, `func_00150350` (`beam_step.c`) reloads the step timer for the call after the `if`;
-  with the default they differ in 44 and 18 instructions. Compiling every matched game function with
+  edge-based LCM removes: `Actor_FindRoot` (`actor_root.c`) reloads `ctrl->parent` after the
+  loop test, `Shockwave_Spawn` (`shockwave_spawn.c`) keeps its free-slot loop exit,
+  `func_00150350` (`beam_step.c`) reloads the step timer for the call after the `if`; with the
+  default they differ in 4, 44 and 18 instructions. Compiling every matched game function with
   `-fno-edge-lcm` changes only the last three game units before the SDK (`text_log.c`, `pad.c`,
   `sound.c`: 44 of their 76 functions change, `Pad_Update`, `SoundDriver_AddReverb`, ...), which
   keep the default (`config/game_cflags.txt`), and one function whose old spelling only matched

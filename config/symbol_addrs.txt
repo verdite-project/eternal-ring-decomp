@@ -1004,6 +1004,7 @@ entity_w41_b_pick_band_value = 0x00131090; // type:func
 entity_w41_b_set_band_step_handler = 0x00131140; // type:func
 entity_w41_b_call_band_handler = 0x00131208; // type:func
 entity_w41_b_change_band_step_handler = 0x001312D0; // type:func
+Actor_FindRoot = 0x001313A8; // type:func
 entity_w41_b_is_at_or_above_max_height = 0x001313F0; // type:func
 entity_w41_b_get_entity_id = 0x00131418; // type:func
 entity_w41_b_has_entity_id = 0x00131430; // type:func

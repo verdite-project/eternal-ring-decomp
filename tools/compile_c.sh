@@ -16,7 +16,7 @@
 # assembler step also searches asm/, where INCLUDE_ASM finds asm/funcs/<name>.s.
 # -fno-edge-lcm: the game's gcse is the classic partial-redundancy pass, not
 # 991111's default edge-based LCM. Retail keeps loads and address arithmetic
-# that edge-based LCM removes (func_001313A8 reloads ctrl->parent after the
+# that edge-based LCM removes (Actor_FindRoot reloads ctrl->parent after the
 # loop test, Shockwave_Spawn keeps its free-slot loop exit), and every matched
 # game function outside the last three units (text_log, pad, sound: the
 # compiler default, see config/game_cflags.txt) is unchanged by the option.
