@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 113 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 307 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 115 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 308 |
 | 1 | subsystem clear, exact role guessed | 110 |
 | 0 | best guess | 1815 |
 
@@ -568,6 +568,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C0158` | `func_001C0158` - -> `ScriptOp_SpinEntityX` 3 | Adds its angle operand (degrees, converted once) to rot[0] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
 | 2026-12-10 | `001C0208` | `func_001C0208` - -> `ScriptOp_SpinEntityY` 3 | Adds its angle operand (degrees, converted once) to rot[1] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
 | 2026-12-10 | `001C02B8` | `func_001C02B8` - -> `ScriptOp_SpinEntityZ` 3 | Adds its angle operand (degrees, converted once) to rot[2] of the script target entity every frame, wrapping to -PI..PI, for the given number of frames. |
+| 2026-12-10 | `001C0A90` | `func_001C0A90` - -> `ScriptCameraAim_GetRemainingSq` 2 | Returns the sum of the squared pitch and yaw differences, each wrapped to -PI..PI, between game_camera.rot and the aim command target angles. |
+| 2026-12-10 | `001C0B28` | `func_001C0B28` - -> `ScriptOp_MoveEntityBy` 3 | Adds its three float operands to the script target entity position each frame for the given frame count, stepping the model when its flag operand is set. |
+| 2026-12-10 | `001C0EE8` | `func_001C0EE8` - -> `ScriptOp_TurnEntityToCamera` 3 | Turns the script target entity yaw toward atan2 of the camera position over the given frames, then snaps to that yaw (the save_card_b_rotate_entity_yaw shape). |
 
 ## Functions
 
@@ -2662,6 +2665,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C0570` | save_ui_a_camera_look_at_pos | 0 | inherited from the handover, not reviewed |
 | `001C0A10` | save_ui_a_calc_accel_frames | 0 | inherited from the handover, not reviewed |
 | `001C0A60` | save_ui_a_signf | 0 | inherited from the handover, not reviewed |
+| `001C0A90` | ScriptCameraAim_GetRemainingSq | 2 | Returns the sum of the squared pitch and yaw differences, each wrapped to -PI..PI, between game_camera.rot and the aim command target angles. |
+| `001C0B28` | ScriptOp_MoveEntityBy | 3 | Adds its three float operands to the script target entity position each frame for the given frame count, stepping the model when its flag operand is set. |
+| `001C0EE8` | ScriptOp_TurnEntityToCamera | 3 | Turns the script target entity yaw toward atan2 of the camera position over the given frames, then snaps to that yaw (the save_card_b_rotate_entity_yaw shape). |
 | `001C10E0` | save_card_b_rotate_entity_yaw | 0 | inherited from the handover, not reviewed |
 | `001C12D0` | save_ui_a_deg_to_rad | 0 | inherited from the handover, not reviewed |
 | `001C1310` | save_ui_a_set_random_unit | 0 | inherited from the handover, not reviewed |

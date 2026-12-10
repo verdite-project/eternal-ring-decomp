@@ -51,6 +51,37 @@ typedef struct ScriptCmdFloats {
     ScriptFloatArg args[16];
 } ScriptCmdFloats;
 
+/* The state of the turn commands (SCRIPT_CMD_WORK). */
+typedef struct ScriptWorkTurn {
+    u8 pad_00[0x84];
+    s32 step;
+    s32 timer;
+    s32 duration;
+    s32 pad_90;
+    f32 remaining_yaw;
+    f32 step_yaw;
+    f32 target_yaw;
+} ScriptWorkTurn;
+
+/* A script code word, read whole or as its two 16-bit halves. */
+typedef union ScriptCodeWord {
+    u32 word;
+    u16 half[2];
+} ScriptCodeWord;
+
+/* The state of the camera aim commands (SCRIPT_CMD_WORK): the frame count, the pitch and yaw
+   added per frame and the angles to end on. */
+typedef struct ScriptWorkCameraAim {
+    u8 pad_00[0x84];
+    s32 step;
+    s32 timer;
+    u8 pad_8C[8];
+    f32 step_pitch;
+    f32 step_yaw;
+    f32 target_pitch;
+    f32 target_yaw;
+} ScriptWorkCameraAim;
+
 /* The operands of the prop spin commands (SCRIPT_CMD_WORK): the prop slot, the angle added per
    frame (degrees, turned into radians on the first frame) and the frames left. */
 typedef struct ScriptWorkSpinProp {
@@ -125,4 +156,7 @@ void ScriptOp_SetParticleParams(ScriptCmd *cmd);
 void ScriptOp_SpinEntityX(ScriptCmd *cmd);
 void ScriptOp_SpinEntityY(ScriptCmd *cmd);
 void ScriptOp_SpinEntityZ(ScriptCmd *cmd);
+f32 ScriptCameraAim_GetRemainingSq(ScriptCmd *cmd);
+void ScriptOp_MoveEntityBy(ScriptCmd *cmd);
+void ScriptOp_TurnEntityToCamera(ScriptCmd *cmd);
 #endif
