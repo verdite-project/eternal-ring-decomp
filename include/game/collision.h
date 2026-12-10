@@ -110,6 +110,7 @@ void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w46_c_init_boss_part(ActorCtrl *ctrl);
 void collision_w46_c_flyer_init(ActorCtrl *ctrl);
 void collision_w46_c_flyer_turn_back(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w46_c_flyer_chase(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_b_serpent_fall_step(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_g_flyer_fall_step(ActorCtrl *ctrl, ModelInstance *actor);

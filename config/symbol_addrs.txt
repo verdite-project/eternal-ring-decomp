@@ -1191,6 +1191,7 @@ model_act_a_on_death = 0x0013A368; // type:func
 model_act_a_step_turn_anim = 0x0013A3B8; // type:func
 model_act_a_init_flyer = 0x0013A410; // type:func
 model_act_a_flyer_move = 0x0013A888; // type:func
+Flyer_Descend = 0x0013AA28; // type:func
 collision_w41_f_flyer_hover_step = 0x0013AD40; // type:func
 collision_w39_h_wing_attack = 0x0013AEA0; // type:func
 Flyer_DiveDrop = 0x0013AFC8; // type:func

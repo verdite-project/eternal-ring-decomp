@@ -45,7 +45,6 @@ src/game/collision/collision_w39_h.c
 src/game/collision/collision_w39_h.h
 src/game/collision/collision_w39_h2.c
 src/game/collision/collision_w41_f.c
-src/game/collision/collision_w41_f.h
 src/game/collision/collision_w41_g.c
 src/game/collision/collision_w41_g.h
 src/game/collision/collision_w42_d.c

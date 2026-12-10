@@ -1,12 +1,11 @@
 /* Winged flyer hover collision-action step handler (0x0013AD40 - 0x0013AE9C). */
 #include "common.h"
-#include "collision/collision_w41_f.h"
 #include "game/entity.h"
 #include "actor.h"
 #include "game/collision.h"
 #include "game/enemy.h"
 
-void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, CollisionW41FActor *actor) {
+void collision_w41_f_flyer_hover_step(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = entity_rand_range(0x78, 0x12C);
         ctrl->step_state++;
