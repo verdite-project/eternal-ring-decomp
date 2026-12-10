@@ -128,6 +128,29 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   initialiser of a typed pointer, the right side of `=`, an operand of `==`, or a prototyped
   argument compiles the same with and without `(ActorCtrl *)` (`enemy_act_c3.c`).
 
+- **Record alignment decides how a whole record is copied.** `*spell = *preset` on the 0xA0-byte
+  `Spell` is a run of `ld`/`sd` pairs in retail (`player_w31_e_screen_flash_init`,
+  `player_w31_e.c`): the record is 8-byte aligned. With 4-byte alignment ee-gcc tests the
+  addresses and copies with `ldl`/`ldr`.
+- **A byte pointer plus `(i << 6)` and an index into 0x40-byte records differ.**
+  `spell_def_table + (idx << 6)` adds the table first (`addu $3,$3,$2`); `&table[idx]` with a
+  `SpellParams *` table swaps the operands (`core_w32_d_reset_stage_and_spells`,
+  `core_w32_d.c`). The table stays a `u8 *` and `SPELL_DEF(i)` spells the readers' form.
+- **A pointer to an embedded record keeps its own base.** `script_op_set_fog_range`
+  (`save_menu.c`) takes `&stage_control->fog` (0x80) and stores at 0x48/0x4C from it; storing
+  through the outer record (0xC8/0xCC) drops retail's `addu ...,128`. So `StageFog` is a record
+  of its own inside `StageControl`.
+- **A byte load means a byte member (or a byte view of a wider one).**
+  `ui_menu_effect_check_target_flag80` (`ui_menu3.c`) loads 0x1E4 of the actor data with `lbu`
+  where others read the halfword; reading the `u16` member gives `lhu`
+  (`ACTOR_DATA_FLAGS_LO` in `actor.h` reads the low byte).
+- **A narrower parameter type in a prototype changes nothing when every argument already fits.**
+  `map_w35_i_set_track_mode` takes an `s8`; its caller in `effect_ops6.c` had it as `s32` and
+  compiles the same with the `s8` prototype (eleven such functions, e.g.
+  `entity_w30_e_spawn_aimed_spell_at_offset` with `u16`). Where an argument is a computed
+  value it does change: `effect_w29_b_spawn_spell` with an `s16` id moves code in
+  `script_op_spawn_effect` (`save_menu7.c`). Build each caller before choosing.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
