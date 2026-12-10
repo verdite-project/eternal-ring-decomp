@@ -324,14 +324,18 @@ typedef struct {
 /* The vortex kind: the angle round its centre (index into sin_cos_table), the rise per frame
    and its change, the spin per frame and its change, and the radius. */
 typedef struct {
-    u8 pad_00[0x6C];
+    u8 pad_00[0x58];
+    s32 started;
+    u8 pad_5C[0x10];
     s32 angle_idx;
     f32 rise;
     f32 rise_accel;
     f32 spin;
     f32 spin_accel;
     f32 radius;
-    u8 pad_84[0xC];
+    u8 pad_84[4];
+    f32 dist;
+    f32 dist_step;
 } ParticleWorkVortex;
 
 #define PARTICLE_WORK(particle, type) ((type *)(particle))

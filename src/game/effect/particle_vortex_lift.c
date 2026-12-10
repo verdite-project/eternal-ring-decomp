@@ -5,7 +5,7 @@
 
 /* Vortex state 2 (duration indexes the states in D_00330928): spin faster round the centre while
    the radius shrinks and the vortex rises, then hand over to state 3. */
-void func_0015F2B0(Particle *particle) {
+void Particle_LiftVortex(Particle *particle) {
     ParticleWorkVortex *vortex;
     Vec4 center;
     s32 angle_idx;
