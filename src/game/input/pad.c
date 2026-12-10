@@ -1,5 +1,4 @@
 /* DualShock/digital controller polling, setup state machine, auto-repeat, and actuator helpers. */
-#include "input/pad.h"
 #include "sdk/libpad.h"
 #include "game/input.h"
 
@@ -34,11 +33,12 @@
 #define PAD_PHASE_SETTLED_ANALOG 0xFE
 #define PAD_PHASE_SETTLED_PRESSURE 0xFF
 
+/* scePadPortOpen needs a 64-byte aligned DMA buffer per port */
 static PadSystem pad_system __attribute__((aligned(64)));
 
-static int Pad_Read(PadSlot *pad, int port, int slot) {
+static s32 Pad_Read(PadSlot *pad, s32 port, s32 slot) {
     PadReport report;
-    int old_type;
+    s32 old_type;
 
     old_type = pad->pad_type;
     if (scePadRead(port, slot, &report) == 0) {
@@ -59,7 +59,7 @@ static int Pad_Read(PadSlot *pad, int port, int slot) {
 }
 
 static void Pad_StepRepeat(PadSlot *pad) {
-    int i;
+    s32 i;
     u16 bit;
     PadRepeatKey *key;
 
@@ -83,7 +83,7 @@ static void Pad_StepRepeat(PadSlot *pad) {
     }
 }
 
-int Pad_Init(int mode) {
+s32 Pad_Init(s32 mode) {
     PadSlot *pad;
 
     pad_system.open_slots[0] = 0;
@@ -99,12 +99,12 @@ int Pad_Init(int mode) {
         pad->mode_request = PAD_MODE_NONE;
         pad->mode_lock = 0;
         pad++;
-    } while ((int)pad < (int)&pad_system.slots[8]);
+    } while ((s32)pad < (s32)&pad_system.slots[8]);
 
     return scePadInit(mode);
 }
 
-int Pad_OpenPort(int port, int slot) {
+s32 Pad_OpenPort(s32 port, s32 slot) {
     pad_system.open_slots[port] |= 1 << slot;
 
     return scePadPortOpen(port, slot, pad_system.slots[port * 4 + slot].dma_buffer);
@@ -112,14 +112,14 @@ int Pad_OpenPort(int port, int slot) {
 
 void Pad_Update(void) {
     u8 align[6];
-    int port;
-    int slot;
+    s32 port;
+    s32 slot;
     PadSlot *pad;
-    int type;
-    int extended_type;
-    int i;
-    int old_buttons;
-    int read_result;
+    s32 type;
+    s32 extended_type;
+    s32 i;
+    s32 old_buttons;
+    s32 read_result;
 
     for (port = 0; port < 2; port++) {
         for (slot = 0; slot < 4; slot++) {
@@ -390,37 +390,37 @@ void Pad_Update(void) {
     }
 }
 
-int Pad_GetState(int port, int slot) {
+s32 Pad_GetState(s32 port, s32 slot) {
     PadSlot *pad = &pad_system.slots[port * 4 + slot];
 
     return pad->state;
 }
 
-int Pad_GetRequestState(int port, int slot) {
+s32 Pad_GetRequestState(s32 port, s32 slot) {
     PadSlot *pad = &pad_system.slots[port * 4 + slot];
 
     return pad->request_state;
 }
 
-PadReport *Pad_GetReport(int port, int slot) {
+PadReport *Pad_GetReport(s32 port, s32 slot) {
     return &pad_system.slots[port * 4 + slot].report;
 }
 
-int Pad_GetButtons(int port, int slot) {
+s32 Pad_GetButtons(s32 port, s32 slot) {
     return pad_system.slots[port * 4 + slot].report.held;
 }
 
-int Pad_GetPressed(int port, int slot) {
+s32 Pad_GetPressed(s32 port, s32 slot) {
     return pad_system.slots[port * 4 + slot].report.pressed;
 }
 
-int Pad_GetRepeated(int port, int slot) {
+s32 Pad_GetRepeated(s32 port, s32 slot) {
     return pad_system.slots[port * 4 + slot].report.repeated;
 }
 
-void Pad_SetRepeat(int port, int slot, u16 buttons, u16 delay, u16 interval) {
+void Pad_SetRepeat(s32 port, s32 slot, u16 buttons, u16 delay, u16 interval) {
     PadSlot *pad = &pad_system.slots[port * 4 + slot];
-    int i;
+    s32 i;
 
     pad->repeat_mask |= buttons;
     for (i = 0; i < 16; i++) {
@@ -433,20 +433,20 @@ void Pad_SetRepeat(int port, int slot, u16 buttons, u16 delay, u16 interval) {
     }
 }
 
-void Pad_ClearRepeat(int port, int slot, u16 buttons) {
+void Pad_ClearRepeat(s32 port, s32 slot, u16 buttons) {
     pad_system.slots[port * 4 + slot].repeat_mask &= ~buttons;
 }
 
-void Pad_SetActuators(int port, int slot, u8 *values) {
+void Pad_SetActuators(s32 port, s32 slot, u8 *values) {
     PadSlot *pad = &pad_system.slots[port * 4 + slot];
-    int i;
+    s32 i;
 
     for (i = 0; i < 6; i++) {
         pad->actuators[i] = values[i];
     }
 }
 
-void Pad_SetRumble(int port, int slot, int power) {
+void Pad_SetRumble(s32 port, s32 slot, s32 power) {
     PadSlot *pad = &pad_system.slots[port * 4 + slot];
     u8 big_motor = power;
 
@@ -459,14 +459,14 @@ void Pad_SetRumble(int port, int slot, int power) {
     pad->actuators[1] = big_motor;
 }
 
-void Pad_RequestDigital(int port, int slot, int lock) {
+void Pad_RequestDigital(s32 port, s32 slot, s32 lock) {
     PadSlot *pad = &pad_system.slots[port * 4 + slot];
 
     pad->mode_lock = lock;
     pad->mode_request = PAD_MODE_DIGITAL;
 }
 
-int Pad_RequestAnalog(int port, int slot, int lock) {
+s32 Pad_RequestAnalog(s32 port, s32 slot, s32 lock) {
     PadSlot *pad = &pad_system.slots[port * 4 + slot];
 
     if (!(pad->features & PAD_FEATURE_MODE_SWITCH)) {
@@ -479,7 +479,7 @@ int Pad_RequestAnalog(int port, int slot, int lock) {
     return TRUE;
 }
 
-int Pad_RequestPressure(int port, int slot) {
+s32 Pad_RequestPressure(s32 port, s32 slot) {
     PadSlot *pad = &pad_system.slots[port * 4 + slot];
 
     if (!(pad->features & PAD_FEATURE_PRESSURE)) {
@@ -491,6 +491,6 @@ int Pad_RequestPressure(int port, int slot) {
     return TRUE;
 }
 
-int Pad_GetMode(int port, int slot) {
+s32 Pad_GetMode(s32 port, s32 slot) {
     return pad_system.slots[port * 4 + slot].mode;
 }

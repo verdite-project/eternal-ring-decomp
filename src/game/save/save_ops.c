@@ -10,7 +10,7 @@ s32 McSave_ShowFormatFailed(void) {
 
     item_w44_h_draw_footer_icons(1);
     McSave_DrawPromptBox(D_00356850, 0x64, 0xD);
-    if ((pad_buttons_held.raw & 0x2000) != 0) {
+    if ((pad_buttons_held & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
 
@@ -22,7 +22,7 @@ s32 McSave_ShowLoadFailed(void) {
 
     item_w44_h_draw_footer_icons(1);
     McSave_DrawPromptBox(D_00356860, 0x64, 0xF);
-    if ((pad_buttons_held.raw & 0x2000) != 0) {
+    if ((pad_buttons_held & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
 
@@ -34,7 +34,7 @@ s32 McSave_ShowNoSavedData(void) {
 
     item_w44_h_draw_footer_icons(1);
     McSave_DrawPromptBox(D_00356878, 0x64, 0xF);
-    if ((pad_buttons_held.raw & 0x2000) != 0) {
+    if ((pad_buttons_held & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
 
@@ -46,7 +46,7 @@ s32 McSave_ShowInsertCard(void) {
 
     item_w44_h_draw_footer_icons(1);
     McSave_DrawPromptBox(D_003567F0, 0x64, 0x13);
-    if ((pad_buttons_held.raw & 0x2000) != 0) {
+    if ((pad_buttons_held & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
 
@@ -58,7 +58,7 @@ s32 McSave_ShowNoCard(void) {
 
     item_w44_h_draw_footer_icons(1);
     McSave_DrawPromptBox(D_00356810, 0x64, 0x14);
-    if ((pad_buttons_held.raw & 0x2000) != 0) {
+    if ((pad_buttons_held & 0x2000) != 0) {
         result = !(pad_buttons_pressed & 0x2000) ? 0 : -1;
     }
 

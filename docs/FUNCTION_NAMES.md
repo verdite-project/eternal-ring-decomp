@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 8 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 28 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 0 |
 | 1 | subsystem clear, exact role guessed | 0 |
-| 0 | best guess | 1923 |
+| 0 | best guess | 1903 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -44,6 +44,26 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001CA6B0` | `TextLog_Printf` 0 -> `TextLog_Printf` 3 | Varargs wrapper: va_start and a call to TextLog_AppendV with the format. |
 | 2026-12-10 | `001CA6E8` | `TextLog_Flush` 0 -> `TextLog_Flush` 3 | Walks the log text, places each character with TextLog_PutChar (newline and wrap at the window), sends the sprite packet and empties the log. |
 | 2026-12-10 | `001CA8B0` | `TextLog_SetColor` 0 -> `TextLog_SetColor` 3 | Copies three ints from its argument into the log's red, green and blue. |
+| 2026-12-10 | `001014A8` | `GamePad_Init` 0 -> `GamePad_Init` 3 | Calls Pad_Init(0) and Pad_OpenPort(0, 0), sets pad_enabled and zeroes the game's pad report and button words. |
+| 2026-12-10 | `001CA8D8` | `Pad_Read` 0 -> `Pad_Read` 3 | Calls scePadRead into a local report and, when its status is 0, stores it with the held bits inverted; returns -1 when the pad type changed. |
+| 2026-12-10 | `001CA9A8` | `Pad_StepRepeat` 0 -> `Pad_StepRepeat` 3 | For each of the 16 buttons in repeat_mask, sets its repeated bit on the press and again each time its countdown (delay, then interval) runs out. |
+| 2026-12-10 | `001CAA58` | `Pad_Init` 0 -> `Pad_Init` 3 | Resets every pad slot's phase, mode and repeat state and returns scePadInit(mode). |
+| 2026-12-10 | `001CAAC0` | `Pad_OpenPort` 0 -> `Pad_OpenPort` 3 | Marks the port/slot open and returns scePadPortOpen with the slot's DMA buffer. |
+| 2026-12-10 | `001CAB10` | `Pad_Update` 0 -> `Pad_Update` 3 | Per open port and slot: scePadGetState/GetReqState, the identify/mode-switch/actuator-align state machine (scePadInfoMode, SetMainMode, EnterPressMode, SetActAlign), reading and edge detection. |
+| 2026-12-10 | `001CB218` | `Pad_GetState` 0 -> `Pad_GetState` 3 | Returns the slot's last scePadGetState result. |
+| 2026-12-10 | `001CB240` | `Pad_GetRequestState` 0 -> `Pad_GetRequestState` 3 | Returns the slot's last scePadGetReqState result. |
+| 2026-12-10 | `001CB268` | `Pad_GetReport` 0 -> `Pad_GetReport` 3 | Returns the address of the slot's report. |
+| 2026-12-10 | `001CB288` | `Pad_GetButtons` 0 -> `Pad_GetButtons` 3 | Returns the slot report's held buttons. |
+| 2026-12-10 | `001CB2B0` | `Pad_GetPressed` 0 -> `Pad_GetPressed` 3 | Returns the slot report's newly pressed buttons. |
+| 2026-12-10 | `001CB2D8` | `Pad_GetRepeated` 0 -> `Pad_GetRepeated` 3 | Returns the slot report's auto-repeated buttons. |
+| 2026-12-10 | `001CB300` | `Pad_SetRepeat` 0 -> `Pad_SetRepeat` 3 | Adds the buttons to the slot's repeat mask and sets delay and interval for each of them. |
+| 2026-12-10 | `001CB388` | `Pad_ClearRepeat` 0 -> `Pad_ClearRepeat` 3 | Clears the buttons from the slot's repeat mask. |
+| 2026-12-10 | `001CB3C0` | `Pad_SetActuators` 0 -> `Pad_SetActuators` 3 | Copies six actuator bytes into the slot (sent with scePadSetActDirect by Pad_Update). |
+| 2026-12-10 | `001CB410` | `Pad_SetRumble` 0 -> `Pad_SetRumble` 3 | Sets actuator 0 (the small motor) on when power is non-zero and actuator 1 (the large motor) to power. |
+| 2026-12-10 | `001CB450` | `Pad_RequestDigital` 0 -> `Pad_RequestDigital` 3 | Sets the slot's requested mode to digital with the lock flag. |
+| 2026-12-10 | `001CB478` | `Pad_RequestAnalog` 0 -> `Pad_RequestAnalog` 3 | When the pad can switch modes, sets its requested mode to analog with the lock flag and returns TRUE. |
+| 2026-12-10 | `001CB4C0` | `Pad_RequestPressure` 0 -> `Pad_RequestPressure` 3 | When the pad has pressure-sensitive buttons, sets its requested mode to pressure and returns TRUE. |
+| 2026-12-10 | `001CB500` | `Pad_GetMode` 0 -> `Pad_GetMode` 3 | Returns the slot's current mode. |
 
 ## Functions
 
@@ -60,7 +80,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00101270` | Memory_ResetArenas | 0 | inherited from the handover, not reviewed (handover note: recomputes MemoryArena cursors in D_001F6AF0) |
 | `001012C8` | Memory_ConfigureArenas | 0 | inherited from the handover, not reviewed (handover note: optionally resets sizes and clears arenas) |
 | `00101370` | Boot_InitIopAndModules | 0 | inherited from the handover, not reviewed (handover note: reboots IOP with IOPRP165.IMG and loads 9 IRX modules) |
-| `001014A8` | GamePad_Init | 0 | inherited from the handover, not reviewed (handover note: initializes libpad port 0 and clears DualShock work buffers) |
+| `001014A8` | GamePad_Init | 3 | Calls Pad_Init(0) and Pad_OpenPort(0, 0), sets pad_enabled and zeroes the game's pad report and button words. |
 | `001016B0` | Debug_ClearPadFlag | 0 | inherited from the handover, not reviewed (handover note: clears pad active flag) |
 | `001016B8` | Debug_PrintVector4 | 0 | inherited from the handover, not reviewed (handover note: prints 4-component float vector via printf) |
 | `00101740` | Boot_InitSubsystems | 0 | inherited from the handover, not reviewed (handover note: initializes arenas, sound/data subsystems, and loads common archive) |
@@ -1912,25 +1932,25 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001CA6B0` | TextLog_Printf | 3 | Varargs wrapper: va_start and a call to TextLog_AppendV with the format. |
 | `001CA6E8` | TextLog_Flush | 3 | Walks the log text, places each character with TextLog_PutChar (newline and wrap at the window), sends the sprite packet and empties the log. |
 | `001CA8B0` | TextLog_SetColor | 3 | Copies three ints from its argument into the log's red, green and blue. |
-| `001CA8D8` | Pad_Read | 0 | inherited from the handover, not reviewed (handover note: reads controller report via scePadRead and inverts held button bits) |
-| `001CA9A8` | Pad_StepRepeat | 0 | inherited from the handover, not reviewed (handover note: updates per-button auto-repeat countdown timers for a pad slot) |
-| `001CAA58` | Pad_Init | 0 | inherited from the handover, not reviewed (handover note: clears all pad slot state and initializes libpad) |
-| `001CAAC0` | Pad_OpenPort | 0 | inherited from the handover, not reviewed (handover note: marks controller slot open and calls scePadPortOpen with its DMA buffer) |
-| `001CAB10` | Pad_Update | 0 | inherited from the handover, not reviewed (handover note: steps controller setup state machine, reads reports, and updates rumble) |
-| `001CB218` | Pad_GetState | 0 | inherited from the handover, not reviewed (handover note: returns cached scePadGetState value for a port and slot) |
-| `001CB240` | Pad_GetRequestState | 0 | inherited from the handover, not reviewed (handover note: returns cached scePadGetReqState value for a port and slot) |
-| `001CB268` | Pad_GetReport | 0 | inherited from the handover, not reviewed (handover note: returns pointer to the latest PadReport for a port and slot) |
-| `001CB288` | Pad_GetButtons | 0 | inherited from the handover, not reviewed (handover note: returns currently held button bitmask for a port and slot) |
-| `001CB2B0` | Pad_GetPressed | 0 | inherited from the handover, not reviewed (handover note: returns newly pressed button bitmask for a port and slot) |
-| `001CB2D8` | Pad_GetRepeated | 0 | inherited from the handover, not reviewed (handover note: returns auto-repeated button bitmask for a port and slot) |
-| `001CB300` | Pad_SetRepeat | 0 | inherited from the handover, not reviewed (handover note: enables auto-repeat delay and interval for selected buttons) |
-| `001CB388` | Pad_ClearRepeat | 0 | inherited from the handover, not reviewed (handover note: disables auto-repeat for selected buttons on a port and slot) |
-| `001CB3C0` | Pad_SetActuators | 0 | inherited from the handover, not reviewed (handover note: copies six actuator bytes into a pad slot rumble buffer) |
-| `001CB410` | Pad_SetRumble | 0 | inherited from the handover, not reviewed (handover note: sets DualShock large and small rumble motors from a power byte) |
-| `001CB450` | Pad_RequestDigital | 0 | inherited from the handover, not reviewed (handover note: requests digital controller mode and lock setting for a pad slot) |
-| `001CB478` | Pad_RequestAnalog | 0 | inherited from the handover, not reviewed (handover note: requests analog controller mode if supported by the connected pad) |
-| `001CB4C0` | Pad_RequestPressure | 0 | inherited from the handover, not reviewed (handover note: requests pressure-sensitive button mode if supported by the pad) |
-| `001CB500` | Pad_GetMode | 0 | inherited from the handover, not reviewed (handover note: returns active PAD_MODE_* state for a port and slot) |
+| `001CA8D8` | Pad_Read | 3 | Calls scePadRead into a local report and, when its status is 0, stores it with the held bits inverted; returns -1 when the pad type changed. |
+| `001CA9A8` | Pad_StepRepeat | 3 | For each of the 16 buttons in repeat_mask, sets its repeated bit on the press and again each time its countdown (delay, then interval) runs out. |
+| `001CAA58` | Pad_Init | 3 | Resets every pad slot's phase, mode and repeat state and returns scePadInit(mode). |
+| `001CAAC0` | Pad_OpenPort | 3 | Marks the port/slot open and returns scePadPortOpen with the slot's DMA buffer. |
+| `001CAB10` | Pad_Update | 3 | Per open port and slot: scePadGetState/GetReqState, the identify/mode-switch/actuator-align state machine (scePadInfoMode, SetMainMode, EnterPressMode, SetActAlign), reading and edge detection. |
+| `001CB218` | Pad_GetState | 3 | Returns the slot's last scePadGetState result. |
+| `001CB240` | Pad_GetRequestState | 3 | Returns the slot's last scePadGetReqState result. |
+| `001CB268` | Pad_GetReport | 3 | Returns the address of the slot's report. |
+| `001CB288` | Pad_GetButtons | 3 | Returns the slot report's held buttons. |
+| `001CB2B0` | Pad_GetPressed | 3 | Returns the slot report's newly pressed buttons. |
+| `001CB2D8` | Pad_GetRepeated | 3 | Returns the slot report's auto-repeated buttons. |
+| `001CB300` | Pad_SetRepeat | 3 | Adds the buttons to the slot's repeat mask and sets delay and interval for each of them. |
+| `001CB388` | Pad_ClearRepeat | 3 | Clears the buttons from the slot's repeat mask. |
+| `001CB3C0` | Pad_SetActuators | 3 | Copies six actuator bytes into the slot (sent with scePadSetActDirect by Pad_Update). |
+| `001CB410` | Pad_SetRumble | 3 | Sets actuator 0 (the small motor) on when power is non-zero and actuator 1 (the large motor) to power. |
+| `001CB450` | Pad_RequestDigital | 3 | Sets the slot's requested mode to digital with the lock flag. |
+| `001CB478` | Pad_RequestAnalog | 3 | When the pad can switch modes, sets its requested mode to analog with the lock flag and returns TRUE. |
+| `001CB4C0` | Pad_RequestPressure | 3 | When the pad has pressure-sensitive buttons, sets its requested mode to pressure and returns TRUE. |
+| `001CB500` | Pad_GetMode | 3 | Returns the slot's current mode. |
 | `001CB528` | SoundDriver_Init | 0 | inherited from the handover, not reviewed (handover note: binds fssnd IOP RPC service and resets all sound driver slots) |
 | `001CB750` | SoundDriver_ReleaseAll | 0 | inherited from the handover, not reviewed (handover note: stops output and frees all loaded sequences, voices, and driver resources) |
 | `001CB808` | SoundDriver_Remote | 0 | inherited from the handover, not reviewed (handover note: sends varargs command packet to fssnd IOP server over SIF RPC) |

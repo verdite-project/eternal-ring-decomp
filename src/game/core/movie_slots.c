@@ -13,9 +13,9 @@ s32 Movie_PlayText0(void) {
 
     (void)reserved;
     Memory_ZeroWords(&pad_report, 9);
-    pad_buttons_held.raw = 0;
+    pad_buttons_held = 0;
     Memory_ZeroWords(&pad_report, 9);
-    pad_buttons_held.raw = 0;
+    pad_buttons_held = 0;
     Movie_PlayFile((const s8 *)"TEXT0.PSS", (u32)(memory_main_pool_addr + 0x800000), 0xA00000, 1);
     Sound_ResetSpuAndReinit();
     Texture_UploadTable(tex_table_base_ptr, 1);
@@ -28,11 +28,11 @@ s32 Movie_PlayEndingStaff(void) {
 
     (void)reserved;
     Memory_ZeroWords(&pad_report, 9);
-    pad_buttons_held.raw = 0;
+    pad_buttons_held = 0;
     Movie_PlayFile((const s8 *)"TEXT1.PSS", (u32)(memory_main_pool_addr + 0x800000), 0xA00000, 0);
     Sound_ResetSpuAndReinit();
     Memory_ZeroWords(&pad_report, 9);
-    pad_buttons_held.raw = 0;
+    pad_buttons_held = 0;
     Movie_PlayFile((const s8 *)"STAFF.PSS", (u32)(memory_main_pool_addr + 0x800000), 0xA00000, 0);
     Sound_ResetSpuAndReinit();
 

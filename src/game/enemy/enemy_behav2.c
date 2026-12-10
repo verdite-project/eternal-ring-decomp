@@ -50,8 +50,8 @@ void enemy_behav_burst_die(ActorCtrl *ctrl, ModelInstance *target) {
 s32 enemy_check_strafe_input(ActorCtrl *ctrl) {
     f32 dir;
 
-    if (!(pad_buttons_held.raw & 0x20)) {
-        dir = (pad_buttons_held.raw & 0x80) ? -1.0f : 0.0f;
+    if (!(pad_buttons_held & 0x20)) {
+        dir = (pad_buttons_held & 0x80) ? -1.0f : 0.0f;
     } else {
         dir = 1.0f;
     }

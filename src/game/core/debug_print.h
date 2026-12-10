@@ -2,7 +2,5 @@
 #ifndef ER_CORE_DEBUG_PRINT_H
 #define ER_CORE_DEBUG_PRINT_H
 
-#include "common.h"
-
-extern s32 pad_enabled;
+#include "game/input.h"
 #endif
