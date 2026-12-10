@@ -11,7 +11,7 @@ void Ui_DrawGreyPulse(s32 enabled) {
     s32 alpha;
 
     if (enabled != 0) {
-        func_00110748(0, 1, 0, 1, 0, 2);
+        CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 2);
         alpha = 0x80 - (s16)(game_work_state.status_timers[2] % 0x80);
         if (alpha >= 0x41) {
             alpha = 0x80 - alpha;

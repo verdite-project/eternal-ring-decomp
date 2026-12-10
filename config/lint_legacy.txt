@@ -453,7 +453,6 @@ src/game/gfx/gfx_w32_g.c
 src/game/gfx/gfx_w32_g.h
 src/game/gfx/gs.h
 src/game/gfx/gs_state.c
-src/game/gfx/gs_state.h
 src/game/gfx/light_matrix.c
 src/game/gfx/light_matrix.h
 src/game/gfx/model_alloc.c

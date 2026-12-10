@@ -22,7 +22,7 @@ void item_act_g_draw_element_icon(
     coords[0][2] = depth_z;
     coords[1][3] = 0;
     coords[1][2] = depth_z;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    GsState_SetAlpha(0, 1, 0, 1, 0, 1);
     color[3] = alpha;
     color[2] = shade + 0x10;
     color[1] = color[2];

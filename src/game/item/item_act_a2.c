@@ -15,7 +15,7 @@ void item_act_a_draw_window_title(s32 pos_x, s32 pos_y) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    GsState_SetAlpha(0, 1, 0, 1, 0, 1);
     func_00166410(8, 0, 0);
     tex_uv[0] = 0.001f;
     tex_uv[1] = 0.001f;
@@ -43,7 +43,7 @@ void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    GsState_SetAlpha(0, 1, 0, 1, 0, 1);
     func_00166410(tex_offset + 0x36, 0, 0);
     tex_uv[0] = 0.0f;
     tex_uv[1] = 0.0f;

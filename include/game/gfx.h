@@ -248,6 +248,11 @@ void gfx_w32_g_copy_vram_1_to_0(void);
 void gfx_w32_g_copy_vram_0_to_1(void);
 void GsState_SetTexA(s32 ta0, s32 aem, s32 ta1);
 void GsState_SetFogColor(s32 red, s32 green, s32 blue);
+void GsState_SetZbuf(s32 zbp, s32 psm, s32 zmsk, s32 context);
+void GsState_SetTex1(s32 lcm, s32 mxl, s32 mmag, s32 mmin, s32 mtba, s32 l, s32 k, s32 context);
+void GsState_SetTex2(s32 psm, s32 cbp, s32 cpsm, s32 csm, s32 csa, s32 cld, s32 context);
+void func_00110588(void);
+void func_00110678(void);
 u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model);
 void Model_ResetTransform(ModelInstance *model);
 u8 *Model_LoadOmdFile(char *filename, u8 *buf, ModelInstance *model, s32 skip_alloc);
@@ -345,6 +350,16 @@ void Texture_LoadTm2(TextureHeader *header);
 
 /* The texture table of the loaded model pack. */
 extern u8 *tex_table_base_ptr;
+/* The A+D packet buffers of the GS state setters (GsAdCursor in gs_reg.h walks them). */
+extern u32 D_01ADD530[];
+extern u32 D_01ADD6C0[];
+extern u32 gs_alpha_packet[];
+extern u32 gs_test_packet[];
+extern u32 gs_zbuf_packet[];
+extern u32 gs_texa_packet[];
+extern u32 gs_fogcol_packet[];
+extern u32 gs_tex1_packet[];
+extern u32 gs_tex2_packet[];
 
 void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
@@ -360,8 +375,8 @@ void ModelPacket_BindBoneMatrices(ModelInstance *model);
 void ModelPacket_BindLinkedBoneMatrices(ModelInstance *model);
 void ModelPacket_BindSubBoneMatrices(ModelInstance *model);
 void ModelPacket_BindAltBoneMatrices(ModelInstance *model);
-s32 func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-s32 func_001107F8(s32 alpha_test, s32 alpha_method, s32 alpha_ref, s32 alpha_fail,
+void GsState_SetAlpha(s32 a, s32 b, s32 c, s32 d, s32 fix, s32 context);
+void GsState_SetTest(s32 alpha_test, s32 alpha_method, s32 alpha_ref, s32 alpha_fail,
         s32 dest_alpha_test, s32 dest_alpha_mode, s32 depth_test, s32 depth_method, s32 context);
 u8 *func_00103598(u8 *data, ModelInstance *model, s32 skip_alloc);
 u8 *func_00103CD8(u8 *data, ModelInstance *model);

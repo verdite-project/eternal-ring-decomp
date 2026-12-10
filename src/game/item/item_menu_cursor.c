@@ -32,7 +32,7 @@ void MenuCursor_Draw(void) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    GsState_SetAlpha(0, 1, 0, 1, 0, 1);
     rgba[2] = 0x88;
     rgba[1] = 0x88;
     rgba[0] = 0x88;

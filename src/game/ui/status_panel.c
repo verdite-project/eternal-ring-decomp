@@ -34,7 +34,7 @@ void StatusPanel_DrawStatBadge(s32 stat, s32 pos_x, s32 pos_y) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[2] = 0x80;
     rgba[1] = 0x80;
     rgba[0] = 0x80;
@@ -111,7 +111,7 @@ void StatusPanel_DrawStats(s32 pos_x, s32 pos_y) {
         item_act_a_draw_category_label(3, 332, pos_y + 19);
     }
 
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[2] = 0x80;
     rgba[1] = 0x80;
     rgba[0] = 0x80;
@@ -141,7 +141,7 @@ void UiBorder_DrawHLine(s32 pos_x, s32 pos_y, s32 width, s32 alpha) {
     f32 tex_uv[4];
     s32 x_end;
 
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[3] = alpha;
     rgba[2] = 0x80;
     rgba[1] = 0x80;
@@ -170,7 +170,7 @@ void UiBorder_DrawVLine(s32 pos_x, s32 pos_y, s32 height) {
     f32 tex_uv[4];
     s32 y_end;
 
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[2] = 0x80;
     rgba[1] = 0x80;
     rgba[0] = 0x80;
@@ -207,7 +207,7 @@ void func_0016AB80(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[2] = alpha;
     rgba[1] = alpha;
     rgba[0] = alpha;
@@ -236,7 +236,7 @@ void func_0016ACF0(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[2] = alpha;
     rgba[1] = alpha;
     rgba[0] = alpha;
@@ -263,7 +263,7 @@ void UiOption_DrawChoice(s32 lower_half, s32 pos_x, s32 pos_y, s32 alpha) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[2] = alpha;
     rgba[1] = alpha;
     rgba[0] = alpha;
@@ -298,7 +298,7 @@ void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 sha
     coords[0][2] = 0;
     coords[1][3] = 0;
     coords[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     color[3] = alpha;
     color[2] = shade + 0x10;
     color[1] = color[2];
@@ -376,7 +376,7 @@ void func_0016BC38(void) {
         pos[0][2] = 0;
         pos[1][3] = 0;
         pos[1][2] = 0;
-        func_00110748(0, 1, 0, 1, 0, 1);
+        CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
         rgba[3] = ring_menu_work.explain_fade * 8;
         rgba[2] = 0x60;
         rgba[1] = 0x60;
@@ -476,7 +476,7 @@ void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_
     }
 
     if (item_act_g_poll_cd_read() == desc_id) {
-        func_00110748(0, 1, 0, 1, 0, 1);
+        CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
         coords[0][3] = 0;
         coords[0][2] = 0;
         coords[1][3] = 0;
@@ -542,7 +542,7 @@ void func_0016C760(s32 pos_x, s32 pos_y, s32 lit) {
     item_act_g_interp_point(&bob);
     phase = ring_menu_work.frame_count % 24;
     fade = (phase < 12) ? phase : period - phase;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[3] = fade * 8 + 32;
     coords[0][3] = 0;
     coords[0][2] = 0;
@@ -630,7 +630,7 @@ void func_0016E180(s32 page) {
         coords[0][2] = 0;
         coords[1][3] = 0;
         coords[1][2] = 0;
-        func_00110748(0, 1, 0, 1, 0, 1);
+        CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
         coords[0][3] = 0;
         coords[0][2] = 0;
         coords[1][3] = 0;

@@ -19,12 +19,12 @@ void effect_w28_e_draw_item_icon(
     case 2:
         pad_x = 2;
         pad_y = 1;
-        func_00110748(0, 2, 0, 1, 0, 1);
+        GsState_SetAlpha(0, 2, 0, 1, 0, 1);
         break;
     default:
         pad_y = 0;
         pad_x = 0;
-        func_00110748(0, 1, 0, 1, 0, 1);
+        GsState_SetAlpha(0, 1, 0, 1, 0, 1);
         break;
     }
 

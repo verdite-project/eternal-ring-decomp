@@ -12,7 +12,7 @@ void UiPanel_DrawBackground(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 alp
     s32 x_end;
     s32 y_end;
 
-    func_00110748(2, 0, 0, 1, 0, 1);
+    GsState_SetAlpha(2, 0, 0, 1, 0, 1);
     tex_uv[0] = 0.01f;
     tex_uv[2] = 0.5f;
     tex_uv[1] = 0.01f;

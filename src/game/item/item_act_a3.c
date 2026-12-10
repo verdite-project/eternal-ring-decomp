@@ -21,7 +21,7 @@ void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 2, 0, 1, 0, 1);
+    GsState_SetAlpha(0, 2, 0, 1, 0, 1);
     tex_uv[0] = 0.001f;
     tex_uv[1] = 0.001f;
     tex_uv[2] = 0.999f;
@@ -55,7 +55,7 @@ void item_act_a_draw_category_icon(s32 tex_offset, s32 pos_x, s32 pos_y) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    GsState_SetAlpha(0, 1, 0, 1, 0, 1);
     tex_uv[0] = 0.001f;
     tex_uv[1] = 0.001f;
     tex_uv[2] = 0.999f;
@@ -89,7 +89,7 @@ void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    GsState_SetAlpha(0, 1, 0, 1, 0, 1);
     tex_uv[0] = 0.001f;
     tex_uv[1] = tex_v0;
     tex_uv[2] = 0.999f;

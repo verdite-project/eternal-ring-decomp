@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 148 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 153 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 376 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -685,6 +685,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0010C970` | `func_0010C970` - -> `ModelPacket_BindSubBoneMatrices` 2 | writes each part bone matrix (the zero matrix for hidden parts) into the matrix words of the sub packet; tex_ops_b_select_lod_packet calls it before returning sub_packet_end |
 | 2026-12-10 | `0010CA48` | `func_0010CA48` - -> `ModelPacket_BindAltBoneMatrices` 2 | writes each part bone matrix into the matrix words of the model alt packet (alt_packet_end, alt omd slots) |
 | 2026-12-10 | `0010C8C0` | `func_0010C8C0` - -> `ModelPacket_BindLinkedBoneMatrices` 2 | writes each own part bone matrix into the matrix words of the linked model draw packet |
+| 2026-12-10 | `00110748` | `func_00110748` - -> `GsState_SetAlpha` 3 | sends an A+D packet that clears PABE and writes ALPHA_1 or ALPHA_2 (by the context argument) from the A, B, C, D and FIX fields |
+| 2026-12-10 | `001107F8` | `func_001107F8` - -> `GsState_SetTest` 3 | sends an A+D packet writing TEST_1 or TEST_2 (by the context argument) from the eight TEST fields |
+| 2026-12-10 | `001108B8` | `func_001108B8` - -> `GsState_SetZbuf` 3 | sends an A+D packet writing ZBUF_1 or ZBUF_2 (by the context argument) from zbp, psm and zmsk |
+| 2026-12-10 | `00110A50` | `func_00110A50` - -> `GsState_SetTex1` 3 | sends an A+D packet writing TEX1_1 or TEX1_2 (by the context argument) from the seven TEX1 fields |
+| 2026-12-10 | `00110B00` | `func_00110B00` - -> `GsState_SetTex2` 3 | sends an A+D packet writing TEX2_1 or TEX2_2 (by the context argument) from the six TEX2 fields |
 
 ## Functions
 
@@ -772,8 +777,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0010F9C8` | Vu1_UploadMicroprograms | 0 | inherited from the handover, not reviewed (handover note: uploads two VU1 microprogram VIF packets via DMA channel 1) |
 | `0010FE20` | tex_ops_b_select_lod_packet | 0 | inherited from the handover, not reviewed |
 | `0010FEB0` | tex_ops_b_check_depth_cull | 0 | inherited from the handover, not reviewed |
+| `00110748` | GsState_SetAlpha | 3 | sends an A+D packet that clears PABE and writes ALPHA_1 or ALPHA_2 (by the context argument) from the A, B, C, D and FIX fields |
+| `001107F8` | GsState_SetTest | 3 | sends an A+D packet writing TEST_1 or TEST_2 (by the context argument) from the eight TEST fields |
+| `001108B8` | GsState_SetZbuf | 3 | sends an A+D packet writing ZBUF_1 or ZBUF_2 (by the context argument) from zbp, psm and zmsk |
 | `00110948` | GsState_SetTexA | 0 | inherited from the handover, not reviewed (handover note: submits GS TEXA alpha expansion register packet) |
 | `001109C8` | GsState_SetFogColor | 0 | inherited from the handover, not reviewed (handover note: submits GS FOGCOL RGB register packet) |
+| `00110A50` | GsState_SetTex1 | 3 | sends an A+D packet writing TEX1_1 or TEX1_2 (by the context argument) from the seven TEX1 fields |
+| `00110B00` | GsState_SetTex2 | 3 | sends an A+D packet writing TEX2_1 or TEX2_2 (by the context argument) from the six TEX2 fields |
 | `00110BB0` | TimeOfDay_Tick | 0 | inherited from the handover, not reviewed (handover note: advances in-game time-of-day frame counter when unpaused) |
 | `00110CB0` | TimeOfDay_UpdateLight | 3 | splits the clock frames into hour, minute, second and day, then (stage flag 0x120) blends the hourly sky colour table into the entity colour matrix, the sun direction into the light matrix (D_001F5880), the fog near distance and fog/clear colours |
 | `00111348` | Actor_FindNearestInRange | 2 | Scans the stage active actor slots for a live actor (health > 0, model flag 4 clear) whose squared distance to pos is under range squared and smallest; writes sqrtf of it to out_dist and returns the slot, NULL when none |
