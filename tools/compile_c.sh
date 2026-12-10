@@ -11,8 +11,8 @@
 #   src/sce/*                  ee-gcc 2.9-990721:    -O2 -G 0, ee-as 2.9 (filling)
 #   everything else (the game) ee-gcc 2.9-991111-01: -O2 -G 8, ee-as 2.9 (filling)
 # A game unit listed in config/game_cflags.txt gets the flags given there
-# instead of -G 8; GAME_CFLAGS (environment) overrides both. The game
-# assembler also searches asm/, where INCLUDE_ASM finds asm/funcs/<name>.s.
+# instead of -G 8; GAME_CFLAGS (environment) overrides both. Every assembler
+# step also searches asm/, where INCLUDE_ASM finds asm/funcs/<name>.s.
 # The game is -O2 like the SDK: loops with calls (func_00102558, func_00123158,
 # func_0019CCB0) match only at -O2. -g changes no game bytes, under either
 # assembler below (its line labels only keep ee-as from filling a delay slot
@@ -64,7 +64,9 @@ game_as() {
 }
 
 OPT="-O2"
-AS_INCS=""
+# INCLUDE_ASM (include/include_asm.h) includes asm/funcs/<name>.s, in game and
+# SDK units alike
+AS_INCS="-I${ROOT}/asm"
 CC_BIN="${CC_DIR}/ee-gcc"
 CC_LIB="${CC_DIR}/gcc-lib/ee/2.9-ee-991111-01/"
 case "${SRC}" in
@@ -81,9 +83,7 @@ case "${SRC}" in
         # config/game_cflags.txt: `<path> <flags...>` replaces the game flags for one unit
         UNIT_FLAGS="$(awk -v p="${SRC}" '{sub(/#.*/, "")} $1 == p {$1 = ""; print; exit}' \
                       "${ROOT}/config/game_cflags.txt" 2>/dev/null || true)"
-        FLAGS="${GAME_CFLAGS:-${UNIT_FLAGS:--G 8}}"; GNUM=8; game_as; AS="${AS_GAME}"
-        # INCLUDE_ASM (include/include_asm.h) includes asm/funcs/<name>.s
-        AS_INCS="-I${ROOT}/asm" ;;
+        FLAGS="${GAME_CFLAGS:-${UNIT_FLAGS:--G 8}}"; GNUM=8; game_as; AS="${AS_GAME}" ;;
 esac
 
 INCS="-I${ROOT}/include"
