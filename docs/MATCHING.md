@@ -486,7 +486,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   stores 0 to `effect_particle_extra.unk_08` and then loads it with `lwc1` into the alpha
   register used for the palette call and the angle stores. `alpha = extra.unk_08 = 0.0f;`
   gives `mtc1 $0` (155 of 327 differ); `extra.unk_08 = 0.0f; alpha = extra.unk_08;` gives the
-  reload (39, then 4 after a store-order search; the last 4 closed by writing the control byte as a bit-field, see below).
+  reload (39, then 4 after a store-order search; the last 4 closed by writing the control byte
+  as a bit-field, see below).
 - **`rand() % 32` feeding two parameters is one local with the larger offset folded in.** The
   six sparks of the trap's sprung state (`TrapSpell_Spring`) and the ground rush burst
   (`GroundRushSpell_Burst`) write life `r + 0x30` and fade `r + 0x2C`; retail's register order comes
@@ -533,6 +534,38 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **Search the tree for the same body before writing a large function.** func_00187640
   (`ArcBurstSpell_Strike`, 1,428 bytes) is `WaveSpell_Strike` with other palettes and sound
   parameters and matched at once from a copy; similar.json did not list it.
+- **A particle control byte written through a bit-field schedules differently.**
+  `PARTICLE_CTRL_BITS(&effect_particle_params)->top = 1` and `->byte2 |= 4` give the same `sb`
+  or `lbu`/`ori`/`sb` as `PARTICLE_CTRL_BYTE(...)`, but the stores around them land in another
+  order. `TrapSpell_AwaitTrigger` (`trap_spell.c`, 4 off), `func_001A81B0`
+  (`target_snare_spell_strike_fx.c`, 3) and `StormSpell_Strike` (`storm_spell.c`, 9) matched
+  on that change alone; `func_001A53E8` went from 88 to 9 off. When a control-byte store is part
+  of a store-order difference, try both forms before searching orders.
+- **A random value used only inside a loop is declared in the loop body.**
+  `GroundRushSpell_Burst` (`ground_rush_spell.c`) matched with `s32 n = rand() % 32 + 0x30;` at
+  the top of its puff loop; the same statement with `n` declared at function level left the
+  control store and the fade computation 6 instructions off.
+- **A loop whose counter is not used in the body is still written counting up.**
+  `func_001A4270` (`vortex_spell_burst_fx.c`) and `func_001A81B0` run 24 and 12 passes with
+  `for (i = 0; i < 24; i++)`; gcc turns that into a down-counter and allocates it after the
+  hoisted constants, as retail does. A hand-written down-counter keeps it ahead of them.
+- **A chained assignment stores its first target, then the rest from the last.**
+  `a[0] = a[1] = a[2] = x;` stores `[0]`, `[2]`, `[1]`; `a[2] = a[1] = a[0] = x;` stores `[2]`,
+  `[0]`, `[1]` (`TrapSpell_Spring`, `func_0019E038` in `spell_bank.c`). Pick the order of the
+  targets from retail's store order.
+- **A neighbouring function retail inlined is a `static inline` copy of it.** `func_0019E590`
+  (`ring_cast_f2.c`) contains `ring_cast_f_calc_rear_offset`'s body; the unit keeps the
+  out-of-line function and a `static inline` copy for the caller. Declared plain `inline`
+  (not static), gcc emits the out-of-line body at the end of the unit, after the caller.
+- **A double constant subtracted in retail is added negated.** `func_0019D808`
+  (`spell_bank.c`) computes `x * PI + (f64)-HALF_PI`; written `- (f64)HALF_PI` the code is
+  the same but `.rodata` holds the positive constant. `match.py diff` does not compare
+  `.rodata`; only the gate shows it.
+- **Where a call sits next to an inline helper decides what gcse hoists.** `LatchSpell_Fly`
+  (`latch_spell.c`) bobs the spell with `sinf((f32)(spell->timer & 0x3F) ...)` right after
+  `size = LatchSpell_CalcPulseSize(spell->timer);`, before the particle stores; retail computes
+  `timer & 0x3F` again at the join. With the bob after the stores, gcse hoists one mask above
+  the size test (117 of 270 off).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
