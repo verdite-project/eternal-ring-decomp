@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 274 |
-| 1 | subsystem clear, exact role guessed | 72 |
+| 1 | subsystem clear, exact role guessed | 73 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -483,6 +483,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018A3B0` | `func_0018A3B0` - -> `HoverOrbSpell_Land` 1 | kind 0x1E state 2: at timer 45 snaps the spell to the floor with a sound, then hits round it while the timer is 31 or more and runs three emitters |
 | 2026-12-10 | `00189810` | `func_00189810` - -> `LobSpell_AimArc` 2 | solves the projectile launch angle asin(g*d/v^2)/2 (capped at 45 degrees) for the distance to effect_camera_spawn_pos and splits the speed into forward and vertical parts; called by kind 0x1D state 0 at launch |
 | 2026-12-10 | `0018BEC0` | `func_0018BEC0` - -> `GlowPillarSpell_FadeIn` 1 | kind 0x27 state 0 (D_0034C1A8, the legacy pillar kind): draws the pillar sprite with its brightness rising over the 240 frames of the timer, then starts state 1 with a 520-frame timer and zero scale |
+| 2026-12-10 | `0018C550` | `func_0018C550` - -> `RadialBurstSpell_Update` 1 | kind 0x29 update (D_0034BD68): turns the spell to six angles round a 160-unit circle and spawns 16 particles of kind 2 at each, with random fade and spread |
 
 ## Functions
 
@@ -2024,6 +2025,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018C390` | effect_w35_g_flare_end | 0 | inherited from the handover, not reviewed |
 | `0018C3A0` | effect_w35_g_camera_flash_init | 0 | inherited from the handover, not reviewed |
 | `0018C540` | effect_w35_g_flash_end | 0 | inherited from the handover, not reviewed |
+| `0018C550` | RadialBurstSpell_Update | 1 | kind 0x29 update (D_0034BD68): turns the spell to six angles round a 160-unit circle and spawns 16 particles of kind 2 at each, with random fade and spread |
 | `0018C730` | effect_w31_h_spark_emitter_init | 0 | inherited from the handover, not reviewed |
 | `0018C780` | SparkEmitter_Update | 2 | Update of spell kind 0x2A (init effect_w31_h_spark_emitter_init copies the spawn parameters into the spell): every interval frames spawns one particle of kind 0x27 with a random tilt and spin. |
 | `0018C938` | effect_w31_h_beam_emitter_init | 0 | inherited from the handover, not reviewed |

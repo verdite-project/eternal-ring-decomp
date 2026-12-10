@@ -482,6 +482,14 @@ typedef struct ActorWorkStrafe {
     u8 pad_34[0x24];
 } ActorWorkStrafe;
 
+/* Actors whose spells are beamed from a point of theirs: the point (the beam spell kind 0x23
+   reads it when the owner of the spell is its source). */
+typedef struct ActorWorkBeamOrigin {
+    u8 pad_00[0x2C];
+    f32 *beam_origin;
+    u8 pad_30[0x28];
+} ActorWorkBeamOrigin;
+
 /* The wind zone (wind_zone_*): the push strength at its source, the half width of the zone
    and its depth along the zone's facing (the push falls off linearly across both), and the
    drift it has given the camera, slowed every frame. */

@@ -2213,6 +2213,7 @@ effect_w32_b_pillar_active = 0x0018C030; // type:func
 effect_w35_g_flare_end = 0x0018C390; // type:func
 effect_w35_g_camera_flash_init = 0x0018C3A0; // type:func
 effect_w35_g_flash_end = 0x0018C540; // type:func
+RadialBurstSpell_Update = 0x0018C550; // type:func
 effect_w31_h_spark_emitter_init = 0x0018C730; // type:func
 SparkEmitter_Update = 0x0018C780; // type:func
 effect_w31_h_beam_emitter_init = 0x0018C938; // type:func
