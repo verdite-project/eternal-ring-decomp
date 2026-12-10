@@ -850,6 +850,7 @@ entity_act_b_clear_owner_particles = 0x00129ED8; // type:func
 entity_act_b_clear_particle_pool_b = 0x00129F18; // type:func
 Light_SetBrightnessMode = 0x00129F78; // type:func
 entity_act_b_set_light_colors = 0x0012A140; // type:func
+ItemDrop_Spawn = 0x0012A450; // type:func
 ItemDrop_Update = 0x0012A658; // type:func
 Inventory_AddItem = 0x0012A8C8; // type:func
 entity_w41_c_add_hp = 0x0012B020; // type:func

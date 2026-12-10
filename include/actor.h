@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "particle.h"
+#include "sdk/libvu0.h"
 
 /* One node of a model's hierarchy. A model is an array of them; a model pointer points at
    its first bone. */
@@ -40,8 +41,8 @@ typedef struct ModelInstance {
     u16 mesh_count;
     void *part_defs;
     ActorCtrl *ctrl;
-    f32 view_mat[4][4];
-    f32 world_mat[4][4];
+    sceVu0FMATRIX view_mat;
+    sceVu0FMATRIX world_mat;
     f32 pos[4];
     f32 rot[4];
     f32 scale[4];

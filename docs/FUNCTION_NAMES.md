@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 295 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 296 |
 | 1 | subsystem clear, exact role guessed | 109 |
 | 0 | best guess | 1815 |
 
@@ -541,6 +541,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00184E68` | `func_00184E68` - -> `RadialShockwave_Update` 2 | Update of spell kind 0x16, sibling of ShockwaveRing_Update (0x17) and ForwardShockwave_Update (0x19): flat rings at timers 0, 12 and 24, four ring puffs 150-400 out at timers 0-3, two ring flashes and a wave (0x23) at timer 40, and from timer 36 six flares (0x22) and six rising smoke trails (0xC) a frame thrown in all directions |
 | 2026-12-10 | `00186E28` | `func_00186E28` - -> `ArcBurstSpell_Fly` 1 | Kind 0x1A state 1 (D_0034C150[1]): moves by the state table with two points orbiting it joined by beams (Spell_OrbitPointPair, Spell_EmitBeam); on contact it expires (wrong faction, lost target or wall hit 0x100), sets timer 1 when ring_cast_f_probe_max_height finds room, else enters state 2 with timer 0xD3 and marks the target |
 | 2026-12-10 | `001AEDB8` | `func_001AEDB8` - -> `LobSpell_Fly` 1 | Update of the thrown spell LobSpell_Init sets up: at frame 300 sets the launch velocity (ring_w33_a_set_launch_vel), moves through the gravity step effect_spell_state_funcs[2], ends with SE 0x1773 on landing or on a func_0017C738 hit, else spawns its trail particle (kind 0x8E) |
+| 2026-12-10 | `0012A450` | `func_0012A450` - -> `ItemDrop_Spawn` 2 | Takes a free item_drops slot, copies the stage item model whose model_id matches into its model at pos/rot and builds its world matrix; kind 1 drops it to the floor height (func_00121438); ItemDrop_Update in the same unit updates these drops |
 
 ## Functions
 
@@ -719,6 +720,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00129F18` | entity_act_b_clear_particle_pool_b | 0 | inherited from the handover, not reviewed |
 | `00129F78` | Light_SetBrightnessMode | 2 | Sets the colour matrix diagonal to 1, 0.5, 0.48 or 0.35 and the GS clear colour by a mode switch. |
 | `0012A140` | entity_act_b_set_light_colors | 0 | inherited from the handover, not reviewed |
+| `0012A450` | ItemDrop_Spawn | 2 | Takes a free item_drops slot, copies the stage item model whose model_id matches into its model at pos/rot and builds its world matrix; kind 1 drops it to the floor height (func_00121438); ItemDrop_Update in the same unit updates these drops |
 | `0012A658` | ItemDrop_Update | 2 | Called every frame from main: moves the falling item drops (item_drops, spawned by func_0012A450 when an enemy dies) and bounces them on the floor, then shows or hides the stage item models from their taken bits. |
 | `0012A8C8` | Inventory_AddItem | 2 | script op passes item id and count; adds count to the item, ring, ring-stock or magic table by id range and clamps 0..99 |
 | `0012B020` | entity_w41_c_add_hp | 0 | inherited from the handover, not reviewed |

@@ -1,13 +1,66 @@
 #include "common.h"
-#include "actor.h"
-#include "game_work.h"
 #include "sdk/stdlib.h"
 #include "game/core.h"
 #include "game/item.h"
+#include "game/collision.h"
+#include "game/gfx.h"
+#include "game/math.h"
 #include "include_asm.h"
 
 INCLUDE_ASM(func_0012A320);
-INCLUDE_ASM(func_0012A450);
+
+void ItemDrop_Spawn(s32 model_id, s32 kind, f32 *pos, f32 *rot) {
+    s32 i;
+    s32 slot;
+    u16 count;
+    ItemDrop *drop;
+    ModelInstance *model;
+    f32 floor_y;
+
+    i = 0;
+    count = stage_control->item_count;
+    for (i = 0; i < count; i++) {
+        if (stage_item_model_slots[i].model_id == model_id) {
+            break;
+        }
+    }
+
+    for (slot = 0; slot < 128; slot++) {
+        if (item_drops[slot].active == 0) {
+            break;
+        }
+    }
+
+    drop = &item_drops[slot];
+    model = drop->model;
+    drop->active = slot + 1;
+    drop->kind = kind;
+    *model = stage_item_model_slots[i];
+    model->flags &= ~3;
+    for (i = 0; i < 4; i++) {
+        drop->state[i] = 0;
+    }
+
+    for (i = 0; i < 4; i++) {
+        drop->fall[i] = 0.0f;
+    }
+
+    Vector_Copy(model->pos, pos);
+    Vector_Copy(model->rot, rot);
+    ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
+    switch (kind) {
+    case 0:
+        break;
+    case 1:
+        if (func_00121438(pos, &floor_y) != 0) {
+            drop->fall[0] = floor_y;
+        } else {
+            drop->fall[0] = 65536.0f;
+        }
+
+        break;
+    }
+}
 
 void ItemDrop_Update(void) {
     ItemDrop *drop;
