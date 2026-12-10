@@ -9,7 +9,8 @@
    (index into magic_info_table; 0: no orb). Orbs 0-2 gather on the left, 3-5 on the right. */
 typedef struct {
     f32 pos[4];
-    u8 pad_10[0x20];
+    f32 unk_10[4];
+    f32 scale[4];
     s32 unk_30;
     u8 magic_id;
     u8 pad_35[0x4B];
@@ -126,6 +127,7 @@ void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_hover_cycle(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_dive_finish(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0012A1A0(s32 power, f32 *pos, f32 *target);
+void func_00128478(EffectOrbSlot *orb, s32 index);
 void effect_behav_primary_update(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_retract_step(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_init_slot(ActorCtrl *ctrl, ModelInstance *actor, s32 slot_idx);

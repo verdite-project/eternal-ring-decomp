@@ -6,6 +6,8 @@
 
 extern ModelInstance D_002059F0;
 extern s16 D_00210370[];
+extern s32 D_01ADE480[];
+extern s16 D_002103C0[];
 
 extern void (*stage_update_table[])(void);
 extern void (*D_0032F3A0[])(void);
