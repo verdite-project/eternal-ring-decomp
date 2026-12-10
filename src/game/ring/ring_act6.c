@@ -8,7 +8,7 @@
 #include "game/math.h"
 #include "game/ring.h"
 
-void ring_act_steer_target(Spell *spell, RingActSteerPoint *point) {
+void ring_act_steer_target(Spell *spell, ParticleExtra *point) {
     f32 target_pos[4];
     f32 *spell_pos;
     f32 half_dist;
@@ -20,17 +20,17 @@ void ring_act_steer_target(Spell *spell, RingActSteerPoint *point) {
     target_pos[3] = 1.0f;
     if (game_frame_counter & 1) {
         spell_pos = spell->pos;
-        target_pos[0] = point->pos_x;
-        target_pos[1] = point->pos_y;
-        target_pos[2] = point->pos_z;
+        target_pos[0] = point->unk_04;
+        target_pos[1] = point->unk_08;
+        target_pos[2] = point->unk_0C;
         half_dist = (f32)((f64)Vec_Distance3D(target_pos, spell_pos) * 0.5);
         Vector_Subtract(target_pos, target_pos, spell_pos);
         yaw = atan2f(-target_pos[0], -target_pos[2]);
         yaw += DEG_TO_RAD(30.0f) - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * DEG_TO_RAD(60.0f);
         yaw -= (yaw > PI) ? TWO_PI : ((yaw < -PI) ? -TWO_PI : 0.0f);
-        point->pos_x = spell->pos[0] - half_dist * sinf(yaw);
-        point->pos_y = spell->pos[1];
-        point->pos_z = spell->pos[2] - half_dist * cosf(yaw);
+        point->unk_04 = spell->pos[0] - half_dist * sinf(yaw);
+        point->unk_08 = spell->pos[1];
+        point->unk_0C = spell->pos[2] - half_dist * cosf(yaw);
 
         return;
     }

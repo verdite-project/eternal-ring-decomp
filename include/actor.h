@@ -730,9 +730,13 @@ typedef struct SpellWorkTimed {
 } SpellWorkTimed;
 
 typedef struct SpellWorkEmit {
-    u8 pad_00[0x40];
+    u8 pad_00[0x24];
+    s32 branch_chance;
+    u8 pad_28[0x18];
     f32 radius_scale;
-    u8 pad_44[0xC];
+    f32 thickness;
+    f32 seg_length;
+    u8 pad_4C[0x4];
 } SpellWorkEmit;
 
 typedef struct SpellWorkMove {

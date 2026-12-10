@@ -2175,6 +2175,7 @@ ImpactBurst_Update = 0x00183948; // type:func
 effect_emit_d_beam_init = 0x00183D78; // type:func
 effect_emit_d_beam_update = 0x00183D88; // type:func
 effect_emit_d_arc_init = 0x00183E90; // type:func
+ArcBolt_Update = 0x00183EE0; // type:func
 effect_emit_d_delay_init = 0x00184328; // type:func
 effect_w34_c_spawn_mist_trail = 0x00184338; // type:func
 effect_w34_c_wave_spell_init = 0x00184588; // type:func

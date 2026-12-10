@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 290 |
-| 1 | subsystem clear, exact role guessed | 105 |
+| 1 | subsystem clear, exact role guessed | 106 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -532,6 +532,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001823F0` | `func_001823F0` - -> `FloatOrbSpell_Fly` 1 | State 1 of spell kind 0xB (D_0034C120, init effect_emit_f_orb_d_init): moves by the 3D move step bobbing on a sine of the frame counter with a palette-1 glow and two sparks; a hit or the end of its time plays sounds 0x200/0x201 and starts state 2 |
 | 2026-12-10 | `00181EF8` | `func_00181EF8` - -> `GreenOrbSpell_Linger` 1 | State 2 of spell kind 0xA (D_0034C110, init effect_emit_f_orb_c_init; state 0 spawns a ring of green particles): stays in place with a hit test every frame, at timer 60 bursts grey dust and 24 green sparks |
 | 2026-12-10 | `00183948` | `func_00183948` - -> `ImpactBurst_Update` 2 | Update of spell kind 0x10, which Spell_FallAndSpawnImpact spawns where a falling spell lands (init effect_emit_d_burst_init, 60 frames): a looping sound, and at timer 0x3C a flash, a spark and up to eight beams cast outward along the floor |
+| 2026-12-10 | `00183EE0` | `func_00183EE0` - -> `ArcBolt_Update` 1 | Update of spell kind 0x12 (init effect_emit_d_arc_init copies the spawn params over the record; spawned by effect_emit_d_beam_update): steps sub_timer segments a frame along its angles drawing one sprite each, and at random branches into a thinner kind 0x12 turned by ring_act_steer_target |
 
 ## Functions
 
@@ -2035,6 +2036,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00183D78` | effect_emit_d_beam_init | 0 | inherited from the handover, not reviewed |
 | `00183D88` | effect_emit_d_beam_update | 0 | inherited from the handover, not reviewed |
 | `00183E90` | effect_emit_d_arc_init | 0 | inherited from the handover, not reviewed |
+| `00183EE0` | ArcBolt_Update | 1 | Update of spell kind 0x12 (init effect_emit_d_arc_init copies the spawn params over the record; spawned by effect_emit_d_beam_update): steps sub_timer segments a frame along its angles drawing one sprite each, and at random branches into a thinner kind 0x12 turned by ring_act_steer_target |
 | `00184328` | effect_emit_d_delay_init | 0 | inherited from the handover, not reviewed |
 | `00184338` | effect_w34_c_spawn_mist_trail | 0 | inherited from the handover, not reviewed |
 | `00184588` | effect_w34_c_wave_spell_init | 0 | inherited from the handover, not reviewed |

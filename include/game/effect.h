@@ -30,6 +30,7 @@ extern const Vec4 D_00354DA0;
 extern const Vec4 D_00354DB0;
 extern const Vec4 D_00354DD0;
 extern const Vec4 D_00355C30;
+extern const Vec4 D_00355C60;
 extern const Vec4 D_00355C70;
 extern const Vec4 D_00355C80;
 extern const Vec4 D_00355CC0;
