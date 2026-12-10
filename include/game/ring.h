@@ -121,7 +121,7 @@ void ring_load_ring_desc(s32 ring_id, void *dst);
 void ring_load_magic_desc(s32 magic_id);
 s32 TrackSpell_CheckTargetHit(Spell *spell);
 void Spell_EmitWaveRing(Spell *spell, s32 elapsed, f32 scale);
-void func_001A04D8(Spell *spell, s32 elapsed);
+void Spell_EmitWaveSpark(Spell *spell, s32 elapsed);
 void Spell_EmitFloorSplash(f32 *pos);
 void func_001A2820(Spell *spell);
 void func_001A2BE0(Spell *spell, s32 angle);

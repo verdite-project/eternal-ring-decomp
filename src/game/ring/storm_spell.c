@@ -10,7 +10,7 @@
 void StormSpell_Charge(Spell *spell) {
     ring_cast_e_emit_ring_wave(spell, 0xB4 - spell->timer);
     Spell_EmitWaveRing(spell, 0xB4 - spell->timer, 1.0f);
-    func_001A04D8(spell, 0xB4 - spell->timer);
+    Spell_EmitWaveSpark(spell, 0xB4 - spell->timer);
     if (spell->timer == 0xB4) {
         spell->se_slot = sound_ops_a_play_se_3d_loop(0x210, 0x3C006C, spell->pos, 2560.0f);
     }

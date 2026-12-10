@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 246 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 247 |
 | 1 | subsystem clear, exact role guessed | 40 |
 | 0 | best guess | 1815 |
 
@@ -423,6 +423,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0019FD10` | `func_0019FD10` - -> `OrbSpell_SpawnRing` 2 | update step of the orb spell (player_spell_orb_update): four particles (kinds 0x80-0x83) on a turning ring of the work radius round the spell, faded in over 60 frames and out after 0x2D0, each with a glow and a trail link (func_00193300) while it has a target |
 | 2026-12-10 | `0019EBC0` | `func_0019EBC0` - -> `Spell_EmitGyroRings` 2 | three ring particles (kind 0x17) at the spell on crossed axes (base, +90 degrees pitch, +90 degrees yaw) turning with the frame counter, each pulsing by its own sine and faded in over the first 60 frames |
 | 2026-12-10 | `0019D090` | `func_0019D090` - -> `Spell_EmitScaledBeam` 2 | Spell_EmitBeam with the beam width scaled by a radius argument (radius * 0.15 / 5 across, radius / 16 deep), palette colour 4 at double strength; ring_act_spawn_random_arc draws its arcs with it |
+| 2026-12-10 | `001A04D8` | `func_001A04D8` - -> `Spell_EmitWaveSpark` 2 | spawns one particle (kind 0x21) at a random heading on a circle round the spell whose radius grows with elapsed/180 (up to 350), life 30 + elapsed/6; StormSpell_Charge runs it with Spell_EmitWaveRing |
 
 ## Functions
 
@@ -2144,6 +2145,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A0148` | player_w40_c_check_target_hit | 0 | inherited from the handover, not reviewed |
 | `001A0208` | ring_cast_e_emit_ring_wave | 0 | inherited from the handover, not reviewed |
 | `001A0330` | Spell_EmitWaveRing | 2 | spawns a ground ring particle (kind 0x7E) at spell->pos whose radius grows with elapsed/180 and spins with the frame counter |
+| `001A04D8` | Spell_EmitWaveSpark | 2 | spawns one particle (kind 0x21) at a random heading on a circle round the spell whose radius grows with elapsed/180 (up to 350), life 30 + elapsed/6; StormSpell_Charge runs it with Spell_EmitWaveRing |
 | `001A06E0` | player_w33_d_emit_ring_burst | 0 | inherited from the handover, not reviewed |
 | `001A07F8` | player_w33_d_noop | 0 | inherited from the handover, not reviewed |
 | `001A0800` | player_w33_d_snap_target_to_floor | 0 | inherited from the handover, not reviewed |
