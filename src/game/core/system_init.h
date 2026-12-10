@@ -7,7 +7,6 @@
 #include "particle.h"
 #include "actor.h"
 
-extern u32 stage_world_flags[];
 extern u32 stage_entity_spawn_flags[];
 extern s32 D_0035B8E4;
 #endif

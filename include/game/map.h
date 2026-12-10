@@ -44,6 +44,9 @@ extern f32 D_0035BBFC;
 extern f32 D_0035BC00;
 extern f32 D_0035BC08;
 
+void func_00126520(void);
+void Stage_BobFloatingModels(void);
+void Stage_CenterModelsOnCamera(void);
 void Stage_SpinProps(void);
 void Stage_SpawnViewParticle(void);
 void func_001270E0(void);

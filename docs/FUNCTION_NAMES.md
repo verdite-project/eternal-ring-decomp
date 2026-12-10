@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 140 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 362 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 364 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -662,6 +662,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00173A20` | `func_00173A20` - -> `OptionsMenu_Update` 3 | Draws the Options screen: walk effect, vibration, analog buttons and sensitivity, ring display, gauge visibility. |
 | 2026-12-10 | `00126E40` | `func_00126E40` - -> `Stage_SpinProps` 3 | adds 0.005 to the yaw of stage props 0x35-0x44 each frame, wrapped to [-PI, PI]; a stage update table hook |
 | 2026-12-10 | `00126F00` | `func_00126F00` - -> `Stage_SpawnViewParticle` 2 | spawns particle 0x5D/0x3B at a random distance up to 800 along the camera view direction, jittered 1200 in x and z; a stage update table hook |
+| 2026-12-10 | `00126728` | `func_00126728` - -> `Stage_BobFloatingModels` 2 | moves stage models 0x236-0x272 up and down by a sine of the frame counter and animates the packets of models 0x236 and 0x2C9; a stage update table hook |
+| 2026-12-10 | `00126828` | `func_00126828` - -> `Stage_CenterModelsOnCamera` 2 | puts stage models 0 and 1 at the camera x and z each frame, turns model 1 slowly and sets or clears their flags by the camera z; a stage update table hook |
 
 ## Functions
 
@@ -832,6 +834,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00126190` | gfx_spawn_stage_particles_c | 0 | inherited from the handover, not reviewed |
 | `00126510` | gfx_stage_nop_a | 0 | inherited from the handover, not reviewed |
 | `00126518` | gfx_stage_nop_b | 0 | inherited from the handover, not reviewed |
+| `00126728` | Stage_BobFloatingModels | 2 | moves stage models 0x236-0x272 up and down by a sine of the frame counter and animates the packets of models 0x236 and 0x2C9; a stage update table hook |
+| `00126828` | Stage_CenterModelsOnCamera | 2 | puts stage models 0 and 1 at the camera x and z each frame, turns model 1 slowly and sets or clears their flags by the camera z; a stage update table hook |
 | `001268F0` | gfx_update_ambient_lightning | 0 | inherited from the handover, not reviewed |
 | `00126968` | gfx_rotate_stage_gears | 0 | inherited from the handover, not reviewed |
 | `001269A0` | gfx_stage_nop_c | 0 | inherited from the handover, not reviewed |
