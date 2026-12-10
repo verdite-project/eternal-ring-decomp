@@ -571,6 +571,27 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `size = LatchSpell_CalcPulseSize(spell->timer);`, before the particle stores; retail computes
   `timer & 0x3F` again at the join. With the bob after the stores, gcse hoists one mask above
   the size test (117 of 270 off).
+- **A call nested in another call's arguments makes gcc precompute every argument.**
+  `ArcBurstSpell_Fly` (`arc_burst_spell.c`) computes its orbit radius into a local
+  (`radius = (sinf(...) * 0.5f + 1.0f) * 24.0f;`) before `Spell_OrbitPointPair(spell, pos_a,
+  pos_b, radius);`. Written inside the call, the `sinf` call makes gcc copy `pos_a` and
+  `pos_b`'s addresses into fresh pseudos: two more saved registers, frame 0xE0 against 0xC0,
+  197 of 207 off. Look for this whenever a caller keeps an extra copy of an address.
+- **Of two loop-invariant float constants, the one the earlier statement uses is hoisted.**
+  In `RadialShockwave_Update`'s smoke loop retail keeps the divisor 30.0 in a saved register
+  and re-creates 25.0 (`lui`/`mtc1`) at its store, although the 25.0 store is scheduled
+  first: the source has `unk_04 = -size / 30.0f;` before `unk_10 = 25.0f;`. In the other
+  order gcc hoists 25.0 and re-creates 30.0. Move statements, not constants, when retail
+  re-creates a constant that our build keeps in a register.
+- **A second test of the same equality compares against the first value.** In
+  `ForwardShockwave_Update` and `RadialShockwave_Update` two separate `if (spell->timer ==
+  0x28)` blocks give retail's timer load spilled to the stack (every saved register taken) and
+  reloaded against a fresh read of the timer; inside, `life = 0x28` is stored from the same
+  register.
+- **A `Vec4` assigned inside a loop body from a global is copied from a stack copy made before
+  the loop.** `ArcBolt_Update` (`arc_bolt.c`) declares `Vec4 scale; Vec4 color;` in the loop
+  body and assigns them there; retail's per-iteration `ld`/`sd` pairs come from copies of the
+  globals at sp+0x20/0x30 set up before the loop.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
