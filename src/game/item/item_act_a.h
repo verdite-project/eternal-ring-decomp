@@ -26,6 +26,4 @@ extern ItemActAMenuSlot effect_config_menus[];
 extern s32 D_0035C504;
 extern s32 D_0035C508;
 extern ItemActACursorInterp item_cursor_interp;
-
-extern void func_00178700(s32 *rgba, s32 *pos, u64 tex0, f32 *tex_uv, s32 prim_z, s32 count);
 #endif

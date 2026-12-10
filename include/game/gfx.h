@@ -6,6 +6,10 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
+/* The screen top-left corner in GS primitive coordinates (2048 - 320, 2048 - 112). */
+#define GS_SCREEN_ORIGIN_X 0x6C0
+#define GS_SCREEN_ORIGIN_Y 0x790
+
 /* The camera matrix every model draw multiplies its world matrix by. */
 extern sceVu0FMATRIX world_view_matrix;
 
@@ -122,6 +126,7 @@ void tex_ops_c_run_active_callbacks(void);
 char *Texture_UploadChunkGuarded(s32 guard_flag, char *chunk, s32 upload);
 char *Texture_UploadChunk(char *chunk, s32 upload);
 void Texture_SendTexFlush(void);
+void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);
 void Texture_UploadStagePage(s32 unused, s32 page);
 char *Texture_UploadTableGuarded(s32 guard_flag, char *base, s32 upload);
 void Vram_SaveTexturePages(void);
@@ -132,7 +137,7 @@ void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 void func_001122E8(void *buf, s32 slot_idx);
 void func_0010F768(void);
 void func_0010CA48(ModelInstance *model);
-void func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s32 func_00110748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 u8 *func_00103598(u8 *data, ModelInstance *model, s32 skip_alloc);
 u8 *func_00103CD8(u8 *data, ModelInstance *model);
 u8 *func_00103EC8(u8 *data, ModelInstance *model);

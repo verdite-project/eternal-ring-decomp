@@ -24,7 +24,4 @@ typedef struct {
 } EffectEmitAConfigMenu;
 
 extern EffectEmitAConfigMenu effect_config_menus[];
-
-extern void func_00178700(
-        s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
 #endif

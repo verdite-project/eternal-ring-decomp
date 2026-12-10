@@ -14,7 +14,4 @@ extern u8 *spell_entry_table;
 extern u8 *magic_info_table;
 extern u8 *ring_info_table;
 extern ItemW28IMenuBuffer *ring_menu_buffer;
-
-extern void func_00178700(
-        s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
 #endif

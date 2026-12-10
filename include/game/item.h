@@ -89,4 +89,5 @@ void menu_spell_clear_extra(Spell *spell);
 Spell *menu_spell_find_matching_slot(Spell *spell);
 void menu_spell_bind_owner(Spell *spell);
 void *func_0017CD20(Spell *spell, f32 *pos, s32 mode, f32 *out_dist);
+void func_00178700(s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
 #endif

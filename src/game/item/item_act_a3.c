@@ -8,7 +8,7 @@
 #include "game/ui.h"
 
 void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y) {
-    s32 pos[8];
+    s32 pos[2][4];
     s32 rgba[4];
     f32 tex_uv[4];
     s32 x_left;
@@ -17,10 +17,10 @@ void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y) {
     s32 y_base;
     s32 i;
 
-    pos[3] = 0;
-    pos[2] = 0;
-    pos[7] = 0;
-    pos[6] = 0;
+    pos[0][3] = 0;
+    pos[0][2] = 0;
+    pos[1][3] = 0;
+    pos[1][2] = 0;
     func_00110748(0, 2, 0, 1, 0, 1);
     tex_uv[0] = 0.001f;
     tex_uv[1] = 0.001f;
@@ -36,10 +36,10 @@ void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y) {
     for (i = 0; i < 7; i++) {
         func_00166410(i + 0x2A, 0, 0);
         y_base = i * 16 + 0x790;
-        pos[0] = x_left;
-        pos[1] = (pos_y + y_base) * 16;
-        pos[4] = x_right;
-        pos[5] = (y_next + y_base) * 16;
+        pos[0][0] = x_left;
+        pos[0][1] = (pos_y + y_base) * 16;
+        pos[1][0] = x_right;
+        pos[1][1] = (y_next + y_base) * 16;
         func_00178700(rgba, pos, 0x400788055930A640ULL, tex_uv, 0x302B4000, 1);
         while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
         }
@@ -47,14 +47,14 @@ void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y) {
 }
 
 void item_act_a_draw_category_icon(s32 tex_offset, s32 pos_x, s32 pos_y) {
-    s32 pos[8];
+    s32 pos[2][4];
     s32 rgba[4];
     f32 tex_uv[4];
 
-    pos[3] = 0;
-    pos[2] = 0;
-    pos[7] = 0;
-    pos[6] = 0;
+    pos[0][3] = 0;
+    pos[0][2] = 0;
+    pos[1][3] = 0;
+    pos[1][2] = 0;
     func_00110748(0, 1, 0, 1, 0, 1);
     tex_uv[0] = 0.001f;
     tex_uv[1] = 0.001f;
@@ -65,17 +65,17 @@ void item_act_a_draw_category_icon(s32 tex_offset, s32 pos_x, s32 pos_y) {
     rgba[0] = 0x70;
     rgba[3] = 0x70;
     func_00166410(tex_offset + 0x2A, 0, 0);
-    pos[0] = (pos_x + 0x6C0) * 16;
-    pos[1] = (pos_y + 0x790) * 16;
-    pos[4] = (pos_x + 0x700) * 16;
-    pos[5] = (pos_y + 0x7A0) * 16;
+    pos[0][0] = (pos_x + 0x6C0) * 16;
+    pos[0][1] = (pos_y + 0x790) * 16;
+    pos[1][0] = (pos_x + 0x700) * 16;
+    pos[1][1] = (pos_y + 0x7A0) * 16;
     func_00178700(rgba, pos, 0x400788055930A640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 }
 
 void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y) {
-    s32 pos[8];
+    s32 pos[2][4];
     s32 rgba[4];
     f32 tex_uv[4];
     f32 tex_v0;
@@ -85,10 +85,10 @@ void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y) {
     }
 
     tex_v0 = (f32)icon_idx * 0.0625f;
-    pos[3] = 0;
-    pos[2] = 0;
-    pos[7] = 0;
-    pos[6] = 0;
+    pos[0][3] = 0;
+    pos[0][2] = 0;
+    pos[1][3] = 0;
+    pos[1][2] = 0;
     func_00110748(0, 1, 0, 1, 0, 1);
     tex_uv[0] = 0.001f;
     tex_uv[1] = tex_v0;
@@ -99,10 +99,10 @@ void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y) {
     rgba[0] = 0x60;
     rgba[3] = 0x68;
     func_00166410(0x35, 0, 0);
-    pos[0] = (pos_x + 0x6DC) * 16;
-    pos[1] = (pos_y + 0x792) * 16;
-    pos[4] = (pos_x + 0x75C) * 16;
-    pos[5] = (pos_y + 0x79A) * 16;
+    pos[0][0] = (pos_x + 0x6DC) * 16;
+    pos[0][1] = (pos_y + 0x792) * 16;
+    pos[1][0] = (pos_x + 0x75C) * 16;
+    pos[1][1] = (pos_y + 0x79A) * 16;
     func_00178700(rgba, pos, 0x400788061D30A640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
