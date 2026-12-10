@@ -2237,6 +2237,7 @@ WhirlSpell_Fly = 0x001902C8; // type:func
 player_w34_b_spell_init = 0x00190688; // type:func
 player_w34_b_spell_update = 0x001906D8; // type:func
 GroundRushSpell_Charge = 0x00190720; // type:func
+GroundRushSpell_Run = 0x001907B8; // type:func
 map_zone_a_heal_init_a = 0x00191440; // type:func
 MinorHealSpell_Update = 0x001914A8; // type:func
 MinorHealSpell_SpawnSprites = 0x00191640; // type:func

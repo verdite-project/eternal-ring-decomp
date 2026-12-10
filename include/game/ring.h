@@ -157,6 +157,7 @@ void LatchSpell_Cling(Spell *spell);
 void WhirlSpell_Charge(Spell *spell);
 void WhirlSpell_Fly(Spell *spell);
 void GroundRushSpell_Charge(Spell *spell);
+void GroundRushSpell_Run(Spell *spell);
 void MinorHealSpell_Update(Spell *spell);
 void MinorHealSpell_SpawnSprites(void);
 void HealOrbSpell_Charge(Spell *spell);

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 254 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 255 |
 | 1 | subsystem clear, exact role guessed | 53 |
 | 0 | best guess | 1815 |
 
@@ -444,6 +444,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018D300` | `func_0018D300` - -> `LightningSpell_Aim` 1 | State 0 of spell kind 0x2F (D_0034C1B8): takes the nearest target (func_0017C500), places the strike point, spawns the bolt particle (kind 0x32) and enters state 1 when the target is within 1024. |
 | 2026-12-10 | `0018F6D0` | `func_0018F6D0` - -> `LatchSpell_Cling` 1 | State 2 of spell kind 0x36 (D_0034C1D8): eases onto the struck target centre, then follows it (effect_w33_c_follow_target_center) spawning two spinning particles each frame. |
 | 2026-12-10 | `0018D500` | `func_0018D500` - -> `LightningSpell_Strike` 2 | kind 0x2F state 1 (D_0034C1B8[1]); plays the strike se, spawns the bolt cross, the flash and 32 sparks |
+| 2026-12-10 | `001907B8` | `func_001907B8` - -> `GroundRushSpell_Run` 2 | kind 0x39 state 1 (D_0034C1F8[1]): moves along the ground (move_ground), on a hit sets state 2, spawns the rushing dust and sparks |
 
 ## Functions
 
@@ -2009,6 +2010,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00190688` | player_w34_b_spell_init | 0 | inherited from the handover, not reviewed |
 | `001906D8` | player_w34_b_spell_update | 0 | inherited from the handover, not reviewed |
 | `00190720` | GroundRushSpell_Charge | 1 | State 0 of spell kind 0x39 (D_0034C1F8): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x1F7 and enters state 1, which runs the ground move step. |
+| `001907B8` | GroundRushSpell_Run | 2 | kind 0x39 state 1 (D_0034C1F8[1]): moves along the ground (move_ground), on a hit sets state 2, spawns the rushing dust and sparks |
 | `00191440` | map_zone_a_heal_init_a | 0 | inherited from the handover, not reviewed |
 | `001914A8` | MinorHealSpell_Update | 2 | Update of spell kind 0x3A (D_0034BD68): camera flash while the timer runs down, adds func_001BBC00(stats, elem_power) * 16 / 10 HP at 0x30 (HealSpell_Update adds * 32 / 10). |
 | `00191640` | MinorHealSpell_SpawnSprites | 2 | Called by the kind 0x3A init (map_zone_a_heal_init_a): spawns 16 screen sprites (kind 0x35) at random points, as HealSpell_SpawnSprites does for the larger heal. |
