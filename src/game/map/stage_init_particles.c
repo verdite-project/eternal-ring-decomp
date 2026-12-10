@@ -4,7 +4,8 @@
 #include "game/gfx.h"
 #include "game/map.h"
 #include "sdk/string.h"
-#include "include_asm.h"
+#include "actor.h"
+#include "game/core.h"
 
 void func_00125D00(void) {
     f32 pos[4];
@@ -39,7 +40,18 @@ void func_00125D00(void) {
     Particle_Spawn(0x1B, 0xE, pos, vel, &scale, &color);
 }
 
-INCLUDE_ASM(func_00125EA0);
+void func_00125EA0(void) {
+    ModelInstance *model;
+    u8 unused[0x80];
+
+    (void)unused;
+    model = &stage_model_slots[1];
+    memory_arena->primary_base = func_001139C8(memory_arena->primary_base, model);
+    func_00115AC8(model, model->alt_packet_end);
+    model = &stage_model_slots[2];
+    core_w29_a_set_packet_prim_bits(model, model->omd_packet_end, 0x3C0000);
+    memory_arena->primary_base = func_001139C8(memory_arena->primary_base, model);
+}
 
 void func_00125F18(void) {
     f32 pos[4];

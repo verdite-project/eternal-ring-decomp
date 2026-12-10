@@ -505,6 +505,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **A `memset` of 8 bytes through the prototype is expanded inline** (one `sd $0`, no call).
   Retail calls it in `Stage_PushOverlayQueue` (`overlay_queue.c`, `s8 old[8]`), so that call is
   written `CALL_UNPROTOTYPED`; a larger array or a short count still expands inline.
+- **`MemoryArena.primary_base` is a `void *`, which gcc keeps in a different alias set from `u8 *`.**
+  After `memory_arena->primary_base = func_001139C8(...)` retail loads the next call's
+  `model->omd_packet_end` or `alt_packet_end` (`u8 *`) ahead of the store, which the scheduler
+  may do only when the two lvalue types cannot alias. With the field as `u8 *`,
+  `func_00125A38` (`stage_model_color.c`) and `func_00125EA0` (`stage_init_particles.c`) keep
+  the store first (4-5 instructions off); as `void *` (or `u32`) both match and every other
+  user of the field builds the same.
 - **A chained float zero stays in an FPU register.** `rot[0] = rot[1] = 0.0f;` stores
   `swc1 $fN` of an `mtc1 $0` register; separate statements store `sw $0`.
 - **A value read back from a member just stored gives retail's store-then-reload.** In the trap

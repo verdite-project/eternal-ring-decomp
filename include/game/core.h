@@ -46,7 +46,7 @@ typedef struct StageHeader {
 
 typedef struct MemoryArena {
     StageHeader *stage_header;
-    u8 *primary_base;
+    void *primary_base;
     u8 *tail_base;
     u8 *primary_cursor;
     u8 *tail_cursor;
