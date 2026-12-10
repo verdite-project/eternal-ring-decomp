@@ -217,6 +217,26 @@ void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target);
 /* A wyvern action: the sub-handler the wyvern's step handlers run each frame. */
 typedef void (*EnemyActionFn)(ActorCtrl *ctrl);
 
+/* The wyvern's controller work as its per-frame update uses it: the hit-this-frame flag, whether
+   the tail aims at the target, the frames left in the current move, the frames spent in the
+   current action, the pitch of its breath (eased back to level every frame) and the action
+   run every frame. */
+typedef struct {
+    u8 pad_00[0xC];
+    s8 hit_flag;
+    u8 pad_0D[2];
+    s8 track_target;
+    u8 pad_10[0x10];
+    s32 move_timer;
+    u8 pad_24[4];
+    s32 action_timer;
+    u8 pad_2C[0x18];
+    f32 breath_pitch;
+    u8 pad_48[4];
+    EnemyActionFn action;
+    u8 pad_50[8];
+} ActorWorkWyvern;
+
 /* What the wyvern collided with: the owning controller. */
 typedef struct {
     u8 pad_00[8];
@@ -225,6 +245,8 @@ typedef struct {
 
 /* Rest length of each bone of the wyvern's neck chain (bones 12 to 18). */
 extern f32 D_01ADE598[7];
+/* Where the wyvern's neck chain (bones 12 to 18) is aimed this frame. */
+extern f32 D_01ADE510[7][4];
 /* Wyvern tunables: the wing-fold blend rate and length, and the yaw window (degrees) in which
    it turns in place instead of flying to its goal. */
 extern f32 D_0035C108;
@@ -235,7 +257,7 @@ void enemy_wyvern_on_collide(ActorCtrl *ctrl, EnemyHitInfo *hit);
 void enemy_wyvern_set_action(ActorCtrl *ctrl, EnemyActionFn action_fn);
 void enemy_wyvern_nop(void);
 void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00156890(ActorCtrl *ctrl);
+void func_00156890(ActorCtrl *ctrl, ModelInstance *actor);
 s32 enemy_wyvern_check_hit_range(ActorCtrl *ctrl, f32 *target_pos);
 s32 enemy_wyvern_on_hit(ActorCtrl *ctrl);
 void enemy_wyvern_update_death(ActorCtrl *ctrl);
