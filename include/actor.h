@@ -765,6 +765,13 @@ typedef struct SpellWorkSphere {
     u8 pad_4C[0x4];
 } SpellWorkSphere;
 
+/* Kinds that turn two angles every frame and draw sprites at them (the hover orb). */
+typedef struct SpellWorkSpin {
+    u8 pad_00[0x48];
+    f32 spin_a;
+    f32 spin_b;
+} SpellWorkSpin;
+
 /* Kinds that roll with their turn: the yaw of the frame before. */
 typedef struct SpellWorkBank {
     u8 pad_00[0x4C];

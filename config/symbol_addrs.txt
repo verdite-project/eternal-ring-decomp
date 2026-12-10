@@ -2196,6 +2196,7 @@ LobSpell_AimArc = 0x00189810; // type:func
 effect_w49_g_pillar_init = 0x001898F0; // type:func
 effect_w36_c_spell_update = 0x00189948; // type:func
 HoverOrbSpell_Charge = 0x00189990; // type:func
+HoverOrbSpell_Hover = 0x00189A00; // type:func
 HoverOrbSpell_Land = 0x0018A3B0; // type:func
 effect_emit_e_orb_cleanup_a = 0x0018A468; // type:func
 effect_emit_e_orb_noop_a = 0x0018A470; // type:func

@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 277 |
-| 1 | subsystem clear, exact role guessed | 78 |
+| 1 | subsystem clear, exact role guessed | 79 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -492,6 +492,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018B3E8` | `func_0018B3E8` - -> `TargetOrbSpell_Burst` 1 | kind 0x24 state 1 (D_0034C1A0[1]): follows the target, ends on func_0017C738 == 0x100, otherwise plays se 0x1FD and bursts a cross of ring sprites (0x17), a flash (0x22) and 32 sparks (2) |
 | 2026-12-10 | `00187640` | `func_00187640` - -> `ArcBurstSpell_Strike` 2 | kind 0x1A state 3 (D_0034C150[3]); same body as WaveSpell_Strike (target damage at timer 0x3C, flashes, spark burst at 0x2D, sparks pulled in from a sphere) with palettes 4/8 |
 | 2026-12-10 | `00188AA8` | `func_00188AA8` - -> `MarkSpell_Hold` 1 | kind 0x1C state 2 (D_0034C170[2]), entered from state 1 on a hit (timer 0x78, effect_w29_b_max_actor_mark): looping se 0x1F6 and effect_w29_b_set_spell_faction at timer 0x60, sparkle sprites, at timer 1 stops the loop and bursts six sparks |
+| 2026-12-10 | `00189A00` | `func_00189A00` - -> `HoverOrbSpell_Hover` 1 | kind 0x1E state 1 (D_0034C190[1]): bobs pos[1] on a sine of the frame counter, turns two angles (0x48/0x4C) and draws a glow (0x22) and three ring sprites (0x1F); a hit (func_0017C738) starts state 2 (HoverOrbSpell_Land) with timer 0x3D |
 
 ## Functions
 
@@ -2016,6 +2017,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001898F0` | effect_w49_g_pillar_init | 0 | inherited from the handover, not reviewed |
 | `00189948` | effect_w36_c_spell_update | 0 | inherited from the handover, not reviewed |
 | `00189990` | HoverOrbSpell_Charge | 1 | kind 0x1E state 0 (D_0034C190): the shared charge shape with a 361-frame timer for the hovering orb state that follows |
+| `00189A00` | HoverOrbSpell_Hover | 1 | kind 0x1E state 1 (D_0034C190[1]): bobs pos[1] on a sine of the frame counter, turns two angles (0x48/0x4C) and draws a glow (0x22) and three ring sprites (0x1F); a hit (func_0017C738) starts state 2 (HoverOrbSpell_Land) with timer 0x3D |
 | `0018A3B0` | HoverOrbSpell_Land | 1 | kind 0x1E state 2: at timer 45 snaps the spell to the floor with a sound, then hits round it while the timer is 31 or more and runs three emitters |
 | `0018A468` | effect_emit_e_orb_cleanup_a | 0 | inherited from the handover, not reviewed |
 | `0018A470` | effect_emit_e_orb_noop_a | 0 | inherited from the handover, not reviewed |
