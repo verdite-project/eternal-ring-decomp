@@ -123,7 +123,7 @@ void map_w30_f_attack_step(ActorCtrl *ctrl, ModelInstance *actor) {
         ctrl->step_state = 1;
     /* fallthrough */
     case 1:
-        func_0012F9C0(ctrl, 3);
+        Actor_PlaySfx(ctrl, 3);
         entity_w44_e_set_forward_velocity(ctrl, 0.0f);
         ctrl->step_timer = 0;
         ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = D_0035BCE0;
@@ -139,13 +139,13 @@ void map_w30_f_attack_step(ActorCtrl *ctrl, ModelInstance *actor) {
             }
 
             if (bone_state == 0x19) {
-                func_0012F9C0(ctrl, 4);
+                Actor_PlaySfx(ctrl, 4);
                 entity_w44_e_set_forward_velocity(ctrl, -D_0035BCE4);
                 ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = D_0035BCE8;
             }
 
             if (entity_motion_op_ba30(actor, 0xF) != 0) {
-                func_0012F9C0(ctrl, 4);
+                Actor_PlaySfx(ctrl, 4);
                 ACTOR_WORK(ctrl, ActorWorkAim)->action_timer -= 1;
                 ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = D_0035BCEC;
                 ctrl->wait_timer = 0xA;

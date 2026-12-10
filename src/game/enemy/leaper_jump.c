@@ -69,7 +69,7 @@ s32 Leaper_HopAside(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_d_scale_xz_velocity_and_move(ctrl, D_0035BCA8);
         ctrl->velocity[1] += ctrl->gravity;
         if (entity_ctrl_apply_vertical_step(ctrl, ctrl->velocity[1]) != 0) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
             phase = 3;
         }
 
@@ -78,7 +78,7 @@ s32 Leaper_HopAside(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_d_scale_xz_velocity_and_move(ctrl, D_0035BCAC);
         if (entity_act_c_is_anim_finished(
                     actor, 1, ACTOR_WORK(ctrl, ActorWorkAim)->action_timer_24) != 0) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
             landed = 1;
         }
 

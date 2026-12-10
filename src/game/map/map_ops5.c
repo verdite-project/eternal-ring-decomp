@@ -23,7 +23,7 @@ void map_guardian_action_lunge(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (entity_act_c_blend_channels(ctrl, 3, 0xA, ctrl->step_timer, 0x1E, 0, 0.2f) != 0) {
             ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BE00, D_0035BE08);
             ctrl->step_state += 1;
         } else {

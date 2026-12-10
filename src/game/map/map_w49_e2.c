@@ -16,7 +16,7 @@ void map_w49_e_guardian_combo(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_d_scale_xz_velocity_and_move(ctrl, D_0035BDFC);
         entity_w31_d_turn_toward_target(ctrl, 50.0f);
         if (entity_act_c_blend_channels(ctrl, 3, 8, ctrl->step_timer, 8, 0, 0.35f) != 0) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
             ACTOR_WORK(ctrl, ActorWorkHover)->hit_flag_a = 0;
             ctrl->step_state += 1;
         }
@@ -38,7 +38,7 @@ void map_w49_e_guardian_combo(ActorCtrl *ctrl, ModelInstance *actor) {
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 20.0f);
         if (entity_act_c_blend_channels(ctrl, 3, 9, ctrl->step_timer, 0xA, 0, 0.3f) != 0) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
             ACTOR_WORK(ctrl, ActorWorkHover)->hit_flag_b = 0;
             ctrl->step_state += 1;
         }

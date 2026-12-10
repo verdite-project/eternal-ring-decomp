@@ -54,7 +54,7 @@ void mapobj_flyer_swoop_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         s8 flag_b;
 
         if ((state_id == 4) || (state_id == 0x11)) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
         }
 
         flag_b = ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag_b;

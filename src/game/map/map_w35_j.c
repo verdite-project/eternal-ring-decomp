@@ -97,7 +97,7 @@ void GuardianLeaper_SpinJump(ActorCtrl *ctrl, ModelInstance *actor) {
                 &actor->rot[1], ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], 10.0f);
         if (entity_act_c_blend_channels(ctrl, 3, 9, ctrl->step_timer,
                     (s16)guardian_leaper_spin_takeoff_blend, 0, 0.3f) != 0) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
             ctrl->gravity = guardian_leaper_spin_gravity;
             ctrl->velocity[1] = -guardian_leaper_spin_jump_speed;
             entity_calc_xz_yaw(actor->pos, ctrl->target_pos);
@@ -110,7 +110,7 @@ void GuardianLeaper_SpinJump(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 2:
         if (ctrl->step_timer == 14) {
-            func_0012F9C0(ctrl, 6);
+            Actor_PlaySfx(ctrl, 6);
         }
 
         if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {

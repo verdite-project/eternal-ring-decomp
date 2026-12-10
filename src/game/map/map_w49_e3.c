@@ -15,7 +15,7 @@ s32 map_w49_e_mapobj_attack_step(ActorCtrl *ctrl, s32 anim_id, s32 timer) {
 
     if (entity_act_c_blend_or_play(ctrl, 0, anim_id & 0xFF, timer, 8, 0.4f, 0) != 0) {
         if (ctrl->actor->bones[0x11].frame_timer == 0xC) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
             bone_idx = (anim_id == 8) ? 0x11 : 0x17;
             offset_xz = entity_act_h_rand_signed_range_f32(10.0f, D_0035BE38);
             entity_w30_e_spawn_aimed_spell_at_offset(

@@ -23,7 +23,7 @@ void map_w46_f_patrol_swoop(ActorCtrl *ctrl, ModelInstance *actor) {
                     map_zone_b_action_swoop_b, Swooper_Lunge, map_zone_b_action_attack_b,
                     NULL) != NULL) {
             if (entity_w31_d_get_step_handler(ctrl) == Swooper_Lunge) {
-                func_0012F9C0(ctrl, 3);
+                Actor_PlaySfx(ctrl, 3);
             }
 
             return;

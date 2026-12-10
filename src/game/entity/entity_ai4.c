@@ -39,7 +39,7 @@ void entity_caster_attack_a(ActorCtrl *ctrl, ModelInstance *actor) {
         ACTOR_WORK(ctrl, ActorWorkLinked)->phase = 0;
         if (entity_act_c_blend_channels(
                     ctrl, 3, 8, ctrl->step_timer, (s16)D_0035C0A8, 0, D_0035C0AC) != 0) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
             ctrl->step_state = 3;
         }
 

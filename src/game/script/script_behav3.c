@@ -51,7 +51,7 @@ ActorCtrl *script_behav_find_front_peer(ActorCtrl *ctrl, ActorCtrl *node, f32 *b
 
 void script_behav_init_action_timer(ActorCtrl *ctrl) {
     if (ACTOR_WORK(ctrl, ActorWorkAnchor)->action_timer == 0) {
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
         ACTOR_WORK(ctrl, ActorWorkAnchor)->action_timer = entity_rand_range(0xB4, 0x12C);
     }
 }

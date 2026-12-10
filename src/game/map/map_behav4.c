@@ -19,7 +19,7 @@ void map_beholder_spawn_beam(ActorCtrl *ctrl, ModelInstance *actor, s32 play_sfx
     Vector_Add(offset, offset, actor->bones[2].mat[3]);
     func_0012EBB0(rot, actor->bones[2].mat);
     if ((func_0012C360(ctrl, 0x93, 0, offset, rot) != NULL) && (play_sfx != 0)) {
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
     }
 }
 

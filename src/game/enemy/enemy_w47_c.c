@@ -31,7 +31,7 @@ void enemy_w47_c_debug_menu_edit_sfx(EnemyW47CDebugMenu *panel, ActorCtrl *ctrl)
     }
 
     if (pad_debug_buttons_held & pad_debug_buttons_pressed & 0x2000) {
-        func_0012F9C0(ctrl, selected);
+        Actor_PlaySfx(ctrl, selected);
     }
 
     if ((*(volatile s32 *)&pad_debug_buttons_held & *(volatile s32 *)&pad_debug_buttons_pressed) &

@@ -22,7 +22,7 @@ void map_w46_f_leap_approach(ActorCtrl *ctrl, ModelInstance *actor) {
         if (entity_ctrl_dist_xz_to_target(ctrl) <= 500.0f) {
             entity_w31_d_turn_toward_target(ctrl, 10.0f);
             map_w46_f_calc_leap_vel(ctrl);
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
             ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
@@ -59,11 +59,11 @@ void map_w46_f_leap_approach(ActorCtrl *ctrl, ModelInstance *actor) {
             } else {
                 bone_state = actor->bones[0].frame_timer;
                 if ((bone_state == (s32)D_0035BD74) || (bone_state == (s32)D_0035BD78)) {
-                    func_0012F9C0(ctrl, 5);
+                    Actor_PlaySfx(ctrl, 5);
                 }
             }
         } else if (ctrl->step_timer == (s32)D_0035BD6C) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
         }
 
         break;

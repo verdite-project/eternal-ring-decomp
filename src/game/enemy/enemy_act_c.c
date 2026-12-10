@@ -21,7 +21,7 @@ void enemy_act_c_init(ActorCtrl *ctrl) {
 
 void enemy_act_c_wait_step(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
-        func_0012F9C0(ctrl, 3);
+        Actor_PlaySfx(ctrl, 3);
         ctrl->step_state++;
     }
 

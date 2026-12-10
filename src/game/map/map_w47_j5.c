@@ -20,7 +20,7 @@ void map_w47_j_sentry_action_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 1:
         if (actor->bones[0].frame_timer == 0x2A) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
             Shockwave_Spawn(1, actor->pos, actor->rot, (s32)D_0035BDC4, D_0035BDC8, D_0035BDCC);
         }
 

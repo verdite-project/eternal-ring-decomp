@@ -94,7 +94,7 @@ found so far, with one example each (the reasons are in [`docs/MATCHING.md`](doc
 
 - File-local declarations that disagree with the callee's definition: retail callers passed an
   argument the callee does not take (`collision_ops.c` declares `entity_motion_op_b6b0` with a
-  fourth `f32`), or saw another return type (`model_w46_i.c` declares `func_0012F9C0` as
+  fourth `f32`), or saw another return type (`model_w46_i.c` declares `Actor_PlaySfx` as
   returning `s32`, which moves registers in the caller).
 - Locals that are never read but hold stack space (`u8 reserved[0x80]` in `guard_stubs.c`).
 - `volatile` and `__attribute__((aligned))` in a number of places. Most still lack a recorded

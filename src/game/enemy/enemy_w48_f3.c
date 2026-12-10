@@ -18,7 +18,7 @@ void enemy_w48_f_caster_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
         if (entity_act_c_blend_channels(ctrl, 3,
                     (u8)ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0], ctrl->step_timer,
                     (s16)D_0035C090, 0, D_0035C094) != 0) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
             entity_w44_e_set_forward_velocity(ctrl, D_0035C098);
             ctrl->step_state++;
         }
@@ -61,7 +61,7 @@ void enemy_w48_f_caster_spell(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_d_turn_toward_target(ctrl, 20.0f);
         if (entity_act_c_blend_channels(
                     ctrl, 3, 0xA, ctrl->step_timer, (s16)D_0035C0C4, 0, D_0035C0C8) != 0) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
             entity_w44_e_spawn_aimed_bone_spell(ctrl, 0x99, 2, 0xF);
             ctrl->step_timer = 0;
             ctrl->step_state++;

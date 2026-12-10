@@ -57,10 +57,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 
 - **The callee's declared return type moves registers in the caller,** even where the caller
   ignores the result. `model_w46_i_sentinel_beam` (`model_w46_i.c`) matches only while
-  `func_0012F9C0` is declared to return `s32`; declared `void`, 3 of its 116 instructions
+  `Actor_PlaySfx` is declared to return `s32`; declared `void`, 3 of its 116 instructions
   differ (2 of 123 in `entity_caster_attack_a`, `entity_ai4.c`). `sentry_scout_idle`
   (`collision_ops.c`) calls the same function declared `void` and matches.
-  The effect is per call site, so check every caller: `func_0012F9C0` returns the value of its
+  The effect is per call site, so check every caller: `Actor_PlaySfx` returns the value of its
   last call, `sound_ops_a_play_se_3d`; with its one prototype (`s32`, `ActorCtrl *`, in
   `include/game/entity.h`) every caller matches, `map_w37_d_colossus_beam_attack`
   (`map_w37_d.c`) included, which once seemed to need `void`; `void` everywhere changes

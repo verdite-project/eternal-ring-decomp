@@ -32,7 +32,7 @@ void map_lurker_action_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (actor->bones[0].frame_timer == 1) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
 
             return;
         }

@@ -25,7 +25,7 @@ void collision_act_a_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1] = ctrl->target_pos[1];
             entity_w31_d_turn_toward_target(ctrl, 8.0f);
         } else if (actor->bones[0].frame_timer == 0x14) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
         }
 
         if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {

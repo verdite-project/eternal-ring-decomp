@@ -39,7 +39,7 @@ void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     case 2:
         entity_ctrl_add_forward_xz_vel(ctrl, 1.0f, 10000.0f);
         if (ctrl->step_timer >= 0x1F) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
             entity_w44_e_set_forward_velocity(ctrl, D_0035BB24);
             ctrl->step_state++;
         }

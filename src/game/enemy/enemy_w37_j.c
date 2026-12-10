@@ -43,7 +43,7 @@ void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor) {
     case 2:
         if (entity_act_c_blend_channels(ctrl, 3, 0xA, ctrl->step_timer,
                     (s16)ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[1], 0, 0.3f) != 0) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
             ctrl->step_timer = 0;
             ctrl->step_state = 3;
         }

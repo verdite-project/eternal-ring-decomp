@@ -31,7 +31,7 @@ void map_stalker_action_emerge(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         map_stalker_set_phase(ctrl, 0);
         ACTOR_ACTION_BITS(ctrl) &= ~((u64)1 << 50);
-        func_0012F9C0(ctrl, 5);
+        Actor_PlaySfx(ctrl, 5);
         ctrl->step_state += 1;
     }
 
@@ -59,7 +59,7 @@ void map_stalker_action_chase(ActorCtrl *ctrl, ModelInstance *actor) {
 
     if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x14, 0.15f, 0) != 0) {
         if (actor->bones[3].frame_timer == 0x13) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
         }
 
         if ((ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) &&

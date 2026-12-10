@@ -44,7 +44,7 @@ void collision_w29_d_boss_patrol(ActorCtrl *ctrl) {
 
 void collision_w29_d_boss_attack(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
-        func_0012F9C0(ctrl, 3);
+        Actor_PlaySfx(ctrl, 3);
         ctrl->step_state += 1;
     }
 

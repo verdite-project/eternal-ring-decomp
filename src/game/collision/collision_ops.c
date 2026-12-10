@@ -58,7 +58,7 @@ void sentry_scout_attack_b(ActorCtrl *ctrl) {
     /* fallthrough */
     case 1:
         if (entity_motion_op_b890(ctrl, 0xB, ctrl->step_timer, 0x28, 0, 0.12f) != 0) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
             map_w48_b_sentry_fire_shot(ctrl, 0x8C, 2, 0xB4, 0x12C);
             ctrl->step_timer = 0;
             ctrl->step_state += 1;

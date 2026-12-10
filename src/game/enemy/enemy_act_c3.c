@@ -24,7 +24,7 @@ void enemy_act_c_lunge(ActorCtrl *ctrl, ModelInstance *actor) {
         if (entity_motion_op_ba30(actor, 8) != 0) {
             entity_w31_d_queue_step_handler(ctrl, enemy_act_c_idle_turn);
         } else if (actor->bones[0].frame_timer == 5) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
         }
     } else {
         entity_w31_d_turn_toward_target(ctrl, 10.0f);

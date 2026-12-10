@@ -9,7 +9,7 @@ void map_w46_a_stalker_die_step(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x1E, 0, 0.1f) != 0) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
             ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
             ctrl->step_state += 1;
         }

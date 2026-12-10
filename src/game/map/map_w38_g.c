@@ -23,7 +23,7 @@ void map_w38_g_hover_guard_drop_step(ActorCtrl *ctrl, ModelInstance *actor) {
         ctrl->velocity[1] = -D_0035BC88;
         ctrl->velocity[2] = 0.0f;
         ctrl->velocity[3] = 0.0f;
-        func_0012F9C0(ctrl, 5);
+        Actor_PlaySfx(ctrl, 5);
         ctrl->step_state += 1;
         break;
     case 1:

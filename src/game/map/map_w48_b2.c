@@ -16,7 +16,7 @@ void map_w48_b_stalker_leap_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 4.0f);
         player_stalker_calc_leap_vel(ctrl);
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
         ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
         ctrl->step_timer = 0;
         ctrl->step_state += 1;

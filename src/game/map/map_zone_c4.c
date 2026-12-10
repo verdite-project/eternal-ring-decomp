@@ -36,7 +36,7 @@ void map_zone_c_guardian_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 2:
         if (actor->bones[19].frame_timer == 0x14) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
         }
 
         if (map_w47_a_is_target_in_aim_cone(ctrl) != 0) {
@@ -80,7 +80,7 @@ void map_zone_c_guardian_update(ActorCtrl *ctrl, ModelInstance *actor) {
     if (actor->anim_flags & 4) {
         bones = actor->bones;
         if ((bones[8].anim_id == 0) && (bones[8].frame_timer == 0x15)) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
         }
     }
 

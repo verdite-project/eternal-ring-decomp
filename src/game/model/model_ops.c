@@ -32,7 +32,7 @@ s32 model_combat_on_damage(ActorCtrl *ctrl, ModelDamageInfo *damage) {
     Vector_Subtract(push_dir, damage->hit_pos, damage->attacker_pos);
     push_dir[1] = 0.0f;
     Vector_Scale(ctrl->velocity, push_dir, 3.0f);
-    func_0012F9C0(ctrl, 3);
+    Actor_PlaySfx(ctrl, 3);
     entity_w31_d_queue_step_handler(ctrl, entity_w48_i_player_alert_push);
 
     return 2;

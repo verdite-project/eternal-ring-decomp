@@ -21,7 +21,7 @@ void map_w41_h_flyer_takeoff(ActorCtrl *ctrl, ModelInstance *actor) {
         anim_speed = 1.0f;
         mapobj_flyer_play_anim_b(ctrl, 8, 1, anim_speed, 0);
         if (mapobj_flyer_play_anim_a(ctrl, 8, 1, 0, anim_speed) != 0) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
             ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;
             ctrl->step_state += 1;
         }

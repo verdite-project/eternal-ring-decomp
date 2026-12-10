@@ -59,7 +59,7 @@ void map_lurker_action_alert(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 speed;
 
     if (ctrl->step_state == 0) {
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
         ctrl->step_state += 1;
     }
 

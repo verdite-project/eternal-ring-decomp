@@ -31,7 +31,7 @@ void model_combat_slash(ActorCtrl *ctrl, ModelInstance *target) {
             return;
         }
     } else if (ctrl->step_timer == 0x14) {
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
         if (entity_ctrl_get_target_band(ctrl) >= 2) {
             return;
         }
@@ -90,7 +90,7 @@ void model_combat_combo_slash(ActorCtrl *ctrl, ModelInstance *target) {
 
         return;
     } else if (ctrl->step_timer == 0x14) {
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
     }
 
     if ((ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) && (func_0012FC38(ctrl, 1, 1, 0x32) != 0)) {

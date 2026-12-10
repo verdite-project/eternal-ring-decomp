@@ -51,11 +51,11 @@ void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             }
 
             if (bone_state == 0x32) {
-                func_0012F9C0(ctrl, 3);
+                Actor_PlaySfx(ctrl, 3);
             }
 
             if (bone_state == 0x3C) {
-                func_0012F9C0(ctrl, 2);
+                Actor_PlaySfx(ctrl, 2);
             }
         }
 
@@ -79,7 +79,7 @@ void map_w37_d_colossus_beam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
 
     switch (ctrl->step_state) {
     case 0:
-        func_0012F9C0(ctrl, 4);
+        Actor_PlaySfx(ctrl, 4);
         ctrl->step_state = 1;
     /* fallthrough */
     case 1:

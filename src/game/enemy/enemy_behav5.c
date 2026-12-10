@@ -22,7 +22,7 @@ void enemy_flyer_swoop(ActorCtrl *ctrl, ModelInstance *target) {
         speed = 0.15f;
         entity_act_c_blend_or_play(ctrl, 1, 0xB, ctrl->step_timer, 0x1E, speed, 0);
         if (entity_act_c_blend_or_play(ctrl, 0, 0xB, ctrl->step_timer, 0x1E, speed, 0) != 0) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
             entity_w44_e_set_forward_velocity(ctrl, D_0035BD84);
             ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
             ctrl->step_timer = 0;
@@ -96,7 +96,7 @@ void enemy_stalker_patrol(ActorCtrl *ctrl, ModelInstance *target) {
     }
 
     if ((target->bones[0].frame_timer == 0x64) || (target->bones[0].frame_timer == 0xBE)) {
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
     }
 
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x14, 1, 0.1f);

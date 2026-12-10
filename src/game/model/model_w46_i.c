@@ -16,7 +16,7 @@ void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target) {
     switch (ctrl->step_state) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkOrb)->sub_phase = 1;
-        func_0012F9C0(ctrl, 1);
+        Actor_PlaySfx(ctrl, 1);
         ctrl->step_state += 1;
     /* fall through */
     case 1:
@@ -48,7 +48,7 @@ void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target) {
     case 3:
         if (ctrl->step_timer == 0x1E) {
             model_w46_i_sentinel_set_beam_alpha(ctrl, 1.0f);
-            func_0012F9C0(ctrl, 0);
+            Actor_PlaySfx(ctrl, 0);
         }
 
         if (entity_motion_op_ba30(ctrl->actor, 0x12) != 0) {

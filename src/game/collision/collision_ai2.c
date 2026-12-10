@@ -39,7 +39,7 @@ void hover_entity_on_alert_rise(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel;
 
     if (ctrl->step_state == 0) {
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
         ACTOR_WORK(ctrl, ActorWorkAnchor)->prev_dist = 0.0f;
     }
 

@@ -15,7 +15,7 @@ void map_w47_a_guardian_attack_a(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 1;
-        func_0012F9C0(ctrl, 3);
+        Actor_PlaySfx(ctrl, 3);
         ctrl->step_state += 1;
     /* fallthrough */
     case 1:

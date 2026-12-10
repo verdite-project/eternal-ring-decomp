@@ -64,13 +64,13 @@ s32 enemy_wyvern_step_swim(ActorCtrl *ctrl, s32 unused, s32 sync_sub) {
     done = 0;
     if (entity_act_c_blend_or_play(ctrl, 0, anim_u8, timer, 0xA, 0.25f, 0) != 0) {
         if (bone_state == 0x14) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
         } else if (actor->bones[0].frame_timer >= 0x15) {
             turn_ok = 0;
         }
 
         if (entity_act_c_is_anim_finished(actor, 0, anim) != 0) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
             timer = 0;
             step = 0;
             done = 1;

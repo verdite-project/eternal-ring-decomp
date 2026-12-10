@@ -12,8 +12,8 @@ void model_behav_arena_effect(ActorCtrl *ctrl, f32 *pos) {
 
     if (inside != 0) {
         entity_spawn_effect_simple(0x16, pos, D_0032FE30);
-        func_0012F9C0(ctrl, 7);
+        Actor_PlaySfx(ctrl, 7);
     } else {
-        func_0012F9C0(ctrl, 6);
+        Actor_PlaySfx(ctrl, 6);
     }
 }

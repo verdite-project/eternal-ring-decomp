@@ -39,7 +39,7 @@ s32 map_w49_d_stalker_swim_step(ActorCtrl *ctrl, ModelInstance *actor, s32 sync_
             entity_w44_e_set_forward_velocity(ctrl, D_0035BDD8);
             step += 1;
         } else if (timer == 0xA) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
         }
     } break;
     case 2:
@@ -47,7 +47,7 @@ s32 map_w49_d_stalker_swim_step(ActorCtrl *ctrl, ModelInstance *actor, s32 sync_
             entity_w31_d_turn_toward_target(ctrl, 50.0f);
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BDDC, D_0035BDE0);
         } else if (entity_act_c_is_anim_finished(actor, 0, anim_id) != 0) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
             step = 0;
             timer = 0;
             done = 1;

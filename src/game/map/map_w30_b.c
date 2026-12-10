@@ -35,7 +35,7 @@ void map_w30_b_special_action(ActorCtrl *ctrl, ModelInstance *actor) {
         ACTOR_WORK(ctrl, ActorWorkAction)->action_param = 0;
         ACTOR_WORK(ctrl, ActorWorkAction)->sub_counter = 0;
         ctrl->step_state += 1;
-        func_0012F9C0(ctrl, 4);
+        Actor_PlaySfx(ctrl, 4);
     /* fallthrough */
     case 1:
         entity_w31_a_world_to_bone_local(bone_pos, actor, 5, ctrl->target_pos);

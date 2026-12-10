@@ -945,6 +945,7 @@ entity_motion_op_ba30 = 0x0012F938; // type:func
 entity_motion_op_bae0 = 0x0012F958; // type:func
 entity_set_part_flag = 0x0012F978; // type:func
 entity_play_sfx = 0x0012F990; // type:func
+Actor_PlaySfx = 0x0012F9C0; // type:func
 Actor_PlaySfxRange = 0x0012FA18; // type:func
 entity_play_sfx_1c4 = 0x0012FA68; // type:func
 entity_play_sfx_1c6 = 0x0012FAA8; // type:func

@@ -13,7 +13,7 @@ extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
-        func_0012F9C0(ctrl, 3);
+        Actor_PlaySfx(ctrl, 3);
         ctrl->step_state += 1;
     /* fallthrough */
     case 1:
@@ -70,7 +70,7 @@ void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor) {
             }
 
             if (actor->bones[3].frame_timer == 0x14) {
-                func_0012F9C0(ctrl, 4);
+                Actor_PlaySfx(ctrl, 4);
             }
         }
 

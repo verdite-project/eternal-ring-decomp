@@ -17,7 +17,7 @@ void map_zone_b_action_swoop_b(ActorCtrl *ctrl, ModelInstance *actor) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 4.0f);
         map_w46_f_calc_swoop_arc(ctrl);
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
         ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
         ctrl->step_timer = 0;
         ctrl->step_state += 1;

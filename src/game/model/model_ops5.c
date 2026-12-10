@@ -11,8 +11,8 @@ void model_combat_arena_push(ActorCtrl *ctrl, s32 bone_idx, f32 *offset) {
 
     if (inside != 0) {
         entity_w31_a_spawn_bone_spell_simple(0x17, ctrl->actor, bone_idx, offset);
-        func_0012F9C0(ctrl, 7);
+        Actor_PlaySfx(ctrl, 7);
     } else {
-        func_0012F9C0(ctrl, 6);
+        Actor_PlaySfx(ctrl, 6);
     }
 }

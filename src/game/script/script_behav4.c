@@ -68,7 +68,7 @@ void script_behav_guard_attack(ActorCtrl *ctrl, ModelInstance *actor) {
                 ctrl->step_state++;
                 ctrl->wait_timer = 0;
             } else if (actor->bones[0].frame_timer == 0xF) {
-                func_0012F9C0(ctrl, 2);
+                Actor_PlaySfx(ctrl, 2);
             }
 
             if (entity_ctrl_get_target_band(ctrl) >= 2) {

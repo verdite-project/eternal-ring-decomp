@@ -66,7 +66,7 @@ void model_w28_f_melee_attack(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, 0.15f) != 0) {
         ACTOR_WORK(ctrl, ActorWorkWalk)->stance_flag = 1;
         if (target->bones[3].frame_timer == 1) {
-            func_0012F9C0(ctrl, 2);
+            Actor_PlaySfx(ctrl, 2);
         }
 
         if (ACTOR_WORK(ctrl, ActorWorkWalk)->hit_flag == 0) {
@@ -96,7 +96,7 @@ void model_w28_f_leap_attack(ActorCtrl *ctrl, ModelInstance *target) {
             return;
         }
 
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
         ACTOR_WORK(ctrl, ActorWorkWalk)->hit_flag = 0;
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         entity_motion_op_b540(target, 9, 0);
@@ -220,7 +220,7 @@ void model_w28_f_sub_roar_attack(ActorCtrl *ctrl, ModelInstance *target) {
         skel = target->bones;
         bone_state = skel[17].frame_timer;
         if (bone_state == 0x28) {
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
         } else if (bone_state == 0x2D) {
             entity_w30_e_spawn_aimed_spell_at_offset(ctrl, 0x84, 2, skel[18].mat[3], 0.0f,
                     entity_act_h_rand_signed_range_f32(0.0f, 100.0f));
@@ -324,9 +324,9 @@ s32 model_w28_f_step_walk_cycle(ActorCtrl *ctrl, ModelInstance *target) {
         model_w28_f_face_target(ctrl, target, 50.0f);
         entity_w31_d_scale_xz_velocity_and_move(ctrl, D_0035BA2C);
         if (entity_motion_op_ba30(target, anim_id) != 0) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
             walk_state = 0;
-            func_0012F9C0(ctrl, 5);
+            Actor_PlaySfx(ctrl, 5);
             walk_timer = 0;
             cycle_done = 1;
             ACTOR_WORK(ctrl, ActorWorkWalk)->stance_flag ^= 1;

@@ -33,7 +33,7 @@ void entity_act_f_select_next(ActorCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer =
                 (ctrl->prev_step_fn == entity_act_f_dash_attack);
-        func_0012F9C0(ctrl, 4);
+        Actor_PlaySfx(ctrl, 4);
     }
 
     if (entity_act_f_jump_arc(ctrl, actor, &D_0032FCF0) == 0) {
@@ -158,6 +158,6 @@ void entity_act_f_dash_attack(ActorCtrl *ctrl, ModelInstance *actor) {
                 (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag != 0) ? 0xA : 0x23, func_00133458,
                 entity_w42_h_select_band_action);
     } else if (actor->bones[0].frame_timer == 0xA) {
-        func_0012F9C0(ctrl, 2);
+        Actor_PlaySfx(ctrl, 2);
     }
 }

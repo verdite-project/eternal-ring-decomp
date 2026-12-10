@@ -49,7 +49,7 @@ void model_combat_on_hit(ActorCtrl *ctrl, ModelInstance *target) {
     if (entity_act_c_blend_or_play(ctrl, 1, 2, ctrl->step_timer, 0x14, speed, 0) != 0) {
         bone_state = target->bones[0].frame_timer;
         if (bone_state == 0x14) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
         }
 
         for (i = 0; i < 9; i++) {
@@ -62,7 +62,7 @@ void model_combat_on_hit(ActorCtrl *ctrl, ModelInstance *target) {
                 } else {
                     if (effect_is_within_arena(effect_pos) != 0) {
                         entity_spawn_effect_simple(0x17, effect_pos, target->rot);
-                        func_0012F9C0(ctrl, 7);
+                        Actor_PlaySfx(ctrl, 7);
                     }
                 }
             }

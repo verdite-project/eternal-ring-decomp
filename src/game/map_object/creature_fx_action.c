@@ -10,7 +10,7 @@ void func_0014C110(ActorCtrl *ctrl, ModelInstance *actor) {
     case 0:
         if (entity_act_c_blend_or_play(ctrl, 0, 0xA, ctrl->step_timer, 0x28, 0.2f, 0) != 0) {
             if (actor->bones[17].frame_timer == 1) {
-                func_0012F9C0(ctrl, 3);
+                Actor_PlaySfx(ctrl, 3);
                 mapobj_spawn_bone17_fx(ctrl);
             } else if (entity_act_c_is_anim_finished(actor, 0, 0xA) != 0) {
                 ctrl->step_timer = 0;

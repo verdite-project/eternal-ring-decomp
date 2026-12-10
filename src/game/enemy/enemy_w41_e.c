@@ -44,7 +44,7 @@ void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, ModelInstance *actor) {
             ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub = 0;
             ctrl->step_timer = 0;
             ctrl->step_state = 3;
-            func_0012F9C0(ctrl, 3);
+            Actor_PlaySfx(ctrl, 3);
         }
 
         break;

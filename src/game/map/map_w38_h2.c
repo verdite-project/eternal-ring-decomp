@@ -17,7 +17,7 @@ void map_w38_h_flyer_spit_attack(ActorCtrl *ctrl, ModelInstance *target) {
         entity_w31_d_turn_toward_target(ctrl, 20.0f);
         if ((entity_act_c_blend_or_play(ctrl, 1, 0xA, ctrl->step_timer, 0x14, 0.25f, 0) != 0) &&
                 (entity_act_c_is_anim_finished(target, 1, 0xA) != 0)) {
-            func_0012F9C0(ctrl, 4);
+            Actor_PlaySfx(ctrl, 4);
             ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = entity_rand_range(4, 6);
             ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer = 0;
             ctrl->step_timer = -1;
