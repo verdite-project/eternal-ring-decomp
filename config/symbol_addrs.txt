@@ -2158,6 +2158,7 @@ ring_cast_k_wave_start = 0x0019A4A8; // type:func
 ring_act_aura_init = 0x0019B610; // type:func
 ring_act_aura_hold = 0x0019B998; // type:func
 ring_act_aura_noop = 0x0019B9A8; // type:func
+RingBind_Init = 0x0019B9B0; // type:func
 ring_act_bind_update = 0x0019BA58; // type:func
 ring_act_bind_hold = 0x0019BCD8; // type:func
 ring_act_bind_fade = 0x0019BCE0; // type:func

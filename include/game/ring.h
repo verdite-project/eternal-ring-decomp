@@ -43,6 +43,7 @@ void ring_act_aura_init(Spell *spell);
 void func_001AB1C8(Spell *spell, u32 timer);
 void func_0019D090(Spell *spell, f32 *pos, f32 *dst_pos, f32 radius);
 void ring_act_aura_hold(Spell *spell);
+void RingBind_Init(Spell *spell);
 void ring_act_bind_update(Spell *spell);
 void ring_act_bind_fade(Spell *spell);
 void ring_act_hide_target(Spell *spell);
