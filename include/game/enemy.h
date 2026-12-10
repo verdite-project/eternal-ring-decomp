@@ -37,6 +37,7 @@ void func_0013CF78(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0013D088(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0013AFC8(ActorCtrl *ctrl);
 void func_001527B0(ActorCtrl *ctrl, ModelInstance *actor);
+void Orb_Init(ActorCtrl *ctrl, ModelInstance *actor);
 void func_00152B88(ActorCtrl *ctrl, ModelInstance *actor);
 void func_00152D58(ActorCtrl *ctrl, ModelInstance *actor);
 void enemy_act_c_init(ActorCtrl *ctrl);

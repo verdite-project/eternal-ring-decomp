@@ -15,8 +15,8 @@ extern s32 entity_w41_b_change_band_step_handler(
 
 void effect_orb_update(ActorCtrl *ctrl, ModelInstance *actor) {
     if (entity_w31_d_get_step_handler(ctrl) != effect_orb_idle_wait) {
-        ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_x *= D_0035C038;
-        ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_y *= D_0035C038;
+        ACTOR_WORK(ctrl, ActorWorkLinkedFx)->offset_x *= D_0035C038;
+        ACTOR_WORK(ctrl, ActorWorkLinkedFx)->offset_y *= D_0035C038;
     }
 
     entity_act_c_step_ctrl(ctrl, actor);
@@ -92,11 +92,11 @@ void effect_orb_steer_hover(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 
     entity_act_h_add_clamped_f32(
-            &ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_x, target_vel[0], D_0035C024);
+            &ACTOR_WORK(ctrl, ActorWorkLinkedFx)->offset_x, target_vel[0], D_0035C024);
     entity_act_h_add_clamped_f32(
-            &ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_y, target_vel[2], D_0035C02C);
-    entity_w44_e_set_strafe_velocity(ctrl, ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_x,
-            ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_y);
+            &ACTOR_WORK(ctrl, ActorWorkLinkedFx)->offset_y, target_vel[2], D_0035C02C);
+    entity_w44_e_set_strafe_velocity(ctrl, ACTOR_WORK(ctrl, ActorWorkLinkedFx)->offset_x,
+            ACTOR_WORK(ctrl, ActorWorkLinkedFx)->offset_y);
     target_vel[1] = (target_vec[1] < 0.0f) ? -D_0035C01C : D_0035C01C;
     entity_act_h_add_clamped_f32(&ctrl->velocity[1], target_vel[1], D_0035C028);
     actor->pos[0] += ctrl->velocity[0];

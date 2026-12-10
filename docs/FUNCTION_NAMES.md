@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 70 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 52 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 53 |
 | 1 | subsystem clear, exact role guessed | 1 |
 | 0 | best guess | 1819 |
 
@@ -159,6 +159,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00159070` | `func_00159070` - -> `Particle_UpdateMotion` 2 | Moves pos along the pitch/yaw direction by speed, adds accel to speed and spin to rot[2], grows scale with age and darkens the colour after frame 30 of 60. |
 | 2026-12-10 | `00159578` | `func_00159578` - -> `Particle_InitMotionKeepColor` 2 | Particle_InitMotion without the colour reset: 60-frame timer and the motion area (speed, accel, spin, cos/sin of pitch and yaw) from scale and rot. |
 | 2026-12-10 | `00159830` | `func_00159830` - -> `Particle_InitColorFade` 2 | Sets the timer to duration and turns the target colour in the work area into a per-frame step over the frames from duration to fade_start. |
+| 2026-12-10 | `00152980` | `func_00152980` - -> `Orb_Init` 2 | effect_orb_enter queues it as the first step; it installs the orb update, hit, child-hit and damage handlers, clears the linked bone effect and picks the first mode with effect_orb_choose_mode. |
 
 ## Functions
 
@@ -1115,6 +1116,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00152778` | map_w47_a_spawn_splash_fx | 0 | inherited from the handover, not reviewed |
 | `001528E0` | effect_behav_calc_flap_wave | 0 | inherited from the handover, not reviewed |
 | `00152970` | effect_orb_enter | 0 | inherited from the handover, not reviewed |
+| `00152980` | Orb_Init | 2 | effect_orb_enter queues it as the first step; it installs the orb update, hit, child-hit and damage handlers, clears the linked bone effect and picks the first mode with effect_orb_choose_mode. |
 | `00152A10` | effect_orb_idle_wait | 0 | inherited from the handover, not reviewed |
 | `00152AC8` | map_w39_e_orb_sweep_attack | 0 | inherited from the handover, not reviewed |
 | `00152FB0` | effect_orb_update | 0 | inherited from the handover, not reviewed |

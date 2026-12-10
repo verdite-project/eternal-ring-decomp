@@ -1628,6 +1628,7 @@ effect_behav_aim_wing_bones = 0x00152628; // type:func
 map_w47_a_spawn_splash_fx = 0x00152778; // type:func
 effect_behav_calc_flap_wave = 0x001528E0; // type:func
 effect_orb_enter = 0x00152970; // type:func
+Orb_Init = 0x00152980; // type:func
 effect_orb_idle_wait = 0x00152A10; // type:func
 map_w39_e_orb_sweep_attack = 0x00152AC8; // type:func
 effect_orb_update = 0x00152FB0; // type:func

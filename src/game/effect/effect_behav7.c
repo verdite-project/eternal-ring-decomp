@@ -8,7 +8,7 @@
 #include "game/entity.h"
 
 void effect_orb_set_linked_param(ActorCtrl *ctrl, f32 value) {
-    BoneFxHandle *linked = ACTOR_WORK(ctrl, ActorWorkSpawn)->sub.linked;
+    BoneFxHandle *linked = ACTOR_WORK(ctrl, ActorWorkLinkedFx)->linked;
 
     if (linked != NULL) {
         linked->unk_64 = value;

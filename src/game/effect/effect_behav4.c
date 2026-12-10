@@ -5,6 +5,7 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/effect.h"
+#include "game/enemy.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
@@ -23,5 +24,5 @@ f32 effect_behav_calc_flap_wave(ActorCtrl *ctrl) {
 }
 
 void effect_orb_enter(ActorCtrl *ctrl) {
-    entity_w31_d_queue_step_handler(ctrl, func_00152980);
+    entity_w31_d_queue_step_handler(ctrl, Orb_Init);
 }

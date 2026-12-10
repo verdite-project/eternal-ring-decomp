@@ -135,6 +135,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   swap), as does `((T *)((u8 *)ctrl + 8))->x`. A cast of the record pointer itself to a record
   whose members sit at the same offsets, `((T *)ctrl)->x` (`ACTOR_WORK` in `actor.h`),
   compiles exactly like the per-file views did.
+  The same holds for a union inside an overlay record: `Orb_Init` (`orb_init.c`) stores NULL to
+  the word at 0x2C of its controller; through `ActorWorkSpawn`'s old `union { s32 spawn_slot;
+  BoneFxHandle *linked; } sub` the store moves ahead of the handler stores (18 of 35 differ),
+  through a plain `BoneFxHandle *linked` member of its own record (`ActorWorkLinkedFx`) it
+  matches. Give each kind its own record instead of a union member.
 - **An int member and a float member are not interchangeable, even for `= 0`.**
   `map_w49_e_winged_init` (`map_w49_e.c`) stores 0 to the word at 0x84 of its controller; with
   that member typed `f32` the store moves. In `map_w31_j_sentry_init` the same change (`vel_x`,

@@ -309,16 +309,23 @@ typedef struct ActorWorkSpawn {
     s32 patrol_timer;
     u8 pad_18[0x10];
     s32 dash_count;
-    union {
-        s32 spawn_slot;
-        BoneFxHandle *linked;
-    } sub;
+    s32 spawn_slot;
     u8 pad_30[0x14];
     s32 aggro_flag;
     f32 offset_x;
     f32 offset_y;
     u8 pad_50[0x8];
 } ActorWorkSpawn;
+
+/* The orb's work area: the bone effect it keeps linked and its drift offsets. */
+typedef struct ActorWorkLinkedFx {
+    u8 pad_00[0x2C];
+    BoneFxHandle *linked;
+    u8 pad_30[0x18];
+    f32 offset_x;
+    f32 offset_y;
+    u8 pad_50[0x8];
+} ActorWorkLinkedFx;
 
 typedef struct ActorWorkAction {
     u8 pad_00[0xE];

@@ -32,7 +32,6 @@ void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha);
 void effect_behav_emerge_step(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_raise_head(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_hover_cycle(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00152980(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_dive_finish(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_primary_update(ActorCtrl *ctrl, ModelInstance *actor);
 void effect_behav_retract_step(ActorCtrl *ctrl, ModelInstance *actor);

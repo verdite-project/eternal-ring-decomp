@@ -17,7 +17,7 @@ s32 effect_behav_rand_slot(void) {
 }
 
 void effect_behav_init_slot(ActorCtrl *ctrl, ModelInstance *actor, s32 slot_idx) {
-    ACTOR_WORK(ctrl, ActorWorkSpawn)->sub.spawn_slot = slot_idx;
+    ACTOR_WORK(ctrl, ActorWorkSpawn)->spawn_slot = slot_idx;
     effect_behav_copy_spawn_pos(actor->pos, ctrl, slot_idx);
     actor->rot[0] = 0.0f;
     entity_w31_d_turn_toward_target(ctrl, 1.0f);
