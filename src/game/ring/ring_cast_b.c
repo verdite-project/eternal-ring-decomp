@@ -3,8 +3,9 @@
 #include "ring/ring_cast_b.h"
 #include "game/enemy.h"
 #include "game/math.h"
+#include "game/ring.h"
 
-void ring_cast_b_emit_charge_ring(RingCastBSpell *spell) {
+void ring_cast_b_emit_charge_ring(Spell *spell) {
     Vec4 scale;
     Vec4 color;
     u32 timer;

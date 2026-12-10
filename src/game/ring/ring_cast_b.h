@@ -25,6 +25,5 @@ extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
-void ring_cast_b_emit_charge_ring(RingCastBSpell *spell);
 s32 ring_cast_b_sync_target_pos(RingCastBSpell *spell);
 #endif

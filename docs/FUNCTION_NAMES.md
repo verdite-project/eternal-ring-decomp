@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 227 |
-| 1 | subsystem clear, exact role guessed | 21 |
+| 1 | subsystem clear, exact role guessed | 25 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -382,6 +382,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001960A8` | `func_001960A8` - -> `DropSpell_Lift` 2 | state 1 of the drop spell (D_0034C268[1]): loop sound from 316 to 16, lifts the target on a sine curve (map_spell_drop_offset_target) with a glow, camera flash under 32, func_001A3A40/func_001A37C0 under 16, hit check at 16, then state 2 |
 | 2026-12-10 | `00194D38` | `func_00194D38` - -> `SkySpell_Init` 2 | init of spell kind 0x48 (D_0034BB30[0x48]): gives up (state 4, 64 frames) with no target within 2048 or no ground point, else keeps the target, pitches down, keeps its start height in origin_y, 60 frames of state 0 and marks the target (0x118) |
 | 2026-12-10 | `00195318` | `func_00195318` - -> `SkySpell_Dissipate` 2 | state 3 of the sky spell (D_0034C238[3]): the column fades with timer/92 while every 4 frames two ring particles (kinds 0x2A, 0x29) rise from 600 below to the spell |
+| 2026-12-10 | `001984E8` | `func_001984E8` - -> `MissileSpell_Init` 1 | Init of the spell kind whose update is ring_spell_missile_update: offsets the spell 96 ahead of its caster and binds it to its target, then its states fly it at the target (func_00198618). |
+| 2026-12-10 | `00198580` | `func_00198580` - -> `MissileSpell_Launch` 1 | State 0 of the spell kind whose update is ring_spell_missile_update (state table D_0034C2A0): at timer 10 spawns spell 0xE at the spell, then plays a sound and enters the flight state. |
+| 2026-12-10 | `00198618` | `func_00198618` - -> `MissileSpell_Fly` 1 | State 1 of the same kind: moves the spell with the shared flight handler, tests it for hits (func_0017C738) and on a hit plays two sounds and ends; otherwise draws its trail. |
+| 2026-12-10 | `00199660` | `func_00199660` - -> `BoltSpell_Init` 1 | Init of the kind whose update is ring_cast_k_update_bolt (init table D_0034BB30): binds the target and starts the spell 32 units back along its direction. |
 
 ## Functions
 
@@ -2020,13 +2024,17 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00197390` | player_w38_b_heal_init | 0 | inherited from the handover, not reviewed |
 | `001977E8` | ring_spell_cure_init | 0 | inherited from the handover, not reviewed |
 | `00198158` | ring_spell_barrier_init | 0 | inherited from the handover, not reviewed |
+| `001984E8` | MissileSpell_Init | 1 | Init of the spell kind whose update is ring_spell_missile_update: offsets the spell 96 ahead of its caster and binds it to its target, then its states fly it at the target (func_00198618). |
 | `00198538` | ring_spell_missile_update | 0 | inherited from the handover, not reviewed |
+| `00198580` | MissileSpell_Launch | 1 | State 0 of the spell kind whose update is ring_spell_missile_update (state table D_0034C2A0): at timer 10 spawns spell 0xE at the spell, then plays a sound and enters the flight state. |
+| `00198618` | MissileSpell_Fly | 1 | State 1 of the same kind: moves the spell with the shared flight handler, tests it for hits (func_0017C738) and on a hit plays two sounds and ends; otherwise draws its trail. |
 | `00198728` | player_w48_h_burst_trail_update | 0 | inherited from the handover, not reviewed |
 | `001989A8` | ring_spell_beam_init | 0 | inherited from the handover, not reviewed |
 | `00198A70` | ring_spell_beam_update | 0 | inherited from the handover, not reviewed |
 | `00198AA8` | player_w48_h_beam_charge_update | 0 | inherited from the handover, not reviewed |
 | `00198BB0` | ring_spell_beam_sustain | 0 | inherited from the handover, not reviewed |
 | `00198EA8` | player_w35_h_spell_init | 0 | inherited from the handover, not reviewed |
+| `00199660` | BoltSpell_Init | 1 | Init of the kind whose update is ring_cast_k_update_bolt (init table D_0034BB30): binds the target and starts the spell 32 units back along its direction. |
 | `00199718` | ring_cast_k_update_bolt | 0 | inherited from the handover, not reviewed |
 | `00199D48` | player_w39_c_spell_init | 0 | inherited from the handover, not reviewed |
 | `00199E08` | ring_cast_k_update_snare | 0 | inherited from the handover, not reviewed |
