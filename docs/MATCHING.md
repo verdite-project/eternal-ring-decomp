@@ -665,7 +665,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   order "one target early, the others later right to left" is a chain with the early target on
   the left: `effect_particle_extra.color[0] = effect_particle_extra.color[1] =
   effect_particle_extra.color[2] = 255.0f;` stores 0x14, then 0x1C and 0x18
-  (`SparkBurstSpell_Update` in `spark_burst_spell.c`, three blocks), and
+  (`FanBoltStrike_Update` in `fan_bolt_strike.c`, three blocks), and
   `scale.vec[0] = scale.vec[1] = scale.vec[2] = scale.vec[3] = rot[3] = 1.0f;` stores
   `scale.vec[0]`, then `rot[3]`, `scale.vec[3]`, `[2]`, `[1]` (`GreenOrbSpell_Launch` in
   `green_orb_spell.c`, 18 -> 0 with the 0.0f chain `extra.unk_04 = rot[0] = rot[1] = 0.0f;`).
@@ -673,7 +673,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   in the wrong order.
 - **A random index used only as an argument is computed into a local, the constant added at the
   call.** `kind = rand() % 2; ... Particle_Spawn(kind + 0x11, ...)` gives retail's `subu $3`
-  and `addiu $4, $3, 0x11` (`SparkBurstSpell_Update`); `kind = rand() % 2 + 0x11;` or
+  and `addiu $4, $3, 0x11` (`FanBoltStrike_Update`); `kind = rand() % 2 + 0x11;` or
   `0x11 + rand() % 2` swap the two registers (2 off), and the call in the argument list puts
   the `rand` after the stores.
 

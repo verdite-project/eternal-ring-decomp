@@ -599,6 +599,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017D408` | `func_0017D408` - -> `Spell_CheckInView` 2 | returns -1 when the camera-to-spell pitch is off by more than PI/8 or the yaw by more than PI/4, 0 otherwise; writes the camera distance; callers pick the nearest spell in view |
 | 2026-12-10 | `00180228` | `func_00180228` - -> `SparkBurstSpell_Update` 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
 | 2026-12-10 | `00181AF0` | `func_00181AF0` - -> `GreenOrbSpell_Launch` 2 | state 0 of the green orb (D_0034C110[0], before GreenOrbSpell_Fly and _Linger): spawns a ring of 16 sprites at the spell and moves it to state 1 with timer 0x79 |
+| 2026-12-10 | `00180228` | `SparkBurstSpell_Update` 2 -> `FanBoltStrike_Update` 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
 
 ## Functions
 
@@ -2090,7 +2091,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017FCE8` | FanSpell_Update | 1 | update of spell 4 (D_0034BD68[4]): spawns the cast effect 0xD at timer 0x28, then from timer 24 down every eighth frame spawns a spell 5 at its position, its yaw stepped by a quarter pi each time and given its own parameters |
 | `0017FE28` | effect_w33_b_spell_6_init | 0 | inherited from the handover, not reviewed |
 | `00180200` | effect_w33_b_spell_7_init | 0 | inherited from the handover, not reviewed |
-| `00180228` | SparkBurstSpell_Update | 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
+| `00180228` | FanBoltStrike_Update | 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
 | `001808A0` | effect_w35_f_burst_spell_init | 0 | inherited from the handover, not reviewed |
 | `00181210` | OrbBoltSpell_Init | 2 | entry 8 of the spell init table D_0034BB30 (kind 8, whose update is effect_emit_f_orb_a_update); binds the target and starts 32 back along its direction like BoltSpell_Init |
 | `001812C8` | effect_emit_f_orb_a_update | 0 | inherited from the handover, not reviewed |
