@@ -83,19 +83,19 @@ void StatusPanel_DrawStats(s32 pos_x, s32 pos_y) {
         func_001689C0(276, pos_y + 70, text, 1, 0x100);
     }
 
-    if (game_work_state.unk_272[0] != 0) {
+    if (game_work_state.status_timers[0] != 0) {
         item_act_a_draw_category_label(0, 164, pos_y + 19);
     }
 
-    if (game_work_state.unk_272[1] != 0) {
+    if (game_work_state.status_timers[1] != 0) {
         item_act_a_draw_category_label(1, 220, pos_y + 19);
     }
 
-    if (game_work_state.unk_272[2] != 0) {
+    if (game_work_state.status_timers[2] != 0) {
         item_act_a_draw_category_label(2, 276, pos_y + 19);
     }
 
-    if (game_work_state.unk_272[3] != 0) {
+    if (game_work_state.status_timers[3] != 0) {
         item_act_a_draw_category_label(3, 332, pos_y + 19);
     }
 

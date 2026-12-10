@@ -1,5 +1,7 @@
 #include "common.h"
 #include "actor.h"
+#include "game_work.h"
+#include "game/core.h"
 #include "game/gfx.h"
 #include "game/libdev.h"
 #include "game/math.h"
@@ -10,7 +12,7 @@ void Ui_DrawGreyPulse(s32 enabled) {
 
     if (enabled != 0) {
         func_00110748(0, 1, 0, 1, 0, 2);
-        alpha = 0x80 - (s16)(D_001FFB06[0] % 0x80);
+        alpha = 0x80 - (s16)(game_work_state.status_timers[2] % 0x80);
         if (alpha >= 0x41) {
             alpha = 0x80 - alpha;
         }

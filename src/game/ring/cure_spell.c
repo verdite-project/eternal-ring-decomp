@@ -40,7 +40,7 @@ void CureSpell_Update(Spell *spell) {
     }
 
     if (spell->timer == 0x3C) {
-        game_work_state.unk_272[0] = 0;
+        game_work_state.status_timers[0] = 0;
     }
 }
 

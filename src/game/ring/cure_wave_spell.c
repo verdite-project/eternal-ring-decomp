@@ -59,7 +59,7 @@ void func_00197850(Spell *spell) {
 
     if (spell->timer == 0x20) {
         for (i = 7; i >= 0; i--) {
-            game_work_state.unk_272[i] = 0;
+            game_work_state.status_timers[i] = 0;
         }
     }
 }
