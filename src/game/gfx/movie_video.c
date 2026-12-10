@@ -116,10 +116,8 @@ int MovieVideo_Flush(MovieVideoDecoder *decoder) {
         return 0;
     }
 
-    copied = MovieVideo_CopyTwoAreas(
-            (u8 *)(((u32)first & EE_PHYSICAL_ADDRESS_MASK) | EE_UNCACHED_ALIAS), first_size,
-            (u8 *)(((u32)second & EE_PHYSICAL_ADDRESS_MASK) | EE_UNCACHED_ALIAS), second_size,
-            end_code.bytes, 4, NULL, 0);
+    copied = MovieVideo_CopyTwoAreas(EE_UNCACHED_PTR(first), first_size, EE_UNCACHED_PTR(second),
+            second_size, end_code.bytes, 4, NULL, 0);
     MovieVideo_EndPut(&movie_decoder, copied);
     MovieStream_Flush(&decoder->stream);
     if (decoder->state == MOVIE_VIDEO_STATE_RUNNING) {

@@ -191,7 +191,7 @@ void MovieDisplay_BuildFieldPackets(
         MovieDisplay *display, u32 packet_start, u32 picture, s32 field);
 void MovieDisplay_ShowField(MovieDisplay *display, s32 second);
 void MovieDisplay_Clear(MovieDisplay *display, u32 color);
-int Movie_VideoCallback(
+s32 Movie_VideoCallback(
         sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer);
 int Movie_AudioCallback(
         sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer);

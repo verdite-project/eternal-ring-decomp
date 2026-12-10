@@ -1,11 +1,45 @@
-/* MPEG audio stream demux callback (pcmCallback). */
+/* The MPEG demux callbacks of the movie player (video and PCM audio) and their ring copy. */
 #include "gfx/movie.h"
 #include "game/gfx.h"
 #include "sdk/string.h"
+#include "game/save.h"
 
 static s32 Movie_CopyTwoAreas(u8 *first_dest, s32 first_dest_size, u8 *second_dest,
         s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
         s32 second_src_size);
+
+s32 Movie_VideoCallback(
+        sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer) {
+    u8 *first_dest;
+    s32 first_dest_size;
+    u8 *second_dest;
+    s32 second_dest_size;
+    u8 *src = stream_data->data;
+    u32 len = stream_data->len;
+    u32 first_src_size = read_buffer->data + read_buffer->size - src;
+    u32 second_src_size;
+    s32 copied;
+
+    (void)mpeg;
+    if (len < first_src_size) {
+        first_src_size = len;
+    }
+
+    second_src_size = len - first_src_size;
+    MovieVideo_BeginPut(
+            &movie_decoder, &first_dest, &first_dest_size, &second_dest, &second_dest_size);
+    copied = Movie_CopyTwoAreas(EE_UNCACHED_PTR(first_dest), first_dest_size,
+            EE_UNCACHED_PTR(second_dest), second_dest_size, src, first_src_size, read_buffer->data,
+            second_src_size);
+    if (copied > 0 && MovieVideo_PutStamp(&movie_decoder, stream_data->pts, stream_data->dts,
+                              first_dest, copied) == 0) {
+        Movie_DebugPrint("pts buffer overflow\n");
+    }
+
+    MovieVideo_EndPut(&movie_decoder, copied);
+
+    return copied > 0;
+}
 
 int Movie_AudioCallback(
         sceMpeg *mpeg, MovieStreamCallbackData *stream_data, MovieReadBuffer *read_buffer) {
@@ -21,6 +55,7 @@ int Movie_AudioCallback(
     int ring_size;
     int copied;
 
+    (void)mpeg;
     ring_size = read_buffer->size;
     remaining = stream_data->len - 4;
     end = read_buffer->data + ring_size;

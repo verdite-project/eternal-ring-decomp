@@ -6,6 +6,9 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
+/* The uncached alias of a pointer into EE main memory. */
+#define EE_UNCACHED_PTR(p) ((u8 *)(((u32)(p) & 0x0FFFFFFF) | 0x20000000))
+
 /* The screen top-left corner in GS primitive coordinates (2048 - 320, 2048 - 112). */
 #define GS_SCREEN_ORIGIN_X 0x6C0
 #define GS_SCREEN_ORIGIN_Y 0x790
