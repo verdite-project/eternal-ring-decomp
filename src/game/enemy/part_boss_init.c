@@ -21,6 +21,6 @@ void PartBoss_Init(ActorCtrl *ctrl) {
     ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = collision_act_b_boss_sync_parts;
     ctrl->on_hit_a = collision_act_b_boss_on_die;
     ctrl->on_hit_b = collision_act_b_boss_on_die;
-    ctrl->on_damage = func_0013FCF8;
+    ctrl->on_damage = PartBoss_Die;
     entity_w31_d_queue_step_handler(ctrl, collision_act_b_boss_idle);
 }
