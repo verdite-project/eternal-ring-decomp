@@ -3,11 +3,12 @@
 #include "effect/effect_behav.h"
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void entity_aim_bone_clamped_deg(
-        EffectBehavActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
-extern void entity_w31_a_update_actor_matrices(EffectBehavActor *actor);
+        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
@@ -17,7 +18,7 @@ s32 effect_behav_rand_slot(void) {
     return entity_rand_range(0, 2);
 }
 
-void effect_behav_init_slot(EffectBehavCtrl *ctrl, EffectBehavActor *actor, s32 slot_idx) {
+void effect_behav_init_slot(EffectBehavCtrl *ctrl, ModelInstance *actor, s32 slot_idx) {
     ctrl->sub.spawn_slot = slot_idx;
     effect_behav_copy_spawn_pos(actor->pos, ctrl, slot_idx);
     actor->rot[0] = 0.0f;
@@ -28,13 +29,13 @@ void effect_behav_copy_spawn_pos(f32 *out_pos, EffectBehavCtrl *ctrl, s32 slot_i
     Vector_Copy(out_pos, D_00330240[slot_idx]);
 }
 
-void effect_behav_set_neck_visible(EffectBehavActor *actor, s32 visible) {
-    actor->model[35].skip_anim = visible;
-    actor->model[34].skip_anim = visible;
-    actor->model[33].skip_anim = visible;
+void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible) {
+    actor->bones[35].skip_anim = visible;
+    actor->bones[34].skip_anim = visible;
+    actor->bones[33].skip_anim = visible;
 }
 
-void effect_behav_aim_neck_bones(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
+void effect_behav_aim_neck_bones(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
     entity_aim_bone_clamped_deg(actor, 0x21, 0x14, ctrl->target_pos, D_00330228, D_0035BFC8);
     entity_w31_a_update_actor_matrices(actor);
@@ -44,7 +45,7 @@ void effect_behav_aim_neck_bones(EffectBehavCtrl *ctrl, EffectBehavActor *actor)
     entity_w31_a_update_actor_matrices(actor);
 }
 
-void effect_behav_aim_wing_bones(EffectBehavActor *actor, f32 tilt) {
+void effect_behav_aim_wing_bones(ModelInstance *actor, f32 tilt) {
     sceVu0FMATRIX basis;
     sceVu0FMATRIX bone_mat;
     sceVu0FMATRIX rot_mat;
@@ -53,8 +54,8 @@ void effect_behav_aim_wing_bones(EffectBehavActor *actor, f32 tilt) {
     s32 i;
 
     entity_w31_a_update_actor_matrices(actor);
-    fwd_vec[0] = actor->forward[0];
-    fwd_vec[2] = actor->forward[2];
+    fwd_vec[0] = actor->world_mat[2][0];
+    fwd_vec[2] = actor->world_mat[2][2];
     fwd_vec[1] = 0.0f;
     fwd_vec[3] = 0.0f;
     Vector_Normalize(basis[2], fwd_vec);
@@ -65,11 +66,11 @@ void effect_behav_aim_wing_bones(EffectBehavActor *actor, f32 tilt) {
     Vector_Cross(basis, basis[1], basis[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, tilt);
     Matrix_Multiply(basis, basis, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->model[20]);
+    entity_act_h_transpose_matrix(bone_mat, &actor->bones[20]);
     Matrix_Multiply(basis, bone_mat, basis);
     func_0012EEB0(euler, basis);
     for (i = 0; i < 3; i++) {
-        entity_act_h_ease_angle_toward(&actor->model[51].rot[i], euler[i], 10.0f);
-        entity_act_h_ease_angle_toward(&actor->model[39].rot[i], euler[i], 10.0f);
+        entity_act_h_ease_angle_toward(&actor->bones[51].rot[i], euler[i], 10.0f);
+        entity_act_h_ease_angle_toward(&actor->bones[39].rot[i], euler[i], 10.0f);
     }
 }

@@ -1,5 +1,6 @@
 /* Map guardian lunge attack, cleanup, hit reaction, and transition helpers. */
 #include "map/map_ops.h"
+#include "actor.h"
 
 extern void entity_act_c_step_ctrl_masked(MapEntityCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
@@ -15,11 +16,11 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(MapEntityCtrl *ctrl, void *branch_a,
         void *branch_b, void *branch_c, void *branch_d, void *branch_e);
-extern void func_0014B528(MapEntityCtrl *ctrl, MapEntityActor *actor);
-extern void map_w49_e_guardian_cast(MapEntityCtrl *ctrl, MapEntityActor *actor);
+extern void func_0014B528(MapEntityCtrl *ctrl, ModelInstance *actor);
+extern void map_w49_e_guardian_cast(MapEntityCtrl *ctrl, ModelInstance *actor);
 extern s32 effect_push_and_step_motion(MapEntityCtrl *ctrl, s32 param_a, s32 param_b);
 
-void map_guardian_action_lunge(MapEntityCtrl *ctrl, MapEntityActor *actor) {
+void map_guardian_action_lunge(MapEntityCtrl *ctrl, ModelInstance *actor) {
     s16 state;
 
     state = ctrl->step_state;

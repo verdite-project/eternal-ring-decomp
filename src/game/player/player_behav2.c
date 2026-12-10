@@ -1,6 +1,7 @@
 /* Player/unit flyer behavior: perch wait state. */
 #include "common.h"
 #include "player/player_behav.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -8,9 +9,9 @@ extern s32 entity_motion_op_b890(
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00140C18(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
+extern void func_00140C18(PlayerBehavCtrl *ctrl, ModelInstance *target);
 
-void player_flyer_perch_wait(PlayerBehavCtrl *ctrl, PlayerBehavActor *target) {
+void player_flyer_perch_wait(PlayerBehavCtrl *ctrl, ModelInstance *target) {
     ctrl->sub_phase = 0;
     ctrl->hover_height = target->pos[1];
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x78, 1, 0.05f);

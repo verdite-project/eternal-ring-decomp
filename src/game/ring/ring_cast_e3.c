@@ -57,7 +57,7 @@ void ring_cast_e_orbit_follow_b(RingCastESpell *spell, s32 mode) {
             return;
         }
 
-        Vector_Copy(center_pos, owner->actor->position);
+        Vector_Copy(center_pos, owner->actor->pos);
         if (mode == 1) {
             Vector_Copy(spell->rot, spell->owner->actor->rot);
         } else {

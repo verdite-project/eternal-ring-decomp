@@ -3,6 +3,7 @@
 #include "model/model_ops.h"
 #include "entity/entity_ctrl.h"
 #include "model/model_behav.h"
+#include "actor.h"
 
 extern void Vector_Add(void *out, void *vec_a, void *vec_b);
 extern void Vector_Scale(void *out, void *vec, f32 scale);
@@ -11,7 +12,7 @@ extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 extern s32 entity_act_c_blend_or_play(
         ModelCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
-extern void func_0012CB70(f32 *out, ModelActor *actor, f32 *pos);
+extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern void func_0012F9C0(ModelCtrl *ctrl, s32 channel);
 extern s32 entity_w31_d_call_step_handler(ModelCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
@@ -40,7 +41,7 @@ void model_combat_update_b(ModelCtrl *ctrl) {
     }
 }
 
-void model_combat_on_hit(ModelCtrl *ctrl, ModelActor *target) {
+void model_combat_on_hit(ModelCtrl *ctrl, ModelInstance *target) {
     f32 speed;
     f32 effect_pos[4];
     u16 bone_state;
@@ -55,15 +56,15 @@ void model_combat_on_hit(ModelCtrl *ctrl, ModelActor *target) {
     speed = D_00359354;
     entity_act_c_blend_or_play(ctrl, 0, 2, ctrl->step_timer, 0x14, speed, 0);
     if (entity_act_c_blend_or_play(ctrl, 1, 2, ctrl->step_timer, 0x14, speed, 0) != 0) {
-        bone_state = target->skeleton[0].frame_timer;
+        bone_state = target->bones[0].frame_timer;
         if (bone_state == 0x14) {
             func_0012F9C0(ctrl, 4);
         }
 
         for (i = 0; i < 9; i++) {
             if (bone_state == D_0032FD90[i].part_id) {
-                entity_actor_calc_strafe_delta(effect_pos, (EntityCtrlActor *)target,
-                        D_0032FD90[i].offset_x, D_0032FD90[i].offset_z);
+                entity_actor_calc_strafe_delta(
+                        effect_pos, target, D_0032FD90[i].offset_x, D_0032FD90[i].offset_z);
                 Vector_Add(effect_pos, target->pos, effect_pos);
                 if (i != 8) {
                     model_behav_arena_effect((ModelBehavCtrl *)ctrl, effect_pos);
@@ -99,7 +100,7 @@ void model_combat_evade_check(ModelCtrl *ctrl, ModelHitPayload *hit) {
     }
 
     func_0012CB70(local_pos, ctrl->actor, hit->hit_pos);
-    Vector_Scale(local_pos, local_pos, 1.0f / ctrl->actor->radius);
+    Vector_Scale(local_pos, local_pos, 1.0f / ctrl->actor->scale[0]);
     abs_x = local_pos[0];
     if (abs_x < 0.0) {
         abs_x = -abs_x;

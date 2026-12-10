@@ -10,7 +10,7 @@ extern f32 cosf(f32 x);
 extern f32 sinf(f32 x);
 extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
-extern void entity_w31_a_update_actor_matrices(MapObjBehavActor *actor);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
@@ -81,7 +81,7 @@ s32 mapobj_flyer_play_anim_b(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 f
             ctrl, 1, (u8)anim_id, ctrl->motion_timer_b, (s16)blend, speed, flags);
 }
 
-void mapobj_flyer_tilt_wings(MapObjBehavActor *actor, f32 pitch_angle) {
+void mapobj_flyer_tilt_wings(ModelInstance *actor, f32 pitch_angle) {
     sceVu0FMATRIX basis;
     sceVu0FMATRIX bone_mat;
     sceVu0FMATRIX rot_mat;
@@ -90,8 +90,8 @@ void mapobj_flyer_tilt_wings(MapObjBehavActor *actor, f32 pitch_angle) {
     s32 i;
 
     entity_w31_a_update_actor_matrices(actor);
-    fwd_vec[0] = actor->forward[0];
-    fwd_vec[2] = actor->forward[2];
+    fwd_vec[0] = actor->world_mat[2][0];
+    fwd_vec[2] = actor->world_mat[2][2];
     fwd_vec[1] = 0.0f;
     fwd_vec[3] = 0.0f;
     Vector_Normalize(basis[2], fwd_vec);
@@ -102,12 +102,12 @@ void mapobj_flyer_tilt_wings(MapObjBehavActor *actor, f32 pitch_angle) {
     Vector_Cross(basis[0], basis[1], basis[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, pitch_angle);
     Matrix_Multiply(basis, basis, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->model[9]);
+    entity_act_h_transpose_matrix(bone_mat, &actor->bones[9]);
     Matrix_Multiply(basis, bone_mat, basis);
     func_0012EEB0(euler, basis);
     for (i = 0; i < 4; i++) {
-        entity_act_h_ease_angle_toward(&actor->model[26].rot[i], euler[i], 1.0f);
-        entity_act_h_ease_angle_toward(&actor->model[10].rot[i], euler[i], 1.0f);
+        entity_act_h_ease_angle_toward(&actor->bones[26].rot[i], euler[i], 1.0f);
+        entity_act_h_ease_angle_toward(&actor->bones[10].rot[i], euler[i], 1.0f);
     }
 }
 

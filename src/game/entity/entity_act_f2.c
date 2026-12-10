@@ -1,8 +1,9 @@
 /* Wing-boss idle turn, action selection, strafe circle, and dash attack (0x00132E80 - 0x00133457). */
 #include "common.h"
 #include "entity/entity_act_f.h"
+#include "actor.h"
 
-void entity_act_f_idle_turn(EntityActFCtrl *ctrl, EntityActFActor *actor) {
+void entity_act_f_idle_turn(EntityActFCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
@@ -26,7 +27,7 @@ void entity_act_f_idle_turn(EntityActFCtrl *ctrl, EntityActFActor *actor) {
     }
 }
 
-void entity_act_f_select_next(EntityActFCtrl *ctrl, EntityActFActor *actor) {
+void entity_act_f_select_next(EntityActFCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         ctrl->state_timer = (ctrl->prev_step_fn == entity_act_f_dash_attack);
         func_0012F9C0(ctrl, 4);
@@ -51,7 +52,7 @@ void entity_act_f_select_next(EntityActFCtrl *ctrl, EntityActFActor *actor) {
     entity_w31_d_queue_step_handler(ctrl, entity_w42_h_select_band_action);
 }
 
-void entity_act_f_strafe_circle(EntityActFCtrl *ctrl, EntityActFActor *actor) {
+void entity_act_f_strafe_circle(EntityActFCtrl *ctrl, ModelInstance *actor) {
     f32 yaw_diff;
     s32 prev_state;
     f32 dir;
@@ -116,7 +117,7 @@ void entity_act_f_strafe_circle(EntityActFCtrl *ctrl, EntityActFActor *actor) {
             NULL, entity_act_f_idle_turn, entity_w42_h_select_band_action);
 }
 
-void entity_act_f_dash_attack(EntityActFCtrl *ctrl, EntityActFActor *actor) {
+void entity_act_f_dash_attack(EntityActFCtrl *ctrl, ModelInstance *actor) {
     f32 delta_y;
 
     if (ctrl->step_state == 0) {

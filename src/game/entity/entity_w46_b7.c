@@ -1,8 +1,9 @@
 /* Combat face target step handler (0x00135378 - 0x00135540). */
 #include "common.h"
 #include "entity/entity_w46_b.h"
+#include "actor.h"
 
-void entity_w46_b_combat_face_target(EntityW46BCtrl *ctrl, EntityW46BActor *actor) {
+void entity_w46_b_combat_face_target(EntityW46BCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;
     f32 yaw_diff;
     f32 start_yaw;

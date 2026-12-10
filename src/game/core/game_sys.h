@@ -5,20 +5,9 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "sdk/libgraph.h"
+#include "actor.h"
 
 #define STAGE_SPR_BASE 0x70000000
-
-typedef struct StageModelInstance {
-    u16 model_id; /* 0x000 */
-    u16 flags; /* 0x002 */
-    u16 part_count; /* 0x004 */
-    u16 mesh_count; /* 0x006 */
-    u8 pad08[0xB8]; /* 0x008 */
-    sceVu0FVECTOR color_a; /* 0x0C0 */
-    u8 padD0[0x64]; /* 0x0D0 */
-    u8 *alt_packet_end; /* 0x134 */
-    u8 pad138[0x48]; /* 0x138 */
-} StageModelInstance; /* 0x180 */
 
 typedef struct {
     u8 pad00[0x294]; /* 0x000 */
@@ -40,13 +29,13 @@ extern void Memory_ZeroWords(void *dst, s32 word_count);
 extern s32 System_GuardCheckStubA();
 extern void game_loop_a_send_vif1_light_packet(
         void *packet, sceVu0FMATRIX *view_mat, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
-extern void func_0010CA48(StageModelInstance *model);
+extern void func_0010CA48(ModelInstance *model);
 extern void func_00115CE8(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height,
         s32 dbp, s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
 extern s32 printf(const s8 *fmt, ...);
-void stage_model_step_scroll_phase(StageModelInstance *model);
-void stage_model_wave_scroll_phase(StageModelInstance *model);
-void stage_model_draw_alt_pass(StageModelInstance *model);
+void stage_model_step_scroll_phase(ModelInstance *model);
+void stage_model_wave_scroll_phase(ModelInstance *model);
+void stage_model_draw_alt_pass(ModelInstance *model);
 void gs_vram_shift_down(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_y);
 void gs_vram_shift_right(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_x);
 s32 stage_debug_guard_log(s32 code, s32 result_val);

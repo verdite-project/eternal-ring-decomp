@@ -1,6 +1,7 @@
 /* Model approach and pursuit step state machine (0x00139EE0). */
 #include "common.h"
 #include "model/model_w43_e.h"
+#include "actor.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
@@ -11,10 +12,10 @@ extern f32 entity_w31_d_turn_toward_target(ModelW43ECtrl *ctrl, f32 speed);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         ModelW43ECtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void model_act_a_attack_step(ModelW43ECtrl *ctrl, ModelW43EActor *target);
-extern void func_0013A050(ModelW43ECtrl *ctrl, ModelW43EActor *target);
+extern void model_act_a_attack_step(ModelW43ECtrl *ctrl, ModelInstance *target);
+extern void func_0013A050(ModelW43ECtrl *ctrl, ModelInstance *target);
 
-void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelW43EActor *target) {
+void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(
                 ctrl, model_act_a_attack_step, NULL, NULL, NULL, func_0013A050) != 0) {
         return;
@@ -35,7 +36,7 @@ void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelW43EActor *target) {
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 25.0f);
         entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BA60, D_0035BA64);
-        if (target->skeleton->frame_timer == 0xB) {
+        if (target->bones->frame_timer == 0xB) {
             ctrl->step_state += 1;
         }
 
@@ -47,7 +48,7 @@ void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelW43EActor *target) {
     case 4:
         entity_w31_d_turn_toward_target(ctrl, 25.0f);
         entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BA60, D_0035BA64);
-        if (target->skeleton->frame_timer == 0x2C) {
+        if (target->bones->frame_timer == 0x2C) {
             ctrl->step_state = 1;
         }
 

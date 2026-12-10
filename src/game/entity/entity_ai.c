@@ -2,8 +2,9 @@
 #include "common.h"
 #include "entity/entity_ai.h"
 #include "math/vec_math.h"
+#include "actor.h"
 
-void entity_clamp_arena_pos(EntityAiActor *actor) {
+void entity_clamp_arena_pos(ModelInstance *actor) {
     f32 dist;
     f32 min_y;
 

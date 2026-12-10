@@ -2,16 +2,17 @@
 #include "gfx/model_load.h"
 #include "core/guard_stubs.h"
 #include "sdk/stdio.h"
+#include "actor.h"
 
 u8 *Model_BindSubOmd(u8 *data, ModelInstance *model) {
     ModelOmdHeader *header = (ModelOmdHeader *)data;
     u8 *cursor = data + sizeof(ModelOmdHeader);
 
-    model->sub_omd_slots = (ModelOmdSlot *)cursor;
+    model->sub_omd_slots = (void *)(ModelOmdSlot *)cursor;
     model->part_count = header->part_count;
     model->mesh_count = model->part_count;
     cursor += model->part_count * sizeof(ModelOmdSlot);
-    model->part_defs = (ModelPartDef *)cursor;
+    model->part_defs = (void *)(ModelPartDef *)cursor;
     model->render_flags |= 0x8000;
     cursor += model->part_count * sizeof(ModelPartDef);
     model->sub_packet_end = cursor;
@@ -35,11 +36,11 @@ u8 *Model_BindOmdHeaderOnly(u8 *data, ModelInstance *model, s32 unused) {
     u8 *cursor = data + sizeof(ModelOmdHeader);
 
     (void)unused;
-    model->omd_slots = (ModelOmdSlot *)cursor;
+    model->omd_slots = (void *)(ModelOmdSlot *)cursor;
     model->part_count = header->part_count;
     model->mesh_count = model->part_count;
     cursor += model->part_count * sizeof(ModelOmdSlot);
-    model->part_defs = (ModelPartDef *)cursor;
+    model->part_defs = (void *)(ModelPartDef *)cursor;
     model->render_flags |= 0x8000;
     cursor += model->part_count * sizeof(ModelPartDef);
     model->omd_packet_end = cursor;

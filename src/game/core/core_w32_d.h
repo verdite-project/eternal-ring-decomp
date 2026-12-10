@@ -3,6 +3,7 @@
 #define ER_CORE_CORE_W32_D_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x194]; /* 0x000 */
@@ -22,10 +23,6 @@ typedef struct {
     s16 spell_id; /* 0x00 */
     u8 pad_02[0x3E]; /* 0x02 */
 } CoreW32DSpellDef;
-
-typedef struct {
-    u8 pad_00[0x180]; /* 0x000 */
-} CoreW32DModelSlot;
 
 typedef struct {
     u8 pad_00[0x04]; /* 0x00 */
@@ -49,8 +46,8 @@ extern CoreW32DActorSlot active_actor_slots[];
 extern CoreW32DStageInitFunc stage_init_table[];
 extern s32 current_stage_id;
 extern CoreW32DMemoryArena *memory_arena;
-extern s32 stage_model_slots;
-extern s32 stage_actor_model_slots;
+extern ModelInstance *stage_model_slots;
+extern ModelInstance *stage_actor_model_slots;
 extern u8 *spell_entry_table;
 extern u8 *spell_def_table;
 extern CoreW32DStageControl *stage_control;
@@ -59,12 +56,13 @@ extern u32 D_01ADE2E0[];
 
 // match: s32 return preserves caller register allocation ($v1) in core_w32_d_reset_stage_and_spells
 extern s32 Memory_ZeroWords(void *dst, s32 word_count);
-extern u8 *func_001139C8(u8 *arena_ptr, CoreW32DModelSlot *slot);
+extern u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);
 extern void func_00119DF0(void);
 extern void func_00121720(void);
 extern s32 func_001220A0(void);
 extern void func_0012A320(s32 stage_id);
-extern void entity_w49_c_init_controllers(u16 active_slots, void *actor_slots, s32 model_slots);
+extern void entity_w49_c_init_controllers(
+        u16 active_slots, void *actor_slots, ModelInstance *model_slots);
 extern void func_001BAE58(void);
 extern s32 func_001BCE20(s32 param0, s32 param1);
 extern void *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);

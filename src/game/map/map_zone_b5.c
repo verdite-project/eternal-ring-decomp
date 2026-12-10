@@ -1,6 +1,7 @@
 /* Map zone B swoop attack state handler (0x00146C20 - 0x00146DF4). */
 #include "common.h"
 #include "map/map_zone_b.h"
+#include "actor.h"
 
 extern s32 entity_ctrl_apply_vertical_step(MapZoneBCtrl *ctrl, f32 delta_y);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
@@ -12,10 +13,10 @@ extern s32 func_0012FC38(MapZoneBCtrl *ctrl, s32 slot, s32 start_frame, s32 end_
 extern f32 entity_w31_d_scale_velocity_and_move(MapZoneBCtrl *ctrl, f32 scale);
 extern f32 entity_w31_d_turn_toward_target(MapZoneBCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(MapZoneBCtrl *ctrl, void *handler);
-extern void func_001469B8(MapZoneBCtrl *ctrl, MapZoneBActor *actor);
+extern void func_001469B8(MapZoneBCtrl *ctrl, ModelInstance *actor);
 extern void map_w46_f_calc_swoop_arc(MapZoneBCtrl *ctrl);
 
-void map_zone_b_action_swoop_b(MapZoneBCtrl *ctrl, MapZoneBActor *actor) {
+void map_zone_b_action_swoop_b(MapZoneBCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;
 
     step_state = ctrl->step_state;

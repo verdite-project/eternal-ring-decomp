@@ -6,23 +6,10 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x50]; /* 0x000 */
-    f32 world_mat[4][4]; /* 0x050 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *bones; /* 0x0E0 */
-    u8 pad_E4[0x48]; /* 0x0E4 */
-    f32 cull_dist; /* 0x12C */
-    u8 pad_130[0x17]; /* 0x130 */
-    u8 active_mask; /* 0x147 */
-} MapZoneCActor;
-
 typedef struct MapZoneCCtrl MapZoneCCtrl;
 
 struct MapZoneCCtrl {
-    MapZoneCActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x09]; /* 0x004 */
     s8 active_flag; /* 0x00D */
     s8 anim_mode; /* 0x00E */
@@ -65,12 +52,12 @@ struct MapZoneCCtrl {
 s8 map_zone_c_get_parent_track_target(MapZoneCCtrl *ctrl);
 s32 map_zone_c_is_parent_dead(MapZoneCCtrl *ctrl);
 void map_zone_c_beam_init(MapZoneCCtrl *ctrl);
-void map_zone_c_beam_attack(MapZoneCCtrl *ctrl, MapZoneCActor *actor);
-void map_zone_c_guardian_wake(MapZoneCCtrl *ctrl, MapZoneCActor *actor);
+void map_zone_c_beam_attack(MapZoneCCtrl *ctrl, ModelInstance *actor);
+void map_zone_c_guardian_wake(MapZoneCCtrl *ctrl, ModelInstance *actor);
 void map_zone_c_guardian_idle(MapZoneCCtrl *ctrl);
-void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, MapZoneCActor *actor);
-void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor);
-void map_zone_c_guardian_aim_head(MapZoneCActor *actor, f32 pitch_rad);
+void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, ModelInstance *actor);
+void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, ModelInstance *actor);
+void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad);
 void map_zone_c_guardian_on_hit(MapZoneCCtrl *ctrl);
 
 extern f32 D_0035BF24;

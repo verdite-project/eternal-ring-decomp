@@ -2,22 +2,23 @@
 #include "common.h"
 #include "map/map_w35_j.h"
 #include "include_asm.h"
+#include "actor.h"
 
 extern s32 entity_ctrl_apply_vertical_step(MapW35JCtrl *ctrl, f32 delta_y);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapW35JCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(MapW35JActor *actor, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 gravity);
 extern s32 func_0012FC38(MapW35JCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         MapW35JCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w30_f_attack_step(MapW35JCtrl *ctrl, MapW35JActor *actor);
-extern void map_w30_f_patrol_step(MapW35JCtrl *ctrl, MapW35JActor *actor);
+extern void map_w30_f_attack_step(MapW35JCtrl *ctrl, ModelInstance *actor);
+extern void map_w30_f_patrol_step(MapW35JCtrl *ctrl, ModelInstance *actor);
 
-void map_w35_j_leap_attack(MapW35JCtrl *ctrl, MapW35JActor *actor) {
+void map_w35_j_leap_attack(MapW35JCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;
 
     step_state = ctrl->step_state;
@@ -65,7 +66,7 @@ void map_w35_j_calc_leap_vel(MapW35JCtrl *ctrl) {
     f32 init_vel_y;
     f32 flight_frames;
     f32 *target_pos;
-    MapW35JActor *actor;
+    ModelInstance *actor;
 
     init_vel_y = -D_0035BCF4;
     ctrl->gravity = D_0035BCF0;
@@ -81,7 +82,7 @@ void map_w35_j_calc_leap_vel(MapW35JCtrl *ctrl) {
 
 INCLUDE_ASM(func_001459A8);
 INCLUDE_ASM(func_00145D08);
-extern void func_0012CB70(f32 *out, MapW35JActor *actor, f32 *pos);
+extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern void entity_w45_e_dir_to_angles(f32 *out_angles, f32 *vec);
 
 void map_w35_j_check_target_in_sight(MapW35JCtrl *ctrl, MapW35JHit *hit) {

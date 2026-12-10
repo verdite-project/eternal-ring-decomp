@@ -13,17 +13,7 @@ typedef struct {
 } BoneFxHandle;
 
 typedef struct {
-    u8 pad00[0x90];
-    f32 pos[4];
-    f32 rot[4];
-    u8 padB0[0x30];
-    Bone *model;
-    u8 padE4[0x4C];
-    f32 engage_range;
-} HoverActor;
-
-typedef struct {
-    HoverActor *actor;
+    ModelInstance *actor;
     u8 pad04[0x20];
     BoneFxHandle *primary_fx[3];
     u8 pad30[0x18];
@@ -32,10 +22,10 @@ typedef struct {
 
 typedef struct HoverEntityCtrl HoverEntityCtrl;
 typedef struct SentinelBeaconCtrl SentinelBeaconCtrl;
-typedef void (*HoverEntityActionFn)(HoverEntityCtrl *ctrl, HoverActor *actor);
+typedef void (*HoverEntityActionFn)(HoverEntityCtrl *ctrl, ModelInstance *actor);
 
 struct HoverEntityCtrl {
-    HoverActor *actor;
+    ModelInstance *actor;
     u8 pad04[0x03];
     u8 active;
     u8 pad08[0x24];
@@ -61,12 +51,12 @@ struct HoverEntityCtrl {
 };
 
 struct SentinelBeaconCtrl {
-    HoverActor *actor;
+    ModelInstance *actor;
     u8 pad04[0x7C];
     f32 spawn_pos[4];
     u8 pad90[0x38];
     void (*on_push_b)(SentinelBeaconCtrl *ctrl);
-    void (*on_death)(SentinelBeaconCtrl *ctrl, HoverActor *actor);
+    void (*on_death)(SentinelBeaconCtrl *ctrl, ModelInstance *actor);
     u8 padD0[0x1C];
     HoverEntityCtrl *linked;
     u8 padF0[0x40];
@@ -74,23 +64,23 @@ struct SentinelBeaconCtrl {
 };
 
 typedef struct {
-    HoverActor *actor;
+    ModelInstance *actor;
     u8 pad04[0x09];
     u8 mode_flag;
 } GuardianEntityCtrl;
 
 void bone_fx_release_all(BoneFxSetCtrl *ctrl);
 void bone_fx_release(BoneFxHandle **handle_ptr);
-void hover_entity_update(HoverEntityCtrl *ctrl, HoverActor *actor);
+void hover_entity_update(HoverEntityCtrl *ctrl, ModelInstance *actor);
 void hover_entity_free_voice(HoverEntityCtrl *ctrl);
-void hover_entity_on_hit(HoverEntityCtrl *ctrl, HoverActor *actor);
-void hover_entity_on_alert_rise(HoverEntityCtrl *ctrl, HoverActor *actor);
-void hover_entity_on_death(HoverEntityCtrl *ctrl, HoverActor *actor);
+void hover_entity_on_hit(HoverEntityCtrl *ctrl, ModelInstance *actor);
+void hover_entity_on_alert_rise(HoverEntityCtrl *ctrl, ModelInstance *actor);
+void hover_entity_on_death(HoverEntityCtrl *ctrl, ModelInstance *actor);
 s32 hover_entity_beacon_alerted(HoverEntityCtrl *ctrl);
-f32 hover_entity_apply_velocity(HoverEntityCtrl *ctrl, HoverActor *actor);
+f32 hover_entity_apply_velocity(HoverEntityCtrl *ctrl, ModelInstance *actor);
 void hover_entity_release_trail_fx(HoverEntityCtrl *ctrl);
 void sentinel_beacon_idle(void);
-void sentinel_beacon_update(SentinelBeaconCtrl *ctrl, HoverActor *actor);
+void sentinel_beacon_update(SentinelBeaconCtrl *ctrl, ModelInstance *actor);
 s32 sentinel_beacon_linked_active(SentinelBeaconCtrl *ctrl);
 void guardian_entity_step(GuardianEntityCtrl *ctrl);
 void guardian_entity_enter_a(void *ctrl);

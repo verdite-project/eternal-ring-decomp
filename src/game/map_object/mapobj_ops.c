@@ -10,7 +10,7 @@ extern s32 entity_act_c_blend_or_play(
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void entity_w30_e_spawn_aimed_spell_at_offset(
         MapObjCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
-extern void entity_actor_move_forward(MapObjActor *actor, f32 speed);
+extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 extern f32 entity_w31_d_turn_toward_target(MapObjCtrl *ctrl, f32 speed);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(
@@ -27,13 +27,13 @@ void mapobj_step_idle_motion(MapObjCtrl *ctrl) {
 
 void mapobj_nop_action(void) {}
 
-void mapobj_step_chase_motion(MapObjCtrl *ctrl, MapObjActor *actor) {
+void mapobj_step_chase_motion(MapObjCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, D_0035BE20);
     entity_actor_move_forward(actor, D_0035BE1C);
     entity_act_c_blend_or_play(ctrl, 1, 1, ctrl->action_timer, 0x14, D_003599C8, 1);
 }
 
-void mapobj_update_primary(MapObjCtrl *ctrl, MapObjActor *actor) {
+void mapobj_update_primary(MapObjCtrl *ctrl, ModelInstance *actor) {
     ctrl->action_timer += 1;
     ctrl->action_fn(ctrl, actor);
     entity_act_c_step_ctrl_masked(ctrl, 2);
@@ -41,11 +41,11 @@ void mapobj_update_primary(MapObjCtrl *ctrl, MapObjActor *actor) {
         Bone *model;
 
         mapobj_aim_upper_bones(ctrl, actor);
-        model = actor->model;
+        model = actor->bones;
         model[5].skip_anim = 1;
         model[3].skip_anim = 1;
     } else {
-        Bone *model = actor->model;
+        Bone *model = actor->bones;
 
         model[5].skip_anim = 0;
         model[3].skip_anim = 0;
@@ -66,5 +66,5 @@ void mapobj_trigger_death_fx(MapObjCtrl *ctrl) {
 
 void mapobj_spawn_bone17_fx(MapObjCtrl *ctrl) {
     entity_w30_e_spawn_aimed_spell_at_offset(
-            ctrl, 0xA5, 1, ctrl->actor->model[17].mat[3], 0.0f, 10.0f);
+            ctrl, 0xA5, 1, ctrl->actor->bones[17].mat[3], 0.0f, 10.0f);
 }

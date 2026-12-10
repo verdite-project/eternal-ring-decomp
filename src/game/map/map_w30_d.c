@@ -1,15 +1,16 @@
 /* Map creature swoop and idle behavior state machine (0x00151800 - 0x00151CFC). */
 #include "common.h"
 #include "map/map_w30_d.h"
+#include "actor.h"
 
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_act_d_rand_percent(void);
 extern void entity_act_c_set_bone_channel_mask_range(
-        MapW30DActor *actor, s32 start_bone, s32 end_bone, s32 mask);
+        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_act_c_blend_channels(
         MapW30DCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern s32 entity_act_c_is_anim_finished(MapW30DActor *actor, s32 channel, s32 anim_id);
-extern s32 entity_motion_op_ba30(MapW30DActor *actor, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern void *entity_ctrl_spawn_bone_back_fx(
         MapW30DCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx);
 extern void func_0012B0D0(void *init_arg);
@@ -17,17 +18,17 @@ extern f32 entity_w31_d_turn_toward_target(MapW30DCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(MapW30DCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(MapW30DCtrl *ctrl, void *handler);
 extern s32 effect_behav_rand_slot(void);
-extern void effect_behav_init_slot(MapW30DCtrl *ctrl, MapW30DActor *actor, s32 slot_idx);
-extern void effect_behav_emerge_step(MapW30DCtrl *ctrl, MapW30DActor *actor);
-extern void effect_behav_raise_head(MapW30DCtrl *ctrl, MapW30DActor *actor);
-extern void effect_behav_primary_update(MapW30DCtrl *ctrl, MapW30DActor *actor);
-extern void effect_behav_retract_step(MapW30DCtrl *ctrl, MapW30DActor *actor);
+extern void effect_behav_init_slot(MapW30DCtrl *ctrl, ModelInstance *actor, s32 slot_idx);
+extern void effect_behav_emerge_step(MapW30DCtrl *ctrl, ModelInstance *actor);
+extern void effect_behav_raise_head(MapW30DCtrl *ctrl, ModelInstance *actor);
+extern void effect_behav_primary_update(MapW30DCtrl *ctrl, ModelInstance *actor);
+extern void effect_behav_retract_step(MapW30DCtrl *ctrl, ModelInstance *actor);
 
 void map_w30_d_enter(MapW30DCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, map_w30_d_init);
 }
 
-void map_w30_d_init(MapW30DCtrl *ctrl, MapW30DActor *init_arg) {
+void map_w30_d_init(MapW30DCtrl *ctrl, ModelInstance *init_arg) {
     func_0012B0D0(init_arg);
     ctrl->phase = 0;
     ctrl->track_target = 0;
@@ -39,8 +40,8 @@ void map_w30_d_init(MapW30DCtrl *ctrl, MapW30DActor *init_arg) {
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x28, 0x32, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x34, 0x3E, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x21, 0x23, 4);
-    ctrl->actor->model[51].skip_anim = 1;
-    ctrl->actor->model[39].skip_anim = 1;
+    ctrl->actor->bones[51].skip_anim = 1;
+    ctrl->actor->bones[39].skip_anim = 1;
     ctrl->on_update = effect_behav_primary_update;
     ctrl->on_damage = effect_behav_retract_step;
     ctrl->flags |= 0xA;
@@ -51,7 +52,7 @@ void map_w30_d_init(MapW30DCtrl *ctrl, MapW30DActor *init_arg) {
     entity_w31_d_call_step_handler(ctrl, map_w30_d_idle_choose);
 }
 
-void map_w30_d_dive_reset(MapW30DCtrl *ctrl, MapW30DActor *actor) {
+void map_w30_d_dive_reset(MapW30DCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         // match: retail passes ctrl in $a0 before effect_behav_rand_slot
@@ -73,7 +74,7 @@ void map_w30_d_dive_reset(MapW30DCtrl *ctrl, MapW30DActor *actor) {
     }
 }
 
-void map_w30_d_idle_choose(MapW30DCtrl *ctrl, MapW30DActor *actor) {
+void map_w30_d_idle_choose(MapW30DCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         ctrl->mode.wait.wait_limit = entity_rand_range(0x1E, 0x3C);
@@ -92,7 +93,7 @@ void map_w30_d_idle_choose(MapW30DCtrl *ctrl, MapW30DActor *actor) {
     }
 }
 
-void map_w30_d_swoop_step(MapW30DCtrl *ctrl, MapW30DActor *actor) {
+void map_w30_d_swoop_step(MapW30DCtrl *ctrl, ModelInstance *actor) {
     s16 state = ctrl->step_state;
     u16 bone_state;
 
@@ -106,9 +107,9 @@ void map_w30_d_swoop_step(MapW30DCtrl *ctrl, MapW30DActor *actor) {
 
         break;
     case 1:
-        if (actor->model[0].frame_timer >= 0xAU) {
+        if (actor->bones[0].frame_timer >= 0xAU) {
             ctrl->track_target = state;
-            bone_state = actor->model[0].frame_timer;
+            bone_state = actor->bones[0].frame_timer;
             if (bone_state == 0x19 || bone_state == 0x1E || bone_state == 0x2D) {
                 entity_ctrl_spawn_bone_back_fx(ctrl, 0xA3, 0, 0x23);
             }
@@ -129,7 +130,7 @@ void map_w30_d_swoop_step(MapW30DCtrl *ctrl, MapW30DActor *actor) {
     }
 
     if (ctrl->track_target != 0) {
-        if (actor->model[40].frame_timer < 0x2DU) {
+        if (actor->bones[40].frame_timer < 0x2DU) {
             entity_w31_d_turn_toward_target(ctrl, D_0035BFD4);
         } else {
             entity_w31_d_turn_toward_target(ctrl, D_0035BFD8);

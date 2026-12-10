@@ -4,24 +4,16 @@
 
 #include "common.h"
 #include "math/vu0.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 position[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x64]; /* 0x0B0 */
-    f32 scale_base; /* 0x114 */
-    f32 scale_alt; /* 0x118 */
-} RingCastIActor;
-
-typedef struct {
-    RingCastIActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad_04[0x56]; /* 0x04 */
     u8 flags; /* 0x5A */
 } RingCastIOwner;
 
 typedef struct {
-    RingCastIActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
 } RingCastITarget;
 
 typedef struct {

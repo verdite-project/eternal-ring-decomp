@@ -1,14 +1,15 @@
 /* Model sentinel death callback and beam position/alpha accessors. */
 #include "common.h"
 #include "model/model_behav.h"
+#include "actor.h"
 
 extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
 extern s32 effect_burst_run(void *ctrl, void *target);
 // match: arg1 is s32 bone index (0x1D, 0x1A) in retail call sites
-extern void func_00113C30(ModelBehavActor *actor, s32 bone_idx, f32 *out_pos);
+extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 extern s32 model_w46_i_sentinel_set_beam_alpha(ModelBehavCtrl *ctrl, f32 alpha);
 
-void model_behav_sentinel_on_death(ModelBehavCtrl *ctrl, ModelBehavActor *target) {
+void model_behav_sentinel_on_death(ModelBehavCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         ctrl->sub_phase = 0;
         model_w46_i_sentinel_set_beam_alpha(ctrl, 0.0f);
@@ -17,7 +18,7 @@ void model_behav_sentinel_on_death(ModelBehavCtrl *ctrl, ModelBehavActor *target
     effect_burst_run(ctrl, target);
 }
 
-void model_behav_calc_beam_origin(f32 *out_pos, ModelBehavActor *actor) {
+void model_behav_calc_beam_origin(f32 *out_pos, ModelInstance *actor) {
     f32 bone_a[4];
     f32 bone_b[4];
 

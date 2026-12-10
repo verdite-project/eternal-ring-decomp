@@ -1,6 +1,7 @@
 /* Map object creature AI melee combo attack, hit, and death callbacks (0x0014C220 - 0x0014C4D4). */
 #include "common.h"
 #include "map/map_w30_b.h"
+#include "actor.h"
 
 extern s32 effect_sfx_and_step_motion(MapW30BCtrl *ctrl, s32 anim_base, s32 part_mask);
 extern s32 entity_act_c_blend_channels(MapW30BCtrl *ctrl, u32 channel_mask, s32 anim_id, s32 timer,
@@ -15,7 +16,7 @@ extern s32 mapobj_blend_idle_anim(MapW30BCtrl *ctrl, s32 timer);
 extern void mapobj_nop_action(void);
 extern s32 mapobj_register_callbacks(MapW30BCtrl *ctrl);
 extern void mapobj_set_action(MapW30BCtrl *ctrl, MapW30BActionFn action_fn);
-extern void mapobj_step_chase_motion(MapW30BCtrl *ctrl, MapW30BActor *actor);
+extern void mapobj_step_chase_motion(MapW30BCtrl *ctrl, ModelInstance *actor);
 extern s32 mapobj_toggle_attack_anim(s32 anim_id);
 
 void map_w30_b_attack_action(MapW30BCtrl *ctrl) {

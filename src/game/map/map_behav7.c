@@ -1,6 +1,7 @@
 /* Map lurker step-turn state handler. */
 #include "common.h"
 #include "map/map_behav.h"
+#include "actor.h"
 
 extern s32 entity_lerp_actor_yaw(
         MapBehavCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
@@ -12,11 +13,11 @@ extern f32 entity_calc_xz_yaw(f32 *pos_a, f32 *pos_b);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         MapBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_00149EE8(MapBehavCtrl *ctrl, MapBehavActor *actor);
-extern void func_0014A238(MapBehavCtrl *ctrl, MapBehavActor *actor);
-extern void func_0014A500(MapBehavCtrl *ctrl, MapBehavActor *actor);
+extern void func_00149EE8(MapBehavCtrl *ctrl, ModelInstance *actor);
+extern void func_0014A238(MapBehavCtrl *ctrl, ModelInstance *actor);
+extern void func_0014A500(MapBehavCtrl *ctrl, ModelInstance *actor);
 
-void map_lurker_action_step(MapBehavCtrl *ctrl, MapBehavActor *actor) {
+void map_lurker_action_step(MapBehavCtrl *ctrl, ModelInstance *actor) {
     f32 speed;
     f32 angle;
     f32 wrapped;

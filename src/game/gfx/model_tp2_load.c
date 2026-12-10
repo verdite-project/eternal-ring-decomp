@@ -2,6 +2,7 @@
 #include "gfx/model_load.h"
 #include "core/guard_stubs.h"
 #include "sdk/stdio.h"
+#include "actor.h"
 
 u8 *Model_LoadTp2File(char *filename, u8 *buf, ModelInstance *model, s32 skip_alloc) {
     if (System_GuardCheckStubA((s32)filename, (char *)buf) != 0) {

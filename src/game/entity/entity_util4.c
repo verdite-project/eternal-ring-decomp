@@ -3,6 +3,7 @@
 #include "entity/entity_util.h"
 #include "math/vu0.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
@@ -55,7 +56,7 @@ void entity_build_xz_basis(f32 (*out_mat)[4], f32 *from_pos, f32 *to_pos) {
     Vector_Cross(out_mat[0], out_mat[1], forward);
 }
 
-void entity_aim_bone_euler(EntityUtilActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
+void entity_aim_bone_euler(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         EntityTurnRates *rates) {
     sceVu0FMATRIX basis;
     sceVu0FMATRIX parent_inv;

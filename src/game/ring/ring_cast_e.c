@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_e.h"
 #include "sdk/string.h"
+#include "actor.h"
 
 void ring_cast_e_snap_ground_pos(RingCastESpell *spell, f32 *pos) {
     f32 hit_y;
@@ -36,7 +37,7 @@ s32 ring_cast_e_check_ground_hit(RingCastESpell *spell) {
 
 f32 ring_cast_e_get_target_scale(RingCastESpell *spell) {
     RingCastETarget *target_slot;
-    RingCastEActor *actor;
+    ModelInstance *actor;
     f32 size;
 
     target_slot = spell->target;
@@ -45,10 +46,10 @@ f32 ring_cast_e_get_target_scale(RingCastESpell *spell) {
     }
 
     actor = target_slot->actor;
-    if (actor->scale_alt > 0.0f) {
-        size = actor->scale_alt * 0.5f;
+    if (actor->height > 0.0f) {
+        size = actor->height * 0.5f;
     } else {
-        size = actor->scale_base;
+        size = actor->radius;
     }
 
     return size / 25.0f;

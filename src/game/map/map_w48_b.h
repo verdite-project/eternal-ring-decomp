@@ -3,14 +3,10 @@
 #define ER_MAP_MAP_W48_B_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} MapW48BActor;
-
-typedef struct {
-    MapW48BActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad_04[0x60]; /* 0x04 */
     s16 health; /* 0x64 */
     u16 hit_count; /* 0x66 */
@@ -19,7 +15,7 @@ typedef struct {
 } MapW48BMasterCtrl;
 
 typedef struct {
-    MapW48BActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x04]; /* 0x004 */
     s8 hit_flag; /* 0x008 */
     u8 pad_09[0x63]; /* 0x009 */
@@ -32,7 +28,7 @@ typedef struct {
 } MapW48BStalkerCtrl;
 
 typedef struct {
-    MapW48BActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad_04[0x0B]; /* 0x04 */
     s8 track_target; /* 0x0F */
     u8 pad_10[0x1C]; /* 0x10 */
@@ -48,9 +44,9 @@ typedef struct {
     MapW48BMasterCtrl *master; /* 0xEC */
 } MapW48BSentryCtrl;
 
-void map_w48_b_stalker_spit_attack(MapW48BStalkerCtrl *ctrl, MapW48BActor *actor);
-void map_w48_b_stalker_leap_attack(MapW48BStalkerCtrl *ctrl, MapW48BActor *actor);
-void map_w48_b_sentry_track(MapW48BSentryCtrl *ctrl, MapW48BActor *actor);
+void map_w48_b_stalker_spit_attack(MapW48BStalkerCtrl *ctrl, ModelInstance *actor);
+void map_w48_b_stalker_leap_attack(MapW48BStalkerCtrl *ctrl, ModelInstance *actor);
+void map_w48_b_sentry_track(MapW48BSentryCtrl *ctrl, ModelInstance *actor);
 void map_w48_b_sentry_on_hit(MapW48BSentryCtrl *ctrl);
 s32 map_w48_b_sentry_fire_shot(
         MapW48BSentryCtrl *ctrl, s32 effect_id, s32 attack_idx, s32 min_cd, s32 max_cd);

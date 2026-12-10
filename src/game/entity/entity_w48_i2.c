@@ -1,8 +1,9 @@
 /* Player combat alert blend and push handlers (0x00135610 - 0x0013573C). */
 #include "common.h"
 #include "entity/entity_w48_i.h"
+#include "actor.h"
 
-void entity_w48_i_player_alert_blend(EntityW48ICtrl *ctrl, EntityW48IActor *target) {
+void entity_w48_i_player_alert_blend(EntityW48ICtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         ctrl->step_state++;
     }
@@ -18,7 +19,7 @@ void entity_w48_i_player_alert_blend(EntityW48ICtrl *ctrl, EntityW48IActor *targ
     }
 }
 
-void entity_w48_i_player_alert_push(EntityW48ICtrl *ctrl, EntityW48IActor *target) {
+void entity_w48_i_player_alert_push(EntityW48ICtrl *ctrl, ModelInstance *target) {
     entity_act_c_blend_channels(ctrl, 3, 0xA, (s16)ctrl->step_timer, 5, 0, D_00359310);
     ctrl->sub_phase = 1;
     if (model_combat_apply_push(ctrl, target, D_00359314) <= D_00359318) {

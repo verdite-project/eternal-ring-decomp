@@ -1,8 +1,9 @@
 /* Enemy caster movement helper (0x001548A8 - 0x00154A6B). */
 #include "common.h"
 #include "enemy/enemy_w48_f.h"
+#include "actor.h"
 
-s32 enemy_w48_f_caster_move(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor, s32 play_intro) {
+s32 enemy_w48_f_caster_move(EnemyW48FCtrl *ctrl, ModelInstance *actor, s32 play_intro) {
     s32 finished = 0;
     s32 anim_id = (ctrl->phase != 0) ? 1 : 0xB;
     s32 action_state = ctrl->action_timer;
@@ -29,7 +30,7 @@ s32 enemy_w48_f_caster_move(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor, s32 play
 
         break;
     case 2:
-        if (actor->model[2].frame_timer < 0x22U) {
+        if (actor->bones[2].frame_timer < 0x22U) {
             entity_w31_d_turn_toward_target(ctrl, 30.0f);
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035C084, D_0035C088);
         } else {

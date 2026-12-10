@@ -1,6 +1,7 @@
 /* Flyer entity initialization (0x00140AC0 - 0x00140B87). */
 #include "common.h"
 #include "collision/collision_w46_c.h"
+#include "actor.h"
 
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
@@ -11,7 +12,7 @@ extern void func_001411E8(void);
 extern void func_001414A0(void);
 
 void collision_w46_c_flyer_init(CollisionW46CCtrl *ctrl) {
-    CollisionW46CActor *actor;
+    ModelInstance *actor;
     f32 speed;
 
     ctrl->forward_speed = 0.0f;
@@ -28,8 +29,8 @@ void collision_w46_c_flyer_init(CollisionW46CCtrl *ctrl) {
     ctrl->on_step = player_flyer_on_die;
     ctrl->on_event = func_001411E8;
     ctrl->on_spawn = func_001414A0;
-    if (actor->range_limit == speed) {
-        actor->range_limit = 200000.0f;
+    if (actor->clip_dist == speed) {
+        actor->clip_dist = 200000.0f;
     }
 
     ctrl->flyer_timer = 0x1E;

@@ -7,16 +7,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-    u8 pad_E4[0x4C]; /* 0x0E4 */
-    f32 engage_range; /* 0x130 */
-} MapW47JActor;
-
-typedef struct {
     u8 pad_00[0x10]; /* 0x00 */
     f32 pos[4]; /* 0x10 */
 } MapW47JFxPos;
@@ -27,7 +17,7 @@ typedef struct {
 } MapW47JFxHandle;
 
 typedef struct {
-    MapW47JActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x3C]; /* 0x004 */
     f32 pitch; /* 0x040 */
     u8 pad_44[0x08]; /* 0x044 */
@@ -39,12 +29,12 @@ typedef struct {
     u16 wait_timer; /* 0x074 */
 } MapW47JCtrl;
 
-void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, MapW47JActor *actor);
+void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, ModelInstance *actor);
 void map_w47_j_colossus_update_bone_fx(
-        MapW47JActor *actor, MapW47JFxHandle **fx_slot, s32 bone_index, f32 *offset);
-f32 map_w47_j_hover_knockback_step(MapW47JCtrl *ctrl, MapW47JActor *actor);
+        ModelInstance *actor, MapW47JFxHandle **fx_slot, s32 bone_index, f32 *offset);
+f32 map_w47_j_hover_knockback_step(MapW47JCtrl *ctrl, ModelInstance *actor);
 void map_w47_j_hover_ease_pitch(MapW47JCtrl *ctrl, f32 target_y, f32 rate);
-void map_w47_j_sentry_action_attack(MapW47JCtrl *ctrl, MapW47JActor *actor);
+void map_w47_j_sentry_action_attack(MapW47JCtrl *ctrl, ModelInstance *actor);
 
 extern ParticleParams effect_particle_params;
 extern f32 D_0035BC54;

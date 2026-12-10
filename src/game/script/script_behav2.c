@@ -2,9 +2,10 @@
 #include "common.h"
 #include "script/script_behav.h"
 #include "math/vec_math.h"
+#include "actor.h"
 
-extern void collision_w39_h_flyer_update(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
-extern void collision_w47_g_flyer_fall_step(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
+extern void collision_w39_h_flyer_update(ScriptBehavCtrl *ctrl, ModelInstance *actor);
+extern void collision_w47_g_flyer_fall_step(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 
 void script_behav_set_handlers_a(ScriptBehavCtrl *ctrl) {
     ctrl->on_update = collision_w39_h_flyer_update;

@@ -1,6 +1,7 @@
 /* Player/unit stalker behavior: leap velocity calculation and callbacks. */
 #include "common.h"
 #include "player/player_behav.h"
+#include "actor.h"
 
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern s32 effect_burst_run(void *ctrl, void *target);
@@ -15,7 +16,7 @@ void player_stalker_calc_leap_vel(PlayerBehavCtrl *ctrl) {
     f32 init_vel_y;
     f32 flight_frames;
     f32 *target_pos;
-    PlayerBehavActor *actor;
+    ModelInstance *actor;
 
     init_vel_y = -D_0035BC0C;
     ctrl->gravity = D_0035BC10;
@@ -32,13 +33,13 @@ void player_stalker_on_die_fx(PlayerBehavCtrl *ctrl) {
     map_w31_j_stalker_clear_orb(ctrl);
 }
 
-void player_stalker_on_hit(PlayerBehavCtrl *ctrl, PlayerBehavActor *target) {
+void player_stalker_on_hit(PlayerBehavCtrl *ctrl, ModelInstance *target) {
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, map_w31_j_stalker_get_chase_fn(ctrl, target));
     }
 }
 
-void player_stalker_on_event(PlayerBehavCtrl *ctrl, PlayerBehavActor *target) {
+void player_stalker_on_event(PlayerBehavCtrl *ctrl, ModelInstance *target) {
     if (entity_w31_d_get_step_handler(ctrl) == player_stalker_idle) {
         entity_w31_d_queue_step_handler(ctrl, map_w31_j_stalker_get_chase_fn(ctrl, target));
     }

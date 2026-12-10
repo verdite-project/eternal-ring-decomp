@@ -6,17 +6,12 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xE0]; /* 0x000 */
-    Bone *skeleton; /* 0x0E0 */
-} ModelW43EActor;
-
-typedef struct {
     u8 pad_00[0x6C]; /* 0x000 */
     s16 step_timer; /* 0x06C */
     s16 step_state; /* 0x06E */
 } ModelW43ECtrl;
 
-void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelW43EActor *target);
+void model_w43_e_approach_step(ModelW43ECtrl *ctrl, ModelInstance *target);
 
 extern f32 D_0035BA5C;
 extern f32 D_0035BA60;

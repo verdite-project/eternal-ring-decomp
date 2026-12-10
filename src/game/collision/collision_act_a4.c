@@ -1,6 +1,7 @@
 /* Attack action and push-recovery handler (0x0013EE58 - 0x0013F067). */
 #include "common.h"
 #include "collision/collision_act_a.h"
+#include "actor.h"
 
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
@@ -11,10 +12,10 @@ extern void func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_0013EBA8(CollisionActACtrl *ctrl, CollisionActAActor *actor);
+extern void func_0013EBA8(CollisionActACtrl *ctrl, ModelInstance *actor);
 extern void collision_w37_a_set_wings_active(void *ctrl, s32 flag);
 
-void collision_act_a_attack(CollisionActACtrl *ctrl, CollisionActAActor *actor) {
+void collision_act_a_attack(CollisionActACtrl *ctrl, ModelInstance *actor) {
     f32 *actor_pos;
 
     switch (ctrl->step_state) {
@@ -30,7 +31,7 @@ void collision_act_a_attack(CollisionActACtrl *ctrl, CollisionActAActor *actor) 
         if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, 0.1f) == 0) {
             ctrl->aim_pos[1] = ctrl->target_pos[1];
             entity_w31_d_turn_toward_target(ctrl, 8.0f);
-        } else if (actor->model[0].frame_timer == 0x14) {
+        } else if (actor->bones[0].frame_timer == 0x14) {
             func_0012F9C0(ctrl, 3);
         }
 

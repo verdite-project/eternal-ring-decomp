@@ -6,11 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xE0]; /* 0x000 */
-    Bone *model; /* 0x0E0 */
-} MapW38JActor;
-
-typedef struct {
     u8 pad_00[0x0E]; /* 0x00 */
     s8 aim_active; /* 0x0E */
     s8 track_active; /* 0x0F */
@@ -27,7 +22,7 @@ typedef struct {
     f32 yaw_max; /* 0x0C */
 } MapW38JAimLimits;
 
-void map_w38_j_drake_update(MapW38JCtrl *ctrl, MapW38JActor *actor);
+void map_w38_j_drake_update(MapW38JCtrl *ctrl, ModelInstance *actor);
 
 extern MapW38JAimLimits D_00330000[];
 extern f32 D_00330050[];

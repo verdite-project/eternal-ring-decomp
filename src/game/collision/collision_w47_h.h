@@ -3,6 +3,7 @@
 #define ER_COLLISION_COLLISION_W47_H_H
 
 #include "common.h"
+#include "actor.h"
 
 #define COLLISION_W47_H_SPR_BASE 0x70000000
 #define COLLISION_W47_H_COLLISION ((CollisionW47HCollisionResult *)COLLISION_W47_H_SPR_BASE)
@@ -13,16 +14,10 @@ typedef struct {
     f32 distance; /* 0x14 */
 } CollisionW47HCollisionResult;
 
-typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-} CollisionW47HActor;
-
 typedef struct CollisionW47HCtrl CollisionW47HCtrl;
 
 struct CollisionW47HCtrl {
-    CollisionW47HActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x04]; /* 0x004 */
     s8 anim_id; /* 0x008 */
     u8 pad_09[0x04]; /* 0x009 */
@@ -53,8 +48,8 @@ typedef struct {
     f32 eye_height; /* 0x0EC */
 } CollisionW47HRenderWork;
 
-void collision_w47_h_flyer_attack(CollisionW47HCtrl *ctrl, CollisionW47HActor *actor);
-void collision_w47_h_fall_and_deactivate(CollisionW47HCtrl *ctrl, CollisionW47HActor *actor);
+void collision_w47_h_flyer_attack(CollisionW47HCtrl *ctrl, ModelInstance *actor);
+void collision_w47_h_fall_and_deactivate(CollisionW47HCtrl *ctrl, ModelInstance *actor);
 s32 collision_w47_h_all_parts_clear(CollisionW47HCtrl *ctrl);
 
 extern CollisionW47HRenderWork player_render_work;

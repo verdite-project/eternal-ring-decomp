@@ -36,7 +36,7 @@ void ring_cast_i_spell_a_seek(RingCastISpell *spell) {
             return;
         }
 
-        spell->target = func_0017CD20(spell, owner->actor->position, 1, &dist);
+        spell->target = func_0017CD20(spell, owner->actor->pos, 1, &dist);
         break;
     }
 

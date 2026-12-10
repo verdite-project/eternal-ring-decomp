@@ -12,20 +12,20 @@ extern s32 entity_act_c_blend_or_play(
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void entity_w30_e_spawn_aimed_spell_at_offset(
         MapObjCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
-extern void entity_w31_a_update_actor_matrices(MapObjActor *actor);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void entity_aim_bone_clamped_deg(
-        MapObjActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat); // match: retail func_0012EEB0 takes 2 args
 extern void map_w44_a_wing_nop(void);
 extern s32 map_w31_b_select_action(MapObjCtrl *ctrl);
-extern void map_w31_b_set_wing_bones_visible(MapObjActor *actor, s32 flag);
+extern void map_w31_b_set_wing_bones_visible(ModelInstance *actor, s32 flag);
 extern void map_w31_b_set_action_if_changed(MapObjCtrl *ctrl, void *handler);
 
 void mapobj_winged_spawn_bone14_fx(MapObjCtrl *ctrl) {
     entity_w30_e_spawn_aimed_spell_at_offset(
-            ctrl, 0xAC, 1, ctrl->actor->model[14].mat[3], 0.0f, 10.0f);
+            ctrl, 0xAC, 1, ctrl->actor->bones[14].mat[3], 0.0f, 10.0f);
 }
 
 s32 mapobj_winged_toggle_shot_anim(s32 anim_id) {
@@ -36,7 +36,7 @@ s32 mapobj_winged_blend_idle(MapObjCtrl *ctrl, s32 timer) {
     return entity_act_c_blend_or_play(ctrl, 0, 0, timer, 0x28, D_003599F0, 1);
 }
 
-void mapobj_winged_update(MapObjCtrl *ctrl, MapObjActor *actor) {
+void mapobj_winged_update(MapObjCtrl *ctrl, ModelInstance *actor) {
     ctrl->phase_timer += 1;
     ctrl->wing_action_fn(ctrl, actor);
     entity_act_c_step_ctrl_masked(ctrl, 2);
@@ -52,7 +52,7 @@ void mapobj_winged_update(MapObjCtrl *ctrl, MapObjActor *actor) {
     mapobj_winged_update_wings(actor, ctrl->wing_tilt);
 }
 
-void mapobj_winged_aim_bones(MapObjCtrl *ctrl, MapObjActor *actor) {
+void mapobj_winged_aim_bones(MapObjCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
     entity_aim_bone_clamped_deg(actor, 4, 3, ctrl->target_pos, D_0032FFD0, D_0035BE74);
     entity_w31_a_update_actor_matrices(actor);
@@ -62,7 +62,7 @@ void mapobj_winged_aim_bones(MapObjCtrl *ctrl, MapObjActor *actor) {
     entity_w31_a_update_actor_matrices(actor);
 }
 
-void mapobj_winged_update_wings(MapObjActor *actor, f32 tilt) {
+void mapobj_winged_update_wings(ModelInstance *actor, f32 tilt) {
     sceVu0FMATRIX basis;
     sceVu0FMATRIX bone_mat;
     sceVu0FMATRIX rot_mat;
@@ -71,8 +71,8 @@ void mapobj_winged_update_wings(MapObjActor *actor, f32 tilt) {
     s32 i;
 
     entity_w31_a_update_actor_matrices(actor);
-    fwd_vec[0] = actor->forward[0];
-    fwd_vec[2] = actor->forward[2];
+    fwd_vec[0] = actor->world_mat[2][0];
+    fwd_vec[2] = actor->world_mat[2][2];
     fwd_vec[1] = 0.0f;
     fwd_vec[3] = 0.0f;
     Vector_Normalize(basis[2], fwd_vec);
@@ -83,12 +83,12 @@ void mapobj_winged_update_wings(MapObjActor *actor, f32 tilt) {
     Vector_Cross(basis, basis[1], basis[2]);
     sceVu0RotMatrixX(rot_mat, identity_matrix, tilt);
     Matrix_Multiply(basis, basis, rot_mat);
-    entity_act_h_transpose_matrix(bone_mat, &actor->model[5]);
+    entity_act_h_transpose_matrix(bone_mat, &actor->bones[5]);
     Matrix_Multiply(basis, bone_mat, basis);
     func_0012EEB0(euler, basis);
     for (i = 0; i < 4; i++) {
-        entity_act_h_ease_angle_toward(&actor->model[25].rot[i], euler[i], 1.0f);
-        entity_act_h_ease_angle_toward(&actor->model[20].rot[i], euler[i], 1.0f);
+        entity_act_h_ease_angle_toward(&actor->bones[25].rot[i], euler[i], 1.0f);
+        entity_act_h_ease_angle_toward(&actor->bones[20].rot[i], euler[i], 1.0f);
     }
 }
 

@@ -4,13 +4,13 @@
 #include "sdk/math.h"
 #include "actor.h"
 
-extern s32 entity_act_c_get_anim_duration(EffectBehavActor *actor, s32 param);
+extern s32 entity_act_c_get_anim_duration(ModelInstance *actor, s32 param);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_00152980(EffectBehavCtrl *ctrl, EffectBehavActor *actor);
+extern void func_00152980(EffectBehavCtrl *ctrl, ModelInstance *actor);
 
 f32 effect_behav_calc_flap_wave(EffectBehavCtrl *ctrl) {
-    EffectBehavActor *actor = ctrl->actor;
-    Bone *model = actor->model;
+    ModelInstance *actor = ctrl->actor;
+    Bone *model = actor->bones;
     u8 anim_phase = model[40].anim_id;
     u16 state_id = model[40].frame_timer;
     s32 period = entity_act_c_get_anim_duration(actor, anim_phase);

@@ -5,24 +5,11 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad00[0x70]; /* 0x00 */
-    f32 forward[4]; /* 0x70 */
-    u8 pad80[0x10]; /* 0x80 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    f32 scale[4]; /* 0xB0 */
-    u8 padC0[0x20]; /* 0xC0 */
-    Bone *model; /* 0xE0 */
-    u8 padE4[0x38]; /* 0xE4 */
-    s32 user_data; /* 0x11C */
-} EnemyActor;
-
 typedef struct EnemyCtrl EnemyCtrl;
 typedef void (*EnemyActionFn)(EnemyCtrl *ctrl);
 
 struct EnemyCtrl {
-    EnemyActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[7]; /* 0x004 */
     s8 anim_id; /* 0x00B */
     s8 hit_flag; /* 0x00C */
@@ -51,7 +38,7 @@ typedef struct {
 } EnemyHitInfo;
 
 typedef struct {
-    EnemyActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad04[0x60]; /* 0x04 */
     s16 health; /* 0x64 */
     u8 pad66[0x1A]; /* 0x66 */
@@ -61,7 +48,7 @@ typedef struct {
 typedef struct EnemyDebugMenu EnemyDebugMenu;
 typedef void (*EnemyDebugMenuFn)(EnemyDebugMenu *menu);
 typedef void (*EnemyDebugRunFn)(
-        EnemyDebugMenu *menu, EnemyCtrl *ctrl, s32 user_data, EnemyActor *actor);
+        EnemyDebugMenu *menu, EnemyCtrl *ctrl, s32 user_data, ModelInstance *actor);
 
 struct EnemyDebugMenu {
     EnemyDebugRunFn handler; /* 0x00 */
@@ -84,8 +71,8 @@ s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub);
 void enemy_wyvern_nop(void);
 s32 enemy_wyvern_check_dead(EnemyCtrl *ctrl);
 void enemy_wyvern_set_action(EnemyCtrl *ctrl, EnemyActionFn action_fn);
-void wind_zone_setup(WindZoneCtrl *wind, EnemyActor *actor);
-void wind_zone_think(WindZoneCtrl *wind, EnemyActor *actor);
+void wind_zone_setup(WindZoneCtrl *wind, ModelInstance *actor);
+void wind_zone_think(WindZoneCtrl *wind, ModelInstance *actor);
 void enemy_debug_menu_init(void);
 void enemy_debug_menu_set_state(EnemyDebugMenu *menu, EnemyDebugMenuFn handler);
 

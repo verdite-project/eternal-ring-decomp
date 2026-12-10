@@ -6,15 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x50]; /* 0x00 */
-    f32 forward[4]; /* 0x50 */
-    u8 pad_60[0x30]; /* 0x60 */
-    f32 pos[4]; /* 0x90 */
-    u8 pad_A0[0x40]; /* 0xA0 */
-    Bone *model; /* 0xE0 */
-} MapW30FActor;
-
-typedef struct {
     u8 pad_00[0x0D]; /* 0x00 */
     s8 active_flag; /* 0x0D */
     s8 move_flag; /* 0x0E */
@@ -35,10 +26,10 @@ typedef struct {
 } MapW30FCtrl;
 
 void map_w30_f_idle_nop(void);
-void map_w30_f_patrol_step(MapW30FCtrl *ctrl, MapW30FActor *actor);
-f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, MapW30FActor *actor);
+void map_w30_f_patrol_step(MapW30FCtrl *ctrl, ModelInstance *actor);
+f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, ModelInstance *actor);
 void map_w30_f_alert_dispatch(MapW30FCtrl *ctrl);
-void map_w30_f_attack_step(MapW30FCtrl *ctrl, MapW30FActor *actor);
+void map_w30_f_attack_step(MapW30FCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_003597D0;
 extern f32 D_0035BCDC;

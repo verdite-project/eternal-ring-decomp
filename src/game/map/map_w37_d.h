@@ -6,15 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 padB0[0x30]; /* 0xB0 */
-    Bone *model; /* 0xE0 */
-} MapW37DActor;
-
-typedef struct {
-    MapW37DActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad04[4]; /* 0x04 */
     s8 hit_flag; /* 0x08 */
     u8 pad09[7]; /* 0x09 */
@@ -29,8 +21,8 @@ typedef struct {
     u16 wait_timer; /* 0x74 */
 } MapW37DCtrl;
 
-void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, MapW37DActor *actor);
-void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, MapW37DActor *actor);
+void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
+void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
 void map_w37_d_colossus_hover_wait(MapW37DCtrl *ctrl);
 
 extern f32 D_0035BC48;

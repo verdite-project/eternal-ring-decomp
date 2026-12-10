@@ -3,14 +3,10 @@
 #define ER_MAP_MAP_W41_H_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-} MapW41HActor;
-
-typedef struct {
-    MapW41HActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x08]; /* 0x004 */
     s8 descend_flag; /* 0x00C */
     s8 move_active; /* 0x00D */
@@ -24,7 +20,7 @@ typedef struct {
     f32 velocity[4]; /* 0x090 */
 } MapW41HCtrl;
 
-void map_w41_h_flyer_takeoff(MapW41HCtrl *ctrl, MapW41HActor *actor);
+void map_w41_h_flyer_takeoff(MapW41HCtrl *ctrl, ModelInstance *actor);
 void map_w41_h_flyer_hover(MapW41HCtrl *ctrl);
 
 extern f32 D_00359A50;

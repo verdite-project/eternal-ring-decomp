@@ -5,18 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 pad_B0[0x30]; /* 0xB0 */
-    Bone *model; /* 0xE0 */
-} EnemyActCActor;
-
 typedef struct EnemyActCCtrl EnemyActCCtrl;
 
 struct EnemyActCCtrl {
-    EnemyActCActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[4]; /* 0x004 */
     s8 anim_sub; /* 0x008 */
     u8 pad_09[6]; /* 0x009 */
@@ -45,9 +37,9 @@ extern void entity_act_c_step_ctrl_masked(EnemyActCCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
         EnemyActCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s32 blend, s32 loop, f32 speed);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EnemyActCCtrl *ctrl, f32 *pos);
-extern void entity_w31_a_update_actor_matrices(EnemyActCActor *actor);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void func_0012DDA0(
-        EnemyActCActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern f32 entity_act_h_wrap_angle_diff(f32 angle_a, f32 angle_b);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(EnemyActCCtrl *ctrl, s32 channel);
@@ -57,7 +49,7 @@ extern void entity_w31_d_queue_step_handler(EnemyActCCtrl *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(EnemyActCCtrl *ctrl);
 extern s32 entity_w41_b_set_band_step_handler(
         EnemyActCCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
-extern s32 entity_motion_op_ba30(EnemyActCActor *actor, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern s32 entity_lerp_actor_yaw(
         EnemyActCCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
@@ -66,22 +58,22 @@ extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_ctrl_get_target_band(EnemyActCCtrl *ctrl);
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern s32 effect_push_and_step_motion(EnemyActCCtrl *ctrl, s32 anim_base, s32 part_mask);
-extern void func_00154DD8(EnemyActCCtrl *ctrl, EnemyActCActor *actor);
-extern void func_001554F8(EnemyActCCtrl *ctrl, EnemyActCActor *actor);
+extern void func_00154DD8(EnemyActCCtrl *ctrl, ModelInstance *actor);
+extern void func_001554F8(EnemyActCCtrl *ctrl, ModelInstance *actor);
 extern s32 enemy_w30_a_dispatch_by_band(EnemyActCCtrl *ctrl, void *handler, s32 mode);
 
 extern u8 D_00330330[];
 extern f32 D_0035C0E4;
 
 void enemy_act_c_init(EnemyActCCtrl *ctrl);
-void enemy_act_c_wait_step(EnemyActCCtrl *ctrl, EnemyActCActor *actor);
-void enemy_act_c_idle_turn(EnemyActCCtrl *ctrl, EnemyActCActor *actor);
+void enemy_act_c_wait_step(EnemyActCCtrl *ctrl, ModelInstance *actor);
+void enemy_act_c_idle_turn(EnemyActCCtrl *ctrl, ModelInstance *actor);
 void enemy_act_c_hover_wait(EnemyActCCtrl *ctrl);
-void enemy_act_c_lunge(EnemyActCCtrl *ctrl, EnemyActCActor *actor);
+void enemy_act_c_lunge(EnemyActCCtrl *ctrl, ModelInstance *actor);
 void enemy_act_c_on_hit(EnemyActCCtrl *ctrl);
 void enemy_act_c_on_state_change(EnemyActCCtrl *ctrl);
 void enemy_act_c_update_linked(EnemyActCCtrl *ctrl, void *actor);
-void enemy_act_c_aim_head(EnemyActCCtrl *ctrl, EnemyActCActor *actor);
+void enemy_act_c_aim_head(EnemyActCCtrl *ctrl, ModelInstance *actor);
 s32 enemy_act_c_check_linked_los(EnemyActCCtrl *ctrl);
 s32 enemy_act_c_has_linked_track(EnemyActCCtrl *ctrl);
 void *enemy_act_c_get_linked_handler(EnemyActCCtrl *ctrl);

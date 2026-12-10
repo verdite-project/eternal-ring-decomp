@@ -24,4 +24,79 @@ typedef struct Bone {
     u16 frame_timer;
     u8 pad_8E[0x12];
 } Bone;
+
+typedef struct ActorInfo ActorInfo;
+typedef struct ActorData ActorData;
+typedef struct ActorCtrl ActorCtrl;
+typedef struct AnimBank AnimBank;
+
+/* One instance of a model in the world: an actor's body, a prop or a piece of the stage.
+   entity_model_slots and the stage's model, prop and actor slot arrays hold them. */
+typedef struct ModelInstance {
+    u16 model_id;
+    u16 flags;
+    u16 part_count;
+    u16 mesh_count;
+    void *part_defs;
+    ActorCtrl *ctrl;
+    f32 view_mat[4][4];
+    f32 world_mat[4][4];
+    f32 pos[4];
+    f32 rot[4];
+    f32 scale[4];
+    f32 color[4];
+    u8 pad_D0[0xC];
+    f32 unk_DC;
+    Bone *bones;
+    AnimBank *anim_bank;
+    u16 render_flags;
+    u16 flags2;
+    u8 *omd_packet_end;
+    void *omd_slots;
+    void *op2_extra;
+    void *hmd_data;
+    ActorInfo *info;
+    u32 vmd_count;
+    void *vmd_data;
+    u8 pad_108[8];
+    f32 range_sq;
+    f32 radius;
+    f32 height;
+    ActorData *data;
+    f32 unk_120;
+    f32 height_limit;
+    f32 unk_128;
+    f32 clip_dist;
+    f32 engage_range;
+    u8 *alt_packet_end;
+    struct ModelInstance *linked_model;
+    void *sub_omd_slots;
+    void *point_light;
+    u8 pad_144[2];
+    u8 loop_mask;
+    u8 anim_flags;
+    u8 channel_anims[8];
+    u16 unk_150;
+    s16 flash_timer;
+    u8 *sub_packet_end;
+    u16 model_index;
+    u8 pad_15A;
+    u8 tex_bank_shifted;
+    f32 tune_scale;
+    u8 pad_160[0x20];
+} ModelInstance;
+
+/* The spawn record of a stage actor (ModelInstance.info). */
+struct ActorInfo {
+    u8 pad_00[0x20];
+    f32 base_scale[4];
+    u8 pad_30[6];
+    u8 spawn_mode;
+    u8 pad_37;
+    u16 default_flags2;
+    u8 pad_3A[0x34];
+    u8 parent_index;
+    u8 pad_6F;
+    u16 init_param;
+};
 #endif

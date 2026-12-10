@@ -6,39 +6,17 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x36];
-    u8 flag_36;
-} ScriptBehavActorSub;
-
-typedef struct {
-    u8 pad_00[0x70];
-    f32 forward[4];
-    u8 pad_80[0x10];
-    f32 pos[4];
-    f32 rot[4];
-    f32 scale[4];
-    u8 pad_C0[0x20];
-    Bone *model;
-    u8 pad_E4[0x18];
-    ScriptBehavActorSub *sub_fc;
-    u8 pad_100[0x2C];
-    f32 clip_dist;
-    u8 pad_130[0x17];
-    u8 anim_flags;
-} ScriptBehavActor;
-
-typedef struct {
     u8 pad_00[0x30];
     f32 param_30;
 } ScriptBehavEffect;
 
 typedef struct ScriptBehavCtrl ScriptBehavCtrl;
-typedef void (*ScriptBehavUpdateFn)(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
+typedef void (*ScriptBehavUpdateFn)(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 typedef void (*ScriptBehavHitFn)(ScriptBehavCtrl *ctrl);
-typedef void (*ScriptBehavDamageFn)(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
+typedef void (*ScriptBehavDamageFn)(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 
 struct ScriptBehavCtrl {
-    ScriptBehavActor *actor;
+    ModelInstance *actor;
     u16 entity_id;
     u8 pad_06[2];
     s8 hit_flag;
@@ -101,7 +79,7 @@ struct ScriptBehavCtrl {
 };
 
 void script_behav_hit_return_a(ScriptBehavCtrl *ctrl);
-void script_behav_burst_run(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
+void script_behav_burst_run(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 void script_behav_hit_return_b(ScriptBehavCtrl *ctrl);
 void script_behav_set_handlers_a(ScriptBehavCtrl *ctrl);
 void script_behav_set_handlers_b(ScriptBehavCtrl *ctrl);
@@ -113,13 +91,13 @@ void script_behav_init_action_timer(ScriptBehavCtrl *ctrl);
 void script_behav_init_guard(ScriptBehavCtrl *ctrl);
 void script_behav_guard_idle_enter(ScriptBehavCtrl *ctrl);
 void script_behav_guard_patrol(ScriptBehavCtrl *ctrl);
-void script_behav_guard_alert(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
-void script_behav_guard_attack(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
+void script_behav_guard_alert(ScriptBehavCtrl *ctrl, ModelInstance *actor);
+void script_behav_guard_attack(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 void script_behav_guard_attack_end(ScriptBehavCtrl *ctrl);
-void script_behav_guard_turn_wait(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
-void script_behav_guard_update(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
+void script_behav_guard_turn_wait(ScriptBehavCtrl *ctrl, ModelInstance *actor);
+void script_behav_guard_update(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 void script_behav_guard_on_hit(ScriptBehavCtrl *ctrl);
-void script_behav_guard_on_damage(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
+void script_behav_guard_on_damage(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 void script_behav_guard_reset_anim(ScriptBehavCtrl *ctrl);
 void script_behav_set_shield_flag(ScriptBehavCtrl *ctrl, s32 enabled);
 s32 script_behav_is_shield_up(ScriptBehavCtrl *ctrl);

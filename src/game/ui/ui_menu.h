@@ -8,6 +8,7 @@
 #include "core/game.h"
 #include "math/vu0.h"
 #include "ring/ring_spell.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x1E4]; /* 0x000 */
@@ -60,7 +61,7 @@ extern f32 sin_cos_table[];
 extern UiMenuSpell menu_spell_slots[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_003560D0;
-extern s32 stage_actor_model_slots;
+extern ModelInstance *stage_actor_model_slots;
 
 extern void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
 extern s32 effect_w29_b_get_target_bounds(void *probe_pos, f32 *out_a, f32 *out_b, f32 radius);

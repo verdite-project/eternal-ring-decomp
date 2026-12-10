@@ -6,21 +6,14 @@
 #include "sdk/libvu0.h"
 #include "math/vu0.h"
 #include "particle.h"
+#include "actor.h"
 
 typedef struct {
     f32 pos[4]; /* 0x00 */
 } PlayerW33DCamera;
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    u8 pad_A0[0x74]; /* 0x0A0 */
-    f32 scale_base; /* 0x114 */
-    f32 scale_alt; /* 0x118 */
-} PlayerW33DActor;
-
-typedef struct {
-    PlayerW33DActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u16 enemy_id; /* 0x04 */
     u8 pad_06[0x5E]; /* 0x06 */
     s16 cur_hp; /* 0x64 */

@@ -3,16 +3,10 @@
 #define ER_MAP_MAP_W38_H_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x70]; /* 0x00 */
-    f32 forward[4]; /* 0x70 */
-    u8 pad_80[0x10]; /* 0x80 */
-    f32 pos[4]; /* 0x90 */
-} MapW38HFlyerActor;
-
-typedef struct {
-    MapW38HFlyerActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad_04[0x0C]; /* 0x04 */
     s32 action_timer; /* 0x10 */
     s32 sub_timer; /* 0x14 */
@@ -27,8 +21,8 @@ typedef struct {
     f32 gravity; /* 0xB0 */
 } MapW38HFlyerCtrl;
 
-void map_w38_h_flyer_takeoff(MapW38HFlyerCtrl *ctrl, MapW38HFlyerActor *target);
-void map_w38_h_flyer_spit_attack(MapW38HFlyerCtrl *ctrl, MapW38HFlyerActor *target);
+void map_w38_h_flyer_takeoff(MapW38HFlyerCtrl *ctrl, ModelInstance *target);
+void map_w38_h_flyer_spit_attack(MapW38HFlyerCtrl *ctrl, ModelInstance *target);
 
 extern f32 D_003598B0;
 extern f32 D_0035BD7C;

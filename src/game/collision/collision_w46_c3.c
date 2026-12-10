@@ -1,6 +1,7 @@
 /* Flyer turn-back state (0x00140D00 - 0x00140DD7). */
 #include "common.h"
 #include "collision/collision_w46_c.h"
+#include "actor.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
@@ -9,7 +10,7 @@ extern void Vector_Cross(f32 *dst, f32 *lhs, f32 *rhs);
 extern void func_0012EBB0(f32 *out, f32 *mat);
 extern void player_flyer_perch_wait(void *ctrl, void *target);
 
-void collision_w46_c_flyer_turn_back(CollisionW46CCtrl *ctrl, CollisionW46CActor *actor) {
+void collision_w46_c_flyer_turn_back(CollisionW46CCtrl *ctrl, ModelInstance *actor) {
     f32 cross_vec[4];
     f32 up_vec[4];
     f32 dir_vec[4];

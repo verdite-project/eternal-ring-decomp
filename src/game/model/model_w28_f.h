@@ -5,18 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 padB0[0x30]; /* 0x0B0 */
-    Bone *skeleton; /* 0x0E0 */
-} ModelW28FActor;
-
 typedef struct ModelW28FCtrl ModelW28FCtrl;
 
 struct ModelW28FCtrl {
-    ModelW28FActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[0x04]; /* 0x004 */
     s8 hit_flag; /* 0x008 */
     u8 pad09[0x02]; /* 0x009 */
@@ -33,7 +25,7 @@ struct ModelW28FCtrl {
     u8 pad30[0x14]; /* 0x030 */
     s32 aggro_flag; /* 0x044 */
     u8 pad48[0x04]; /* 0x048 */
-    void (*sub_handler)(ModelW28FCtrl *ctrl, ModelW28FActor *target); /* 0x04C */
+    void (*sub_handler)(ModelW28FCtrl *ctrl, ModelInstance *target); /* 0x04C */
     u8 pad50[0x0A]; /* 0x050 */
     u8 ctrl_flags; /* 0x05A */
     u8 pad5B[0x11]; /* 0x05B */
@@ -49,23 +41,23 @@ struct ModelW28FCtrl {
     f32 *target_pos; /* 0x130 */
 };
 
-void model_w28_f_walk_approach(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-void model_w28_f_turn_to_target(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-void model_w28_f_leap_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target);
+void model_w28_f_walk_approach(ModelW28FCtrl *ctrl, ModelInstance *target);
+void model_w28_f_turn_to_target(ModelW28FCtrl *ctrl, ModelInstance *target);
+void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelInstance *target);
+void model_w28_f_leap_attack(ModelW28FCtrl *ctrl, ModelInstance *target);
 void model_w28_f_on_damage(ModelW28FCtrl *ctrl);
 void model_w28_f_on_alert(ModelW28FCtrl *ctrl);
-void model_w28_f_on_death(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-void model_w28_f_sub_nop(ModelW28FCtrl *ctrl, ModelW28FActor *target);
+void model_w28_f_on_death(ModelW28FCtrl *ctrl, ModelInstance *target);
+void model_w28_f_sub_nop(ModelW28FCtrl *ctrl, ModelInstance *target);
 void model_w28_f_sub_blend_idle(ModelW28FCtrl *ctrl);
-void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-void model_w28_f_sub_damage_idle(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-f32 model_w28_f_face_target(ModelW28FCtrl *ctrl, ModelW28FActor *target, f32 rate);
+void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelInstance *target);
+void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelInstance *target);
+void model_w28_f_sub_damage_idle(ModelW28FCtrl *ctrl, ModelInstance *target);
+void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelInstance *target);
+f32 model_w28_f_face_target(ModelW28FCtrl *ctrl, ModelInstance *target, f32 rate);
 s32 model_w28_f_step_idle_anim(ModelW28FCtrl *ctrl, s32 timer);
 void model_w28_f_reset_walk(ModelW28FCtrl *ctrl);
-s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *target);
+s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelInstance *target);
 
 extern f32 D_003593FC;
 extern f32 D_00359400;

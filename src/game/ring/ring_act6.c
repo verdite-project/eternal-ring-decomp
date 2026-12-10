@@ -4,6 +4,7 @@
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
+#include "actor.h"
 
 void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point) {
     f32 target_pos[4];
@@ -44,14 +45,14 @@ void ring_act_steer_target(RingActSpell *spell, RingActSteerPoint *point) {
 
 s32 ring_act_check_target_timeout(RingActSpell *spell) {
     ActiveActorSlot *target_slot;
-    RingActTargetActor *actor;
+    ModelInstance *actor;
 
     target_slot = spell->target_actor;
     if (target_slot == NULL) {
         return 0;
     }
 
-    actor = (RingActTargetActor *)target_slot->actor;
+    actor = (ModelInstance *)target_slot->actor;
 
-    return (D_001FF8B8[0] - actor->stats->timer_val) >= 0x32;
+    return (D_001FF8B8[0] - ((RingActTargetStats *)actor->data)->timer_val) >= 0x32;
 }

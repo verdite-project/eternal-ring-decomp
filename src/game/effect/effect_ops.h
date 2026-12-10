@@ -6,14 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    u8 padA0[0x40]; /* 0xA0 */
-    Bone *model; /* 0xE0 */
-} EffectActor;
-
-typedef struct {
-    EffectActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[0x0B]; /* 0x004 */
     s8 track_target; /* 0x00F */
     u8 pad10[0x20]; /* 0x010 */

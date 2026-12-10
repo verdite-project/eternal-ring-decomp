@@ -1,6 +1,7 @@
 /* Collision entity behavior callbacks and motion timer reset (0x0013D7A8 - 0x0013D834). */
 #include "common.h"
 #include "collision/collision_w31_f.h"
+#include "actor.h"
 
 extern s32 effect_burst_run(CollisionW31FCtrl *ctrl, void *target);
 extern s32 effect_sfx_and_step_motion(CollisionW31FCtrl *ctrl, s32 anim_base, s32 part_mask);
@@ -19,7 +20,7 @@ void collision_w31_f_on_hit(CollisionW31FCtrl *ctrl) {
     }
 }
 
-void collision_w31_f_on_damage(CollisionW31FCtrl *ctrl, CollisionW31FActor *actor) {
+void collision_w31_f_on_damage(CollisionW31FCtrl *ctrl, ModelInstance *actor) {
     effect_burst_run(ctrl, actor);
 }
 

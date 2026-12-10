@@ -1,6 +1,7 @@
 /* Colossus patrol and attack selection states (0x001435C8 - 0x00143710). */
 #include "common.h"
 #include "collision/collision_ops.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -17,12 +18,12 @@ extern s32 entity_w31_d_pick_step_handler(void *ctrl, s32 weight, void *handler_
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern s32 entity_act_d_rand_percent(void);
-extern void map_w37_d_colossus_melee_attack(ColossusCtrl *ctrl, ColossusActor *actor);
-extern void map_w37_d_colossus_beam_attack(ColossusCtrl *ctrl, ColossusActor *actor);
+extern void map_w37_d_colossus_melee_attack(ColossusCtrl *ctrl, ModelInstance *actor);
+extern void map_w37_d_colossus_beam_attack(ColossusCtrl *ctrl, ModelInstance *actor);
 extern void map_w37_d_colossus_hover_wait(ColossusCtrl *ctrl);
-extern void map_w47_j_colossus_slam_attack(ColossusCtrl *ctrl, ColossusActor *actor);
+extern void map_w47_j_colossus_slam_attack(ColossusCtrl *ctrl, ModelInstance *actor);
 
-void colossus_patrol_step(ColossusCtrl *ctrl, ColossusActor *actor) {
+void colossus_patrol_step(ColossusCtrl *ctrl, ModelInstance *actor) {
     s32 next_timer;
 
     switch (ctrl->step_state) {
@@ -52,13 +53,13 @@ void colossus_patrol_step(ColossusCtrl *ctrl, ColossusActor *actor) {
     next_timer = ctrl->action_timer - 1;
     ctrl->action_timer = next_timer;
     if ((next_timer < 0) && (entity_motion_op_ba30(actor, 1) != 0)) {
-        actor->state_flags &= 0xFE;
+        actor->anim_flags &= 0xFE;
         entity_w31_d_pick_step_handler(
                 ctrl, 0x3C, map_w47_j_colossus_slam_attack, map_w37_d_colossus_hover_wait);
     }
 }
 
-void colossus_select_attack(ColossusCtrl *ctrl, ColossusActor *actor) {
+void colossus_select_attack(ColossusCtrl *ctrl, ModelInstance *actor) {
     s32 threshold;
 
     threshold = 0x50;

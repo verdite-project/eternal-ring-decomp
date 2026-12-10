@@ -1,6 +1,7 @@
 /* Hover entity update, voice free, hit, alert rise, and death callbacks (0x00144930 - 0x00144B27). */
 #include "common.h"
 #include "collision/collision_ai.h"
+#include "actor.h"
 
 extern s32 effect_burst_run(void *ctrl, void *target);
 extern s32 effect_motion_mask_primary(void *ctrl, s32 anim_base);
@@ -12,13 +13,13 @@ extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern void func_0012F9C0(void *ctrl, s32 channel);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void func_00144520(HoverEntityCtrl *ctrl, HoverActor *actor);
-extern void func_00144DE0(HoverEntityCtrl *ctrl, HoverActor *actor);
+extern void func_00144520(HoverEntityCtrl *ctrl, ModelInstance *actor);
+extern void func_00144DE0(HoverEntityCtrl *ctrl, ModelInstance *actor);
 
-void hover_entity_update(HoverEntityCtrl *ctrl, HoverActor *actor) {
+void hover_entity_update(HoverEntityCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);
     actor->rot[0] = ctrl->pitch;
-    actor->model[1].rot[2] = ctrl->roll;
+    actor->bones[1].rot[2] = ctrl->roll;
     if ((ctrl->active != 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_death)) {
         entity_alloc_voice(ctrl, 4, 0x7F, ctrl->actor->pos, 2000.0f);
         func_00144DE0(ctrl, actor);
@@ -29,7 +30,7 @@ void hover_entity_free_voice(HoverEntityCtrl *ctrl) {
     entity_free_voice(ctrl, 1);
 }
 
-void hover_entity_on_hit(HoverEntityCtrl *ctrl, HoverActor *actor) {
+void hover_entity_on_hit(HoverEntityCtrl *ctrl, ModelInstance *actor) {
     ctrl->push_vel[1] += 0.1f;
     if (effect_sfx_motion_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, func_00144520);
@@ -39,7 +40,7 @@ void hover_entity_on_hit(HoverEntityCtrl *ctrl, HoverActor *actor) {
     hover_entity_apply_velocity(ctrl, actor);
 }
 
-void hover_entity_on_alert_rise(HoverEntityCtrl *ctrl, HoverActor *actor) {
+void hover_entity_on_alert_rise(HoverEntityCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel;
 
     if (ctrl->step_state == 0) {
@@ -58,7 +59,7 @@ void hover_entity_on_alert_rise(HoverEntityCtrl *ctrl, HoverActor *actor) {
     actor->pos[1] += next_vel;
 }
 
-void hover_entity_on_death(HoverEntityCtrl *ctrl, HoverActor *actor) {
+void hover_entity_on_death(HoverEntityCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         hover_entity_release_trail_fx(ctrl);
     }

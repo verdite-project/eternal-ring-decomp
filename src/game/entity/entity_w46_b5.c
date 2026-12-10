@@ -1,8 +1,9 @@
 /* Combat wander step handler (0x00134958 - 0x00134B60). */
 #include "common.h"
 #include "entity/entity_w46_b.h"
+#include "actor.h"
 
-void entity_w46_b_combat_wander(EntityW46BCtrl *ctrl, EntityW46BActor *actor) {
+void entity_w46_b_combat_wander(EntityW46BCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;
     f32 yaw_offset;
     f64 angle_diff;

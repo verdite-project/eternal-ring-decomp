@@ -1,11 +1,12 @@
 /* Entity local velocity matrix transforms (0x001307E0 - 0x0013092B). */
 #include "common.h"
 #include "entity/entity_w44_e.h"
+#include "actor.h"
 
 void entity_w44_e_set_local_velocity(EntityW44ECtrl *ctrl, f32 *local_vel) {
     f32 neg_vel[4];
     f32 *velocity;
-    EntityW44EActor *actor;
+    ModelInstance *actor;
 
     velocity = ctrl->velocity;
     actor = ctrl->actor;
@@ -21,7 +22,7 @@ void entity_w44_e_set_forward_velocity(EntityW44ECtrl *ctrl, f32 speed) {
     f32 local_vel[4];
     f32 neg_vel[4];
     f32 *velocity;
-    EntityW44EActor *actor;
+    ModelInstance *actor;
 
     local_vel[0] = 0.0f;
     local_vel[1] = 0.0f;
@@ -40,7 +41,7 @@ void entity_w44_e_set_forward_velocity(EntityW44ECtrl *ctrl, f32 speed) {
 void entity_w44_e_set_strafe_velocity(EntityW44ECtrl *ctrl, f32 vel_x, f32 vel_z) {
     f32 local_vel[4];
     f32 neg_vel[4];
-    EntityW44EActor *actor;
+    ModelInstance *actor;
     f32 *velocity;
 
     local_vel[0] = vel_x;

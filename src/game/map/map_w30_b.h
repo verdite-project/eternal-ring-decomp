@@ -3,20 +3,16 @@
 #define ER_MAP_MAP_W30_B_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0xE0]; /* 0x00 */
-    void *model; /* 0xE0 */
-} MapW30BActor;
+#include "actor.h"
 
 typedef struct MapW30BCtrl MapW30BCtrl;
-typedef void (*MapW30BActionFn)(MapW30BCtrl *ctrl, MapW30BActor *actor);
-typedef void (*MapW30BUpdateFn)(MapW30BCtrl *ctrl, MapW30BActor *actor);
+typedef void (*MapW30BActionFn)(MapW30BCtrl *ctrl, ModelInstance *actor);
+typedef void (*MapW30BUpdateFn)(MapW30BCtrl *ctrl, ModelInstance *actor);
 typedef void (*MapW30BHitFn)(MapW30BCtrl *ctrl);
 typedef void (*MapW30BDieFn)(MapW30BCtrl *ctrl);
 
 struct MapW30BCtrl {
-    MapW30BActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0A]; /* 0x004 */
     s8 aim_enabled; /* 0x00E */
     s8 track_target; /* 0x00F */
@@ -44,7 +40,7 @@ struct MapW30BCtrl {
 
 void map_w30_b_nop(void);
 void map_w30_b_init(MapW30BCtrl *ctrl);
-void map_w30_b_special_action(MapW30BCtrl *ctrl, MapW30BActor *actor);
+void map_w30_b_special_action(MapW30BCtrl *ctrl, ModelInstance *actor);
 void map_w30_b_attack_action(MapW30BCtrl *ctrl);
 void map_w30_b_on_hit(MapW30BCtrl *ctrl);
 void map_w30_b_on_die(MapW30BCtrl *ctrl);

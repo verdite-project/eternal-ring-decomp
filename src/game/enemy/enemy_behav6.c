@@ -1,10 +1,11 @@
 /* Enemy stalker death fade state (0x00148EE8 - 0x00148F3F). */
 #include "common.h"
 #include "enemy/enemy_behav.h"
+#include "actor.h"
 
 extern void entity_act_e_deactivate(void *ctrl);
 
-void enemy_stalker_die_fade(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
+void enemy_stalker_die_fade(EnemyBehavCtrl *ctrl, ModelInstance *target) {
     switch (ctrl->step_state) {
     case 0:
         target->anim_flags &= ~1;

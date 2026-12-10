@@ -1,6 +1,7 @@
 /* Model flyer movement and dive transition (part 3: 0x0013A888 - 0x0013AA24). */
 #include "common.h"
 #include "model/model_act_a.h"
+#include "actor.h"
 
 extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b6b0
@@ -12,7 +13,7 @@ extern void entity_w44_e_set_forward_velocity(ModelActACtrl *ctrl, f32 param);
 extern s32 sound_ops_a_play_se_simple(s32 param0, s32 param1);
 
 void model_act_a_flyer_move(ModelActACtrl *ctrl) {
-    ModelActAActor *actor = ctrl->actor;
+    ModelInstance *actor = ctrl->actor;
     s8 phase = ctrl->sub_phase;
     f32 speed;
     s32 count;
@@ -27,8 +28,8 @@ void model_act_a_flyer_move(ModelActACtrl *ctrl) {
         }
     } else {
         if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x17, 1, D_00359490) != 0) {
-            if (actor->skeleton[7].frame_timer == 5) {
-                sound_ops_a_play_se_simple(ctrl->actor->model->model_id, 0x7F);
+            if (actor->bones[7].frame_timer == 5) {
+                sound_ops_a_play_se_simple(((ModelActAModel *)ctrl->actor->data)->model_id, 0x7F);
             }
         }
 
@@ -44,8 +45,7 @@ void model_act_a_flyer_move(ModelActACtrl *ctrl) {
                     abs_pitch = -abs_pitch;
                 }
 
-                if (abs_pitch <= (f64)((0.1f * PI) / 180.0f) &&
-                        actor->skeleton[7].frame_timer < 4) {
+                if (abs_pitch <= (f64)((0.1f * PI) / 180.0f) && actor->bones[7].frame_timer < 4) {
                     ctrl->sub_phase = 1;
                     actor->rot[0] = (0.1f * PI) / 180.0f;
                     ctrl->step_timer = 0;

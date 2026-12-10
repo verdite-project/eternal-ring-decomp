@@ -1,6 +1,7 @@
 /* Enemy linked action callbacks: init, wait, and idle turn (0x00154B38 - 0x00154DD7). */
 #include "common.h"
 #include "enemy/enemy_act_c.h"
+#include "actor.h"
 
 void enemy_act_c_init(EnemyActCCtrl *ctrl) {
     ctrl->track_target = 0;
@@ -16,7 +17,7 @@ void enemy_act_c_init(EnemyActCCtrl *ctrl) {
     }
 }
 
-void enemy_act_c_wait_step(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
+void enemy_act_c_wait_step(EnemyActCCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         func_0012F9C0(ctrl, 3);
         ctrl->step_state++;
@@ -28,13 +29,13 @@ void enemy_act_c_wait_step(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
                     func_00154DD8, func_00154DD8, enemy_act_c_idle_turn);
         }
 
-        if (actor->model[0].frame_timer >= 0x28U) {
+        if (actor->bones[0].frame_timer >= 0x28U) {
             entity_w31_d_turn_toward_target(ctrl, 20.0f);
         }
     }
 }
 
-void enemy_act_c_idle_turn(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
+void enemy_act_c_idle_turn(EnemyActCCtrl *ctrl, ModelInstance *actor) {
     f32 raw_yaw;
     f32 delta_yaw;
 

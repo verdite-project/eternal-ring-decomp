@@ -6,16 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xA0]; /* 0x000 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-    u8 pad_E4[0x48]; /* 0x0E4 */
-    f32 voice_range; /* 0x12C */
-} MapW49DActor;
-
-typedef struct {
-    MapW49DActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0B]; /* 0x004 */
     s8 alt_flag; /* 0x00F */
     u8 pad_10[0x18]; /* 0x010 */
@@ -33,9 +24,9 @@ typedef struct {
     s8 move_slot; /* 0x156 */
 } MapW49DCtrl;
 
-void map_w49_d_lurker_spit(MapW49DCtrl *ctrl, MapW49DActor *actor);
+void map_w49_d_lurker_spit(MapW49DCtrl *ctrl, ModelInstance *actor);
 void map_w49_d_stalker_init(MapW49DCtrl *ctrl);
-s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, MapW49DActor *actor, s32 sync_sub);
+s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, ModelInstance *actor, s32 sync_sub);
 void map_w49_d_guardian_init(MapW49DCtrl *ctrl);
 
 extern f32 D_0035BDD8;

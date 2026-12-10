@@ -6,22 +6,11 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x70]; /* 0x000 */
-    f32 forward[4]; /* 0x070 */
-    u8 pad_80[0x10]; /* 0x080 */
-    f32 pos[4]; /* 0x090 */
-    u8 pad_A0[0x40]; /* 0x0A0 */
-    Bone *model; /* 0x0E0 */
-    u8 pad_E4[0x65]; /* 0x0E4 */
-    u8 anim_channel; /* 0x149 */
-} MapObjBehavActor;
-
 typedef struct MapObjBehavCtrl MapObjBehavCtrl;
-typedef void (*MapObjBehavUpdateFn)(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor);
+typedef void (*MapObjBehavUpdateFn)(MapObjBehavCtrl *ctrl, ModelInstance *actor);
 
 struct MapObjBehavCtrl {
-    MapObjBehavActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 entity_id; /* 0x004 */
     u8 pad_06[2]; /* 0x006 */
     s8 anim_flag_a; /* 0x008 */
@@ -79,30 +68,30 @@ typedef struct {
 } MapObjBehavMoveCfg;
 
 void mapobj_flyer_land_or_recover(MapObjBehavCtrl *ctrl);
-void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor);
-void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor);
+void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor);
+void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor);
 void mapobj_flyer_spawn_proj(MapObjBehavCtrl *ctrl);
 s32 mapobj_flyer_steer_to_goal(MapObjBehavCtrl *ctrl, s32 check_anim);
 s32 mapobj_flyer_check_aggro(MapObjBehavCtrl *ctrl);
-s32 mapobj_flyer_check_slot_aggro(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor);
+s32 mapobj_flyer_check_slot_aggro(MapObjBehavCtrl *ctrl, ModelInstance *actor);
 void mapobj_flyer_on_hit(MapObjBehavCtrl *ctrl);
 void mapobj_flyer_on_die(MapObjBehavCtrl *ctrl);
 s32 mapobj_flyer_is_idle_state(MapObjBehavCtrl *ctrl);
 s32 mapobj_flyer_get_alert_level(MapObjBehavCtrl *ctrl);
 s32 mapobj_flyer_play_anim_a(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed);
 s32 mapobj_flyer_play_anim_b(MapObjBehavCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed);
-void mapobj_flyer_tilt_wings(MapObjBehavActor *actor, f32 pitch_angle);
+void mapobj_flyer_tilt_wings(ModelInstance *actor, f32 pitch_angle);
 void mapobj_flyer_set_goal_pos(MapObjBehavCtrl *ctrl, f32 pos_x, f32 pos_y, f32 pos_z);
 void mapobj_flyer_set_orbit_goal(MapObjBehavCtrl *ctrl, f32 angle, f32 height, f32 radius);
 void mapobj_flyer_start_death(MapObjBehavCtrl *ctrl);
 s32 mapobj_flyer_get_variant_idx(MapObjBehavCtrl *ctrl);
 void mapobj_drake_enter_init(MapObjBehavCtrl *ctrl);
 void mapobj_drake_init(MapObjBehavCtrl *ctrl, void *init_arg);
-void mapobj_drake_idle(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor);
+void mapobj_drake_idle(MapObjBehavCtrl *ctrl, ModelInstance *actor);
 void mapobj_drake_set_aim_target(MapObjBehavCtrl *ctrl, f32 y_offset);
-void mapobj_drake_emit_breath(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor);
+void mapobj_drake_emit_breath(MapObjBehavCtrl *ctrl, ModelInstance *actor);
 s32 mapobj_leap_move_step(
-        MapObjBehavCtrl *ctrl, MapObjBehavActor *actor, MapObjBehavMoveCfg *move_cfg);
+        MapObjBehavCtrl *ctrl, ModelInstance *actor, MapObjBehavMoveCfg *move_cfg);
 s32 mapobj_behav_get_default_mode(void);
 
 extern u8 D_0032FFF0[];

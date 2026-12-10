@@ -1,21 +1,22 @@
 /* Winged map object hover and burst cast step handler (0x0014CA60 - 0x0014CC08). */
 #include "common.h"
 #include "map/map_w49_e.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(MapW49ECtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
-extern s32 entity_act_c_is_anim_finished(MapW49EActor *actor, s32 channel, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_ctrl_get_target_band(MapW49ECtrl *ctrl);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w31_d_queue_step_handler(MapW49ECtrl *ctrl, void *handler);
 extern f32 entity_w31_d_turn_toward_target(MapW49ECtrl *ctrl, f32 speed);
-extern void map_w31_b_rise_step(MapW49ECtrl *ctrl, MapW49EActor *actor);
+extern void map_w31_b_rise_step(MapW49ECtrl *ctrl, ModelInstance *actor);
 extern void map_w31_b_set_action_if_changed(MapW49ECtrl *ctrl, void *action_fn);
 extern s32 mapobj_winged_blend_idle(MapW49ECtrl *ctrl, s32 timer);
 extern void mapobj_winged_retreat(MapW49ECtrl *ctrl);
 extern void mapobj_winged_spawn_bone14_fx(MapW49ECtrl *ctrl);
 
-void map_w49_e_winged_hover(MapW49ECtrl *ctrl, MapW49EActor *actor) {
+void map_w49_e_winged_hover(MapW49ECtrl *ctrl, ModelInstance *actor) {
     s32 remaining_bursts;
 
     entity_w31_d_turn_toward_target(ctrl, 30.0f);
@@ -27,7 +28,7 @@ void map_w49_e_winged_hover(MapW49ECtrl *ctrl, MapW49EActor *actor) {
         break;
     case 1:
         if (entity_act_c_blend_or_play(ctrl, 0, 0xA, ctrl->step_timer, 0x1E, D_003599E4, 0) != 0) {
-            if (actor->model[5].frame_timer == 2) {
+            if (actor->bones[5].frame_timer == 2) {
                 mapobj_winged_spawn_bone14_fx(ctrl);
             } else if (entity_act_c_is_anim_finished(actor, 0, 0xA) != 0) {
                 remaining_bursts = ctrl->action_param - 1;

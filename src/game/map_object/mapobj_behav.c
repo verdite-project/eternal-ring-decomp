@@ -3,15 +3,16 @@
 #include "map_object/mapobj_behav.h"
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 extern f32 entity_ctrl_add_local_velocity(MapObjBehavCtrl *ctrl, f32 *local_delta, f32 max_speed);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
-extern s32 entity_act_c_is_anim_finished(MapObjBehavActor *actor, s32 channel, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern MapObjBehavCtrl *entity_w31_a_spawn_aimed_bone_spell(
         MapObjBehavCtrl *ctrl, u16 effect_id, s32 param1, s32 param2, void *cfg);
 extern void func_0012F9C0(MapObjBehavCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(MapObjBehavCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
-extern void entity_actor_world_to_local_delta(f32 *out_vec, MapObjBehavActor *actor, f32 *origin);
+extern void entity_actor_world_to_local_delta(f32 *out_vec, ModelInstance *actor, f32 *origin);
 extern s32 entity_ctrl_get_target_band(MapObjBehavCtrl *ctrl);
 extern f32 entity_w31_d_move_strafe_xz_velocity(
         MapObjBehavCtrl *ctrl, f32 dir_x, f32 dir_z, f32 speed);
@@ -29,7 +30,7 @@ void mapobj_flyer_land_or_recover(MapObjBehavCtrl *ctrl) {
     }
 }
 
-void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
+void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
     s32 steer_result;
 
     mapobj_flyer_set_orbit_goal(ctrl, 0.0f, 0.0f, 50.0f);
@@ -56,7 +57,7 @@ void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
 
         break;
     case 2: {
-        u16 state_id = actor->model[9].frame_timer;
+        u16 state_id = actor->bones[9].frame_timer;
         s8 flag_b;
 
         if ((state_id == 4) || (state_id == 0x11)) {
@@ -87,7 +88,7 @@ void mapobj_flyer_swoop_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
     mapobj_flyer_steer_to_goal(ctrl, 1);
 }
 
-void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
+void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
     mapobj_flyer_steer_to_goal(ctrl, 1);
     switch (ctrl->step_state) {
     case 0:
@@ -98,7 +99,7 @@ void mapobj_flyer_roost_attack(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
         }
 
         if (mapobj_flyer_play_anim_a(ctrl, 0xC, 0x23, 0, 0.2f) != 0) {
-            if (actor->model[9].frame_timer == 0xE) {
+            if (actor->bones[9].frame_timer == 0xE) {
                 mapobj_flyer_spawn_proj(ctrl);
             }
 
@@ -133,7 +134,7 @@ void mapobj_flyer_spawn_proj(MapObjBehavCtrl *ctrl) {
 }
 
 s32 mapobj_flyer_steer_to_goal(MapObjBehavCtrl *ctrl, s32 check_anim) {
-    MapObjBehavActor *actor = ctrl->actor;
+    ModelInstance *actor = ctrl->actor;
     f32 delta[4];
     f32 local_vel[4];
     f32 dir[4];

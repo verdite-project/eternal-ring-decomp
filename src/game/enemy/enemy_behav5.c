@@ -1,6 +1,7 @@
 /* Enemy flyer swoop/callbacks and stalker init/patrol/wait states (0x001488A0 - 0x00148DB7). */
 #include "common.h"
 #include "enemy/enemy_behav.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -25,11 +26,11 @@ extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w38_h_flyer_takeoff(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
-extern void map_w43_a_flyer_hover(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
-extern void map_w46_a_stalker_die_step(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
+extern void map_w38_h_flyer_takeoff(EnemyBehavCtrl *ctrl, ModelInstance *target);
+extern void map_w43_a_flyer_hover(EnemyBehavCtrl *ctrl, ModelInstance *target);
+extern void map_w46_a_stalker_die_step(EnemyBehavCtrl *ctrl, ModelInstance *target);
 
-void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
+void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, ModelInstance *target) {
     f32 speed;
 
     switch (ctrl->step_state) {
@@ -105,13 +106,13 @@ void enemy_stalker_init(EnemyBehavCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, enemy_stalker_patrol);
 }
 
-void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
+void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         ctrl->wait_limit = entity_rand_range(0x384, 0x5DC);
         ctrl->step_state += 1;
     }
 
-    if ((target->model[0].frame_timer == 0x64) || (target->model[0].frame_timer == 0xBE)) {
+    if ((target->bones[0].frame_timer == 0x64) || (target->bones[0].frame_timer == 0xBE)) {
         func_0012F9C0(ctrl, 2);
     }
 

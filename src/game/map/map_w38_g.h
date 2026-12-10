@@ -3,11 +3,7 @@
 #define ER_MAP_MAP_W38_G_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} MapW38GActor;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x5A]; /* 0x00 */
@@ -21,7 +17,7 @@ typedef struct {
     f32 push_vel[4]; /* 0x90 */
 } MapW38GCtrl;
 
-void map_w38_g_hover_guard_drop_step(MapW38GCtrl *ctrl, MapW38GActor *actor);
+void map_w38_g_hover_guard_drop_step(MapW38GCtrl *ctrl, ModelInstance *actor);
 void map_w38_g_hover_guard_idle_step(MapW38GCtrl *ctrl);
 
 extern f32 D_00359774;

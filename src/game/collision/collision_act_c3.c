@@ -1,6 +1,7 @@
 /* Boss attached part idle, update, and hit callbacks (part 3: 0x00140918 - 0x00140A1F). */
 #include "common.h"
 #include "collision/collision_act_c.h"
+#include "actor.h"
 
 extern s32 entity_act_d_is_past_anim_end(void *ctrl, s16 frame);
 extern void entity_act_e_deactivate(void *ctrl);
@@ -10,7 +11,7 @@ extern void func_001407F0(CollisionActCCtrl *ctrl_a, CollisionActCCtrl *ctrl_b);
 
 void collision_act_c_part_idle(void) {}
 
-void collision_act_c_part_update(CollisionActCCtrl *ctrl, CollisionActCActor *actor) {
+void collision_act_c_part_update(CollisionActCCtrl *ctrl, ModelInstance *actor) {
     ctrl->life_timer = 0x7530;
     player_behav_copy_parent_bone(ctrl, actor);
     if ((ctrl->parent != NULL) && (ctrl->parent->status_flags.raw & 0xC00000)) {

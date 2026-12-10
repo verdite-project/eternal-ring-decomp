@@ -7,6 +7,7 @@
 #include "core/game.h"
 #include "math/vu0.h"
 #include "particle.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x18]; /* 0x00 */
@@ -41,7 +42,7 @@ extern ParticleParams effect_particle_params;
 extern RingW33AStateFunc D_0034C788[];
 extern const Vec4 D_00356020;
 extern const Vec4 D_00356030;
-extern s32 stage_actor_model_slots;
+extern ModelInstance *stage_actor_model_slots;
 
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void item_w44_c_copy_block64(void *src, void *dst);

@@ -22,7 +22,7 @@ s32 collision_w36_b_should_engage_target(CollisionW36BCtrl *ctrl) {
         if (map_zone_c_get_parent_track_target(ctrl) != 0) {
             return 1;
         }
-    } else if (Vec_DistanceXZ(ctrl->spawn_pos, ctrl->target_pos) <= ctrl->actor->range_dist) {
+    } else if (Vec_DistanceXZ(ctrl->spawn_pos, ctrl->target_pos) <= ctrl->actor->engage_range) {
         if (entity_ctrl_get_target_band(ctrl) != 4) {
             return 1;
         }

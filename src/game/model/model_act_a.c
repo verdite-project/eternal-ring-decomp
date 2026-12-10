@@ -1,6 +1,7 @@
 /* Model handler setup, idle animation, patrol turn, and alert check (part 1: 0x00139CA8 - 0x00139EE0). */
 #include "common.h"
 #include "model/model_act_a.h"
+#include "actor.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b6b0
 extern s32 entity_motion_op_b6b0(ModelActACtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
@@ -19,7 +20,7 @@ extern s32 entity_w31_d_queue_step_handler(ModelActACtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         ModelActACtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void model_w43_e_approach_step(ModelActACtrl *ctrl, ModelActAActor *target);
+extern void model_w43_e_approach_step(ModelActACtrl *ctrl, ModelInstance *target);
 
 void model_act_a_init_handlers(ModelActACtrl *ctrl) {
     ctrl->on_damage_a = model_act_a_on_damage;
@@ -38,7 +39,7 @@ void model_act_a_idle_anim(ModelActACtrl *ctrl) {
     entity_motion_op_b930(ctrl, 0, ctrl->step_timer, 0x270F, 0, D_0035943C);
 }
 
-void model_act_a_patrol_turn(ModelActACtrl *ctrl, ModelActAActor *target) {
+void model_act_a_patrol_turn(ModelActACtrl *ctrl, ModelInstance *target) {
     s32 rand_deg;
 
     if (entity_w41_b_set_band_step_handler(ctrl, model_w43_e_approach_step,

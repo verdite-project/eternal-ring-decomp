@@ -1,6 +1,7 @@
 /* Sentry scout master-tracking strafe state (0x00142F88). */
 #include "common.h"
 #include "map/map_w48_b.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -9,10 +10,10 @@ extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_0012CB70(f32 *out, MapW48BActor *actor, f32 *pos);
+extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 extern void func_00142A68(void *ctrl, void *target);
 
-void map_w48_b_sentry_track(MapW48BSentryCtrl *ctrl, MapW48BActor *actor) {
+void map_w48_b_sentry_track(MapW48BSentryCtrl *ctrl, ModelInstance *actor) {
     f32 local_pos[4];
     f32 dir_x;
     f32 next_x;

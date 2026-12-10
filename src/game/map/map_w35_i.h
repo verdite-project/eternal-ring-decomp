@@ -6,15 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 pad_B0[0x30]; /* 0xB0 */
-    Bone *model; /* 0xE0 */
-} MapW35IActor;
-
-typedef struct {
-    MapW35IActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x09]; /* 0x004 */
     s8 active_flag; /* 0x00D */
     s8 anim_mode; /* 0x00E */
@@ -34,7 +26,7 @@ typedef struct {
     f32 *target_pos; /* 0x130 */
 } MapW35ICtrl;
 
-void map_w35_i_guardian_die(MapW35ICtrl *ctrl, MapW35IActor *actor);
+void map_w35_i_guardian_die(MapW35ICtrl *ctrl, ModelInstance *actor);
 s32 map_w35_i_set_anim_mode(MapW35ICtrl *ctrl, s8 anim_mode, s32 blend, f32 blend_speed);
 s32 map_w35_i_set_track_mode(MapW35ICtrl *ctrl, s8 track_mode);
 void map_w35_i_set_eye_visible(MapW35ICtrl *ctrl, s32 visible);

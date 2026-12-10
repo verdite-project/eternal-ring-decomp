@@ -3,9 +3,9 @@
 #define ER_ENTITY_ENTITY_ACT_D_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct EntityActDCtrl EntityActDCtrl;
-typedef struct EntityActDActor EntityActDActor;
 
 typedef struct {
     u8 pad_00[0x19E]; /* 0x000 */
@@ -19,7 +19,7 @@ struct EntityActDActor {
 }; /* 0x180 */
 
 struct EntityActDCtrl {
-    EntityActDActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 entity_id; /* 0x004 */
     u8 pad_06[0x55]; /* 0x006 */
     u8 mode; /* 0x05B */

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_w32_a.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
@@ -12,7 +13,7 @@ extern f32 entity_w31_d_turn_toward_target(ModelW32ACtrl *ctrl, f32 turn_rate);
 extern f32 entity_w31_a_calc_target_yaw_diff(ModelW32ACtrl *ctrl, f32 *from_pos);
 extern f32 entity_ctrl_yaw_diff_to_target(ModelW32ACtrl *ctrl);
 extern f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta);
-extern void entity_aim_bone_clamped_deg(ModelW32AActor *actor, s32 bone_idx, s32 parent_idx,
+extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate);
 extern s32 entity_ctrl_get_target_band(ModelW32ACtrl *ctrl);
 
@@ -21,7 +22,7 @@ void model_w32_a_reset_turn(ModelW32ACtrl *ctrl) {
     ctrl->turn_timer = 0;
 }
 
-s32 model_w32_a_step_turn_cycle(ModelW32ACtrl *ctrl, ModelW32AActor *target) {
+s32 model_w32_a_step_turn_cycle(ModelW32ACtrl *ctrl, ModelInstance *target) {
     s32 done = 0;
     s32 turn_state = ctrl->turn_state;
     s32 turn_timer = ctrl->turn_timer + 1;
@@ -69,7 +70,7 @@ s32 model_w32_a_step_turn_cycle(ModelW32ACtrl *ctrl, ModelW32AActor *target) {
     return done;
 }
 
-f32 model_w32_a_calc_clamped_turn_yaw(ModelW32ACtrl *ctrl, ModelW32AActor *target, f32 step_rad) {
+f32 model_w32_a_calc_clamped_turn_yaw(ModelW32ACtrl *ctrl, ModelInstance *target, f32 step_rad) {
     f32 sign;
     f32 delta;
 
@@ -87,7 +88,7 @@ f32 model_w32_a_calc_clamped_turn_yaw(ModelW32ACtrl *ctrl, ModelW32AActor *targe
                                     : ((delta > DEG_TO_RAD(60.0f)) ? DEG_TO_RAD(60.0f) : delta));
 }
 
-void model_w32_a_aim_head(ModelW32ACtrl *ctrl, ModelW32AActor *target) {
+void model_w32_a_aim_head(ModelW32ACtrl *ctrl, ModelInstance *target) {
     f32 aim_pos[4];
 
     aim_pos[0] = ctrl->target_pos[0];
@@ -97,7 +98,7 @@ void model_w32_a_aim_head(ModelW32ACtrl *ctrl, ModelW32AActor *target) {
     entity_aim_bone_clamped_deg(target, 4, 3, aim_pos, D_0032FE68, D_0035BA08);
 }
 
-void model_w32_a_aim_jaw(ModelW32ACtrl *ctrl, ModelW32AActor *target) {
+void model_w32_a_aim_jaw(ModelW32ACtrl *ctrl, ModelInstance *target) {
     entity_aim_bone_clamped_deg(target, 0x10, 3, ctrl->target_pos, D_0032FE78, D_0035BA0C);
 }
 

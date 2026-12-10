@@ -6,18 +6,10 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-} CollisionActCActor;
-
 typedef struct CollisionActCCtrl CollisionActCCtrl;
 
 struct CollisionActCCtrl {
-    CollisionActCActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x54]; /* 0x004 */
     union {
         u64 raw;
@@ -41,16 +33,13 @@ struct CollisionActCCtrl {
     f32 *target_pos; /* 0x130 */
 };
 
-s32 collision_act_c_ease_tail_pitch_zero(
-        CollisionActCCtrl *ctrl, CollisionActCActor *actor, f32 rate);
-void collision_act_c_calc_head_target(
-        f32 *out_pos, CollisionActCCtrl *ctrl, CollisionActCActor *actor);
-void collision_act_c_debug_move_head(
-        f32 *out_pos, CollisionActCCtrl *ctrl, CollisionActCActor *actor);
+s32 collision_act_c_ease_tail_pitch_zero(CollisionActCCtrl *ctrl, ModelInstance *actor, f32 rate);
+void collision_act_c_calc_head_target(f32 *out_pos, CollisionActCCtrl *ctrl, ModelInstance *actor);
+void collision_act_c_debug_move_head(f32 *out_pos, CollisionActCCtrl *ctrl, ModelInstance *actor);
 void collision_act_c_clamp_bone_euler(
         f32 *out_euler, f32 *dir, f32 max_pitch, f32 max_yaw, f32 unused_roll);
 void collision_act_c_part_idle(void);
-void collision_act_c_part_update(CollisionActCCtrl *ctrl, CollisionActCActor *actor);
+void collision_act_c_part_update(CollisionActCCtrl *ctrl, ModelInstance *actor);
 void collision_act_c_part_on_hit(CollisionActCCtrl *ctrl);
 
 extern sceVu0FMATRIX identity_matrix;

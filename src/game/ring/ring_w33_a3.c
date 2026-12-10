@@ -16,10 +16,10 @@ void ring_w33_a_beam_charge_update(RingW33ASpell *spell) {
     f32 pos[4];
     u32 timer;
 
-    Vector_Copy(pos, (void *)(stage_actor_model_slots + 0x2490));
+    Vector_Copy(pos, stage_actor_model_slots[24].pos);
     pos[1] -= 115.0f;
-    ui_menu_effect_step_back_by_rot(pos, (f32 *)(stage_actor_model_slots + 0x24A0));
-    func_001AF870(spell, pos, (f32 *)(stage_actor_model_slots + 0x24A0));
+    ui_menu_effect_step_back_by_rot(pos, stage_actor_model_slots[24].rot);
+    func_001AF870(spell, pos, stage_actor_model_slots[24].rot);
     timer = spell->timer;
     if (timer == 1) {
         spell->state = timer;

@@ -2,8 +2,9 @@
 #include "common.h"
 #include "map/map_ops.h"
 #include "effect/effect_ops.h"
+#include "actor.h"
 
-extern s32 entity_motion_op_ba30(MapEntityActor *actor, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern void entity_act_c_step_ctrl_masked(MapEntityCtrl *ctrl, s32 slot);
 extern s32 func_0012B540(void *actor, s32 channel, s32 anim_id, s32 flags);
 // match: speed precedes unused flag in retail argument evaluation order
@@ -22,9 +23,9 @@ extern s32 entity_w41_b_set_band_step_handler(MapEntityCtrl *ctrl, void *branch_
         void *branch_c, void *branch_d, void *branch_e);
 extern s32 entity_act_d_rand_percent(void);
 extern void entity_act_e_deactivate(MapEntityCtrl *ctrl);
-extern s32 map_w49_d_stalker_swim_step(MapEntityCtrl *ctrl, MapEntityActor *actor, s32 sync_sub);
+extern s32 map_w49_d_stalker_swim_step(MapEntityCtrl *ctrl, ModelInstance *actor, s32 sync_sub);
 
-void map_stalker_action_init(MapEntityCtrl *ctrl, MapEntityActor *actor) {
+void map_stalker_action_init(MapEntityCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         map_stalker_set_phase(ctrl, 0);
         func_0012B540(actor, 0, 0, 0);
@@ -36,7 +37,7 @@ void map_stalker_action_init(MapEntityCtrl *ctrl, MapEntityActor *actor) {
             map_stalker_action_emerge, map_stalker_action_emerge, NULL);
 }
 
-void map_stalker_action_emerge(MapEntityCtrl *ctrl, MapEntityActor *actor) {
+void map_stalker_action_emerge(MapEntityCtrl *ctrl, ModelInstance *actor) {
     f32 speed;
 
     if (ctrl->step_state == 0) {
@@ -59,7 +60,7 @@ void map_stalker_action_emerge(MapEntityCtrl *ctrl, MapEntityActor *actor) {
     }
 }
 
-void map_stalker_action_chase(MapEntityCtrl *ctrl, MapEntityActor *actor) {
+void map_stalker_action_chase(MapEntityCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         map_stalker_reset_swim(ctrl);
         ctrl->hit_flag_a = 0;
@@ -69,7 +70,7 @@ void map_stalker_action_chase(MapEntityCtrl *ctrl, MapEntityActor *actor) {
     }
 
     if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0x14, D_00359974, 0) != 0) {
-        if (actor->model[3].frame_timer == 0x13) {
+        if (actor->bones[3].frame_timer == 0x13) {
             func_0012F9C0(ctrl, 2);
         }
 
@@ -96,7 +97,7 @@ void map_stalker_action_chase(MapEntityCtrl *ctrl, MapEntityActor *actor) {
     }
 }
 
-void map_stalker_action_wait(MapEntityCtrl *ctrl, MapEntityActor *actor) {
+void map_stalker_action_wait(MapEntityCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         map_stalker_reset_swim(ctrl);
@@ -161,7 +162,7 @@ void map_stalker_on_die(MapEntityCtrl *ctrl, s32 param) {
     entity_act_e_deactivate(ctrl);
 }
 
-void map_stalker_action_submerge(MapEntityCtrl *ctrl, MapEntityActor *actor) {
+void map_stalker_action_submerge(MapEntityCtrl *ctrl, ModelInstance *actor) {
     f32 speed;
 
     if (ctrl->step_state == 0) {

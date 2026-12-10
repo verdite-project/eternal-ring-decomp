@@ -58,6 +58,5 @@ void entity_set_part_flag(EntitySlot *slot, s32 index, s8 flag) {
 }
 
 s32 entity_play_sfx(EntitySlot *slot, s32 sfx_id, s32 param_lo, s32 param_hi, f32 volume) {
-    return sound_ops_a_play_se_3d(
-            sfx_id, (param_hi << 0x10) | param_lo, slot->actor->position, volume);
+    return sound_ops_a_play_se_3d(sfx_id, (param_hi << 0x10) | param_lo, slot->actor->pos, volume);
 }

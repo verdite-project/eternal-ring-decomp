@@ -1,9 +1,10 @@
 /* Model sentinel update, clear-beam, and damage reaction callbacks. */
 #include "common.h"
 #include "model/model_behav.h"
+#include "actor.h"
 
 extern void entity_aim_bone_clamped_deg(
-        ModelBehavActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern void entity_act_c_step_ctrl(void *ctrl, void *target);
 extern void entity_w31_a_update_actor_matrices(void *actor);
@@ -12,18 +13,18 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 model_w46_i_sentinel_set_beam_alpha(ModelBehavCtrl *ctrl, f32 alpha);
 extern void model_w41_d_sentinel_start_dash(ModelBehavCtrl *ctrl, s32 band);
 
-void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelBehavActor *target) {
+void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelInstance *target) {
     if (ctrl->state_flags == 0x3C) {
         ctrl->sub_phase = 1;
     }
 
     if (ctrl->sub_phase != 0) {
-        target->skeleton[4].skip_anim = 1;
+        target->bones[4].skip_anim = 1;
         entity_act_c_step_ctrl(ctrl, target);
         entity_w31_a_update_actor_matrices(target);
         entity_aim_bone_clamped_deg(target, 4, 3, ctrl->target_pos, D_0032FE58, 10.0f);
     } else {
-        target->skeleton[4].skip_anim = 0;
+        target->bones[4].skip_anim = 0;
         entity_act_c_step_ctrl(ctrl, target);
     }
 }

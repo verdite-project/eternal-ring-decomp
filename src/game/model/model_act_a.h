@@ -11,21 +11,7 @@ typedef struct {
 } ModelActAModel;
 
 typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 padB0[0x30]; /* 0x0B0 */
-    Bone *skeleton; /* 0x0E0 */
-    u8 padE4[0x38]; /* 0x0E4 */
-    ModelActAModel *model; /* 0x11C */
-    u8 pad120[0x0C]; /* 0x120 */
-    f32 turn_limit; /* 0x12C */
-    u8 pad130[0x17]; /* 0x130 */
-    u8 actor_flags; /* 0x147 */
-} ModelActAActor;
-
-typedef struct {
-    ModelActAActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 state_flags; /* 0x004 */
     u8 pad06[0x02]; /* 0x006 */
     s8 hit_flag; /* 0x008 */
@@ -61,13 +47,13 @@ typedef struct {
 
 void model_act_a_init_handlers(ModelActACtrl *ctrl);
 void model_act_a_idle_anim(ModelActACtrl *ctrl);
-void model_act_a_patrol_turn(ModelActACtrl *ctrl, ModelActAActor *target);
+void model_act_a_patrol_turn(ModelActACtrl *ctrl, ModelInstance *target);
 void model_act_a_check_alert(ModelActACtrl *ctrl);
-void model_act_a_attack_step(ModelActACtrl *ctrl, ModelActAActor *target);
-void model_act_a_on_update(ModelActACtrl *ctrl, ModelActAActor *target);
+void model_act_a_attack_step(ModelActACtrl *ctrl, ModelInstance *target);
+void model_act_a_on_update(ModelActACtrl *ctrl, ModelInstance *target);
 void model_act_a_on_damage(ModelActACtrl *ctrl);
 void model_act_a_on_alert(ModelActACtrl *ctrl);
-void model_act_a_on_death(ModelActACtrl *ctrl, ModelActAActor *target);
+void model_act_a_on_death(ModelActACtrl *ctrl, ModelInstance *target);
 s32 model_act_a_step_turn_anim(ModelActACtrl *ctrl);
 void model_act_a_init_flyer(ModelActACtrl *ctrl);
 void model_act_a_flyer_move(ModelActACtrl *ctrl);

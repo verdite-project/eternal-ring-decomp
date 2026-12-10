@@ -3,6 +3,7 @@
 #define ER_MAP_MAP_W30_C_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x10]; /* 0x00 */
@@ -10,13 +11,7 @@ typedef struct {
 } MapW30CEffect;
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-} MapW30CActor;
-
-typedef struct {
-    MapW30CActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x10]; /* 0x004 */
     MapW30CEffect *effect; /* 0x014 */
     u8 pad_18[0x28]; /* 0x018 */
@@ -39,5 +34,5 @@ void map_w30_c_fall_and_deactivate(MapW30CCtrl *ctrl);
 void map_w30_c_nop_hit(void);
 void map_w30_c_nop_die(void);
 void map_w30_c_clear_effect(MapW30CCtrl *ctrl);
-void map_w30_c_flyer_idle_setup(MapW30CCtrl *ctrl, MapW30CActor *actor);
+void map_w30_c_flyer_idle_setup(MapW30CCtrl *ctrl, ModelInstance *actor);
 #endif

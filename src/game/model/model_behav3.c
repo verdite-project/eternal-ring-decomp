@@ -1,6 +1,7 @@
 /* Model stalker combat states and update/damage callbacks. */
 #include "common.h"
 #include "model/model_behav.h"
+#include "actor.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
@@ -18,7 +19,7 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void func_00137428(ModelBehavCtrl *ctrl);
-extern void func_001374C8(ModelBehavCtrl *ctrl, ModelBehavActor *target);
+extern void func_001374C8(ModelBehavCtrl *ctrl, ModelInstance *target);
 extern void func_001378D8(ModelBehavCtrl *ctrl, f32 target_dist);
 
 void model_behav_stalk_approach(ModelBehavCtrl *ctrl) {
@@ -56,10 +57,10 @@ void model_behav_stalk_retreat(ModelBehavCtrl *ctrl) {
             model_behav_stalk_wait, NULL, func_00137428);
 }
 
-void model_behav_stalk_attack(ModelBehavCtrl *ctrl, ModelBehavActor *target) {
+void model_behav_stalk_attack(ModelBehavCtrl *ctrl, ModelInstance *target) {
     func_001378D8(ctrl, ctrl->range_min);
     if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x14, 0, D_0035938C) != 0) {
-        if (target->skeleton[0].frame_timer == 0x12C) {
+        if (target->bones[0].frame_timer == 0x12C) {
             entity_w44_e_spawn_aimed_bone_spell(ctrl, 0x81, 1, 0x1E);
         }
 
@@ -78,6 +79,6 @@ void model_behav_stalk_on_damage(ModelBehavCtrl *ctrl) {
     }
 }
 
-void model_behav_stalk_update(ModelBehavCtrl *ctrl, ModelBehavActor *target) {
+void model_behav_stalk_update(ModelBehavCtrl *ctrl, ModelInstance *target) {
     entity_act_c_step_ctrl(ctrl, target);
 }

@@ -1,6 +1,7 @@
 /* Player/unit flyer behavior: hit reaction and death fall callbacks. */
 #include "common.h"
 #include "player/player_behav.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -10,7 +11,7 @@ extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void entity_act_e_deactivate(void *ctrl);
-extern void collision_w46_c_flyer_chase(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
+extern void collision_w46_c_flyer_chase(PlayerBehavCtrl *ctrl, ModelInstance *target);
 
 void player_flyer_on_hit(PlayerBehavCtrl *ctrl) {
     ctrl->sub_phase = 0;

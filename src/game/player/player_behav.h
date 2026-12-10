@@ -5,21 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x50]; /* 0x000 */
-    f32 world_mat[4][4]; /* 0x050 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-    u8 pad_E4[0x63]; /* 0x0E4 */
-    u8 anim_flags; /* 0x147 */
-} PlayerBehavActor;
-
 typedef struct PlayerBehavCtrl PlayerBehavCtrl;
 
 struct PlayerBehavCtrl {
-    PlayerBehavActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0A]; /* 0x004 */
     s8 phase; /* 0x00E */
     s8 sub_phase; /* 0x00F */
@@ -51,11 +40,11 @@ typedef struct {
 } PlayerBehavHitInfo;
 
 s32 player_behav_check_owner_hit(PlayerBehavCtrl *ctrl, PlayerBehavHitInfo *hit);
-void player_behav_copy_parent_bone(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
-void player_flyer_perch_wait(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
+void player_behav_copy_parent_bone(PlayerBehavCtrl *ctrl, ModelInstance *target);
+void player_flyer_perch_wait(PlayerBehavCtrl *ctrl, ModelInstance *target);
 void player_flyer_dispatch(PlayerBehavCtrl *ctrl);
-void player_flyer_return_anchor(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
-void player_flyer_hover_attack(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
+void player_flyer_return_anchor(PlayerBehavCtrl *ctrl, ModelInstance *target);
+void player_flyer_hover_attack(PlayerBehavCtrl *ctrl, ModelInstance *target);
 void player_flyer_on_hit(PlayerBehavCtrl *ctrl);
 void player_flyer_on_die(PlayerBehavCtrl *ctrl);
 void player_flyer_noop_a(void);
@@ -64,8 +53,8 @@ void player_stalker_idle(PlayerBehavCtrl *ctrl);
 void player_stalker_hover_pause(PlayerBehavCtrl *ctrl);
 void player_stalker_calc_leap_vel(PlayerBehavCtrl *ctrl);
 void player_stalker_on_die_fx(PlayerBehavCtrl *ctrl);
-void player_stalker_on_hit(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
-void player_stalker_on_event(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
+void player_stalker_on_hit(PlayerBehavCtrl *ctrl, ModelInstance *target);
+void player_stalker_on_event(PlayerBehavCtrl *ctrl, ModelInstance *target);
 void player_stalker_on_die(PlayerBehavCtrl *ctrl, void *target);
 
 extern f32 D_0035BB8C;

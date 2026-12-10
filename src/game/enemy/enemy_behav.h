@@ -6,19 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad00[0x70]; /* 0x000 */
-    f32 forward[4]; /* 0x070 */
-    u8 pad80[0x10]; /* 0x080 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 padB0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-    u8 padE4[0x63]; /* 0x0E4 */
-    u8 anim_flags; /* 0x147 */
-} EnemyBehavActor;
-
-typedef struct {
-    EnemyBehavActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[4]; /* 0x004 */
     s8 anim_sub; /* 0x008 */
     u8 pad09[5]; /* 0x009 */
@@ -66,25 +54,25 @@ typedef struct {
 } EnemyBehavCtrl;
 
 void enemy_leap_slam(EnemyBehavCtrl *ctrl);
-void enemy_leap_pursue(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
-void enemy_behav_step_sub(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
+void enemy_leap_pursue(EnemyBehavCtrl *ctrl, ModelInstance *target);
+void enemy_behav_step_sub(EnemyBehavCtrl *ctrl, ModelInstance *target);
 void enemy_behav_recover_push(EnemyBehavCtrl *ctrl);
-void enemy_behav_hit_react(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
-void enemy_behav_burst_die(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
+void enemy_behav_hit_react(EnemyBehavCtrl *ctrl, ModelInstance *target);
+void enemy_behav_burst_die(EnemyBehavCtrl *ctrl, ModelInstance *target);
 s32 enemy_check_strafe_input(EnemyBehavCtrl *ctrl);
 void enemy_set_orbit_dir(EnemyBehavCtrl *ctrl, f32 dir);
 s32 enemy_update_strafe_approach(EnemyBehavCtrl *ctrl);
 void enemy_flip_orbit_dir(EnemyBehavCtrl *ctrl);
 void enemy_flyer_idle(EnemyBehavCtrl *ctrl);
-void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
+void enemy_flyer_swoop(EnemyBehavCtrl *ctrl, ModelInstance *target);
 void enemy_flyer_pause(EnemyBehavCtrl *ctrl);
 void enemy_flyer_on_hit(EnemyBehavCtrl *ctrl);
 void enemy_flyer_on_wake(EnemyBehavCtrl *ctrl);
 void enemy_stalker_init(EnemyBehavCtrl *ctrl);
-void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
+void enemy_stalker_patrol(EnemyBehavCtrl *ctrl, ModelInstance *target);
 void enemy_stalker_wait(EnemyBehavCtrl *ctrl);
-void enemy_stalker_die_fade(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
-void enemy_hover_orbit(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
+void enemy_stalker_die_fade(EnemyBehavCtrl *ctrl, ModelInstance *target);
+void enemy_hover_orbit(EnemyBehavCtrl *ctrl, ModelInstance *target);
 
 extern f32 D_0035BD3C;
 extern f32 D_0035BD58;

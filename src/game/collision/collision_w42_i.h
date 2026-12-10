@@ -6,13 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xE0]; /* 0x000 */
-    Bone *model; /* 0x0E0 */
-    u8 pad_E4[0x63]; /* 0x0E4 */
-    u8 anim_flags; /* 0x147 */
-} CollisionW42IActor;
-
-typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
     s8 hit_flag; /* 0x08 */
     u8 pad_09[0x07]; /* 0x09 */
@@ -25,7 +18,7 @@ typedef struct {
     s16 recover_timer; /* 0x74 */
 } CollisionW42ICtrl;
 
-void collision_w42_i_boss_strike(CollisionW42ICtrl *ctrl, CollisionW42IActor *actor);
+void collision_w42_i_boss_strike(CollisionW42ICtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_00359514;
 #endif

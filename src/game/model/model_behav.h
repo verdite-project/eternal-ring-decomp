@@ -6,16 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 padB0[0x30]; /* 0x0B0 */
-    Bone *skeleton; /* 0x0E0 */
-    u8 padE4[0x63]; /* 0x0E4 */
-    u8 actor_flags; /* 0x147 */
-} ModelBehavActor;
-
-typedef struct {
     u8 pad00[0x10]; /* 0x00 */
     f32 step_height; /* 0x10 */
     u8 anim_a; /* 0x14 */
@@ -31,7 +21,7 @@ typedef struct {
 } ModelBehavBeam;
 
 typedef struct {
-    ModelBehavActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 state_flags; /* 0x004 */
     u8 pad06[0x02]; /* 0x006 */
     s8 hit_flag; /* 0x008 */
@@ -92,15 +82,15 @@ s32 model_behav_can_dodge_dir(ModelBehavCtrl *ctrl, f32 dir_x, f32 dir_z);
 void model_behav_stalk_approach(ModelBehavCtrl *ctrl);
 void model_behav_stalk_wait(ModelBehavCtrl *ctrl);
 void model_behav_stalk_retreat(ModelBehavCtrl *ctrl);
-void model_behav_stalk_attack(ModelBehavCtrl *ctrl, ModelBehavActor *target);
+void model_behav_stalk_attack(ModelBehavCtrl *ctrl, ModelInstance *target);
 void model_behav_stalk_on_damage(ModelBehavCtrl *ctrl);
-void model_behav_stalk_update(ModelBehavCtrl *ctrl, ModelBehavActor *target);
-void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelBehavActor *target);
-void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelBehavActor *target);
+void model_behav_stalk_update(ModelBehavCtrl *ctrl, ModelInstance *target);
+void model_behav_sentinel_idle(ModelBehavCtrl *ctrl, ModelInstance *target);
+void model_behav_sentinel_update(ModelBehavCtrl *ctrl, ModelInstance *target);
 void model_behav_sentinel_clear_beam(ModelBehavCtrl *ctrl);
 void model_behav_sentinel_on_damage(ModelBehavCtrl *ctrl);
-void model_behav_sentinel_on_death(ModelBehavCtrl *ctrl, ModelBehavActor *target);
-void model_behav_calc_beam_origin(f32 *out_pos, ModelBehavActor *actor);
+void model_behav_sentinel_on_death(ModelBehavCtrl *ctrl, ModelInstance *target);
+void model_behav_calc_beam_origin(f32 *out_pos, ModelInstance *actor);
 void model_behav_update_beam_pos(ModelBehavCtrl *ctrl);
 f32 model_behav_get_beam_alpha(ModelBehavCtrl *ctrl);
 s32 model_behav_step_wing_flap(ModelBehavCtrl *ctrl);

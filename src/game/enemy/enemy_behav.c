@@ -1,6 +1,7 @@
 /* Enemy leap behaviors (0x00147708 - 0x00147A27). */
 #include "common.h"
 #include "enemy/enemy_behav.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
@@ -47,7 +48,7 @@ void enemy_leap_slam(EnemyBehavCtrl *ctrl) {
     }
 }
 
-void enemy_leap_pursue(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
+void enemy_leap_pursue(EnemyBehavCtrl *ctrl, ModelInstance *target) {
     switch (ctrl->step_state) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 8.0f);

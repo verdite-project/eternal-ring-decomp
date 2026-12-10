@@ -3,14 +3,10 @@
 #define ER_COLLISION_COLLISION_W47_B_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xA0]; /* 0x000 */
-    f32 rot[4]; /* 0x0A0 */
-} CollisionW47BActor;
-
-typedef struct {
-    CollisionW47BActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x2C]; /* 0x004 */
     f32 aim_pos[3]; /* 0x030 */
     u8 pad_3C[0x32]; /* 0x03C */
@@ -21,7 +17,7 @@ typedef struct {
     f32 fall_accel; /* 0x0B0 */
 } CollisionW47BCtrl;
 
-void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, CollisionW47BActor *actor);
+void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_003595D8;
 extern f32 D_003595DC;

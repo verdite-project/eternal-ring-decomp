@@ -6,15 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 pad_B0[0x30]; /* 0xB0 */
-    Bone *bones; /* 0xE0 */
-} MapW47AActor;
-
-typedef struct {
-    MapW47AActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x09]; /* 0x004 */
     s8 active_flag; /* 0x00D */
     s8 anim_mode; /* 0x00E */
@@ -48,11 +40,11 @@ typedef struct {
     f32 yaw_max; /* 0x0C */
 } MapW47AAimLimits;
 
-void map_w47_a_guardian_aim_update(MapW47ACtrl *ctrl, MapW47AActor *actor);
+void map_w47_a_guardian_aim_update(MapW47ACtrl *ctrl, ModelInstance *actor);
 void map_w47_a_guardian_init(MapW47ACtrl *ctrl);
-void map_w47_a_guardian_attack_a(MapW47ACtrl *ctrl, MapW47AActor *actor);
+void map_w47_a_guardian_attack_a(MapW47ACtrl *ctrl, ModelInstance *actor);
 s32 map_w47_a_is_target_in_aim_cone(MapW47ACtrl *ctrl);
-void map_w47_a_spawn_splash_fx(MapW47ACtrl *ctrl, MapW47AActor *actor);
+void map_w47_a_spawn_splash_fx(MapW47ACtrl *ctrl, ModelInstance *actor);
 
 extern MapW47AAimLimits D_00330190[];
 extern f32 D_003301F0[];

@@ -4,19 +4,13 @@
 
 #include "common.h"
 #include "gfx/gs.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x0A]; /* 0x00 */
     u16 strip_count; /* 0x0A */
     u32 pad_0C; /* 0x0C */
 } CoreW29AOmdSlot; /* 0x10 */
-
-typedef struct {
-    u8 pad_00[0x06]; /* 0x00 */
-    u16 mesh_count; /* 0x06 */
-    u8 pad_08[0xE8]; /* 0x08 */
-    CoreW29AOmdSlot *omd_slots; /* 0xF0 */
-} CoreW29AModelInstance;
 
 typedef struct {
     s32 tag_word; /* 0x00 */
@@ -34,6 +28,6 @@ typedef struct {
     u32 bits; /* 0x00 */
 } CoreW29AStripBits;
 
-void core_w29_a_set_packet_tex0_context2(CoreW29AModelInstance *model, u8 *packet_data, s64 tex0);
-void core_w29_a_set_packet_prim_bits(CoreW29AModelInstance *model, u8 *packet_data, s32 prim_bits);
+void core_w29_a_set_packet_tex0_context2(ModelInstance *model, u8 *packet_data, s64 tex0);
+void core_w29_a_set_packet_prim_bits(ModelInstance *model, u8 *packet_data, s32 prim_bits);
 #endif

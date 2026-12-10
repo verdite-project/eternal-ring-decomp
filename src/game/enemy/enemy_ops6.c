@@ -1,10 +1,11 @@
 /* Wind zone actor reset helper. */
 #include "enemy/enemy_ops.h"
 #include "math/vu0.h"
+#include "actor.h"
 
-extern void entity_actor_world_to_local_delta(f32 *out_vec, EnemyActor *actor, f32 *origin);
+extern void entity_actor_world_to_local_delta(f32 *out_vec, ModelInstance *actor, f32 *origin);
 
-void wind_zone_setup(WindZoneCtrl *wind, EnemyActor *actor) {
+void wind_zone_setup(WindZoneCtrl *wind, ModelInstance *actor) {
     f32 local_vec[4];
 
     wind->health = 0x7530;

@@ -3,15 +3,10 @@
 #define ER_COLLISION_COLLISION_W47_G_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-} CollisionW47GActor;
-
-typedef struct {
-    CollisionW47GActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x44]; /* 0x004 */
     f32 turn_rate; /* 0x048 */
     u8 pad_4C[0x20]; /* 0x04C */
@@ -23,8 +18,8 @@ typedef struct {
     f32 accel_y; /* 0x0B0 */
 } CollisionW47GCtrl;
 
-void collision_w47_g_flyer_fall_step(CollisionW47GCtrl *ctrl, CollisionW47GActor *actor);
-s32 collision_w47_g_steer_from_front_peer(CollisionW47GCtrl *ctrl, CollisionW47GActor *actor);
+void collision_w47_g_flyer_fall_step(CollisionW47GCtrl *ctrl, ModelInstance *actor);
+s32 collision_w47_g_steer_from_front_peer(CollisionW47GCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BA7C;
 extern f32 D_0035BA84;

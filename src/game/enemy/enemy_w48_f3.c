@@ -1,8 +1,9 @@
 /* Enemy caster attack B and spell handlers (0x001543B0 - 0x00154693). */
 #include "common.h"
 #include "enemy/enemy_w48_f.h"
+#include "actor.h"
 
-void enemy_w48_f_caster_attack_b(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor) {
+void enemy_w48_f_caster_attack_b(EnemyW48FCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         ctrl->step_state++;
@@ -24,7 +25,7 @@ void enemy_w48_f_caster_attack_b(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor) {
             ctrl->anim_sub_b = 1;
         }
 
-        if (actor->model[0].frame_timer < 0x12U) {
+        if (actor->bones[0].frame_timer < 0x12U) {
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035C09C, D_0035C0A0);
         }
 
@@ -47,7 +48,7 @@ void enemy_w48_f_caster_attack_b(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor) {
     }
 }
 
-void enemy_w48_f_caster_spell(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor) {
+void enemy_w48_f_caster_spell(EnemyW48FCtrl *ctrl, ModelInstance *actor) {
     (void)actor;
     switch (ctrl->step_state) {
     case 0:

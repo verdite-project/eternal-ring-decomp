@@ -4,14 +4,10 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x120]; /* 0x000 */
-    f32 roam_bounds[4]; /* 0x120 */
-} EntityW47DActor;
-
-typedef struct {
-    EntityW47DActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x7C]; /* 0x004 */
     sceVu0FVECTOR anchor_pos; /* 0x080 */
 } EntityW47DCtrl;

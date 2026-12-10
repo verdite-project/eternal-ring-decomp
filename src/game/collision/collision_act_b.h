@@ -5,18 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_b0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-} CollisionActBActor;
-
 typedef struct CollisionActBCtrl CollisionActBCtrl;
 
 struct CollisionActBCtrl {
-    CollisionActBActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 slot_type; /* 0x004 */
     u8 pad_06; /* 0x006 */
     u8 flag_07; /* 0x007 */
@@ -58,12 +50,12 @@ void collision_act_b_idle_nop(CollisionActBCtrl *ctrl);
 void collision_act_b_on_die(CollisionActBCtrl *ctrl);
 void collision_act_b_on_hit(CollisionActBCtrl *ctrl);
 void collision_act_b_sync_parent_flag(CollisionActBCtrl *ctrl);
-void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, CollisionActBActor *actor);
-void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *actor);
+void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, ModelInstance *actor);
+void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor);
 void collision_act_b_boss_release(CollisionActBCtrl *ctrl);
 void collision_act_b_boss_sync_parts(CollisionActBCtrl *ctrl, u16 flags);
 void collision_act_b_sync_part_hp(CollisionActBCtrl *dst, CollisionActBCtrl *src, s32 idx);
-void collision_act_b_boss_on_die(CollisionActBCtrl *ctrl, CollisionActBActor *actor);
+void collision_act_b_boss_on_die(CollisionActBCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0032FEA0[];
 extern f32 D_0032FEB0[];

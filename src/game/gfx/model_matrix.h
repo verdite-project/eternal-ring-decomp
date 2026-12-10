@@ -83,42 +83,6 @@ typedef struct {
     u32 pad10[4]; /* 0x10 */
 } ModelHmdHeader; /* 0x20 */
 
-typedef struct ModelInstance {
-    u16 flags0; /* 0x000 */
-    u16 flags; /* 0x002 */
-    u16 part_count; /* 0x004 */
-    u16 mesh_count; /* 0x006 */
-    ModelPartDef *part_defs; /* 0x008 */
-    u32 pad0C; /* 0x00C */
-    sceVu0FMATRIX view_mat; /* 0x010 */
-    sceVu0FMATRIX world_mat; /* 0x050 */
-    sceVu0FVECTOR pos; /* 0x090 */
-    sceVu0FVECTOR rot; /* 0x0A0 */
-    sceVu0FVECTOR scale; /* 0x0B0 */
-    u8 padC0[0x20]; /* 0x0C0 */
-    Bone *part_nodes; /* 0x0E0 */
-    ModelAnimState *anim; /* 0x0E4 */
-    u16 render_flags; /* 0x0E8 */
-    u16 flags2; /* 0x0EA */
-    u8 *omd_packet_end; /* 0x0EC */
-    ModelOmdSlot *omd_slots; /* 0x0F0 */
-    void *op2_extra; /* 0x0F4 */
-    ModelHmdHeader *hmd_data; /* 0x0F8 */
-    u32 padFC; /* 0x0FC */
-    u32 vmd_count; /* 0x100 */
-    void *vmd_data; /* 0x104 */
-    u8 pad108[0x2C]; /* 0x108 */
-    u8 *alt_packet_end; /* 0x134 */
-    struct ModelInstance *linked_model; /* 0x138 */
-    ModelOmdSlot *sub_omd_slots; /* 0x13C */
-    ModelPointLight *point_light; /* 0x140 */
-    u8 pad144[0x0E]; /* 0x144 */
-    s16 flash_timer; /* 0x152 */
-    u8 *sub_packet_end; /* 0x154 */
-    u8 pad158[0x03]; /* 0x158 */
-    u8 tex_bank_shifted; /* 0x15B */
-} ModelInstance;
-
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
 void ModelXform_BuildInstanceMatrix(ModelInstance *inst);
 void ModelXform_BuildPlanarMatrix(ModelInstance *inst);

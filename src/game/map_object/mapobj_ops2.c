@@ -1,11 +1,12 @@
 /* Primary map object aim and action state helpers (0x0014C748 - 0x0014C820). */
 #include "map_object/mapobj_ops.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(
         MapObjCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
-extern void entity_w31_a_update_actor_matrices(MapObjActor *actor);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void func_0012DDA0(
-        MapObjActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 
 s32 mapobj_toggle_attack_anim(s32 anim_id) {
     return (anim_id != 9) ? 9 : 8;
@@ -15,7 +16,7 @@ s32 mapobj_blend_idle_anim(MapObjCtrl *ctrl, s32 timer) {
     return entity_act_c_blend_or_play(ctrl, 0, 0, timer, 0x28, D_003599D0, 1);
 }
 
-void mapobj_aim_upper_bones(MapObjCtrl *ctrl, MapObjActor *actor) {
+void mapobj_aim_upper_bones(MapObjCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
     func_0012DDA0(actor, 3, 2, ctrl->target_pos, D_0032FF90, D_0035BE24);
     entity_w31_a_update_actor_matrices(actor);

@@ -6,20 +6,15 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xE0]; /* 0x00 */
-    Bone *model; /* 0xE0 */
-} EnemyW48FActor;
-
-typedef struct {
     u8 pad_00[0x4C]; /* 0x00 */
     f32 progress; /* 0x4C */
 } EnemyW48FOrbLink;
 
 typedef struct EnemyW48FCtrl EnemyW48FCtrl;
-typedef void (*EnemyW48FStepFn)(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor);
+typedef void (*EnemyW48FStepFn)(EnemyW48FCtrl *ctrl, ModelInstance *actor);
 
 struct EnemyW48FCtrl {
-    EnemyW48FActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[5]; /* 0x004 */
     s8 anim_sub_b; /* 0x009 */
     u8 pad_0A[4]; /* 0x00A */
@@ -41,9 +36,9 @@ extern s32 entity_act_c_blend_channels(EnemyW48FCtrl *ctrl, u32 channel_mask, s3
         s32 timer, s16 blend, s32 loop, f32 blend_speed);
 extern s32 entity_act_c_blend_or_play(EnemyW48FCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
-extern s32 entity_act_c_is_anim_finished(EnemyW48FActor *actor, s32 channel, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern void entity_ai_reset_sub_timers(EnemyW48FCtrl *ctrl);
-extern void entity_caster_attack_a(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor);
+extern void entity_caster_attack_a(EnemyW48FCtrl *ctrl, ModelInstance *actor);
 extern void entity_caster_ensure_summon(EnemyW48FCtrl *ctrl);
 extern void entity_caster_idle(EnemyW48FCtrl *ctrl);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
@@ -76,8 +71,8 @@ extern f32 D_0035C0C4;
 extern f32 D_0035C0C8;
 
 s32 enemy_w48_f_set_linked_progress(EnemyW48FCtrl *ctrl, f32 value);
-void enemy_w48_f_caster_decide(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor);
-void enemy_w48_f_caster_attack_b(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor);
-void enemy_w48_f_caster_spell(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor);
-s32 enemy_w48_f_caster_move(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor, s32 play_intro);
+void enemy_w48_f_caster_decide(EnemyW48FCtrl *ctrl, ModelInstance *actor);
+void enemy_w48_f_caster_attack_b(EnemyW48FCtrl *ctrl, ModelInstance *actor);
+void enemy_w48_f_caster_spell(EnemyW48FCtrl *ctrl, ModelInstance *actor);
+s32 enemy_w48_f_caster_move(EnemyW48FCtrl *ctrl, ModelInstance *actor, s32 play_intro);
 #endif

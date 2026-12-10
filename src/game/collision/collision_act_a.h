@@ -5,18 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 padB0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-} CollisionActAActor;
-
 typedef struct CollisionActACtrl CollisionActACtrl;
 
 struct CollisionActACtrl {
-    CollisionActAActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[0x04]; /* 0x004 */
     s8 hit_flag; /* 0x008 */
     u8 pad09[0x04]; /* 0x009 */
@@ -45,13 +37,13 @@ struct CollisionActACtrl {
     f32 *target_pos; /* 0x130 */
 };
 
-void collision_act_a_wing_flap_update(CollisionActACtrl *ctrl, CollisionActAActor *actor);
+void collision_act_a_wing_flap_update(CollisionActACtrl *ctrl, ModelInstance *actor);
 void collision_act_a_free_voice(CollisionActACtrl *ctrl);
 void collision_act_a_alloc_voice(CollisionActACtrl *ctrl);
 void collision_act_a_sync_spawn_pos(CollisionActACtrl *ctrl);
 s32 collision_act_a_has_active_track(CollisionActACtrl *ctrl);
-void collision_act_a_steer_approach(CollisionActACtrl *ctrl, CollisionActAActor *actor);
-void collision_act_a_attack(CollisionActACtrl *ctrl, CollisionActAActor *actor);
+void collision_act_a_steer_approach(CollisionActACtrl *ctrl, ModelInstance *actor);
+void collision_act_a_attack(CollisionActACtrl *ctrl, ModelInstance *actor);
 void collision_act_a_push_recover(CollisionActACtrl *ctrl);
 
 extern f32 D_0035BB0C;

@@ -1,22 +1,23 @@
 /* Effect-driven creature behavior state machines (part 1: 0x00151D00 - 0x001520F0). */
 #include "common.h"
 #include "effect/effect_behav.h"
+#include "actor.h"
 
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
-extern s32 func_0012B540(EffectBehavActor *actor, s32 param1, s32 param2, s32 param3);
+extern s32 func_0012B540(ModelInstance *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_act_c_blend_channels(
         EffectBehavCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 // match: speed precedes unused in retail register allocation for hover_cycle
 extern s32 entity_act_c_blend_or_play(EffectBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
-extern s32 entity_act_c_is_anim_finished(EffectBehavActor *actor, s32 channel, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 // match: non-void return avoids reusing $v0 for step_state increment
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern f32 entity_w31_d_turn_toward_target(EffectBehavCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void map_w47_a_spawn_splash_fx(EffectBehavCtrl *ctrl, EffectBehavActor *actor);
+extern void map_w47_a_spawn_splash_fx(EffectBehavCtrl *ctrl, ModelInstance *actor);
 
-void effect_behav_emerge_step(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
+void effect_behav_emerge_step(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         ctrl->action_timer = entity_rand_range(3, 5);
@@ -31,7 +32,7 @@ void effect_behav_emerge_step(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
 
         break;
     case 2:
-        if ((f32)actor->model[40].frame_timer == D_0035BF64) {
+        if ((f32)actor->bones[40].frame_timer == D_0035BF64) {
             map_w47_a_spawn_splash_fx(ctrl, actor);
             ctrl->step_state++;
         }
@@ -61,7 +62,7 @@ void effect_behav_emerge_step(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
     entity_w31_d_turn_toward_target(ctrl, D_0035BFD4);
 }
 
-void effect_behav_raise_head(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
+void effect_behav_raise_head(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     s16 state = ctrl->step_state;
 
     switch (state) {
@@ -88,7 +89,7 @@ void effect_behav_raise_head(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
     }
 }
 
-void effect_behav_hover_cycle(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
+void effect_behav_hover_cycle(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     f32 wave;
 
     switch (ctrl->step_state) {

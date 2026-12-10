@@ -3,10 +3,10 @@
 #define ER_ENTITY_ENTITY_W48_I_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct EntityW48ICtrl EntityW48ICtrl;
-typedef struct EntityW48IActor EntityW48IActor;
-typedef void (*EntityW48IUpdateFn)(EntityW48ICtrl *ctrl, EntityW48IActor *actor);
+typedef void (*EntityW48IUpdateFn)(EntityW48ICtrl *ctrl, ModelInstance *actor);
 
 struct EntityW48IActor {
     u8 pad_00[0x147]; /* 0x000 */
@@ -14,7 +14,7 @@ struct EntityW48IActor {
 };
 
 struct EntityW48ICtrl {
-    EntityW48IActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0B]; /* 0x004 */
     s8 sub_phase; /* 0x00F */
     u8 pad_10[0x14]; /* 0x010 */
@@ -43,10 +43,10 @@ extern s32 entity_act_e_debug_enter_cam(EntityW48ICtrl *ctrl);
 extern s32 entity_act_e_debug_enter_menu(EntityW48ICtrl *ctrl, void *hit);
 extern void entity_act_e_init_health(EntityW48ICtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void func_00132CA0(EntityW48ICtrl *ctrl, EntityW48IActor *actor);
+extern void func_00132CA0(EntityW48ICtrl *ctrl, ModelInstance *actor);
 extern f32 model_combat_apply_push(void *ctrl, void *target, f32 scale);
 extern void player_combat_alert_turn(void *ctrl);
 void entity_w48_i_init_debug_mode(EntityW48ICtrl *ctrl);
-void entity_w48_i_player_alert_blend(EntityW48ICtrl *ctrl, EntityW48IActor *target);
-void entity_w48_i_player_alert_push(EntityW48ICtrl *ctrl, EntityW48IActor *target);
+void entity_w48_i_player_alert_blend(EntityW48ICtrl *ctrl, ModelInstance *target);
+void entity_w48_i_player_alert_push(EntityW48ICtrl *ctrl, ModelInstance *target);
 #endif

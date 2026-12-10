@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_ai.h"
 #include "math/vu0.h"
+#include "actor.h"
 
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void entity_w30_e_spawn_aimed_spell_at_offset(
@@ -16,7 +17,7 @@ extern f32 entity_w31_d_turn_toward_target(EntityAiCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(EntityAiCtrl *ctrl, void *handler);
 extern s32 entity_act_d_has_parent_id(EntityAiCtrl *ctrl, s32 entity_id);
 
-void entity_sentinel_spawn_wait(EntityAiCtrl *ctrl, EntityAiActor *target) {
+void entity_sentinel_spawn_wait(EntityAiCtrl *ctrl, ModelInstance *target) {
     if (entity_act_d_has_parent_id(ctrl, 0x2E) == 0 || ctrl->parent->sub_flag != 0) {
         ctrl->flags &= ~4;
         entity_alloc_voice(ctrl, 2, 1, target->pos, 2500.0f);
@@ -26,7 +27,7 @@ void entity_sentinel_spawn_wait(EntityAiCtrl *ctrl, EntityAiActor *target) {
     }
 }
 
-void entity_sentinel_idle_or_attack(EntityAiCtrl *ctrl, EntityAiActor *target) {
+void entity_sentinel_idle_or_attack(EntityAiCtrl *ctrl, ModelInstance *target) {
     f32 pos[4];
     f32 fx_a;
     f32 fx_b;
@@ -61,7 +62,7 @@ void entity_sentinel_idle_or_attack(EntityAiCtrl *ctrl, EntityAiActor *target) {
     }
 }
 
-void entity_sentinel_pursue_action(EntityAiCtrl *ctrl, EntityAiActor *target) {
+void entity_sentinel_pursue_action(EntityAiCtrl *ctrl, ModelInstance *target) {
     f32 delta[4];
     s32 action_state;
     s32 action_timer;
@@ -116,7 +117,7 @@ void entity_sentinel_stop_move(EntityAiCtrl *ctrl) {
 
 void entity_sentinel_nop(void) {}
 
-void entity_sentinel_update(EntityAiCtrl *ctrl, EntityAiActor *actor) {
+void entity_sentinel_update(EntityAiCtrl *ctrl, ModelInstance *actor) {
     ctrl->phase_timer++;
     ctrl->sub_action(ctrl, actor);
     entity_clamp_arena_pos(actor);

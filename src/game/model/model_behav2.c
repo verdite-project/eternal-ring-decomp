@@ -1,17 +1,18 @@
 /* Model dodge direction selection and arena safety check. */
 #include "common.h"
 #include "model/model_behav.h"
+#include "actor.h"
 
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
 extern void Vector_Subtract(void *out, void *vec_a, void *vec_b);
 extern f32 entity_w31_a_calc_target_yaw_diff(ModelBehavCtrl *ctrl, f32 *pos);
 extern void entity_actor_calc_strafe_delta(
-        f32 *out, ModelBehavActor *actor, f32 offset_x, f32 offset_z);
+        f32 *out, ModelInstance *actor, f32 offset_x, f32 offset_z);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void model_combat_dodge_back(ModelBehavCtrl *ctrl, ModelBehavActor *target);
-extern void model_combat_dodge_left(ModelBehavCtrl *ctrl, ModelBehavActor *target);
-extern void model_combat_dodge_right(ModelBehavCtrl *ctrl, ModelBehavActor *target);
+extern void model_combat_dodge_back(ModelBehavCtrl *ctrl, ModelInstance *target);
+extern void model_combat_dodge_left(ModelBehavCtrl *ctrl, ModelInstance *target);
+extern void model_combat_dodge_right(ModelBehavCtrl *ctrl, ModelInstance *target);
 
 s32 model_behav_try_dodge(ModelBehavCtrl *ctrl) {
     f32 angle = entity_w31_a_calc_target_yaw_diff(ctrl, ctrl->actor->pos);

@@ -1,6 +1,7 @@
 /* Enemy strafe approach and orbit flip helpers (0x00148210 - 0x0014835F). */
 #include "common.h"
 #include "enemy/enemy_behav.h"
+#include "actor.h"
 
 extern f32 sqrtf(f32 x);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
@@ -11,7 +12,7 @@ extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);
 
 s32 enemy_update_strafe_approach(EnemyBehavCtrl *ctrl) {
-    EnemyBehavActor *actor;
+    ModelInstance *actor;
     f32 yaw;
 
     ctrl->move_timer += 1;

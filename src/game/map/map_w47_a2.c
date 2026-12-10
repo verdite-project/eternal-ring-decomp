@@ -1,13 +1,14 @@
 /* Map zone C guardian initialization (0x00150878 - 0x00150987). */
 #include "common.h"
 #include "map/map_w47_a.h"
+#include "actor.h"
 
 extern void map_w35_i_set_eye_visible(MapW47ACtrl *ctrl, s32 visible);
 extern void entity_act_c_set_bone_channel_mask_range(
-        MapW47AActor *actor, s32 start_bone, s32 end_bone, s32 mask);
-extern void entity_set_part_flag(MapW47AActor *actor, s32 index, s8 flag);
+        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
+extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 entity_w31_d_queue_step_handler(MapW47ACtrl *ctrl, void *handler);
-extern void map_zone_c_guardian_update(MapW47ACtrl *ctrl, MapW47AActor *actor);
+extern void map_zone_c_guardian_update(MapW47ACtrl *ctrl, ModelInstance *actor);
 extern void map_zone_c_guardian_on_hit(MapW47ACtrl *ctrl);
 extern void effect_guardian_spawn(MapW47ACtrl *ctrl);
 

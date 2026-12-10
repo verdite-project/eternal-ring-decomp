@@ -21,16 +21,7 @@ typedef struct {
 } CollisionW37AAnimBank;
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-    CollisionW37AAnimBank *anim_bank; /* 0x0E4 */
-} CollisionW37AActor;
-
-typedef struct {
-    CollisionW37AActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0B]; /* 0x004 */
     s8 track_flag; /* 0x00F */
     u8 pad_10[0x10]; /* 0x010 */
@@ -57,12 +48,12 @@ typedef struct {
     void *on_hit; /* 0x0F8 */
 } CollisionW37ACtrl;
 
-void collision_w37_a_fall_step(CollisionW37ACtrl *ctrl, CollisionW37AActor *actor);
-void collision_w37_a_wing_flap_update(CollisionW37ACtrl *ctrl, CollisionW37AActor *actor);
+void collision_w37_a_fall_step(CollisionW37ACtrl *ctrl, ModelInstance *actor);
+void collision_w37_a_wing_flap_update(CollisionW37ACtrl *ctrl, ModelInstance *actor);
 void collision_w37_a_free_voice(CollisionW37ACtrl *ctrl);
 void collision_w37_a_alloc_voice(CollisionW37ACtrl *ctrl);
 void collision_w37_a_stop_voice(CollisionW37ACtrl *ctrl, s32 stop_flag);
-void collision_w37_a_ease_wing_rot(CollisionW37AActor *actor, s32 bone_idx, f32 rate);
+void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate);
 void collision_w37_a_set_wings_active(CollisionW37ACtrl *ctrl, s32 active);
 void collision_w37_a_init_serpent(CollisionW37ACtrl *ctrl);
 #endif

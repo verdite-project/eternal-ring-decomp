@@ -6,13 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    u8 pad_A0[0x40]; /* 0xA0 */
-    Bone *model; /* 0xE0 */
-} MapW35JActor;
-
-typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
     void *owner; /* 0x08 */
     u8 pad_0C[0x44]; /* 0x0C */
@@ -20,7 +13,7 @@ typedef struct {
 } MapW35JHit;
 
 typedef struct {
-    MapW35JActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x04]; /* 0x004 */
     s8 part_flag; /* 0x008 */
     u8 pad_09[0x04]; /* 0x009 */
@@ -42,7 +35,7 @@ typedef struct {
     f32 *target_pos; /* 0x130 */
 } MapW35JCtrl;
 
-void map_w35_j_leap_attack(MapW35JCtrl *ctrl, MapW35JActor *actor);
+void map_w35_j_leap_attack(MapW35JCtrl *ctrl, ModelInstance *actor);
 void map_w35_j_calc_leap_vel(MapW35JCtrl *ctrl);
 void map_w35_j_check_target_in_sight(MapW35JCtrl *ctrl, MapW35JHit *hit);
 s32 map_w35_j_can_react_a(MapW35JCtrl *ctrl);

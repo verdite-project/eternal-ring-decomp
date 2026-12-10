@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_ops.h"
 #include "sdk/stdlib.h"
+#include "actor.h"
 
 // match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(
@@ -18,7 +19,7 @@ extern s32 entity_w31_d_pick_step_handler(
 extern s32 model_behav_try_dodge(ModelCtrl *ctrl);
 extern s32 entity_motion_op_ba30(ModelCtrl *ctrl, s32 anim_id);
 
-void model_combat_slash(ModelCtrl *ctrl, ModelActor *target) {
+void model_combat_slash(ModelCtrl *ctrl, ModelInstance *target) {
     f32 speed;
     s32 combo_chance;
     s32 dodge_chance;
@@ -48,7 +49,7 @@ void model_combat_slash(ModelCtrl *ctrl, ModelActor *target) {
     }
 
     if (entity_motion_op_ba30((ModelCtrl *)target, 8) != 0) {
-        ctrl->actor->actor_flags &= ~1;
+        ctrl->actor->anim_flags &= ~1;
         if (ctrl->combo_step != 0) {
             combo_chance = 0x50;
             dodge_chance = 0xA;
@@ -71,7 +72,7 @@ void model_combat_slash(ModelCtrl *ctrl, ModelActor *target) {
     }
 }
 
-void model_combat_combo_slash(ModelCtrl *ctrl, ModelActor *target) {
+void model_combat_combo_slash(ModelCtrl *ctrl, ModelInstance *target) {
     f32 speed;
 
     if (ctrl->step_state == 0) {

@@ -6,17 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90];
-    f32 pos[4];
-    f32 rot[4];
-    u8 pad_B0[0x30];
-    Bone *model;
-    u8 pad_E4[0x48];
-    f32 turn_speed;
-} MapEntityActor;
-
-typedef struct {
-    MapEntityActor *actor;
+    ModelInstance *actor;
     u8 pad_04[4];
     s8 hit_flag_a;
     s8 hit_flag_b;
@@ -53,14 +43,14 @@ typedef struct {
 } MapEntityCtrl;
 
 void map_stalker_alloc_voice(MapEntityCtrl *ctrl);
-void map_stalker_action_init(MapEntityCtrl *ctrl, MapEntityActor *actor);
-void map_stalker_action_emerge(MapEntityCtrl *ctrl, MapEntityActor *actor);
-void map_stalker_action_chase(MapEntityCtrl *ctrl, MapEntityActor *actor);
-void map_stalker_action_wait(MapEntityCtrl *ctrl, MapEntityActor *actor);
+void map_stalker_action_init(MapEntityCtrl *ctrl, ModelInstance *actor);
+void map_stalker_action_emerge(MapEntityCtrl *ctrl, ModelInstance *actor);
+void map_stalker_action_chase(MapEntityCtrl *ctrl, ModelInstance *actor);
+void map_stalker_action_wait(MapEntityCtrl *ctrl, ModelInstance *actor);
 void map_stalker_cleanup(MapEntityCtrl *ctrl);
 void map_stalker_on_hit(MapEntityCtrl *ctrl);
 void map_stalker_on_die(MapEntityCtrl *ctrl, s32 param);
-void map_stalker_action_submerge(MapEntityCtrl *ctrl, MapEntityActor *actor);
+void map_stalker_action_submerge(MapEntityCtrl *ctrl, ModelInstance *actor);
 void map_stalker_set_phase(MapEntityCtrl *ctrl, s8 phase);
 s8 map_stalker_get_phase(MapEntityCtrl *ctrl);
 void map_stalker_reset_swim(MapEntityCtrl *ctrl);
@@ -69,8 +59,8 @@ void map_guardian_branch_lunge(MapEntityCtrl *ctrl);
 void map_guardian_branch_approach(MapEntityCtrl *ctrl);
 void map_guardian_branch_patrol(MapEntityCtrl *ctrl);
 void map_guardian_branch_guard(MapEntityCtrl *ctrl);
-void map_guardian_action_approach(MapEntityCtrl *ctrl, MapEntityActor *actor);
-void map_guardian_action_lunge(MapEntityCtrl *ctrl, MapEntityActor *actor);
+void map_guardian_action_approach(MapEntityCtrl *ctrl, ModelInstance *actor);
+void map_guardian_action_lunge(MapEntityCtrl *ctrl, ModelInstance *actor);
 void map_guardian_cleanup(MapEntityCtrl *ctrl);
 void map_guardian_on_hit(MapEntityCtrl *ctrl);
 s32 map_guardian_check_transitions(MapEntityCtrl *ctrl);

@@ -3,16 +3,12 @@
 #define ER_ENEMY_ENEMY_W30_A_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} EnemyW30AActor;
+#include "actor.h"
 
 typedef struct EnemyW30ACtrl EnemyW30ACtrl;
 
 struct EnemyW30ACtrl {
-    EnemyW30AActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[8]; /* 0x004 */
     s8 hit_flag; /* 0x00C */
     u8 pad_0D[2]; /* 0x00D */
@@ -41,12 +37,12 @@ extern f32 entity_ctrl_abs_yaw_diff_to_target(EnemyW30ACtrl *ctrl);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_act_c_blend_channels(EnemyW30ACtrl *ctrl, u32 channel_mask, s32 anim_id,
         s32 timer, s16 blend, s32 loop, f32 blend_speed);
-extern void enemy_act_c_lunge(EnemyW30ACtrl *ctrl, EnemyW30AActor *actor);
+extern void enemy_act_c_lunge(EnemyW30ACtrl *ctrl, ModelInstance *actor);
 extern void enemy_wyvern_action_idle(EnemyW30ACtrl *ctrl);
 extern void enemy_wyvern_reset_swim(EnemyW30ACtrl *ctrl);
 extern s32 enemy_wyvern_step_swim(EnemyW30ACtrl *ctrl, s32 unused, s32 sync_sub);
 extern s32 enemy_wyvern_check_dead(EnemyW30ACtrl *ctrl);
-extern void func_00155CA8(EnemyW30ACtrl *ctrl, EnemyW30AActor *actor);
+extern void func_00155CA8(EnemyW30ACtrl *ctrl, ModelInstance *actor);
 extern void func_00156178(EnemyW30ACtrl *ctrl);
 extern void enemy_w37_j_wyvern_sweep_step(EnemyW30ACtrl *ctrl);
 

@@ -1,6 +1,7 @@
 /* Player/unit flyer behavior: return to anchor and hover attack states. */
 #include "common.h"
 #include "player/player_behav.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -16,9 +17,9 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void collision_w46_c_flyer_chase(PlayerBehavCtrl *ctrl, PlayerBehavActor *target);
+extern void collision_w46_c_flyer_chase(PlayerBehavCtrl *ctrl, ModelInstance *target);
 
-void player_flyer_return_anchor(PlayerBehavCtrl *ctrl, PlayerBehavActor *target) {
+void player_flyer_return_anchor(PlayerBehavCtrl *ctrl, ModelInstance *target) {
     ctrl->sub_phase = 1;
     entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.1f);
     ctrl->hover_height = ctrl->anchor_pos[1];
@@ -28,12 +29,12 @@ void player_flyer_return_anchor(PlayerBehavCtrl *ctrl, PlayerBehavActor *target)
     entity_w41_b_set_band_step_handler(ctrl, player_flyer_hover_attack, NULL, NULL, NULL, NULL);
 }
 
-void player_flyer_hover_attack(PlayerBehavCtrl *ctrl, PlayerBehavActor *target) {
+void player_flyer_hover_attack(PlayerBehavCtrl *ctrl, ModelInstance *target) {
     f32 target_y;
     s32 next_sub;
 
     ctrl->sub_phase = 1;
-    if ((target->anim_flags == 0) || (target->model[6].anim_id != 1)) {
+    if ((target->anim_flags == 0) || (target->bones[6].anim_id != 1)) {
         entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.1f);
     }
 

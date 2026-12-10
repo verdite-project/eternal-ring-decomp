@@ -6,17 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    f32 radius; /* 0x0B0 */
-    u8 padB4[0x2C]; /* 0x0B4 */
-    Bone *skeleton; /* 0x0E0 */
-    u8 padE4[0x63]; /* 0x0E4 */
-    u8 actor_flags; /* 0x147 */
-} ModelActor;
-
-typedef struct {
     f32 hit_pos[4]; /* 0x00 */
     f32 attacker_pos[4]; /* 0x10 */
 } ModelDamageInfo;
@@ -35,7 +24,7 @@ typedef struct {
 typedef struct ModelCtrl ModelCtrl;
 
 struct ModelCtrl {
-    ModelActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[4]; /* 0x004 */
     s8 combo_step; /* 0x008 */
     u8 pad09[6]; /* 0x009 */
@@ -54,8 +43,8 @@ struct ModelCtrl {
 };
 
 s32 model_combat_on_damage(ModelCtrl *ctrl, ModelDamageInfo *damage);
-s32 model_combat_can_attack(ModelCtrl *ctrl, ModelActor *target);
-f32 model_combat_apply_push(ModelCtrl *ctrl, ModelActor *target, f32 scale);
+s32 model_combat_can_attack(ModelCtrl *ctrl, ModelInstance *target);
+f32 model_combat_apply_push(ModelCtrl *ctrl, ModelInstance *target, f32 scale);
 f32 model_combat_step_push(ModelCtrl *ctrl, f32 scale);
 void model_combat_idle(ModelCtrl *ctrl);
 void model_combat_turn_to_attack(ModelCtrl *ctrl);
@@ -63,17 +52,17 @@ void model_combat_wait_attack(ModelCtrl *ctrl);
 void model_combat_decide_near(ModelCtrl *ctrl);
 void model_combat_decide_mid(ModelCtrl *ctrl);
 void model_combat_decide_far(ModelCtrl *ctrl);
-void model_combat_approach(ModelCtrl *ctrl, ModelActor *target);
-void model_combat_dodge_back(ModelCtrl *ctrl, ModelActor *target);
-void model_combat_dodge_right(ModelCtrl *ctrl, ModelActor *target);
-void model_combat_dodge_left(ModelCtrl *ctrl, ModelActor *target);
-void model_combat_lunge(ModelCtrl *ctrl, ModelActor *target);
-void model_combat_slash(ModelCtrl *ctrl, ModelActor *target);
-void model_combat_combo_slash(ModelCtrl *ctrl, ModelActor *target);
+void model_combat_approach(ModelCtrl *ctrl, ModelInstance *target);
+void model_combat_dodge_back(ModelCtrl *ctrl, ModelInstance *target);
+void model_combat_dodge_right(ModelCtrl *ctrl, ModelInstance *target);
+void model_combat_dodge_left(ModelCtrl *ctrl, ModelInstance *target);
+void model_combat_lunge(ModelCtrl *ctrl, ModelInstance *target);
+void model_combat_slash(ModelCtrl *ctrl, ModelInstance *target);
+void model_combat_combo_slash(ModelCtrl *ctrl, ModelInstance *target);
 void model_combat_pause(ModelCtrl *ctrl);
 void model_combat_update_a(ModelCtrl *ctrl);
 void model_combat_update_b(ModelCtrl *ctrl);
-void model_combat_on_hit(ModelCtrl *ctrl, ModelActor *target);
+void model_combat_on_hit(ModelCtrl *ctrl, ModelInstance *target);
 void model_combat_evade_check(ModelCtrl *ctrl, ModelHitPayload *hit);
 void model_combat_play_idle(ModelCtrl *ctrl, s16 blend);
 void model_combat_arena_push(ModelCtrl *ctrl, s32 bone_idx, f32 *offset);

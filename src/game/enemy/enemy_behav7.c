@@ -1,6 +1,7 @@
 /* Enemy hover boss orbit state (0x00148FF8 - 0x001490AF). */
 #include "common.h"
 #include "enemy/enemy_behav.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -10,11 +11,11 @@ extern f32 entity_w31_d_scale_velocity_and_move(void *ctrl, f32 scale);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w46_a_beholder_hover_step(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
-extern void map_w46_a_beholder_beam_step(EnemyBehavCtrl *ctrl, EnemyBehavActor *target);
-extern void map_beholder_spawn_beam(EnemyBehavCtrl *ctrl, EnemyBehavActor *target, s32 mode);
+extern void map_w46_a_beholder_hover_step(EnemyBehavCtrl *ctrl, ModelInstance *target);
+extern void map_w46_a_beholder_beam_step(EnemyBehavCtrl *ctrl, ModelInstance *target);
+extern void map_beholder_spawn_beam(EnemyBehavCtrl *ctrl, ModelInstance *target, s32 mode);
 
-void enemy_hover_orbit(EnemyBehavCtrl *ctrl, EnemyBehavActor *target) {
+void enemy_hover_orbit(EnemyBehavCtrl *ctrl, ModelInstance *target) {
     if (entity_w41_b_set_band_step_handler(ctrl, map_w46_a_beholder_beam_step,
                 map_w46_a_beholder_hover_step, map_w46_a_beholder_hover_step,
                 map_w46_a_beholder_hover_step, NULL) != 0) {

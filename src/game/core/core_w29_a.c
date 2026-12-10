@@ -1,8 +1,9 @@
 /* Model packet TEX0 context-2 and primitive bitfield patching helpers. */
 #include "common.h"
 #include "core/core_w29_a.h"
+#include "actor.h"
 
-void core_w29_a_set_packet_tex0_context2(CoreW29AModelInstance *model, u8 *packet_data, s64 tex0) {
+void core_w29_a_set_packet_tex0_context2(ModelInstance *model, u8 *packet_data, s64 tex0) {
     u8 unused_stack[0x80];
     u8 *cursor;
     s32 i;
@@ -17,7 +18,7 @@ void core_w29_a_set_packet_tex0_context2(CoreW29AModelInstance *model, u8 *packe
 
         do {
             cursor += 0x30;
-            strip_count = model->omd_slots[i].strip_count;
+            strip_count = ((CoreW29AOmdSlot *)model->omd_slots)[i].strip_count;
             do {
                 s32 tag_word = ((CoreW29AStripTag *)cursor)->tag_word;
 
@@ -39,7 +40,7 @@ void core_w29_a_set_packet_tex0_context2(CoreW29AModelInstance *model, u8 *packe
     }
 }
 
-void core_w29_a_set_packet_prim_bits(CoreW29AModelInstance *model, u8 *packet_data, s32 prim_bits) {
+void core_w29_a_set_packet_prim_bits(ModelInstance *model, u8 *packet_data, s32 prim_bits) {
     u8 *cursor;
     s32 i;
     s32 strip_count;
@@ -49,7 +50,7 @@ void core_w29_a_set_packet_prim_bits(CoreW29AModelInstance *model, u8 *packet_da
     cursor = packet_data;
     i = 0;
     if (model->mesh_count != 0) {
-        CoreW29AOmdSlot *omd_slots = model->omd_slots;
+        CoreW29AOmdSlot *omd_slots = ((CoreW29AOmdSlot *)model->omd_slots);
         s32 mesh_count = model->mesh_count;
 
         do {

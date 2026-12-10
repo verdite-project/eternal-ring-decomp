@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_ops.h"
 #include "sdk/stdlib.h"
+#include "actor.h"
 
 // match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(
@@ -21,10 +22,10 @@ extern s32 entity_w31_d_pick_step_handler(
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(ModelCtrl *ctrl, void *branch_a, void *branch_b,
         void *branch_c, void *branch_d, void *branch_e);
-extern void model_w48_d_charge_attack(ModelCtrl *ctrl, ModelActor *target);
-extern void func_00136760(ModelCtrl *ctrl, ModelActor *target);
-extern s32 model_w48_d_can_dodge_or_turn(ModelCtrl *ctrl, ModelActor *target, s32 flags);
-extern s32 func_00137028(ModelCtrl *ctrl, ModelActor *target, f32 *params);
+extern void model_w48_d_charge_attack(ModelCtrl *ctrl, ModelInstance *target);
+extern void func_00136760(ModelCtrl *ctrl, ModelInstance *target);
+extern s32 model_w48_d_can_dodge_or_turn(ModelCtrl *ctrl, ModelInstance *target, s32 flags);
+extern s32 func_00137028(ModelCtrl *ctrl, ModelInstance *target, f32 *params);
 extern s32 model_behav_try_dodge(ModelCtrl *ctrl);
 extern s32 entity_motion_op_ba30(ModelCtrl *ctrl, s32 anim_id);
 
@@ -112,7 +113,7 @@ void model_combat_decide_far(ModelCtrl *ctrl) {
     entity_w31_d_pick_step_handler(ctrl, 0x14, func_00136760, NULL);
 }
 
-void model_combat_approach(ModelCtrl *ctrl, ModelActor *target) {
+void model_combat_approach(ModelCtrl *ctrl, ModelInstance *target) {
     f32 speed;
 
     if (ctrl->step_state == 0) {
@@ -166,7 +167,7 @@ void model_combat_approach(ModelCtrl *ctrl, ModelActor *target) {
     }
 }
 
-void model_combat_dodge_back(ModelCtrl *ctrl, ModelActor *target) {
+void model_combat_dodge_back(ModelCtrl *ctrl, ModelInstance *target) {
     if (func_00137028(ctrl, target, D_0032FD20) != 0) {
         if (ctrl->prev_action == model_combat_combo_slash) {
             entity_w31_d_queue_step_handler(ctrl, model_combat_lunge);
@@ -176,24 +177,24 @@ void model_combat_dodge_back(ModelCtrl *ctrl, ModelActor *target) {
     }
 }
 
-void model_combat_dodge_right(ModelCtrl *ctrl, ModelActor *target) {
+void model_combat_dodge_right(ModelCtrl *ctrl, ModelInstance *target) {
     if (func_00137028(ctrl, target, D_0032FD40) != 0) {
         entity_w31_d_call_step_handler(ctrl, model_combat_idle);
     }
 }
 
-void model_combat_dodge_left(ModelCtrl *ctrl, ModelActor *target) {
+void model_combat_dodge_left(ModelCtrl *ctrl, ModelInstance *target) {
     if (func_00137028(ctrl, target, D_0032FD60) != 0) {
         entity_w31_d_call_step_handler(ctrl, model_combat_idle);
     }
 }
 
-void model_combat_lunge(ModelCtrl *ctrl, ModelActor *target) {
+void model_combat_lunge(ModelCtrl *ctrl, ModelInstance *target) {
     f32 speed = D_00359334;
 
     entity_act_c_blend_or_play(ctrl, 0, 0xF, ctrl->step_timer, 0xA, speed, 1);
     if (entity_act_c_blend_or_play(ctrl, 1, 0xF, ctrl->step_timer, 0xA, speed, 1) != 0) {
-        if (target->skeleton[0].frame_timer == 0x5A) {
+        if (target->bones[0].frame_timer == 0x5A) {
             func_0012F9C0(ctrl, 4);
         }
     }

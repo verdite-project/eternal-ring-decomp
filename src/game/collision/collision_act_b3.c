@@ -2,6 +2,7 @@
 #include "common.h"
 #include "collision/collision_act_b.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 extern f64 fabs(f64 value);
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
@@ -9,27 +10,26 @@ extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern void Vector_ApplyMatrix(f32 *dst, f32 matrix[4][4], f32 *src);
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern void entity_aim_bone_euler(
-        CollisionActBActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
+        ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
 extern void entity_calc_pitch_yaw_angles(f32 *out_angles, f32 *from_pos, f32 *to_pos);
 extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);
 extern void entity_act_c_step_ctrl_masked(CollisionActBCtrl *ctrl, s32 slot);
-extern s32 func_0012B540(CollisionActBActor *actor, s32 param_a, s32 param_b, s32 param_c);
+extern s32 func_0012B540(ModelInstance *actor, s32 param_a, s32 param_b, s32 param_c);
 extern s32 entity_act_c_blend_or_play(CollisionActBCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
 extern void *func_0012C360(CollisionActBCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(
-        CollisionActBActor *actor, s32 bone_idx, f32 *target_pos);
-extern void func_00130D68(
-        CollisionActBActor *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
+        ModelInstance *actor, s32 bone_idx, f32 *target_pos);
+extern void func_00130D68(ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w41_b_has_entity_id(void *ctrl, s32 entity_id);
 extern void entity_act_e_init_targets(void *ctrl);
 extern void collision_act_c_calc_head_target(
-        f32 *out_pos, CollisionActBCtrl *ctrl, CollisionActBActor *actor);
-extern void func_00140250(CollisionActBActor *actor, f32 *pos);
+        f32 *out_pos, CollisionActBCtrl *ctrl, ModelInstance *actor);
+extern void func_00140250(ModelInstance *actor, f32 *pos);
 extern void func_001407F0(CollisionActBCtrl *ctrl_a, CollisionActBCtrl *ctrl_b);
 
-void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, CollisionActBActor *actor) {
+void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, ModelInstance *actor) {
     f32 target_pos[4];
     f32 angle;
     f32 wrapped_yaw;
@@ -45,7 +45,7 @@ void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, CollisionActBActor *acto
     func_00140250(actor, target_pos);
     func_00130D68(actor, 0x17, 0x16, D_0032FEA0, 0.0f);
     func_00130D68(actor, 0x18, 0x17, D_0032FEB0, 0.0f);
-    if (Vec_DistanceXZ(actor->model[24].mat[3], ctrl->target_pos) <= D_0035BB80) {
+    if (Vec_DistanceXZ(actor->bones[24].mat[3], ctrl->target_pos) <= D_0035BB80) {
         angle = entity_w31_a_calc_bone_aim_yaw_wrapped(actor, 0x17, ctrl->target_pos) + TWO_PI;
         ctrl->idle_timer += 1;
         wrapped_yaw = (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI;
@@ -57,7 +57,7 @@ void collision_act_b_boss_idle(CollisionActBCtrl *ctrl, CollisionActBActor *acto
     }
 }
 
-void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *actor) {
+void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, ModelInstance *actor) {
     f32 world_pos[4];
     f32 offset_vec[4];
     f32 aim_pos[4];
@@ -76,7 +76,7 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *ac
     /* fall through */
     case 1:
         ctrl->aim_z_offset *= D_0035BB74;
-        if (Vec_DistanceXZ(ctrl->target_pos, actor->model[17].mat[3]) < D_0035BB50) {
+        if (Vec_DistanceXZ(ctrl->target_pos, actor->bones[17].mat[3]) < D_0035BB50) {
             ctrl->aim_z_offset = -D_0035BB40;
         }
 
@@ -95,10 +95,10 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *ac
             src_pos[1] = aim_y;
             src_pos[2] = ctrl->aim_pos[2];
             src_pos[3] = 0.0f;
-            entity_calc_pitch_yaw_angles(angles, actor->model[24].mat[3], src_pos);
+            entity_calc_pitch_yaw_angles(angles, actor->bones[24].mat[3], src_pos);
             angle = angles[1] + TWO_PI;
             angles[1] = (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI;
-            func_0012C360(ctrl, 0x88, 0, actor->model[24].mat[3], angles);
+            func_0012C360(ctrl, 0x88, 0, actor->bones[24].mat[3], angles);
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }
@@ -139,8 +139,8 @@ void collision_act_b_boss_attack(CollisionActBCtrl *ctrl, CollisionActBActor *ac
     offset_vec[1] = ctrl->aim_z_offset;
     offset_vec[2] = -ctrl->aim_y_offset;
     offset_vec[3] = 0.0f;
-    Vector_ApplyMatrix(world_pos, actor->model[23].mat, offset_vec);
-    Vector_Add(world_pos, world_pos, actor->model[23].mat[3]);
+    Vector_ApplyMatrix(world_pos, actor->bones[23].mat, offset_vec);
+    Vector_Add(world_pos, world_pos, actor->bones[23].mat[3]);
     func_00140250(actor, world_pos);
     entity_aim_bone_euler(actor, 0x18, 0x17, aim_pos, D_0032FEB0);
 }
@@ -189,7 +189,7 @@ void collision_act_b_sync_part_hp(CollisionActBCtrl *dst, CollisionActBCtrl *src
     }
 }
 
-void collision_act_b_boss_on_die(CollisionActBCtrl *ctrl, CollisionActBActor *actor) {
+void collision_act_b_boss_on_die(CollisionActBCtrl *ctrl, ModelInstance *actor) {
     f32 bone_pos[4];
     f32 aim_pos[4];
 
@@ -202,7 +202,7 @@ void collision_act_b_boss_on_die(CollisionActBCtrl *ctrl, CollisionActBActor *ac
         entity_w31_d_queue_step_handler(ctrl, collision_act_b_boss_idle);
     }
 
-    Vector_Copy(bone_pos, actor->model[23].mat[3]);
+    Vector_Copy(bone_pos, actor->bones[23].mat[3]);
     bone_pos[1] += ctrl->velocity[1];
     ctrl->velocity[1] *= D_0035BB64;
     func_00140250(actor, bone_pos);

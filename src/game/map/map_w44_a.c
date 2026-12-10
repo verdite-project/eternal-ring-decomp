@@ -1,6 +1,7 @@
 /* Guardian controller reset and chase step helpers (0x0014BD50 - 0x0014BF40). */
 #include "common.h"
 #include "map/map_w44_a.h"
+#include "actor.h"
 
 extern void Vector_Normalize(void *dst, void *src);
 extern void Vector_Subtract(void *out, void *lhs, void *rhs);
@@ -20,7 +21,7 @@ void map_w44_a_reset_timers(MapW44AGuardianCtrl *ctrl) {
     ctrl->fx_timer_b = 0;
 }
 
-s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, MapW44AActor *actor) {
+s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, ModelInstance *actor) {
     f32 dir[4];
     s32 result;
     u16 state_id;
@@ -31,7 +32,7 @@ s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, MapW44AActor *actor
     dir[1] = 0.0f;
     Vector_Normalize(dir, dir);
     ctrl->fx_timer_b += 1;
-    state_id = actor->model[0].frame_timer;
+    state_id = actor->bones[0].frame_timer;
     entity_act_c_blend_channels(ctrl, 3, 1, ctrl->fx_timer_b, 8, 1, 0.3f);
     switch (ctrl->work_timer) {
     case 0:

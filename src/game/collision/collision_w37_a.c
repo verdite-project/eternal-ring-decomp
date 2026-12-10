@@ -23,7 +23,7 @@ extern s32 entity_play_sfx_1c6(void *slot);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 
-void collision_w37_a_fall_step(CollisionW37ACtrl *ctrl, CollisionW37AActor *actor) {
+void collision_w37_a_fall_step(CollisionW37ACtrl *ctrl, ModelInstance *actor) {
     f32 next_vel_y;
 
     if (ctrl->step_state == 0) {
@@ -43,7 +43,7 @@ void collision_w37_a_fall_step(CollisionW37ACtrl *ctrl, CollisionW37AActor *acto
     }
 }
 
-void collision_w37_a_wing_flap_update(CollisionW37ACtrl *ctrl, CollisionW37AActor *actor) {
+void collision_w37_a_wing_flap_update(CollisionW37ACtrl *ctrl, ModelInstance *actor) {
     s32 step_a;
     s32 step_b;
     f32 angle_a;
@@ -58,7 +58,7 @@ void collision_w37_a_wing_flap_update(CollisionW37ACtrl *ctrl, CollisionW37AActo
         step_b = entity_rand_range(0x2A, 0x3C);
         angle_a = entity_ping_pong_deg(&ctrl->wing_angle_a, &ctrl->wing_dir_a, step_a, -0xA, 0x32);
         angle_b = entity_ping_pong_deg(&ctrl->wing_angle_b, &ctrl->wing_dir_b, step_b, -0xA, 0x32);
-        model = actor->model;
+        model = actor->bones;
         model[2].rot[1] = angle_a;
         model[35].rot[1] = -angle_a;
         model[3].rot[1] = angle_b;
@@ -87,14 +87,14 @@ void collision_w37_a_stop_voice(CollisionW37ACtrl *ctrl, s32 stop_flag) {
     entity_free_voice(ctrl, stop_flag);
 }
 
-void collision_w37_a_ease_wing_rot(CollisionW37AActor *actor, s32 bone_idx, f32 rate) {
+void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate) {
     CollisionW37AKeyframe *keyframe;
     Bone *bone;
     f32 rot_x;
     f32 rot_z;
 
-    keyframe = actor->anim_bank->tracks[0]->keyframes;
-    bone = &actor->model[bone_idx];
+    keyframe = ((CollisionW37AAnimBank *)actor->anim_bank)->tracks[0]->keyframes;
+    bone = &actor->bones[bone_idx];
     rot_x = bone->rot[0];
     rot_z = bone->rot[2];
     bone->rot[0] = rot_x + ((keyframe->rot[0] - rot_x) * rate);
@@ -106,10 +106,10 @@ void collision_w37_a_set_wings_active(CollisionW37ACtrl *ctrl, s32 active) {
 
     ctrl->track_flag = active;
     flag = active != 0;
-    ctrl->actor->model[2].skip_anim = flag;
-    ctrl->actor->model[4].skip_anim = flag;
-    ctrl->actor->model[3].skip_anim = flag;
-    ctrl->actor->model[35].skip_anim = flag;
+    ctrl->actor->bones[2].skip_anim = flag;
+    ctrl->actor->bones[4].skip_anim = flag;
+    ctrl->actor->bones[3].skip_anim = flag;
+    ctrl->actor->bones[35].skip_anim = flag;
 }
 
 void collision_w37_a_init_serpent(CollisionW37ACtrl *ctrl) {

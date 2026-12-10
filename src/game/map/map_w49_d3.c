@@ -1,13 +1,14 @@
 /* Map stalker swim step and guardian initialization (0x0014B0F8 - 0x0014B338). */
 #include "common.h"
 #include "map/map_w49_d.h"
+#include "actor.h"
 
 // match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(
         MapW49DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
-extern s32 entity_act_c_is_anim_finished(MapW49DActor *actor, s32 channel, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern void entity_act_c_set_bone_channel_mask_range(
-        MapW49DActor *actor, s32 start_bone, s32 end_bone, s32 mask);
+        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_w30_e_is_target_visible(MapW49DCtrl *ctrl);
 extern f32 entity_w31_d_move_forward_xz_velocity(MapW49DCtrl *ctrl, f32 speed, f32 max_speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
@@ -19,7 +20,7 @@ extern void map_guardian_action_idle(MapW49DCtrl *ctrl);
 extern void map_guardian_cleanup(MapW49DCtrl *ctrl);
 extern void map_guardian_on_hit(MapW49DCtrl *ctrl);
 
-s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, MapW49DActor *actor, s32 sync_sub) {
+s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, ModelInstance *actor, s32 sync_sub) {
     s32 done;
     s32 anim_id;
     s32 step;
@@ -54,7 +55,7 @@ s32 map_w49_d_stalker_swim_step(MapW49DCtrl *ctrl, MapW49DActor *actor, s32 sync
         }
     } break;
     case 2:
-        if (actor->model[0].frame_timer < 0x1FU) {
+        if (actor->bones[0].frame_timer < 0x1FU) {
             entity_w31_d_turn_toward_target(ctrl, 50.0f);
             entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BDDC, D_0035BDE0);
         } else if (entity_act_c_is_anim_finished(actor, 0, anim_id) != 0) {

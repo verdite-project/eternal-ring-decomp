@@ -1,9 +1,10 @@
 /* Player/unit alert state initialization callback. */
 #include "player/player_ops.h"
+#include "actor.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w46_b_is_parent_alert_type(PlayerCtrl *ctrl);
-extern void func_00134488(PlayerCtrl *ctrl, PlayerActor *actor);
+extern void func_00134488(PlayerCtrl *ctrl, ModelInstance *actor);
 
 void player_init_alert(PlayerCtrl *ctrl) {
     u64 flag = (u64)0x8000 << 34;

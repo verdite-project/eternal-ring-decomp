@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w29_b.h"
 #include "sdk/string.h"
+#include "actor.h"
 
 s32 effect_w29_b_copy_target_pos(EffectW29BSpell *spell) {
     EffectW29BActorSlot *target = spell->target;
@@ -44,7 +45,7 @@ s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y) {
 void effect_w29_b_init_actor_target(
         f32 *pos, EffectW29BDamageTarget *target, EffectW29BActorSlot *actor_slot) {
     if (actor_slot != NULL) {
-        EffectW29BActorMeta *meta = actor_slot->actor->meta;
+        EffectW29BActorMeta *meta = ((EffectW29BActorMeta *)actor_slot->actor->data);
 
         target->pos = pos;
         target->resist_table = meta->resist_table;
@@ -87,13 +88,13 @@ void effect_w29_b_max_actor_rank(EffectW29BActorSlot *actor_slot, s32 value) {
 }
 
 f32 effect_w29_b_get_actor_resist(EffectW29BActorSlot *actor_slot, s32 index) {
-    return actor_slot->actor->meta->resist_table[index];
+    return ((EffectW29BActorMeta *)actor_slot->actor->data)->resist_table[index];
 }
 
 s32 effect_w29_b_get_target_bounds(
         EffectW29BSpell *spell, f32 *out_radius, f32 *out_half_height, f32 scale) {
     EffectW29BActorSlot *target = spell->target;
-    EffectW29BActorData *actor;
+    ModelInstance *actor;
     f32 half_height;
     f32 radius;
 

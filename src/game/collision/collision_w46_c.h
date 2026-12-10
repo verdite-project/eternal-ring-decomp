@@ -3,19 +3,12 @@
 #define ER_COLLISION_COLLISION_W46_C_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x7C]; /* 0x0B0 */
-    f32 range_limit; /* 0x12C */
-} CollisionW46CActor;
+#include "actor.h"
 
 typedef struct CollisionW46CCtrl CollisionW46CCtrl;
 
 struct CollisionW46CCtrl {
-    CollisionW46CActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0A]; /* 0x004 */
     s8 phase; /* 0x00E */
     s8 sub_phase; /* 0x00F */
@@ -59,8 +52,8 @@ struct CollisionW46CCtrl {
 
 void collision_w46_c_init_boss_part(CollisionW46CCtrl *ctrl);
 void collision_w46_c_flyer_init(CollisionW46CCtrl *ctrl);
-void collision_w46_c_flyer_turn_back(CollisionW46CCtrl *ctrl, CollisionW46CActor *actor);
-void collision_w46_c_flyer_chase(CollisionW46CCtrl *ctrl, CollisionW46CActor *actor);
+void collision_w46_c_flyer_turn_back(CollisionW46CCtrl *ctrl, ModelInstance *actor);
+void collision_w46_c_flyer_chase(CollisionW46CCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BB8C;
 extern f32 D_0035BB90;

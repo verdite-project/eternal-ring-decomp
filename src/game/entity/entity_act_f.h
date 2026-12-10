@@ -6,19 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *bones; /* 0x0E0 */
-    u8 pad_E4[0x4C]; /* 0x0E4 */
-    f32 clip_dist; /* 0x130 */
-    u8 pad_134[0x13]; /* 0x134 */
-    u8 anim_flags; /* 0x147 */
-} EntityActFActor;
-
-typedef struct {
-    EntityActFActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[4]; /* 0x004 */
     s8 hit_flag; /* 0x008 */
     u8 pad_09[7]; /* 0x009 */
@@ -114,12 +102,12 @@ extern f32 cosf(f32 angle);
 extern f32 sinf(f32 angle);
 extern void Vector_Copy(f32 *dst, f32 *src);
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
-extern void entity_actor_move_forward(EntityActFActor *actor, f32 speed);
-extern void entity_actor_move_strafe(EntityActFActor *actor, f32 strafe_speed, f32 forward_speed);
+extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
+extern void entity_actor_move_strafe(ModelInstance *actor, f32 strafe_speed, f32 forward_speed);
 extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern s32 entity_ctrl_get_target_band(EntityActFCtrl *ctrl);
 extern f32 entity_ctrl_dist_xz_to_target(EntityActFCtrl *ctrl);
-extern s32 entity_motion_op_b540(EntityActFActor *actor, s32 anim_id, s32 flags);
+extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b6b0(EntityActFCtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
@@ -128,7 +116,7 @@ extern s32 entity_motion_op_b890(
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b930(
         EntityActFCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(EntityActFActor *actor, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern s32 entity_rand_signed_range(s32 min_val, s32 max_val);
 extern f32 entity_ping_pong_deg(
         s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
@@ -136,7 +124,7 @@ extern f32 entity_ping_pong_deg(
 extern u8 entity_alloc_voice(EntityActFCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern s32 entity_try_apply(EntityActFCtrl *ctrl, s32 mode);
 extern s32 effect_push_step_primary(EntityActFCtrl *ctrl, s32 anim_base);
-extern void entity_act_c_step_ctrl(EntityActFCtrl *ctrl, EntityActFActor *actor);
+extern void entity_act_c_step_ctrl(EntityActFCtrl *ctrl, ModelInstance *actor);
 extern f32 entity_w36_h_clamp_y(EntityActFCtrl *ctrl, f32 target_y);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EntityActFCtrl *ctrl, f32 *pos);
 extern f32 entity_w31_a_calc_target_yaw_diff(EntityActFCtrl *ctrl, f32 *pos);
@@ -155,20 +143,19 @@ extern void *entity_w31_d_get_step_handler(EntityActFCtrl *ctrl);
 extern s32 entity_w41_b_set_band_step_handler(
         EntityActFCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern f32 entity_act_d_sin_quarter_turn(s32 elapsed, s32 duration);
-extern void entity_w42_h_select_band_action(EntityActFCtrl *ctrl, EntityActFActor *actor);
-extern void func_00133458(EntityActFCtrl *ctrl, EntityActFActor *actor);
-extern void func_00133A60(EntityActFCtrl *ctrl, EntityActFActor *actor);
-extern void entity_w44_e_death_fall(EntityActFCtrl *ctrl, EntityActFActor *actor);
+extern void entity_w42_h_select_band_action(EntityActFCtrl *ctrl, ModelInstance *actor);
+extern void func_00133458(EntityActFCtrl *ctrl, ModelInstance *actor);
+extern void func_00133A60(EntityActFCtrl *ctrl, ModelInstance *actor);
+extern void entity_w44_e_death_fall(EntityActFCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_setup_callbacks(EntityActFCtrl *ctrl);
-void entity_act_f_idle_turn(EntityActFCtrl *ctrl, EntityActFActor *actor);
-void entity_act_f_select_next(EntityActFCtrl *ctrl, EntityActFActor *actor);
-void entity_act_f_strafe_circle(EntityActFCtrl *ctrl, EntityActFActor *actor);
-void entity_act_f_dash_attack(EntityActFCtrl *ctrl, EntityActFActor *actor);
+void entity_act_f_idle_turn(EntityActFCtrl *ctrl, ModelInstance *actor);
+void entity_act_f_select_next(EntityActFCtrl *ctrl, ModelInstance *actor);
+void entity_act_f_strafe_circle(EntityActFCtrl *ctrl, ModelInstance *actor);
+void entity_act_f_dash_attack(EntityActFCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_launch_jump(EntityActFCtrl *ctrl);
-void entity_act_f_on_hit_a(EntityActFCtrl *ctrl, EntityActFActor *actor);
+void entity_act_f_on_hit_a(EntityActFCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_on_hit_bc(EntityActFCtrl *ctrl);
-void entity_act_f_retreat(EntityActFCtrl *ctrl, EntityActFActor *actor);
-s32 entity_act_f_jump_arc(
-        EntityActFCtrl *ctrl, EntityActFActor *actor, EntityActFAttackParam *param);
+void entity_act_f_retreat(EntityActFCtrl *ctrl, ModelInstance *actor);
+s32 entity_act_f_jump_arc(EntityActFCtrl *ctrl, ModelInstance *actor, EntityActFAttackParam *param);
 void entity_act_f_init_wings(EntityActFCtrl *ctrl);
 #endif

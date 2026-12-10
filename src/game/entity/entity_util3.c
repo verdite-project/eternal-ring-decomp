@@ -3,14 +3,15 @@
 #include "entity/entity_util.h"
 #include "math/vu0.h"
 #include "sdk/math.h"
+#include "actor.h"
 
-extern void entity_w31_a_build_actor_view_matrix(EntityUtilActor *actor);
+extern void entity_w31_a_build_actor_view_matrix(ModelInstance *actor);
 
 f32 entity_ctrl_add_forward_xz_vel(EntityUtilCtrl *ctrl, f32 speed, f32 max_speed) {
     f32 world_delta[4];
     f32 local_delta[4];
     f32 flipped[4];
-    EntityUtilActor *actor;
+    ModelInstance *actor;
     f32 *velocity;
     f32 xz_speed;
 
@@ -41,7 +42,7 @@ f32 entity_ctrl_add_strafe_xz_vel(
     f32 world_delta[4];
     f32 local_delta[4];
     f32 flipped[4];
-    EntityUtilActor *actor;
+    ModelInstance *actor;
     f32 xz_speed;
     f32 scale;
 
@@ -69,7 +70,7 @@ f32 entity_ctrl_add_strafe_xz_vel(
 }
 
 s32 entity_ctrl_apply_vertical_step(EntityUtilCtrl *ctrl, f32 delta_y) {
-    EntityUtilActor *actor;
+    ModelInstance *actor;
 
     actor = ctrl->actor;
     ctrl->flags &= 0xFD;

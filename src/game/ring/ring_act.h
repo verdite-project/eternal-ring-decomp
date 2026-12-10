@@ -29,11 +29,6 @@ typedef struct {
 } RingActTargetStats;
 
 typedef struct {
-    u8 pad_00[0x11C];
-    RingActTargetStats *stats;
-} RingActTargetActor;
-
-typedef struct {
     u32 pad_00;
     f32 pos_x;
     f32 pos_y;

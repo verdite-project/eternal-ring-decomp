@@ -14,7 +14,7 @@ u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model) {
         arena_ptr += 0x10 - unaligned;
     }
 
-    model->part_nodes = (Bone *)arena_ptr;
+    model->bones = (Bone *)arena_ptr;
     arena_ptr += model->part_count * sizeof(Bone);
 
     return arena_ptr;

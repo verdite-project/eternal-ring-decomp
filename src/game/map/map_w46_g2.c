@@ -1,6 +1,7 @@
 /* Guardian entity initialization handler (0x00145120 - 0x00145207). */
 #include "common.h"
 #include "map/map_w46_g.h"
+#include "actor.h"
 
 extern void entity_act_c_set_bone_channel_mask_range(
         void *actor, s32 start_bone, s32 end_bone, s32 mask);
@@ -14,7 +15,7 @@ extern void map_zone_b_on_die(void *ctrl, void *target);
 extern void map_zone_b_on_hit(void *ctrl);
 
 void map_w46_g_guardian_init(MapW46GCtrl *ctrl) {
-    MapW46GActor *actor;
+    ModelInstance *actor;
 
     ctrl->active_flag = 0;
     ctrl->move_flag = 0;
@@ -28,8 +29,8 @@ void map_w46_g_guardian_init(MapW46GCtrl *ctrl) {
     ctrl->can_react_a = map_w35_j_can_react_a;
     ctrl->can_react_b = map_w35_j_can_react_b;
     ctrl->check_sight = map_w35_j_check_target_in_sight;
-    if (actor->sight_range == 0.0f) {
-        actor->sight_range = 1500.0f;
+    if (actor->clip_dist == 0.0f) {
+        actor->clip_dist = 1500.0f;
     }
 
     ctrl->channel_mask_a = 0x3A;

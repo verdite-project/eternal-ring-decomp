@@ -1,16 +1,17 @@
 /* Map zone C parent queries and beam initialization (0x00150240 - 0x0015034F). */
 #include "common.h"
 #include "map/map_zone_c.h"
+#include "actor.h"
 
 extern s32 entity_act_d_has_parent_id(MapZoneCCtrl *ctrl, s32 target_id);
 extern void entity_act_c_set_bone_channel_mask_range(
-        MapZoneCActor *actor, s32 start_bone, s32 end_bone, s32 mask);
+        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 effect_beam_on_trigger_a(MapZoneCCtrl *ctrl);
 extern s32 effect_beam_on_trigger_b(MapZoneCCtrl *ctrl);
 extern void effect_free_voice_cb(MapZoneCCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
 extern void func_00150350(MapZoneCCtrl *ctrl);
-extern void map_w47_a_guardian_aim_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor);
+extern void map_w47_a_guardian_aim_update(MapZoneCCtrl *ctrl, ModelInstance *actor);
 
 s8 map_zone_c_get_parent_track_target(MapZoneCCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x11) == 0) {

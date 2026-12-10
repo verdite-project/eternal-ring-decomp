@@ -3,16 +3,12 @@
 #define ER_COLLISION_COLLISION_W36_B_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x130]; /* 0x000 */
-    f32 range_dist; /* 0x130 */
-} CollisionW36BActor;
+#include "actor.h"
 
 typedef struct CollisionW36BCtrl CollisionW36BCtrl;
 
 struct CollisionW36BCtrl {
-    CollisionW36BActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0A]; /* 0x004 */
     s8 patrol_mode; /* 0x00E */
     u8 pad_0F[0x71]; /* 0x00F */

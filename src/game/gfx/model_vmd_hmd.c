@@ -2,6 +2,7 @@
 #include "gfx/model_load.h"
 #include "core/guard_stubs.h"
 #include "sdk/stdio.h"
+#include "actor.h"
 
 u8 *Model_LoadVmdFile(char *filename, u8 *buf, ModelInstance *model) {
     if (System_GuardCheckStubA((s32)filename, (char *)buf) != 0) {

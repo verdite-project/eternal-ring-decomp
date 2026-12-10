@@ -1,6 +1,7 @@
 /* Wing-boss jump launch, hit hooks, retreat, jump arc, and wing setup (0x00133648 - 0x00133A5F). */
 #include "common.h"
 #include "entity/entity_act_f.h"
+#include "actor.h"
 
 void entity_act_f_launch_jump(EntityActFCtrl *ctrl) {
     f32 gravity;
@@ -18,7 +19,7 @@ void entity_act_f_launch_jump(EntityActFCtrl *ctrl) {
     ctrl->velocity[2] = (ctrl->target_pos[2] - ctrl->actor->pos[2]) / flight_frames;
 }
 
-void entity_act_f_on_hit_a(EntityActFCtrl *ctrl, EntityActFActor *actor) {
+void entity_act_f_on_hit_a(EntityActFCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl(ctrl, actor);
 }
 
@@ -32,7 +33,7 @@ void entity_act_f_on_hit_bc(EntityActFCtrl *ctrl) {
     }
 }
 
-void entity_act_f_retreat(EntityActFCtrl *ctrl, EntityActFActor *actor) {
+void entity_act_f_retreat(EntityActFCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         entity_motion_op_b540(actor, 0, 1);
@@ -62,7 +63,7 @@ void entity_act_f_retreat(EntityActFCtrl *ctrl, EntityActFActor *actor) {
 }
 
 s32 entity_act_f_jump_arc(
-        EntityActFCtrl *ctrl, EntityActFActor *actor, EntityActFAttackParam *param) {
+        EntityActFCtrl *ctrl, ModelInstance *actor, EntityActFAttackParam *param) {
     f32 start_pos[4];
 
     ctrl->reset_flag = 0;

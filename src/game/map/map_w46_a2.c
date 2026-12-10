@@ -1,12 +1,13 @@
 /* Enemy flyer initializer (0x00148360 - 0x001483E3). */
 #include "common.h"
 #include "map/map_w46_a.h"
+#include "actor.h"
 
 extern void enemy_flyer_idle(MapW46ACtrl *ctrl);
 extern void enemy_flyer_on_hit(MapW46ACtrl *ctrl);
 extern void enemy_flyer_on_wake(MapW46ACtrl *ctrl);
 extern void enemy_flyer_pause(MapW46ACtrl *ctrl);
-extern void entity_set_part_flag(MapW46AActor *actor, s32 index, s8 flag);
+extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 entity_w31_d_queue_step_handler(MapW46ACtrl *ctrl, void *handler);
 
 void map_w46_a_flyer_init(MapW46ACtrl *ctrl) {

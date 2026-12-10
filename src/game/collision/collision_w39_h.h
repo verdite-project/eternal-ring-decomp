@@ -6,15 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-} CollisionW39HActor;
-
-typedef struct {
-    CollisionW39HActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x20]; /* 0x004 */
     s32 action_timer; /* 0x024 */
     u8 pad_28[0x20]; /* 0x028 */
@@ -26,8 +18,8 @@ typedef struct {
     s16 wait_timer; /* 0x074 */
 } CollisionW39HCtrl;
 
-void collision_w39_h_wing_attack(CollisionW39HCtrl *ctrl, CollisionW39HActor *actor);
-void collision_w39_h_flyer_update(CollisionW39HCtrl *ctrl, CollisionW39HActor *actor);
+void collision_w39_h_wing_attack(CollisionW39HCtrl *ctrl, ModelInstance *actor);
+void collision_w39_h_flyer_update(CollisionW39HCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_003594A4;
 extern f32 D_003594B0;

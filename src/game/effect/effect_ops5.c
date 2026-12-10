@@ -23,5 +23,5 @@ void effect_beam_set_mode(EffectController *ctrl, s32 mode) {
 
 void effect_beam_play_voice(EffectController *ctrl, s32 index, s32 param_a) {
     entity_free_voice(ctrl, 0);
-    entity_alloc_voice(ctrl, index, param_a, ctrl->actor->model[9].mat[3], D_0035BF20);
+    entity_alloc_voice(ctrl, index, param_a, ctrl->actor->bones[9].mat[3], D_0035BF20);
 }

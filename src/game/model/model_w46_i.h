@@ -3,11 +3,7 @@
 #define ER_MODEL_MODEL_W46_I_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad00[0xA0]; /* 0x000 */
-    f32 rot[4]; /* 0x0A0 */
-} ModelW46IActor;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x4C]; /* 0x00 */
@@ -17,7 +13,7 @@ typedef struct {
 } ModelW46IBeam;
 
 typedef struct {
-    ModelW46IActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[0x0A]; /* 0x004 */
     s8 turn_side; /* 0x00E */
     s8 sub_phase; /* 0x00F */
@@ -30,7 +26,7 @@ typedef struct {
     s16 wait_timer; /* 0x074 */
 } ModelW46ICtrl;
 
-void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelW46IActor *target);
+void model_w46_i_sentinel_beam(ModelW46ICtrl *ctrl, ModelInstance *target);
 void model_w46_i_sentinel_on_alert(ModelW46ICtrl *ctrl);
 s32 model_w46_i_sentinel_set_beam_alpha(ModelW46ICtrl *ctrl, f32 alpha);
 

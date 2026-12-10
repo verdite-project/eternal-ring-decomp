@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_ai.h"
 #include "math/vu0.h"
+#include "actor.h"
 
 extern void entity_act_c_set_bone_channel_mask_range(
         void *actor, s32 param1, s32 param2, s32 param3);
@@ -17,7 +18,7 @@ extern s32 entity_w41_b_set_band_step_handler(
 extern s32 entity_w41_b_has_entity_id(EntityAiCtrl *ctrl, s32 entity_id);
 extern f32 entity_act_d_sin_quarter_turn(s32 timer, s32 duration);
 extern void entity_act_e_deactivate(EntityAiCtrl *ctrl);
-extern void enemy_w48_f_caster_decide(EntityAiCtrl *ctrl, EntityAiActor *actor);
+extern void enemy_w48_f_caster_decide(EntityAiCtrl *ctrl, ModelInstance *actor);
 
 s32 entity_sentinel_check_owner_hit(EntityAiCtrl *ctrl, EntityAiHitInfo *hit) {
     EntityAiCtrl *cur;
@@ -54,7 +55,7 @@ void entity_sentinel_on_hit(EntityAiCtrl *ctrl) {
     }
 }
 
-void entity_sentinel_on_die(EntityAiCtrl *ctrl, EntityAiActor *actor) {
+void entity_sentinel_on_die(EntityAiCtrl *ctrl, ModelInstance *actor) {
     f32 progress;
     f32 scale;
 
@@ -88,7 +89,7 @@ void entity_sentinel_advance_offset(EntityAiCtrl *ctrl) {
     ctrl->offset_y = D_003302F0[idx].y;
 }
 
-void entity_ai_aim_at_target(EntityAiCtrl *ctrl, EntityAiActor *actor, f32 turn_rate) {
+void entity_ai_aim_at_target(EntityAiCtrl *ctrl, ModelInstance *actor, f32 turn_rate) {
     f32 mat[4][4];
     f32 offset[4];
     f32 world_pos[4];

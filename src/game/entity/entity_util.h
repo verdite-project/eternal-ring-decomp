@@ -7,22 +7,10 @@
 #include "actor.h"
 
 typedef struct EntityUtilCtrl EntityUtilCtrl;
-
-typedef struct {
-    u8 pad_00[0x0C]; /* 0x00 */
-    EntityUtilCtrl *ctrl; /* 0x0C */
-    u8 pad_10[0x40]; /* 0x10 */
-    f32 world_mat[4][4]; /* 0x50 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 pad_B0[0x30]; /* 0xB0 */
-    Bone *bones; /* 0xE0 */
-} EntityUtilActor;
-
-typedef void (*EntityUtilStepFn)(EntityUtilCtrl *ctrl, EntityUtilActor *actor);
+typedef void (*EntityUtilStepFn)(EntityUtilCtrl *ctrl, ModelInstance *actor);
 
 struct EntityUtilCtrl {
-    EntityUtilActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 entity_id; /* 0x004 */
     u8 pad_06[0x4A]; /* 0x006 */
     f32 height_offset; /* 0x050 */
@@ -71,11 +59,11 @@ typedef struct {
     f32 rate_z; /* 0x08 */
 } EntityTurnRates;
 
-s32 entity_get_bone_target_band(EntityUtilActor *actor, s32 bone_idx, EntityTargetRange *range);
+s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTargetRange *range);
 void entity_dir_from_player(f32 *out_dir, f32 *pos);
-void entity_actor_move_local(EntityUtilActor *actor, f32 *local_delta);
-void entity_actor_move_forward(EntityUtilActor *actor, f32 speed);
-void entity_actor_move_strafe(EntityUtilActor *actor, f32 strafe_speed, f32 forward_speed);
+void entity_actor_move_local(ModelInstance *actor, f32 *local_delta);
+void entity_actor_move_forward(ModelInstance *actor, f32 speed);
+void entity_actor_move_strafe(ModelInstance *actor, f32 strafe_speed, f32 forward_speed);
 f32 entity_set_velocity_toward(EntityUtilCtrl *ctrl, f32 *target_pos, f32 speed);
 f32 entity_ctrl_add_local_velocity(EntityUtilCtrl *ctrl, f32 *local_delta, f32 max_speed);
 f32 entity_clamp_vector_length(f32 *vec, f32 max_len);
@@ -87,9 +75,9 @@ s32 entity_lerp_actor_yaw(
         EntityUtilCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
 void entity_turn_toward_pos(EntityUtilCtrl *ctrl, f32 *target_pos, f32 turn_rate);
 void entity_build_xz_basis(f32 (*out_mat)[4], f32 *from_pos, f32 *to_pos);
-void entity_aim_bone_euler(EntityUtilActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
+void entity_aim_bone_euler(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         EntityTurnRates *rates);
-void entity_aim_bone_clamped_deg(EntityUtilActor *actor, s32 bone_idx, s32 parent_idx,
+void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, f32 *limits_deg, f32 rate);
 void entity_calc_aim_euler(f32 *out_euler, Bone *parent_bone, f32 *local_offset, f32 *target_pos,
         EntityAimLimits *limits);

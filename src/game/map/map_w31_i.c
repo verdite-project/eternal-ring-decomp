@@ -5,14 +5,14 @@
 
 extern f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta);
 extern void entity_act_h_ease_f32_clamped(f32 *value, f32 target, f32 rate_up, f32 rate_down);
-extern void entity_actor_move_forward(MapW31IActor *actor, f32 speed);
+extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(MapW31ICtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
 extern f32 entity_ping_pong_deg(
         s32 *angle_deg, s32 *dir_sign, s32 step_deg, s32 min_deg, s32 max_deg);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void *entity_w31_d_get_step_handler(MapW31ICtrl *ctrl);
-extern void func_0014E258(MapW31ICtrl *ctrl, MapW31IActor *actor);
+extern void func_0014E258(MapW31ICtrl *ctrl, ModelInstance *actor);
 
 void map_w31_i_step_move_speed(MapW31ICtrl *ctrl) {
     s32 next_timer;
@@ -67,7 +67,7 @@ void map_w31_i_set_cb_c_if_changed(MapW31ICtrl *ctrl, MapW31ICallbackFn callback
     }
 }
 
-void map_w31_i_update_flyer(MapW31ICtrl *ctrl, MapW31IActor *actor) {
+void map_w31_i_update_flyer(MapW31ICtrl *ctrl, ModelInstance *actor) {
     f32 pitch;
     f64 abs_pitch;
 
@@ -102,7 +102,7 @@ void map_w31_i_update_flyer(MapW31ICtrl *ctrl, MapW31IActor *actor) {
     }
 }
 
-void map_w31_i_update_wings(MapW31IActor *actor) {
+void map_w31_i_update_wings(ModelInstance *actor) {
     Bone *model;
     f32 neg_angle;
 
@@ -112,7 +112,7 @@ void map_w31_i_update_wings(MapW31IActor *actor) {
     }
 
     neg_angle = -D_0035BEC4;
-    model = actor->model;
+    model = actor->bones;
     model[4].rot[1] = D_0035BEC4;
     model[5].rot[1] = D_0035BEC4;
     model[3].rot[1] = neg_angle;

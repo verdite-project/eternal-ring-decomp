@@ -1,11 +1,12 @@
 /* Script-driven guard entity alert and attack states (part 4: 0x0013BA50 - 0x0013BD28). */
 #include "common.h"
 #include "script/script_behav.h"
+#include "actor.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ScriptBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(ScriptBehavActor *actor, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void func_0012F9C0(ScriptBehavCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ScriptBehavCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
@@ -19,7 +20,7 @@ extern s32 entity_w31_d_queue_step_handler(ScriptBehavCtrl *ctrl, void *handler)
 extern s32 entity_w41_b_set_band_step_handler(
         ScriptBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 
-void script_behav_guard_alert(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor) {
+void script_behav_guard_alert(ScriptBehavCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         ctrl->timer_10 = entity_rand_range(0xB4, 0x12C);
@@ -63,7 +64,7 @@ void script_behav_guard_alert(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor) {
     }
 }
 
-void script_behav_guard_attack(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor) {
+void script_behav_guard_attack(ScriptBehavCtrl *ctrl, ModelInstance *actor) {
     s16 state;
 
     state = ctrl->step_state;
@@ -71,11 +72,11 @@ void script_behav_guard_attack(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 4, 0, D_003594E0) != 0) {
-            if (actor->model[0].frame_timer >= 0x1E) {
+            if (actor->bones[0].frame_timer >= 0x1E) {
                 ctrl->hit_flag = 0;
                 ctrl->step_state++;
                 ctrl->wait_limit = 0;
-            } else if (actor->model[0].frame_timer == 0xF) {
+            } else if (actor->bones[0].frame_timer == 0xF) {
                 func_0012F9C0(ctrl, 2);
             }
 

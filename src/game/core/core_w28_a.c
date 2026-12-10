@@ -1,8 +1,9 @@
 /* Static animation pack binding helper. */
 #include "common.h"
 #include "core/core_w28_a.h"
+#include "actor.h"
 
-u8 *core_w28_a_bind_anim_pack_static(u8 *data, CoreW28AModelInstance *model) {
+u8 *core_w28_a_bind_anim_pack_static(u8 *data, ModelInstance *model) {
     CoreW28AAnimPackHeader *pack;
     CoreW28AAnimPackHeader *pack_loop;
     u8 *cursor;
@@ -14,7 +15,7 @@ u8 *core_w28_a_bind_anim_pack_static(u8 *data, CoreW28AModelInstance *model) {
     pack_loop = (CoreW28AAnimPackHeader *)cursor;
     cursor += sizeof(CoreW28AAnimPackHeader);
     cursor += pack->anim_count * sizeof(CoreW28AAnimPackEntry);
-    model->anim = &D_002044E0;
+    model->anim_bank = (AnimBank *)&D_002044E0;
     Memory_ZeroWords(&D_002044E0, sizeof(CoreW28AAnimState) / sizeof(u32));
     if (pack->anim_count != 0) {
         do {

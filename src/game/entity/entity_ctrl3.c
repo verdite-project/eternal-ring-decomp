@@ -4,6 +4,7 @@
 #include "math/vec_math.h"
 #include "math/vu0.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 extern f64 fabs(f64 value);
 extern f32 entity_w31_a_calc_target_yaw_diff(EntityCtrl *ctrl, f32 *pos);
@@ -15,7 +16,7 @@ f32 entity_ctrl_abs_target_angle(EntityCtrl *ctrl, f32 *pos) {
 }
 
 f32 entity_ctrl_yaw_diff_to_target(EntityCtrl *ctrl) {
-    EntityCtrlActor *actor;
+    ModelInstance *actor;
     f32 yaw;
     f32 angle;
 
@@ -27,7 +28,7 @@ f32 entity_ctrl_yaw_diff_to_target(EntityCtrl *ctrl) {
 }
 
 f32 entity_ctrl_abs_yaw_diff_to_target(EntityCtrl *ctrl) {
-    EntityCtrlActor *actor;
+    ModelInstance *actor;
     f32 yaw;
     f32 angle;
 
@@ -47,7 +48,7 @@ f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos) {
     return atan2f(diff[0], diff[2]);
 }
 
-f32 entity_actor_yaw_diff_to_pos(EntityCtrlActor *actor, f32 *target_pos) {
+f32 entity_actor_yaw_diff_to_pos(ModelInstance *actor, f32 *target_pos) {
     f32 diff[4];
     f32 angle;
 
@@ -58,7 +59,7 @@ f32 entity_actor_yaw_diff_to_pos(EntityCtrlActor *actor, f32 *target_pos) {
             (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI, actor->rot[1]);
 }
 
-f32 entity_actor_yaw_turn_sign(EntityCtrlActor *actor, f32 *target_pos) {
+f32 entity_actor_yaw_turn_sign(ModelInstance *actor, f32 *target_pos) {
     f32 diff[4];
     f32 angle;
     f32 delta;
@@ -78,7 +79,7 @@ f32 entity_actor_yaw_turn_sign(EntityCtrlActor *actor, f32 *target_pos) {
     return 1.0f;
 }
 
-f32 entity_actor_yaw_turn_step(EntityCtrlActor *actor, f32 *target_pos, f32 step) {
+f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step) {
     f32 diff[4];
     f32 angle;
     f32 delta;

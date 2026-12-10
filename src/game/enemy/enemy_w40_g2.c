@@ -1,8 +1,9 @@
 /* Wyvern tail aim update handler (0x00157258 - 0x001573CB). */
 #include "common.h"
 #include "enemy/enemy_w40_g.h"
+#include "actor.h"
 
-void enemy_w40_g_update_tail_aim(EnemyW40GCtrl *ctrl, EnemyW40GActor *actor) {
+void enemy_w40_g_update_tail_aim(EnemyW40GCtrl *ctrl, ModelInstance *actor) {
     f32 aim_pos[4];
     f64 abs_yaw;
     f32 yaw;

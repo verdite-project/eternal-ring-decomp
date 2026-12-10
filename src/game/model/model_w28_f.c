@@ -29,7 +29,7 @@ extern void entity_w30_e_spawn_aimed_spell_at_offset(
         ModelW28FCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
 extern void entity_w31_a_update_actor_matrices(void *actor);
 extern f32 entity_w31_a_calc_bone_aim_yaw_wrapped(
-        ModelW28FActor *actor, s32 bone_idx, f32 *target_pos);
+        ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 extern void func_0012F9C0(ModelW28FCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ModelW28FCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_w44_e_set_forward_velocity(ModelW28FCtrl *ctrl, f32 param);
@@ -40,18 +40,18 @@ extern f32 entity_w31_d_turn_toward_target(ModelW28FCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(ModelW28FCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ModelW28FCtrl *ctrl, void *handler);
 extern void model_w41_d_idle_or_approach(ModelW28FCtrl *ctrl);
-extern void model_w41_d_patrol(ModelW28FCtrl *ctrl, ModelW28FActor *target);
+extern void model_w41_d_patrol(ModelW28FCtrl *ctrl, ModelInstance *target);
 extern void model_w32_a_reset_turn(ModelW28FCtrl *ctrl);
-extern s32 model_w32_a_step_turn_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-extern void model_w32_a_aim_head(ModelW28FCtrl *ctrl, ModelW28FActor *target);
-extern void model_w32_a_aim_jaw(ModelW28FCtrl *ctrl, ModelW28FActor *target);
+extern s32 model_w32_a_step_turn_cycle(ModelW28FCtrl *ctrl, ModelInstance *target);
+extern void model_w32_a_aim_head(ModelW28FCtrl *ctrl, ModelInstance *target);
+extern void model_w32_a_aim_jaw(ModelW28FCtrl *ctrl, ModelInstance *target);
 // match: caller uses s32 return without module-private ModelW43HStepFn typedef
 extern s32 model_w43_h_queue_band_step_handler(
         ModelW28FCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void model_w32_a_play_step_sfx_on_frames(ModelW28FCtrl *ctrl, s32 frame_a, s32 frame_b);
 extern void model_w32_a_set_sub_handler(ModelW28FCtrl *ctrl, void *sub_handler);
 
-void model_w28_f_walk_approach(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_walk_approach(ModelW28FCtrl *ctrl, ModelInstance *target) {
     ctrl->active_flag = 1;
     switch (ctrl->step_state) {
     case 0:
@@ -76,7 +76,7 @@ void model_w28_f_walk_approach(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     }
 }
 
-void model_w28_f_turn_to_target(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_turn_to_target(ModelW28FCtrl *ctrl, ModelInstance *target) {
     switch (ctrl->step_state) {
     case 0:
         model_w32_a_reset_turn(ctrl);
@@ -92,7 +92,7 @@ void model_w28_f_turn_to_target(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     }
 }
 
-void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         ctrl->attack_timer = 0;
         ctrl->step_state += 1;
@@ -101,7 +101,7 @@ void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
 
     if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, D_003593FC) != 0) {
         ctrl->stance_flag = 1;
-        if (target->skeleton[3].frame_timer == 1) {
+        if (target->bones[3].frame_timer == 1) {
             func_0012F9C0(ctrl, 2);
         }
 
@@ -123,7 +123,7 @@ void model_w28_f_melee_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     }
 }
 
-void model_w28_f_leap_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_leap_attack(ModelW28FCtrl *ctrl, ModelInstance *target) {
     switch (ctrl->step_state) {
     case 0:
         if (entity_ctrl_abs_yaw_diff_to_target(ctrl) >= D_00359400) {
@@ -187,7 +187,7 @@ void model_w28_f_on_alert(ModelW28FCtrl *ctrl) {
     ctrl->aggro_flag = 1;
 }
 
-void model_w28_f_on_death(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_on_death(ModelW28FCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         ctrl->aim_head_flag = 0;
         ctrl->aim_sub_flag = 0;
@@ -197,13 +197,13 @@ void model_w28_f_on_death(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     effect_burst_run(ctrl, target);
 }
 
-void model_w28_f_sub_nop(ModelW28FCtrl *ctrl, ModelW28FActor *target) {}
+void model_w28_f_sub_nop(ModelW28FCtrl *ctrl, ModelInstance *target) {}
 
 void model_w28_f_sub_blend_idle(ModelW28FCtrl *ctrl) {
     entity_act_c_blend_or_play(ctrl, 1, 0, ctrl->sub_timer, 0x14, D_00359404, 1);
 }
 
-void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelInstance *target) {
     f32 raw_angle;
     f64 abs_yaw;
 
@@ -230,7 +230,7 @@ void model_w28_f_sub_watch_target(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     }
 }
 
-void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelInstance *target) {
     s32 sub_state = ctrl->sub_state;
     s32 sub_timer = ctrl->sub_timer;
     Bone *skel;
@@ -251,7 +251,7 @@ void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
 
         break;
     case 1:
-        skel = target->skeleton;
+        skel = target->bones;
         bone_state = skel[17].frame_timer;
         if (bone_state == 0x28) {
             func_0012F9C0(ctrl, 3);
@@ -278,7 +278,7 @@ void model_w28_f_sub_roar_attack(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     ctrl->sub_timer = sub_timer;
 }
 
-void model_w28_f_sub_damage_idle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_sub_damage_idle(ModelW28FCtrl *ctrl, ModelInstance *target) {
     if (ctrl->sub_state == 0) {
         ctrl->sub_state = 1;
         ctrl->aim_sub_flag = 0;
@@ -288,15 +288,15 @@ void model_w28_f_sub_damage_idle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     entity_act_c_try_play_anim(ctrl, 1, 3, 0, 0.3f);
 }
 
-void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelInstance *target) {
     f32 saved_neck[4];
     f32 saved_jaw[4];
 
     ctrl->sub_timer += 1;
     ctrl->sub_handler(ctrl, target);
-    Vector_Copy(saved_neck, target->skeleton[4].rot);
-    Vector_Copy(saved_jaw, target->skeleton[16].rot);
-    target->skeleton[4].skip_anim = ctrl->aim_head_flag != 0;
+    Vector_Copy(saved_neck, target->bones[4].rot);
+    Vector_Copy(saved_jaw, target->bones[16].rot);
+    target->bones[4].skip_anim = ctrl->aim_head_flag != 0;
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_act_c_step_ctrl_masked(ctrl, 2);
     entity_w31_a_update_actor_matrices(target);
@@ -305,14 +305,14 @@ void model_w28_f_on_update(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
     }
 
     if (ctrl->aim_sub_flag != 0) {
-        Vector_Copy(target->skeleton[16].rot, saved_jaw);
+        Vector_Copy(target->bones[16].rot, saved_jaw);
         model_w32_a_aim_jaw(ctrl, target);
     }
 
     ctrl->active_flag = 0;
 }
 
-f32 model_w28_f_face_target(ModelW28FCtrl *ctrl, ModelW28FActor *target, f32 rate) {
+f32 model_w28_f_face_target(ModelW28FCtrl *ctrl, ModelInstance *target, f32 rate) {
     f32 yaw = entity_calc_xz_yaw(target->pos, ctrl->target_pos) + D_0035941C;
 
     yaw -= (f32)(s32)(yaw / D_0035941C) * D_0035941C;
@@ -333,7 +333,7 @@ void model_w28_f_reset_walk(ModelW28FCtrl *ctrl) {
     ctrl->walk_timer = 0;
 }
 
-s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
+s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelInstance *target) {
     s32 cycle_done = 0;
     s32 walk_state = ctrl->walk_state;
     s32 anim_id = (ctrl->stance_flag != 0) ? 0xF : 1;
@@ -348,7 +348,7 @@ s32 model_w28_f_step_walk_cycle(ModelW28FCtrl *ctrl, ModelW28FActor *target) {
         model_w28_f_face_target(ctrl, target, 20.0f);
         entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BA24, D_0035BA28);
         if (entity_motion_op_b890(ctrl, anim_id, walk_timer, (s16)D_0035BA18, 0, D_0035BA1C) != 0) {
-            if (target->skeleton[3].frame_timer == 0x1E) {
+            if (target->bones[3].frame_timer == 0x1E) {
                 walk_state = 2;
             }
         }

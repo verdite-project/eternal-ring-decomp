@@ -2,6 +2,7 @@
 #include "common.h"
 #include "model/model_ops.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 extern void Vector_Add(void *out, void *vec_a, void *vec_b);
 extern void Vector_Subtract(void *out, void *vec_a, void *vec_b);
@@ -14,7 +15,7 @@ extern f32 entity_w31_d_move_forward_xz_velocity(ModelCtrl *ctrl, f32 min_dist, 
 extern f32 entity_w31_d_abs_turn_toward_target(ModelCtrl *ctrl, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
-extern void entity_w48_i_player_alert_push(ModelCtrl *ctrl, ModelActor *target);
+extern void entity_w48_i_player_alert_push(ModelCtrl *ctrl, ModelInstance *target);
 
 s32 model_combat_on_damage(ModelCtrl *ctrl, ModelDamageInfo *damage) {
     f32 push_dir[4];
@@ -42,7 +43,7 @@ s32 model_combat_on_damage(ModelCtrl *ctrl, ModelDamageInfo *damage) {
     return 2;
 }
 
-s32 model_combat_can_attack(ModelCtrl *ctrl, ModelActor *target) {
+s32 model_combat_can_attack(ModelCtrl *ctrl, ModelInstance *target) {
     f32 delta[4];
     f32 yaw_diff;
     f32 *target_pos;
@@ -65,7 +66,7 @@ s32 model_combat_can_attack(ModelCtrl *ctrl, ModelActor *target) {
     return (delta[0] * ctrl->push_vec[0] + delta[2] * ctrl->push_vec[2]) >= 0.0f;
 }
 
-f32 model_combat_apply_push(ModelCtrl *ctrl, ModelActor *target, f32 scale) {
+f32 model_combat_apply_push(ModelCtrl *ctrl, ModelInstance *target, f32 scale) {
     f32 push_len = model_combat_step_push(ctrl, scale);
 
     Vector_Add(target->pos, target->pos, ctrl->push_vec);

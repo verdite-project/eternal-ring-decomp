@@ -1,6 +1,7 @@
 /* Map zone C guardian death handler and animation mode helpers (0x00151200 - 0x0015132C). */
 #include "common.h"
 #include "map/map_w35_i.h"
+#include "actor.h"
 
 extern s32 effect_burst_run(MapW35ICtrl *ctrl, void *target);
 extern s32 entity_act_c_blend_or_play(MapW35ICtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
@@ -9,7 +10,7 @@ extern void entity_act_e_deactivate(MapW35ICtrl *ctrl);
 extern s32 entity_ctrl_apply_vertical_step(MapW35ICtrl *ctrl, f32 delta_y);
 extern s32 entity_play_sfx_1c6(MapW35ICtrl *ctrl);
 
-void map_w35_i_guardian_die(MapW35ICtrl *ctrl, MapW35IActor *actor) {
+void map_w35_i_guardian_die(MapW35ICtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         ctrl->vel[1] = 0.0f;
         ctrl->rise_accel = 0.2f;

@@ -5,18 +5,11 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    u8 pad_A0[0x40]; /* 0x0A0 */
-    Bone *model; /* 0x0E0 */
-} MapW31BActor;
-
 typedef struct MapW31BCtrl MapW31BCtrl;
-typedef void (*MapW31BActionFn)(MapW31BCtrl *ctrl, MapW31BActor *actor);
+typedef void (*MapW31BActionFn)(MapW31BCtrl *ctrl, ModelInstance *actor);
 
 struct MapW31BCtrl {
-    MapW31BActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0A]; /* 0x004 */
     s8 sub_state; /* 0x00E */
     s8 track_target; /* 0x00F */
@@ -33,16 +26,16 @@ struct MapW31BCtrl {
 };
 
 void map_w31_b_idle_step(MapW31BCtrl *ctrl);
-void map_w31_b_move_forward_step(MapW31BCtrl *ctrl, MapW31BActor *actor);
-void map_w31_b_rise_step(MapW31BCtrl *ctrl, MapW31BActor *actor);
-void map_w31_b_descend_step(MapW31BCtrl *ctrl, MapW31BActor *actor);
+void map_w31_b_move_forward_step(MapW31BCtrl *ctrl, ModelInstance *actor);
+void map_w31_b_rise_step(MapW31BCtrl *ctrl, ModelInstance *actor);
+void map_w31_b_descend_step(MapW31BCtrl *ctrl, ModelInstance *actor);
 s32 map_w31_b_select_action(MapW31BCtrl *ctrl);
-void map_w31_b_set_wing_bones_visible(MapW31BActor *actor, s32 visible);
+void map_w31_b_set_wing_bones_visible(ModelInstance *actor, s32 visible);
 void map_w31_b_set_action(MapW31BCtrl *ctrl, MapW31BActionFn action_fn);
 void map_w31_b_set_action_if_changed(MapW31BCtrl *ctrl, MapW31BActionFn action_fn);
 f32 map_w31_b_get_target_height_diff(MapW31BCtrl *ctrl);
 void map_w31_b_nop_init(void);
-void map_w31_b_approach_step(MapW31BCtrl *ctrl, MapW31BActor *actor);
+void map_w31_b_approach_step(MapW31BCtrl *ctrl, ModelInstance *actor);
 void map_w31_b_nop_a(void);
 void map_w31_b_nop_b(void);
 

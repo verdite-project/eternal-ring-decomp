@@ -1,6 +1,7 @@
 /* Spell impact spawner and target alignment helpers (0x001B9E88 - 0x001BA037). */
 #include "common.h"
 #include "ui/ui_w36_j.h"
+#include "actor.h"
 
 s32 ui_w36_j_spell_spawn_impact(UiW36JSpell *spell) {
     UiW36JSpell *spawned;
@@ -20,7 +21,7 @@ s32 ui_w36_j_spell_spawn_impact(UiW36JSpell *spell) {
 
 s32 ui_w36_j_spell_align_to_target(UiW36JSpell *spell) {
     UiW36JTargetSlot *target;
-    UiW36JActor *actor;
+    ModelInstance *actor;
     s32 pitch_idx;
     s32 yaw_idx;
 

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_behav.h"
 #include "math/vu0.h"
+#include "actor.h"
 
 // match: retail callers pass extra pos and volume args ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(EffectBehavCtrl *ctrl, s32 index, s32 param_a, f32 *pos, f32 volume);
@@ -9,18 +10,18 @@ extern void entity_free_voice(EffectBehavCtrl *ctrl, s32 stop_flag);
 extern void entity_act_c_step_ctrl_masked(EffectBehavCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
         EffectBehavCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
-extern void entity_w31_a_update_actor_matrices(EffectBehavActor *actor);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 // match: non-void return avoids reusing $v0 for step_state increment
 extern s32 func_0012FA18(void *ctrl, s32 mode, f32 scale);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void entity_act_e_deactivate(EffectBehavCtrl *ctrl);
-extern void map_w30_d_dive_reset(EffectBehavCtrl *ctrl, EffectBehavActor *actor);
-extern void func_001527B0(EffectBehavCtrl *ctrl, EffectBehavActor *actor);
+extern void map_w30_d_dive_reset(EffectBehavCtrl *ctrl, ModelInstance *actor);
+extern void func_001527B0(EffectBehavCtrl *ctrl, ModelInstance *actor);
 extern void *func_00158480(s32 kind, f32 *pos, f32 *rot, s32 param, f32 scale_a, f32 scale_b);
 
-void effect_behav_dive_finish(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
+void effect_behav_dive_finish(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     f32 pos[4];
 
     switch (ctrl->step_state) {
@@ -60,7 +61,7 @@ void effect_behav_dive_finish(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
     actor->pos[1] += ctrl->velocity[1];
 }
 
-void effect_behav_primary_update(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
+void effect_behav_primary_update(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl_masked(ctrl, 1);
     entity_w31_a_update_actor_matrices(ctrl->actor);
     if (ctrl->track_target != 0) {
@@ -78,16 +79,16 @@ void effect_behav_primary_update(EffectBehavCtrl *ctrl, EffectBehavActor *actor)
 
     entity_act_c_step_ctrl_masked(ctrl, 2);
     if (ctrl->phase != 0) {
-        Vector_Add(actor->pos, actor->pos, actor->model[0].local_pos);
-        actor->model[0].local_pos[0] = 0.0f;
-        actor->model[0].local_pos[1] = 0.0f;
-        actor->model[0].local_pos[2] = 0.0f;
+        Vector_Add(actor->pos, actor->pos, actor->bones[0].local_pos);
+        actor->bones[0].local_pos[0] = 0.0f;
+        actor->bones[0].local_pos[1] = 0.0f;
+        actor->bones[0].local_pos[2] = 0.0f;
     }
 
     ctrl->phase = 0;
 }
 
-void effect_behav_retract_step(EffectBehavCtrl *ctrl, EffectBehavActor *actor) {
+void effect_behav_retract_step(EffectBehavCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         entity_free_voice(ctrl, 0);

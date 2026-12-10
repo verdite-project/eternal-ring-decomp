@@ -1,6 +1,7 @@
 /* Colossus melee attack, core beam attack, and hover wait states (0x00143790 - 0x00143CFB). */
 #include "common.h"
 #include "map/map_w37_d.h"
+#include "actor.h"
 
 extern f64 fabs(f64 value);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
@@ -22,20 +23,20 @@ extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void colossus_idle_sleep(MapW37DCtrl *ctrl);
-extern void colossus_patrol_step(MapW37DCtrl *ctrl, MapW37DActor *actor);
-extern void colossus_select_attack(MapW37DCtrl *ctrl, MapW37DActor *actor);
+extern void colossus_patrol_step(MapW37DCtrl *ctrl, ModelInstance *actor);
+extern void colossus_select_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
 extern void colossus_hover_track(MapW37DCtrl *ctrl);
-extern void colossus_set_core_visible(MapW37DActor *actor, s32 hidden);
-extern void colossus_aim_core_bone(MapW37DActor *actor, f32 yaw);
-extern void func_00143480(MapW37DCtrl *ctrl, MapW37DActor *actor);
-extern void map_w47_j_colossus_slam_attack(MapW37DCtrl *ctrl, MapW37DActor *actor);
+extern void colossus_set_core_visible(ModelInstance *actor, s32 hidden);
+extern void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
+extern void func_00143480(MapW37DCtrl *ctrl, ModelInstance *actor);
+extern void map_w47_j_colossus_slam_attack(MapW37DCtrl *ctrl, ModelInstance *actor);
 
-void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, MapW37DActor *actor) {
+void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
     s16 step_state;
     s32 bone_state;
 
     step_state = ctrl->step_state;
-    bone_state = actor->model[0].frame_timer;
+    bone_state = actor->bones[0].frame_timer;
     switch (step_state) {
     case 0:
         ctrl->step_state = 1;
@@ -85,7 +86,7 @@ void map_w37_d_colossus_melee_attack(MapW37DCtrl *ctrl, MapW37DActor *actor) {
     }
 }
 
-void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, MapW37DActor *actor) {
+void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, ModelInstance *actor) {
     f32 yaw_diff;
     f32 max_yaw;
     f32 clamped_yaw;
@@ -151,7 +152,7 @@ void map_w37_d_colossus_beam_attack(MapW37DCtrl *ctrl, MapW37DActor *actor) {
             beam_rot[1] = ctrl->aim_yaw;
             beam_rot[2] = 0.0f;
             beam_rot[3] = 0.0f;
-            func_0012C360(ctrl, 0x8D, 1, actor->model[14].mat[3], beam_rot);
+            func_0012C360(ctrl, 0x8D, 1, actor->bones[14].mat[3], beam_rot);
         }
     }
 }

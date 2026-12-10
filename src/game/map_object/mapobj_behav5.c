@@ -6,7 +6,7 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-extern void entity_actor_move_strafe(MapObjBehavActor *actor, f32 strafe_speed, f32 forward_speed);
+extern void entity_actor_move_strafe(ModelInstance *actor, f32 strafe_speed, f32 forward_speed);
 extern s32 entity_motion_op_b890(MapObjBehavCtrl *ctrl, s32 anim_id, s32 timer, s16 blend,
         s32 flags, f32 speed); // match: retail caller passes 6 args
 extern f32 Vec_DistanceXZ(f32 *from_pos, f32 *to_pos);
@@ -22,18 +22,18 @@ void mapobj_drake_set_aim_target(MapObjBehavCtrl *ctrl, f32 y_offset) {
     ctrl->goal_pos[2] = y_offset;
 }
 
-void mapobj_drake_emit_breath(MapObjBehavCtrl *ctrl, MapObjBehavActor *actor) {
+void mapobj_drake_emit_breath(MapObjBehavCtrl *ctrl, ModelInstance *actor) {
     sceVu0FMATRIX mats[2];
     f32 dir[4];
 
     entity_act_h_rot_matrix_x(
-            mats[1], &actor->model[8], ((D_0035BF0C * PI) / 180.0f) * ctrl->breath_scale);
+            mats[1], &actor->bones[8], ((D_0035BF0C * PI) / 180.0f) * ctrl->breath_scale);
     Vector_Scale(dir, mats[1][2], -1.0f);
     entity_ctrl_spawn_bone_offset_fx((EntityCtrl *)ctrl, 0xA8, 0, 8, dir, D_0035BF14, D_0035BF18);
 }
 
 s32 mapobj_leap_move_step(
-        MapObjBehavCtrl *ctrl, MapObjBehavActor *actor, MapObjBehavMoveCfg *move_cfg) {
+        MapObjBehavCtrl *ctrl, ModelInstance *actor, MapObjBehavMoveCfg *move_cfg) {
     ctrl->reset_flag = 0;
     switch (ctrl->step_state) {
     case 0:

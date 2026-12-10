@@ -3,8 +3,9 @@
 #include "entity/entity_util.h"
 #include "math/vu0.h"
 #include "sdk/math.h"
+#include "actor.h"
 
-extern void entity_w31_a_build_actor_view_matrix(EntityUtilActor *actor);
+extern void entity_w31_a_build_actor_view_matrix(ModelInstance *actor);
 
 void entity_dir_from_player(f32 *out_dir, f32 *pos) {
     f32 diff[4];
@@ -13,7 +14,7 @@ void entity_dir_from_player(f32 *out_dir, f32 *pos) {
     Vector_Normalize(out_dir, diff);
 }
 
-void entity_actor_move_local(EntityUtilActor *actor, f32 *local_delta) {
+void entity_actor_move_local(ModelInstance *actor, f32 *local_delta) {
     f32 world_delta[4];
     f32 flipped[4];
 
@@ -26,7 +27,7 @@ void entity_actor_move_local(EntityUtilActor *actor, f32 *local_delta) {
     Vector_Add(actor->pos, actor->pos, world_delta);
 }
 
-void entity_actor_move_forward(EntityUtilActor *actor, f32 speed) {
+void entity_actor_move_forward(ModelInstance *actor, f32 speed) {
     f32 delta[4];
 
     delta[0] = 0.0f;
@@ -36,7 +37,7 @@ void entity_actor_move_forward(EntityUtilActor *actor, f32 speed) {
     entity_actor_move_local(actor, delta);
 }
 
-void entity_actor_move_strafe(EntityUtilActor *actor, f32 strafe_speed, f32 forward_speed) {
+void entity_actor_move_strafe(ModelInstance *actor, f32 strafe_speed, f32 forward_speed) {
     f32 delta[4];
 
     delta[0] = strafe_speed;
@@ -63,7 +64,7 @@ f32 entity_set_velocity_toward(EntityUtilCtrl *ctrl, f32 *target_pos, f32 speed)
 f32 entity_ctrl_add_local_velocity(EntityUtilCtrl *ctrl, f32 *local_delta, f32 max_speed) {
     f32 world_delta[4];
     f32 flipped[4];
-    EntityUtilActor *actor;
+    ModelInstance *actor;
     f32 *velocity;
     f32 speed;
 

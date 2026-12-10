@@ -1,6 +1,7 @@
 /* Entity push recovery step handler (0x00135158 - 0x001352B4). */
 #include "common.h"
 #include "entity/entity_w37_e.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(
         void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 blend_speed, s32 loop);
@@ -10,9 +11,9 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, void *ctrl, f32 *pos);
 extern f32 model_combat_apply_push(void *ctrl, void *target, f32 scale);
 extern void player_combat_alert_turn(void *ctrl);
-extern void entity_w46_b_combat_face_target(EntityW37ECtrl *ctrl, EntityW37EActor *actor);
+extern void entity_w46_b_combat_face_target(EntityW37ECtrl *ctrl, ModelInstance *actor);
 
-void entity_w37_e_recover_push(EntityW37ECtrl *ctrl, EntityW37EActor *actor) {
+void entity_w37_e_recover_push(EntityW37ECtrl *ctrl, ModelInstance *actor) {
     f32 push_len;
 
     if (ctrl->step_state == 0) {

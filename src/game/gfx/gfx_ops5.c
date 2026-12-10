@@ -3,12 +3,13 @@
 #include "gfx/gfx_ops.h"
 #include "core/game.h"
 #include "sdk/stdlib.h"
+#include "actor.h"
 
 void gfx_update_ambient_lightning(void) {
-    GfxModelSlot *slot;
+    ModelInstance *slot;
     s32 roll;
 
-    slot = &((GfxModelSlot *)stage_model_slots)[0xC];
+    slot = &stage_model_slots[0xC];
     func_001152D8(slot, slot->omd_packet_end, 0x80, 0.03f);
     if (D_001FF52C[0] == 0) {
         roll = rand();
@@ -20,10 +21,10 @@ void gfx_update_ambient_lightning(void) {
 }
 
 void gfx_rotate_stage_gears(void) {
-    GfxModelSlot *slots;
+    ModelInstance *slots;
     f32 rot_2;
 
-    slots = (GfxModelSlot *)stage_model_slots;
+    slots = stage_model_slots;
     rot_2 = slots[2].rot[1];
     slots[3].rot[1] += 0.0012f;
     slots[4].rot[1] -= 0.0012f;
@@ -33,14 +34,14 @@ void gfx_rotate_stage_gears(void) {
 void gfx_stage_nop_c(void) {}
 
 void gfx_update_pendulum_stage(void) {
-    GfxModelSlot *slot;
+    ModelInstance *slot;
     f32 angle;
 
-    slot = &((GfxModelSlot *)stage_model_slots)[1];
+    slot = &stage_model_slots[1];
     func_001152D8(slot, slot->omd_packet_end, 0x80, 0.03f);
     func_00115408(slot, slot->omd_packet_end, 0x50, 0.3f);
     if ((game_frame_counter & 0xFFF) < 0x801U) {
-        slot = &((GfxModelSlot *)stage_prop_model_slots)[5];
+        slot = &stage_prop_model_slots[5];
         angle = slot->rot[2] + sin_cos_table[game_frame_counter & 0x7FF] * 0.02f;
         slot->rot[2] = angle;
         if (angle > PI) {

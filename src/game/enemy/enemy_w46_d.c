@@ -1,8 +1,9 @@
 /* Wyvern boss takeoff step handler (0x00156B60 - 0x00156C87). */
 #include "common.h"
 #include "enemy/enemy_w46_d.h"
+#include "actor.h"
 
-void enemy_w46_d_wyvern_takeoff_step(EnemyW46DCtrl *ctrl, EnemyW46DActor *actor) {
+void enemy_w46_d_wyvern_takeoff_step(EnemyW46DCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         enemy_wyvern_set_action(ctrl, enemy_w40_g_update_wing_aim);
@@ -12,7 +13,7 @@ void enemy_w46_d_wyvern_takeoff_step(EnemyW46DCtrl *ctrl, EnemyW46DActor *actor)
     /* fall through */
     case 1:
         if (entity_act_c_blend_channels(ctrl, 0xF, 2, ctrl->step_timer, 0xA, 0, D_00359C14) != 0) {
-            if (actor->model[11].frame_timer == 0x4E) {
+            if (actor->bones[11].frame_timer == 0x4E) {
                 func_0012FA18(ctrl, 6, D_00359C18);
             }
 

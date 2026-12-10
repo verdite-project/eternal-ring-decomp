@@ -6,14 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 pad_B0[0x30]; /* 0xB0 */
-    Bone *model; /* 0xE0 */
-} MapZoneBActor;
-
-typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
     s8 part_flag; /* 0x08 */
     u8 pad_09[0x04]; /* 0x09 */
@@ -53,13 +45,13 @@ void map_zone_b_on_hit(MapZoneBCtrl *ctrl);
 void map_zone_b_on_die(MapZoneBCtrl *ctrl, void *target);
 s32 map_zone_b_play_idle_motion(MapZoneBCtrl *ctrl);
 void map_zone_b_set_jump_params(MapZoneBCtrl *ctrl, f32 speed, f32 min_dist, s32 use_alt);
-void map_zone_b_spawn_jump_fx_a(MapZoneBCtrl *ctrl, MapZoneBActor *actor, s32 bone_state);
-void map_zone_b_aim_head_bones(MapZoneBCtrl *ctrl, MapZoneBActor *actor);
+void map_zone_b_spawn_jump_fx_a(MapZoneBCtrl *ctrl, ModelInstance *actor, s32 bone_state);
+void map_zone_b_aim_head_bones(MapZoneBCtrl *ctrl, ModelInstance *actor);
 s32 map_zone_b_dispatch_enter_a(MapZoneBCtrl *ctrl);
 void map_zone_b_init_b(MapZoneBCtrl *ctrl);
 void map_zone_b_action_idle_b(MapZoneBCtrl *ctrl);
-void map_zone_b_action_attack_b(MapZoneBCtrl *ctrl, MapZoneBActor *actor);
-void map_zone_b_action_swoop_b(MapZoneBCtrl *ctrl, MapZoneBActor *actor);
+void map_zone_b_action_attack_b(MapZoneBCtrl *ctrl, ModelInstance *actor);
+void map_zone_b_action_swoop_b(MapZoneBCtrl *ctrl, ModelInstance *actor);
 
 extern u8 D_0032FF20[];
 extern u8 D_0032FF30[];

@@ -6,17 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *model; /* 0x0E0 */
-    u8 pad_E4[0x48]; /* 0x0E4 */
-    f32 turn_speed; /* 0x12C */
-} MapW49EActor;
-
-typedef struct {
-    MapW49EActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x04]; /* 0x004 */
     s8 hit_flag_a; /* 0x008 */
     s8 hit_flag_b; /* 0x009 */
@@ -51,11 +41,11 @@ typedef struct {
     void *on_damage; /* 0x0CC */
 } MapW49ECtrl;
 
-void map_w49_e_guardian_cast(MapW49ECtrl *ctrl, MapW49EActor *actor);
-void map_w49_e_guardian_combo(MapW49ECtrl *ctrl, MapW49EActor *actor);
+void map_w49_e_guardian_cast(MapW49ECtrl *ctrl, ModelInstance *actor);
+void map_w49_e_guardian_combo(MapW49ECtrl *ctrl, ModelInstance *actor);
 s32 map_w49_e_mapobj_attack_step(MapW49ECtrl *ctrl, s32 anim_id, s32 timer);
 void map_w49_e_winged_init(MapW49ECtrl *ctrl);
-void map_w49_e_winged_hover(MapW49ECtrl *ctrl, MapW49EActor *actor);
+void map_w49_e_winged_hover(MapW49ECtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035999C;
 extern f32 D_003599A0;

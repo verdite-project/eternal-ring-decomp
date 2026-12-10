@@ -8,8 +8,8 @@ extern void enemy_w30_a_wyvern_alert(void *ctrl);
 extern void enemy_w46_d_wyvern_action_takeoff(EnemyCtrl *ctrl);
 
 s32 enemy_wyvern_check_hit_range(EnemyCtrl *ctrl, f32 *target_pos) {
-    if (Vec_Distance3D(ctrl->actor->model[23].mat[3], target_pos) <= D_0035C134 ||
-            Vec_Distance3D(ctrl->actor->model[24].mat[3], target_pos) <= D_0035C134) {
+    if (Vec_Distance3D(ctrl->actor->bones[23].mat[3], target_pos) <= D_0035C134 ||
+            Vec_Distance3D(ctrl->actor->bones[24].mat[3], target_pos) <= D_0035C134) {
         enemy_wyvern_set_action(ctrl, enemy_wyvern_action_recoil);
     }
 

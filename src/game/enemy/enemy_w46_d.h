@@ -8,14 +8,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xE0]; /* 0x000 */
-    Bone *model; /* 0x0E0 */
-    u8 pad_E4[0x38]; /* 0x0E4 */
-    s32 user_data; /* 0x11C */
-} EnemyW46DActor;
-
-typedef struct {
-    EnemyW46DActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0A]; /* 0x004 */
     s8 phase; /* 0x00E */
     s8 track_target; /* 0x00F */
@@ -30,7 +23,7 @@ typedef struct {
 
 typedef struct EnemyW46DDebugMenu EnemyW46DDebugMenu;
 typedef s32 (*EnemyW46DDebugRunFn)(
-        EnemyW46DDebugMenu *menu, EnemyW46DCtrl *ctrl, s32 user_data, EnemyW46DActor *actor);
+        EnemyW46DDebugMenu *menu, EnemyW46DCtrl *ctrl, s32 user_data, ModelInstance *actor);
 
 struct EnemyW46DDebugMenu {
     EnemyW46DDebugRunFn handler; /* 0x00 */
@@ -46,7 +39,7 @@ extern s32 entity_act_c_blend_or_play(EnemyW46DCtrl *ctrl, s32 channel, s32 anim
         s16 blend, f32 blend_speed, s32 loop);
 extern void entity_act_e_deactivate(EnemyW46DCtrl *ctrl);
 extern void entity_act_h_rot_matrix_x(sceVu0FMATRIX out_mat, sceVu0FMATRIX in_mat, f32 angle);
-extern s32 entity_motion_op_ba30(EnemyW46DActor *actor, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern void *entity_w30_e_spawn_spell_dir(
         EnemyW46DCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir);
 extern s32 func_0012FA18(EnemyW46DCtrl *ctrl, s32 mode, f32 scale);
@@ -62,8 +55,8 @@ extern f32 D_0035C0F0;
 extern f32 D_0035C0F4;
 extern EnemyW46DDebugMenu enemy_debug_menu;
 
-void enemy_w46_d_wyvern_takeoff_step(EnemyW46DCtrl *ctrl, EnemyW46DActor *actor);
+void enemy_w46_d_wyvern_takeoff_step(EnemyW46DCtrl *ctrl, ModelInstance *actor);
 void enemy_w46_d_wyvern_action_takeoff(EnemyW46DCtrl *ctrl);
-void enemy_w46_d_wyvern_spawn_breath(EnemyW46DCtrl *ctrl, EnemyW46DActor *actor);
+void enemy_w46_d_wyvern_spawn_breath(EnemyW46DCtrl *ctrl, ModelInstance *actor);
 void enemy_w46_d_debug_menu_run(EnemyW46DCtrl *ctrl);
 #endif

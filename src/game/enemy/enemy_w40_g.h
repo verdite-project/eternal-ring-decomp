@@ -3,6 +3,7 @@
 #define ER_ENEMY_ENEMY_W40_G_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     f32 pitch_min; /* 0x00 */
@@ -10,11 +11,6 @@ typedef struct {
     f32 yaw_min; /* 0x08 */
     f32 yaw_max; /* 0x0C */
 } EnemyW40GAimLimits;
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} EnemyW40GActor;
 
 typedef struct {
     u8 pad_00[0x0E]; /* 0x000 */
@@ -32,12 +28,12 @@ extern void Vector_Copy(f32 *dst, f32 *src);
 extern f32 Vec_DistanceXZ(f32 *pos_a, f32 *pos_b);
 extern f32 cosf(f32 angle);
 extern f32 sinf(f32 angle);
-extern void entity_aim_bone_clamped_deg(EnemyW40GActor *actor, s32 bone_idx, s32 parent_idx,
+extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, EnemyW40GAimLimits *limits, f32 rate);
-extern void entity_w31_a_update_actor_matrices(EnemyW40GActor *actor);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
 extern f32 entity_act_d_wrap_angle_add(f32 angle, f32 delta);
-extern void func_0012DF90(EnemyW40GActor *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
+extern void func_0012DF90(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         EnemyW40GAimLimits *limits, f32 rate, f32 pitch_offset);
 extern void enemy_wyvern_aim_wing(EnemyW40GCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scale);
 
@@ -50,5 +46,5 @@ extern f32 D_0035C100;
 extern f32 D_0035C104;
 
 void enemy_w40_g_update_wing_aim(EnemyW40GCtrl *ctrl);
-void enemy_w40_g_update_tail_aim(EnemyW40GCtrl *ctrl, EnemyW40GActor *actor);
+void enemy_w40_g_update_tail_aim(EnemyW40GCtrl *ctrl, ModelInstance *actor);
 #endif

@@ -2,11 +2,12 @@
 #include "common.h"
 #include "core/game.h"
 #include "map/map_w41_h.h"
+#include "actor.h"
 
 extern void Vector_Copy(void *dst, void *src);
 extern s32 entity_act_c_blend_or_play(MapW41HCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
-extern s32 entity_act_c_is_anim_finished(MapW41HActor *actor, s32 channel, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_act_d_rand_percent(void);
 extern s32 entity_w31_d_queue_step_handler(MapW41HCtrl *ctrl, void *handler);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
@@ -15,13 +16,13 @@ extern s32 mapobj_flyer_get_variant_idx(MapW41HCtrl *ctrl);
 extern s32 mapobj_flyer_play_anim_a(MapW41HCtrl *ctrl, s8 anim_id, s32 blend, s32 flags, f32 speed);
 // match: speed precedes flags in retail argument evaluation order
 extern s32 mapobj_flyer_play_anim_b(MapW41HCtrl *ctrl, s8 anim_id, s32 blend, f32 speed, s32 flags);
-extern void mapobj_flyer_roost_attack(MapW41HCtrl *ctrl, MapW41HActor *actor);
+extern void mapobj_flyer_roost_attack(MapW41HCtrl *ctrl, ModelInstance *actor);
 extern void mapobj_flyer_set_goal_pos(MapW41HCtrl *ctrl, f32 pos_x, f32 pos_y, f32 pos_z);
 extern void mapobj_flyer_set_orbit_goal(MapW41HCtrl *ctrl, f32 angle, f32 height, f32 radius);
 extern s32 mapobj_flyer_steer_to_goal(MapW41HCtrl *ctrl, s32 check_anim);
-extern void mapobj_flyer_swoop_attack(MapW41HCtrl *ctrl, MapW41HActor *actor);
+extern void mapobj_flyer_swoop_attack(MapW41HCtrl *ctrl, ModelInstance *actor);
 
-void map_w41_h_flyer_takeoff(MapW41HCtrl *ctrl, MapW41HActor *actor) {
+void map_w41_h_flyer_takeoff(MapW41HCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;
 
     switch (ctrl->step_state) {

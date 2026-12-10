@@ -1,11 +1,12 @@
 /* Model dodge/turn readiness check (0x00136F50 - 0x00137023). */
 #include "common.h"
 #include "model/model_w48_d.h"
+#include "actor.h"
 
 extern f32 entity_w31_d_abs_turn_toward_target(ModelW48DCtrl *ctrl, f32 turn_rate);
 extern f32 entity_w31_d_move_forward_xz_velocity(ModelW48DCtrl *ctrl, f32 speed, f32 max_speed);
 
-s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelW48DActor *target, s32 should_turn) {
+s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelInstance *target, s32 should_turn) {
     f32 delta[4];
     f32 yaw_diff;
     s32 result;

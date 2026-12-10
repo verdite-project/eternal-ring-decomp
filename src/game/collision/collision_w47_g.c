@@ -1,6 +1,7 @@
 /* Winged flyer fall collision-action step handler (0x0013B2B0 - 0x0013B36F). */
 #include "common.h"
 #include "collision/collision_w47_g.h"
+#include "actor.h"
 
 extern void entity_act_e_deactivate(CollisionW47GCtrl *ctrl);
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);
@@ -11,7 +12,7 @@ extern s32 entity_motion_op_b890(
 extern s32 entity_play_sfx_1c6(CollisionW47GCtrl *ctrl);
 extern f32 entity_w31_d_scale_xz_velocity_and_move(CollisionW47GCtrl *ctrl, f32 scale);
 
-void collision_w47_g_flyer_fall_step(CollisionW47GCtrl *ctrl, CollisionW47GActor *actor) {
+void collision_w47_g_flyer_fall_step(CollisionW47GCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel_y;
 
     if (ctrl->step_state == 0) {

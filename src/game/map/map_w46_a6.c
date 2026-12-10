@@ -1,6 +1,7 @@
 /* Map beholder death sequence step handler (0x001494A0 - 0x001496E3). */
 #include "common.h"
 #include "map/map_w46_a.h"
+#include "actor.h"
 
 extern f32 entity_act_d_sin_quarter_turn(s32 step, s32 total);
 extern void entity_act_e_deactivate(MapW46ACtrl *ctrl);
@@ -10,16 +11,16 @@ extern s32 entity_motion_op_b890(
         MapW46ACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern f32 entity_w31_d_scale_velocity_and_move(MapW46ACtrl *ctrl, f32 scale);
 extern void *func_0012C360(MapW46ACtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
-extern void func_00149700(MapW46ACtrl *ctrl, MapW46AActor *actor);
+extern void func_00149700(MapW46ACtrl *ctrl, ModelInstance *actor);
 extern void map_beholder_set_hover_params(
         MapW46ACtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
 extern void map_beholder_set_voice(MapW46ACtrl *ctrl, s32 slot, f32 volume);
-extern void map_beholder_spawn_beam(MapW46ACtrl *ctrl, MapW46AActor *actor, s32 play_sfx);
+extern void map_beholder_spawn_beam(MapW46ACtrl *ctrl, ModelInstance *actor, s32 play_sfx);
 
-void map_w46_a_beholder_die_step(MapW46ACtrl *ctrl, MapW46AActor *actor) {
+void map_w46_a_beholder_die_step(MapW46ACtrl *ctrl, ModelInstance *actor) {
     f32 scale;
     f32 pulse;
-    MapW46AActorInfo *info;
+    ActorInfo *info;
     u16 bone_state;
 
     switch (ctrl->step_state) {
@@ -44,7 +45,7 @@ void map_w46_a_beholder_die_step(MapW46ACtrl *ctrl, MapW46AActor *actor) {
         ctrl->step_state += 1;
     /* fallthrough */
     case 3:
-        bone_state = actor->model[0].frame_timer;
+        bone_state = actor->bones[0].frame_timer;
         if ((bone_state == 0) || (bone_state == 0x10) || (bone_state == 0x20)) {
             map_beholder_spawn_beam(ctrl, actor, 0);
         }

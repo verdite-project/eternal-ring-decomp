@@ -4,19 +4,10 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    sceVu0FVECTOR pos; /* 0x090 */
-    sceVu0FVECTOR rot; /* 0x0A0 */
-    u8 pad_B0[0x64]; /* 0x0B0 */
-    f32 radius; /* 0x114 */
-    f32 height; /* 0x118 */
-    u8 pad_11C[0x64]; /* 0x11C */
-} CoreW43IActor;
-
-typedef struct {
-    CoreW43IActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x60]; /* 0x004 */
     s16 health; /* 0x064 */
     u8 pad_66[0x11A]; /* 0x066 */
@@ -37,7 +28,7 @@ typedef struct {
     s16 state_flag_cc; /* 0x0CC */
     s16 state_flag_ce; /* 0x0CE */
     u8 pad_D0[0x08]; /* 0x0D0 */
-    CoreW43IActor *platform_actor; /* 0x0D8 */
+    ModelInstance *platform_actor; /* 0x0D8 */
     f32 radius; /* 0x0DC */
     f32 height; /* 0x0E0 */
     f32 eye_height_offset; /* 0x0E4 */
@@ -64,7 +55,7 @@ extern sceVu0FMATRIX identity_matrix;
 extern Camera game_camera;
 extern CoreW43IRenderWork player_render_work;
 extern CoreW43IActorSlot player_actor_slot;
-extern CoreW43IActor player_actor_data;
+extern ModelInstance player_actor_data;
 extern CoreW43IGameWork game_work_state;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);

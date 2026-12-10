@@ -32,14 +32,6 @@ typedef struct {
 } ScriptTargetRef;
 
 typedef struct {
-    u8 pad_00[0xE0]; /* 0x00 */
-    Bone *sub_arr; /* 0xE0 */
-    u8 pad_e4[0x04]; /* 0xE4 */
-    u16 flags; /* 0xE8 */
-    u8 pad_ea[0x96]; /* 0xEA */
-} ScriptEntity;
-
-typedef struct {
     s32 state; /* 0x00 */
     s32 busy; /* 0x04 */
     s32 pad_08[2]; /* 0x08 */
@@ -48,9 +40,9 @@ typedef struct {
 extern f32 game_camera[];
 extern u8 D_001FFAA4[];
 extern ScriptExternalState D_0034B6E0;
-extern s32 stage_model_slots;
-extern s32 stage_prop_model_slots;
-extern s32 stage_actor_model_slots;
+extern ModelInstance *stage_model_slots;
+extern ModelInstance *stage_prop_model_slots;
+extern ModelInstance *stage_actor_model_slots;
 extern s32 D_0035B8AC;
 extern ScriptTargetRef *D_0035C380;
 

@@ -3,6 +3,7 @@
 #define ER_MAP_MAP_W46_G_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0xCC]; /* 0x00 */
@@ -10,21 +11,7 @@ typedef struct {
 } MapW46GBeaconLinked;
 
 typedef struct {
-    u8 pad_00[0x20]; /* 0x00 */
-    f32 scale[3]; /* 0x20 */
-} MapW46GScaleData;
-
-typedef struct {
-    u8 pad_00[0xB0]; /* 0x000 */
-    f32 scale[4]; /* 0x0B0 */
-    u8 pad_C0[0x3C]; /* 0x0C0 */
-    MapW46GScaleData *scale_ref; /* 0x0FC */
-    u8 pad_100[0x2C]; /* 0x100 */
-    f32 sight_range; /* 0x12C */
-} MapW46GActor;
-
-typedef struct {
-    MapW46GActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x09]; /* 0x004 */
     s8 active_flag; /* 0x00D */
     s8 move_flag; /* 0x00E */
@@ -56,7 +43,7 @@ typedef struct {
 } MapW46GCtrl;
 
 void map_w46_g_beacon_alert_step(MapW46GCtrl *ctrl);
-void map_w46_g_beacon_shrink_step(MapW46GCtrl *ctrl, MapW46GActor *actor);
+void map_w46_g_beacon_shrink_step(MapW46GCtrl *ctrl, ModelInstance *actor);
 void map_w46_g_guardian_init(MapW46GCtrl *ctrl);
 
 extern f32 D_0035BCD8;

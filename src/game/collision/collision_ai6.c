@@ -2,12 +2,13 @@
 #include "common.h"
 #include "collision/collision_ai.h"
 #include "math/vec_math.h"
+#include "actor.h"
 
 extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 void sentinel_beacon_idle(void) {}
 
-void sentinel_beacon_update(SentinelBeaconCtrl *ctrl, HoverActor *actor) {
+void sentinel_beacon_update(SentinelBeaconCtrl *ctrl, ModelInstance *actor) {
     if ((ctrl->linked->active == 0) && (entity_w31_d_get_step_handler(ctrl) != ctrl->on_death)) {
         if (Vec_DistanceXZ(ctrl->spawn_pos, ctrl->target_pos) <= actor->engage_range) {
             ctrl->linked->active = 1;

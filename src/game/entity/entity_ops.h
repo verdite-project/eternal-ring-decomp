@@ -19,14 +19,7 @@ typedef struct {
 } EntityActorData;
 
 typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 position[4]; /* 0x090 */
-    u8 padA0[0x7C]; /* 0x0A0 */
-    EntityActorData *data; /* 0x11C */
-} EntityActor;
-
-typedef struct {
-    EntityActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[0x75]; /* 0x004 */
     u8 voice_id; /* 0x079 */
     u8 pad7A[0x66]; /* 0x07A */

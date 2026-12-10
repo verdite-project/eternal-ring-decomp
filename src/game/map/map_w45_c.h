@@ -3,11 +3,7 @@
 #define ER_MAP_MAP_W45_C_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} MapW45CActor;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
@@ -18,7 +14,7 @@ typedef struct {
     f32 origin_pos[4]; /* 0x80 */
 } MapW45CFlyerCtrl;
 
-void map_w45_c_flyer_yaw_step(MapW45CFlyerCtrl *ctrl, MapW45CActor *actor);
+void map_w45_c_flyer_yaw_step(MapW45CFlyerCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BE90;
 extern f32 D_0035BE9C;

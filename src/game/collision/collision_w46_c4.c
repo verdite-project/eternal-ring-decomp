@@ -1,6 +1,7 @@
 /* Flyer chase state (0x00140E00 - 0x00140F0F). */
 #include "common.h"
 #include "collision/collision_w46_c.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
@@ -17,7 +18,7 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void player_flyer_hover_attack(void *ctrl, void *target);
 extern void player_flyer_return_anchor(void *ctrl, void *target);
 
-void collision_w46_c_flyer_chase(CollisionW46CCtrl *ctrl, CollisionW46CActor *actor) {
+void collision_w46_c_flyer_chase(CollisionW46CCtrl *ctrl, ModelInstance *actor) {
     ctrl->sub_phase = 1;
     entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0xA, 1, 0.1f);
     ctrl->hover_height = ctrl->target_pos[1] - 120.0f;

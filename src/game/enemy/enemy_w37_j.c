@@ -1,8 +1,9 @@
 /* Wyvern boss sweep step handler (0x00156678 - 0x0015688F). */
 #include "common.h"
 #include "enemy/enemy_w37_j.h"
+#include "actor.h"
 
-void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, EnemyW37JActor *actor) {
+void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, ModelInstance *actor) {
     s32 i;
     s32 dir;
     s32 blend_frames;
@@ -47,7 +48,7 @@ void enemy_w37_j_wyvern_sweep_step(EnemyW37JCtrl *ctrl, EnemyW37JActor *actor) {
 
         break;
     case 3:
-        if (actor->model[11].frame_timer == 5) {
+        if (actor->bones[11].frame_timer == 5) {
             enemy_w46_d_wyvern_spawn_breath(ctrl, actor);
         }
 

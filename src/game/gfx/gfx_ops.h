@@ -12,24 +12,6 @@ typedef struct {
 } GfxSubFlagObj;
 
 typedef struct {
-    u16 model_type;
-    u16 flags;
-    u16 part_count;
-    u8 pad_06[6];
-    GfxSubFlagObj *sub_flag;
-    u8 pad_10[0x80];
-    sceVu0FVECTOR pos;
-    sceVu0FVECTOR rot;
-    sceVu0FVECTOR scale;
-    u8 pad_c0[0x20];
-    Bone *part_nodes;
-    u8 pad_e4[6];
-    u16 flags2;
-    u8 *omd_packet_end;
-    u8 pad_f0[0x90];
-} GfxModelSlot;
-
-typedef struct {
     u16 slot_count;
     u16 prop_count;
     u16 active_slots;
@@ -48,15 +30,15 @@ extern u32 stage_world_flags[];
 extern s32 D_0024889C[];
 extern const Vec4 D_00354390;
 extern const Vec4 D_003543A0;
-extern s32 stage_model_slots;
-extern s32 stage_prop_model_slots;
-extern s32 stage_actor_model_slots;
+extern ModelInstance *stage_model_slots;
+extern ModelInstance *stage_prop_model_slots;
+extern ModelInstance *stage_actor_model_slots;
 extern GfxStageControl *stage_control;
 
 extern u8 *func_001139C8();
-extern void func_001152D8(GfxModelSlot *slot, u8 *packet_end, s32 limit, f32 step);
-extern void func_00115408(GfxModelSlot *slot, u8 *packet_end, s32 limit, f32 step);
-extern void func_00115700(GfxModelSlot *slot, u8 *packet_end, Vec4 *color);
+extern void func_001152D8(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
+extern void func_00115408(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
+extern void func_00115700(ModelInstance *slot, u8 *packet_end, Vec4 *color);
 extern void *func_00158AD8(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, void *color);
 extern void func_001BBD78(s32 sound_id);
 void gfx_enable_stage_model_groups(void);

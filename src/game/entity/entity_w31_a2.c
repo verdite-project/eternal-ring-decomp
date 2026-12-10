@@ -1,9 +1,10 @@
 /* World-to-bone-local coordinate transform helper (0x0012CBF8 - 0x0012CC68). */
 #include "common.h"
 #include "entity/entity_w31_a.h"
+#include "actor.h"
 
 void entity_w31_a_world_to_bone_local(
-        f32 *out_vec, EntityW31AActor *actor, s32 bone_idx, f32 *world_pos) {
+        f32 *out_vec, ModelInstance *actor, s32 bone_idx, f32 *world_pos) {
     sceVu0FMATRIX bone_mat;
     sceVu0FMATRIX inv_mat;
     f32 delta[4];

@@ -3,7 +3,7 @@
 #include "entity/entity_w46_b.h"
 #include "actor.h"
 
-void entity_w46_b_idle_effect_step(EntityW46BCtrl *ctrl, EntityW46BActor *actor) {
+void entity_w46_b_idle_effect_step(EntityW46BCtrl *ctrl, ModelInstance *actor) {
     s16 state;
     Bone *model;
     f32 rot[4];
@@ -13,7 +13,7 @@ void entity_w46_b_idle_effect_step(EntityW46BCtrl *ctrl, EntityW46BActor *actor)
     case 0:
         entity_w46_b_turn_bone_aim(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x1E, 0, D_003592B4) != 0) {
-            model = actor->model;
+            model = actor->bones;
             if (model[11].frame_timer == 0x1A) {
                 rot[0] = 0.0f;
                 rot[1] = model[1].rot[1];

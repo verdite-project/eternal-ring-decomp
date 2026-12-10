@@ -11,7 +11,7 @@ s32 model_behav_step_wing_flap(ModelBehavCtrl *ctrl) {
             ctrl, (ctrl->turn_side != 0) ? 8 : 9, ctrl->step_timer, 0x3C, 0, D_003593EC);
 
     if (done != 0) {
-        ctrl->actor->actor_flags &= ~1;
+        ctrl->actor->anim_flags &= ~1;
     }
 
     return done;

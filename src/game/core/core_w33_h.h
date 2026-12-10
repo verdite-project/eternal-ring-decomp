@@ -3,11 +3,7 @@
 #define ER_CORE_CORE_W33_H_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} CoreW33HPlatformActor;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x40]; /* 0x000 */
@@ -15,7 +11,7 @@ typedef struct {
     u8 pad_50[0x20]; /* 0x050 */
     f32 fog_scroll_delta[3]; /* 0x070 */
     u8 pad_7C[0x5C]; /* 0x07C */
-    CoreW33HPlatformActor *platform_actor; /* 0x0D8 */
+    ModelInstance *platform_actor; /* 0x0D8 */
     u8 pad_DC[0x08]; /* 0x0DC */
     f32 eye_height_offset; /* 0x0E4 */
     u8 pad_E8[0xC8]; /* 0x0E8 */

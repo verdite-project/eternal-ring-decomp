@@ -19,7 +19,7 @@ void *entity_w31_a_spawn_aimed_bone_spell(
 }
 
 void entity_w31_a_spawn_bone_spell_simple(
-        s8 effect_id, EntityW31AActor *actor, s32 bone_idx, f32 *local_offset) {
+        s8 effect_id, ModelInstance *actor, s32 bone_idx, f32 *local_offset) {
     f32 spawn_pos[4];
 
     entity_w31_a_bone_offset_to_world_neg(spawn_pos, actor, bone_idx, local_offset);
@@ -27,11 +27,11 @@ void entity_w31_a_spawn_bone_spell_simple(
     effect_w29_b_spawn_spell(effect_id, spawn_pos, actor->rot, 0, 0);
 }
 
-void entity_w31_a_build_actor_view_matrix(EntityW31AActor *actor) {
+void entity_w31_a_build_actor_view_matrix(ModelInstance *actor) {
     ModelXform_BuildXyzViewMatrix(actor, actor->pos, actor->rot, actor->scale);
 }
 
-void entity_w31_a_update_actor_matrices(EntityW31AActor *actor) {
+void entity_w31_a_update_actor_matrices(ModelInstance *actor) {
     ModelXform_BuildInstanceMatrix(actor);
     entity_w31_a_update_bone_tree(actor->bones, actor->world_mat);
 }
@@ -64,7 +64,7 @@ void entity_w31_a_update_bone_tree(Bone *bone, sceVu0FMATRIX parent_mat) {
 }
 
 void entity_w31_a_bone_offset_to_local(
-        f32 *out_vec, EntityW31AActor *actor, s32 bone_idx, f32 *in_vec) {
+        f32 *out_vec, ModelInstance *actor, s32 bone_idx, f32 *in_vec) {
     sceVu0FMATRIX transposed_mat;
     sceVu0FMATRIX bone_mat;
     f32 neg_vec[4];
@@ -80,7 +80,7 @@ void entity_w31_a_bone_offset_to_local(
 }
 
 void entity_w31_a_bone_offset_to_world_neg(
-        f32 *out_vec, EntityW31AActor *actor, s32 bone_idx, f32 *in_vec) {
+        f32 *out_vec, ModelInstance *actor, s32 bone_idx, f32 *in_vec) {
     sceVu0FMATRIX bone_mat;
     f32 neg_vec[4];
 
@@ -93,7 +93,7 @@ void entity_w31_a_bone_offset_to_world_neg(
     Vector_ApplyMatrix(out_vec, bone_mat, neg_vec);
 }
 
-void entity_w31_a_actor_forward_offset(f32 *out_vec, EntityW31AActor *actor, f32 offset_z) {
+void entity_w31_a_actor_forward_offset(f32 *out_vec, ModelInstance *actor, f32 offset_z) {
     f32 local_dir[4];
     f32 neg_dir[4];
 
@@ -109,16 +109,16 @@ void entity_w31_a_actor_forward_offset(f32 *out_vec, EntityW31AActor *actor, f32
     Vector_ApplyMatrix(out_vec, actor->world_mat, neg_dir);
 }
 
-void entity_w31_a_copy_bone_matrix(sceVu0FMATRIX out_mat, EntityW31AActor *actor, s32 bone_idx) {
+void entity_w31_a_copy_bone_matrix(sceVu0FMATRIX out_mat, ModelInstance *actor, s32 bone_idx) {
     sceVu0CopyMatrix(out_mat, actor->bones[bone_idx].mat);
 }
 
-void entity_w31_a_copy_bone_pos(f32 *out_pos, EntityW31AActor *actor, s32 bone_idx) {
+void entity_w31_a_copy_bone_pos(f32 *out_pos, ModelInstance *actor, s32 bone_idx) {
     Vector_Copy(out_pos, actor->bones[bone_idx].mat[3]);
 }
 
 void entity_w31_a_get_bone_pos_and_angles(
-        f32 *out_pos, f32 *out_angles, EntityW31AActor *actor, s32 bone_idx) {
+        f32 *out_pos, f32 *out_angles, ModelInstance *actor, s32 bone_idx) {
     sceVu0FMATRIX bone_mat;
 
     tex_ops_c_calc_part_angles(actor, bone_idx, out_angles);

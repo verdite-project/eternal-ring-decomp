@@ -3,18 +3,12 @@
 #define ER_COLLISION_COLLISION_W31_F_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x12C]; /* 0x000 */
-    f32 clip_dist; /* 0x12C */
-    u8 pad_130[0x19]; /* 0x130 */
-    u8 anim_channel; /* 0x149 */
-} CollisionW31FActor;
+#include "actor.h"
 
 typedef struct CollisionW31FCtrl CollisionW31FCtrl;
 
 struct CollisionW31FCtrl {
-    CollisionW31FActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad_04[0x09]; /* 0x04 */
     s8 sub_mode; /* 0x0D */
     u8 pad_0E; /* 0x0E */
@@ -50,7 +44,7 @@ s32 collision_w31_f_is_channel_anim_finished(CollisionW31FCtrl *ctrl);
 void collision_w31_f_init_ctrl(CollisionW31FCtrl *ctrl);
 void collision_w31_f_step_update(CollisionW31FCtrl *ctrl);
 void collision_w31_f_on_hit(CollisionW31FCtrl *ctrl);
-void collision_w31_f_on_damage(CollisionW31FCtrl *ctrl, CollisionW31FActor *actor);
+void collision_w31_f_on_damage(CollisionW31FCtrl *ctrl, ModelInstance *actor);
 void collision_w31_f_reset_motion_timers(CollisionW31FCtrl *ctrl);
 
 extern f32 D_00359544;

@@ -1,6 +1,7 @@
 /* Stalker leap attack state (0x001423E0). */
 #include "common.h"
 #include "map/map_w48_b.h"
+#include "actor.h"
 
 extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
@@ -14,7 +15,7 @@ extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern s32 func_0012FC38(void *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void func_00142118(void *ctrl, void *target);
 
-void map_w48_b_stalker_leap_attack(MapW48BStalkerCtrl *ctrl, MapW48BActor *actor) {
+void map_w48_b_stalker_leap_attack(MapW48BStalkerCtrl *ctrl, ModelInstance *actor) {
     s16 step_state;
 
     step_state = ctrl->step_state;

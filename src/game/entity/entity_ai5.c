@@ -4,13 +4,13 @@
 #include "actor.h"
 
 extern void entity_act_c_step_ctrl_masked(EntityAiCtrl *ctrl, s32 slot);
-extern void entity_w31_a_update_actor_matrices(EntityAiActor *actor);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void func_0012DDA0(
-        EntityAiActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 effect_burst_run(EntityAiCtrl *ctrl, void *target);
 extern s32 effect_push_and_step_motion(EntityAiCtrl *ctrl, s32 anim_base, s32 part_mask);
-extern void enemy_w48_f_caster_decide(EntityAiCtrl *ctrl, EntityAiActor *actor);
+extern void enemy_w48_f_caster_decide(EntityAiCtrl *ctrl, ModelInstance *actor);
 
 void entity_caster_on_hit(EntityAiCtrl *ctrl) {
     if (ctrl->step_state == 0) {
@@ -31,16 +31,16 @@ void entity_caster_on_die(EntityAiCtrl *ctrl, void *target) {
     effect_burst_run(ctrl, target);
 }
 
-void entity_caster_update(EntityAiCtrl *ctrl, EntityAiActor *actor) {
+void entity_caster_update(EntityAiCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->track_target != 0) {
         Bone *model;
 
         entity_caster_aim_bones(ctrl, actor);
-        model = actor->model;
+        model = actor->bones;
         model[9].skip_anim = 1;
         model[11].skip_anim = 1;
     } else {
-        Bone *model = actor->model;
+        Bone *model = actor->bones;
 
         model[9].skip_anim = 0;
         model[11].skip_anim = 0;
@@ -50,7 +50,7 @@ void entity_caster_update(EntityAiCtrl *ctrl, EntityAiActor *actor) {
     entity_act_c_step_ctrl_masked(ctrl, 1);
 }
 
-void entity_caster_aim_bones(EntityAiCtrl *ctrl, EntityAiActor *actor) {
+void entity_caster_aim_bones(EntityAiCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
     func_0012DDA0(actor, 9, 2, ctrl->target_pos, D_00330310, D_0035C074);
     entity_w31_a_update_actor_matrices(actor);

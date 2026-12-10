@@ -6,15 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x30]; /* 0x0B0 */
-    Bone *skeleton; /* 0x0E0 */
-} ModelW32AActor;
-
-typedef struct {
-    ModelW32AActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x09]; /* 0x004 */
     s8 aim_head_flag; /* 0x00D */
     s8 aim_sub_flag; /* 0x00E */
@@ -34,10 +26,10 @@ typedef struct {
 } ModelW32ACtrl;
 
 void model_w32_a_reset_turn(ModelW32ACtrl *ctrl);
-s32 model_w32_a_step_turn_cycle(ModelW32ACtrl *ctrl, ModelW32AActor *target);
-f32 model_w32_a_calc_clamped_turn_yaw(ModelW32ACtrl *ctrl, ModelW32AActor *target, f32 step_rad);
-void model_w32_a_aim_head(ModelW32ACtrl *ctrl, ModelW32AActor *target);
-void model_w32_a_aim_jaw(ModelW32ACtrl *ctrl, ModelW32AActor *target);
+s32 model_w32_a_step_turn_cycle(ModelW32ACtrl *ctrl, ModelInstance *target);
+f32 model_w32_a_calc_clamped_turn_yaw(ModelW32ACtrl *ctrl, ModelInstance *target, f32 step_rad);
+void model_w32_a_aim_head(ModelW32ACtrl *ctrl, ModelInstance *target);
+void model_w32_a_aim_jaw(ModelW32ACtrl *ctrl, ModelInstance *target);
 s32 model_w32_a_get_target_band_and_aim(ModelW32ACtrl *ctrl);
 void model_w32_a_play_step_sfx_on_frames(ModelW32ACtrl *ctrl, s32 frame_a, s32 frame_b);
 void model_w32_a_set_sub_handler(ModelW32ACtrl *ctrl, void *sub_handler);

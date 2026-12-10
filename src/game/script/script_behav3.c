@@ -3,6 +3,7 @@
 #include "script/script_behav.h"
 #include "math/vu0.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
@@ -20,7 +21,7 @@ extern s32 entity_w31_d_pick_step_handler(
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         ScriptBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void func_0013BD90(ScriptBehavCtrl *ctrl, ScriptBehavActor *actor);
+extern void func_0013BD90(ScriptBehavCtrl *ctrl, ModelInstance *actor);
 
 ScriptBehavCtrl *script_behav_find_front_peer(
         ScriptBehavCtrl *ctrl, ScriptBehavCtrl *node, f32 *best_dist) {
@@ -46,7 +47,8 @@ ScriptBehavCtrl *script_behav_find_front_peer(
         Vector_Subtract(diff, node->actor->pos, ctrl->actor->pos);
         dist = sqrtf(diff[0] * diff[0] + diff[2] * diff[2]);
         if (dist < *best_dist) {
-            if (0.0f < diff[0] * ctrl->actor->forward[0] + diff[2] * ctrl->actor->forward[2]) {
+            if (0.0f < diff[0] * ctrl->actor->world_mat[2][0] +
+                               diff[2] * ctrl->actor->world_mat[2][2]) {
                 // match: retail stores uninitialized $f20 into *best_dist
                 *best_dist = chosen_dist;
                 best_node = node;
@@ -65,7 +67,7 @@ void script_behav_init_action_timer(ScriptBehavCtrl *ctrl) {
 }
 
 void script_behav_init_guard(ScriptBehavCtrl *ctrl) {
-    ScriptBehavActor *actor;
+    ModelInstance *actor;
 
     ctrl->move_speed = 1.0f;
     actor = ctrl->actor;

@@ -3,17 +3,10 @@
 #define ER_UI_UI_W36_J_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 pad_B0[0x68]; /* 0x0B0 */
-    f32 height; /* 0x118 */
-} UiW36JActor;
-
-typedef struct {
-    UiW36JActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad_04[0x56]; /* 0x04 */
     u8 flags; /* 0x5A */
 } UiW36JTargetSlot;

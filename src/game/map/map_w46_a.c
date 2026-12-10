@@ -3,6 +3,7 @@
 #include "map/map_w46_a.h"
 #include "math/vu0.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern f32 entity_calc_xz_yaw(f32 *from_pos, f32 *to_pos);
@@ -17,7 +18,7 @@ f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist) {
     sceVu0FMATRIX rot_mat;
     f32 local_vec[4];
     f32 world_vec[4];
-    MapW46AActor *actor;
+    ModelInstance *actor;
     f32 angle;
     f32 yaw;
     f32 dist;
@@ -46,7 +47,7 @@ f32 map_w46_a_strafe_orbit_step(MapW46ACtrl *ctrl, f32 max_dist) {
         entity_w31_d_scale_velocity_and_move(ctrl, D_0035BD40);
         break;
     case 1:
-        bone_state = actor->model[0].frame_timer;
+        bone_state = actor->bones[0].frame_timer;
         if ((bone_state == 0xC) || (bone_state == 0x1D)) {
             entity_act_h_ease_angle_toward(&actor->rot[1], yaw, 10.0f);
             sceVu0RotMatrixY(rot_mat, identity_matrix, yaw);

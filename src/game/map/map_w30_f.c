@@ -1,18 +1,19 @@
 /* Map W30 F guardian patrol, turn-direction, alert dispatch, and attack handlers (0x00145258 - 0x0014575F). */
 #include "common.h"
 #include "map/map_w30_f.h"
+#include "actor.h"
 
 extern void Vector_Subtract(void *dst, void *lhs, void *rhs);
 extern s32 entity_act_c_blend_channels(
         MapW30FCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_act_d_rand_percent(void);
 extern s32 entity_ctrl_get_target_band(MapW30FCtrl *ctrl);
-extern s32 entity_motion_op_ba30(MapW30FActor *actor, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 extern void guardian_entity_step(MapW30FCtrl *ctrl);
 extern s32 map_zone_b_dispatch_enter_a(MapW30FCtrl *ctrl);
 // match: map_zone_b.h omits unused 2nd actor parameter
-extern s32 map_zone_b_play_idle_motion(MapW30FCtrl *ctrl, MapW30FActor *actor);
+extern s32 map_zone_b_play_idle_motion(MapW30FCtrl *ctrl, ModelInstance *actor);
 extern void map_zone_b_set_jump_params(MapW30FCtrl *ctrl, f32 speed, f32 min_dist, s32 use_alt);
 extern f32 entity_w31_a_calc_target_yaw_diff(MapW30FCtrl *ctrl, f32 *pos);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
@@ -22,11 +23,11 @@ extern void entity_w44_e_set_forward_velocity(MapW30FCtrl *ctrl, f32 speed);
 extern f32 entity_w31_d_scale_xz_velocity_and_move(MapW30FCtrl *ctrl, f32 dist);
 extern s32 entity_w31_d_queue_step_handler(MapW30FCtrl *ctrl, void *handler);
 extern void map_w35_j_leap_attack(void *ctrl, void *actor);
-extern s32 func_00145FE8(MapW30FCtrl *ctrl, MapW30FActor *actor);
+extern s32 func_00145FE8(MapW30FCtrl *ctrl, ModelInstance *actor);
 
 void map_w30_f_idle_nop(void) {}
 
-void map_w30_f_patrol_step(MapW30FCtrl *ctrl, MapW30FActor *actor) {
+void map_w30_f_patrol_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
     f32 turn_dir;
     s32 use_alt;
     s32 next_timer;
@@ -91,15 +92,16 @@ void map_w30_f_patrol_step(MapW30FCtrl *ctrl, MapW30FActor *actor) {
     ctrl->cooldown_timer -= 1;
 }
 
-f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, MapW30FActor *actor) {
+f32 map_w30_f_choose_turn_dir(MapW30FCtrl *ctrl, ModelInstance *actor) {
     f32 delta[4];
     f32 base_dir;
 
     if (entity_w46_h_clamp_and_check_pos(NULL, ctrl, actor->pos) != 0) {
         Vector_Subtract(delta, ctrl->home_pos, actor->pos);
 
-        return (((delta[0] * actor->forward[0]) + (delta[2] * actor->forward[2])) >= 0.0f) ? -1.0f
-                                                                                           : 1.0f;
+        return (((delta[0] * actor->world_mat[0][0]) + (delta[2] * actor->world_mat[0][2])) >= 0.0f)
+                       ? -1.0f
+                       : 1.0f;
     }
 
     base_dir = -1.0f;
@@ -120,7 +122,7 @@ void map_w30_f_alert_dispatch(MapW30FCtrl *ctrl) {
     entity_w31_d_queue_step_handler(ctrl, map_w35_j_leap_attack);
 }
 
-void map_w30_f_attack_step(MapW30FCtrl *ctrl, MapW30FActor *actor) {
+void map_w30_f_attack_step(MapW30FCtrl *ctrl, ModelInstance *actor) {
     u16 bone_state;
 
     switch (ctrl->step_state) {
@@ -140,7 +142,7 @@ void map_w30_f_attack_step(MapW30FCtrl *ctrl, MapW30FActor *actor) {
     /* fallthrough */
     case 2:
         if (entity_act_c_blend_channels(ctrl, 3, 0xF, ctrl->step_timer, 4, 0, D_003597D0) != 0) {
-            bone_state = actor->model[0].frame_timer;
+            bone_state = actor->bones[0].frame_timer;
             if (bone_state == 0) {
                 entity_w44_e_set_forward_velocity(ctrl, -D_0035BCDC);
             }

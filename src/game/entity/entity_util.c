@@ -3,18 +3,20 @@
 #include "entity/entity_util.h"
 #include "math/vu0.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 extern f64 fabs(f64 value);
 extern void entity_w31_a_bone_offset_to_local(
-        f32 *out_vec, EntityUtilActor *actor, s32 bone_idx, f32 *in_vec);
+        f32 *out_vec, ModelInstance *actor, s32 bone_idx, f32 *in_vec);
 
-s32 entity_get_bone_target_band(EntityUtilActor *actor, s32 bone_idx, EntityTargetRange *range) {
+s32 entity_get_bone_target_band(ModelInstance *actor, s32 bone_idx, EntityTargetRange *range) {
     f32 delta[4];
     f32 local_pos[4];
     f32 dist;
     s32 band;
 
-    Vector_Subtract(delta, actor->ctrl->target_pos, actor->bones[bone_idx].mat[3]);
+    Vector_Subtract(
+            delta, ((EntityUtilCtrl *)actor->ctrl)->target_pos, actor->bones[bone_idx].mat[3]);
     entity_w31_a_bone_offset_to_local(local_pos, actor, bone_idx, delta);
     if (fabs((f64)local_pos[1]) > range->max_y) {
         return 4;

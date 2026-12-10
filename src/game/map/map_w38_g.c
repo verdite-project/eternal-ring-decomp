@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/game.h"
 #include "map/map_w38_g.h"
+#include "actor.h"
 
 extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
@@ -16,7 +17,7 @@ extern s32 func_0012F9C0(void *ctrl, s32 channel);
 extern void func_00144520(void *ctrl, void *actor);
 extern void func_00144718(void *ctrl, void *actor);
 
-void map_w38_g_hover_guard_drop_step(MapW38GCtrl *ctrl, MapW38GActor *actor) {
+void map_w38_g_hover_guard_drop_step(MapW38GCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
         ctrl->motion_flags &= ~4;

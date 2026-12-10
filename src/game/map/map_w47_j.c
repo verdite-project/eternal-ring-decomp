@@ -11,9 +11,9 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern void *func_0012C360(void *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
 extern void func_0012F9C0(void *ctrl, s32 channel);
-extern void func_00143480(MapW47JCtrl *ctrl, MapW47JActor *actor);
+extern void func_00143480(MapW47JCtrl *ctrl, ModelInstance *actor);
 
-void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, MapW47JActor *actor) {
+void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, ModelInstance *actor) {
     Bone *model;
     s32 state_id;
 
@@ -21,7 +21,7 @@ void map_w47_j_colossus_slam_attack(MapW47JCtrl *ctrl, MapW47JActor *actor) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x1E, 0, 0.08f) != 0) {
-            model = actor->model;
+            model = actor->bones;
             state_id = model[0].frame_timer;
             if (state_id == 0x28) {
                 func_0012F9C0(ctrl, 3);

@@ -1,4 +1,5 @@
 #include "script/event_ops.h"
+#include "actor.h"
 
 void script_op_fade_color_lerp(ScriptOpContext *cmd) {
     game_work_state.pad215[7] = 1;
@@ -29,16 +30,16 @@ void script_op_wait_input_mask(ScriptOpContext *cmd) {
 }
 
 void script_op_set_entity_sub_flag(ScriptOpContext *cmd) {
-    ScriptEntity *entity = (ScriptEntity *)script_get_target_entity(
+    ModelInstance *entity = (ModelInstance *)script_get_target_entity(
             cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
     s32 sub_idx = func_00114450((s32)entity, cmd->slots[2].value.as_s32);
 
-    if ((entity->flags & 0x8000) == 0) {
-        entity->sub_arr[sub_idx].hidden = cmd->slots[3].value.as_u8;
+    if ((entity->render_flags & 0x8000) == 0) {
+        entity->bones[sub_idx].hidden = cmd->slots[3].value.as_u8;
         cmd->active = 0;
     }
 
-    entity->sub_arr[sub_idx].hidden = cmd->slots[3].value.as_u8;
+    entity->bones[sub_idx].hidden = cmd->slots[3].value.as_u8;
     cmd->active = 0;
 }
 

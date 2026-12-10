@@ -1,17 +1,18 @@
 /* Model attack step, event callbacks, turn animation, and flyer setup (part 2: 0x0013A1A0 - 0x0013A490). */
 #include "common.h"
 #include "model/model_act_a.h"
+#include "actor.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(
         ModelActACtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-extern void *entity_actor_spawn_local_effect(ModelActAActor *actor, s8 effect_id, f32 *local_pos);
+extern void *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, f32 *local_pos);
 extern s32 entity_play_sfx_1c4(ModelActACtrl *ctrl);
 extern s32 effect_push_step_primary(ModelActACtrl *ctrl, s32 anim_base);
-extern s32 effect_burst_run(ModelActACtrl *ctrl, ModelActAActor *actor);
+extern s32 effect_burst_run(ModelActACtrl *ctrl, ModelInstance *actor);
 extern void script_behav_set_handlers_b(ModelActACtrl *ctrl);
-extern void entity_act_c_step_ctrl(ModelActACtrl *ctrl, ModelActAActor *actor);
+extern void entity_act_c_step_ctrl(ModelActACtrl *ctrl, ModelInstance *actor);
 extern void func_0012F9C0(ModelActACtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ModelActACtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern f32 entity_w31_d_turn_toward_target(ModelActACtrl *ctrl, f32 speed);
@@ -20,7 +21,7 @@ extern s32 entity_w31_d_queue_step_handler(ModelActACtrl *ctrl, void *handler);
 extern void *entity_w31_d_get_step_handler(ModelActACtrl *ctrl);
 extern void func_0013A490(ModelActACtrl *ctrl);
 
-void model_act_a_attack_step(ModelActACtrl *ctrl, ModelActAActor *target) {
+void model_act_a_attack_step(ModelActACtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         ctrl->wait_timer = 0;
         ctrl->step_state += 1;
@@ -28,7 +29,7 @@ void model_act_a_attack_step(ModelActACtrl *ctrl, ModelActAActor *target) {
     }
 
     if (entity_motion_op_b890(ctrl, 8, ctrl->step_timer, 0x14, 0, D_00359458) != 0) {
-        if (target->skeleton[0].frame_timer == 0xF) {
+        if (target->bones[0].frame_timer == 0xF) {
             func_0012F9C0(ctrl, 2);
         }
 
@@ -49,7 +50,7 @@ void model_act_a_attack_step(ModelActACtrl *ctrl, ModelActAActor *target) {
     }
 }
 
-void model_act_a_on_update(ModelActACtrl *ctrl, ModelActAActor *target) {
+void model_act_a_on_update(ModelActACtrl *ctrl, ModelInstance *target) {
     entity_act_c_step_ctrl(ctrl, target);
 }
 
@@ -66,7 +67,7 @@ void model_act_a_on_alert(ModelActACtrl *ctrl) {
     }
 }
 
-void model_act_a_on_death(ModelActACtrl *ctrl, ModelActAActor *target) {
+void model_act_a_on_death(ModelActACtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
         entity_actor_spawn_local_effect(target, 0x13, NULL);
     }
@@ -78,7 +79,7 @@ s32 model_act_a_step_turn_anim(ModelActACtrl *ctrl) {
     s32 done = entity_motion_op_b890(ctrl, 9, ctrl->step_timer, 0x14, 0, D_0035945C);
 
     if (done != 0) {
-        ctrl->actor->actor_flags &= 0xFE;
+        ctrl->actor->anim_flags &= 0xFE;
     }
 
     return done;
@@ -92,8 +93,8 @@ void model_act_a_init_flyer(ModelActACtrl *ctrl) {
     ctrl->turn_rate = 0.0f;
     ctrl->move_speed = 0.0f;
     script_behav_set_handlers_b(ctrl);
-    if (ctrl->actor->turn_limit == 0.0f) {
-        ctrl->actor->turn_limit = 1000.0f;
+    if (ctrl->actor->clip_dist == 0.0f) {
+        ctrl->actor->clip_dist = 1000.0f;
     }
 
     ctrl->ctrl_flags = (ctrl->ctrl_flags | 8) & 0xFD;

@@ -3,6 +3,7 @@
 #define ER_GFX_MODEL_LOAD_H
 
 #include "gfx/model_matrix.h"
+#include "actor.h"
 
 typedef struct {
     u16 part_count; /* 0x00 */

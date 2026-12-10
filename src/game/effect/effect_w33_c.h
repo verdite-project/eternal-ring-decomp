@@ -6,16 +6,10 @@
 #include "sdk/libvu0.h"
 #include "math/vu0.h"
 #include "particle.h"
+#include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    u8 pad_A0[0x78]; /* 0x0A0 */
-    f32 height; /* 0x118 */
-} EffectW33CActorData;
-
-typedef struct {
-    EffectW33CActorData *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u16 active; /* 0x04 */
     u8 bit_index; /* 0x06 */
     u8 slot_active; /* 0x07 */

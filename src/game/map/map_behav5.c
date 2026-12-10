@@ -1,6 +1,7 @@
 /* Map sentry idle and turn state handlers. */
 #include "common.h"
 #include "map/map_behav.h"
+#include "actor.h"
 
 extern s32 entity_lerp_actor_yaw(
         MapBehavCtrl *ctrl, s32 elapsed, s32 duration, f32 base_yaw, f32 delta_yaw);
@@ -15,7 +16,7 @@ extern s32 entity_w31_d_queue_step_handler(MapBehavCtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(
         MapBehavCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
-extern void map_w47_j_sentry_action_attack(MapBehavCtrl *ctrl, MapBehavActor *actor);
+extern void map_w47_j_sentry_action_attack(MapBehavCtrl *ctrl, ModelInstance *actor);
 
 void map_sentry_action_idle(MapBehavCtrl *ctrl) {
     entity_motion_op_b890(ctrl, 0, ctrl->step_timer, 0x1E, 1, D_00359910);
@@ -23,13 +24,13 @@ void map_sentry_action_idle(MapBehavCtrl *ctrl) {
             map_sentry_action_turn, map_sentry_action_turn, NULL);
 }
 
-void map_sentry_action_turn(MapBehavCtrl *ctrl, MapBehavActor *actor) {
+void map_sentry_action_turn(MapBehavCtrl *ctrl, ModelInstance *actor) {
     f32 angle;
     f32 wrapped;
     f32 delta;
 
     if (ctrl->step_state == 0) {
-        if ((actor->move_speed == 0.0f) ||
+        if ((actor->engage_range == 0.0f) ||
                 (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= D_00359914)) {
             entity_w31_d_call_step_handler(ctrl, map_w47_j_sentry_action_attack);
 

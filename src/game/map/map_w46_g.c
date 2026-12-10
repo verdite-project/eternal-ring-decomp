@@ -1,6 +1,7 @@
 /* Sentinel beacon alert timer and shrink deactivation step handlers (0x00144F90 - 0x001450F7). */
 #include "common.h"
 #include "map/map_w46_g.h"
+#include "actor.h"
 
 extern f32 entity_act_d_sin_quarter_turn(s32 step, s32 total);
 extern void entity_act_e_deactivate(void *ctrl);
@@ -27,8 +28,8 @@ void map_w46_g_beacon_alert_step(MapW46GCtrl *ctrl) {
     }
 }
 
-void map_w46_g_beacon_shrink_step(MapW46GCtrl *ctrl, MapW46GActor *actor) {
-    MapW46GScaleData *scale_ref;
+void map_w46_g_beacon_shrink_step(MapW46GCtrl *ctrl, ModelInstance *actor) {
+    ActorInfo *scale_ref;
     f32 scale;
 
     if (ctrl->step_state == 0) {
@@ -40,10 +41,10 @@ void map_w46_g_beacon_shrink_step(MapW46GCtrl *ctrl, MapW46GActor *actor) {
     }
 
     scale = 1.0f - entity_act_d_sin_quarter_turn(ctrl->step_timer, 0xB4);
-    scale_ref = actor->scale_ref;
-    actor->scale[0] = scale_ref->scale[0] * scale;
-    actor->scale[1] = scale_ref->scale[1] * scale;
-    actor->scale[2] = scale_ref->scale[2] * scale;
+    scale_ref = actor->info;
+    actor->scale[0] = scale_ref->base_scale[0] * scale;
+    actor->scale[1] = scale_ref->base_scale[1] * scale;
+    actor->scale[2] = scale_ref->base_scale[2] * scale;
     if (scale <= 0.01f) {
         entity_act_e_deactivate(ctrl);
     }

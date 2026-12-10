@@ -1,6 +1,7 @@
 /* Serpent falling step callback (0x0013F3B0 - 0x0013F467). */
 #include "common.h"
 #include "collision/collision_w47_b.h"
+#include "actor.h"
 
 extern void collision_act_b_sync_parent_flag(void *ctrl);
 extern void entity_act_e_deactivate(void *ctrl);
@@ -9,7 +10,7 @@ extern f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val);
 extern s32 entity_ctrl_apply_vertical_step(void *ctrl, f32 delta_y);
 extern s32 entity_play_sfx_1c6(void *slot);
 
-void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, CollisionW47BActor *actor) {
+void collision_w47_b_serpent_fall_step(CollisionW47BCtrl *ctrl, ModelInstance *actor) {
     f32 next_vel_y;
 
     if (ctrl->step_state >= 2) {

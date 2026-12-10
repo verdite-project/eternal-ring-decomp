@@ -12,12 +12,6 @@ typedef struct {
 } RingCastATargetStats;
 
 typedef struct {
-    u8 pad_00[0x118]; /* 0x000 */
-    f32 height; /* 0x118 */
-    RingCastATargetStats *stats; /* 0x11C */
-} RingCastATargetActor;
-
-typedef struct {
     u16 active; /* 0x00 */
     u16 pad_02; /* 0x02 */
     u32 timer; /* 0x04 */

@@ -1,12 +1,13 @@
 /* Flyer entity yaw adjustment step (0x0014DC98 - 0x0014DDD4). */
 #include "common.h"
 #include "map/map_w45_c.h"
+#include "actor.h"
 
 extern s32 entity_act_h_add_clamped_f32(f32 *value_ptr, f32 delta, f32 limit);
-extern f32 entity_actor_yaw_turn_step(MapW45CActor *actor, f32 *target_pos, f32 step);
+extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
 extern s32 entity_w46_h_clamp_and_check_pos(f32 *out, MapW45CFlyerCtrl *ctrl, f32 *pos);
 
-void map_w45_c_flyer_yaw_step(MapW45CFlyerCtrl *ctrl, MapW45CActor *actor) {
+void map_w45_c_flyer_yaw_step(MapW45CFlyerCtrl *ctrl, ModelInstance *actor) {
     f32 min_turn;
     f32 turn_speed;
     f32 clamped_turn;

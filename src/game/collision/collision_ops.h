@@ -6,16 +6,11 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} SentryScoutActor;
-
 typedef struct SentryMasterCtrl SentryMasterCtrl;
 typedef void (*SentryMasterFn)(SentryMasterCtrl *master, void *target);
 
 struct SentryMasterCtrl {
-    SentryScoutActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad04[0x60]; /* 0x04 */
     s16 health; /* 0x64 */
     u16 hit_count; /* 0x66 */
@@ -28,7 +23,7 @@ typedef struct SentryScoutCtrl SentryScoutCtrl;
 typedef void (*SentryScoutFn)(SentryScoutCtrl *ctrl, void *target);
 
 struct SentryScoutCtrl {
-    SentryScoutActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u16 slot_type; /* 0x04 */
     u8 pad06[0x09]; /* 0x06 */
     s8 track_target; /* 0x0F */
@@ -52,21 +47,11 @@ struct SentryScoutCtrl {
     SentryMasterCtrl *master; /* 0xEC */
 };
 
-typedef struct {
-    u8 pad00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 padB0[0x30]; /* 0xB0 */
-    Bone *model; /* 0xE0 */
-    u8 padE4[0x63]; /* 0xE4 */
-    u8 state_flags; /* 0x147 */
-} ColossusActor;
-
 typedef struct ColossusCtrl ColossusCtrl;
-typedef void (*ColossusActionFn)(ColossusCtrl *ctrl, ColossusActor *actor);
+typedef void (*ColossusActionFn)(ColossusCtrl *ctrl, ModelInstance *actor);
 
 struct ColossusCtrl {
-    ColossusActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad04[4]; /* 0x04 */
     s8 hit_flag; /* 0x08 */
     u8 pad09[7]; /* 0x09 */
@@ -99,7 +84,7 @@ struct ColossusCtrl {
 };
 
 void sentry_scout_idle(SentryScoutCtrl *ctrl);
-void sentry_scout_attack_a(SentryScoutCtrl *ctrl, SentryScoutActor *actor);
+void sentry_scout_attack_a(SentryScoutCtrl *ctrl, ModelInstance *actor);
 void sentry_scout_attack_b(SentryScoutCtrl *ctrl);
 void sentry_scout_wait(SentryScoutCtrl *ctrl);
 void sentry_scout_update(SentryScoutCtrl *ctrl, void *target);
@@ -108,17 +93,17 @@ void sentry_scout_set_cooldown(SentryScoutCtrl *ctrl, s32 min_val, s32 max_val);
 s32 sentry_scout_cooldown_ready(SentryScoutCtrl *ctrl);
 void colossus_idle_sleep(ColossusCtrl *ctrl);
 void colossus_walk_alert(ColossusCtrl *ctrl);
-void colossus_patrol_step(ColossusCtrl *ctrl, ColossusActor *actor);
-void colossus_select_attack(ColossusCtrl *ctrl, ColossusActor *actor);
+void colossus_patrol_step(ColossusCtrl *ctrl, ModelInstance *actor);
+void colossus_select_attack(ColossusCtrl *ctrl, ModelInstance *actor);
 void colossus_hover_track(ColossusCtrl *ctrl);
-void colossus_update(ColossusCtrl *ctrl, ColossusActor *actor);
+void colossus_update(ColossusCtrl *ctrl, ModelInstance *actor);
 void colossus_on_die_fx(void);
-void colossus_on_push(ColossusCtrl *ctrl, ColossusActor *actor);
+void colossus_on_push(ColossusCtrl *ctrl, ModelInstance *actor);
 void colossus_on_wake(ColossusCtrl *ctrl);
-void colossus_on_death(ColossusCtrl *ctrl, ColossusActor *actor);
-void colossus_set_core_visible(ColossusActor *actor, s32 hidden);
-void colossus_aim_core_bone(ColossusActor *actor, f32 yaw);
-void colossus_update_bone_fx(ColossusCtrl *ctrl, ColossusActor *actor);
+void colossus_on_death(ColossusCtrl *ctrl, ModelInstance *actor);
+void colossus_set_core_visible(ModelInstance *actor, s32 hidden);
+void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
+void colossus_update_bone_fx(ColossusCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BC2C;
 extern f32 D_0035BC28;

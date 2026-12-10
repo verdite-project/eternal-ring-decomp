@@ -6,23 +6,14 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad00[0x70]; /* 0x000 */
-    f32 forward[4]; /* 0x070 */
-    u8 pad80[0x60]; /* 0x080 */
-    Bone *model; /* 0x0E0 */
-    u8 padE4[0x48]; /* 0x0E4 */
-    f32 clip_dist; /* 0x12C */
-} MapObjActor;
-
 typedef struct MapObjCtrl MapObjCtrl;
-typedef void (*MapObjActionFn)(MapObjCtrl *ctrl, MapObjActor *actor);
-typedef void (*MapObjUpdateFn)(MapObjCtrl *ctrl, MapObjActor *actor);
+typedef void (*MapObjActionFn)(MapObjCtrl *ctrl, ModelInstance *actor);
+typedef void (*MapObjUpdateFn)(MapObjCtrl *ctrl, ModelInstance *actor);
 typedef void (*MapObjHitFn)(MapObjCtrl *ctrl);
 typedef void (*MapObjDamageFn)(MapObjCtrl *ctrl, s32 hit_info);
 
 struct MapObjCtrl {
-    MapObjActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad04[9]; /* 0x004 */
     s8 move_step; /* 0x00D */
     s8 aim_enabled; /* 0x00E */
@@ -61,14 +52,14 @@ struct MapObjCtrl {
 
 void mapobj_step_idle_motion(MapObjCtrl *ctrl);
 void mapobj_nop_action(void);
-void mapobj_step_chase_motion(MapObjCtrl *ctrl, MapObjActor *actor);
-void mapobj_update_primary(MapObjCtrl *ctrl, MapObjActor *actor);
+void mapobj_step_chase_motion(MapObjCtrl *ctrl, ModelInstance *actor);
+void mapobj_update_primary(MapObjCtrl *ctrl, ModelInstance *actor);
 s32 mapobj_register_callbacks(MapObjCtrl *ctrl);
 void mapobj_trigger_death_fx(MapObjCtrl *ctrl);
 void mapobj_spawn_bone17_fx(MapObjCtrl *ctrl);
 s32 mapobj_toggle_attack_anim(s32 anim_id);
 s32 mapobj_blend_idle_anim(MapObjCtrl *ctrl, s32 timer);
-void mapobj_aim_upper_bones(MapObjCtrl *ctrl, MapObjActor *actor);
+void mapobj_aim_upper_bones(MapObjCtrl *ctrl, ModelInstance *actor);
 void mapobj_set_action(MapObjCtrl *ctrl, MapObjActionFn action_fn);
 void mapobj_set_action_if_changed(MapObjCtrl *ctrl, MapObjActionFn action_fn);
 void mapobj_winged_hover_rise(MapObjCtrl *ctrl);
@@ -78,9 +69,9 @@ void mapobj_winged_turn_and_fly(MapObjCtrl *ctrl);
 void mapobj_winged_spawn_bone14_fx(MapObjCtrl *ctrl);
 s32 mapobj_winged_toggle_shot_anim(s32 anim_id);
 s32 mapobj_winged_blend_idle(MapObjCtrl *ctrl, s32 timer);
-void mapobj_winged_update(MapObjCtrl *ctrl, MapObjActor *actor);
-void mapobj_winged_aim_bones(MapObjCtrl *ctrl, MapObjActor *actor);
-void mapobj_winged_update_wings(MapObjActor *actor, f32 tilt);
+void mapobj_winged_update(MapObjCtrl *ctrl, ModelInstance *actor);
+void mapobj_winged_aim_bones(MapObjCtrl *ctrl, ModelInstance *actor);
+void mapobj_winged_update_wings(ModelInstance *actor, f32 tilt);
 void mapobj_winged_on_hit(MapObjCtrl *ctrl);
 void mapobj_winged_nop(void);
 void mapobj_winged_on_damage(MapObjCtrl *ctrl, s32 hit_info);

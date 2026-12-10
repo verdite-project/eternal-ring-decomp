@@ -3,6 +3,7 @@
 #define ER_ITEM_ITEM_MENU_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef union {
     u32 raw;
@@ -19,15 +20,7 @@ typedef struct {
 } MenuGameWork;
 
 typedef struct {
-    u8 pad_00[0x90];
-    f32 pos[4];
-    u8 pad_A0[0x74];
-    f32 radius;
-    f32 height;
-} MenuActorData;
-
-typedef struct {
-    MenuActorData *actor;
+    ModelInstance *actor;
     u8 pad_04[0x62];
     u16 hit_damage;
     u16 player_damage;

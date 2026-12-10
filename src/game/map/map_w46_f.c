@@ -1,10 +1,11 @@
 /* Map W46 F flyer patrol and swoop transition handler (0x00146598 - 0x00146883). */
 #include "common.h"
 #include "map/map_w46_f.h"
+#include "actor.h"
 
 extern f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val);
-extern void entity_actor_move_forward(MapW46FActor *actor, f32 speed);
-extern f32 entity_actor_yaw_turn_step(MapW46FActor *actor, f32 *target_pos, f32 step);
+extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
+extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapW46FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
@@ -20,7 +21,7 @@ extern void map_zone_b_action_attack_b(void *ctrl, void *actor);
 extern void map_zone_b_action_idle_b(void *ctrl);
 extern void map_zone_b_action_swoop_b(void *ctrl, void *actor);
 
-void map_w46_f_patrol_swoop(MapW46FCtrl *ctrl, MapW46FActor *actor) {
+void map_w46_f_patrol_swoop(MapW46FCtrl *ctrl, ModelInstance *actor) {
     f32 turn_rate;
     f32 max_rate;
     f32 min_rate;

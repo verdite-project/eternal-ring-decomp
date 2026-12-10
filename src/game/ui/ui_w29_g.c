@@ -1,10 +1,11 @@
 /* Actor model visibility flag synchronization (0x001BAD68 - 0x001BADC4). */
 #include "common.h"
 #include "ui/ui_w29_g.h"
+#include "actor.h"
 
 s32 ui_w29_g_sync_actor_model_flag(UiW29GActorSlot *slot) {
     f32 unused_vec[4];
-    UiW29GActor *actor;
+    ModelInstance *actor;
 
     (void)unused_vec;
     actor = slot->actor;
@@ -14,7 +15,7 @@ s32 ui_w29_g_sync_actor_model_flag(UiW29GActorSlot *slot) {
         return 0;
     }
 
-    if (((UiW29GModelSlot *)stage_model_slots)[actor->model_index].flags & 0x20) {
+    if (stage_model_slots[actor->model_index].flags & 0x20) {
         actor->flags |= 0x20;
 
         return 1;

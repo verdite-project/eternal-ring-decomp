@@ -1,8 +1,9 @@
 /* Combat attack step handler (0x00134F70 - 0x00135154). */
 #include "common.h"
 #include "entity/entity_w46_b.h"
+#include "actor.h"
 
-void entity_w46_b_combat_attack_step(EntityW46BCtrl *ctrl, EntityW46BActor *actor) {
+void entity_w46_b_combat_attack_step(EntityW46BCtrl *ctrl, ModelInstance *actor) {
     f32 anim_speed;
     s16 state;
 

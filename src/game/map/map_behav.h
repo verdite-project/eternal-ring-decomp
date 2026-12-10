@@ -6,26 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x20];
-    f32 base_scale[4];
-} MapBehavInfo;
-
-typedef struct {
-    u8 pad_00[0x90];
-    f32 pos[4];
-    f32 rot[4];
-    f32 scale[4];
-    u8 pad_C0[0x20];
-    Bone *model;
-    u8 pad_E4[0x18];
-    MapBehavInfo *info;
-    u8 pad_100[0x2C];
-    f32 voice_range;
-    f32 move_speed;
-} MapBehavActor;
-
-typedef struct {
-    MapBehavActor *actor;
+    ModelInstance *actor;
     u8 pad_04[0x04];
     s8 hit_flag;
     u8 pad_09[0x07];
@@ -58,23 +39,23 @@ typedef struct {
     f32 *target_pos;
 } MapBehavCtrl;
 
-void map_beholder_update_eye(MapBehavCtrl *ctrl, MapBehavActor *actor);
+void map_beholder_update_eye(MapBehavCtrl *ctrl, ModelInstance *actor);
 void map_beholder_on_hit(MapBehavCtrl *ctrl);
 void map_beholder_on_extra(MapBehavCtrl *ctrl);
 void map_beholder_set_hover_params(
         MapBehavCtrl *ctrl, f32 accel_x, f32 lift, f32 accel_y, f32 turn_limit);
-void map_beholder_spawn_beam(MapBehavCtrl *ctrl, MapBehavActor *actor, s32 play_sfx);
+void map_beholder_spawn_beam(MapBehavCtrl *ctrl, ModelInstance *actor, s32 play_sfx);
 void map_beholder_set_voice(MapBehavCtrl *ctrl, s32 slot, f32 volume);
 void map_sentry_action_idle(MapBehavCtrl *ctrl);
-void map_sentry_action_turn(MapBehavCtrl *ctrl, MapBehavActor *actor);
-void map_sentry_cleanup(MapBehavCtrl *ctrl, MapBehavActor *actor);
+void map_sentry_action_turn(MapBehavCtrl *ctrl, ModelInstance *actor);
+void map_sentry_cleanup(MapBehavCtrl *ctrl, ModelInstance *actor);
 void map_sentry_on_hit(MapBehavCtrl *ctrl);
 void map_sentry_on_die(MapBehavCtrl *ctrl, void *target);
 void map_lurker_init(MapBehavCtrl *ctrl);
 void map_lurker_action_idle(MapBehavCtrl *ctrl);
-void map_lurker_action_alert(MapBehavCtrl *ctrl, MapBehavActor *actor);
-void map_lurker_action_step(MapBehavCtrl *ctrl, MapBehavActor *actor);
-void map_lurker_action_attack(MapBehavCtrl *ctrl, MapBehavActor *actor);
+void map_lurker_action_alert(MapBehavCtrl *ctrl, ModelInstance *actor);
+void map_lurker_action_step(MapBehavCtrl *ctrl, ModelInstance *actor);
+void map_lurker_action_attack(MapBehavCtrl *ctrl, ModelInstance *actor);
 void map_lurker_cleanup(MapBehavCtrl *ctrl);
 void map_lurker_on_hit(MapBehavCtrl *ctrl);
 void map_lurker_on_extra(MapBehavCtrl *ctrl);

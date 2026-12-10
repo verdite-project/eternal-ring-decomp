@@ -7,11 +7,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xE0]; /* 0x00 */
-    Bone *model; /* 0xE0 */
-} MapW31JStalkerActor;
-
-typedef struct {
     u8 pad_00[0x10]; /* 0x00 */
     f32 pos[4]; /* 0x10 */
 } MapW31JOrbSub;
@@ -58,10 +53,10 @@ struct MapW31JSentryCtrl {
     void *master; /* 0xEC */
 };
 
-void map_w31_j_stalker_update(MapW31JStalkerCtrl *ctrl, MapW31JStalkerActor *actor);
+void map_w31_j_stalker_update(MapW31JStalkerCtrl *ctrl, ModelInstance *actor);
 void map_w31_j_stalker_nop(void);
 void *map_w31_j_stalker_get_chase_fn(void);
-void map_w31_j_stalker_update_orb(MapW31JStalkerCtrl *ctrl, MapW31JStalkerActor *actor);
+void map_w31_j_stalker_update_orb(MapW31JStalkerCtrl *ctrl, ModelInstance *actor);
 void map_w31_j_stalker_clear_orb(MapW31JStalkerCtrl *ctrl);
 void map_w31_j_sentry_init(MapW31JSentryCtrl *ctrl);
 void map_w31_j_sentry_action(MapW31JSentryCtrl *ctrl);

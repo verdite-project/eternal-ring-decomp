@@ -1,18 +1,19 @@
 /* Map zone C guardian wake and idle state handlers (0x00150A30 - 0x00150BFF). */
 #include "common.h"
 #include "map/map_zone_c.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(
         MapZoneCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
-extern s32 entity_act_c_is_anim_finished(MapZoneCActor *actor, s32 channel, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern s32 entity_act_d_rand_percent(void);
 extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
-extern void map_w47_a_guardian_attack_a(MapZoneCCtrl *ctrl, MapZoneCActor *actor);
+extern void map_w47_a_guardian_attack_a(MapZoneCCtrl *ctrl, ModelInstance *actor);
 extern s32 func_00151330(MapZoneCCtrl *ctrl, s32 flag);
 extern void map_w35_i_set_eye_visible(MapZoneCCtrl *ctrl, s32 state);
 extern s32 map_w35_i_is_eye_visible(MapZoneCCtrl *ctrl);
 
-void map_zone_c_guardian_wake(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
+void map_zone_c_guardian_wake(MapZoneCCtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;
 
     func_00151330(ctrl, 0);

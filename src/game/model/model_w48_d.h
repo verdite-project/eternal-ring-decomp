@@ -3,14 +3,7 @@
 #define ER_MODEL_MODEL_W48_D_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 padB0[0x64]; /* 0x0B0 */
-    f32 reach; /* 0x114 */
-} ModelW48DActor;
+#include "actor.h"
 
 typedef struct {
     u8 pad00[0x08]; /* 0x000 */
@@ -26,8 +19,8 @@ typedef struct {
     f32 *target_pos; /* 0x130 */
 } ModelW48DCtrl;
 
-void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelW48DActor *target);
-s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelW48DActor *target, s32 should_turn);
+void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelInstance *target);
+s32 model_w48_d_can_dodge_or_turn(ModelW48DCtrl *ctrl, ModelInstance *target, s32 should_turn);
 
 extern f32 D_001FF46C[];
 extern f32 D_00359338;

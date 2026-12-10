@@ -4,16 +4,10 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    u8 pad00[0xB0]; /* 0x00 */
-    f32 scale_x; /* 0xB0 */
-    f32 scale_y; /* 0xB4 */
-    f32 scale_z; /* 0xB8 */
-} LightScaleParams;
+#include "actor.h"
 
 void LightMatrix_BuildScaled(
-        LightScaleParams *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
+        ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 
 extern sceVu0FMATRIX D_001F5880;
 extern sceVu0FMATRIX entity_color_matrix;

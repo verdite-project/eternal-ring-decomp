@@ -1,6 +1,7 @@
 /* Entity combat advance step handler (0x00134DB0 - 0x00134F6C). */
 #include "common.h"
 #include "entity/entity_w37_e.h"
+#include "actor.h"
 
 extern s32 entity_act_c_try_play_anim(
         void *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
@@ -13,10 +14,10 @@ extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern s32 model_combat_can_attack(void *ctrl, void *target);
-extern void func_00134BB0(EntityW37ECtrl *ctrl, EntityW37EActor *actor);
-extern void entity_w46_b_combat_attack_step(EntityW37ECtrl *ctrl, EntityW37EActor *actor);
+extern void func_00134BB0(EntityW37ECtrl *ctrl, ModelInstance *actor);
+extern void entity_w46_b_combat_attack_step(EntityW37ECtrl *ctrl, ModelInstance *actor);
 
-void entity_w37_e_combat_advance(EntityW37ECtrl *ctrl, EntityW37EActor *actor) {
+void entity_w37_e_combat_advance(EntityW37ECtrl *ctrl, ModelInstance *actor) {
     f32 blend_speed;
 
     switch (ctrl->step_state) {

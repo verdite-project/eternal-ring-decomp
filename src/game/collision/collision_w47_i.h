@@ -5,24 +5,10 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x36]; /* 0x00 */
-    u8 flags_36; /* 0x36 */
-} CollisionW47IModel;
-
-typedef struct {
-    u8 pad_00[0xB0]; /* 0x00 */
-    f32 scale[4]; /* 0xB0 */
-    u8 pad_C0[0x20]; /* 0xC0 */
-    Bone *sub_e0; /* 0xE0 */
-    u8 pad_E4[0x18]; /* 0xE4 */
-    CollisionW47IModel *model; /* 0xFC */
-} CollisionW47IActor;
-
 typedef struct CollisionW47ICtrl CollisionW47ICtrl;
 
 struct CollisionW47ICtrl {
-    CollisionW47IActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x08]; /* 0x004 */
     s8 attack_active; /* 0x00C */
     u8 pad_0D[0x03]; /* 0x00D */

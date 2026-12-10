@@ -6,15 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 pad_B0[0x30]; /* 0xB0 */
-    Bone *model; /* 0xE0 */
-} MapW46FActor;
-
-typedef struct {
-    MapW46FActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x04]; /* 0x004 */
     s8 part_flag; /* 0x008 */
     u8 pad_09[0x07]; /* 0x009 */
@@ -38,9 +30,9 @@ typedef struct {
     f32 *target_rot; /* 0x134 */
 } MapW46FCtrl;
 
-void map_w46_f_patrol_swoop(MapW46FCtrl *ctrl, MapW46FActor *actor);
+void map_w46_f_patrol_swoop(MapW46FCtrl *ctrl, ModelInstance *actor);
 void map_w46_f_calc_swoop_arc(MapW46FCtrl *ctrl);
-void map_w46_f_leap_approach(MapW46FCtrl *ctrl, MapW46FActor *actor);
+void map_w46_f_leap_approach(MapW46FCtrl *ctrl, ModelInstance *actor);
 void map_w46_f_calc_leap_vel(MapW46FCtrl *ctrl);
 
 extern f32 D_0035BCF8;

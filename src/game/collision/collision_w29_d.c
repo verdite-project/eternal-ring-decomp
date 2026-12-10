@@ -1,6 +1,7 @@
 /* Boss entity collision and AI behavior helpers (0x0013C9A8 - 0x0013CE27). */
 #include "common.h"
 #include "collision/collision_w29_d.h"
+#include "actor.h"
 
 typedef void (*CollisionW29DStateFn)(CollisionW29DCtrl *ctrl);
 
@@ -22,9 +23,9 @@ extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern s32 entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 extern void collision_w42_i_boss_strike(void *ctrl, void *actor);
-extern void func_0013CF78(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor);
-extern void func_0013D088(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor);
-extern void collision_w41_g_ease_bone_aim(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor);
+extern void func_0013CF78(CollisionW29DCtrl *ctrl, ModelInstance *actor);
+extern void func_0013D088(CollisionW29DCtrl *ctrl, ModelInstance *actor);
+extern void collision_w41_g_ease_bone_aim(CollisionW29DCtrl *ctrl, ModelInstance *actor);
 extern void collision_w31_f_set_track_flag(CollisionW29DCtrl *ctrl, s32 mode);
 extern void script_behav_boss_alert(CollisionW29DCtrl *ctrl);
 extern void script_behav_boss_idle(CollisionW29DCtrl *ctrl);
@@ -83,7 +84,7 @@ void collision_w29_d_boss_attack_recover(CollisionW29DCtrl *ctrl) {
     }
 }
 
-void collision_w29_d_update(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor) {
+void collision_w29_d_update(CollisionW29DCtrl *ctrl, ModelInstance *actor) {
     s8 mode;
 
     mode = ctrl->sub_mode;
@@ -125,9 +126,9 @@ void collision_w29_d_on_alert(CollisionW29DCtrl *ctrl) {
 }
 
 s32 collision_w29_d_check_guard(
-        CollisionW29DCtrl *ctrl, CollisionW29DActor *actor, CollisionW29DHitSpan *hit_span) {
+        CollisionW29DCtrl *ctrl, ModelInstance *actor, CollisionW29DHitSpan *hit_span) {
     f32 delta[4];
-    CollisionW29DActor *owner;
+    ModelInstance *owner;
 
     if (ctrl->attack_active == 0) {
         return 1;
@@ -135,15 +136,15 @@ s32 collision_w29_d_check_guard(
 
     Vector_Subtract(delta, hit_span->target_pos, hit_span->origin_pos);
     owner = ctrl->actor;
-    if (((owner->forward[0] * delta[0]) + (owner->forward[1] * delta[1]) +
-                (owner->forward[2] * delta[2])) < 0.0f) {
+    if (((owner->world_mat[2][0] * delta[0]) + (owner->world_mat[2][1] * delta[1]) +
+                (owner->world_mat[2][2] * delta[2])) < 0.0f) {
         return 1;
     }
 
     return 2;
 }
 
-void collision_w29_d_on_hit(CollisionW29DCtrl *ctrl, CollisionW29DActor *actor) {
+void collision_w29_d_on_hit(CollisionW29DCtrl *ctrl, ModelInstance *actor) {
     f32 saved_pos[4];
     f32 *actor_pos;
 

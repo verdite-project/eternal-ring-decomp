@@ -1,8 +1,9 @@
 /* Enemy linked action callbacks: lunge, hit/state hooks, and linked helpers (0x00155820 - 0x00155B9F). */
 #include "common.h"
 #include "enemy/enemy_act_c.h"
+#include "actor.h"
 
-void enemy_act_c_lunge(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
+void enemy_act_c_lunge(EnemyActCCtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         ctrl->wait_limit = 0;
         ctrl->step_state++;
@@ -18,7 +19,7 @@ void enemy_act_c_lunge(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
 
         if (entity_motion_op_ba30(actor, 8) != 0) {
             entity_w31_d_queue_step_handler(ctrl, enemy_act_c_idle_turn);
-        } else if (actor->model[0].frame_timer == 5) {
+        } else if (actor->bones[0].frame_timer == 5) {
             func_0012F9C0(ctrl, 2);
         }
     } else {
@@ -52,7 +53,7 @@ void enemy_act_c_update_linked(EnemyActCCtrl *ctrl, void *actor) {
     entity_act_c_step_ctrl_masked(ctrl, 2);
 }
 
-void enemy_act_c_aim_head(EnemyActCCtrl *ctrl, EnemyActCActor *actor) {
+void enemy_act_c_aim_head(EnemyActCCtrl *ctrl, ModelInstance *actor) {
     entity_w31_a_update_actor_matrices(actor);
     func_0012DDA0(actor, 4, 3, ctrl->target_pos, D_00330330, D_0035C0E4);
 }

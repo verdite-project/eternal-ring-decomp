@@ -5,6 +5,7 @@
 #include "math/vu0.h"
 #include "sdk/math.h"
 #include "sdk/string.h"
+#include "actor.h"
 
 void ModelXform_BuildPlanarMatrix(ModelInstance *inst) {
     sceVu0FMATRIX mat;

@@ -3,12 +3,7 @@
 #define ER_MAP_MAP_W39_E_H
 
 #include "common.h"
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-} MapW39EActor;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x10]; /* 0x00 */
@@ -20,5 +15,5 @@ typedef struct {
     s16 step_state; /* 0x6E */
 } MapW39ECtrl;
 
-void map_w39_e_orb_sweep_attack(MapW39ECtrl *ctrl, MapW39EActor *actor);
+void map_w39_e_orb_sweep_attack(MapW39ECtrl *ctrl, ModelInstance *actor);
 #endif

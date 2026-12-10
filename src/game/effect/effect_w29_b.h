@@ -3,6 +3,7 @@
 #define ER_EFFECT_EFFECT_W29_B_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef union {
     u32 raw;
@@ -19,18 +20,7 @@ typedef struct {
 } EffectW29BActorMeta;
 
 typedef struct {
-    u16 pad_00; /* 0x000 */
-    u16 flags; /* 0x002 */
-    u8 pad_04[0x8C]; /* 0x004 */
-    f32 pos[4]; /* 0x090 */
-    u8 pad_A0[0x74]; /* 0x0A0 */
-    f32 radius; /* 0x114 */
-    f32 height; /* 0x118 */
-    EffectW29BActorMeta *meta; /* 0x11C */
-} EffectW29BActorData;
-
-typedef struct {
-    EffectW29BActorData *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 active; /* 0x004 */
     u8 pad_06; /* 0x006 */
     u8 slot_active; /* 0x007 */

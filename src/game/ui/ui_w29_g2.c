@@ -1,10 +1,11 @@
 /* Actor range reset and callback dispatch (0x001BADD0 - 0x001BAE58). */
 #include "common.h"
 #include "ui/ui_w29_g.h"
+#include "actor.h"
 
-void ui_w29_g_reset_actor_and_update_range(UiW29GActorSlot *slot, UiW29GActor *actor) {
+void ui_w29_g_reset_actor_and_update_range(UiW29GActorSlot *slot, ModelInstance *actor) {
     actor->flags &= 0xFFFB;
-    actor->flags2 = actor->config->default_flags2;
+    actor->flags2 = actor->info->default_flags2;
     actor->unk_150 = 0;
     slot->flags &= 0x7F;
     entity_act_e_dispatch_actor_action(slot);

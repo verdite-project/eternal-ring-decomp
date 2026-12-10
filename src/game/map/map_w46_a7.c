@@ -1,10 +1,11 @@
 /* Map sentry initializer (0x001498D8 - 0x0014991B). */
 #include "common.h"
 #include "map/map_w46_a.h"
+#include "actor.h"
 
 extern s32 entity_w31_d_queue_step_handler(MapW46ACtrl *ctrl, void *handler);
 extern void map_sentry_action_idle(MapW46ACtrl *ctrl);
-extern void map_sentry_cleanup(MapW46ACtrl *ctrl, MapW46AActor *actor);
+extern void map_sentry_cleanup(MapW46ACtrl *ctrl, ModelInstance *actor);
 extern void map_sentry_on_die(MapW46ACtrl *ctrl, void *target);
 extern void map_sentry_on_hit(MapW46ACtrl *ctrl);
 

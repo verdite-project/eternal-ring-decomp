@@ -12,19 +12,19 @@ extern void entity_act_c_step_ctrl_masked(MapZoneCCtrl *ctrl, s32 channel_mask);
 extern s32 entity_rand_range(s32 min_val, s32 max_val);
 // match: entity_util.h declares s16 wait_limit, but retail caller passes s32 without narrowing
 extern void entity_set_step_state(MapZoneCCtrl *ctrl, void *handler, s32 wait_limit);
-extern void entity_w31_a_update_actor_matrices(MapZoneCActor *actor);
+extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, Bone *bone);
 extern void func_0012EEB0(f32 *out_euler, sceVu0FMATRIX mat);
 extern void func_0012F9C0(MapZoneCCtrl *ctrl, s32 channel);
-extern void func_00130D68(MapZoneCActor *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
+extern void func_00130D68(ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *offset, f32 y_offset);
 extern s32 entity_w31_d_queue_step_handler(MapZoneCCtrl *ctrl, void *handler);
 extern s32 func_00151330(MapZoneCCtrl *ctrl, s32 flag);
 extern s32 map_w47_a_is_target_in_aim_cone(MapZoneCCtrl *ctrl);
 // match: caller passes s32 param_b without u16 narrowing matching retail callsite
 extern void map_w35_i_fire_beam(MapZoneCCtrl *ctrl, s32 param_a, s32 param_b, s32 param_c);
 
-void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
+void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, ModelInstance *actor) {
     s32 target_band;
     f32 blend_speed;
 
@@ -66,8 +66,8 @@ void map_zone_c_guardian_attack_b(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
     }
 }
 
-void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
-    MapZoneCActor *linked_actor;
+void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, ModelInstance *actor) {
+    ModelInstance *linked_actor;
     Bone *bones;
 
     entity_act_c_step_ctrl_masked(ctrl, 1);
@@ -84,7 +84,7 @@ void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
 
     entity_act_h_ease_angle_toward(actor->bones[3].rot, ctrl->aim_pitch, D_0035BF54);
     map_zone_c_guardian_aim_head(actor, ctrl->move_speed);
-    if (actor->active_mask & 4) {
+    if (actor->anim_flags & 4) {
         bones = actor->bones;
         if ((bones[8].anim_id == 0) && (bones[8].frame_timer == 0x15)) {
             func_0012F9C0(ctrl, 2);
@@ -92,8 +92,8 @@ void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
     }
 
     linked_actor = ctrl->actor;
-    if (linked_actor->cull_dist == 0.0f) {
-        linked_actor->cull_dist = 500.0f;
+    if (linked_actor->clip_dist == 0.0f) {
+        linked_actor->clip_dist = 500.0f;
     }
 
     if (ctrl->attack_cooldown != 0) {
@@ -104,7 +104,7 @@ void map_zone_c_guardian_update(MapZoneCCtrl *ctrl, MapZoneCActor *actor) {
     ctrl->mode++;
 }
 
-void map_zone_c_guardian_aim_head(MapZoneCActor *actor, f32 pitch_rad) {
+void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad) {
     sceVu0FMATRIX basis_mat;
     sceVu0FMATRIX bone_mat;
     sceVu0FMATRIX rot_mat;

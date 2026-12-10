@@ -1,6 +1,7 @@
 /* Map W46 F enemy leap approach and velocity calculation (0x00147A28 - 0x00147D87). */
 #include "common.h"
 #include "map/map_w46_f.h"
+#include "actor.h"
 
 extern void enemy_set_orbit_dir(void *ctrl, f32 dir);
 extern f32 entity_ctrl_abs_yaw_diff_to_target(MapW46FCtrl *ctrl);
@@ -10,7 +11,7 @@ extern s32 entity_ctrl_get_target_band(MapW46FCtrl *ctrl);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapW46FCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern s32 entity_motion_op_ba30(MapW46FActor *actor, s32 anim_id);
+extern s32 entity_motion_op_ba30(ModelInstance *actor, s32 anim_id);
 extern s32 entity_w31_d_queue_step_handler(MapW46FCtrl *ctrl, void *handler);
 extern f32 entity_w31_d_turn_toward_target(MapW46FCtrl *ctrl, f32 speed);
 extern s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 gravity);
@@ -21,7 +22,7 @@ extern f32 map_w46_a_strafe_orbit_step(void *ctrl, f32 param);
 extern void enemy_leap_slam(void *ctrl);
 extern void func_00147100(void *ctrl, void *actor);
 
-void map_w46_f_leap_approach(MapW46FCtrl *ctrl, MapW46FActor *actor) {
+void map_w46_f_leap_approach(MapW46FCtrl *ctrl, ModelInstance *actor) {
     u16 bone_state;
 
     switch (ctrl->step_state) {
@@ -69,7 +70,7 @@ void map_w46_f_leap_approach(MapW46FCtrl *ctrl, MapW46FActor *actor) {
                     entity_w31_d_queue_step_handler(ctrl, func_00147100);
                 }
             } else {
-                bone_state = actor->model[0].frame_timer;
+                bone_state = actor->bones[0].frame_timer;
                 if ((bone_state == (s32)D_0035BD74) || (bone_state == (s32)D_0035BD78)) {
                     func_0012F9C0(ctrl, 5);
                 }
@@ -86,7 +87,7 @@ void map_w46_f_calc_leap_vel(MapW46FCtrl *ctrl) {
     f32 init_vel_y;
     f32 flight_frames;
     f32 *target_pos;
-    MapW46FActor *actor;
+    ModelInstance *actor;
 
     init_vel_y = -D_0035BD54;
     ctrl->gravity = D_0035BD58;

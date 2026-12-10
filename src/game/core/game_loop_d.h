@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x1E4]; /* 0x000 */
@@ -11,12 +12,7 @@ typedef struct {
 } GameLoopDActorModel;
 
 typedef struct {
-    u8 pad_00[0x11C]; /* 0x000 */
-    GameLoopDActorModel *model; /* 0x11C */
-} GameLoopDActor;
-
-typedef struct {
-    GameLoopDActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x10C]; /* 0x004 */
     sceVu0FVECTOR cam_pos; /* 0x110 */
     sceVu0FVECTOR cam_rot; /* 0x120 */

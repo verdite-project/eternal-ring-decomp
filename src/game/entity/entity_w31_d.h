@@ -4,17 +4,13 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "actor.h"
 
 typedef struct EntityW31DCtrl EntityW31DCtrl;
 typedef void (*EntityW31DStepFn)(EntityW31DCtrl *ctrl, void *actor);
 
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} EntityW31DActor;
-
 struct EntityW31DCtrl {
-    EntityW31DActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x8C]; /* 0x004 */
     f32 velocity[4]; /* 0x090 */
     u8 pad_A0[0x18]; /* 0x0A0 */

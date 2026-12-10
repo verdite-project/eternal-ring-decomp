@@ -1,6 +1,7 @@
 /* Model charge attack state handler (0x001361B0 - 0x001363BF). */
 #include "common.h"
 #include "model/model_w48_d.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(ModelW48DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
@@ -20,7 +21,7 @@ extern s32 func_0012C208(ModelW48DCtrl *ctrl, s32 mode);
 extern void *func_00158480(s32 kind, f32 *pos, f32 *rot, s32 param, f32 scale_a, f32 scale_b);
 extern void model_combat_idle(ModelW48DCtrl *ctrl);
 
-void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelW48DActor *target) {
+void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelInstance *target) {
     f32 *effect_pos;
 
     switch (ctrl->step_state) {
@@ -39,7 +40,7 @@ void model_w48_d_charge_attack(ModelW48DCtrl *ctrl, ModelW48DActor *target) {
         entity_act_c_blend_or_play(ctrl, 0, 0x11, ctrl->step_timer, 4, D_00359340, 0);
         ctrl->turn_steps -= 1;
         if (ctrl->turn_steps < 0) {
-            if ((entity_ctrl_dist_xz_to_target(ctrl) <= (target->reach + D_001FF46C[0] + 5.0f)) &&
+            if ((entity_ctrl_dist_xz_to_target(ctrl) <= (target->radius + D_001FF46C[0] + 5.0f)) &&
                     (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= D_00359344)) {
                 if (ctrl->hit_flag == 0) {
                     func_0012C208(ctrl, 3);

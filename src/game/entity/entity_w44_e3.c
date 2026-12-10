@@ -1,8 +1,9 @@
 /* Entity wing-boss fall death handler (0x00133F28 - 0x00133FBF). */
 #include "common.h"
 #include "entity/entity_w44_e.h"
+#include "actor.h"
 
-void entity_w44_e_death_fall(EntityW44ECtrl *ctrl, EntityW44EActor *actor) {
+void entity_w44_e_death_fall(EntityW44ECtrl *ctrl, ModelInstance *actor) {
     if (ctrl->step_state == 0) {
         entity_free_voice(ctrl, 1);
         entity_play_sfx_1c6(ctrl);

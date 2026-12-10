@@ -1,8 +1,9 @@
 /* Enemy caster decision handler (0x001540C0 - 0x001541BB). */
 #include "common.h"
 #include "enemy/enemy_w48_f.h"
+#include "actor.h"
 
-void enemy_w48_f_caster_decide(EnemyW48FCtrl *ctrl, EnemyW48FActor *actor) {
+void enemy_w48_f_caster_decide(EnemyW48FCtrl *ctrl, ModelInstance *actor) {
     entity_caster_ensure_summon(ctrl);
     switch (ctrl->step_state) {
     case 0:

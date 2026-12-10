@@ -1,6 +1,7 @@
 /* Stalker orb tracking and sentry scout initialization (0x00142860 - 0x00142A68). */
 #include "common.h"
 #include "map/map_w31_j.h"
+#include "actor.h"
 
 extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern void Vector_ApplyMatrix(f32 *dst, f32 matrix[4][4], f32 *src);
@@ -23,7 +24,7 @@ extern void sentry_scout_on_death(MapW31JSentryCtrl *ctrl, void *target);
 extern void sentry_scout_update(MapW31JSentryCtrl *ctrl, void *target);
 extern void sentry_scout_wait(MapW31JSentryCtrl *ctrl);
 
-void map_w31_j_stalker_update_orb(MapW31JStalkerCtrl *ctrl, MapW31JStalkerActor *actor) {
+void map_w31_j_stalker_update_orb(MapW31JStalkerCtrl *ctrl, ModelInstance *actor) {
     f32 world_offset[4];
     MapW31JOrbEffect *orb;
 
@@ -39,8 +40,8 @@ void map_w31_j_stalker_update_orb(MapW31JStalkerCtrl *ctrl, MapW31JStalkerActor 
     }
 
     entity_w31_a_update_actor_matrices(actor);
-    Vector_ApplyMatrix(world_offset, actor->model[11].mat, D_0032FEC0);
-    Vector_Add(ctrl->orb_pos, world_offset, actor->model[11].mat[3]);
+    Vector_ApplyMatrix(world_offset, actor->bones[11].mat, D_0032FEC0);
+    Vector_Add(ctrl->orb_pos, world_offset, actor->bones[11].mat[3]);
 }
 
 void map_w31_j_stalker_clear_orb(MapW31JStalkerCtrl *ctrl) {

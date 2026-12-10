@@ -3,6 +3,7 @@
 #include "entity/entity_w31_d.h"
 #include "math/vu0.h"
 #include "sdk/math.h"
+#include "actor.h"
 
 extern f32 entity_ctrl_add_local_velocity(EntityW31DCtrl *ctrl, f32 *local_delta, f32 max_speed);
 extern f32 entity_ctrl_add_forward_xz_vel(EntityW31DCtrl *ctrl, f32 speed, f32 max_speed);
@@ -37,7 +38,7 @@ f32 entity_w31_d_move_forward_xz_velocity(EntityW31DCtrl *ctrl, f32 speed, f32 m
 f32 entity_w31_d_move_strafe_xz_velocity(
         EntityW31DCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed) {
     f32 xz_speed;
-    EntityW31DActor *actor;
+    ModelInstance *actor;
 
     xz_speed = entity_ctrl_add_strafe_xz_vel(ctrl, strafe_speed, forward_speed, max_speed);
     actor = ctrl->actor;
@@ -63,7 +64,7 @@ f32 entity_w31_d_scale_velocity_and_move(EntityW31DCtrl *ctrl, f32 scale) {
 
 f32 entity_w31_d_scale_xz_velocity_and_move(EntityW31DCtrl *ctrl, f32 scale) {
     f32 xz_speed;
-    EntityW31DActor *actor;
+    ModelInstance *actor;
 
     ctrl->velocity[0] *= scale;
     ctrl->velocity[2] *= scale;

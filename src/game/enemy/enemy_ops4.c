@@ -1,14 +1,15 @@
 /* Wyvern wing aim and swim movement helpers. */
 #include "enemy/enemy_ops.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(
         EnemyCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern void entity_aim_bone_clamped_deg(
-        EnemyActor *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
+        ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern void func_0012F9C0(EnemyCtrl *ctrl, s32 channel);
 // match: retail caller passes only ($a0, $f12), leaving $a1 from caller context
-extern f32 entity_actor_yaw_turn_step(EnemyActor *actor, f32 dist);
+extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 dist);
 extern f32 entity_w31_d_turn_toward_target(EnemyCtrl *ctrl, f32 speed);
 
 void enemy_wyvern_aim_wing(EnemyCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scale) {
@@ -37,10 +38,10 @@ void enemy_wyvern_reset_swim(EnemyCtrl *ctrl) {
 }
 
 s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub) {
-    EnemyActor *actor = ctrl->actor;
+    ModelInstance *actor = ctrl->actor;
     s8 step = ctrl->move_step;
     s32 timer = ctrl->move_timer + 1;
-    u16 bone_state = actor->model[0].frame_timer;
+    u16 bone_state = actor->bones[0].frame_timer;
     s8 anim = ctrl->anim_id;
     s32 anim_u8;
     s32 turn_ok;
@@ -66,7 +67,7 @@ s32 enemy_wyvern_step_swim(EnemyCtrl *ctrl, s32 unused, s32 sync_sub) {
     if (entity_act_c_blend_or_play(ctrl, 0, anim_u8, timer, 0xA, 0.25f, 0) != 0) {
         if (bone_state == 0x14) {
             func_0012F9C0(ctrl, 2);
-        } else if (actor->model[0].frame_timer >= 0x15) {
+        } else if (actor->bones[0].frame_timer >= 0x15) {
             turn_ok = 0;
         }
 

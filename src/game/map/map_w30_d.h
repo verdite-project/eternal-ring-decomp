@@ -6,12 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0xE0];
-    Bone *model;
-} MapW30DActor;
-
-typedef struct {
-    MapW30DActor *actor;
+    ModelInstance *actor;
     u8 pad_04[0x0A];
     s8 phase;
     s8 track_target;
@@ -39,10 +34,10 @@ typedef struct {
 } MapW30DCtrl;
 
 void map_w30_d_enter(MapW30DCtrl *ctrl);
-void map_w30_d_init(MapW30DCtrl *ctrl, MapW30DActor *init_arg);
-void map_w30_d_dive_reset(MapW30DCtrl *ctrl, MapW30DActor *actor);
-void map_w30_d_idle_choose(MapW30DCtrl *ctrl, MapW30DActor *actor);
-void map_w30_d_swoop_step(MapW30DCtrl *ctrl, MapW30DActor *actor);
+void map_w30_d_init(MapW30DCtrl *ctrl, ModelInstance *init_arg);
+void map_w30_d_dive_reset(MapW30DCtrl *ctrl, ModelInstance *actor);
+void map_w30_d_idle_choose(MapW30DCtrl *ctrl, ModelInstance *actor);
+void map_w30_d_swoop_step(MapW30DCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_00359B1C;
 extern f32 D_00359B20;

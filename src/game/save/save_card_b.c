@@ -1,9 +1,10 @@
 /* Scripted target entity yaw rotation opcode handler. */
 #include "common.h"
 #include "save/save_card_b.h"
+#include "actor.h"
 
 void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
-    SaveCardBTargetEntity *entity = (SaveCardBTargetEntity *)script_get_target_entity(
+    ModelInstance *entity = (ModelInstance *)script_get_target_entity(
             cmd->slots[0].value.as_s32, cmd->slots[1].value.as_s32);
     f32 prev_rem;
     f32 yaw;
@@ -25,7 +26,7 @@ void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
         target_rad = cmd->slots[2].value.as_f32;
         cmd->remaining_yaw = target_rad;
         cmd->target_yaw = target_rad;
-        delta_yaw = target_rad - entity->yaw;
+        delta_yaw = target_rad - entity->rot[1];
         cmd->remaining_yaw = delta_yaw;
         delta_yaw -= (delta_yaw > PI) ? TWO_PI : ((delta_yaw < -PI) ? -TWO_PI : 0.0f);
         cmd->remaining_yaw = delta_yaw;
@@ -52,10 +53,10 @@ void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
         f32 ratio = (f32)cmd->timer / (f32)cmd->slots[3].value.as_s32;
 
         cmd->timer += 1;
-        entity->yaw += cmd->step_yaw * ratio;
+        entity->rot[1] += cmd->step_yaw * ratio;
         cmd->remaining_yaw -= cmd->step_yaw * ratio;
     } else {
-        entity->yaw += cmd->step_yaw;
+        entity->rot[1] += cmd->step_yaw;
         cmd->remaining_yaw -= cmd->step_yaw;
     }
 
@@ -63,10 +64,10 @@ void save_card_b_rotate_entity_yaw(SaveCardBCmd *cmd) {
         cmd->active = 0;
         yaw = cmd->target_yaw;
     } else {
-        f32 cur_yaw = entity->yaw;
+        f32 cur_yaw = entity->rot[1];
 
         yaw = cur_yaw + ((cur_yaw > PI) ? -TWO_PI : ((cur_yaw < -PI) ? TWO_PI : 0.0f));
     }
 
-    entity->yaw = yaw;
+    entity->rot[1] = yaw;
 }

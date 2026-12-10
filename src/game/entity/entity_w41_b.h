@@ -3,13 +3,9 @@
 #define ER_ENTITY_ENTITY_W41_B_H
 
 #include "common.h"
+#include "actor.h"
 
 typedef struct EntityW41BCtrl EntityW41BCtrl;
-
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-} EntityW41BActor;
 
 typedef struct {
     f32 max_y; /* 0x00 */
@@ -17,10 +13,10 @@ typedef struct {
     f32 thresholds[4]; /* 0x08 */
 } EntityW41BTargetRange;
 
-typedef void (*EntityW41BStepFn)(EntityW41BCtrl *ctrl, EntityW41BActor *actor);
+typedef void (*EntityW41BStepFn)(EntityW41BCtrl *ctrl, ModelInstance *actor);
 
 struct EntityW41BCtrl {
-    EntityW41BActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 entity_id; /* 0x004 */
     u8 pad_06[0x4E]; /* 0x006 */
     f32 max_height; /* 0x054 */

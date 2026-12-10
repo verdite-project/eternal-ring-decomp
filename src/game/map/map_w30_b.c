@@ -1,22 +1,23 @@
 /* Map object creature AI initialization and special attack callback (0x0014BF40 - 0x0014C10C). */
 #include "common.h"
 #include "map/map_w30_b.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(MapW30BCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
-extern s32 entity_act_c_is_anim_finished(MapW30BActor *actor, s32 channel, s32 anim_id);
+extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 extern void entity_act_c_set_bone_channel_mask_range(
-        MapW30BActor *actor, s32 start_bone, s32 end_bone, s32 mask);
-extern void entity_set_part_flag(MapW30BActor *actor, s32 index, s8 flag);
-extern s32 func_0012B540(MapW30BActor *actor, s32 channel, s32 anim_id, s32 loop);
+        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
+extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
+extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 extern void entity_w31_a_world_to_bone_local(
-        f32 *out_pos, MapW30BActor *actor, s32 bone_idx, f32 *target_pos);
+        f32 *out_pos, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 extern void func_0012F9C0(MapW30BCtrl *ctrl, s32 channel);
 extern s32 mapobj_register_callbacks(MapW30BCtrl *ctrl);
 extern void mapobj_set_action(MapW30BCtrl *ctrl, MapW30BActionFn action_fn);
-extern void mapobj_step_chase_motion(MapW30BCtrl *ctrl, MapW30BActor *actor);
+extern void mapobj_step_chase_motion(MapW30BCtrl *ctrl, ModelInstance *actor);
 extern void mapobj_trigger_death_fx(MapW30BCtrl *ctrl);
-extern void mapobj_update_primary(MapW30BCtrl *ctrl, MapW30BActor *actor);
+extern void mapobj_update_primary(MapW30BCtrl *ctrl, ModelInstance *actor);
 
 void map_w30_b_nop(void) {}
 
@@ -36,7 +37,7 @@ void map_w30_b_init(MapW30BCtrl *ctrl) {
     mapobj_set_action(ctrl, mapobj_step_chase_motion);
 }
 
-void map_w30_b_special_action(MapW30BCtrl *ctrl, MapW30BActor *actor) {
+void map_w30_b_special_action(MapW30BCtrl *ctrl, ModelInstance *actor) {
     f32 bone_pos[4];
 
     switch (ctrl->step_state) {

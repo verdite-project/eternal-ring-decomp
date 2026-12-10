@@ -6,17 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x50]; /* 0x000 */
-    f32 forward[4]; /* 0x050 */
-    u8 pad_60[0x30]; /* 0x060 */
-    f32 pos[4]; /* 0x090 */
-    u8 pad_A0[0x40]; /* 0x0A0 */
-    Bone *model; /* 0x0E0 */
-    u8 pad_E4[0x40]; /* 0x0E4 */
-    f32 height_limit; /* 0x124 */
-} MapW44AActor;
-
-typedef struct {
     u8 pad_00[0x0F]; /* 0x000 */
     s8 track_target; /* 0x00F */
     u8 pad_10[0x014]; /* 0x010 */
@@ -55,12 +44,12 @@ typedef void (*MapW44AFlyerCb)(void *ctrl);
 
 void map_w44_a_reset_action(MapW44AGuardianCtrl *ctrl);
 void map_w44_a_reset_timers(MapW44AGuardianCtrl *ctrl);
-s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, MapW44AActor *actor);
+s32 map_w44_a_guardian_chase_step(MapW44AGuardianCtrl *ctrl, ModelInstance *actor);
 void map_w44_a_wing_play_idle(MapW44AWingCtrl *ctrl);
 void map_w44_a_wing_nop(void);
-void map_w44_a_wing_strafe_step(MapW44AWingCtrl *ctrl, MapW44AActor *actor);
-f32 map_w44_a_wing_calc_strafe_sign(MapW44AWingCtrl *ctrl, MapW44AActor *actor);
-void map_w44_a_flyer_pitch_step(MapW44AFlyerCtrl *ctrl, MapW44AActor *actor);
+void map_w44_a_wing_strafe_step(MapW44AWingCtrl *ctrl, ModelInstance *actor);
+f32 map_w44_a_wing_calc_strafe_sign(MapW44AWingCtrl *ctrl, ModelInstance *actor);
+void map_w44_a_flyer_pitch_step(MapW44AFlyerCtrl *ctrl, ModelInstance *actor);
 
 extern f32 D_0035BDF0;
 extern f32 D_0035BDF4;

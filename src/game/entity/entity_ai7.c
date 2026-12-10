@@ -1,6 +1,7 @@
 /* Entity patrol AI initialization. */
 #include "common.h"
 #include "entity/entity_ai.h"
+#include "actor.h"
 
 extern void entity_act_c_set_bone_channel_mask_range(
         void *actor, s32 param1, s32 param2, s32 param3);
@@ -10,10 +11,10 @@ extern s32 entity_act_d_has_parent_id(EntityAiCtrl *ctrl, s32 entity_id);
 extern void enemy_act_c_init(EntityAiCtrl *ctrl);
 extern void enemy_act_c_on_hit(EntityAiCtrl *ctrl);
 extern void enemy_act_c_on_state_change(EntityAiCtrl *ctrl);
-extern void enemy_act_c_update_linked(EntityAiCtrl *ctrl, EntityAiActor *actor);
+extern void enemy_act_c_update_linked(EntityAiCtrl *ctrl, ModelInstance *actor);
 
 void entity_patrol_init(EntityAiCtrl *ctrl) {
-    EntityAiActor *actor;
+    ModelInstance *actor;
 
     ctrl->track_target = 0;
     ctrl->sub_action = NULL;

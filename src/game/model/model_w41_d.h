@@ -6,14 +6,7 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    u8 pad_A0[0x40]; /* 0x0A0 */
-    Bone *skeleton; /* 0x0E0 */
-} ModelW41DActor;
-
-typedef struct {
-    ModelW41DActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x07]; /* 0x004 */
     s8 active_flag; /* 0x00B */
     s8 stance_flag; /* 0x00C */
@@ -45,7 +38,7 @@ typedef struct {
 void model_w41_d_sentinel_start_dash(ModelW41DCtrl *ctrl, s32 band);
 void model_w41_d_init_biped(ModelW41DCtrl *ctrl);
 void model_w41_d_idle_or_approach(ModelW41DCtrl *ctrl);
-void model_w41_d_patrol(ModelW41DCtrl *ctrl, ModelW41DActor *target);
+void model_w41_d_patrol(ModelW41DCtrl *ctrl, ModelInstance *target);
 
 extern f32 D_003593F0;
 extern f32 D_003593F4;

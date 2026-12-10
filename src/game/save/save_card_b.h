@@ -30,11 +30,6 @@ typedef struct {
     f32 target_yaw; /* 0x9C */
 } SaveCardBCmd;
 
-typedef struct {
-    u8 pad_00[0xA4]; /* 0x00 */
-    f32 yaw; /* 0xA4 */
-} SaveCardBTargetEntity;
-
 extern f32 sin_cos_table[];
 extern sceCdRMode D_001F6BB0[];
 

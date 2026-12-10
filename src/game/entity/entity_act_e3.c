@@ -1,8 +1,9 @@
 /* Entity debug motion stub, sound test, and transform tuner (0x00132340 - 0x001325E4). */
 #include "common.h"
 #include "entity/entity_act_e.h"
+#include "actor.h"
 
-void entity_act_e_debug_motion_stub(EntityActECtrl *ctrl, EntityActEActor *actor) {
+void entity_act_e_debug_motion_stub(EntityActECtrl *ctrl, ModelInstance *actor) {
     func_00132A08(ctrl, actor);
 }
 
@@ -44,7 +45,7 @@ void entity_act_e_debug_sound_test(EntityActECtrl *ctrl) {
     }
 }
 
-void entity_act_e_debug_transform_tuner(EntityActECtrl *ctrl, EntityActEActor *actor) {
+void entity_act_e_debug_transform_tuner(EntityActECtrl *ctrl, ModelInstance *actor) {
     f32 rad_scale = D_00359230;
 
     entity_tuner_fields[0].target = &actor->pos[0];
@@ -56,8 +57,8 @@ void entity_act_e_debug_transform_tuner(EntityActECtrl *ctrl, EntityActEActor *a
     D_0035C498 = (actor->rot[2] * 180.0f) / rad_scale;
     entity_tuner_fields[7].target = &actor->scale[1];
     entity_tuner_fields[8].target = &actor->scale[2];
-    entity_tuner_fields[9].target = &actor->extra_y;
-    entity_tuner_fields[10].target = &actor->extra_z;
+    entity_tuner_fields[9].target = &actor->radius;
+    entity_tuner_fields[10].target = &actor->height;
     debug_tune_f32_default(entity_tuner_fields, 0xB);
     actor->rot[0] = (D_0035C490 * rad_scale) / 180.0f;
     actor->rot[1] = (D_0035C494 * rad_scale) / 180.0f;

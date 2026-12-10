@@ -2,6 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_ai.h"
 #include "math/vu0.h"
+#include "actor.h"
 
 extern f32 entity_ctrl_dist_xz_to_target(EnemyDebugCtrl *ctrl);
 extern void entity_act_e_dispatch_actor_action(EnemyDebugCtrl *ctrl);
@@ -54,15 +55,15 @@ void enemy_debug_menu_edit_hit_state(EnemyDebugPanel *panel, EnemyDebugCtrl *ctr
 }
 
 void enemy_debug_menu_reset_pose(EnemyDebugPanel *panel, EnemyDebugCtrl *ctrl) {
-    EnemyDebugActor *actor;
+    ModelInstance *actor;
 
     ctrl->state = 0x17;
     actor = ctrl->actor;
-    Vector_Copy(actor->saved_pose[0], actor->pos);
+    Vector_Copy(((f32(*)[4])actor->info)[0], actor->pos);
     actor = ctrl->actor;
-    Vector_Copy(actor->saved_pose[1], actor->rot);
+    Vector_Copy(((f32(*)[4])actor->info)[1], actor->rot);
     actor = ctrl->actor;
-    Vector_Copy(actor->saved_pose[2], actor->scale);
+    Vector_Copy(((f32(*)[4])actor->info)[2], actor->scale);
     entity_act_e_dispatch_actor_action(ctrl);
     enemy_debug_menu_set_state(&panel->base, (EnemyDebugMenuFn)enemy_debug_menu_noop);
 }

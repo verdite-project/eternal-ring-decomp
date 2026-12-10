@@ -1,13 +1,14 @@
 /* Flyer entity pitch adjustment step (0x0014DAC8 - 0x0014DC94). */
 #include "common.h"
 #include "map/map_w44_a.h"
+#include "actor.h"
 
 extern s32 entity_act_h_add_clamped_f32(f32 *value_ptr, f32 delta, f32 limit);
 extern void map_w31_i_ease_move_speed(void *ctrl);
 extern void map_w31_i_set_cb_c_if_changed(void *ctrl, MapW44AFlyerCb callback);
 extern void map_w31_i_step_move_speed(void *ctrl);
 
-void map_w44_a_flyer_pitch_step(MapW44AFlyerCtrl *ctrl, MapW44AActor *actor) {
+void map_w44_a_flyer_pitch_step(MapW44AFlyerCtrl *ctrl, ModelInstance *actor) {
     f32 height_diff;
     f32 min_pitch;
     f32 pitch_speed;

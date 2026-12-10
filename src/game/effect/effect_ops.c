@@ -1,6 +1,7 @@
 /* Effect burst, push, and SFX motion helpers. */
 #include "effect/effect_ops.h"
 #include "entity/entity_ops.h"
+#include "actor.h"
 
 extern s32 entity_act_c_blend_or_play(EffectController *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
@@ -63,7 +64,7 @@ s32 effect_motion_mask_primary(EffectController *ctrl, s32 anim_base) {
 }
 
 s32 effect_push_and_step_motion(EffectController *ctrl, s32 anim_base, s32 part_mask) {
-    EffectActor *actor = ctrl->actor;
+    ModelInstance *actor = ctrl->actor;
     f32 speed;
 
     if (ctrl->step_state == 0) {

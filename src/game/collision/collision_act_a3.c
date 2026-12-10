@@ -1,6 +1,7 @@
 /* Spawn position sync, active track scan, and steering approach (0x0013E8C8 - 0x0013EB27). */
 #include "common.h"
 #include "collision/collision_act_a.h"
+#include "actor.h"
 
 extern f32 cosf(f32 angle);
 extern f32 sinf(f32 angle);
@@ -40,7 +41,7 @@ s32 collision_act_a_has_active_track(CollisionActACtrl *ctrl) {
     return collision_act_a_has_active_track(ctrl->sibling) != 0;
 }
 
-void collision_act_a_steer_approach(CollisionActACtrl *ctrl, CollisionActAActor *actor) {
+void collision_act_a_steer_approach(CollisionActACtrl *ctrl, ModelInstance *actor) {
     f32 aim_vec[4];
     f32 delta[4];
     f32 half_pi;

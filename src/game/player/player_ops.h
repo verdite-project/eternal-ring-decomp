@@ -6,6 +6,7 @@
 #include "core/game.h"
 #include "math/vec_math.h"
 #include "model/model_ops.h"
+#include "actor.h"
 
 typedef union {
     u64 raw;
@@ -21,20 +22,10 @@ typedef struct {
     u16 init_hp; /* 0x1A2 */
 } PlayerActorData;
 
-typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    u8 padB0[0x6C]; /* 0x0B0 */
-    PlayerActorData *data; /* 0x11C */
-    u8 pad120[0x0C]; /* 0x120 */
-    f32 sight_range; /* 0x12C */
-} PlayerActor;
-
 typedef struct PlayerCtrl PlayerCtrl;
 
 struct PlayerCtrl {
-    PlayerActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u16 slot_type; /* 0x004 */
     u8 pad06[2]; /* 0x006 */
     s8 move_flag; /* 0x008 */
@@ -42,7 +33,7 @@ struct PlayerCtrl {
     s8 phase; /* 0x00E */
     s8 sub_phase; /* 0x00F */
     s32 slot_counts[7]; /* 0x010 */
-    PlayerActor *target_actor; /* 0x02C */
+    ModelInstance *target_actor; /* 0x02C */
     u8 pad30[0x2A]; /* 0x030 */
     u8 status_flags; /* 0x05A */
     u8 pad5B[9]; /* 0x05B */
@@ -55,7 +46,7 @@ struct PlayerCtrl {
     void (*on_enter)(PlayerCtrl *ctrl); /* 0x0C0 */
     void (*on_update_a)(PlayerCtrl *ctrl); /* 0x0C4 */
     void (*on_update_b)(PlayerCtrl *ctrl); /* 0x0C8 */
-    void (*on_hit)(PlayerCtrl *ctrl, PlayerActor *target); /* 0x0CC */
+    void (*on_hit)(PlayerCtrl *ctrl, ModelInstance *target); /* 0x0CC */
     s32 (*on_damage)(ModelCtrl *ctrl, ModelDamageInfo *damage); /* 0x0D0 */
     s32 (*on_collide)(PlayerCtrl *ctrl, ActorState *actor); /* 0x0D4 */
     u8 padD8[0x10]; /* 0x0D8 */
@@ -74,8 +65,8 @@ void player_idle_reset(PlayerCtrl *ctrl);
 void player_check_reset(PlayerCtrl *ctrl);
 void player_check_idle_state(PlayerCtrl *ctrl);
 void player_init_alert(PlayerCtrl *ctrl);
-void player_alert_noop(PlayerCtrl *ctrl, PlayerActor *target);
-void player_alert_parent(PlayerCtrl *ctrl, PlayerActor *target);
+void player_alert_noop(PlayerCtrl *ctrl, ModelInstance *target);
+void player_alert_parent(PlayerCtrl *ctrl, ModelInstance *target);
 void player_enable_hit_handler(PlayerCtrl *ctrl);
 s32 player_record_hit(PlayerCtrl *ctrl, ActorState *actor);
 void player_enter_debug_move(PlayerCtrl *ctrl);

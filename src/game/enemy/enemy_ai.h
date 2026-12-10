@@ -7,6 +7,7 @@
 #include "core/game.h"
 #include "enemy/enemy_ops.h"
 #include "entity/entity_ops.h"
+#include "actor.h"
 
 typedef struct {
     EnemyDebugMenu base; /* 0x00 */
@@ -54,18 +55,7 @@ typedef struct {
 } EnemyDebugTransform;
 
 typedef struct {
-    u8 pad00[0x90]; /* 0x000 */
-    f32 pos[4]; /* 0x090 */
-    f32 rot[4]; /* 0x0A0 */
-    f32 scale[4]; /* 0x0B0 */
-    u8 padC0[0x3C]; /* 0x0C0 */
-    f32 (*saved_pose)[4]; /* 0x0FC */
-    u8 pad100[0x5C]; /* 0x100 */
-    f32 tune_scale; /* 0x15C */
-} EnemyDebugActor;
-
-typedef struct {
-    EnemyDebugActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     s16 state; /* 0x004 */
     u8 pad06[0x74]; /* 0x006 */
     u16 hit_state; /* 0x07A */

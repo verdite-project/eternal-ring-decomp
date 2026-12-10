@@ -5,19 +5,11 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x90]; /* 0x00 */
-    f32 pos[4]; /* 0x90 */
-    f32 rot[4]; /* 0xA0 */
-    u8 pad_B0[0x30]; /* 0xB0 */
-    Bone *model; /* 0xE0 */
-} MapW31IActor;
-
 typedef struct MapW31ICtrl MapW31ICtrl;
-typedef void (*MapW31ICallbackFn)(MapW31ICtrl *ctrl, MapW31IActor *actor);
+typedef void (*MapW31ICallbackFn)(MapW31ICtrl *ctrl, ModelInstance *actor);
 
 struct MapW31ICtrl {
-    MapW31IActor *actor; /* 0x00 */
+    ModelInstance *actor; /* 0x00 */
     u8 pad_04[0x04]; /* 0x04 */
     s8 state_a; /* 0x08 */
     s8 state_b; /* 0x09 */
@@ -44,8 +36,8 @@ void map_w31_i_set_cb_b(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
 void map_w31_i_set_cb_a(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
 void map_w31_i_set_cb_c(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
 void map_w31_i_set_cb_c_if_changed(MapW31ICtrl *ctrl, MapW31ICallbackFn callback);
-void map_w31_i_update_flyer(MapW31ICtrl *ctrl, MapW31IActor *actor);
-void map_w31_i_update_wings(MapW31IActor *actor);
+void map_w31_i_update_flyer(MapW31ICtrl *ctrl, ModelInstance *actor);
+void map_w31_i_update_wings(ModelInstance *actor);
 
 extern u32 game_frame_counter;
 extern f32 D_0035BEA8;

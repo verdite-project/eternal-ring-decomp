@@ -1,6 +1,7 @@
 /* Sentry scout idle, attack, and wait states (0x00142C38 - 0x00142F20). */
 #include "common.h"
 #include "collision/collision_ops.h"
+#include "actor.h"
 
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b6b0(void *ctrl, s32 anim_id, s32 blend, f32 speed);
@@ -33,7 +34,7 @@ void sentry_scout_idle(SentryScoutCtrl *ctrl) {
     }
 }
 
-void sentry_scout_attack_a(SentryScoutCtrl *ctrl, SentryScoutActor *actor) {
+void sentry_scout_attack_a(SentryScoutCtrl *ctrl, ModelInstance *actor) {
     entity_w31_d_turn_toward_target(ctrl, 10.0f);
     switch (ctrl->step_state) {
     case 0:
