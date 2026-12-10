@@ -153,6 +153,7 @@ void Spell_EmitGyroRings(Spell *spell);
 void func_0019D808(Spell *spell);
 void func_0019DD48(Spell *spell);
 void func_0019E038(Spell *spell);
+void LobSpell_AimArc(Spell *spell);
 void SpinSpell_Init(Spell *spell);
 void SpinSpell_Charge(Spell *spell);
 void SpinSpell_Fly(Spell *spell);

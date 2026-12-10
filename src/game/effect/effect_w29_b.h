@@ -22,7 +22,6 @@ typedef struct {
 extern f32 D_001FF470[];
 extern EffectW29BPlayerStats D_001FF8B0;
 extern SpellStateFunc D_0034BB30[];
-extern f32 effect_camera_spawn_pos[4];
 extern SpellStateFunc D_0034C0E0[];
 extern ActorCtrl *D_0034C320[];
 extern s32 D_0035C370;

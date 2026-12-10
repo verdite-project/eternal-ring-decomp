@@ -2190,6 +2190,7 @@ MarkSpell_Charge = 0x00188350; // type:func
 effect_w34_a_spell_init = 0x00189198; // type:func
 effect_w34_a_spell_update = 0x001891C8; // type:func
 effect_w34_a_spell_noop = 0x00189360; // type:func
+LobSpell_AimArc = 0x00189810; // type:func
 effect_w49_g_pillar_init = 0x001898F0; // type:func
 effect_w36_c_spell_update = 0x00189948; // type:func
 HoverOrbSpell_Charge = 0x00189990; // type:func

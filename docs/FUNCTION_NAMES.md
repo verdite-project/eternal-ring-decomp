@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 273 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 274 |
 | 1 | subsystem clear, exact role guessed | 71 |
 | 0 | best guess | 1815 |
 
@@ -481,6 +481,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00188350` | `func_00188350` - -> `MarkSpell_Charge` 1 | kind 0x1C state 0 (D_0034C170): the shared spell charge shape, starting a looping flight sound; its fly state marks the actor it hits (effect_w29_b_max_actor_mark) |
 | 2026-12-10 | `00189990` | `func_00189990` - -> `HoverOrbSpell_Charge` 1 | kind 0x1E state 0 (D_0034C190): the shared charge shape with a 361-frame timer for the hovering orb state that follows |
 | 2026-12-10 | `0018A3B0` | `func_0018A3B0` - -> `HoverOrbSpell_Land` 1 | kind 0x1E state 2: at timer 45 snaps the spell to the floor with a sound, then hits round it while the timer is 31 or more and runs three emitters |
+| 2026-12-10 | `00189810` | `func_00189810` - -> `LobSpell_AimArc` 2 | solves the projectile launch angle asin(g*d/v^2)/2 (capped at 45 degrees) for the distance to effect_camera_spawn_pos and splits the speed into forward and vertical parts; called by kind 0x1D state 0 at launch |
 
 ## Functions
 
@@ -1999,6 +2000,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00189198` | effect_w34_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `001891C8` | effect_w34_a_spell_update | 0 | inherited from the handover, not reviewed |
 | `00189360` | effect_w34_a_spell_noop | 0 | inherited from the handover, not reviewed |
+| `00189810` | LobSpell_AimArc | 2 | solves the projectile launch angle asin(g*d/v^2)/2 (capped at 45 degrees) for the distance to effect_camera_spawn_pos and splits the speed into forward and vertical parts; called by kind 0x1D state 0 at launch |
 | `001898F0` | effect_w49_g_pillar_init | 0 | inherited from the handover, not reviewed |
 | `00189948` | effect_w36_c_spell_update | 0 | inherited from the handover, not reviewed |
 | `00189990` | HoverOrbSpell_Charge | 1 | kind 0x1E state 0 (D_0034C190): the shared charge shape with a 361-frame timer for the hovering orb state that follows |

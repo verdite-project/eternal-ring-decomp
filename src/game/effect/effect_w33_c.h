@@ -10,7 +10,5 @@
 #include "game/player.h"
 
 extern f32 sin_cos_table[];
-extern f32 effect_camera_spawn_pos[4];
 extern const Vec4 D_00355A50;
-
 #endif
