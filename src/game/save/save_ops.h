@@ -7,25 +7,6 @@
 #include "gfx/movie.h"
 
 typedef struct {
-    u32 clock_state[6]; /* 0x0000 */
-    u8 pad_0018[0x08]; /* 0x0018 */
-    u32 render_work[0x80]; /* 0x0020 */
-    u32 game_work[0x140]; /* 0x0220 */
-    u32 field_state_a[0x640]; /* 0x0720 */
-    u32 field_state_b[0x190]; /* 0x2020 */
-    u32 field_state_c[0x320]; /* 0x2660 */
-    u32 camera_anchor[0x10]; /* 0x32E0 */
-    u32 map_state_a[0x1400]; /* 0x3320 */
-    u32 map_state_b[0x1400]; /* 0x8320 */
-    u32 item_flags_a[4]; /* 0xD320 */
-    u32 item_flags_b[0x20]; /* 0xD330 */
-    u32 ring_counts[0x20]; /* 0xD3B0 */
-    u32 magic_levels[0x10]; /* 0xD430 */
-    u8 pad_D470[0x138F]; /* 0xD470 */
-    s8 valid; /* 0xE7FF */
-} SavePackBuffer;
-
-typedef struct {
     u32 base; /* 0x00 */
     u32 current; /* 0x04 */
     u32 limit; /* 0x08 */

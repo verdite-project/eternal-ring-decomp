@@ -2852,6 +2852,7 @@ McSave_ShowNoCard = 0x001C4668; // type:func
 McSave_ShowNoSpace = 0x001C46C8; // type:func
 McSave_DrawPromptBox = 0x001C4750; // type:func
 McSave_DrawColoredPromptBox = 0x001C47C0; // type:func
+SaveData_PackBuffer = 0x001C4838; // type:func
 SaveData_UnpackBuffer = 0x001C49D0; // type:func
 McSave_CallbackStubA = 0x001C4DF0; // type:func
 McSave_CallbackStubB = 0x001C4DF8; // type:func

@@ -40,6 +40,27 @@ typedef struct {
     u8 pad_4C4[0x3C];
 } McSaveWork;
 
+/* The save data image in stage_asset_buf_a: copies of the game state arrays, written to and
+   read from the memory card file, and a flag set once it was filled. */
+typedef struct {
+    u32 clock_state[6];
+    u8 pad_0018[0x08];
+    u32 render_work[0x80];
+    u32 game_work[0x140];
+    u32 field_state_a[0x640];
+    u32 field_state_b[0x190];
+    u32 field_state_c[0x320];
+    u32 camera_anchor[0x10];
+    u32 map_state_a[0x1400];
+    u32 map_state_b[0x1400];
+    u32 item_flags_a[4];
+    u32 item_flags_b[0x20];
+    u32 ring_counts[0x20];
+    u32 magic_levels[0x10];
+    u8 pad_D470[0x138F];
+    s8 valid;
+} SavePackBuffer;
+
 extern McSaveWork mc_save_work;
 
 void save_card_b_cd_init(void);
@@ -51,6 +72,7 @@ s32 McSave_ShowInsertCard(void);
 s32 McSave_ShowNoCard(void);
 void McSave_DrawPromptBox(const char *text, s32 text_y, s32 char_count);
 void McSave_DrawColoredPromptBox(const char *text, s32 text_y, s32 char_count);
+void SaveData_PackBuffer(void);
 s32 SaveData_UnpackBuffer(void);
 void McSave_CallbackStubA(void);
 void McSave_CallbackStubB(void);

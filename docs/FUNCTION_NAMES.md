@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 128 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 129 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 338 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
@@ -626,6 +626,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C46C8` | `func_001C46C8` - -> `McSave_ShowNoSpace` 3 | draws the Not enough space for save / Min. 100KB needed prompt and returns -1 when the confirm button is pressed (state 30000 of McSave_UpdateScreen) |
 | 2026-12-10 | `001C4EB0` | `func_001C4EB0` - -> `McSave_RunUnformat` 3 | issues sceMcUnformat through McSave_UnformatCard, waits for sceMcSync, returns -1 on success and 3000 on an error result |
 | 2026-12-10 | `001C4E00` | `func_001C4E00` - -> `McSave_UpdateUnformat` 2 | one frame of the unformat session: runs McSave_RunUnformat while current_op is 0, polls sceMcSync, returns -1 once the unformat finished |
+| 2026-12-10 | `001C4838` | `func_001C4838` - -> `SaveData_PackBuffer` 3 | zeroes stage_asset_buf_a and copies into it the same game state arrays SaveData_UnpackBuffer restores, then sets the valid byte; called by the save state before the file write |
 
 ## Functions
 
@@ -2806,6 +2807,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C46C8` | McSave_ShowNoSpace | 3 | draws the Not enough space for save / Min. 100KB needed prompt and returns -1 when the confirm button is pressed (state 30000 of McSave_UpdateScreen) |
 | `001C4750` | McSave_DrawPromptBox | 0 | inherited from the handover, not reviewed |
 | `001C47C0` | McSave_DrawColoredPromptBox | 0 | inherited from the handover, not reviewed |
+| `001C4838` | SaveData_PackBuffer | 3 | zeroes stage_asset_buf_a and copies into it the same game state arrays SaveData_UnpackBuffer restores, then sets the valid byte; called by the save state before the file write |
 | `001C49D0` | SaveData_UnpackBuffer | 0 | inherited from the handover, not reviewed |
 | `001C4DF0` | McSave_CallbackStubA | 0 | inherited from the handover, not reviewed |
 | `001C4DF8` | McSave_CallbackStubB | 0 | inherited from the handover, not reviewed |
