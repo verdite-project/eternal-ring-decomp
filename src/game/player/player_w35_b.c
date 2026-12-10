@@ -2,6 +2,7 @@
 #include "common.h"
 #include "player/player_w35_b.h"
 #include "sdk/stdlib.h"
+#include "game/effect.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "game/item.h"

@@ -3,6 +3,7 @@
 #include "ring/ring_w50_i.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/effect.h"
 #include "game/math.h"
 #include "actor.h"
 #include "game/ring.h"

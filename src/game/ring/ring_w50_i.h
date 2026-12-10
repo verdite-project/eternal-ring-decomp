@@ -14,5 +14,4 @@ typedef struct {
 } RingW50IParticleFlags;
 
 extern const Vec4 effect_color_128_vec4;
-extern const Vec4 D_00355D80;
 #endif
