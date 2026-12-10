@@ -754,6 +754,17 @@ def forbidden_files():
             if FORBIDDEN.search(p)]
 
 
+def file_modes():
+    res = subprocess.run(["git", "ls-files", "-s", "--", "src", "include"], cwd=ROOT,
+                         capture_output=True, text=True)
+    out = []
+    for line in res.stdout.splitlines():
+        meta, _, path = line.partition("\t")
+        if meta.split()[0] == "100755":
+            out.append((path, 1, "source file committed with the executable bit (mode 100755)"))
+    return out
+
+
 def label_files(labelled):
     return lambda: [(p, 1, f"{stem}: {why}") for p, (stem, why) in sorted(labelled.items())]
 
@@ -899,6 +910,7 @@ DESCRIPTIONS = {
     "stale_names": "func_/D_XXXXXXXX in code where symbol_addrs.txt names the address",
     "function_order": "functions of a .c file out of address order",
     "forbidden_files": "generated or disc-derived files committed",
+    "file_modes": "files under src/ or include/ committed executable (git mode 100755)",
     "format": "files tools/format.py --check (with uncrustify) would change",
     "period_warnings": "warnings from the period compiler on game units",
     "clang_errors": "modern clang errors (-fsyntax-only, 32-bit MIPS), each distinct one once",
@@ -955,6 +967,7 @@ def build_checks(game, quick):
         "stale_names": stale,
         "function_order": order,
         "forbidden_files": forbidden_files,
+        "file_modes": file_modes,
         "format": format_check(["src", "include"]),
     }
     if not quick:

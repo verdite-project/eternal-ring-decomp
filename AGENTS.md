@@ -98,7 +98,8 @@ author and the reviewer.
     decompilation in comments. Do not document game logic. Keep a comment only for a constraint
     the code cannot state: a retail quirk, a hardware need, a kept-for-match reason (a plain
     one-line reason; the old `// match:` prefix is not used for new comments). ASCII only.
-27. Run `tools/format.py` on every touched file before every commit; `--check` must pass.
+27. Run `tools/format.py` on every touched file before every commit; `--check` must pass; files
+    under `src/` and `include/` are committed mode 644, never executable (lint `file_modes`).
 28. Zero warnings from the period build. Every file under `src/game` and `include/` passes modern
     clang `-fsyntax-only` with zero errors and zero warnings. No implicit `int`, no implicit
     returns, no call without a prototype in scope.
