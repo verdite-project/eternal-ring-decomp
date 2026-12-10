@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_b.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
 void ring_cast_b_emit_charge_ring(RingCastBSpell *spell) {
     Vec4 scale;

@@ -4,6 +4,7 @@
 #include "math/vu0.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void entity_w30_e_spawn_aimed_spell_at_offset(

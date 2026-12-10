@@ -6,7 +6,6 @@
 
 extern s32 entity_act_c_blend_or_play(
         MapObjCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
-extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 
 s32 mapobj_toggle_attack_anim(s32 anim_id) {
     return (anim_id != 9) ? 9 : 8;

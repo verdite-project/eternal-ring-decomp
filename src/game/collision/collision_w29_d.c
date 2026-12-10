@@ -2,11 +2,10 @@
 #include "common.h"
 #include "collision/collision_w29_d.h"
 #include "actor.h"
+#include "game/math.h"
 
 typedef void (*CollisionW29DStateFn)(CollisionW29DCtrl *ctrl);
 
-extern void Vector_Copy(void *dst, void *src);
-extern void Vector_Subtract(void *out, void *lhs, void *rhs);
 extern s32 effect_push_step_primary(void *ctrl, s32 anim_base);
 extern s32 entity_act_c_blend_or_play(CollisionW29DCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);

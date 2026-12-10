@@ -3,6 +3,7 @@
 #include "entity/entity_w44_e.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 void entity_w44_e_set_local_velocity(EntityW44ECtrl *ctrl, f32 *local_vel) {
     f32 neg_vel[4];

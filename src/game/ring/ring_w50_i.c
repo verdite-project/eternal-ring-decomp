@@ -3,6 +3,7 @@
 #include "ring/ring_w50_i.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
 void ring_w50_i_spawn_cast_flash(RingW50ISpell *spell) {
     f32 vel[4];

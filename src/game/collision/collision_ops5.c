@@ -8,7 +8,6 @@
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
 extern s32 entity_motion_op_ba30(void *actor, s32 anim_id);
-extern void entity_actor_move_forward(void *actor, f32 speed);
 extern f32 entity_ctrl_abs_target_angle(void *ctrl, f32 *pos);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);

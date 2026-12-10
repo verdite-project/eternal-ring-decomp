@@ -30,7 +30,6 @@ extern f32 sin_cos_table[];
 extern UiW36JStateFunc effect_spell_state_funcs[];
 extern f32 effect_last_spawn_pos[];
 
-extern void Vector_Copy(void *dst, void *src);
 extern s32 func_0017C738(UiW36JSpell *spell, s32 param, f32 scale);
 extern UiW36JSpell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
 s32 ui_w36_j_spell_spawn_impact(UiW36JSpell *spell);

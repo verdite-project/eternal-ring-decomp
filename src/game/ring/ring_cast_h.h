@@ -49,7 +49,6 @@ extern const Vec4 D_00355E70;
 extern const Vec4 D_00355EB0;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 s32 ring_cast_h_init_target_pos_a(RingCastHSpell *spell);
 void ring_cast_h_spawn_glow_a(RingCastHSpell *spell, f32 color_scale);
 s32 ring_cast_h_init_target_pos_b(RingCastHSpell *spell);

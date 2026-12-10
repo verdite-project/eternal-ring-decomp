@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_fx.h"
 #include "math/vu0.h"
+#include "game/math.h"
 
 void effect_fx_glow_b_init(EffectFx *effect) {
     f32 span;

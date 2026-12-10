@@ -3,6 +3,7 @@
 #include "map/map_w47_j.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/math.h"
 
 // match: caller receives void * without entity_ctrl.h EntityEffectNode typedef
 extern void *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);

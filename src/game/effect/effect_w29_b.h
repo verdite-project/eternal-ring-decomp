@@ -89,7 +89,6 @@ extern EffectW29BActorSlot *D_0034C320[];
 extern s32 D_0035C370;
 
 extern void Memory_ZeroWords(void *dst, s32 word_count);
-extern void Vector_Copy(f32 *dst, f32 *src);
 extern f32 asinf(f32 value);
 extern f32 atan2f(f32 y, f32 x);
 extern void effect_w45_a_offset_pos_by_rot(EffectW29BSpell *spell, f32 radius);

@@ -2,8 +2,7 @@
 #include "common.h"
 #include "player/player_behav.h"
 #include "actor.h"
-
-extern void Vector_Copy(void *dst, void *src);
+#include "game/math.h"
 
 s32 player_behav_check_owner_hit(PlayerBehavCtrl *ctrl, PlayerBehavHitInfo *hit) {
     return hit->owner != ctrl->parent;

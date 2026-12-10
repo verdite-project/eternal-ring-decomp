@@ -3,8 +3,8 @@
 #include "model/model_behav.h"
 #include "actor.h"
 #include "game/model.h"
+#include "game/math.h"
 
-extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
 extern s32 effect_burst_run(void *ctrl, void *target);
 // match: arg1 is s32 bone index (0x1D, 0x1A) in retail call sites
 extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);

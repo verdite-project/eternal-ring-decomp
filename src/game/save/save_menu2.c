@@ -1,6 +1,7 @@
 /* Scripted camera anchor application opcode handler. */
 #include "common.h"
 #include "save/save_menu.h"
+#include "game/math.h"
 
 void script_op_apply_camera_anchor(ScriptMenuCmd *cmd) {
     save_camera_anchor.active_flag = save_camera_anchor_backup.active_flag;

@@ -1,6 +1,7 @@
 /* Directional lighting matrix scaling helper. */
 #include "gfx/light_matrix.h"
 #include "actor.h"
+#include "game/gfx.h"
 
 void LightMatrix_BuildScaled(
         ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color) {

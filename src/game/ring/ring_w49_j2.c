@@ -3,6 +3,7 @@
 #include "ring/ring_w49_j.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/item.h"
 
 void ring_w49_j_emit_triple_ring(RingW49JSpell *spell) {
     f32 work_vec[4];

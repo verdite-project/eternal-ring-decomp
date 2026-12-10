@@ -8,8 +8,6 @@
 extern s32 entity_act_c_blend_or_play(MapW30BCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern void entity_act_c_set_bone_channel_mask_range(
-        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 extern void func_0012F9C0(MapW30BCtrl *ctrl, s32 channel);

@@ -29,7 +29,6 @@ extern const Vec4 D_00355E20;
 extern const Vec4 D_00355E30;
 
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 s32 ring_cast_d_init_target_ground_pos(RingCastDSpell *spell);
 void ring_cast_d_spawn_swirl_particle(RingCastDSpell *spell, f32 radius);
 void ring_cast_d_spawn_pillar_burst(RingCastDSpell *spell);

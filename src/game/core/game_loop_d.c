@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/game_loop_d.h"
 #include "game/core.h"
+#include "game/math.h"
 
 void game_loop_d_sync_actor_saved_camera(void) {
     GameLoopDActorSlot *slot;

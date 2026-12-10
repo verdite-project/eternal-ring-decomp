@@ -3,6 +3,8 @@
 #include "ring/ring_cast_e.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void ring_cast_e_emit_ring_wave(RingCastESpell *spell, s32 angle) {
     f32 unused_pos[4];

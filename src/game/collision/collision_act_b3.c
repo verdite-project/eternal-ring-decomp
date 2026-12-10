@@ -8,9 +8,6 @@
 #include "game/enemy.h"
 
 extern f64 fabs(f64 value);
-extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
-extern void Vector_ApplyMatrix(f32 *dst, f32 matrix[4][4], f32 *src);
-extern void Vector_Copy(f32 *dst, f32 *src);
 extern void entity_aim_bone_euler(
         ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos, f32 *cfg);
 extern s32 effect_sfx_motion_primary(void *ctrl, s32 anim_base);

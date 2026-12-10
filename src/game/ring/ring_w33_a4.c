@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_w33_a.h"
 #include "sdk/string.h"
+#include "game/math.h"
 
 void ring_w33_a_init_floor_spell(RingW33ASpell *spell) {
     f32 probe_pos[4];

@@ -3,6 +3,7 @@
 #include "enemy/enemy_w34_i.h"
 #include "math/vu0.h"
 #include "sdk/string.h"
+#include "game/math.h"
 
 void enemy_w34_i_matrix_fade_init(EnemyW34IParticle *particle) {
     sceVu0FMATRIX inv_mat;

@@ -3,6 +3,8 @@
 #include "ring/ring_act.h"
 #include "game/gfx.h"
 #include "game/ring.h"
+#include "game/effect.h"
+#include "game/item.h"
 
 extern s32 ring_cast_i_sync_target_pos(RingActSpell *spell);
 

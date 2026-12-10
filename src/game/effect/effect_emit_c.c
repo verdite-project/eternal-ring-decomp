@@ -1,6 +1,7 @@
 /* Orb slot effect update (0x0015F880 - 0x0015F953). */
 #include "common.h"
 #include "effect/effect_emit_c.h"
+#include "game/math.h"
 
 void effect_emit_c_orb_slot_update(EffectEmitCEffect *effect) {
     u32 phase;

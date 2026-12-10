@@ -15,7 +15,6 @@ typedef struct {
     f32 vel_y_step; /* 0x0B0 */
 } EntityW44ECtrl;
 
-extern void Vector_ApplyMatrix(f32 *dst, void *matrix, f32 *src);
 extern void entity_ctrl_calc_aim_angles(EntityW44ECtrl *ctrl, f32 *out_angles, f32 *from_pos);
 extern void entity_free_voice(EntityW44ECtrl *ctrl, s32 stop_flag);
 extern s32 entity_play_sfx_1c6(EntityW44ECtrl *ctrl);

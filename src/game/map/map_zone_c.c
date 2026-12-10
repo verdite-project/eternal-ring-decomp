@@ -2,10 +2,9 @@
 #include "common.h"
 #include "map/map_zone_c.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern s32 entity_act_d_has_parent_id(MapZoneCCtrl *ctrl, s32 target_id);
-extern void entity_act_c_set_bone_channel_mask_range(
-        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 effect_beam_on_trigger_a(MapZoneCCtrl *ctrl);
 extern s32 effect_beam_on_trigger_b(MapZoneCCtrl *ctrl);
 extern void effect_free_voice_cb(MapZoneCCtrl *ctrl);

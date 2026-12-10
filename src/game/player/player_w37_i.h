@@ -24,6 +24,5 @@ extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355DA0;
 extern const Vec4 D_00355DF0;
 
-extern void Vector_Copy(f32 *dst, f32 *src);
 void player_w37_i_sky_charge(PlayerW37ISpell *spell);
 #endif

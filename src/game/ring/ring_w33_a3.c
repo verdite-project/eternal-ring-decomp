@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/ui.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
 void ring_w33_a_init_beam_spell(RingW33ASpell *spell) {
     spell->state = 0;

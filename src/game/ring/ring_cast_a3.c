@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ring/ring_cast_a.h"
 #include "actor.h"
+#include "game/math.h"
 
 s32 ring_cast_a_snap_to_target_center(RingCastASpell *spell) {
     ActiveActorSlot *target_slot;

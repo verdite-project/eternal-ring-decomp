@@ -72,9 +72,7 @@ extern RingActStateFunc D_0034C2F0[];
 extern RingActStateFunc D_0034C300[];
 
 extern ActiveActorSlot *func_0017C500(f32 *out_dist);
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 extern RingActSpell *menu_spell_find_matching_slot(RingActSpell *spell);
-extern void effect_w33_c_spawn_camera_flash(f32 *color, f32 intensity);
 extern void effect_w29_b_max_actor_mark(ActiveActorSlot *target, s32 sfx_id);
 void ring_act_aura_init(RingActSpell *spell);
 void ring_act_aura_hold(RingActSpell *spell);

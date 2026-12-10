@@ -6,9 +6,8 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
+#include "game/gfx.h"
 
-extern void ModelXform_BuildPartMatrix(void *unused, void *part, sceVu0FMATRIX out_mat);
-extern void entity_actor_calc_local_delta(f32 *out_delta, void *actor, f32 *local_delta);
 extern void func_0012EBB0(f32 *out, sceVu0FMATRIX mat);
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 

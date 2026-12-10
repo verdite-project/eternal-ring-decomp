@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_cast_k.h"
 #include "game/gfx.h"
+#include "game/effect.h"
+#include "game/item.h"
 
 void ring_cast_k_snare_flash(RingCastKSpell *spell) {
     f32 color[4];

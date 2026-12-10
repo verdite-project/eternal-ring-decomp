@@ -8,7 +8,6 @@
 extern s32 entity_act_c_blend_or_play(
         MapW31BCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
-extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
 extern f32 entity_w31_d_turn_toward_target(MapW31BCtrl *ctrl, f32 speed);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef

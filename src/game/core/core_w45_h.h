@@ -12,9 +12,4 @@ typedef struct {
     s32 hit; /* 0x10 */
     f32 distance; /* 0x14 */
 } CoreW45HCollisionResult;
-
-extern void Vector_Copy(void *dst, void *src);
-extern void Vector_Add(void *dst, void *lhs, void *rhs);
-extern void Vector_Subtract(void *dst, void *lhs, void *rhs);
-extern void Vector_Scale(void *dst, void *src, f32 scale);
 #endif

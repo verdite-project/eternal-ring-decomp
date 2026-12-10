@@ -3,6 +3,7 @@
 #include "enemy/enemy_w48_j.h"
 #include "math/vu0.h"
 #include "sdk/stdlib.h"
+#include "game/math.h"
 
 void enemy_w48_j_scatter_init(EnemyW48JParticle *particle) {
     Vec4 default_color = D_00354D70;

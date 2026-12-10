@@ -2,8 +2,8 @@
 #include "common.h"
 #include "model/model_act_a.h"
 #include "actor.h"
+#include "game/math.h"
 
-extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b6b0
 extern s32 entity_motion_op_b6b0(ModelActACtrl *ctrl, s32 anim_id, s32 blend, f32 speed);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890

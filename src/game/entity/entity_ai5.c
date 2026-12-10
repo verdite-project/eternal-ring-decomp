@@ -5,7 +5,6 @@
 #include "game/entity.h"
 
 extern void entity_act_c_step_ctrl_masked(EntityAiCtrl *ctrl, s32 slot);
-extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 effect_burst_run(EntityAiCtrl *ctrl, void *target);
 extern s32 effect_push_and_step_motion(EntityAiCtrl *ctrl, s32 anim_base, s32 part_mask);

@@ -33,6 +33,5 @@ extern const Vec4 effect_color_128_vec4;
 extern void effect_w46_e_scale_vectors_by_life(
         PlayerW37HSpell *spell, f32 *scale, f32 *color, f32 floor_y);
 extern s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 void player_w37_h_emit_floor_ring(PlayerW37HSpell *spell);
 #endif

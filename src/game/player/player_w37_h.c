@@ -4,6 +4,8 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void player_w37_h_emit_floor_ring(PlayerW37HSpell *spell) {
     f32 ring_pos[4];

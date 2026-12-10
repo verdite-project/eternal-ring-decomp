@@ -2,6 +2,7 @@
 #include "common.h"
 #include "enemy/enemy_w46_d.h"
 #include "actor.h"
+#include "game/math.h"
 
 void enemy_w46_d_wyvern_spawn_breath(EnemyW46DCtrl *ctrl, ModelInstance *actor) {
     sceVu0FMATRIX rot_mat;

@@ -5,6 +5,7 @@
 #include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
 void enemy_w34_i_burst_init_b(EnemyW34IParticle *particle) {
     Vec4 default_color = D_00354D70;

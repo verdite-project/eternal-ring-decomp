@@ -12,6 +12,5 @@ typedef struct {
     sceVu0FVECTOR anchor_pos; /* 0x080 */
 } EntityW47DCtrl;
 
-extern void Vector_Copy(void *dst, void *src);
 s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, EntityW47DCtrl *ctrl, f32 *target_pos);
 #endif

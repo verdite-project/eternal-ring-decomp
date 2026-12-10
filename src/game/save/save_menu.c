@@ -1,6 +1,7 @@
 /* Scripted fog range event opcode handlers. */
 #include "common.h"
 #include "save/save_menu.h"
+#include "game/math.h"
 
 void script_op_set_fog_range(ScriptMenuCmd *cmd) {
     SaveMenuDisplayFog *fog = &stage_control->fog;

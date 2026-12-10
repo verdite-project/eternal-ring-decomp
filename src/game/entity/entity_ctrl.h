@@ -38,7 +38,6 @@ void *entity_ctrl_spawn_local_effect(
 EntityEffectNode *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot);
 EntityEffectNode *entity_actor_spawn_local_effect(
         ModelInstance *actor, s8 effect_id, f32 *local_pos);
-void entity_actor_calc_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);
 void entity_actor_world_to_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);
 f32 entity_ctrl_abs_target_angle(EntityCtrl *ctrl, f32 *pos);
 f32 entity_ctrl_yaw_diff_to_target(EntityCtrl *ctrl);

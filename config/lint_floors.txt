@@ -1,7 +1,7 @@
 # The most findings each tools/lint.py check may report (AGENTS.md, rules 13-28).
 # `tools/lint.py --update` lowers these to the current counts; it never raises one.
 # Raising a floor is a hand edit with a reason in the commit message.
-extern_in_c              1544   # `extern` declarations in a .c file
+extern_in_c              1464   # `extern` declarations in a .c file
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
 game_headers_in_src       287   # header files under src/game (they belong in include/game/<subsystem>.h)

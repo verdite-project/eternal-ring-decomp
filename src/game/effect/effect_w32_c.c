@@ -2,6 +2,7 @@
 #include "common.h"
 #include "effect/effect_w32_c.h"
 #include "game/item.h"
+#include "game/math.h"
 
 void effect_w32_c_bolt_spell_init(EffectW32CSpell *spell) {
     effect_w45_a_offset_pos_by_rot(spell, 96.0f);

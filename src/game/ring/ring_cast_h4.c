@@ -3,6 +3,7 @@
 #include "ring/ring_cast_h.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/item.h"
 
 void ring_cast_h_spawn_rings_a(RingCastHSpell *spell) {
     f32 probe[4];

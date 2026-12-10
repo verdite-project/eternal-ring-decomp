@@ -3,6 +3,7 @@
 #include "ring/ring_cast_e.h"
 #include "sdk/string.h"
 #include "actor.h"
+#include "game/math.h"
 
 void ring_cast_e_snap_ground_pos(RingCastESpell *spell, f32 *pos) {
     f32 hit_y;

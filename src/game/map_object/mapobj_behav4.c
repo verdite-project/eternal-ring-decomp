@@ -6,8 +6,6 @@
 #include "game/entity.h"
 #include "game/map_object.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(
-        ModelInstance *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_act_c_blend_or_play(MapObjBehavCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);

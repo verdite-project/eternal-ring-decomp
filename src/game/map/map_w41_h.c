@@ -4,8 +4,8 @@
 #include "map/map_w41_h.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
-extern void Vector_Copy(void *dst, void *src);
 extern s32 entity_act_c_blend_or_play(MapW41HCtrl *ctrl, s32 channel, s32 anim_id, s32 timer,
         s16 blend, f32 blend_speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);

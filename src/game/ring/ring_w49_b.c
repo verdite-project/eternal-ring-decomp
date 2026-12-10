@@ -4,6 +4,7 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
 void ring_w49_b_burst_spell_update(RingW49BSpell *spell) {
     f32 rot_vec[4];

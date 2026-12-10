@@ -142,4 +142,7 @@ s32 MovieVideo_CopyTwoAreas(u8 *dest0, s32 dest0_size, u8 *dest1, s32 dest1_size
 s32 func_00114450(s32 entity, s32 param);
 void func_001132B0(s32 entity);
 s32 func_00113460(s32 entity, u8 param, f32 amount);
+void LightMatrix_BuildScaled(
+        ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
+void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
 #endif

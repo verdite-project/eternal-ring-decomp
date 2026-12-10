@@ -37,7 +37,6 @@ extern void entity_act_c_step_ctrl_masked(EnemyActCCtrl *ctrl, s32 slot);
 extern s32 entity_act_c_blend_channels(
         EnemyActCCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s32 blend, s32 loop, f32 speed);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, EnemyActCCtrl *ctrl, f32 *pos);
-extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 // match: func_0012F9C0 returns s32 in retail, affecting caller register allocation
 extern s32 func_0012F9C0(EnemyActCCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(EnemyActCCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);

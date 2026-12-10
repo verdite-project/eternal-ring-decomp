@@ -5,6 +5,7 @@
 #include "actor.h"
 #include "game/map_object.h"
 #include "game/map.h"
+#include "game/entity.h"
 
 extern void entity_act_c_step_ctrl_masked(MapObjCtrl *ctrl, s32 slot_mask);
 extern s32 entity_act_c_blend_or_play(
@@ -12,7 +13,6 @@ extern s32 entity_act_c_blend_or_play(
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void entity_w30_e_spawn_aimed_spell_at_offset(
         MapObjCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
-extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 extern f32 entity_w31_d_turn_toward_target(MapObjCtrl *ctrl, f32 speed);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(

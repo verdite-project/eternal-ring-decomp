@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_spell.h"
 #include "game/gfx.h"
+#include "game/effect.h"
+#include "game/item.h"
 
 void ring_spell_snare_fade(RingSpell *spell) {
     f32 color[4];

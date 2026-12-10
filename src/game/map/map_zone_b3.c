@@ -10,7 +10,6 @@ extern void entity_aim_bone_clamped_deg(
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         MapZoneBCtrl *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern s32 entity_w31_d_queue_step_handler(MapZoneBCtrl *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef
 extern s32 entity_w41_b_set_band_step_handler(

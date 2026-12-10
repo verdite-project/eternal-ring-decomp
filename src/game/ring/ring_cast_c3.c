@@ -5,6 +5,8 @@
 #include "sdk/string.h"
 #include "game/ring.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void ring_cast_c_spawn_random_spark(f32 *pos) {
     s32 kind_idx = rand() % 2;

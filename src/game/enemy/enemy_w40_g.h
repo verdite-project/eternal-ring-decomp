@@ -24,12 +24,10 @@ typedef struct {
     f32 *target_pos; /* 0x130 */
 } EnemyW40GCtrl;
 
-extern void Vector_Copy(f32 *dst, f32 *src);
 extern f32 cosf(f32 angle);
 extern f32 sinf(f32 angle);
 extern void entity_aim_bone_clamped_deg(ModelInstance *actor, s32 bone_idx, s32 parent_idx,
         f32 *target_pos, EnemyW40GAimLimits *limits, f32 rate);
-extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void func_0012DF90(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         EnemyW40GAimLimits *limits, f32 rate, f32 pitch_offset);
 extern void enemy_wyvern_aim_wing(EnemyW40GCtrl *ctrl, s32 bone_idx, f32 offset_y, f32 scale);

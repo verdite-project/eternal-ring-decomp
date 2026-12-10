@@ -34,6 +34,5 @@ extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 void player_w40_d_emit_beam_hit(PlayerW40DSpell *spell, f32 *pos, f32 *target_pos);
 #endif

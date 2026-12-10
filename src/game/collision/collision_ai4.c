@@ -3,6 +3,7 @@
 #include "collision/collision_ai.h"
 #include "math/vu0.h"
 #include "actor.h"
+#include "game/math.h"
 
 extern void entity_w44_e_set_forward_velocity(void *ctrl, f32 speed);
 

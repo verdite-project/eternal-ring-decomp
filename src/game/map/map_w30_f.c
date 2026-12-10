@@ -4,8 +4,8 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/map.h"
+#include "game/math.h"
 
-extern void Vector_Subtract(void *dst, void *lhs, void *rhs);
 extern s32 entity_act_c_blend_channels(
         MapW30FCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_ctrl_get_target_band(MapW30FCtrl *ctrl);

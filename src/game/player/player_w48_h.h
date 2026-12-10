@@ -56,7 +56,6 @@ extern s32 func_0017C738(PlayerW48HSpell *spell, s32 param, f32 scale);
 extern void effect_w29_b_set_spell_faction(PlayerW48HSpell *spell, s32 faction);
 extern void ring_w50_g_update_orbit_pos(PlayerW48HSpell *spell, s32 timer);
 extern void menu_spell_clear_extra(PlayerW48HSpell *spell);
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 void player_w48_h_burst_trail_update(PlayerW48HSpell *spell);
 void player_w48_h_beam_charge_update(PlayerW48HSpell *spell);
 #endif

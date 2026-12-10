@@ -38,8 +38,6 @@ extern RingCastKStateFunc D_0034C2C0[];
 extern RingCastKStateFunc D_0034C2C8[];
 extern RingCastKStateFunc D_0034C2D8[];
 
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
-extern void effect_w33_c_spawn_camera_flash(f32 *color, f32 intensity);
 extern void effect_w33_c_find_spell_target(void);
 void ring_cast_k_update_bolt(RingCastKSpell *spell);
 void ring_cast_k_update_snare(RingCastKSpell *spell);

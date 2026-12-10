@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui/ui_w32_f.h"
 #include "sdk/string.h"
+#include "game/math.h"
 
 void ui_w32_f_spell_b_init(UiW32FSpell *spell) {
     f32 work_vec[4];

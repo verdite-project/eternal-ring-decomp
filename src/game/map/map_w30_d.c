@@ -5,8 +5,6 @@
 #include "game/effect.h"
 #include "game/entity.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(
-        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_act_c_blend_channels(
         MapW30DCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);

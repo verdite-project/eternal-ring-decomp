@@ -35,4 +35,10 @@ void Vector_Scale4(void *dst, void *src, f32 scale);
 void Vector_WeightedSum4(
         void *dst, void *vector0, void *vector1, void *vector2, void *vector3, f32 *weights);
 void Vector_Normalize(void *dst, void *src);
+void Vector_Copy(void *dst, void *src);
+void Vector_ApplyMatrix(void *dst, void *matrix, void *src);
+void Vector_Add(void *dst, void *lhs, void *rhs);
+void Vector_Subtract(void *dst, void *lhs, void *rhs);
+void Vector_Scale(void *dst, void *src, f32 scale);
+void Vector_Cross(void *dst, void *lhs, void *rhs);
 #endif

@@ -5,7 +5,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern void Vector_Subtract(void *out, void *lhs, void *rhs);
 extern s32 entity_act_c_blend_channels(MapW44AGuardianCtrl *ctrl, u32 channel, s32 anim_id,
         s32 timer, s16 blend, s32 loop, f32 speed);
 extern f32 entity_w31_d_turn_toward_target(void *ctrl, f32 speed);

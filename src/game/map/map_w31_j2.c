@@ -2,14 +2,13 @@
 #include "common.h"
 #include "map/map_w31_j.h"
 #include "actor.h"
+#include "game/entity.h"
+#include "game/math.h"
 
-extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
-extern void Vector_ApplyMatrix(f32 *dst, f32 matrix[4][4], f32 *src);
 extern void *entity_actor_spawn_local_effect(void *actor, s8 effect_id, f32 *local_pos);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(
         void *ctrl, s32 anim_id, s32 timer, s16 blend, s32 flags, f32 speed);
-extern void entity_w31_a_update_actor_matrices(void *actor);
 extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 // match: caller uses s32/void* without module-private entity_w41_b_set_band_step_handler typedef

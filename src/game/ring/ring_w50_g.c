@@ -1,6 +1,7 @@
 /* Ring spell orbital positioning helper (0x001A6BA0 - 0x001A6D2F). */
 #include "common.h"
 #include "ring/ring_w50_g.h"
+#include "game/math.h"
 
 void ring_w50_g_update_orbit_pos(RingW50GSpell *spell, s32 step) {
     f32 radius;

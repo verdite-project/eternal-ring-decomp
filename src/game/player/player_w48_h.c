@@ -4,6 +4,8 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void player_w48_h_burst_trail_update(PlayerW48HSpell *spell) {
     f32 spawn_pos[4];

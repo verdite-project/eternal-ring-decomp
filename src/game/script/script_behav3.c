@@ -5,6 +5,7 @@
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(

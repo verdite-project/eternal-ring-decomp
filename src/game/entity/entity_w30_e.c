@@ -1,6 +1,7 @@
 /* Entity facing and line-of-sight helpers (0x0012C128 - 0x0012C208). */
 #include "common.h"
 #include "entity/entity_w30_e.h"
+#include "game/math.h"
 
 s32 entity_w30_e_is_point_in_front(EntityW30EActor *actor, f32 *point) {
     f32 delta[4];

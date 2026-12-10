@@ -5,6 +5,7 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);
 extern f32 entity_ctrl_dist_xz_to_target(MapW46ACtrl *ctrl);

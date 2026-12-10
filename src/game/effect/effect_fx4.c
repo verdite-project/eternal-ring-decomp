@@ -5,6 +5,8 @@
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void effect_fx_arc_update(EffectFx *effect) {
     f32 pos[4];

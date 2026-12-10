@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w45_h.h"
 #include "game/core.h"
+#include "game/math.h"
 
 void core_w45_h_test_point_capsule(
         f32 *point, f32 *base, f32 *axis, f32 reach_squared, f32 length) {

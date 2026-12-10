@@ -1,5 +1,6 @@
 #include "common.h"
 #include "libdev/libdev_ops.h"
+#include "game/math.h"
 
 s32 actor_update_range_flag(FieldActorSlot *slot) {
     f32 diff[4];

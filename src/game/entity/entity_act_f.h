@@ -77,8 +77,6 @@ extern void effect_free_voice_cb(void *ctrl);
 extern s32 rand(void);
 extern f32 cosf(f32 angle);
 extern f32 sinf(f32 angle);
-extern void Vector_Copy(f32 *dst, f32 *src);
-extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 extern s32 entity_ctrl_get_target_band(EntityActFCtrl *ctrl);
 extern f32 entity_ctrl_dist_xz_to_target(EntityActFCtrl *ctrl);
 extern s32 entity_motion_op_b540(ModelInstance *actor, s32 anim_id, s32 flags);

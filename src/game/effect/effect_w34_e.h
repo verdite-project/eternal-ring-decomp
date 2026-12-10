@@ -30,7 +30,6 @@ extern ParticleExtra effect_particle_extra;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
 
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 extern void effect_w29_b_set_spell_faction(EffectW34ESpell *spell, s32 param);
 void effect_w34_e_ring_burst_emit(EffectW34ESpell *spell);
 void effect_w34_e_spell_end(EffectW34ESpell *spell);

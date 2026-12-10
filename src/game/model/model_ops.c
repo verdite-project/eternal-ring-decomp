@@ -3,10 +3,8 @@
 #include "model/model_ops.h"
 #include "sdk/math.h"
 #include "actor.h"
+#include "game/math.h"
 
-extern void Vector_Add(void *out, void *vec_a, void *vec_b);
-extern void Vector_Subtract(void *out, void *vec_a, void *vec_b);
-extern void Vector_Scale(void *out, void *vec, f32 scale);
 // match: caller passes 0 (NULL) as s32 for optional f32 * out-vector
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ModelCtrl *ctrl, f32 *pos);
 extern void func_0012F9C0(ModelCtrl *ctrl, s32 channel);

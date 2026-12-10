@@ -1,6 +1,7 @@
 /* Player spell target-relative positioning helper (0x001A1838 - 0x001A187F). */
 #include "common.h"
 #include "player/player_w35_b.h"
+#include "game/math.h"
 
 s32 player_w35_b_snap_to_target(PlayerW35BSpell *spell) {
     PlayerW35BTarget *target;

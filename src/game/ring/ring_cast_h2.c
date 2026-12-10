@@ -2,6 +2,8 @@
 #include "common.h"
 #include "ring/ring_cast_h.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void ring_cast_h_spawn_glow_a(RingCastHSpell *spell, f32 color_scale) {
     Vec4 rot_vec;

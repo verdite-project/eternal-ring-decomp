@@ -3,8 +3,8 @@
 #include "model/model_w28_f.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
-extern void Vector_Copy(f32 *dst, f32 *src);
 extern s32 entity_act_c_blend_or_play(
         ModelW28FCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 unused);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
@@ -25,7 +25,6 @@ extern s32 effect_push_step_primary(ModelW28FCtrl *ctrl, s32 anim_base);
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void entity_w30_e_spawn_aimed_spell_at_offset(
         ModelW28FCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
-extern void entity_w31_a_update_actor_matrices(void *actor);
 extern void func_0012F9C0(ModelW28FCtrl *ctrl, s32 channel);
 extern s32 func_0012FC38(ModelW28FCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);
 extern void entity_w44_e_set_forward_velocity(ModelW28FCtrl *ctrl, f32 param);

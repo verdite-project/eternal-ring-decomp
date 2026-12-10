@@ -2,8 +2,8 @@
 #include "common.h"
 #include "map/map_behav.h"
 #include "actor.h"
+#include "game/math.h"
 
-extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
 // match: retail caller passes extra f32 volume arg ignored by entity_alloc_voice
 extern u8 entity_alloc_voice(MapBehavCtrl *ctrl, s32 slot, s32 param_a, f32 *pos, f32 volume);
 extern void entity_free_voice(MapBehavCtrl *ctrl, s32 stop_flag);

@@ -68,8 +68,6 @@ typedef struct {
     u32 pad10[4]; /* 0x10 */
 } ModelHmdHeader; /* 0x20 */
 
-void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
-
 extern sceVu0FMATRIX identity_matrix;
 extern sceVu0FMATRIX D_001F57C0;
 extern sceVu0FMATRIX D_001FF100;

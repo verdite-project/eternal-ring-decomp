@@ -3,6 +3,8 @@
 #include "player/player_w50_d.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void player_w50_d_emit_dual_burst(PlayerW50DSpell *spell) {
     f32 work_rot[4];

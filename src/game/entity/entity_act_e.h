@@ -65,9 +65,6 @@ extern f32 D_0035C490;
 extern f32 D_0035C494;
 extern f32 D_0035C498;
 
-extern void Vector_Copy(void *dst, void *src);
-extern void Vector_Add(void *dst, void *lhs, void *rhs);
-extern void Vector_Scale(void *dst, void *src, f32 scale);
 extern void debug_tune_f32_default(EntityActETuneField *entries, s32 count);
 extern void entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_00131930(EntityActECtrl *ctrl, ModelInstance *actor, u16 entity_id);

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui/ui_menu.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
 s32 ui_menu_effect_is_above_ground(UiMenuSpell *spell, f32 *out_pos) {
     return ui_menu_effect_snap_to_ground(spell, out_pos) != 0;

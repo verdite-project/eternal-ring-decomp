@@ -1,6 +1,7 @@
 /* Glow effect initialization (0x001610B0 - 0x0016115B). */
 #include "common.h"
 #include "effect/effect_emit_c.h"
+#include "game/math.h"
 
 void effect_emit_c_glow_init(EffectEmitCEffect *effect) {
     f32 clamped;

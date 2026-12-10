@@ -4,6 +4,7 @@
 #include "math/vu0.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 // match: caller passes f32 *local_pos in $a1 instead of s32 bone_idx matching retail callsite
 extern void func_00113C30(ModelInstance *actor, f32 *in_pos, f32 *out_pos);

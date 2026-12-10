@@ -4,8 +4,8 @@
 #include "actor.h"
 #include "game/entity.h"
 #include "game/map.h"
+#include "game/math.h"
 
-extern void Vector_Subtract(void *out, void *lhs, void *rhs);
 extern s32 entity_act_c_blend_or_play(
         MapW44AWingCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern f32 entity_act_h_ease_angle_toward(f32 *angle_ptr, f32 target_angle, f32 rate);

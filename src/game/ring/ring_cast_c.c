@@ -3,6 +3,7 @@
 #include "ring/ring_cast_c.h"
 #include "sdk/string.h"
 #include "game/ring.h"
+#include "game/math.h"
 
 s32 ring_cast_c_snap_target_to_ground(RingCastCSpell *spell) {
     ActiveActorSlot *target_actor;

@@ -4,8 +4,8 @@
 #include "map/map_w38_g.h"
 #include "actor.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
-extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern s32 entity_motion_op_b540(void *ctrl, s32 anim_id, s32 flags);
 // match: retail caller passes f32 speed arg ignored by entity_motion_op_b890
 extern s32 entity_motion_op_b890(

@@ -3,9 +3,8 @@
 #include "player/player_ops.h"
 #include "model/model_ops.h"
 #include "actor.h"
+#include "game/entity.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(
-        void *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void entity_w46_b_combat_wander(PlayerCtrl *ctrl, ModelInstance *actor);
 

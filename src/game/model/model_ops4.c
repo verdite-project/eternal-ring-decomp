@@ -6,9 +6,8 @@
 #include "actor.h"
 #include "game/effect.h"
 #include "game/entity.h"
+#include "game/math.h"
 
-extern void Vector_Add(void *out, void *vec_a, void *vec_b);
-extern void Vector_Scale(void *out, void *vec, f32 scale);
 extern void entity_act_c_step_ctrl_masked(void *ctrl, s32 slot);
 // match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(

@@ -4,6 +4,8 @@
 #include "sdk/string.h"
 #include "game/ring.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void ring_cast_d_spawn_ripple_rings(f32 *pos) {
     f32 spawn_pos[4];

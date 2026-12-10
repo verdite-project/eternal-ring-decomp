@@ -8,6 +8,7 @@
 #include "game/map.h"
 #include "game/map_object.h"
 #include "game/math.h"
+#include "game/entity.h"
 
 extern void entity_act_c_step_ctrl_masked(MapObjCtrl *ctrl, s32 slot_mask);
 extern s32 entity_act_c_blend_or_play(
@@ -15,7 +16,6 @@ extern s32 entity_act_c_blend_or_play(
 // match: caller passes s32 args and ignores return value to match original codegen
 extern void entity_w30_e_spawn_aimed_spell_at_offset(
         MapObjCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 unk_a, f32 unk_b);
-extern void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 extern void entity_aim_bone_clamped_deg(
         ModelInstance *actor, s32 bone_a, s32 bone_b, f32 *target, void *cfg, f32 rate);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);

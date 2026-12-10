@@ -4,7 +4,6 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern void entity_actor_move_forward(ModelInstance *actor, f32 speed);
 extern f32 entity_actor_yaw_turn_step(ModelInstance *actor, f32 *target_pos, f32 step);
 // match: entity_ops.h omits trailing f32 speed parameter passed implicitly in $f12
 extern s32 entity_motion_op_b890(

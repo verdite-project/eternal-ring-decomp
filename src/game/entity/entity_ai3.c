@@ -4,9 +4,8 @@
 #include "math/vu0.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
-extern void entity_act_c_set_bone_channel_mask_range(
-        void *actor, s32 param1, s32 param2, s32 param3);
 extern s32 entity_act_c_blend_channels(
         EntityAiCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern f32 entity_act_h_ease_angle_toward(f32 *value, f32 target, f32 rate);

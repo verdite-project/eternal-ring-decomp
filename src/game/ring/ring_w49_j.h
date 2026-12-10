@@ -33,7 +33,6 @@ extern const Vec4 D_00356030;
 
 extern void effect_w45_a_offset_pos_by_rot(RingW49JSpell *spell, f32 radius);
 extern void effect_w46_e_bind_spell_target(RingW49JSpell *spell);
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 void ring_w49_j_init_bound_spell(RingW49JSpell *spell);
 void ring_w49_j_emit_triple_ring(RingW49JSpell *spell);
 #endif

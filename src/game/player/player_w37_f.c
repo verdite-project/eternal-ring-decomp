@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/sound.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
 void player_w37_f_burst_update(PlayerW37FSpell *spell) {
     f32 work_pos[4];

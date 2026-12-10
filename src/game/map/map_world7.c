@@ -3,6 +3,7 @@
 #include "map/map_world.h"
 #include "math/vu0.h"
 #include "game/sound.h"
+#include "game/math.h"
 
 extern void ring_spell_snare_hide_target(MapSpellInstance *spell);
 extern void ring_spell_snare_release_target(MapSpellInstance *spell);

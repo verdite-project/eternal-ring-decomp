@@ -5,6 +5,7 @@
 #include "game/math.h"
 #include "game/player.h"
 #include "game/enemy.h"
+#include "game/item.h"
 
 void player_w33_d_emit_ring_burst(f32 *pos) {
     f32 work_vec[4];

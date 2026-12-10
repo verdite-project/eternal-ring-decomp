@@ -43,7 +43,6 @@ typedef struct {
 
 extern EffectW46EActorSlot player_actor_slot;
 
-extern void Vector_Scale(f32 *dst, f32 *src, f32 scale);
 extern s32 core_w33_i_check_spell_actor_hit(
         EffectW46EActorSlot *slot, EffectW46ESpell *spell, s32 mode);
 extern EffectW46EActorSlot *func_0017C500(f32 *out_dist);

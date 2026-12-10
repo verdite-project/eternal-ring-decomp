@@ -5,8 +5,6 @@
 #include "game/entity.h"
 #include "game/math.h"
 
-extern void Vector_Add(f32 *out, f32 *vec_a, f32 *vec_b);
-extern void Vector_Subtract(void *out, void *vec_a, void *vec_b);
 extern f32 entity_w31_a_calc_target_yaw_diff(ModelBehavCtrl *ctrl, f32 *pos);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void model_combat_dodge_back(ModelBehavCtrl *ctrl, ModelInstance *target);

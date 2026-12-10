@@ -4,6 +4,7 @@
 #include "math/vu0.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 extern void entity_w31_a_bone_offset_to_world_neg(
         f32 *out, ModelInstance *actor, s32 bone_idx, f32 *offset);

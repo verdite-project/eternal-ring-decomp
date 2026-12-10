@@ -5,6 +5,7 @@
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 f32 entity_ctrl_add_forward_xz_vel(EntityUtilCtrl *ctrl, f32 speed, f32 max_speed) {
     f32 world_delta[4];

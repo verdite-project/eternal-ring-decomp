@@ -31,6 +31,4 @@ extern Camera game_camera;
 extern f32 game_camera_rot[];
 extern GameLoopDActorSlot active_actor_slots[0x40];
 extern GameLoopDStageControl *stage_control;
-
-extern void Vector_Copy(void *dst, void *src);
 #endif

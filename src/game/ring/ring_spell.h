@@ -59,9 +59,7 @@ extern const Vec4 D_00355F00;
 
 extern void sound_ops_a_play_se_simple(s32 param0, s32 param1);
 extern ActiveActorSlot *func_0017C500(f32 *out_dist);
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 extern RingSpell *menu_spell_find_matching_slot(RingSpell *spell);
-extern void effect_w33_c_spawn_camera_flash(f32 *color, f32 intensity);
 extern void effect_w33_c_find_spell_target(void);
 extern s32 effect_w29_b_check_floor(f32 *pos, s32 *out_hit);
 extern void effect_w29_b_set_spell_faction(RingSpell *spell, s32 param);

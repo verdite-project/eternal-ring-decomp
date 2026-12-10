@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/effect.h"
 #include "game/enemy.h"
+#include "game/math.h"
 
 void effect_w33_c_spawn_camera_flash(f32 *color, f32 alpha) {
     f32 pos[4];

@@ -4,6 +4,8 @@
 #include "sdk/string.h"
 #include "actor.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 f32 player_w33_d_get_target_hp_ratio(PlayerW33DSpell *spell) {
     PlayerW33DTarget *target;

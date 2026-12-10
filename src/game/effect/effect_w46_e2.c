@@ -1,6 +1,7 @@
 /* Lifetime-based vector decay scaling helper (0x0017CC98 - 0x0017CD0F). */
 #include "common.h"
 #include "effect/effect_w46_e.h"
+#include "game/math.h"
 
 void effect_w46_e_scale_vectors_by_life(
         EffectW46ELifeSource *source, f32 *vec_a, f32 *vec_b, f32 current_time) {

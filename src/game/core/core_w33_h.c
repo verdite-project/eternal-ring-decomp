@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w33_h.h"
 #include "game/core.h"
+#include "game/math.h"
 
 void core_w33_h_apply_platform_delta(void) {
     f32 delta[8];

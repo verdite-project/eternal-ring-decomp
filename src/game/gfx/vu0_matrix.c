@@ -3,6 +3,7 @@
 #include "math/vu0.h"
 #include "sdk/eeregs.h"
 #include "sdk/libvu0.h"
+#include "game/math.h"
 
 void Vu0_ApplyMatrixNoTranslate(sceVu0FVECTOR dst, sceVu0FMATRIX mat, sceVu0FVECTOR vec) {
     sceVu0FVECTOR *spr_mat = (sceVu0FVECTOR *)EE_SPR_BASE;

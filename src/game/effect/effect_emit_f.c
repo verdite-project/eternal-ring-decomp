@@ -3,6 +3,8 @@
 #include "effect/effect_emit_f.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
+#include "game/item.h"
+#include "game/math.h"
 
 void effect_emit_f_orb_a_update(EffectEmitFSpell *spell) {
     effect_w33_c_find_spell_target();

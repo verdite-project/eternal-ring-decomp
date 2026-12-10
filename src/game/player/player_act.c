@@ -3,6 +3,7 @@
 #include "player/player_act.h"
 #include "game/player.h"
 #include "game/ring.h"
+#include "game/math.h"
 
 extern void player_w48_g_reflect_target_spell(SpellProjectile *spell);
 extern SpellProjectile *func_00193020(SpellProjectile *self, s32 team);

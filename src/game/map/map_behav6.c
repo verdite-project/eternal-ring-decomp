@@ -2,12 +2,11 @@
 #include "common.h"
 #include "map/map_behav.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
 extern s32 effect_burst_run(MapBehavCtrl *ctrl, void *target);
 extern s32 effect_sfx_motion_primary(MapBehavCtrl *ctrl, s32 mode);
-extern void entity_act_c_set_bone_channel_mask_range(
-        ModelInstance *actor, s32 param1, s32 param2, s32 param3);
 extern void entity_act_c_step_ctrl(MapBehavCtrl *ctrl, ModelInstance *actor);
 // match: speed precedes unused flag in retail argument evaluation order
 extern s32 entity_act_c_blend_or_play(

@@ -44,7 +44,6 @@ extern void effect_w45_a_offset_pos_by_rot(EffectEmitFSpell *spell, f32 radius);
 extern void effect_w33_c_find_spell_target(void);
 extern void effect_w46_e_bind_spell_target(EffectEmitFSpell *spell);
 extern void effect_w29_b_set_spell_faction(EffectEmitFSpell *spell, s32 param);
-extern void menu_spell_get_palette_color(f32 *dst_color, s32 palette_index, f32 scale);
 void effect_emit_f_orb_a_update(EffectEmitFSpell *spell);
 void effect_emit_f_orb_a_fly(EffectEmitFSpell *spell);
 void effect_emit_f_orb_a_burst(EffectEmitFSpell *spell);

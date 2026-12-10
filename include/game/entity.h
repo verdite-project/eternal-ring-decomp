@@ -92,4 +92,9 @@ s32 func_0012D600(
 void func_0012B0D0(void *init_arg);
 f32 func_0012CC68(f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
 void func_0012A8C8(s32 param0, s32 param1);
+void entity_act_c_set_bone_channel_mask_range(
+        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
+void entity_actor_calc_local_delta(f32 *out_delta, ModelInstance *actor, f32 *local_delta);
+void entity_actor_move_forward(ModelInstance *actor, f32 speed);
+void entity_w31_a_update_actor_matrices(ModelInstance *actor);
 #endif

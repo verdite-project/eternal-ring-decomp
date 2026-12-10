@@ -4,6 +4,7 @@
 #include "sdk/string.h"
 #include "game/ring.h"
 #include "game/sound.h"
+#include "game/math.h"
 
 void player_w37_i_sky_charge(PlayerW37ISpell *spell) {
     f32 work_vec[4];

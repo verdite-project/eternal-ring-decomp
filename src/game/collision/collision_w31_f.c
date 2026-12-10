@@ -2,10 +2,9 @@
 #include "common.h"
 #include "collision/collision_w31_f.h"
 #include "actor.h"
+#include "game/entity.h"
 
 extern void entity_set_part_flag(ModelInstance *actor, s32 index, s8 flag);
-extern void entity_act_c_set_bone_channel_mask_range(
-        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 extern s32 entity_act_c_is_anim_finished(ModelInstance *actor, s32 channel, s32 anim_id);
 
 void collision_w31_f_init_parts(CollisionW31FCtrl *ctrl) {

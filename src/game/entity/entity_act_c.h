@@ -26,8 +26,6 @@ typedef struct {
 } EntityActCController;
 
 extern s32 func_0012B540(ModelInstance *actor, s32 channel, s32 anim_id, s32 loop);
-void entity_act_c_set_bone_channel_mask_range(
-        ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
 void entity_act_c_advance_ctrl_masked(EntityActCController *ctrl, s32 channel_mask, s32 step_delta);
 void entity_act_c_advance_ctrl(EntityActCController *ctrl, s32 step_delta);
 void entity_act_c_step_ctrl_masked(EntityActCController *ctrl, s32 channel_mask);

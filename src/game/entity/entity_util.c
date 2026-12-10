@@ -5,6 +5,7 @@
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 extern f64 fabs(f64 value);
 

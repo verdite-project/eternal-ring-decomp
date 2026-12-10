@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_act_e.h"
 #include "game/entity.h"
+#include "game/math.h"
 
 void entity_act_e_init_targets(EntityActECtrl *ctrl) {
     f32 delta[4];

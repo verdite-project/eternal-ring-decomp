@@ -2,8 +2,8 @@
 #include "common.h"
 #include "map/map_w38_h.h"
 #include "actor.h"
+#include "game/math.h"
 
-extern void Vector_Add(f32 *dst, f32 *lhs, f32 *rhs);
 extern s32 entity_act_c_blend_or_play(
         void *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, f32 speed, s32 loop);
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);

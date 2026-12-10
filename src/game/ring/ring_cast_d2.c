@@ -3,6 +3,7 @@
 #include "ring/ring_cast_d.h"
 #include "sdk/string.h"
 #include "game/ring.h"
+#include "game/math.h"
 
 s32 ring_cast_d_init_target_ground_pos(RingCastDSpell *spell) {
     f32 *spell_pos;

@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ui/ui_w36_j.h"
 #include "actor.h"
+#include "game/math.h"
 
 s32 ui_w36_j_spell_spawn_impact(UiW36JSpell *spell) {
     UiW36JSpell *spawned;
