@@ -1,7 +1,6 @@
 /* Entity aim basis, angle clamping, and step handler helpers (0x00130DF0 - 0x00131090). */
 #include "common.h"
 #include "entity/entity_w31_d.h"
-#include "math/vu0.h"
 #include "game/entity.h"
 #include "game/math.h"
 #include "actor.h"

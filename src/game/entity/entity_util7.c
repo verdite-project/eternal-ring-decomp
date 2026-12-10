@@ -1,7 +1,6 @@
 /* Entity peer tree search and RNG range helpers (0x0012E488 - 0x0012E6B8). */
 #include "common.h"
 #include "entity/entity_util.h"
-#include "math/vec_math.h"
 #include "sdk/stdlib.h"
 #include "game/entity.h"
 #include "game/math.h"

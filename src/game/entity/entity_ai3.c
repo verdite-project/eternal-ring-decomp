@@ -1,7 +1,6 @@
 /* Entity sentinel hit/death callbacks, aiming helpers, and caster init/idle. */
 #include "common.h"
 #include "entity/entity_ai.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"

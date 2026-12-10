@@ -1,7 +1,6 @@
 /* Arc lightning effect update (0x001621E0 - 0x0016249B). */
 #include "common.h"
 #include "effect/effect_fx.h"
-#include "math/vu0.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/enemy.h"

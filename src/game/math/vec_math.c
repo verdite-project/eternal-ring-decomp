@@ -1,7 +1,6 @@
 /* Vector distance, angle computation, step smoothing, and actor scoring helpers. */
-#include "math/vec_math.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
+#include "game/gfx.h"
 #include "game/math.h"
 #include "actor.h"
 
@@ -37,20 +36,20 @@ f32 Vec_AnglePitch(f32 *pos_a, f32 *pos_b) {
     return atan2f(diff[1], sqrtf(diff[0] * diff[0] + diff[2] * diff[2]));
 }
 
-void Math_StepTowardZero(f32 *value, f32 offset) {
+void Math_StepToward(f32 *value, f32 target) {
     f32 cur;
 
     cur = *value;
-    if (cur - offset < D_0035B94C[0]) {
+    if (cur - target < -0.0f) {
         *value = cur + 0.01f;
     } else {
         *value = cur - 0.01f;
     }
 }
 
-void Vu0_SetModelMatrix(void *matrix, void *vec) {
+void Vu0_ProjectWorldToScreen(void *point, void *screen) {
     Vu0_LoadMatrix(world_view_matrix);
-    Vu0_ProjectToScreen(vec, matrix);
+    Vu0_ProjectToScreen(screen, point);
 }
 
 s32 Actor_SelectBestSlot(ModelInstance *actor) {

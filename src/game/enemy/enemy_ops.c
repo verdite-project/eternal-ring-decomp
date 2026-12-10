@@ -1,6 +1,5 @@
 /* Wyvern boss hit range, hit response, and death transition helpers. */
 #include "enemy/enemy_ops.h"
-#include "math/vec_math.h"
 #include "game/math.h"
 #include "actor.h"
 

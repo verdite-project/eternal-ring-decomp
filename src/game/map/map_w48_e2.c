@@ -1,7 +1,6 @@
 /* Flyer map entity evade check callback (0x0014EEF0 - 0x0014F160). */
 #include "common.h"
 #include "map/map_w48_e.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "game/math.h"
 #include "actor.h"

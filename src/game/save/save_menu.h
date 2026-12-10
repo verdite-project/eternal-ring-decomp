@@ -3,7 +3,7 @@
 #define ER_SAVE_SAVE_MENU_H
 
 #include "common.h"
-#include "math/vu0.h"
+#include "game/math.h"
 #include "game_work.h"
 #include "actor.h"
 

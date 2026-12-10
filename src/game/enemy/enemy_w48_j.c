@@ -1,7 +1,6 @@
 /* Particle scatter position init (0x00158DF8 - 0x00158F13). */
 #include "common.h"
 #include "enemy/enemy_w48_j.h"
-#include "math/vu0.h"
 #include "sdk/stdlib.h"
 #include "game/math.h"
 

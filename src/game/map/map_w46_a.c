@@ -1,7 +1,6 @@
 /* Enemy strafe orbit movement step (0x00147F78 - 0x0014820B). */
 #include "common.h"
 #include "map/map_w46_a.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/entity.h"

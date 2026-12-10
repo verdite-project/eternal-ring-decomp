@@ -22,7 +22,7 @@ f32 entity_act_h_rand_signed_range_f32(f32 min_val, f32 max_val) {
 u32 entity_act_h_project_fixed4_check_z(s32 *screen_out, f32 *world_pos) {
     s32 coord_z;
 
-    Vu0_SetModelMatrix(world_pos, screen_out);
+    Vu0_ProjectWorldToScreen(world_pos, screen_out);
     coord_z = screen_out[2] >> 4;
     screen_out[0] = (screen_out[0] >> 4) - 0x800;
     screen_out[1] = (screen_out[1] >> 4) - 0x800;

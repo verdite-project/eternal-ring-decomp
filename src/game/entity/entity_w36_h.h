@@ -3,9 +3,8 @@
 #define ER_ENTITY_ENTITY_W36_H_H
 
 #include "common.h"
-#include "math/vu0.h"
-#include "math/vec_math.h"
 #include "actor.h"
+#include "game/math.h"
 
 typedef struct {
     u8 pad_00[0x50]; /* 0x000 */

@@ -7,7 +7,7 @@
 s32 entity_w47_d_project_check_bounds(f32 *world_pos, s32 half_w, s32 half_h) {
     s32 screen_pos[4];
 
-    Vu0_SetModelMatrix(world_pos, screen_pos);
+    Vu0_ProjectWorldToScreen(world_pos, screen_pos);
     if (screen_pos[2] < 0) {
         return 0;
     }

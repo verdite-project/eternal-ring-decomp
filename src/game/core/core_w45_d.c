@@ -1,7 +1,6 @@
 /* Vertical drop-onto-triangle collision test (0x001239B0 - 0x00123BA8). */
 #include "common.h"
 #include "core/core_w45_d.h"
-#include "math/vu0.h"
 #include "game/core.h"
 #include "game/math.h"
 

@@ -3,7 +3,7 @@
 #define ER_RING_RING_W50_G_H
 
 #include "common.h"
-#include "math/vu0.h"
+#include "game/math.h"
 
 typedef struct {
     u16 active; /* 0x00 */

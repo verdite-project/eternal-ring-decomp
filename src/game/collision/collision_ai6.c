@@ -1,7 +1,6 @@
 /* Sentinel beacon idle and proximity detection callbacks (0x00144F10 - 0x00144F8F). */
 #include "common.h"
 #include "collision/collision_ai.h"
-#include "math/vec_math.h"
 #include "actor.h"
 #include "game/collision.h"
 #include "game/math.h"

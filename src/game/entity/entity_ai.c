@@ -1,7 +1,6 @@
 /* Entity arena clamping helper. */
 #include "common.h"
 #include "entity/entity_ai.h"
-#include "math/vec_math.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"

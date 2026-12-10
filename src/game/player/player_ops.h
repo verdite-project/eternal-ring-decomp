@@ -4,7 +4,7 @@
 
 #include "common.h"
 #include "core/game.h"
-#include "math/vec_math.h"
+#include "game/math.h"
 #include "model/model_ops.h"
 #include "actor.h"
 

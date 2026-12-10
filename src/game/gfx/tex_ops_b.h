@@ -4,6 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
+#include "game/gfx.h"
 
 typedef struct {
     u8 pad_00[0x10]; /* 0x000 */
@@ -18,8 +19,6 @@ typedef struct {
     u8 pad_158[0x04]; /* 0x158 */
     f32 cull_depth; /* 0x15C */
 } TexOpsBModelInstance;
-
-extern sceVu0FMATRIX world_view_matrix;
 
 extern void func_0010C790(TexOpsBModelInstance *inst);
 extern void func_0010C970(TexOpsBModelInstance *inst);

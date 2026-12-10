@@ -3,7 +3,7 @@
 #define ER_PLAYER_PLAYER_W40_C_H
 
 #include "common.h"
-#include "math/vec_math.h"
+#include "game/math.h"
 
 typedef struct {
     u32 pad_00; /* 0x00 */

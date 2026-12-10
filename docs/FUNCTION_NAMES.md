@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 28 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 0 |
-| 1 | subsystem clear, exact role guessed | 0 |
-| 0 | best guess | 1903 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 59 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 3 |
+| 1 | subsystem clear, exact role guessed | 1 |
+| 0 | best guess | 1868 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -64,6 +64,41 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001CB478` | `Pad_RequestAnalog` 0 -> `Pad_RequestAnalog` 3 | When the pad can switch modes, sets its requested mode to analog with the lock flag and returns TRUE. |
 | 2026-12-10 | `001CB4C0` | `Pad_RequestPressure` 0 -> `Pad_RequestPressure` 3 | When the pad has pressure-sensitive buttons, sets its requested mode to pressure and returns TRUE. |
 | 2026-12-10 | `001CB500` | `Pad_GetMode` 0 -> `Pad_GetMode` 3 | Returns the slot's current mode. |
+| 2026-12-10 | `00111480` | `Vec_Distance3D` 0 -> `Vec_Distance3D` 3 | sqrtf of the squared x, y and z of the difference of its two vectors. |
+| 2026-12-10 | `001114E8` | `Vec_DistanceXZ` 0 -> `Vec_DistanceXZ` 3 | sqrtf of the squared x and z of the difference of its two vectors. |
+| 2026-12-10 | `00111548` | `Vec_AngleXZ` 0 -> `Vec_AngleXZ` 3 | atan2f(dx, dz) of the difference of its two vectors: the heading in the ground plane. |
+| 2026-12-10 | `00111578` | `Vec_AnglePitch` 0 -> `Vec_AnglePitch` 3 | atan2f(dy, horizontal distance) of the difference of its two vectors. |
+| 2026-12-10 | `001115E0` | `Math_StepTowardZero` 0 -> `Math_StepToward` 3 | Adds 0.01 to *value when it is below the target and subtracts 0.01 otherwise: one step toward the target, not toward zero. |
+| 2026-12-10 | `00111620` | `Vu0_SetModelMatrix` 0 -> `Vu0_ProjectWorldToScreen` 3 | Loads world_view_matrix with Vu0_LoadMatrix and projects its point to a screen position with Vu0_ProjectToScreen; it sets no model matrix. |
+| 2026-12-10 | `00111660` | `Actor_SelectBestSlot` 0 -> `Actor_SelectBestSlot` 1 | Returns the index of the largest of the seven s16 scores its record points at; what the scores and the chosen slot are is not shown. |
+| 2026-12-10 | `001C9B18` | `Vector_Copy` 0 -> `Vector_Copy` 3 | One lq/sq quadword copy from src to dst. |
+| 2026-12-10 | `001C9B28` | `Vector_CopyQuadword` 0 -> `Vector_CopyQuadword` 3 | One lq/sq quadword copy from src to dst, a second copy of Vector_Copy. |
+| 2026-12-10 | `001C9B38` | `Vu0_LoadMatrix` 0 -> `Vu0_LoadMatrix` 3 | lqc2 of four rows into vf1-vf4, the matrix the projection functions of the unit multiply by. |
+| 2026-12-10 | `001C9B50` | `Vu0_LoadLightDirections` 0 -> `Vu0_LoadLightDirections` 2 | lqc2 of three rows into vf5-vf7, which Vu0_LightColor multiplies the normal by and clamps at zero (the light directions). |
+| 2026-12-10 | `001C9B60` | `Vu0_LoadLightColors` 0 -> `Vu0_LoadLightColors` 2 | lqc2 of four rows into vf8-vf11, which Vu0_LightColor weights by the light amounts and adds as ambient (the light colors). |
+| 2026-12-10 | `001C9B78` | `Vu0_LoadFogTerms` 0 -> `Vu0_LoadFogTerms` 2 | lqc2 of two vectors into vf12 and vf13, from which the fog projections build w as vf12.w + vf13.w / w. |
+| 2026-12-10 | `001C9B88` | `Vu0_ProjectToScreen` 0 -> `Vu0_ProjectToScreen` 3 | Point times the vf1-vf4 matrix, divided by w (vdiv/vmulq) and converted with vftoi4: a screen position in 12.4 fixed point. |
+| 2026-12-10 | `001C9BF0` | `Vu0_ProjectToScreenFog` 0 -> `Vu0_ProjectToScreenFog` 3 | Vu0_ProjectToScreen whose w is vf12.w + vf13.w / w (the fog value). |
+| 2026-12-10 | `001C9C58` | `Vu0_ProjectToScreen3` 0 -> `Vu0_ProjectToScreen3` 3 | The Vu0_ProjectToScreen sequence for three points and three outputs, interleaved. |
+| 2026-12-10 | `001C9D00` | `Vu0_ProjectToScreenFog3` 0 -> `Vu0_ProjectToScreenFog3` 3 | The Vu0_ProjectToScreenFog sequence for three points and three outputs, interleaved. |
+| 2026-12-10 | `001C9DB0` | `Vu0_LightColor` 0 -> `Vu0_LightColor` 3 | Normal times vf5-vf7 clamped at zero (vmaxx), times vf8-vf11 plus ambient, times the vertex colour, vftoi0 into the output. |
+| 2026-12-10 | `001C9E28` | `Vu0_LightColor3` 0 -> `Vu0_LightColor3` 3 | The Vu0_LightColor sequence for three normals and colours, interleaved. |
+| 2026-12-10 | `001C9EE8` | `Matrix_Multiply` 0 -> `Matrix_Multiply` 3 | Four vmulax/vmadday/vmaddaz/vmaddw column products: dst = matrix * src for 4x4 matrices. |
+| 2026-12-10 | `001C9F60` | `Vector_ApplyMatrix` 0 -> `Vector_ApplyMatrix` 3 | One vmulax/vmadday/vmaddaz/vmaddw product: dst = matrix * src, four components. |
+| 2026-12-10 | `001C9F90` | `Vector_MultiplyComponents` 0 -> `Vector_MultiplyComponents` 3 | vmul.xyzw of the two vectors. |
+| 2026-12-10 | `001C9FA8` | `Vector_ToFixed4` 0 -> `Vector_ToFixed4` 3 | vftoi4.xyzw: floats to integers with 4 fraction bits. |
+| 2026-12-10 | `001C9FB8` | `Vector_ToInt` 0 -> `Vector_ToInt` 3 | vftoi0.xyzw: floats to integers. |
+| 2026-12-10 | `001C9FC8` | `Vector_FromFixed4` 0 -> `Vector_FromFixed4` 3 | vitof4.xyzw: integers with 4 fraction bits to floats. |
+| 2026-12-10 | `001C9FD8` | `Vector_FromInt` 0 -> `Vector_FromInt` 3 | vitof0.xyzw: integers to floats. |
+| 2026-12-10 | `001C9FE8` | `Vector_Add` 0 -> `Vector_Add` 3 | vadd.xyz of the two vectors. |
+| 2026-12-10 | `001CA000` | `Vector_Add4` 0 -> `Vector_Add4` 3 | vadd.xyzw of the two vectors. |
+| 2026-12-10 | `001CA018` | `Vector_Subtract` 0 -> `Vector_Subtract` 3 | vsub.xyz of the two vectors. |
+| 2026-12-10 | `001CA030` | `Vector_Subtract4` 0 -> `Vector_Subtract4` 3 | vsub.xyzw of the two vectors. |
+| 2026-12-10 | `001CA048` | `Vector_Scale` 0 -> `Vector_Scale` 3 | vmulx.xyz of the vector by the float moved into a VU0 register. |
+| 2026-12-10 | `001CA060` | `Vector_Scale4` 0 -> `Vector_Scale4` 3 | vmulx.xyzw of the vector by the float moved into a VU0 register. |
+| 2026-12-10 | `001CA078` | `Vector_Cross` 0 -> `Vector_Cross` 3 | vopmula/vopmsub: the cross product of the two vectors. |
+| 2026-12-10 | `001CA090` | `Vector_WeightedSum4` 0 -> `Vector_WeightedSum4` 3 | vmulax/vmadday/vmaddaz/vmaddw.xyz of four vectors by the four components of weights. |
+| 2026-12-10 | `001CA0C0` | `Vector_Normalize` 0 -> `Vector_Normalize` 3 | Squared length, vsqrt, then 1 / length with vdiv and a multiply: the x, y, z of src scaled to length 1. |
 
 ## Functions
 
@@ -146,13 +181,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00110948` | GsState_SetTexA | 0 | inherited from the handover, not reviewed (handover note: submits GS TEXA alpha expansion register packet) |
 | `001109C8` | GsState_SetFogColor | 0 | inherited from the handover, not reviewed (handover note: submits GS FOGCOL RGB register packet) |
 | `00110BB0` | TimeOfDay_Tick | 0 | inherited from the handover, not reviewed (handover note: advances in-game time-of-day frame counter when unpaused) |
-| `00111480` | Vec_Distance3D | 0 | inherited from the handover, not reviewed (handover note: computes 3D Euclidean distance between two vectors) |
-| `001114E8` | Vec_DistanceXZ | 0 | inherited from the handover, not reviewed (handover note: computes 2D XZ planar distance between two vectors) |
-| `00111548` | Vec_AngleXZ | 0 | inherited from the handover, not reviewed (handover note: computes atan2f XZ angle between two vectors) |
-| `00111578` | Vec_AnglePitch | 0 | inherited from the handover, not reviewed (handover note: computes atan2f pitch angle from Y delta and XZ distance) |
-| `001115E0` | Math_StepTowardZero | 0 | inherited from the handover, not reviewed (handover note: steps float toward zero by offset magnitude) |
-| `00111620` | Vu0_SetModelMatrix | 0 | inherited from the handover, not reviewed (handover note: copies and prepares active VU0 model matrix) |
-| `00111660` | Actor_SelectBestSlot | 0 | inherited from the handover, not reviewed (handover note: selects highest-scoring actor slot from score array) |
+| `00111480` | Vec_Distance3D | 3 | sqrtf of the squared x, y and z of the difference of its two vectors. |
+| `001114E8` | Vec_DistanceXZ | 3 | sqrtf of the squared x and z of the difference of its two vectors. |
+| `00111548` | Vec_AngleXZ | 3 | atan2f(dx, dz) of the difference of its two vectors: the heading in the ground plane. |
+| `00111578` | Vec_AnglePitch | 3 | atan2f(dy, horizontal distance) of the difference of its two vectors. |
+| `001115E0` | Math_StepToward | 3 | Adds 0.01 to *value when it is below the target and subtracts 0.01 otherwise: one step toward the target, not toward zero. |
+| `00111620` | Vu0_ProjectWorldToScreen | 3 | Loads world_view_matrix with Vu0_LoadMatrix and projects its point to a screen position with Vu0_ProjectToScreen; it sets no model matrix. |
+| `00111660` | Actor_SelectBestSlot | 1 | Returns the index of the largest of the seven s16 scores its record points at; what the scores and the chosen slot are is not shown. |
 | `001116A8` | Timer_CountOverflow | 0 | inherited from the handover, not reviewed (handover note: timer 0 overflow handler, increments timer_overflow_count) |
 | `001116D0` | Timer_Restart | 0 | inherited from the handover, not reviewed (handover note: clears timer_overflow_count and resets T0_COUNT) |
 | `001116E0` | Timer_GetTicks | 0 | inherited from the handover, not reviewed (handover note: returns elapsed timer 0 ticks at 60000 per overflow) |
@@ -1895,34 +1930,34 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C8D58` | Movie_OnMpegTimeStamp | 0 | inherited from the handover, not reviewed (handover note: libmpeg timestamp callback returning current PTS/DTS) |
 | `001C8DA0` | MovieVideo_CopyTwoAreas | 0 | inherited from the handover, not reviewed (handover note: copies split source buffers into split ring buffers) |
 | `001C8ED0` | Movie_PumpAudio | 0 | inherited from the handover, not reviewed (handover note: forwards waiting movie PCM samples to IOP audio) |
-| `001C9B18` | Vector_Copy | 0 | inherited from the handover, not reviewed (handover note: copies one 16-byte vector via quadword load/store) |
-| `001C9B28` | Vector_CopyQuadword | 0 | inherited from the handover, not reviewed (handover note: copies one 16-byte vector via quadword load/store) |
-| `001C9B38` | Vu0_LoadMatrix | 0 | inherited from the handover, not reviewed (handover note: loads 4x4 projection matrix into VU0 vf1-vf4) |
-| `001C9B50` | Vu0_LoadLightDirections | 0 | inherited from the handover, not reviewed (handover note: loads three light direction vectors into VU0 vf5-vf7) |
-| `001C9B60` | Vu0_LoadLightColors | 0 | inherited from the handover, not reviewed (handover note: loads light and ambient color rows into VU0 vf8-vf11) |
-| `001C9B78` | Vu0_LoadFogTerms | 0 | inherited from the handover, not reviewed (handover note: loads fog projection constants into VU0 vf12-vf13) |
-| `001C9B88` | Vu0_ProjectToScreen | 0 | inherited from the handover, not reviewed (handover note: projects vertex with vf1-vf4 and converts to 4-bit fixed point) |
-| `001C9BF0` | Vu0_ProjectToScreenFog | 0 | inherited from the handover, not reviewed (handover note: projects vertex with vf1-vf4 and computes fog weight in w) |
-| `001C9C58` | Vu0_ProjectToScreen3 | 0 | inherited from the handover, not reviewed (handover note: batch projects three vertices with vf1-vf4) |
-| `001C9D00` | Vu0_ProjectToScreenFog3 | 0 | inherited from the handover, not reviewed (handover note: batch projects three vertices with fog weights in w) |
-| `001C9DB0` | Vu0_LightColor | 0 | inherited from the handover, not reviewed (handover note: computes vertex lighting from loaded VU0 lights) |
-| `001C9E28` | Vu0_LightColor3 | 0 | inherited from the handover, not reviewed (handover note: batch computes vertex lighting for three vertices) |
-| `001C9EE8` | Matrix_Multiply | 0 | inherited from the handover, not reviewed (handover note: multiplies two 4x4 matrices on VU0) |
-| `001C9F60` | Vector_ApplyMatrix | 0 | inherited from the handover, not reviewed (handover note: transforms 4-component vector by 4x4 matrix on VU0) |
-| `001C9F90` | Vector_MultiplyComponents | 0 | inherited from the handover, not reviewed (handover note: multiplies two vectors componentwise on VU0) |
-| `001C9FA8` | Vector_ToFixed4 | 0 | inherited from the handover, not reviewed (handover note: converts float vector to 4-bit fixed-point integers on VU0) |
-| `001C9FB8` | Vector_ToInt | 0 | inherited from the handover, not reviewed (handover note: converts float vector to integer vector on VU0) |
-| `001C9FC8` | Vector_FromFixed4 | 0 | inherited from the handover, not reviewed (handover note: converts 4-bit fixed-point vector to floats on VU0) |
-| `001C9FD8` | Vector_FromInt | 0 | inherited from the handover, not reviewed (handover note: converts integer vector to float vector on VU0) |
-| `001C9FE8` | Vector_Add | 0 | inherited from the handover, not reviewed (handover note: adds xyz components of two vectors on VU0) |
-| `001CA000` | Vector_Add4 | 0 | inherited from the handover, not reviewed (handover note: adds all four components of two vectors on VU0) |
-| `001CA018` | Vector_Subtract | 0 | inherited from the handover, not reviewed (handover note: subtracts xyz components of two vectors on VU0) |
-| `001CA030` | Vector_Subtract4 | 0 | inherited from the handover, not reviewed (handover note: subtracts all four components of two vectors on VU0) |
-| `001CA048` | Vector_Scale | 0 | inherited from the handover, not reviewed (handover note: scales xyz components of vector by scalar float on VU0) |
-| `001CA060` | Vector_Scale4 | 0 | inherited from the handover, not reviewed (handover note: scales all four components of vector by scalar float on VU0) |
-| `001CA078` | Vector_Cross | 0 | inherited from the handover, not reviewed (handover note: computes 3D cross product of two vectors on VU0) |
-| `001CA090` | Vector_WeightedSum4 | 0 | inherited from the handover, not reviewed (handover note: computes weighted xyz linear combination of four vectors on VU0) |
-| `001CA0C0` | Vector_Normalize | 0 | inherited from the handover, not reviewed (handover note: normalizes xyz vector to unit length on VU0) |
+| `001C9B18` | Vector_Copy | 3 | One lq/sq quadword copy from src to dst. |
+| `001C9B28` | Vector_CopyQuadword | 3 | One lq/sq quadword copy from src to dst, a second copy of Vector_Copy. |
+| `001C9B38` | Vu0_LoadMatrix | 3 | lqc2 of four rows into vf1-vf4, the matrix the projection functions of the unit multiply by. |
+| `001C9B50` | Vu0_LoadLightDirections | 2 | lqc2 of three rows into vf5-vf7, which Vu0_LightColor multiplies the normal by and clamps at zero (the light directions). |
+| `001C9B60` | Vu0_LoadLightColors | 2 | lqc2 of four rows into vf8-vf11, which Vu0_LightColor weights by the light amounts and adds as ambient (the light colors). |
+| `001C9B78` | Vu0_LoadFogTerms | 2 | lqc2 of two vectors into vf12 and vf13, from which the fog projections build w as vf12.w + vf13.w / w. |
+| `001C9B88` | Vu0_ProjectToScreen | 3 | Point times the vf1-vf4 matrix, divided by w (vdiv/vmulq) and converted with vftoi4: a screen position in 12.4 fixed point. |
+| `001C9BF0` | Vu0_ProjectToScreenFog | 3 | Vu0_ProjectToScreen whose w is vf12.w + vf13.w / w (the fog value). |
+| `001C9C58` | Vu0_ProjectToScreen3 | 3 | The Vu0_ProjectToScreen sequence for three points and three outputs, interleaved. |
+| `001C9D00` | Vu0_ProjectToScreenFog3 | 3 | The Vu0_ProjectToScreenFog sequence for three points and three outputs, interleaved. |
+| `001C9DB0` | Vu0_LightColor | 3 | Normal times vf5-vf7 clamped at zero (vmaxx), times vf8-vf11 plus ambient, times the vertex colour, vftoi0 into the output. |
+| `001C9E28` | Vu0_LightColor3 | 3 | The Vu0_LightColor sequence for three normals and colours, interleaved. |
+| `001C9EE8` | Matrix_Multiply | 3 | Four vmulax/vmadday/vmaddaz/vmaddw column products: dst = matrix * src for 4x4 matrices. |
+| `001C9F60` | Vector_ApplyMatrix | 3 | One vmulax/vmadday/vmaddaz/vmaddw product: dst = matrix * src, four components. |
+| `001C9F90` | Vector_MultiplyComponents | 3 | vmul.xyzw of the two vectors. |
+| `001C9FA8` | Vector_ToFixed4 | 3 | vftoi4.xyzw: floats to integers with 4 fraction bits. |
+| `001C9FB8` | Vector_ToInt | 3 | vftoi0.xyzw: floats to integers. |
+| `001C9FC8` | Vector_FromFixed4 | 3 | vitof4.xyzw: integers with 4 fraction bits to floats. |
+| `001C9FD8` | Vector_FromInt | 3 | vitof0.xyzw: integers to floats. |
+| `001C9FE8` | Vector_Add | 3 | vadd.xyz of the two vectors. |
+| `001CA000` | Vector_Add4 | 3 | vadd.xyzw of the two vectors. |
+| `001CA018` | Vector_Subtract | 3 | vsub.xyz of the two vectors. |
+| `001CA030` | Vector_Subtract4 | 3 | vsub.xyzw of the two vectors. |
+| `001CA048` | Vector_Scale | 3 | vmulx.xyz of the vector by the float moved into a VU0 register. |
+| `001CA060` | Vector_Scale4 | 3 | vmulx.xyzw of the vector by the float moved into a VU0 register. |
+| `001CA078` | Vector_Cross | 3 | vopmula/vopmsub: the cross product of the two vectors. |
+| `001CA090` | Vector_WeightedSum4 | 3 | vmulax/vmadday/vmaddaz/vmaddw.xyz of four vectors by the four components of weights. |
+| `001CA0C0` | Vector_Normalize | 3 | Squared length, vsqrt, then 1 / length with vdiv and a multiply: the x, y, z of src scaled to length 1. |
 | `001CA0F0` | Timer_Setup | 0 | inherited from the handover, not reviewed (handover note: configures EE timer registers and registers INTC handler) |
 | `001CA170` | TextLog_LoadFont | 3 | Uploads the unit's 256x128 4-bit font image and its 8x2 palette with sceGsExecLoadImage, then sends a GIF packet over DMA channel 2. |
 | `001CA370` | TextLog_SetWindow | 3 | Stores left/top/width/height/depth of the text window from its arguments, resets the colour to white and empties the text buffer. |

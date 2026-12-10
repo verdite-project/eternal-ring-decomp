@@ -3,7 +3,7 @@
 #define ER_CORE_CORE_W44_D_H
 
 #include "common.h"
-#include "math/vu0.h"
+#include "game/math.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
 

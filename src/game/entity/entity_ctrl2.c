@@ -1,7 +1,6 @@
 /* Entity local/world transform and bone offset helpers (0x0012FFD8 - 0x001301F8). */
 #include "common.h"
 #include "entity/entity_ctrl.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"

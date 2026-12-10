@@ -1,6 +1,5 @@
 /* Scratchpad VU0 non-translating matrix transform helper. */
 #include "common.h"
-#include "math/vu0.h"
 #include "sdk/eeregs.h"
 #include "sdk/libvu0.h"
 #include "game/math.h"

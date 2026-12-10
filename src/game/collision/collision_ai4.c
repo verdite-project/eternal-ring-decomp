@@ -1,7 +1,6 @@
 /* Hover entity forward velocity damping and integration (0x00144D18 - 0x00144D77). */
 #include "common.h"
 #include "collision/collision_ai.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/math.h"
 

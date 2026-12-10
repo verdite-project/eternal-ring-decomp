@@ -4,7 +4,7 @@
 
 #include "common.h"
 #include "core/game.h"
-#include "math/vu0.h"
+#include "game/math.h"
 #include "sdk/stdlib.h"
 #include "actor.h"
 

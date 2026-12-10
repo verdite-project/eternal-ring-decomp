@@ -1,7 +1,6 @@
 /* Aerial flyer AI states, projectile spawn, and goal steering (0x0014E740 - 0x0014EC58). */
 #include "common.h"
 #include "map_object/mapobj_behav.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/entity.h"

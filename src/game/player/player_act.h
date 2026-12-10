@@ -5,7 +5,7 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "core/game.h"
-#include "math/vu0.h"
+#include "game/math.h"
 #include "actor.h"
 
 typedef struct {

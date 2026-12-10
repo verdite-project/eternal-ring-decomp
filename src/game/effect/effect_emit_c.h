@@ -3,7 +3,7 @@
 #define ER_EFFECT_EFFECT_EMIT_C_H
 
 #include "common.h"
-#include "math/vu0.h"
+#include "game/math.h"
 
 typedef struct {
     f32 pos[4]; /* 0x00 */

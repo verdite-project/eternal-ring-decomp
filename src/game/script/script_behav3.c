@@ -1,7 +1,6 @@
 /* Script-driven guard entity peer lookup, initialization, and patrol (part 3: 0x0013B5B0 - 0x0013B840). */
 #include "common.h"
 #include "script/script_behav.h"
-#include "math/vu0.h"
 #include "sdk/math.h"
 #include "actor.h"
 #include "game/entity.h"

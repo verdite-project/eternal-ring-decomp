@@ -1,7 +1,6 @@
 /* Map vortex spell state dispatcher and charge phase. */
 #include "common.h"
 #include "map/map_world.h"
-#include "math/vu0.h"
 #include "game/sound.h"
 #include "game/math.h"
 

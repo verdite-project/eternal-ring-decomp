@@ -5,8 +5,8 @@
 #include "common.h"
 #include "sdk/libvu0.h"
 #include "core/game.h"
-#include "math/vu0.h"
 #include "actor.h"
+#include "game/math.h"
 
 typedef struct {
     u16 active; /* 0x00 */

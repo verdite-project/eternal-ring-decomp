@@ -1,7 +1,6 @@
 /* Serpent tail pitch easing and head target helpers (part 1: 0x0013FF70 - 0x0014024F). */
 #include "common.h"
 #include "collision/collision_act_c.h"
-#include "math/vu0.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game/entity.h"

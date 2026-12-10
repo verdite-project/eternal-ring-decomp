@@ -1,7 +1,6 @@
 /* Colossus bone effect spawn and position update (0x00144100 - 0x001441AB). */
 #include "common.h"
 #include "map/map_w47_j.h"
-#include "math/vu0.h"
 #include "actor.h"
 #include "game/math.h"
 
