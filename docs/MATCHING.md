@@ -781,6 +781,20 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `beqz` and a copy, and `for (j = 0; j < n; j++)` becomes a `blez`/`bnez`
   down-counter. In `func_00115C08` the entry pointer is taken from the group
   (`entry = p.group->entries;`) before the count is read, or two instructions swap.
+- **An address summed as integers keeps the offset first; spell it through a `u32`/`u8 *`
+  union.** `Texture_UploadTableAll` (`texture_upload.c`) and `Texture_CaptureTableToSlot`
+  (`tex_ops_a.c`) add a table entry's offset to the table start with `addu offset, base`.
+  `base + offset`, `offset + base`, `&base[offset]` and a `u8 *` temporary all give
+  `addu base, offset` (1 of 127 differ); `chunk.addr = entry[i].offset + (u32)base;` then
+  `chunk.ptr` (`TextureChunkAddr`, `game/gfx.h`) matches without a pointer cast. The entry
+  pointer is a local taken before the loop (`entry = table->entries;`, indexed `entry[i]`);
+  a stepped `entry++` gives 33 differ.
+- **A reload across float stores means one store aliases everything.** `func_00113460` and
+  `func_00113688` (`model_anim.c`) blend bone vectors toward a keyframe with `f32` stores and
+  then reload `model->part_count` (and `model->bones` each pass); ours keeps them in registers.
+  With `-fno-strict-aliasing`, or with one of the `[3]` copies stored through a union member
+  (a cast, so not usable), the reloads appear (`func_00113460` 18 -> 9 differ, the rest a
+  register swap). Retail's lint-clean spelling of that store is not found yet.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
