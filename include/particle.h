@@ -380,9 +380,18 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkFlyDrop;
 
-/* Arc bolt kinds: the pitch the bolt was spawned with, before init turns rot[0] around. */
+/* Arc bolt kinds: the timer value 4 frames before the next segment spawns, the most steps toward the target (fade_start counts them; 0: no limit), the
+   palette in the high nibble of mode, the speed and velocity, and the pitch the bolt was spawned
+   with, before init turns rot[0] around. */
 typedef struct {
-    u8 pad_00[0x80];
+    u8 pad_00[0x60];
+    s32 spawn_at;
+    u8 pad_64[4];
+    s32 max_steps;
+    u8 pad_6C[3];
+    u8 mode;
+    f32 speed;
+    f32 vel[3];
     f32 base_pitch;
     u8 pad_84[0xC];
 } ParticleWorkArcBolt;

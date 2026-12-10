@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 127 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 128 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -246,6 +246,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00162108` | `func_00162108` - -> `Particle_UpdateFlyDrop` 2 | Update callback of the Particle_InitFlyDrop kind (D_00330830): flies while the timer is above duration + fade_start, hangs, then slows the velocity to a third and falls via Particle_FlyDropFall. |
 | 2026-12-10 | `001634A0` | `func_001634A0` - -> `Particle_FlyDropMove` 2 | Moves the particle by minus its velocity; the fly phase of Particle_UpdateFlyDrop. |
 | 2026-12-10 | `001634D8` | `func_001634D8` - -> `Particle_FlyDropFall` 2 | Moves by the velocity, adds gravity to vel[1], damps the spin, bounces at floor_y (halves vel x/z, -1/4 vel y) and fades the colour to 0; the fall phase of Particle_UpdateFlyDrop. |
+| 2026-12-10 | `001624A0` | `func_001624A0` - -> `Particle_SteerArcBolt` 2 | Twin of mapobj_act_a_steer_toward: turns the arc bolt angles toward the target via func_00162A40 with a jitter scaled by distance over speed, returns 1 within 50 x scale[2] or past max_steps; effect_fx_arc_update calls it before spawning the next segment. |
 
 ## Functions
 
@@ -1456,6 +1457,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00162108` | Particle_UpdateFlyDrop | 2 | Update callback of the Particle_InitFlyDrop kind (D_00330830): flies while the timer is above duration + fade_start, hangs, then slows the velocity to a third and falls via Particle_FlyDropFall. |
 | `001621A8` | Particle_InitArcBolt | 2 | Init callback paired in the kind tables with effect_fx_arc_update: keeps the spawn pitch for the bolt the update emits and turns rot[0] around. |
 | `001621E0` | effect_fx_arc_update | 0 | inherited from the handover, not reviewed |
+| `001624A0` | Particle_SteerArcBolt | 2 | Twin of mapobj_act_a_steer_toward: turns the arc bolt angles toward the target via func_00162A40 with a jitter scaled by distance over speed, returns 1 within 50 x scale[2] or past max_steps; effect_fx_arc_update calls it before spawning the next segment. |
 | `00162698` | effect_fx_float_ember_init | 0 | inherited from the handover, not reviewed |
 | `00162940` | effect_fx_noop_a | 0 | inherited from the handover, not reviewed |
 | `00162948` | effect_fx_noop_b | 0 | inherited from the handover, not reviewed |

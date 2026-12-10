@@ -10,6 +10,7 @@ extern f32 D_0034C310[4];
 extern const Vec4 D_00354DA0;
 extern const Vec4 D_00354DB0;
 extern const Vec4 D_00354DD0;
+extern const Vec4 D_00354DA0;
 
 s32 effect_behav_rand_slot(void);
 void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible);
@@ -204,4 +205,6 @@ void Particle_UpdateFlyDrop(Particle *particle);
 void Particle_InitArcBolt(Particle *particle);
 void Particle_FlyDropMove(Particle *particle);
 void Particle_FlyDropFall(Particle *particle);
+void effect_fx_arc_update(Particle *particle);
+s32 Particle_SteerArcBolt(Particle *particle, f32 *target_pos, f32 *rot);
 #endif

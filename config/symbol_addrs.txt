@@ -1882,6 +1882,7 @@ Particle_InitFlyDrop = 0x00161FC8; // type:func
 Particle_UpdateFlyDrop = 0x00162108; // type:func
 Particle_InitArcBolt = 0x001621A8; // type:func
 effect_fx_arc_update = 0x001621E0; // type:func
+Particle_SteerArcBolt = 0x001624A0; // type:func
 effect_fx_float_ember_init = 0x00162698; // type:func
 effect_fx_noop_a = 0x00162940; // type:func
 effect_fx_noop_b = 0x00162948; // type:func
