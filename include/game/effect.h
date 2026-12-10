@@ -76,6 +76,8 @@ extern const Vec4 D_003560D0;
 extern const Vec4 D_003560E0;
 extern const Vec4 D_00356120;
 extern const Vec4 D_00356130;
+extern const Vec4 D_00356160;
+extern const Vec4 D_00356170;
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 player_spell_scale_vec4;

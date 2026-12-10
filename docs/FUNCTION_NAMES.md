@@ -13,8 +13,8 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 286 |
-| 1 | subsystem clear, exact role guessed | 88 |
-| 0 | best guess | 1815 |
+| 1 | subsystem clear, exact role guessed | 96 |
+| 0 | best guess | 1807 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -511,6 +511,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00193C10` | `func_00193C10` - -> `StormSpell_Strike` 2 | Storm spell state 1 (StormSpell_Charge sets state 1, timer 0x141): every 15 frames a bolt (0x77) at a random point 50-300 from the spell with SE 0x211, burst, splash and a hit test; at timer 1 state 2 (StormSpell_FadeOut). |
 | 2026-12-10 | `00199760` | `func_00199760` - -> `BoltSpell_Fly` 2 | State 0 of the bolt spell (D_0034C2C0[0]): runs the move step, draws two pulsing sprites (0x21, 0x22) that shrink over its last 16 frames; a hit (func_0017C738) starts state 1 with timer 2. |
 | 2026-12-10 | `00199AE0` | `func_00199AE0` - -> `BoltSpell_Burst` 2 | State 1 of the bolt spell (D_0034C2C0[1], entered from BoltSpell_Fly on a hit): a flash (0x22) and six sparks (0xC) spread round a full turn. |
+| 2026-12-10 | `001B42B0` | `func_001B42B0` - -> `SparkShotSpell_Init` 1 | Init of the spell updated by func_001B42E0 (update table): gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer, as BurstShotSpell_Init |
+| 2026-12-10 | `001B42E0` | `func_001B42E0` - -> `SparkShotSpell_Update` 1 | Moves the spell through the gravity step and func_0017C738; at frame 120 spawns four sparks (kind 0xC) at random headings from its position, sized by the burst scale |
+| 2026-12-10 | `001B77B8` | `func_001B77B8` - -> `StarShotSpell_Init` 1 | Init of the spell updated by func_001B77E8 (update table): gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer |
+| 2026-12-10 | `001B77E8` | `func_001B77E8` - -> `StarShotSpell_Update` 1 | Moves the spell through the gravity step and func_0017C738; at frame 120 spawns eight sparks (kind 0xC) an eighth turn apart round it, sized by the burst scale |
+| 2026-12-10 | `001B4DA8` | `func_001B4DA8` - -> `HaloBoltSpell_Init` 1 | Init table entry of the kind whose states (D_0034C838) launch it, fly it and end in a ring of 24 sprites: offsets it forward, binds the target, starts state 0 |
+| 2026-12-10 | `001B6610` | `func_001B6610` - -> `BrightBoltSpell_Init` 1 | Init table entry of the kind whose states (D_0034C850) launch, fly and burst it: offsets it forward, binds the target, starts state 0 |
+| 2026-12-10 | `001B6288` | `func_001B6288` - -> `HeldOrbSpell_Init` 1 | Init of the spell updated by HeldOrbSpell_Update: offsets it forward, binds the target, 200-frame timer, sets flag 0x10000 |
+| 2026-12-10 | `001B62E8` | `func_001B62E8` - -> `HeldOrbSpell_Update` 1 | Holds the orb in front of its owner (ui_w36_j_spell_align_to_target) scaled by the charge at work 0x4C; at full charge it flies and spawns kind 0x10 on impact (ui_w36_j_spell_spawn_impact); at zero it ends |
 
 ## Functions
 
@@ -2408,20 +2416,28 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B39E0` | ui_panel_d_init_meteor | 0 | inherited from the handover, not reviewed |
 | `001B3D80` | ui_panel_d_advance_pos | 0 | inherited from the handover, not reviewed |
 | `001B3E70` | ui_panel_d_init_spark_burst | 0 | inherited from the handover, not reviewed |
+| `001B42B0` | SparkShotSpell_Init | 1 | Init of the spell updated by func_001B42E0 (update table): gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer, as BurstShotSpell_Init |
+| `001B42E0` | SparkShotSpell_Update | 1 | Moves the spell through the gravity step and func_0017C738; at frame 120 spawns four sparks (kind 0xC) at random headings from its position, sized by the burst scale |
 | `001B4520` | ui_panel_d_init_pillar | 0 | inherited from the handover, not reviewed |
 | `001B4538` | ui_panel_d_update_pillar | 0 | inherited from the handover, not reviewed |
 | `001B4BE8` | ui_panel_d_init_core_orb | 0 | inherited from the handover, not reviewed |
 | `001B4C38` | ui_panel_d_update_core_orb | 0 | inherited from the handover, not reviewed |
+| `001B4DA8` | HaloBoltSpell_Init | 1 | Init table entry of the kind whose states (D_0034C838) launch it, fly it and end in a ring of 24 sprites: offsets it forward, binds the target, starts state 0 |
 | `001B4DF8` | ui_w32_h_spell_update | 0 | inherited from the handover, not reviewed |
 | `001B4ED0` | ui_w32_h_spell_fly | 0 | inherited from the handover, not reviewed |
 | `001B5298` | ui_w32_f_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `001B52F0` | ui_w32_f_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `001B5568` | ui_w32_f_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `001B5E68` | ui_panel_a_release_effect | 0 | inherited from the handover, not reviewed |
+| `001B6288` | HeldOrbSpell_Init | 1 | Init of the spell updated by HeldOrbSpell_Update: offsets it forward, binds the target, 200-frame timer, sets flag 0x10000 |
+| `001B62E8` | HeldOrbSpell_Update | 1 | Holds the orb in front of its owner (ui_w36_j_spell_align_to_target) scaled by the charge at work 0x4C; at full charge it flies and spawns kind 0x10 on impact (ui_w36_j_spell_spawn_impact); at zero it ends |
+| `001B6610` | BrightBoltSpell_Init | 1 | Init table entry of the kind whose states (D_0034C850) launch, fly and burst it: offsets it forward, binds the target, starts state 0 |
 | `001B6660` | ui_panel_a_update_shield_b | 0 | inherited from the handover, not reviewed |
 | `001B7230` | ui_panel_a_init_flame_orb | 0 | inherited from the handover, not reviewed |
 | `001B74F0` | ui_panel_a_step_flame_orb | 0 | inherited from the handover, not reviewed |
 | `001B75E0` | ui_panel_a_init_bolt | 0 | inherited from the handover, not reviewed |
+| `001B77B8` | StarShotSpell_Init | 1 | Init of the spell updated by func_001B77E8 (update table): gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer |
+| `001B77E8` | StarShotSpell_Update | 1 | Moves the spell through the gravity step and func_0017C738; at frame 120 spawns eight sparks (kind 0xC) an eighth turn apart round it, sized by the burst scale |
 | `001B7B10` | ui_w35_e_noop_a | 0 | inherited from the handover, not reviewed |
 | `001B7B18` | ui_w35_e_noop_b | 0 | inherited from the handover, not reviewed |
 | `001B7B20` | ui_w35_e_noop_c | 0 | inherited from the handover, not reviewed |

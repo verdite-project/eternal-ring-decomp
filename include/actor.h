@@ -695,7 +695,8 @@ typedef struct SpellWorkFall {
     f32 vel_y;
     f32 gravity;
     f32 burst_scale;
-    u8 pad_40[0x10];
+    u8 pad_40[0xC];
+    f32 charge;
 } SpellWorkFall;
 
 /* Kinds with a size: the pillar spell eases it toward its full size, the trail emitter spreads
