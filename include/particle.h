@@ -176,6 +176,17 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkScatter;
 
+/* Kinds that circle the camera: the radius, the turn per frame and its change per frame, and
+   the angle around the camera. */
+typedef struct {
+    u8 pad_00[0x70];
+    f32 radius;
+    f32 spin;
+    f32 spin_accel;
+    f32 angle;
+    u8 pad_80[0x10];
+} ParticleWorkOrbit;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
