@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 255 |
-| 1 | subsystem clear, exact role guessed | 53 |
+| 1 | subsystem clear, exact role guessed | 54 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -445,6 +445,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018F6D0` | `func_0018F6D0` - -> `LatchSpell_Cling` 1 | State 2 of spell kind 0x36 (D_0034C1D8): eases onto the struck target centre, then follows it (effect_w33_c_follow_target_center) spawning two spinning particles each frame. |
 | 2026-12-10 | `0018D500` | `func_0018D500` - -> `LightningSpell_Strike` 2 | kind 0x2F state 1 (D_0034C1B8[1]); plays the strike se, spawns the bolt cross, the flash and 32 sparks |
 | 2026-12-10 | `001907B8` | `func_001907B8` - -> `GroundRushSpell_Run` 2 | kind 0x39 state 1 (D_0034C1F8[1]): moves along the ground (move_ground), on a hit sets state 2, spawns the rushing dust and sparks |
+| 2026-12-10 | `001904F8` | `func_001904F8` - -> `WhirlSpell_TurnBack` 1 | kind 0x38 state 2 (D_0034C1E8[2]): turns the spell round (yaw + PI, pitch negated) and spawns particle kind 0x5E at the floor |
 
 ## Functions
 
@@ -2007,6 +2008,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001901F0` | player_w30_g_spell_update | 0 | inherited from the handover, not reviewed |
 | `00190238` | WhirlSpell_Charge | 1 | State 0 of spell kind 0x38 (D_0034C1E8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 spins the spell where it struck. |
 | `001902C8` | WhirlSpell_Fly | 1 | State 1 of spell kind 0x38 (D_0034C1E8): runs the move step and spawns its trail; on a func_0017C738 hit plays SE 0x1F5 and enters state 2. |
+| `001904F8` | WhirlSpell_TurnBack | 1 | kind 0x38 state 2 (D_0034C1E8[2]): turns the spell round (yaw + PI, pitch negated) and spawns particle kind 0x5E at the floor |
 | `00190688` | player_w34_b_spell_init | 0 | inherited from the handover, not reviewed |
 | `001906D8` | player_w34_b_spell_update | 0 | inherited from the handover, not reviewed |
 | `00190720` | GroundRushSpell_Charge | 1 | State 0 of spell kind 0x39 (D_0034C1F8): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x1F7 and enters state 1, which runs the ground move step. |
