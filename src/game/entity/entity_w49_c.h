@@ -11,6 +11,4 @@ extern u8 stage_entity_spawn_flags[][32];
 extern EntityW49CStepFn D_00330080[];
 extern s32 current_stage_id;
 extern s32 D_0035BF1C;
-
-extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, EntityW49CStepFn handler);
 #endif

@@ -7,7 +7,6 @@
 #include "game/map.h"
 
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 
 void map_lurker_cleanup(ActorCtrl *ctrl) {
     entity_act_c_step_ctrl_masked(ctrl, 1);

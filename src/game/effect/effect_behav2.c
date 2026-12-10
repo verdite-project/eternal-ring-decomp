@@ -11,7 +11,6 @@
 extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, u32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 speed);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 void effect_behav_dive_finish(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 pos[4];

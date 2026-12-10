@@ -7,7 +7,6 @@
 #include "game/enemy.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 // match: caller uses s32/void* without module-private entity_w41_b_change_band_step_handler typedef
 extern s32 entity_w41_b_change_band_step_handler(
         void *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);

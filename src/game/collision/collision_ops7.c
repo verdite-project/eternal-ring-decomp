@@ -13,7 +13,6 @@ extern void entity_act_h_transpose_matrix(sceVu0FMATRIX out_mat, void *bone);
 // match: retail func_0012EEB0 takes 2 args
 extern void func_0012EEB0(f32 *out, sceVu0FMATRIX mat);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void map_w47_j_colossus_update_bone_fx(void *actor, s32 *timer, s32 bone_idx, f32 *offset);
 // match: caller forwards implicit $a0 ctrl into bone_fx_release_all
 extern void bone_fx_release_all(void);

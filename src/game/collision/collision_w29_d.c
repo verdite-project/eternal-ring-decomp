@@ -15,7 +15,6 @@ extern s32 entity_act_c_step_blend_and_play(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s16 blend, s32 loop, f32 blend_speed);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void *entity_w41_b_set_band_step_handler(
         void *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
 

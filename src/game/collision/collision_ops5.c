@@ -6,7 +6,6 @@
 #include "game/collision.h"
 #include "game/map.h"
 
-extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         void *ctrl, s32 weight, void *handler_a, void *handler_b);
 extern void *entity_w41_b_set_band_step_handler(

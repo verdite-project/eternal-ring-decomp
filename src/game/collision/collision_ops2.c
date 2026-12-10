@@ -7,7 +7,6 @@
 #include "game/entity.h"
 #include "game/map.h"
 
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 void sentry_scout_update(ActorCtrl *ctrl, void *target) {
     ModelInstance *actor;

@@ -5,7 +5,6 @@
 #include "common.h"
 #include "actor.h"
 
-extern s32 entity_w31_d_call_step_handler(void *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
 extern s32 entity_act_c_blend_channels(ActorCtrl *ctrl, u32 channel_mask, s32 anim_id, s32 timer,

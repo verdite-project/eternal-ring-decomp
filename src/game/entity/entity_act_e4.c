@@ -5,7 +5,7 @@
 #include "game/entity.h"
 
 s32 entity_act_e_debug_enter_cam(ActorCtrl *ctrl) {
-    if (!func_00132938(ctrl)) {
+    if (!Actor_ResyncPeers(ctrl)) {
         return 0;
     }
 
@@ -19,7 +19,7 @@ s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, EntityActEHitInfo *hit) {
         return 0;
     }
 
-    if (!func_00132938(ctrl)) {
+    if (!Actor_ResyncPeers(ctrl)) {
         return 0;
     }
 

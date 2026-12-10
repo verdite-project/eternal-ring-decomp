@@ -2,9 +2,9 @@
 #include "enemy/enemy_ops.h"
 #include "actor.h"
 #include "game/enemy.h"
+#include "game/entity.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void func_00157B60(EnemyDebugMenu *menu);
 
 void wind_zone_think(ActorCtrl *wind, ModelInstance *actor) {

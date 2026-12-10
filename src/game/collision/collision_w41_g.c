@@ -6,8 +6,6 @@
 #include "game/collision.h"
 #include "game/script.h"
 
-extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
-
 void collision_w41_g_ease_bone_aim(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 unused_vec[4];
     f32 raw_yaw;

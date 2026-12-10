@@ -5,7 +5,6 @@
 #include "game/map.h"
 #include "game/entity.h"
 
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 extern void func_00142118(ActorCtrl *ctrl, ModelInstance *actor);
 
 void map_w31_j_stalker_update(ActorCtrl *ctrl, ModelInstance *actor) {

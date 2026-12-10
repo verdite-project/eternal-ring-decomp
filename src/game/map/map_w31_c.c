@@ -5,9 +5,9 @@
 #include "game/effect.h"
 #include "game/enemy.h"
 #include "game/map.h"
+#include "game/entity.h"
 
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 void map_w31_c_recover_push(ActorCtrl *ctrl) {
     ctrl->flags &= ~8;

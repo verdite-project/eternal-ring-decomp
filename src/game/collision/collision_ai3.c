@@ -3,8 +3,7 @@
 #include "collision/collision_ai.h"
 #include "actor.h"
 #include "game/collision.h"
-
-extern void *entity_w31_d_get_step_handler(void *ctrl);
+#include "game/entity.h"
 
 s32 hover_entity_beacon_alerted(ActorCtrl *ctrl) {
     ActorCtrl *beacon;

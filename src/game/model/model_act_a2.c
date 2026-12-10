@@ -9,9 +9,7 @@
 #include "game/script.h"
 
 extern void *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, s32 bone_idx);
-extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 
 void model_act_a_attack_step(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {

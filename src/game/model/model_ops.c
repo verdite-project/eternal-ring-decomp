@@ -10,7 +10,6 @@
 // match: caller passes 0 (NULL) as s32 for optional f32 * out-vector
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(void *ctrl);
 
 s32 model_combat_on_damage(ActorCtrl *ctrl, ModelDamageInfo *damage) {
     f32 push_dir[4];

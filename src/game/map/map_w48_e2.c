@@ -11,7 +11,8 @@ extern void entity_actor_world_to_local_delta(f32 *out_delta, void *actor, f32 *
 /* retail calls it without a prototype (with the prototype the call compiles differently) */
 extern f32 entity_ctrl_add_strafe_xz_vel();
 extern f32 entity_ctrl_dist_xz_to_target(void *ctrl);
-extern void *entity_w31_d_get_step_handler(void *ctrl);
+/* local: game/entity.h would prototype entity_ctrl_add_strafe_xz_vel for this unit */
+extern ActorStepFn entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void func_0012CB70(f32 *out, ModelInstance *actor, f32 *pos);
 

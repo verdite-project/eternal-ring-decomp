@@ -7,7 +7,6 @@
 #include "game/model.h"
 
 extern s32 entity_ctrl_get_target_band(ActorCtrl *ctrl);
-extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(void *ctrl, void *handler);
 extern void *entity_w31_d_pick_step_handler(
         ActorCtrl *ctrl, s32 chance, void *handler, void *alt_handler);

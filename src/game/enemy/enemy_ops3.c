@@ -5,8 +5,6 @@
 #include "actor.h"
 #include "game/enemy.h"
 
-extern void *entity_w31_d_get_step_handler(void *ctrl);
-
 void enemy_wyvern_action_hover(ActorCtrl *ctrl) {
     s32 phase = ACTOR_WORK(ctrl, ActorWorkWalk)->aim_sub_flag;
 

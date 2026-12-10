@@ -4,8 +4,7 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/math.h"
-
-extern void *entity_w31_d_get_step_handler(void *ctrl);
+#include "game/entity.h"
 
 void sentinel_beacon_idle(void) {}
 

@@ -10,7 +10,6 @@ extern s32 entity_act_c_blend_channels(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 timer, s32 blend, s32 loop, f32 speed);
 extern s32 entity_w47_d_clamp_pos_radius(s32 flags, ActorCtrl *ctrl, f32 *pos);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
-extern void *entity_w31_d_get_step_handler(ActorCtrl *ctrl);
 extern void *entity_w41_b_set_band_step_handler(
         ActorCtrl *ctrl, void *cb0, void *cb1, void *cb2, void *cb3, void *cb4);
 /* retail calls it without a prototype */

@@ -10,7 +10,6 @@
 extern s32 entity_act_c_is_anim_finished(void *actor, s32 channel, s32 anim_id);
 extern s32 entity_act_c_try_play_anim(
         ActorCtrl *ctrl, s32 channel, s32 anim_id, s32 loop, f32 blend_speed);
-extern s32 entity_w31_d_call_step_handler(ActorCtrl *ctrl, void *handler);
 extern s32 entity_w31_d_queue_step_handler(ActorCtrl *ctrl, void *handler);
 extern void *model_w43_h_queue_band_step_handler(
         ActorCtrl *ctrl, void *fn0, void *fn1, void *fn2, void *fn3, void *fn4);
