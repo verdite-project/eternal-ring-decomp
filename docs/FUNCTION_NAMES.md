@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 115 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 308 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 116 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 310 |
 | 1 | subsystem clear, exact role guessed | 110 |
 | 0 | best guess | 1815 |
 
@@ -571,6 +571,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C0A90` | `func_001C0A90` - -> `ScriptCameraAim_GetRemainingSq` 2 | Returns the sum of the squared pitch and yaw differences, each wrapped to -PI..PI, between game_camera.rot and the aim command target angles. |
 | 2026-12-10 | `001C0B28` | `func_001C0B28` - -> `ScriptOp_MoveEntityBy` 3 | Adds its three float operands to the script target entity position each frame for the given frame count, stepping the model when its flag operand is set. |
 | 2026-12-10 | `001C0EE8` | `func_001C0EE8` - -> `ScriptOp_TurnEntityToCamera` 3 | Turns the script target entity yaw toward atan2 of the camera position over the given frames, then snaps to that yaw (the save_card_b_rotate_entity_yaw shape). |
+| 2026-12-10 | `001C0690` | `func_001C0690` - -> `ScriptCameraAim_Start` 2 | Turns a delta from the camera into target pitch and yaw (atan2), stores per-frame steps scaled to the speed operand and returns 1 when the camera already points there. |
+| 2026-12-10 | `001C0900` | `func_001C0900` - -> `ScriptCameraAim_Step` 2 | Adds the aim command pitch and yaw steps to game_camera.rot each frame and snaps to the target when ScriptCameraAim_GetRemainingSq is within the tolerance operand. |
+| 2026-12-10 | `001C05E8` | `func_001C05E8` - -> `ScriptOp_AimCameraAtEntity` 3 | Starts a camera aim at the script target entity position (minus a height operand) with ScriptCameraAim_Start, then steps it with ScriptCameraAim_Step. |
 
 ## Functions
 
@@ -2663,6 +2666,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C0418` | ScriptOp_SpawnParticle | 3 | Calls Particle_Spawn with its kind operands and position, velocity, scale and colour vectors built from the rest. |
 | `001C04D8` | ScriptOp_SetParticleParams | 3 | Copies its eight integer operands into effect_particle_params and its eight float operands into effect_particle_extra. |
 | `001C0570` | save_ui_a_camera_look_at_pos | 0 | inherited from the handover, not reviewed |
+| `001C05E8` | ScriptOp_AimCameraAtEntity | 3 | Starts a camera aim at the script target entity position (minus a height operand) with ScriptCameraAim_Start, then steps it with ScriptCameraAim_Step. |
+| `001C0690` | ScriptCameraAim_Start | 2 | Turns a delta from the camera into target pitch and yaw (atan2), stores per-frame steps scaled to the speed operand and returns 1 when the camera already points there. |
+| `001C0900` | ScriptCameraAim_Step | 2 | Adds the aim command pitch and yaw steps to game_camera.rot each frame and snaps to the target when ScriptCameraAim_GetRemainingSq is within the tolerance operand. |
 | `001C0A10` | save_ui_a_calc_accel_frames | 0 | inherited from the handover, not reviewed |
 | `001C0A60` | save_ui_a_signf | 0 | inherited from the handover, not reviewed |
 | `001C0A90` | ScriptCameraAim_GetRemainingSq | 2 | Returns the sum of the squared pitch and yaw differences, each wrapped to -PI..PI, between game_camera.rot and the aim command target angles. |
