@@ -168,6 +168,7 @@ void func_0016A808(s32 x, s32 y, s32 height, s32 active);
 void func_0016C9A0(void);
 void func_0016C9F0(void);
 void *func_0016E638(u8 *icon_tex_buf, void *buffer);
+void func_0016E180(s32 page);
 s32 func_0016E7C8(void);
 void func_0016E910(void);
 void func_0016EBF8(void);

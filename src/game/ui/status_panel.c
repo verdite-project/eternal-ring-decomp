@@ -9,6 +9,9 @@
 #include "game/effect.h"
 #include "game/ring.h"
 #include "game/libdev.h"
+#include "game/input.h"
+#include "game_work.h"
+#include "sdk/string.h"
 
 void StatusPanel_DrawStatBadge(s32 stat, s32 pos_x, s32 pos_y) {
     s32 pos[2][4];
@@ -462,7 +465,53 @@ INCLUDE_ASM(func_0016CAC0);
 INCLUDE_ASM(func_0016D7A8);
 INCLUDE_ASM(func_0016DA60);
 INCLUDE_ASM(func_0016DFF8);
-INCLUDE_ASM(func_0016E180);
+
+void func_0016E180(s32 page) {
+    s32 coords[2][4];
+    s32 rgba[4];
+    f32 tex_uv[4];
+    u8 unused[0x50]; /* never read; gives retail's frame size */
+    s32 entry_id;
+
+    (void)unused;
+    entry_id = page + 16;
+    if (item_act_g_poll_cd_read() == entry_id) {
+        coords[0][3] = 0;
+        coords[0][2] = 0;
+        coords[1][3] = 0;
+        coords[1][2] = 0;
+        func_00110748(0, 1, 0, 1, 0, 1);
+        coords[0][3] = 0;
+        coords[0][2] = 0;
+        coords[1][3] = 0;
+        coords[1][2] = 0;
+        rgba[2] = 0x80;
+        rgba[1] = 0x80;
+        rgba[0] = 0x80;
+        rgba[3] = 0x80;
+        tex_uv[0] = 0.001f;
+        tex_uv[1] = 0.001f;
+        tex_uv[2] = 0.999f;
+        tex_uv[3] = 0.999f;
+        Texture_UploadStagePage(page, 0);
+        coords[0][0] = (GS_SCREEN_ORIGIN_X + 64) * 16;
+        coords[0][1] = (GS_SCREEN_ORIGIN_Y + 64) * 16;
+        coords[1][0] = (GS_SCREEN_ORIGIN_X + 320) * 16;
+        coords[1][1] = (GS_SCREEN_ORIGIN_Y + 192) * 16;
+        func_00178700(rgba, coords, 0x4007880621312640ULL, tex_uv, 0x302B4000, 1);
+        while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+        }
+
+        Texture_UploadStagePage(page, 1);
+        coords[0][0] = (GS_SCREEN_ORIGIN_X + 320) * 16;
+        coords[0][1] = (GS_SCREEN_ORIGIN_Y + 64) * 16;
+        coords[1][0] = (GS_SCREEN_ORIGIN_X + 576) * 16;
+        coords[1][1] = (GS_SCREEN_ORIGIN_Y + 192) * 16;
+        func_00178700(rgba, coords, 0x4007880621312640ULL, tex_uv, 0x302B4000, 1);
+        while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+        }
+    }
+}
 
 void item_act_c_upload_slot_icon(void) {
     item_tex_state->upload_active = 1;
@@ -496,6 +545,8 @@ void item_act_d_reset_menu_slots(void) {
     }
 }
 
+/* retail calls it without a prototype, with three arguments */
+extern void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, const char *text, ...);
 /* retail calls it without a prototype, with three or four arguments */
 extern void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, const char *text, ...);
 
@@ -625,7 +676,92 @@ s32 func_0016E7C8(void) {
 
 INCLUDE_ASM(func_0016E910);
 INCLUDE_ASM(func_0016EBF8);
-INCLUDE_ASM(func_0016FB60);
+
+void func_0016FB60(void) {
+    char text[0x80];
+    s32 i;
+
+    if (item_tex_state->slots[0] == 0) {
+        if (item_tex_state->backdrop_alpha > 0) {
+            item_tex_state->backdrop_alpha -= 5;
+        }
+    } else if (item_tex_state->slots[0] == 1) {
+        ring_owned_counts[item_tex_state->timer]--;
+        ring_owned_counts[item_tex_state->slot_idx]++;
+        game_work_state.ring_seen_bits[item_tex_state->slot_idx / 32] |=
+                1 << (item_tex_state->slot_idx % 32);
+        for (i = 0; i < 5; i++) {
+            if (item_tex_state->timer == game_work_state.equipped_rings[i]) {
+                game_work_state.equipped_rings[i] = item_tex_state->slot_idx;
+                func_001BB030();
+                break;
+            }
+        }
+
+        item_tex_state->slots[1] = 0;
+        item_tex_state->slots[0]++;
+    } else if (item_tex_state->slots[0] == 2) {
+        func_00167B20(96, 172, 384, 12, 0x80);
+        sprintf(text, "_883%s", spell_entry_table[item_tex_state->slot_idx].name);
+        item_act_h_draw_text_fmt_a(112, 178, text);
+        func_00177858(strlen(spell_entry_table[item_tex_state->slot_idx].name) * 12 + 124, 178,
+                "acquired.");
+        effect_emit_a_draw_element_icon(1, 416, 196, 0x80, 0x80);
+        func_00177858(448, 197, "_777OK");
+        if (((pad_buttons_held & 0x2000) && (pad_buttons_pressed & 0x2000)) ||
+                ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000))) {
+            item_act_g_play_cancel_sfx(2);
+            item_act_c_clear_ring_slots();
+            item_act_d_reset_menu_slots();
+            item_tex_state->upload_active = 0;
+            item_tex_state->state = 0;
+        }
+    }
+}
+
 INCLUDE_ASM(func_0016FD70);
-INCLUDE_ASM(func_00170AC0);
+
+void func_00170AC0(void) {
+    char text[0x80];
+
+    if (item_tex_state->slots[0] == 0) {
+        if (item_tex_state->backdrop_alpha > 0) {
+            item_tex_state->backdrop_alpha -= 5;
+        }
+    } else if (item_tex_state->slots[0] == 1) {
+        ring_owned_counts[item_tex_state->slot_idx]++;
+        item_tex_state->slots[1] = 0;
+        game_work_state.ring_seen_bits[item_tex_state->slot_idx / 32] |=
+                1 << (item_tex_state->slot_idx % 32);
+        item_tex_state->slots[0]++;
+    } else if (item_tex_state->slots[0] == 2) {
+        func_00167B20(96, 172, 384, 12, 0x80);
+        if (ring_owned_counts[item_tex_state->slot_idx] < 100) {
+            sprintf(text, "_883%s", spell_entry_table[item_tex_state->slot_idx].name);
+            item_act_h_draw_text_fmt_a(112, 178, text);
+            func_00177858(strlen(spell_entry_table[item_tex_state->slot_idx].name) * 12 + 124, 178,
+                    "acquired.");
+        } else {
+            func_00177858(112, 178, "Can't hold");
+            sprintf(text, "_883%s_777.", spell_entry_table[item_tex_state->slot_idx].name);
+            item_act_h_draw_text_fmt_a(244, 178, text);
+        }
+
+        effect_emit_a_draw_element_icon(1, 416, 196, 0x80, 0x80);
+        func_00177858(448, 197, "_777OK");
+        if (((pad_buttons_held & 0x2000) && (pad_buttons_pressed & 0x2000)) ||
+                ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000))) {
+            if (ring_owned_counts[item_tex_state->slot_idx] >= 100) {
+                ring_owned_counts[item_tex_state->slot_idx] = 99;
+            }
+
+            item_act_g_play_cancel_sfx(2);
+            item_act_c_clear_ring_slots();
+            item_act_d_reset_menu_slots();
+            item_tex_state->upload_active = 0;
+            item_tex_state->state = 0;
+        }
+    }
+}
+
 INCLUDE_ASM(func_00170D18);
