@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 186 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 188 |
 | 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
@@ -319,6 +319,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013E2F0` | `func_0013E2F0` - -> `PatrolFlyer_PickStrafeSpeed` 2 | returns the given speed signed toward the side of the target; within 15 degrees of it the sign follows the nearest peer velocity or the own velocity instead |
 | 2026-12-10 | `0013DCF0` | `func_0013DCF0` - -> `PatrolFlyer_Hover` 2 | PatrolFlyer step: drifts randomly around its anchor (effect_set_origin at the start), keeping off the nearest peer; when collision_w36_b_should_engage_target fires it waits 1-120 frames and queues PatrolFlyer_Engage |
 | 2026-12-10 | `00141EE8` | `func_00141EE8` - -> `OrbStalker_TurnToTarget` 2 | turns the orb stalker toward its target: picks turn anim 12/13/14 from entity_ctrl_yaw_diff_to_target (beyond 100 deg), then hands back to the spit attack/idle step band |
+| 2026-12-10 | `0013D838` | `func_0013D838` - -> `PartSpin_Step` 2 | ramps ctrl velocity z to a cap over 18 frames, then decays it until the channel anim ends, advancing the spin angle each frame; returns 1 when the spin is done (collision_w47_i_part_idle waits on it) |
+| 2026-12-10 | `0013D9D0` | `func_0013D9D0` - -> `PartSpin_PlaceOnCircle` 2 | wraps the spin phase by its period, places the actor on a circle of the work radius around anchor_pos with cosf/sinf, sets its yaw and the yaw of stage prop 46 |
 
 ## Functions
 
@@ -897,6 +899,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013D7D8` | collision_w31_f_on_hit | 0 | inherited from the handover, not reviewed |
 | `0013D820` | collision_w31_f_on_damage | 0 | inherited from the handover, not reviewed |
 | `0013D828` | collision_w31_f_reset_motion_timers | 0 | inherited from the handover, not reviewed |
+| `0013D838` | PartSpin_Step | 2 | ramps ctrl velocity z to a cap over 18 frames, then decays it until the channel anim ends, advancing the spin angle each frame; returns 1 when the spin is done (collision_w47_i_part_idle waits on it) |
+| `0013D9D0` | PartSpin_PlaceOnCircle | 2 | wraps the spin phase by its period, places the actor on a circle of the work radius around anchor_pos with cosf/sinf, sets its yaw and the yaw of stage prop 46 |
 | `0013DBC0` | PatrolFlyer_Init | 1 | AI kind 15 init (kind init table): wing-flap flyer callbacks, home yaw from the actor, default clip and engage ranges, deactivates when the parent is dead, else queues its hover step around the anchor |
 | `0013DCF0` | PatrolFlyer_Hover | 2 | PatrolFlyer step: drifts randomly around its anchor (effect_set_origin at the start), keeping off the nearest peer; when collision_w36_b_should_engage_target fires it waits 1-120 frames and queues PatrolFlyer_Engage |
 | `0013DEE8` | collision_w36_b_should_engage_target | 0 | inherited from the handover, not reviewed |

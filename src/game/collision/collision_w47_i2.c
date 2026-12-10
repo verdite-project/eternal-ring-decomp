@@ -5,7 +5,7 @@
 #include "actor.h"
 #include "game/collision.h"
 
-void collision_w47_i_part_idle(ActorCtrl *ctrl) {
+void collision_w47_i_part_idle(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 timer;
 
     switch (ctrl->step_state) {
@@ -19,7 +19,7 @@ void collision_w47_i_part_idle(ActorCtrl *ctrl) {
 
         break;
     case 1:
-        if (func_0013D838(ctrl) != 0) {
+        if (PartSpin_Step(ctrl, actor) != 0) {
             ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = entity_rand_range(0, 3);
             ctrl->step_state++;
         }

@@ -579,6 +579,7 @@ extern ActorCtrl active_actor_slots[0x40];
 extern ActorCtrl player_actor_slot;
 /* The entity model pool, set up by System_Init. */
 extern ModelInstance entity_model_slots[0x100];
+extern ModelInstance *stage_prop_model_slots;
 
 /* A model's actor data (ModelInstance.data): its entity id, the s16 stats the damage code reads
    by index (EffectW29BDamageTarget.resist_table points at stats; how far it reads is not

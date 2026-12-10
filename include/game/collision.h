@@ -4,6 +4,13 @@
 #include "common.h"
 #include "actor.h"
 
+extern f32 D_0035BAF0;
+extern f32 D_0035BAF4;
+extern f32 D_0035BAF8;
+extern f32 D_0035BAFC;
+extern f32 D_0035BB00;
+extern f32 D_0035BB04;
+
 void collision_act_c_clamp_bone_euler(
         f32 *out_euler, f32 *dir, f32 max_pitch, f32 max_yaw, f32 unused_roll);
 void collision_act_c_part_idle(void);
@@ -111,8 +118,9 @@ void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_h_fall_and_deactivate(ActorCtrl *ctrl, ModelInstance *actor);
 s32 collision_w47_h_all_parts_clear(ActorCtrl *ctrl);
 void collision_w47_i_boss_init(ActorCtrl *ctrl);
-s32 func_0013D838(ActorCtrl *ctrl);
-void collision_w47_i_part_idle(ActorCtrl *ctrl);
+s32 PartSpin_Step(ActorCtrl *ctrl, ModelInstance *actor);
+void PartSpin_PlaceOnCircle(ActorCtrl *ctrl, ModelInstance *actor);
+void collision_w47_i_part_idle(ActorCtrl *ctrl, ModelInstance *actor);
 s32 func_00120DA0(ActorCtrl *slot, s32 mode);
 void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s32 sub_mode);
 #endif
