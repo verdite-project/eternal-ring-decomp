@@ -626,6 +626,40 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`libdev/actor_range_pass.c`) needs `f32 unused[4]; (void)unused;` for retail's 0x40 frame,
   like `ui_w29_g_sync_actor_model_flag`; its loop matched with the count read into a local
   first and an up-counting `for` (gcc reverses it into retail's down-counter).
+- **Script operands are read as plain `s32`/`f32`, not through the `ScriptValue` union.** A
+  union member access has an alias set that conflicts with every member type, so gcc keeps each
+  operand load after every earlier store; retail moves them up. Reading the operands through
+  `ScriptCmdInts`/`ScriptCmdFloats` (or a per-opcode record) with `SCRIPT_CMD_WORK` gives
+  retail's order: `ScriptOp_SetParticleParams` (`script/particle_ops.c`) went from 27 off to
+  identical, `ScriptOp_SetLookAtTarget` from 7, `ScriptOp_SetSavedCameraAnchor` from 2.
+- **The packed RGBAQ word keeps the colour terms first.** `ScriptOp_RestoreStageColors`
+  (`script/stage_color_op.c`) matches with `r | g << 8 | b << 16 | 0x80000000 | 0x100000000`;
+  grouping the two constants first lets gcc reassociate them (83 of 93 off).
+- **Two early exits can share one `done:` label placed inside the later `if` arm.**
+  `ScriptCameraAim_Start` (`script/camera_look_ops.c`) writes the distance test as
+  `if (dist <= TWO_PI / 1024.0f) { done: cmd->opcode = 0; return 1; }` and jumps there from the
+  earlier exit; two separate exits put the blocks in the wrong order (25 off).
+- **A switch's decision tree shows its case set, including cases that only `break`.** gcc
+  splits the sorted case list at the middle node; `McSave_UpdateScreen` (`save/mc_save_update.c`)
+  pivots on 300, not 1000, because the source also has `case -1: break;` (18 cases, not 17).
+  Count the nodes on each side of retail's first compare before guessing a missing case.
+- **The case whose body follows the dispatch comes first in the source.** gcc moves the
+  dispatch in front of the bodies and drops the jump into the body that follows it:
+  `McSave_WatchPorts`'s `beql -2 / bnel 0 / fall into case 0` needs `case 0:` before
+  `case -2:` and `default:` (129 off with `case -2` first, 8 after; still `INCLUDE_ASM`).
+- **A counter decremented through a local keeps retail's register.**
+  `ScriptOp_AdvanceEntityAnim` (`script/look_at_ops.c`) reads the operand into `frames` for the
+  `-1` test and decrements in the loop as
+  `frames = ints->args[2].value; frames--; ints->args[2].value = frames;`;
+  `ints->args[2].value--`, `--x` loop forms and do/while all left the loop in `$2` (4 off).
+- **Field differences written from the fields keep retail's load order.**
+  `ScriptOp_WalkEntityToPoint` (`script/camera_aim_ops.c`) needs
+  `dx = tx - entity->pos[0]; dz = tz - entity->pos[2];`; caching `pos[0]`/`pos[2]` in locals
+  first loads `pos[2]` before `tz` (2 off). Its `if (timer < n) { if (n <= 0) goto done; ... }`
+  ramp guards are retail's.
+- **An unused 0x80-byte frame in a small function is an unused local array again.**
+  `McSave_CheckDirectory` (`save/mc_save_update.c`) needs `u8 unused[0x80]; (void)unused;` for
+  retail's 0xC0 frame.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
