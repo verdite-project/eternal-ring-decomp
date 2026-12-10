@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 155 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 156 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -276,6 +276,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015B070` | `func_0015B070` - -> `Particle_InitFlyGrowFlipPitch` 2 | Init callback of particle kind 21 (init table D_00330738): Particle_InitFlyGrow with sub_state 0 and rot[0] negated after pitch_idx is taken from it |
 | 2026-12-10 | `00159C70` | `func_00159C70` - -> `Particle_UpdateFlyDir` 2 | Update callback of particle kind 12 (update table D_00330830): moves pos back along the direction its init (enemy_w34_i_matrix_fade_init) set, at a speed changed by accel each frame, or with flag 0x10 snaps behind the player and offsets by the distance flown; colour fade |
 | 2026-12-10 | `001598A8` | `func_001598A8` - -> `Particle_UpdateArch` 2 | Update callback of particle kind 11 (update table D_00330830; init Particle_InitColorFade): rolls rot[1] with the angle wrap, widens scale x/z from 0 to width over the duration unless keep_width, sets scale y to height * sinf(timer * PI / duration), fades the colour |
+| 2026-12-10 | `0015C818` | `func_0015C818` - -> `Particle_UpdateBounceFade` 2 | Update callback of particle kind 32 (update table D_00330830): moves by its velocity under gravity, shrinks, bounces at floor_y (halves vel x/z, -1/4 vel y) and restarts the fade on each bounce up to max_bounces, colour fade |
 
 ## Functions
 
@@ -1442,6 +1443,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015C5E0` | enemy_act_a_update_fall_fade | 0 | inherited from the handover, not reviewed |
 | `0015C6C0` | enemy_act_a_init_scale_pulse | 0 | inherited from the handover, not reviewed |
 | `0015C740` | enemy_act_a_init_bounce_fade | 0 | inherited from the handover, not reviewed |
+| `0015C818` | Particle_UpdateBounceFade | 2 | Update callback of particle kind 32 (update table D_00330830): moves by its velocity under gravity, shrinks, bounces at floor_y (halves vel x/z, -1/4 vel y) and restarts the fade on each bounce up to max_bounces, colour fade |
 | `0015CB00` | Particle_InitBounce | 2 | kind 33 init: clears the bounce count, launch velocity from speed, pitch and yaw, optional quarter turn |
 | `0015CDB8` | enemy_act_a_orient_from_vel | 0 | inherited from the handover, not reviewed |
 | `0015CE60` | Particle_StepColorFade | 2 | Called by the kind 33 update: adds colour_step clamped at 255 while timer > fade_start; at fade_start sets colour_step = colour / fade_start (and clears flags bit 0x10 unless the model render flag bit 0 is set); afterwards subtracts it clamped at 0 |

@@ -174,6 +174,7 @@ void Particle_UpdateGrowTumble(Particle *particle);
 void Particle_InitFlyGrow(Particle *particle);
 void Particle_InitFlyGrowFlipPitch(Particle *particle);
 void Particle_InitScatter(Particle *particle);
+void Particle_UpdateBounceFade(Particle *particle);
 void Particle_InitBounce(Particle *particle);
 void Particle_StepColorFade(Particle *particle);
 void Particle_InitArc(Particle *particle);
