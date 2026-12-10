@@ -11,7 +11,7 @@ void item_w29_c_load_stage_data(void *dst_buf, s32 stage_id) {
     CdArchive_ReadEntry(stage_id + 0x320, dst_buf, 0, 1);
 }
 
-void item_w29_c_init_stage_model(ItemW29CModelInstance *model, u8 *model_buf, s32 anim_slot) {
+void item_w29_c_init_stage_model(ModelInstance *model, u8 *model_buf, s32 anim_slot) {
     volatile u8 reserved[0x80];
     u8 *tex_data;
 
@@ -20,7 +20,7 @@ void item_w29_c_init_stage_model(ItemW29CModelInstance *model, u8 *model_buf, s3
     tex_data = core_w28_a_bind_anim_pack_static(func_001038F8(model_buf + 0x100, model, 1), model);
     D_0035B8CC = tex_data;
     Texture_UploadTable(tex_data, 1);
-    core_w29_a_set_packet_prim_bits(model, model->tex_param, 0xC0000);
+    core_w29_a_set_packet_prim_bits(model, model->omd_packet_end, 0xC0000);
     model->scale[2] = 1.0f;
     model->scale[1] = 1.0f;
     model->scale[0] = 1.0f;

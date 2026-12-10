@@ -28,5 +28,4 @@ typedef struct {
     u32 bits; /* 0x00 */
 } CoreW29AStripBits;
 
-void core_w29_a_set_packet_prim_bits(ModelInstance *model, u8 *packet_data, s32 prim_bits);
 #endif

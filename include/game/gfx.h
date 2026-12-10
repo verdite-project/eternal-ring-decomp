@@ -351,6 +351,7 @@ void func_00113AC8(ModelInstance *model, s32 part);
 void func_00103F68(ModelInstance *slot);
 void func_001152D8(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
 void func_00115408(ModelInstance *slot, u8 *packet_end, s32 limit, f32 step);
+void core_w29_a_set_packet_prim_bits(ModelInstance *model, u8 *packet_data, s32 prim_bits);
 void ModelPacket_SetColor(ModelInstance *model, u8 *packet, Vec4 *color);
 void ModelPacket_SetMeshColor(ModelInstance *model, u8 *packet, s32 mesh, Vec4 *color);
 void ModelPacket_MirrorAxes(ModelInstance *model, u8 *packet, Vec4 *axis);

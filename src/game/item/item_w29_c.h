@@ -2,15 +2,9 @@
 #define ER_ITEM_ITEM_W29_C_H
 
 #include "common.h"
+#include "actor.h"
 #include "game/sound.h"
 #include "game_work.h"
-
-typedef struct {
-    u8 pad_00[0xB0]; /* 0x00 */
-    f32 scale[3]; /* 0xB0 */
-    u8 pad_BC[0x30]; /* 0xBC */
-    s32 tex_param; /* 0xEC */
-} ItemW29CModelInstance;
 
 typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
@@ -26,7 +20,6 @@ extern u8 *D_0035B8CC;
 
 extern u8 *func_001038F8(u8 *data, void *model, s32 skip_alloc);
 extern u8 *core_w28_a_bind_anim_pack_static(u8 *data, void *model);
-extern void core_w29_a_set_packet_prim_bits(void *model, s32 param, s32 size);
-void item_w29_c_init_stage_model(ItemW29CModelInstance *model, u8 *model_buf, s32 anim_slot);
+void item_w29_c_init_stage_model(ModelInstance *model, u8 *model_buf, s32 anim_slot);
 void item_w29_c_load_se_voice_bank(void);
 #endif
