@@ -214,6 +214,19 @@ typedef struct {
     f32 amplitude;
 } ParticleWorkScalePulse;
 
+/* Kinds thrown along pitch_idx and yaw_idx that fall under gravity (thousandths of the base fall
+   per frame), shrink and fade in, then out from fade_start on: the gravity, the launch speed and
+   the velocity it gives, the shrink of the scale per frame and the colour change per frame. */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 gravity;
+    u8 pad_5C[0x14];
+    f32 speed;
+    f32 vel[3];
+    f32 shrink;
+    f32 color_step[3];
+} ParticleWorkToss;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */

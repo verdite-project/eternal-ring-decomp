@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 98 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 100 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -216,6 +216,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00137028` | `func_00137028` - -> `ModelCombat_DodgeJump` 2 | records the start position, takes the velocity and gravity of the given CombatDodge, plays its jump animation while moving and falling until the ground step lands (arena effect), then its landing animation and returns 1 when done; model_combat_dodge_back/right/left call it with their records |
 | 2026-12-10 | `0015D288` | `func_0015D288` - -> `Particle_InitScalePulse` 2 | Init callback of particle kind 37 (kind init table): sets base = scale[1], amplitude = half of scale[0] - scale[1], the pair Particle_UpdateScalePulse swings the scale with |
 | 2026-12-10 | `0015D2E0` | `func_0015D2E0` - -> `Particle_UpdateScalePulse` 3 | Sets scale[0..2] to base + amplitude * sin(2 pi * (frame counter mod period) / period) |
+| 2026-12-10 | `00161898` | `func_00161898` - -> `Particle_InitToss` 2 | Init callback of particle kind 55: sets pitch_idx/yaw_idx from rot[0..1] and the launch velocity speed * direction that Particle_UpdateToss moves it by |
+| 2026-12-10 | `00161968` | `func_00161968` - -> `Particle_UpdateToss` 2 | Update callback of kind 55: moves by the velocity, adds gravity (thousandths of 0.294) to it, shrinks the scale to zero, fades the colour in until fade_start and out after |
 
 ## Functions
 
@@ -1396,6 +1398,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001610B0` | effect_emit_c_glow_init | 0 | inherited from the handover, not reviewed |
 | `00161160` | effect_fx_sprite_expand_update | 0 | inherited from the handover, not reviewed |
 | `00161568` | effect_fx_glow_b_init | 0 | inherited from the handover, not reviewed |
+| `00161898` | Particle_InitToss | 2 | Init callback of particle kind 55: sets pitch_idx/yaw_idx from rot[0..1] and the launch velocity speed * direction that Particle_UpdateToss moves it by |
+| `00161968` | Particle_UpdateToss | 2 | Update callback of kind 55: moves by the velocity, adds gravity (thousandths of 0.294) to it, shrinks the scale to zero, fades the colour in until fade_start and out after |
 | `00161E00` | effect_fx_orient_from_vel | 0 | inherited from the handover, not reviewed |
 | `001621E0` | effect_fx_arc_update | 0 | inherited from the handover, not reviewed |
 | `00162698` | effect_fx_float_ember_init | 0 | inherited from the handover, not reviewed |

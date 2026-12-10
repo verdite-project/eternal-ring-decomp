@@ -251,6 +251,15 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   -3.0f)` on the member matches; the same through a local with a ternary differs in 26 of 49
   instructions, and through a local with `if (!(x > -3.0f)) x = -3.0f;` in 9 (registers).
   `MIN` and `MAX` are in `common.h`.
+- **A temporary used in only one basic block is allocated by local-alloc, which ties it to the
+  first operand of the expression that sets it; a temporary shared across blocks is not tied.**
+  The particle colour fade (`Particle_UpdateToss`, `particle_toss.c`) adds the colour step to
+  each channel and clamps it at 255 (`if (!(sum < 255.0f)) clamped = 255.0f; else clamped =
+  sum;`). With one `value` variable for every channel of both branches, each `add.s` loads the
+  colour into `$f1` and the step into `$f0` (retail: colour `$f0`, step `$f1`) and the clamp
+  result moves to `$f2`; with a variable of its own per channel (`sum_r`, `sum_g`, `sum_b`,
+  `dif_r`, ...) it matches. Only the last channel, whose clamp tail is shared by both
+  branches, keeps a common variable (`value`); 19 of 149 instructions differ otherwise.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 

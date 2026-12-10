@@ -166,4 +166,6 @@ void Particle_UpdateJitterFall(Particle *particle);
 void Particle_InitScalePulse(Particle *particle);
 void Particle_UpdateScalePulse(Particle *particle);
 void func_0015D388(Particle *particle);
+void Particle_InitToss(Particle *particle);
+void Particle_UpdateToss(Particle *particle);
 #endif
