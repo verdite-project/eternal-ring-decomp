@@ -568,6 +568,25 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   loop and stored, they match. Declaring the local with its initialiser at the top instead
   changes the whole allocation (97 of 110 differ).
 
+- **A store that retail makes after a call comes after the call's statement.** Two stores to
+  different fields after the same call can swap in scheduling, but neither crosses the call: in
+  `BoundSpell_Hold` (`bound_spell.c`) retail sets the extra colours and `unk_10` after the
+  `rand()` of `extra.unk_00`, so `unk_00 = rand...;` is written first and the colours after it
+  (300 -> 5 instructions differ; the last 5 were the param store order, closed by perm25.py).
+- **An angle turned into a `sin_cos_table` index in place keeps it in its own register.**
+  `pitch = -pitch * 4096.0f / TWO_PI; idx = (s32)pitch & 0xFFF;` makes gcc negate, scale and
+  divide in pitch's register; `idx = (s32)(-pitch * 4096.0f / TWO_PI) & 0xFFF` uses a temporary
+  and changes the number of saved FP registers (func_001ACA68 in `bound_spell.c`: frame 0x120 vs
+  retail's 0x130 until written in place).
+- **`addiu -lo; sltiu (hi - lo)` on a signed int is a closed range written out.**
+  `RingSeal_EmitRestrikeGlows` (`seal_effects.c`) matched with `else if (timer >= 0x20 && timer
+  < 0x60)` and `else if (timer >= 8 && timer < 0x20)` after a `timer >= 0x60` test, though the
+  upper bounds are already implied (the shorter form was not tried).
+- **Sibling emitters share their store order.** `RingBind_EmitStarBurst`,
+  `RingBind_EmitFinalStarBurst` and `RingSeal_EmitStarBurst` were each 2 off in the same two
+  stores; one 120-order search on one of them (particle parameters in field order: life, fade,
+  unk_0C, unk_08, ctrl, then the float extras) closed all three.
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).
