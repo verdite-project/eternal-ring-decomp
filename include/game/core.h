@@ -162,7 +162,7 @@ void Timer_Restart(void);
 s32 Timer_GetTicks(void);
 s32 Timer_Setup(u32 timer, s32 mode, s32 compare, void *handler);
 void func_00123DF8(f32 *start_pos, f32 *end_pos, f32 *dir, f32 radius, f32 height, f32 speed);
-void func_00119DF0(void);
+void Ring_UpdateAccessoryFlags(void);
 void func_001198E8(void);
 void Memory_ResetArenas(void);
 void func_00115CE8(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height, s32 dbp,

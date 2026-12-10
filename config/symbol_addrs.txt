@@ -816,6 +816,7 @@ game_loop_c_noop_c = 0x001198E0; // type:func
 game_loop_c_noop_d = 0x00119C00; // type:func
 game_loop_c_set_render_masks = 0x00119C08; // type:func
 core_w43_i_init_player_render = 0x00119D10; // type:func
+Ring_UpdateAccessoryFlags = 0x00119DF0; // type:func
 core_w43_i_reset_camera_vectors = 0x00119F30; // type:func
 core_w33_h_apply_platform_delta = 0x0011C518; // type:func
 core_w33_h_decay_camera_recoil = 0x0011C598; // type:func

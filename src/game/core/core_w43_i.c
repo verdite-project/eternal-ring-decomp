@@ -2,7 +2,6 @@
 #include "common.h"
 #include "core/core_w43_i.h"
 #include "sdk/string.h"
-#include "include_asm.h"
 #include "game/core.h"
 #include "game/math.h"
 
@@ -29,7 +28,57 @@ void core_w43_i_init_player_render(void) {
     game_loop_c_set_render_masks();
 }
 
-INCLUDE_ASM(func_00119DF0);
+void Ring_UpdateAccessoryFlags(void) {
+    s32 i;
+
+    game_work_state.mode_flags = 0;
+    for (i = 5; i < 10; i++) {
+        switch (game_work_state.equipped_rings[i]) {
+        case 0x12:
+            game_work_state.mode_flags |= 1;
+            break;
+        case 0x13:
+            game_work_state.mode_flags |= 2;
+            break;
+        case 0x14:
+            game_work_state.mode_flags |= 4;
+            break;
+        case 0x26:
+            game_work_state.mode_flags |= 8;
+            break;
+        case 0x27:
+            game_work_state.mode_flags |= 0x10;
+            break;
+        case 0x28:
+            game_work_state.mode_flags |= 0x20;
+            break;
+        case 0x3A:
+            game_work_state.mode_flags |= 0x40;
+            break;
+        case 0x3B:
+            game_work_state.mode_flags |= 0x100;
+            break;
+        case 0x3C:
+            game_work_state.mode_flags |= 0x200;
+            break;
+        case 0x4E:
+            game_work_state.mode_flags |= 0x400;
+            break;
+        case 0x4F:
+            game_work_state.mode_flags |= 0x800;
+            break;
+        case 0x50:
+            game_work_state.mode_flags |= 0x1000;
+            break;
+        case 0x5A:
+            game_work_state.mode_flags |= 0x2000;
+            break;
+        case 0x64:
+            game_work_state.mode_flags |= 0x4000;
+            break;
+        }
+    }
+}
 
 void core_w43_i_reset_camera_vectors(void) {
     sceVu0FVECTOR unit_pos;

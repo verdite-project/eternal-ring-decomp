@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 144 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 365 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 366 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -669,6 +669,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001126A0` | `func_001126A0` - -> `ModelAnim_BindClip` 3 | Stores an animation clip in the next slot of the model anim bank, relocates its track keyframe offsets and links the bones from the track child/sibling offsets |
 | 2026-12-10 | `001129B0` | `func_001129B0` - -> `ModelAnim_BindClipToNewBank` 3 | Allocates and zeroes an AnimBank from the arena cursor, then binds the clip as ModelAnim_BindClip does (keyframes always relocated) |
 | 2026-12-10 | `00110CB0` | `func_00110CB0` - -> `TimeOfDay_UpdateLight` 3 | splits the clock frames into hour, minute, second and day, then (stage flag 0x120) blends the hourly sky colour table into the entity colour matrix, the sun direction into the light matrix (D_001F5880), the fog near distance and fog/clear colours |
+| 2026-12-10 | `00119DF0` | `func_00119DF0` - -> `Ring_UpdateAccessoryFlags` 2 | Clears game_work_state.mode_flags and sets one bit per accessory ring id in equipped_rings[5..9]; the bits are read by the ring charge speed (0x100), the game clock (0x200) and the level-up code (0x400) |
 
 ## Functions
 
@@ -813,6 +814,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00119C00` | game_loop_c_noop_d | 0 | inherited from the handover, not reviewed |
 | `00119C08` | game_loop_c_set_render_masks | 0 | inherited from the handover, not reviewed |
 | `00119D10` | core_w43_i_init_player_render | 0 | inherited from the handover, not reviewed |
+| `00119DF0` | Ring_UpdateAccessoryFlags | 2 | Clears game_work_state.mode_flags and sets one bit per accessory ring id in equipped_rings[5..9]; the bits are read by the ring charge speed (0x100), the game clock (0x200) and the level-up code (0x400) |
 | `00119F30` | core_w43_i_reset_camera_vectors | 0 | inherited from the handover, not reviewed |
 | `0011C518` | core_w33_h_apply_platform_delta | 0 | inherited from the handover, not reviewed |
 | `0011C598` | core_w33_h_decay_camera_recoil | 0 | inherited from the handover, not reviewed |
