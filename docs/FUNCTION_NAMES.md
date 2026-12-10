@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 159 |
-| 1 | subsystem clear, exact role guessed | 3 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 162 |
+| 1 | subsystem clear, exact role guessed | 4 |
 | 0 | best guess | 1818 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -280,6 +280,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015CBF8` | `func_0015CBF8` - -> `Particle_UpdateBounce` 2 | Update callback of particle kind 33 (update table D_00330830; init Particle_InitBounce): falls by its velocity under gravity, shrinks, bounces at floor_y up to max_bounces, turns to face its velocity (enemy_act_a_orient_from_vel) and steps the colour fade |
 | 2026-12-10 | `0015C700` | `func_0015C700` - -> `Particle_UpdateGrowRise` 2 | Update callback of particle kind 31 (update table D_00330830; init enemy_act_a_init_scale_pulse sets rise = rise_start and rise_decay = rise_start / (duration / 2)): grows scale x/z by grow and scale y by rise, then lowers rise by rise_decay |
 | 2026-12-10 | `0015A148` | `func_0015A148` - -> `Particle_CycleModelParts` 2 | Update callback of particle kinds 14 and 17 (update table D_00330830; kind 14 init enemy_act_b_part_track_init): every interval frames finds the active model part (item_w44_c_find_active_part, state 1) and renumbers the part states so the next part becomes active; ends the particle when none is |
+| 2026-12-10 | `001653E0` | `func_001653E0` - -> `Ui_InitImageTable` 2 | Points the 128 UI image header pointers at common archive entry 1 and the image data pointer past them; func_00166410 uploads image N and its CLUT from those offsets |
+| 2026-12-10 | `00163A58` | `func_00163A58` - -> `Sound_FreeStageBanks` 2 | Frees the BGM sequences, the BGM and stage sound effect voice banks that Sound_LoadStageBgm and Sound_LoadStageSeVoice of the same unit load, and resets the BGM state |
+| 2026-12-10 | `00164240` | `func_00164240` - -> `Sound_FreeStageBgm` 2 | Frees the BGM sequences and BGM voice bank and resets the BGM state; both callers then queue and load a new BGM pack |
+| 2026-12-10 | `00164068` | `func_00164068` - -> `Sound_InitAudioNoReverb` 1 | Initialises the sound driver, sound effect slots and BGM state like Sound_InitAudioSystem but adds no reverb; no direct callers |
 
 ## Functions
 
@@ -1532,13 +1536,16 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001636A0` | item_w29_c_load_se_voice_bank | 0 | inherited from the handover, not reviewed |
 | `00163790` | Sound_LoadStageSeVoice | 2 | loads voice 5 from the stage header sound banks 0/1 into bgm_driver_state, sets the GameWork load-failed flag on error, resends and frees the samples |
 | `00163840` | Sound_LoadStageBgm | 2 | loads the stage BGM voice (banks 2/3) and its one or four sequences into bgm_driver_state, mode 2 for four stage kinds |
+| `00163A58` | Sound_FreeStageBanks | 2 | Frees the BGM sequences, the BGM and stage sound effect voice banks that Sound_LoadStageBgm and Sound_LoadStageSeVoice of the same unit load, and resets the BGM state |
 | `00163C08` | Sound_FreeExtraVoiceAndReset | 0 | inherited from the handover, not reviewed |
 | `00163C68` | Sound_FadeOutAndStopAll | 0 | inherited from the handover, not reviewed |
 | `00163CA8` | Sound_UpdateBgm | 2 | per frame: steps the BGM fade, and when the sequence ends picks the next slot (day/evening/night/morning by game_clock_state.hour in mode 1, alternating in mode 2) and plays it |
 | `00163FC8` | Sound_InitAudioSystem | 0 | inherited from the handover, not reviewed |
+| `00164068` | Sound_InitAudioNoReverb | 1 | Initialises the sound driver, sound effect slots and BGM state like Sound_InitAudioSystem but adds no reverb; no direct callers |
 | `001640C8` | Sound_StepAndPollBgm | 0 | inherited from the handover, not reviewed |
 | `00164120` | Sound_ApplyBgmVolume | 2 | sets bgm_driver_state volume from the BGM volume option (x4 - 1) less 4 per fade step, min 1, and sends it to the playing sequence |
 | `00164220` | Sound_BeginBgmFadeOut | 0 | inherited from the handover, not reviewed |
+| `00164240` | Sound_FreeStageBgm | 2 | Frees the BGM sequences and BGM voice bank and resets the BGM state; both callers then queue and load a new BGM pack |
 | `00164378` | Sound_QueueBgmPack | 0 | inherited from the handover, not reviewed |
 | `00164398` | sound_w41_i_step_load_bgm_pack | 0 | inherited from the handover, not reviewed |
 | `00164760` | Sound_ResetSpuAndReinit | 0 | inherited from the handover, not reviewed |
@@ -1563,6 +1570,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001652E8` | sound_ops_a_set_se_pos | 0 | inherited from the handover, not reviewed |
 | `00165340` | ring_update_prompt_param | 0 | inherited from the handover, not reviewed |
 | `00165388` | ring_format_item_code | 0 | inherited from the handover, not reviewed |
+| `001653E0` | Ui_InitImageTable | 2 | Points the 128 UI image header pointers at common archive entry 1 and the image data pointer past them; func_00166410 uploads image N and its CLUT from those offsets |
 | `00165670` | ring_draw_menu_prompts | 0 | inherited from the handover, not reviewed |
 | `00165CA0` | ring_build_owned_list | 0 | inherited from the handover, not reviewed |
 | `00165D68` | sound_w47_e_build_item_list | 0 | inherited from the handover, not reviewed |

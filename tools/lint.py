@@ -482,6 +482,20 @@ def inline_address(s):
     return out
 
 
+# A call that retail made without a prototype goes through CALL_UNPROTOTYPED (include/common.h,
+# rule 15); any other cast to a function-pointer type is a finding.
+FN_CAST = re.compile(r"\(\s*[A-Za-z_][\w\s*]*\(\s*\*\s*\)\s*\([^()]*\)\s*\)\s*[\w(&*]")
+
+
+def fn_casts(s):
+    out = []
+    for m in FN_CAST.finditer(s.code):
+        line = s.line_of(m.start())
+        if s.rel == "include/common.h" and "define CALL_UNPROTOTYPED(" in s.code_lines[line - 1]:
+            continue
+        out.append((line, m.group().strip()))
+    return out
+
 # Declarations that disagree (rules 13 and 17); ported from the handover's lint_readability.py.
 # Pointers compare as "a pointer" (pointer types wait on the shared structs).
 TYPE_WORDS = {"void", "char", "int", "float", "double", "short", "long", "signed", "unsigned",
@@ -856,6 +870,7 @@ DESCRIPTIONS = {
     "d_refs": "references to D_XXXXXXXX placeholders",
     "raw_offset": "lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)",
     "ptr_casts": "pointer casts (rough)",
+    "fn_casts": "casts to a function-pointer type other than CALL_UNPROTOTYPED (rule 15)",
     "volatile": "`volatile` without a comment on the same or the previous line",
     "aligned": "`__attribute__((aligned` without a comment on the same or the previous line",
     "section": "`__attribute__((section` without a comment on the same or the previous line",
@@ -907,6 +922,7 @@ def build_checks(game, quick):
         "d_refs": d_refs,
         "raw_offset": raw_offset,
         "ptr_casts": ptr_casts,
+        "fn_casts": fn_casts,
         "volatile": make_spelling("volatile", False),
         "aligned": make_spelling("aligned", False),
         "section": make_spelling("section", False),

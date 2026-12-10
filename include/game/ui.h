@@ -4,6 +4,25 @@
 #include "common.h"
 #include "actor.h"
 
+/* One image of the UI image block (common archive entry 1): its size and where its texels and
+   CLUT start in the image data that follows the headers. */
+typedef struct {
+    s16 width;
+    s16 height;
+    s32 image_offset;
+    s32 clut_offset;
+    u8 pad_0C[4];
+} UiImageHeader;
+
+/* The UI image block: 128 headers, then the image data. */
+typedef struct {
+    UiImageHeader headers[128];
+    u8 data[0];
+} UiImageBlock;
+
+extern UiImageHeader *ui_image_headers[128];
+extern u8 *ui_image_data;
+
 void ui_menu_effect_noop_a(void);
 void ui_menu_effect_noop_b(void);
 f32 ui_menu_effect_sin_acos_a(f32 value);
@@ -55,7 +74,7 @@ void ui_w35_e_noop_k(void);
 void ui_w35_e_noop_l(void);
 void ui_w35_e_noop_m(void);
 void ui_w35_e_noop_n(void);
-u8 *func_001653E0(u8 *data);
+void Ui_InitImageTable(UiImageBlock *block);
 void func_001BAE58(void);
 void func_00166CD0(void);
 void func_00169FC8(s32 x, s32 y);

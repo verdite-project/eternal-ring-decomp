@@ -74,7 +74,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `core_w28_a_bind_anim_pack_static` and `core_w32_d_reset_stage_and_spells` differ when it is
   declared `void`; `Boot_InitSubsystems` and `Boot_LoadCommonArchive` (`boot_data.c`) likewise
   for `item_w29_c_load_se_voice_bank` and `item_act_h_init_font_data`. Those callers keep a
-  file-local `s32` declaration with that reason.
+  file-local `s32` declaration with that reason; new code writes such a call with
+  `CALL_UNPROTOTYPED` instead (below).
 - **Some retail callers call a function with fewer arguments than it takes,** which only works
   without a prototype: `item_act_h_draw_text_fmt_a` takes four `s32`, `save_ops2.c` calls it
   with three, `item_act_d.c` calls `item_act_h_draw_text_fmt_b` with three or four. An
@@ -346,12 +347,26 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `slots = se_voice_slots; slot = &slots[i];` in the loop body; `&se_voice_slots[i]`,
   `se_voice_slots + i` and `i + se_voice_slots` all shift the index first.
 - **A `void` callee that the caller saw returning a value is the implicit-`int` case again,
-  and the callee's own body decides.** `func_001653E0` (UI image table setup) matches only
-  as a `void` function with no `return`, and `Boot_LoadCommonArchive` matches only while it
-  is declared returning a pointer; any `return` statement in the callee moves its registers
-  (10 of 17 differ). `Sound_ClearSeVoiceSlots` likewise: `func_00164068` and `func_00163A58`
-  need it declared `s32` while its body returns nothing. A new unit cannot carry the
-  file-local declaration this needs (lint), so these stay unmatched for now.
+  and the callee's own body decides; the call goes through `CALL_UNPROTOTYPED`.**
+  `Ui_InitImageTable` (`ring_menu.c`) matches only as a `void` function with no `return` (any
+  `return` statement moves its registers, 10 of 17 differ), while `Boot_LoadCommonArchive`
+  (`boot_data.c`) differs in 4 of 57 when it calls the `void` prototype. Called as
+  `CALL_UNPROTOTYPED(s32, Ui_InitImageTable, (u8 *))(...)` it matches (a pointer return type
+  does too). Likewise `Sound_ClearSeVoiceSlots` returns nothing, but `Sound_InitAudioNoReverb`
+  (`sound_reinit.c`) and `Sound_FreeStageBanks` (`sound_stage_banks.c`) match only calling it
+  as `CALL_UNPROTOTYPED(s32, Sound_ClearSeVoiceSlots, (void))()`. The macro casts the function
+  to `ret (*)params` through `void (*)(void)`: ee-gcc still emits a direct `jal` and the same
+  code as the implicit-`int` call, and clang `-Wall -Wextra` (`-Wcast-function-type-mismatch`)
+  accepts it, which a direct cast from `void (*)(void *)` to `u8 *(*)(void *)` is not.
+  An unprototyped `ret (*)()` would also work for the period compiler, but clang warns about
+  passing arguments through it.
+- **A constant stored in a loop can be loaded before the loop counter only through a local.**
+  `Sound_FreeStageBanks` (`sound_stage_banks.c`) and `Sound_FreeStageBgm`
+  (`sound_bgm_release.c`) clear `seq_ids[i] = -1` in a `for (i = 3; ...)` loop; retail loads
+  the -1 before `i = 3`. Written with the literal, the two swap (2 instructions differ; `for`,
+  `do`/`while` and counting up all do the same); with `none = -1;` assigned right before the
+  loop and stored, they match. Declaring the local with its initialiser at the top instead
+  changes the whole allocation (97 of 110 differ).
 
 ## Carried over from another project: verify before relying on
 

@@ -42,7 +42,7 @@ void Boot_LoadCommonArchive(u8 *archive_buf) {
     }
 
     item_act_h_init_font_data(archive_buf + entries[0]->offset);
-    func_001653E0(archive_buf + entries[1]->offset);
+    CALL_UNPROTOTYPED(s32, Ui_InitImageTable, (u8 *))(archive_buf + entries[1]->offset);
     D_0035B8D4 = archive_buf + entries[2]->offset;
     spell_def_table = archive_buf + entries[3]->offset;
     spell_entry_table = archive_buf + entries[4]->offset;

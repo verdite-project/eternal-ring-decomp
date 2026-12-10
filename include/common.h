@@ -23,6 +23,12 @@
 /* 1 / 2^31: scales rand() (0..0x7FFFFFFF) to 0..1 */
 #define RAND_SCALE (1.0f / 2147483648.0f)
 
+/* Calls fn as the type ret (*)params. For a call that retail compiled with no prototype of fn
+   in scope, so the caller assumed a return value the function does not have (implicit int);
+   fn keeps its one true prototype. The cast through void (*)(void) is the one function-pointer
+   conversion compilers do not warn about. */
+#define CALL_UNPROTOTYPED(ret, fn, params) ((ret(*) params)(void (*)(void))(fn))
+
 /* A vector as one record, so that it can be copied and initialised by assignment. */
 typedef struct {
     f32 vec[4];
