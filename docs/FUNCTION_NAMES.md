@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 289 |
-| 1 | subsystem clear, exact role guessed | 103 |
+| 1 | subsystem clear, exact role guessed | 104 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -529,6 +529,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00182F00` | `func_00182F00` - -> `CastRing_Update` 1 | Update of spell kind 0xC, the cast effect BoltStormSpell_Update spawns with its palette in params.life (kept as max_timer by effect_emit_d_spell_a_init): at timer 5 a spinning ring in that palette and a grey glow, at timer 1 a smaller grey glow |
 | 2026-12-10 | `00183170` | `func_00183170` - -> `SmallCastRing_Update` 1 | Update of spell kind 0xD (spawned by func_0017FCE8): CastRing_Update with a shorter, smaller palette ring at timer 5 and a blue glow at timer 1 |
 | 2026-12-10 | `001845B8` | `func_001845B8` - -> `DustRing_Update` 1 | Update of spell kind 0x14 (spawned by entity_w46_h_spawn_spell_params with count, life and speed; init effect_w34_c_wave_spell_init): spawns max_timer brown particles fanned round the spell at the floor height |
+| 2026-12-10 | `001823F0` | `func_001823F0` - -> `FloatOrbSpell_Fly` 1 | State 1 of spell kind 0xB (D_0034C120, init effect_emit_f_orb_d_init): moves by the 3D move step bobbing on a sine of the frame counter with a palette-1 glow and two sparks; a hit or the end of its time plays sounds 0x200/0x201 and starts state 2 |
 
 ## Functions
 
@@ -2017,6 +2018,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001822C0` | effect_emit_f_orb_d_init | 0 | inherited from the handover, not reviewed |
 | `00182310` | effect_emit_f_orb_d_update | 0 | inherited from the handover, not reviewed |
 | `00182358` | effect_emit_f_orb_d_setup | 0 | inherited from the handover, not reviewed |
+| `001823F0` | FloatOrbSpell_Fly | 1 | State 1 of spell kind 0xB (D_0034C120, init effect_emit_f_orb_d_init): moves by the 3D move step bobbing on a sine of the frame counter with a palette-1 glow and two sparks; a hit or the end of its time plays sounds 0x200/0x201 and starts state 2 |
 | `00182ED8` | effect_emit_d_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `00182F00` | CastRing_Update | 1 | Update of spell kind 0xC, the cast effect BoltStormSpell_Update spawns with its palette in params.life (kept as max_timer by effect_emit_d_spell_a_init): at timer 5 a spinning ring in that palette and a grey glow, at timer 1 a smaller grey glow |
 | `00183150` | effect_emit_d_spell_b_init | 0 | inherited from the handover, not reviewed |
