@@ -7,5 +7,4 @@
 
 extern SpellStateFunc D_0034C208[];
 
-extern void effect_w33_c_find_spell_target(void);
 #endif

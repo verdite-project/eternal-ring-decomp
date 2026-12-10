@@ -178,6 +178,7 @@ void effect_w32_c_lightning_update(Spell *spell);
 void effect_w33_b_spell_5_init(Spell *spell);
 void effect_w33_b_spell_6_init(Spell *spell);
 void effect_w33_b_spell_7_init(Spell *spell);
+void effect_w33_c_find_spell_target(Spell *spell);
 s32 effect_w33_c_is_actor_hit(Spell *spell, ActorCtrl *actor_slot);
 void effect_w33_c_mark_actor_hit(Spell *spell, ActorCtrl *actor_slot);
 u64 effect_w33_c_is_player_hit(Spell *spell);

@@ -13,5 +13,4 @@ extern f32 sin_cos_table[];
 extern f32 effect_camera_spawn_pos[4];
 extern const Vec4 D_00355A50;
 
-void effect_w33_c_find_spell_target(Spell *spell);
 #endif

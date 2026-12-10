@@ -11,5 +11,4 @@ extern f32 sin_cos_table[];
 extern SpellStateFunc D_0034C850[];
 
 extern void item_w44_c_copy_block64(s32 *params, void *dst);
-extern void effect_w33_c_find_spell_target(void);
 #endif

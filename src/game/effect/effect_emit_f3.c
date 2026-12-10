@@ -18,6 +18,6 @@ void effect_emit_f_orb_c_init(Spell *spell) {
 }
 
 void effect_emit_f_orb_c_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C110[spell->state](spell);
 }

@@ -10,5 +10,4 @@ extern SpellStateFunc D_0034C720[];
 extern SpellStateFunc D_0034C730[];
 extern SpellStateFunc D_0034C740[];
 
-extern void effect_w33_c_find_spell_target(void);
 #endif

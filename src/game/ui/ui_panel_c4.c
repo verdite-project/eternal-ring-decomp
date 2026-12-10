@@ -15,6 +15,6 @@ void ui_panel_c_init_gale(Spell *spell) {
 }
 
 void ui_panel_c_dispatch_gale(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C7A8[spell->state](spell);
 }

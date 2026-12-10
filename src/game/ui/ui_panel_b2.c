@@ -15,6 +15,6 @@ void ui_panel_b_bolt_b_init(Spell *spell) {
 }
 
 void ui_panel_b_bolt_b_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C810[spell->state](spell);
 }

@@ -17,7 +17,7 @@ void ui_panel_b_bolt_c_init(Spell *spell) {
 }
 
 void ui_panel_b_bolt_c_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C820[spell->state](spell);
     SPELL_WORK(spell, SpellWorkSlot)->unk_24 %= 6;
 }

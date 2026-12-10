@@ -29,7 +29,6 @@ typedef void (*EffectW31GStateFunc)(EffectW31GSpell *spell);
 extern EffectW31GStateFunc D_0034C168[];
 extern EffectW31GStateFunc D_0034C170[];
 
-extern void effect_w33_c_find_spell_target(void);
 void effect_w31_g_spell_a_update(EffectW31GSpell *spell);
 void effect_w31_g_spell_b_update(EffectW31GSpell *spell);
 #endif

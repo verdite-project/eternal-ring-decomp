@@ -20,7 +20,7 @@ void effect_w32_c_bolt_spell_init(Spell *spell) {
 }
 
 void effect_w32_c_bolt_spell_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
     func_0017C738(spell, 2, 1.0f);

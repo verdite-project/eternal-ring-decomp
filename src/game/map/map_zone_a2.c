@@ -3,8 +3,9 @@
 #include "map/map_zone_a.h"
 #include "actor.h"
 #include "game/map.h"
+#include "game/effect.h"
 
 void map_zone_a_orb_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C208[spell->state](spell);
 }

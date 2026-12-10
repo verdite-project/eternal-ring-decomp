@@ -17,6 +17,6 @@ void ui_w32_f_spell_a_init(Spell *spell) {
 }
 
 void ui_w32_f_spell_a_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C848[spell->state](spell);
 }

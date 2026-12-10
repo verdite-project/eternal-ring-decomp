@@ -15,6 +15,6 @@ void ring_cast_g_spell_b_init(Spell *spell) {
 }
 
 void ring_cast_g_spell_b_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C778[spell->state](spell);
 }

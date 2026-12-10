@@ -21,5 +21,4 @@ extern SpellStateFunc D_0034C2B0[];
 extern const Vec4 effect_color_128_vec4;
 extern const Vec4 D_00355F00;
 
-extern void effect_w33_c_find_spell_target(void);
 #endif

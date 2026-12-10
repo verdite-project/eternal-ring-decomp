@@ -29,7 +29,6 @@ extern RingCastKStateFunc D_0034C2C0[];
 extern RingCastKStateFunc D_0034C2C8[];
 extern RingCastKStateFunc D_0034C2D8[];
 
-extern void effect_w33_c_find_spell_target(void);
 void ring_cast_k_update_bolt(RingCastKSpell *spell);
 void ring_cast_k_update_snare(RingCastKSpell *spell);
 void ring_cast_k_snare_flash(RingCastKSpell *spell);

@@ -11,5 +11,4 @@ extern f32 effect_last_spawn_pos[];
 extern SpellStateFunc D_0034C1B8[];
 extern u32 game_frame_counter;
 
-extern void effect_w33_c_find_spell_target(void);
 #endif

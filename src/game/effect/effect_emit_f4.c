@@ -19,7 +19,7 @@ void effect_emit_f_orb_d_init(Spell *spell) {
 }
 
 void effect_emit_f_orb_d_update(Spell *spell) {
-    effect_w33_c_find_spell_target();
+    effect_w33_c_find_spell_target(spell);
     D_0034C120[spell->state](spell);
 }
 

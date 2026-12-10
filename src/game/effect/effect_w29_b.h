@@ -27,7 +27,6 @@ extern SpellStateFunc D_0034C0E0[];
 extern ActorCtrl *D_0034C320[];
 extern s32 D_0035C370;
 
-extern void effect_w33_c_find_spell_target(void);
 void effect_w29_b_init_actor_target(
         ActorAttack *attack, DamageTarget *target, ActorCtrl *actor_slot);
 void effect_w29_b_init_player_target(ActorAttack *attack, DamageTarget *target);
