@@ -723,6 +723,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **Byte flags.** `Movie_PlayStream` keeps its two skip flags as `s8`; as `s32` the allocator
   swaps them with the remaining-bytes counter (13 off). It also needs a 32-byte unused frame
   array for retail's 0xD0 frame.
+- **A pool walk that tests the array element and takes the entry pointer inside the `if` keeps
+  two induction pointers.** `HudMessage_Update` (`ui/hud_messages.c`) finds the first active
+  `hud_messages` entry; retail steps one pointer for `active`/`fade` and another for the text
+  (the other members are read at negative offsets from it). Written
+  `if (hud_messages[i].active != 0) { msg = &hud_messages[i]; ... }` it matches (2 off, a store
+  order); with `msg = &hud_messages[i];` before the test gcc keeps one pointer (214 of 231 off),
+  and with every access through `hud_messages[i]` it is further off (254).
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
