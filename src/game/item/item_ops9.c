@@ -7,7 +7,7 @@ s32 Sound_ScaleSeVolume(s32 volume) {
     s32 is_full;
 
     is_full = (volume == 0x80);
-    scaled = (volume * game_work_state.unk_1D) / 32;
+    scaled = (volume * game_work_state.volume[1]) / 32;
     if (game_work_state.unk_26C != 0 && !is_full) {
         scaled /= 2;
     }

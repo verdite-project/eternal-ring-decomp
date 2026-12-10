@@ -658,6 +658,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001731F0` | `func_001731F0` - -> `RingsMenu_Update` 2 | draws the Rings title, lists ring_build_owned_list entries by spell_entry_table name and shows the element panel |
 | 2026-12-10 | `00173738` | `func_00173738` - -> `WeaponsMenu_Update` 2 | draws the Weapons title, lists sound_w49_a_build_ring_list(0) entries by ring_info_table name and shows the element panel |
 | 2026-12-10 | `00171AA8` | `func_00171AA8` - -> `RingMenu_UpdateEquipList` 2 | runs list menu 1 and leaves for the equipped-ring labels (RingMenu_FormatEquippedLabels) or the accessory name screen |
+| 2026-12-10 | `001741C8` | `func_001741C8` - -> `SoundMenu_Update` 3 | Draws the Sound Settings screen: stereo/mono output and the BGM and sound-effect volume bars. |
 
 ## Functions
 
@@ -2067,6 +2068,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001731F0` | RingsMenu_Update | 2 | draws the Rings title, lists ring_build_owned_list entries by spell_entry_table name and shows the element panel |
 | `001734F8` | MagGemMenu_Update | 2 | draws the Mag Gems title, builds the list with ring_build_magic_list and shows the picked gem description |
 | `00173738` | WeaponsMenu_Update | 2 | draws the Weapons title, lists sound_w49_a_build_ring_list(0) entries by ring_info_table name and shows the element panel |
+| `001741C8` | SoundMenu_Update | 3 | Draws the Sound Settings screen: stereo/mono output and the BGM and sound-effect volume bars. |
 | `001748E0` | LoadMenu_PickCard | 2 | draws the Load Data title, opens list menu 6 and stores the chosen memory card port before switching to the load screen |
 | `00174AD0` | LoadMenu_Run | 2 | draws Load Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 1) / McSave_UpdateScreen |
 | `00174C30` | SaveMenu_PickCard | 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |

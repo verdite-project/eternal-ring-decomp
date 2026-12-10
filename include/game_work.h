@@ -19,9 +19,8 @@ typedef struct {
     s16 ring_charge; /* the equipped ring's charge in percent, -1 while magic is sealed */
     s16 ring_charge_frames; /* the frames the equipped ring takes to charge fully */
     s32 next_exp;
-    u8 bgm_volume; /* the BGM volume option, 0 to 32 */
-    u8 unk_1D;
-    u8 unk_1E;
+    u8 volume[2]; /* the BGM and sound-effect volume options, 0 to 32 */
+    u8 sound_mono; /* the sound output option: 0 stereo, 1 mono */
     u8 button_config; /* the controller configuration (button layout) option */
     s16 elem_power[8]; /* elem_levels plus the equipped rings' bonuses */
     s16 elem_levels[8];

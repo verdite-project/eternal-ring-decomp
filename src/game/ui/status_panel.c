@@ -1543,5 +1543,133 @@ void WeaponsMenu_Update(void) {
 }
 
 INCLUDE_ASM(func_00173A20);
-INCLUDE_ASM(func_001741C8);
+
+void SoundMenu_Update(void) {
+    s32 alpha;
+    s32 fade;
+    s32 i;
+    s32 pos_y;
+    s16 sel;
+
+    alpha = ring_menu_work.frame_count % 32;
+    fade = alpha < 16 ? alpha : 32 - alpha;
+    alpha = fade * 4 + 0x60;
+    func_00166CD0();
+    func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xEC, 0xA, "Sound Settings");
+    ring_menu_work.step++;
+    if (ring_menu_work.step < 16) {
+        func_00167B20(0x280 - ring_menu_work.step * 0x26, 0x1A, 0x200, 0x60, 0x80);
+        func_00167B20(ring_menu_work.step * 0x26 - 0x240, 0x9A, 0x200, 0xE, 0x80);
+
+        return;
+    }
+
+    func_00167B20(0x20, 0x1A, 0x200, 0x60, 0x80);
+    func_00167B20(0x20, 0x9A, 0x200, 0xE, 0x80);
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x40, 0x2C, "Output Settings");
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x40, 0x40, "BGM Volume");
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+            0x40, 0x54, "Sound-Effect Volume");
+    if (game_work_state.sound_mono == 0) {
+        func_00168E28(0x140, 0x2A, alpha, 0x30);
+    }
+
+    if (game_work_state.sound_mono == 1) {
+        func_00168E28(0x140, 0x2A, 0x30, alpha);
+    }
+
+    pos_y = 0x40;
+    for (i = 0; i < 2; i++) {
+        func_0016D7A8(i, 0x140, pos_y, game_work_state.volume[i]);
+        pos_y += 0x14;
+    }
+
+    if ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000) &&
+            ring_menu_work.equip_slots[0] == 0) {
+        game_work_state.sound_mono = game_work_state.sound_mono == 0;
+        if (game_work_state.sound_mono == 0) {
+            SoundDriver_SetStereo();
+        } else {
+            SoundDriver_SetMono();
+        }
+    } else if ((pad_buttons_held & 0x2000) && (pad_buttons_pressed & 0x2000)) {
+        CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(2);
+        ring_clear_menu_selection();
+        ring_menu_work.state = 1;
+    } else {
+        switch (func_001765B0(4)) {
+        case 0x10:
+            ring_menu_work.equip_slots[0] =
+                    ring_menu_work.equip_slots[0] != 0 ? ring_menu_work.equip_slots[0] - 1 : 2;
+            item_act_a_set_cursor_target(0x1A, ring_menu_work.equip_slots[0] * 0x14 + 0x2A, 4);
+            CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            break;
+        case 0x40:
+            ring_menu_work.equip_slots[0] =
+                    ring_menu_work.equip_slots[0] != 2 ? ring_menu_work.equip_slots[0] + 1 : 0;
+            item_act_a_set_cursor_target(0x1A, ring_menu_work.equip_slots[0] * 0x14 + 0x2A, 4);
+            CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            break;
+        case 0x20:
+            sel = ring_menu_work.equip_slots[0];
+            if (sel > 0) {
+                if (game_work_state.volume[sel - 1] < 32) {
+                    game_work_state.volume[sel - 1]++;
+                }
+
+                CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(4);
+                if (sel == 1) {
+                    Sound_ApplyBgmVolume();
+                }
+            }
+
+            break;
+        case 0x80:
+            sel = ring_menu_work.equip_slots[0];
+            if (sel > 0) {
+                if (game_work_state.volume[sel - 1] != 0) {
+                    game_work_state.volume[sel - 1]--;
+                }
+
+                CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(4);
+                if (sel == 1) {
+                    Sound_ApplyBgmVolume();
+                }
+            }
+
+            break;
+        }
+    }
+
+    switch (ring_menu_work.equip_slots[0]) {
+    case 0:
+        if (game_work_state.sound_mono == 0) {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xA0, "_883[Stereo]");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Outputs BGM/effects in stereo.");
+        } else {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xA0, "_883[Mono]");
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                    0x30, 0xAE, "Outputs BGM/effects in mono.");
+        }
+
+        break;
+    case 1:
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x30, 0xA0, "_883[BGM Volume]");
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x30, 0xAE, "Adjusts BGM volume.");
+        break;
+    case 2:
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x30, 0xA0, "_883[Sound-Effect Volume]");
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+                0x30, 0xAE, "Adjusts sound-effect volume.");
+        break;
+    }
+}
+
 INCLUDE_ASM(func_001746C0);

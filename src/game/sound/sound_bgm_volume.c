@@ -8,7 +8,7 @@ void Sound_ApplyBgmVolume(void) {
 
     if (bgm_driver_state->current_slot != -1) {
         fade = bgm_driver_state->fade_step;
-        bgm_driver_state->volume = game_work_state.bgm_volume * 4 - 1;
+        bgm_driver_state->volume = game_work_state.volume[0] * 4 - 1;
         if (fade != 0) {
             bgm_driver_state->volume = bgm_driver_state->volume - fade * 4;
         }

@@ -2081,6 +2081,7 @@ ItemsMenu_Update = 0x00172E30; // type:func
 RingsMenu_Update = 0x001731F0; // type:func
 MagGemMenu_Update = 0x001734F8; // type:func
 WeaponsMenu_Update = 0x00173738; // type:func
+SoundMenu_Update = 0x001741C8; // type:func
 LoadMenu_PickCard = 0x001748E0; // type:func
 LoadMenu_Run = 0x00174AD0; // type:func
 SaveMenu_PickCard = 0x00174C30; // type:func

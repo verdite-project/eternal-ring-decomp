@@ -15,12 +15,12 @@ void Player_InitStats(void) {
     game_work_state.level = 1;
     game_work_state.cur_hp = 0x40;
     game_work_state.max_hp = 0x40;
-    game_work_state.bgm_volume = 0x1B;
-    game_work_state.unk_1D = 0x20;
+    game_work_state.volume[0] = 0x1B;
+    game_work_state.volume[1] = 0x20;
     game_work_state.unk_74 = 8;
     game_work_state.cur_mp = 0;
     game_work_state.max_mp = 0;
-    game_work_state.unk_1E = 0;
+    game_work_state.sound_mono = 0;
     game_work_state.unk_75 = 0;
     game_work_state.rumble_enabled = 1;
     game_work_state.unk_70 = 1;
