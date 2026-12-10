@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "actor.h"
+#include "particle.h"
 
 s32 effect_behav_rand_slot(void);
 void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible);
@@ -145,4 +146,7 @@ s32 effect_w46_e_check_actor_hit_a(Spell *spell, ActorCtrl *actor_slot);
 s32 effect_w46_e_check_actor_hit_b(Spell *spell, ActorCtrl *actor_slot);
 void effect_w46_e_bind_spell_target(Spell *spell);
 void effect_w49_g_pillar_init(Spell *spell);
+void Particle_StepTowardGoal(Particle *particle);
+void Particle_InitMotion(Particle *particle);
+void Particle_UpdateMotion(Particle *particle);
 #endif

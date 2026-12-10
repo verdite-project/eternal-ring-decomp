@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 69 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 48 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 70 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 50 |
 | 1 | subsystem clear, exact role guessed | 1 |
 | 0 | best guess | 1819 |
 
@@ -154,6 +154,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001379A0` | `func_001379A0` - -> `Sentinel_Init` 2 | installs the sentinel callbacks (model_behav_sentinel_update, _clear_beam, _on_damage, _on_death, model_w46_i_sentinel_on_alert), clears its beam and work state and queues model_behav_sentinel_idle |
 | 2026-12-10 | `001359C0` | `func_001359C0` - -> `ModelCombat_Init` 2 | installs the model_combat callbacks (pause, update_a/b, on_hit, evade_check), sight range 5000 squared and push scale 0.4, sets bone channel mask 2 on bones 3-15 and queues model_combat_idle |
 | 2026-12-10 | `00132CA0` | `func_00132CA0` - -> `DebugMode_Update` 2 | on_update installed by entity_w48_i_init_debug_mode; keeps health at 30000 each frame, then runs the step handler |
+| 2026-12-10 | `00158F18` | `func_00158F18` - -> `Particle_StepTowardGoal` 3 | Moves pos a thirtieth of the way to the goal in its work area each call and spins rot[2] by 0.1, wrapped to -PI..PI. |
+| 2026-12-10 | `00158FC8` | `func_00158FC8` - -> `Particle_InitMotion` 2 | Sets a 60-frame timer, resets the colour to 128 grey and fills the motion area (speed, accel and spin from scale/rot[2], cos/sin of rot[0] and rot[1]) that Particle_UpdateMotion reads. |
+| 2026-12-10 | `00159070` | `func_00159070` - -> `Particle_UpdateMotion` 2 | Moves pos along the pitch/yaw direction by speed, adds accel to speed and spin to rot[2], grows scale with age and darkens the colour after frame 30 of 60. |
 
 ## Functions
 
@@ -1221,6 +1224,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00158D40` | particle_init_orbit | 0 | inherited from the handover, not reviewed |
 | `00158DC0` | particle_update_reset_color | 0 | inherited from the handover, not reviewed |
 | `00158DF8` | enemy_w48_j_scatter_init | 0 | inherited from the handover, not reviewed |
+| `00158F18` | Particle_StepTowardGoal | 3 | Moves pos a thirtieth of the way to the goal in its work area each call and spins rot[2] by 0.1, wrapped to -PI..PI. |
+| `00158FC8` | Particle_InitMotion | 2 | Sets a 60-frame timer, resets the colour to 128 grey and fills the motion area (speed, accel and spin from scale/rot[2], cos/sin of rot[0] and rot[1]) that Particle_UpdateMotion reads. |
+| `00159070` | Particle_UpdateMotion | 2 | Moves pos along the pitch/yaw direction by speed, adds accel to speed and spin to rot[2], grows scale with age and darkens the colour after frame 30 of 60. |
 | `00159188` | enemy_w34_i_burst_init_b | 0 | inherited from the handover, not reviewed |
 | `00159230` | enemy_w34_i_noop_a | 0 | inherited from the handover, not reviewed |
 | `00159238` | enemy_w34_i_rise_init | 0 | inherited from the handover, not reviewed |
