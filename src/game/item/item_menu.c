@@ -18,7 +18,7 @@ s32 menu_spell_move_3d(Spell *spell) {
     spell->pos[2] -=
             spell->meta->speed * sin_cos_table[yaw_idx + 0x400] * sin_cos_table[pitch_idx + 0x400];
     if (SPELL_FLAGS_HI(spell) & 1) {
-        func_0017C3D8(spell);
+        Spell_SteerToTarget(spell);
 
         return 0;
     }
@@ -40,7 +40,7 @@ s32 menu_spell_move_ground(Spell *spell) {
 
     spell->pos[1] = out_y;
     if (SPELL_FLAGS_HI(spell) & 1) {
-        func_0017C3D8(spell);
+        Spell_SteerToTarget(spell);
     }
 
     return 0;

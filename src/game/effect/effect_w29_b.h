@@ -23,8 +23,6 @@ extern f32 D_001FF470[];
 extern EffectW29BPlayerStats D_001FF8B0;
 extern SpellStateFunc D_0034BB30[];
 extern SpellStateFunc D_0034C0E0[];
-extern ActorCtrl *D_0034C320[];
-extern s32 D_0035C370;
 
 void effect_w29_b_init_actor_target(
         ActorAttack *attack, DamageTarget *target, ActorCtrl *actor_slot);

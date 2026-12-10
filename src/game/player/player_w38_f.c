@@ -11,7 +11,7 @@ void player_w38_f_target_spell_init(Spell *spell) {
     ActorCtrl *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
-            (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
+            (target_actor = Spell_FindAimedActor(&dist)) == NULL || dist > 2048.0f ||
             (spell->target = target_actor, player_w33_d_snap_to_target_center(spell) != 0)) {
         spell->timer = 0x40;
         spell->state = 1;

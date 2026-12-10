@@ -186,6 +186,7 @@ void HoldBoltSpell_Launch(Spell *spell);
 void HoldBoltSpell_Hold(Spell *spell);
 void TripleRingSpell_Update(Spell *spell);
 void FanSpell_Update(Spell *spell);
+void GreenOrbSpell_Fly(Spell *spell);
 void GreenOrbSpell_Linger(Spell *spell);
 void ImpactBurst_Update(Spell *spell);
 void ArcBolt_Update(Spell *spell);

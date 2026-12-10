@@ -10,7 +10,7 @@ void RingBind_Init(Spell *spell) {
     ActorCtrl *target_actor;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
-            (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
+            (target_actor = Spell_FindAimedActor(&dist)) == NULL || dist > 2048.0f ||
             (spell->target = target_actor, ring_cast_a_snap_to_target_center(spell) != 0)) {
         spell->timer = 0x40;
         spell->state = 3;

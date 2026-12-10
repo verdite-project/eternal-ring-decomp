@@ -32,7 +32,7 @@ void ring_cast_i_spell_a_seek(Spell *spell) {
     switch (mode) {
     case 1:
         SPELL_AS(spell, SpellTargetAny)->target_any =
-                func_0017CD20(spell, game_camera.pos, 2, &dist);
+                Spell_FindNearestOfTeam(spell, game_camera.pos, 2, &dist);
         break;
     case 2:
         owner = spell->owner;
@@ -43,7 +43,7 @@ void ring_cast_i_spell_a_seek(Spell *spell) {
         }
 
         SPELL_AS(spell, SpellTargetAny)->target_any =
-                func_0017CD20(spell, owner->actor->pos, 1, &dist);
+                Spell_FindNearestOfTeam(spell, owner->actor->pos, 1, &dist);
         break;
     }
 

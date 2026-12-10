@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 118 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 317 |
-| 1 | subsystem clear, exact role guessed | 119 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 320 |
+| 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -592,6 +592,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017FCE8` | `func_0017FCE8` - -> `FanSpell_Update` 1 | update of spell 4 (D_0034BD68[4]): spawns the cast effect 0xD at timer 0x28, then from timer 24 down every eighth frame spawns a spell 5 at its position, its yaw stepped by a quarter pi each time and given its own parameters |
 | 2026-12-10 | `0017FAF0` | `func_0017FAF0` - -> `TripleRingSpell_Update` 1 | update of spell 3 (D_0034BD68[3]), whose init leaves it one frame: spawns two ring sprites (0x17) and a flare (0x22) of three sizes at its position |
 | 2026-12-10 | `00181578` | `func_00181578` - -> `OrbBoltSpell_Impact` 1 | state 2 of spell 8 (D_0034C100), which effect_emit_f_orb_a_fly enters on a hit: clears its faction, spawns a flash and six sparks round the point (as BoltSpell_Burst) |
+| 2026-12-10 | `00181CA8` | `func_00181CA8` - -> `GreenOrbSpell_Fly` 1 | state 1 of spell 0xA (D_0034C110): moves, bobs its height with the frame counter and draws its orb sprite; on a hit or at timer 1 plays sounds 0x200 and 0x201 and enters GreenOrbSpell_Linger (state 2, timer 0x3D) |
+| 2026-12-10 | `0017CD20` | `func_0017CD20` - -> `Spell_FindNearestOfTeam` 2 | returns the active spell nearest to pos (and its distance) among those whose team bits (flags 0x300) equal team, skipping self and the special spells; the seek spell takes it as its target |
+| 2026-12-10 | `0017C3D8` | `func_0017C3D8` - -> `Spell_SteerToTarget` 2 | the homing step of menu_spell_move_3d: while timer < max_timer turns the spell toward its target actor (mid-height) or, for team 2, the camera, at most PI / meta->turn_rate a frame; returns 1 when a team-1 spell has lost its target |
+| 2026-12-10 | `0017C500` | `func_0017C500` - -> `Spell_FindAimedActor` 2 | of the active actors (D_0034C320) within PI/8 pitch and PI/4 yaw of the camera view returns the nearest (distance less its radius, also written to out_dist); the casters take it as the target of a new spell |
 
 ## Functions
 
@@ -2024,6 +2028,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017C1D0` | menu_spell_move_ground | 0 | inherited from the handover, not reviewed |
 | `0017C2C0` | menu_spell_move_gravity | 0 | inherited from the handover, not reviewed |
 | `0017C3D0` | menu_spell_noop_a | 0 | inherited from the handover, not reviewed |
+| `0017C3D8` | Spell_SteerToTarget | 2 | the homing step of menu_spell_move_3d: while timer < max_timer turns the spell toward its target actor (mid-height) or, for team 2, the camera, at most PI / meta->turn_rate a frame; returns 1 when a team-1 spell has lost its target |
+| `0017C500` | Spell_FindAimedActor | 2 | of the active actors (D_0034C320) within PI/8 pitch and PI/4 yaw of the camera view returns the nearest (distance less its radius, also written to out_dist); the casters take it as the target of a new spell |
 | `0017CA10` | menu_spell_apply_actor_damage | 0 | inherited from the handover, not reviewed |
 | `0017CB10` | menu_spell_apply_player_damage | 0 | inherited from the handover, not reviewed |
 | `0017CBD0` | effect_w46_e_check_actor_hit_a | 0 | inherited from the handover, not reviewed |
@@ -2032,6 +2038,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017CC28` | menu_spell_get_palette_color | 0 | inherited from the handover, not reviewed |
 | `0017CC98` | effect_w46_e_scale_vectors_by_life | 0 | inherited from the handover, not reviewed |
 | `0017CD10` | menu_spell_clear_extra | 0 | inherited from the handover, not reviewed |
+| `0017CD20` | Spell_FindNearestOfTeam | 2 | returns the active spell nearest to pos (and its distance) among those whose team bits (flags 0x300) equal team, skipping self and the special spells; the seek spell takes it as its target |
 | `0017CE38` | menu_spell_find_matching_slot | 0 | inherited from the handover, not reviewed |
 | `0017CEC0` | menu_spell_bind_owner | 0 | inherited from the handover, not reviewed |
 | `0017CF08` | menu_spell_noop_b | 0 | inherited from the handover, not reviewed |
@@ -2088,6 +2095,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001817F8` | effect_emit_f_orb_b_init | 0 | inherited from the handover, not reviewed |
 | `00181A58` | effect_emit_f_orb_c_init | 0 | inherited from the handover, not reviewed |
 | `00181AA8` | effect_emit_f_orb_c_update | 0 | inherited from the handover, not reviewed |
+| `00181CA8` | GreenOrbSpell_Fly | 1 | state 1 of spell 0xA (D_0034C110): moves, bobs its height with the frame counter and draws its orb sprite; on a hit or at timer 1 plays sounds 0x200 and 0x201 and enters GreenOrbSpell_Linger (state 2, timer 0x3D) |
 | `00181EF8` | GreenOrbSpell_Linger | 1 | State 2 of spell kind 0xA (D_0034C110, init effect_emit_f_orb_c_init; state 0 spawns a ring of green particles): stays in place with a hit test every frame, at timer 60 bursts grey dust and 24 green sparks |
 | `001822C0` | effect_emit_f_orb_d_init | 0 | inherited from the handover, not reviewed |
 | `00182310` | effect_emit_f_orb_d_update | 0 | inherited from the handover, not reviewed |

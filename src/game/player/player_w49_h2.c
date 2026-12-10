@@ -15,7 +15,7 @@ void player_w49_h_spell_c_init(Spell *spell) {
     unused_scale = player_spell_scale_vec4;
     unused_color = effect_color_128_vec4;
     if (menu_spell_find_matching_slot(spell) != NULL ||
-            (target_actor = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
+            (target_actor = Spell_FindAimedActor(&dist)) == NULL || dist > 2048.0f ||
             (spell->target = target_actor, ring_cast_h_init_target_pos_a(spell, dist) != 0)) {
         spell->timer = 0x40;
         spell->state = 4;

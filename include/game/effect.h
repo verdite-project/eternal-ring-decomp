@@ -18,6 +18,8 @@ extern EffectOrbSlot D_00210BB0[];
 extern s32 D_003306F8[4][4];
 extern f32 D_0034BFD0[4];
 extern f32 D_0034C310[4];
+extern ActorCtrl *D_0034C320[];
+extern s32 D_0035C370;
 
 /* Four particle kinds or palette indices, copied whole into a local. */
 typedef struct {

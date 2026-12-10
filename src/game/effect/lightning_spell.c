@@ -23,7 +23,7 @@ void LightningSpell_Aim(Spell *spell) {
     scale = effect_scale_one_vec4;
     color = effect_color_128_vec4;
     do {
-        spell->target = func_0017C500(&dist);
+        spell->target = Spell_FindAimedActor(&dist);
         sound_ops_a_play_se_3d(0x1FC, 0x3C006C, spell->pos, 2560.0f);
         ring_cast_f_place_target_b(spell, target.vec, dist);
         effect_particle_extra.unk_00 = Vec_Distance3D(spell->pos, target.vec);

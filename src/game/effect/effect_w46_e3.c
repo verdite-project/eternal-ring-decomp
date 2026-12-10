@@ -10,7 +10,7 @@ void effect_w46_e_bind_spell_target(Spell *spell) {
     case 0:
         break;
     case 1:
-        spell->target = func_0017C500(NULL);
+        spell->target = Spell_FindAimedActor(NULL);
         break;
     case 2:
         spell->target = &player_actor_slot;

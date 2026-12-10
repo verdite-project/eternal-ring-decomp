@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
+#include "sdk/math.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/core.h"
@@ -10,9 +11,49 @@
 #include "game/item.h"
 #include "game/math.h"
 #include "game/ring.h"
+#include "game/sound.h"
 
 INCLUDE_ASM(func_00181AF0);
-INCLUDE_ASM(func_00181CA8);
+
+void GreenOrbSpell_Fly(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    effect_spell_state_funcs[0](spell);
+    if (func_0017C738(spell, 2, 0.7f) != 0) {
+        spell->timer = 0x3D;
+        spell->state = 2;
+        sound_ops_a_play_se_3d(0x200, 0x430050, spell->pos, 2560.0f);
+        sound_ops_a_play_se_3d(0x201, 0x430050, spell->pos, 2560.0f);
+    } else {
+        spell->pos[1] += 2.0f * sinf((f32)(game_frame_counter & 0x3F) * 0.015625f * TWO_PI);
+        effect_particle_params.ctrl = 0;
+        effect_particle_params.life = 1;
+        effect_particle_params.fade = 0;
+        PARTICLE_CTRL_BITS(&effect_particle_params)->byte2 |= 0x10;
+        color.vec[0] = 128.0f;
+        color.vec[1] = 80.0f;
+        color.vec[2] = 46.0f;
+        color.vec[3] = 128.0f;
+        scale.vec[0] = scale.vec[1] = scale.vec[2] = 0.2f;
+        Particle_Spawn(0x47, 0xA, spell->pos, spell->rot, scale.vec, color.vec);
+        if (spell->timer == 1) {
+            spell->timer = 0x3D;
+            spell->state = 2;
+            sound_ops_a_play_se_3d(0x200, 0x430050, spell->pos, 2560.0f);
+            sound_ops_a_play_se_3d(0x201, 0x430050, spell->pos, 2560.0f);
+        }
+    }
+}
 
 void GreenOrbSpell_Linger(Spell *spell) {
     f32 pos[4];

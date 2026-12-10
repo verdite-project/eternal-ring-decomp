@@ -15,7 +15,7 @@ void player_spell_storm_init(Spell *spell) {
     ActorCtrl *actor_slot;
 
     if (menu_spell_find_matching_slot(spell) != NULL ||
-            (actor_slot = func_0017C500(&dist)) == NULL || dist > 2048.0f ||
+            (actor_slot = Spell_FindAimedActor(&dist)) == NULL || dist > 2048.0f ||
             (spell->target = actor_slot, player_w33_d_snap_target_to_floor(spell, dist) != 0)) {
         spell->timer = 0x30;
         spell->state = 3;
