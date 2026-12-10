@@ -85,5 +85,5 @@ void model_act_a_init_flyer(ActorCtrl *ctrl) {
     }
 
     ctrl->flags = (ctrl->flags | 8) & 0xFD;
-    entity_w31_d_queue_step_handler(ctrl, func_0013A490);
+    entity_w31_d_queue_step_handler(ctrl, Flyer_Circle);
 }

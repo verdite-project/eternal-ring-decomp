@@ -20,11 +20,17 @@ extern f32 D_0032FE00[4];
 extern f32 D_0032FE10[4];
 extern f32 D_0035BA68;
 extern f32 D_0035BA70;
+extern f32 D_0035BA7C;
+extern f32 D_0035BA80;
+extern f32 D_0035BA84;
+extern f32 D_0035BA88;
 extern f32 D_0035BA90;
 extern f32 D_0035BA94;
 extern f32 D_0035BA98;
 extern f32 D_0035BA9C;
 extern f32 D_0035BAA0;
+/* the point the flyer circles: 500 units out from the target, at its anchor height */
+extern f32 D_01ADE4C0[4];
 extern f32 D_0035BAA4;
 extern f32 D_0035BAA8;
 extern f32 D_0035BAAC;

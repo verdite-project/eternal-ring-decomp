@@ -19,6 +19,6 @@ void script_behav_burst_run(ActorCtrl *ctrl, ModelInstance *actor) {
 
 void script_behav_hit_return_b(ActorCtrl *ctrl) {
     if (effect_push_step_primary(ctrl, 0x11) != 0) {
-        entity_w31_d_queue_step_handler(ctrl, func_0013A490);
+        entity_w31_d_queue_step_handler(ctrl, Flyer_Circle);
     }
 }

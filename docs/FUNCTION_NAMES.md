@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 194 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 195 |
 | 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
@@ -327,6 +327,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0013FCF8` | `func_0013FCF8` - -> `PartBoss_Die` 2 | on_damage step of the part boss (PartBoss_Init): flags the child, lifts the head bone 23 by a decaying speed while easing its rotation to zero, then eases the tail pitch to zero and deactivates itself and its child |
 | 2026-12-10 | `00142118` | `func_00142118` - -> `Stalker_ChaseTarget` 2 | the stalker chase step (map_w31_j_stalker_get_chase_fn returns it): loops anim 8, steers its yaw speed toward the target after 0x79 frames, pulses forward speed on anim frames 1 and 12, and leaps (map_w48_b_stalker_leap_attack) when within 30 deg and 300 units |
 | 2026-12-10 | `0013AA28` | `func_0013AA28` - -> `Flyer_Descend` 2 | winged flyer step queued by func_0013A490: plays anims 9-0xA, sinks with a downward speed of at least 1.2 until it reaches its ground height (work 0x54), then sets handlers a and hovers (anim 0xB, collision_w41_f_flyer_hover_step); states 6/7 are pad-driven debug hooks |
+| 2026-12-10 | `0013A490` | `func_0013A490` - -> `Flyer_Circle` 2 | winged flyer hover step: aims at a point 500 units out from the target, turns toward it at a capped turn rate (or eases the rate down inside the anchor range), banks, moves via model_act_a_flyer_move, and after 0x3D frames in band 3 facing the target within 45 deg queues Flyer_Descend |
 
 ## Functions
 
@@ -845,6 +846,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013A368` | model_act_a_on_death | 0 | inherited from the handover, not reviewed |
 | `0013A3B8` | model_act_a_step_turn_anim | 0 | inherited from the handover, not reviewed |
 | `0013A410` | model_act_a_init_flyer | 0 | inherited from the handover, not reviewed |
+| `0013A490` | Flyer_Circle | 2 | winged flyer hover step: aims at a point 500 units out from the target, turns toward it at a capped turn rate (or eases the rate down inside the anchor range), banks, moves via model_act_a_flyer_move, and after 0x3D frames in band 3 facing the target within 45 deg queues Flyer_Descend |
 | `0013A888` | model_act_a_flyer_move | 0 | inherited from the handover, not reviewed |
 | `0013AA28` | Flyer_Descend | 2 | winged flyer step queued by func_0013A490: plays anims 9-0xA, sinks with a downward speed of at least 1.2 until it reaches its ground height (work 0x54), then sets handlers a and hovers (anim 0xB, collision_w41_f_flyer_hover_step); states 6/7 are pad-driven debug hooks |
 | `0013AD40` | collision_w41_f_flyer_hover_step | 0 | inherited from the handover, not reviewed |

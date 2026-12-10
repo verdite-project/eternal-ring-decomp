@@ -1190,6 +1190,7 @@ model_act_a_on_alert = 0x0013A310; // type:func
 model_act_a_on_death = 0x0013A368; // type:func
 model_act_a_step_turn_anim = 0x0013A3B8; // type:func
 model_act_a_init_flyer = 0x0013A410; // type:func
+Flyer_Circle = 0x0013A490; // type:func
 model_act_a_flyer_move = 0x0013A888; // type:func
 Flyer_Descend = 0x0013AA28; // type:func
 collision_w41_f_flyer_hover_step = 0x0013AD40; // type:func

@@ -133,6 +133,7 @@ void PatrolBoss_Die(ActorCtrl *ctrl, ModelInstance *actor);
 void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0013D088(ActorCtrl *ctrl, ModelInstance *actor);
 void Flyer_DiveDrop(ActorCtrl *ctrl, ModelInstance *actor);
+void Flyer_Descend(ActorCtrl *ctrl, ModelInstance *actor);
 void func_001527B0(ActorCtrl *ctrl, ModelInstance *actor);
 void Orb_Init(ActorCtrl *ctrl, ModelInstance *actor);
 void Orb_FireVolley(ActorCtrl *ctrl, ModelInstance *actor);
@@ -212,7 +213,7 @@ s32 enemy_w48_f_caster_move(ActorCtrl *ctrl, ModelInstance *actor, s32 play_intr
 void SentryScout_StrafeFire(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Leaper_HopAside(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Guardian_StepAndAimHead(ActorCtrl *ctrl, s32 aim_flag);
-void func_0013A490(ActorCtrl *ctrl);
+void Flyer_Circle(ActorCtrl *ctrl, ModelInstance *actor);
 s32 func_00154800(ActorCtrl *ctrl, Spell *summon);
 void Swooper_Update(ActorCtrl *ctrl, ModelInstance *actor);
 void Swooper_Lunge(ActorCtrl *ctrl, ModelInstance *actor);

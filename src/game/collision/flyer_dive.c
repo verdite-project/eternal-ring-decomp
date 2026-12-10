@@ -34,7 +34,7 @@ void Flyer_DiveDrop(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 2:
         if (entity_motion_op_ba30(actor, 0xF) != 0) {
-            entity_w31_d_queue_step_handler(ctrl, func_0013A490);
+            entity_w31_d_queue_step_handler(ctrl, Flyer_Circle);
         }
 
         break;

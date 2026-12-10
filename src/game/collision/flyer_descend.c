@@ -69,7 +69,7 @@ void Flyer_Descend(ActorCtrl *ctrl, ModelInstance *actor) {
     case 6:
         if (pad_buttons_held & pad_buttons_pressed & 0x2000) {
             Vector_Copy(actor->pos, ctrl->anchor_pos);
-            entity_w31_d_queue_step_handler(ctrl, func_0013A490);
+            entity_w31_d_queue_step_handler(ctrl, Flyer_Circle);
         }
 
         break;
