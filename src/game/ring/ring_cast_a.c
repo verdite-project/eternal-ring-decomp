@@ -22,5 +22,5 @@ void ring_cast_a_spawn_random_bolt(Spell *spell, f32 radius) {
     dst_pos[0] = spell->pos[0] - step_xz * sin_cos_table[yaw_idx];
     dst_pos[1] = spell->pos[1] - step_radius * sin_cos_table[pitch_idx];
     dst_pos[2] = spell->pos[2] - step_xz * sin_cos_table[yaw_idx + 0x400];
-    func_001A8C70(spell, spell->pos, dst_pos, radius);
+    Spell_EmitBoltBeam(spell, spell->pos, dst_pos, radius);
 }

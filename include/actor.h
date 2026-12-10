@@ -780,7 +780,7 @@ typedef struct SpellWorkVortex {
 } SpellWorkVortex;
 
 /* The wave spells' work: the floor height under the spell and the two spin angles of its
-   emitters (func_001A8888). */
+   emitters (WaveSpell_OrbitPointPair). */
 typedef struct SpellWorkWave {
     u8 pad_00[0x40];
     f32 max_height;

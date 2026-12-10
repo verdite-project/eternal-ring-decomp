@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 99 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 255 |
-| 1 | subsystem clear, exact role guessed | 54 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 260 |
+| 1 | subsystem clear, exact role guessed | 60 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -446,6 +446,17 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0018D500` | `func_0018D500` - -> `LightningSpell_Strike` 2 | kind 0x2F state 1 (D_0034C1B8[1]); plays the strike se, spawns the bolt cross, the flash and 32 sparks |
 | 2026-12-10 | `001907B8` | `func_001907B8` - -> `GroundRushSpell_Run` 2 | kind 0x39 state 1 (D_0034C1F8[1]): moves along the ground (move_ground), on a hit sets state 2, spawns the rushing dust and sparks |
 | 2026-12-10 | `001904F8` | `func_001904F8` - -> `WhirlSpell_TurnBack` 1 | kind 0x38 state 2 (D_0034C1E8[2]): turns the spell round (yaw + PI, pitch negated) and spawns particle kind 0x5E at the floor |
+| 2026-12-10 | `001A8888` | `func_001A8888` - -> `WaveSpell_OrbitPointPair` 2 | Same body as Spell_OrbitPointPair on the wave spell work (turns spin_a/spin_b, places two opposite points round the spell); called only by the wave spell states func_0019A4C0 and func_0019A7E8. |
+| 2026-12-10 | `001A8B38` | `func_001A8B38` - -> `WaveSpell_EmitBeam` 2 | Spell_EmitBeam with spell palette 9: a beam particle (0xB/0x2B) from one point to another when they are 50 or more apart; called by the wave spell state func_0019A4C0. |
+| 2026-12-10 | `001A8C70` | `func_001A8C70` - -> `Spell_EmitBoltBeam` 2 | Spell_EmitScaledBeam with palette 5: a beam particle scaled by a radius between two points 50 or more apart; called by ring_cast_a_spawn_random_bolt for its random bolts. |
+| 2026-12-10 | `001AB480` | `func_001AB480` - -> `SeekSpell_Init` 2 | Init table entry of the seek spell (its update and states are ring_cast_i_spell_a_update/_seek): offsets and binds the spell, 600-frame timer, random pitch and yaw. |
+| 2026-12-10 | `001AB6C8` | `func_001AB6C8` - -> `SeekSpell_Chase` 2 | Seek spell state 1 (after ring_cast_i_spell_a_seek): runs the move step, then func_001B8AF0: lost target goes back to seeking with the saved timer, a reach starts state 2 with sound 0x1F5. |
+| 2026-12-10 | `001ABB20` | `func_001ABB20` - -> `FactionSpell_Init` 1 | Init table entry whose states are func_001ABBB8 (launch), func_001ABC48 (flight, blocked by target data flag 0x40) and func_001ABE20 (hit effect that calls effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
+| 2026-12-10 | `001ABBB8` | `func_001ABBB8` - -> `FactionSpell_Launch` 1 | State 0 of the faction spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |
+| 2026-12-10 | `001AC158` | `func_001AC158` - -> `FactionPillarSpell_Init` 1 | Init table entry whose states are func_001AC1F0 (launch), func_001AC280 (flight, blocked by target data flag 0x20) and func_001AC4C8 (pillar of particles on the target, effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
+| 2026-12-10 | `001AC1F0` | `func_001AC1F0` - -> `FactionPillarSpell_Launch` 1 | State 0 of the faction pillar spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |
+| 2026-12-10 | `001AC9D0` | `func_001AC9D0` - -> `BoundSpell_Launch` 1 | State 0 of the spell that ring_w49_j_init_bound_spell inits (state table D_0034C750): spawns cast effect 0xE at timer 10, then the 141-frame flight state with sound 0x1FB (as MissileSpell_Launch). |
+| 2026-12-10 | `001AD980` | `func_001AD980` - -> `LastingSpell_Launch` 1 | State 0 of the spell that ring_cast_g_spell_a_init inits (state table D_0034C760; its hit state lasts 901 frames): spawns cast effect 0xE at timer 10, then sound 0x1FB and the 181-frame flight state. |
 
 ## Functions
 
@@ -2235,21 +2246,32 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A7CE0` | ring_cast_b_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
 | `001A7D78` | TargetSnareSpell_SpawnRings | 1 | Called by TargetSnareSpell_Strike; spawns four flat particles (kinds 0x94, 0x23) at the spell in palette colours 4 and 5. |
 | `001A8668` | TargetSnareSpell_SpawnSpark | 1 | Called by TargetSnareSpell_Strike; spawns one particle (kind 0x25) at a random point within 350 of the spell, 768 below it (as VortexSpell_SpawnSpark). |
+| `001A8888` | WaveSpell_OrbitPointPair | 2 | Same body as Spell_OrbitPointPair on the wave spell work (turns spin_a/spin_b, places two opposite points round the spell); called only by the wave spell states func_0019A4C0 and func_0019A7E8. |
 | `001A8A00` | ring_cast_a_spawn_random_bolt | 0 | inherited from the handover, not reviewed |
+| `001A8B38` | WaveSpell_EmitBeam | 2 | Spell_EmitBeam with spell palette 9: a beam particle (0xB/0x2B) from one point to another when they are 50 or more apart; called by the wave spell state func_0019A4C0. |
+| `001A8C70` | Spell_EmitBoltBeam | 2 | Spell_EmitScaledBeam with palette 5: a beam particle scaled by a radius between two points 50 or more apart; called by ring_cast_a_spawn_random_bolt for its random bolts. |
 | `001A8DC8` | ring_w37_g_spawn_floor_ripple | 0 | inherited from the handover, not reviewed |
 | `001A91A8` | ring_cast_a_probe_max_height | 0 | inherited from the handover, not reviewed |
 | `001A9210` | ring_cast_a_check_target_timeout | 0 | inherited from the handover, not reviewed |
 | `001AA4D8` | ring_cast_a_snap_to_target_center | 0 | inherited from the handover, not reviewed |
 | `001AB410` | ring_cast_i_sync_target_pos | 0 | inherited from the handover, not reviewed |
+| `001AB480` | SeekSpell_Init | 2 | Init table entry of the seek spell (its update and states are ring_cast_i_spell_a_update/_seek): offsets and binds the spell, 600-frame timer, random pitch and yaw. |
 | `001AB540` | ring_cast_i_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `001AB5B0` | ring_cast_i_spell_a_seek | 0 | inherited from the handover, not reviewed |
+| `001AB6C8` | SeekSpell_Chase | 2 | Seek spell state 1 (after ring_cast_i_spell_a_seek): runs the move step, then func_001B8AF0: lost target goes back to seeking with the saved timer, a reach starts state 2 with sound 0x1F5. |
+| `001ABB20` | FactionSpell_Init | 1 | Init table entry whose states are func_001ABBB8 (launch), func_001ABC48 (flight, blocked by target data flag 0x40) and func_001ABE20 (hit effect that calls effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
 | `001ABB70` | ring_cast_i_spell_b_update | 0 | inherited from the handover, not reviewed |
+| `001ABBB8` | FactionSpell_Launch | 1 | State 0 of the faction spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |
+| `001AC158` | FactionPillarSpell_Init | 1 | Init table entry whose states are func_001AC1F0 (launch), func_001AC280 (flight, blocked by target data flag 0x20) and func_001AC4C8 (pillar of particles on the target, effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
 | `001AC1A8` | ring_cast_i_spell_c_update | 0 | inherited from the handover, not reviewed |
+| `001AC1F0` | FactionPillarSpell_Launch | 1 | State 0 of the faction pillar spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |
 | `001AC938` | ring_w49_j_init_bound_spell | 0 | inherited from the handover, not reviewed |
 | `001AC988` | ring_w34_g_update_spell | 0 | inherited from the handover, not reviewed |
+| `001AC9D0` | BoundSpell_Launch | 1 | State 0 of the spell that ring_w49_j_init_bound_spell inits (state table D_0034C750): spawns cast effect 0xE at timer 10, then the 141-frame flight state with sound 0x1FB (as MissileSpell_Launch). |
 | `001AD750` | ring_w49_j_emit_triple_ring | 0 | inherited from the handover, not reviewed |
 | `001AD8F0` | ring_cast_g_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `001AD948` | ring_cast_g_spell_a_update | 0 | inherited from the handover, not reviewed |
+| `001AD980` | LastingSpell_Launch | 1 | State 0 of the spell that ring_cast_g_spell_a_init inits (state table D_0034C760; its hit state lasts 901 frames): spawns cast effect 0xE at timer 10, then sound 0x1FB and the 181-frame flight state. |
 | `001AE440` | ring_cast_g_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `001AE490` | ring_cast_g_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `001AEC58` | ring_cast_g_spell_c_init | 0 | inherited from the handover, not reviewed |

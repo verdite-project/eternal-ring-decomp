@@ -116,6 +116,7 @@ void func_00175DD8(s32 x, s32 y, s32 color, s32 width, s32 style, s32 alpha);
 s32 ui_w29_g_sync_actor_model_flag(ActorCtrl *slot);
 void ui_w29_g_reset_actor_and_update_range(ActorCtrl *slot, ModelInstance *actor);
 void func_001B8958(Spell *spell);
+s32 func_001B8AF0(Spell *spell);
 void ui_menu_effect_clear_active_flag(Spell *spell);
 s32 ui_menu_effect_check_target_flag40(Spell *spell);
 s32 ui_menu_effect_check_target_flag20(Spell *spell);
