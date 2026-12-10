@@ -3,6 +3,9 @@
 #include "game/libdev.h"
 #include "game/ring.h"
 #include "game/ui.h"
+#include "game/input.h"
+#include "game/sound.h"
+#include "core/game.h"
 
 void Ui_InitImageTable(UiImageBlock *block) {
     s32 i;
@@ -66,4 +69,33 @@ void RingMenu_Init(s32 mode, void *buffer) {
     func_001BB030();
     item_act_g_reset_cd_req();
     item_act_g_play_cancel_sfx(1);
+}
+
+s32 RingMenu_Update(void) {
+    u8 unused[0x50]; /* never used; retail's frame has room for it */
+    s32 i;
+
+    (void)unused;
+    ring_menu_work.pending_slot = -1;
+    ring_menu_state_handlers[ring_menu_work.state]();
+    if (ring_menu_work.result >= 0) {
+        if (D_0035C4E8 != 0) {
+            func_001680F0();
+        }
+
+        ring_draw_menu_prompts();
+        if ((pad_buttons_held & 1) && (pad_buttons_pressed & 1)) {
+            item_act_g_noop_b();
+        }
+
+        ring_menu_work.frame_count++;
+    }
+
+    for (i = 0; i < 8; i++) {
+        game_work_state.unk_90[i] = game_work_state.unk_20[i];
+    }
+
+    Sound_StepAndPollBgm();
+
+    return ring_menu_work.result;
 }

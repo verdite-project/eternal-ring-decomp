@@ -59,6 +59,7 @@ void item_act_g_request_cd_read(s32 entry_id, void *dst_buf);
 s32 item_act_g_poll_cd_read(void);
 void item_act_g_noop_a(void);
 void item_act_g_noop_b(void);
+void func_001680F0(void);
 void item_act_h_reset_font_state(void);
 void item_act_h_upload_glyph_tex(void *glyph_data, void *clut_data, s32 flags);
 void item_act_h_upload_small_glyph(s32 glyph_idx, s32 load_clut);

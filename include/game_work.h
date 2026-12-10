@@ -19,7 +19,8 @@ typedef struct {
     s32 next_exp;
     u8 bgm_volume; /* the BGM volume option, 0 to 32 */
     u8 unk_1D;
-    u8 pad_1E[0x12];
+    u8 pad_1E[2];
+    s16 unk_20[8];
     s16 elem_levels[8];
     u8 pad_40[0x31];
     s8 rumble_enabled;
@@ -27,7 +28,9 @@ typedef struct {
     s8 pressure_mode;
     u8 pad_74[2];
     u8 prev_pressure_mode;
-    u8 pad_77[0xED];
+    u8 pad_77[0x19];
+    s16 unk_90[8];
+    u8 pad_A0[0xC4];
     u8 se_voice_load_failed; /* the stage sound effect voice failed to load */
     u8 bgm_voice_load_failed; /* the stage BGM voice failed to load */
     u8 sound_free_failed; /* freeing the stage sound banks failed */
