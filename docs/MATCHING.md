@@ -19,8 +19,9 @@ has shown it (AGENTS.md, rule 31).
 is the evidence for this table; `tools/compile_c.sh` records why each choice was made.
 
 - **The game's assembler fills branch delay slots.** The bundled ee-as 2.9 never does
-  (`tools/compile_c.sh` explains why). Retail game code has 265 `mtc1; b|jal|jr; cvt.s.w`
-  sequences, a conversion moved into a delay slot, so the game is assembled with a copy of
+  (`tools/compile_c.sh` explains why). Retail game code has 265 `mtc1; b|jal; cvt.s.w`
+  sequences (266 with one `jr`), a conversion moved into a delay slot, and no
+  `mtc1; cvt.s.w; <branch or jump>; nop`, so the game is assembled with a copy of
   ee-as 2.9 whose last fill test always passes (a one-byte patch, made per checkout in
   `build/ee-as-2.9-fill`), and the ROM matches with it.
 - **Include resolution.** `compile_c.sh` passes `-I include`, then every `src/sce/<lib>` in

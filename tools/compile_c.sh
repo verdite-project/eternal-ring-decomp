@@ -20,9 +20,10 @@
 #
 # The bundled ee-as 2.9 never fills a branch or jump delay slot: append_insn
 # only fills when the previous instruction has no pinfo flags, which never
-# happens. The game was assembled by something that does fill: retail has 40
-# `mtc1; b|jal; cvt.s.w` sites and no `mtc1; cvt.s.w; b; nop`, and
-# func_001D23F0 has `jal; ld $4,0($29)`. The game therefore uses a copy of
+# happens. The game was assembled by something that does fill: retail game
+# code has 265 `mtc1; b|jal; cvt.s.w` sequences (266 with one `jr`), a
+# conversion moved into the delay slot, and no `mtc1; cvt.s.w; <branch or
+# jump>; nop`. The game therefore uses a copy of
 # ee-as 2.9 whose last fill test always passes (one byte: the je at file
 # offset 0x20e0f becomes jmp), built into build/ below. It keeps 2.9's hazard
 # rules and fills slots normally, and emulates that unknown assembler.
