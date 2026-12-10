@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 163 |
-| 1 | subsystem clear, exact role guessed | 4 |
+| 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1818 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -285,6 +285,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00164240` | `func_00164240` - -> `Sound_FreeStageBgm` 2 | Frees the BGM sequences and BGM voice bank and resets the BGM state; both callers then queue and load a new BGM pack |
 | 2026-12-10 | `00164068` | `func_00164068` - -> `Sound_InitAudioNoReverb` 1 | Initialises the sound driver, sound effect slots and BGM state like Sound_InitAudioSystem but adds no reverb; no direct callers |
 | 2026-12-10 | `00165420` | `func_00165420` - -> `RingMenu_Init` 2 | Sets ring_menu_work to the start state of the given mode, resets the menu cursor, sums the learned magic levels, clears the equip slots and the ring menu buffer it is given and points ring_menu_list_entries into it |
+| 2026-12-10 | `00166900` | `func_00166900` - -> `UiPanel_DrawBackground` 1 | Draws UI image 3 stretched over the given rectangle with the given grey level; called by the menu screens before their contents |
 
 ## Functions
 
@@ -1588,6 +1589,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00166838` | ring_load_category_desc | 0 | inherited from the handover, not reviewed |
 | `001668A8` | ring_load_ring_desc | 0 | inherited from the handover, not reviewed |
 | `001668E0` | ring_load_magic_desc | 0 | inherited from the handover, not reviewed |
+| `00166900` | UiPanel_DrawBackground | 1 | Draws UI image 3 stretched over the given rectangle with the given grey level; called by the menu screens before their contents |
 | `00166AE8` | item_act_a_get_item_tier | 0 | inherited from the handover, not reviewed |
 | `001671A0` | item_act_a_draw_window_title | 0 | inherited from the handover, not reviewed |
 | `001672D8` | item_act_a_draw_category_label | 0 | inherited from the handover, not reviewed |
