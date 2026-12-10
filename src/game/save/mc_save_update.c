@@ -87,7 +87,7 @@ s32 McSave_UpdateScreen(void) {
         result = (McSave_ShowNoCard() == -1) ? -1 : 0;
         break;
     case 30000:
-        result = (func_001C46C8() == -1) ? -1 : 0;
+        result = (McSave_ShowNoSpace() == -1) ? -1 : 0;
         break;
     case 40000:
         if (mc_save_work.mode != 0) {

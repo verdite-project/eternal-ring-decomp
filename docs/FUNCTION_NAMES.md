@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 126 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 337 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 128 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 338 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -623,6 +623,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0017BCB8` | `func_0017BCB8` - -> `MessageWindow_Update` 3 | Opens, closes and fades message_window, advances its entries by button or timer, steps the command kinds (text, wait, speed) and draws the frame and text each frame |
 | 2026-12-10 | `001C20E8` | `func_001C20E8` - -> `McSave_CheckCard` 3 | first state of McSave_UpdateScreen: shows the Checking MEMORY CARD(PS2) prompt and maps the sceMcGetInfo result to the next screen state |
 | 2026-12-10 | `001C2258` | `func_001C2258` - -> `McSave_PollCardInfo` 2 | issues sceMcGetInfo through McSave_RequestCardInfo, returns -1 while it is pending, then the error screen state for a removed or changed card; called by the later card states |
+| 2026-12-10 | `001C46C8` | `func_001C46C8` - -> `McSave_ShowNoSpace` 3 | draws the Not enough space for save / Min. 100KB needed prompt and returns -1 when the confirm button is pressed (state 30000 of McSave_UpdateScreen) |
+| 2026-12-10 | `001C4EB0` | `func_001C4EB0` - -> `McSave_RunUnformat` 3 | issues sceMcUnformat through McSave_UnformatCard, waits for sceMcSync, returns -1 on success and 3000 on an error result |
+| 2026-12-10 | `001C4E00` | `func_001C4E00` - -> `McSave_UpdateUnformat` 2 | one frame of the unformat session: runs McSave_RunUnformat while current_op is 0, polls sceMcSync, returns -1 once the unformat finished |
 
 ## Functions
 
@@ -2800,12 +2803,15 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C45A8` | McSave_ShowNoSavedData | 0 | inherited from the handover, not reviewed |
 | `001C4608` | McSave_ShowInsertCard | 0 | inherited from the handover, not reviewed |
 | `001C4668` | McSave_ShowNoCard | 0 | inherited from the handover, not reviewed |
+| `001C46C8` | McSave_ShowNoSpace | 3 | draws the Not enough space for save / Min. 100KB needed prompt and returns -1 when the confirm button is pressed (state 30000 of McSave_UpdateScreen) |
 | `001C4750` | McSave_DrawPromptBox | 0 | inherited from the handover, not reviewed |
 | `001C47C0` | McSave_DrawColoredPromptBox | 0 | inherited from the handover, not reviewed |
 | `001C49D0` | SaveData_UnpackBuffer | 0 | inherited from the handover, not reviewed |
 | `001C4DF0` | McSave_CallbackStubA | 0 | inherited from the handover, not reviewed |
 | `001C4DF8` | McSave_CallbackStubB | 0 | inherited from the handover, not reviewed |
+| `001C4E00` | McSave_UpdateUnformat | 2 | one frame of the unformat session: runs McSave_RunUnformat while current_op is 0, polls sceMcSync, returns -1 once the unformat finished |
 | `001C4E88` | McSave_UnformatCard | 0 | inherited from the handover, not reviewed |
+| `001C4EB0` | McSave_RunUnformat | 3 | issues sceMcUnformat through McSave_UnformatCard, waits for sceMcSync, returns -1 on success and 3000 on an error result |
 | `001C4F68` | MovieAlloc_Init | 0 | inherited from the handover, not reviewed |
 | `001C4F88` | MovieAlloc_Alloc | 0 | inherited from the handover, not reviewed |
 | `001C4FF0` | Movie_PlayFile | 0 | inherited from the handover, not reviewed |

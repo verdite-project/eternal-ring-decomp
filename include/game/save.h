@@ -83,5 +83,7 @@ s32 func_001C3EE8(void);
 s32 func_001C4118(void);
 s32 func_001C4240(void);
 s32 func_001C4390(void);
-s32 func_001C46C8(void);
+s32 McSave_ShowNoSpace(void);
+s32 McSave_UpdateUnformat(void);
+s32 McSave_RunUnformat(void);
 #endif
