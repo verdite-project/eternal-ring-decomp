@@ -177,6 +177,8 @@ void Particle_UpdateGlide(Particle *particle);
 void Particle_UpdateDriftFade(Particle *particle);
 void Particle_UpdateBeamDrift(Particle *particle);
 void Particle_UpdateSpiralRise(Particle *particle);
+void Particle_InitCenteredGlow(Particle *particle);
+void Particle_UpdateCenteredGlow(Particle *particle);
 void Particle_UpdateGlowRise(Particle *particle);
 void Particle_InitMoveInOut(Particle *particle);
 void Particle_UpdateMoveInOut(Particle *particle);

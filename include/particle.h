@@ -229,11 +229,12 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkToss;
 
-/* Glows that rise while they grow: the frame from which they fade out, the height risen so far
-   (in units of 16) and the rise per frame, the centre on x they jitter around (0: no jitter), the
-   flags (bit 0: no colour fade) and the colour change per frame. */
+/* Glows that rise while they grow: their life in frames, the frame from which they fade out,
+   the height risen so far (in units of 16) and the rise per frame, the centre on x they jitter
+   around (0: no jitter), the flags (bit 0: no colour fade) and the colour change per frame. */
 typedef struct {
-    u8 pad_00[0x5C];
+    u8 pad_00[0x58];
+    s32 life;
     s32 fade_start;
     s32 risen;
     s32 rise;

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 78 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 113 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 115 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1819 |
 
@@ -232,6 +232,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0015D038` | `func_0015D038` - -> `Particle_UpdateArc` 2 | Update callback of particle kind 34 (init Particle_InitArc): adds gravity 0.294 to the velocity, moves by it and runs the colour fade of Particle_StepColorFade inline |
 | 2026-12-10 | `0015EA90` | `func_0015EA90` - -> `Particle_InitGlide` 2 | Init callback of particle kind 46: growth per frame from scale[0] to scale[1] over the duration, colour step over duration - fade_start, yaw_idx from the heading |
 | 2026-12-10 | `0015EB70` | `func_0015EB70` - -> `Particle_UpdateGlide` 2 | Update callback of particle kind 46: moves along yaw_idx at a speed that changes by accel, grows on the axes axis_flags leaves free and runs the colour fade unless flags bit 0 |
+| 2026-12-10 | `001611B0` | `func_001611B0` - -> `Particle_InitCenteredGlow` 2 | kind 53 init (D_00330738[53]); sets the quad corners around the centre it keeps in scale[2..3] and the colour step to the target over life - fade_start, as effect_fx_glow_b_init |
+| 2026-12-10 | `00161328` | `func_00161328` - -> `Particle_UpdateCenteredGlow` 2 | kind 53 update (D_00330830[53]); rises the centre, re-places the quad corners around it and fades the colour as Particle_UpdateGlowRise |
 
 ## Functions
 
@@ -1423,6 +1425,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00161010` | Particle_UpdateMoveInOut | 2 | Update callback of particle kind 51: moves back by the velocity while more than duration + hold frames are left and out again once fewer than duration are left |
 | `001610B0` | effect_emit_c_glow_init | 0 | inherited from the handover, not reviewed |
 | `00161160` | effect_fx_sprite_expand_update | 0 | inherited from the handover, not reviewed |
+| `001611B0` | Particle_InitCenteredGlow | 2 | kind 53 init (D_00330738[53]); sets the quad corners around the centre it keeps in scale[2..3] and the colour step to the target over life - fade_start, as effect_fx_glow_b_init |
+| `00161328` | Particle_UpdateCenteredGlow | 2 | kind 53 update (D_00330830[53]); rises the centre, re-places the quad corners around it and fades the colour as Particle_UpdateGlowRise |
 | `00161568` | effect_fx_glow_b_init | 0 | inherited from the handover, not reviewed |
 | `00161680` | Particle_UpdateGlowRise | 2 | Update callback of particle kind 54 (init effect_fx_glow_b_init): jitters x around center_x, grows scale[0] by scale[1], raises the glow by an accumulating rise, keeps rot[0..1] as its far corner and fades the colour in until fade_start and out after unless flags bit 0 |
 | `00161898` | Particle_InitToss | 2 | Init callback of particle kind 55: sets pitch_idx/yaw_idx from rot[0..1] and the launch velocity speed * direction that Particle_UpdateToss moves it by |
