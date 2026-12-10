@@ -95,6 +95,8 @@ s32 McSave_CheckDirectory(void);
 s32 McSave_WatchPorts(void);
 s32 McSave_CheckCard(void);
 s32 McSave_PollCardInfo(void);
+s32 McSave_RequestDir(void);
+void McSave_Noop(void);
 s32 func_001C2448(void);
 s32 McSave_PickSlot(void);
 s32 McSave_ConfirmSlot(void);

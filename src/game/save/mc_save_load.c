@@ -19,6 +19,147 @@ extern s32 item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, const char *text);
 /* retail called the memory helpers without a prototype in scope (implicit int) */
 #define COPY_WORDS CALL_UNPROTOTYPED(s32, Memory_CopyWords, (void *, const void *, s32))
 
+s32 McSave_CheckCard(void) {
+    s32 result = 0;
+
+    McSave_DrawPromptBox("Checking MEMORY CARD(PS2)...", 100, 18);
+    if (mc_save_work.mc_state == 0 && McSave_RequestCardInfo() == 0) {
+        mc_save_work.sync_done = 0;
+        mc_save_work.mc_state = 1;
+    }
+
+    if (mc_save_work.mc_state == 1 && mc_save_work.sync_done != 0) {
+        s32 status = mc_save_work.sync_result;
+
+        switch (status) {
+        case 0:
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+            result = 1;
+            mc_save_work.info_checked = 0;
+            break;
+        case -1:
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+            if (mc_save_work.info_checked == 0) {
+                mc_save_work.info_checked = 1;
+                result = 0;
+            } else {
+                result = 1000;
+            }
+
+            break;
+        case -2:
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+            switch (mc_save_work.card_type) {
+            case 0:
+                return 10000;
+            case 1:
+            case 3:
+                return 20000;
+            }
+
+            mc_save_work.choice = 1;
+            result = 100;
+            break;
+        case -3:
+            result = 2000;
+            break;
+        default:
+            if (status <= -11) {
+                result = 2000;
+            }
+
+            break;
+        }
+    }
+
+    return result;
+}
+
+s32 McSave_PollCardInfo(void) {
+    s32 result = -1;
+
+    if (mc_save_work.mc_state == 0 && McSave_RequestCardInfo() == 0) {
+        mc_save_work.sync_done = 0;
+        mc_save_work.mc_state = 1;
+    }
+
+    if (mc_save_work.mc_state == 1 && mc_save_work.sync_done != 0) {
+        s32 status = mc_save_work.sync_result;
+
+        switch (status) {
+        case 0:
+            mc_save_work.mc_state = 0;
+            result = 0;
+            mc_save_work.sync_done = 0;
+            break;
+        case -1:
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+            switch (mc_save_work.card_type) {
+            case 0:
+                return 2000;
+            case 1:
+            case 3:
+                return 21000;
+            }
+
+            return 1000;
+        case -2:
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+            switch (mc_save_work.card_type) {
+            case 0:
+                return 2000;
+            case 1:
+            case 3:
+                return 21000;
+            case 2:
+                if (mc_save_work.current_op == 200) {
+                    return 0;
+                }
+
+                mc_save_work.choice = 1;
+
+                return 100;
+            }
+
+            return 21000;
+        case -3:
+            result = 2000;
+            break;
+        default:
+            if (status < -10) {
+                switch (mc_save_work.card_type) {
+                case 0:
+                    result = 2000;
+                    break;
+                case 1:
+                case 3:
+                    result = 21000;
+                    break;
+                default: /* a body of its own: sharing the case 1 body changes the tree */
+                    result = 21000;
+                    break;
+                }
+            }
+
+            break;
+        }
+    }
+
+    return result;
+}
+
+s32 McSave_RequestDir(void) {
+    return sceMcGetDir(
+            mc_save_work.port, mc_save_work.slot, "/BISLUS-20015??", 0, 8, mc_save_work.dir);
+}
+
+void McSave_Noop(void) {}
+
 INCLUDE_ASM(func_001C2448);
 
 s32 McSave_PickSlot(void) {

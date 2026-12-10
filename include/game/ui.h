@@ -125,8 +125,6 @@ void CdArchive_WaitAll(void);
 /* Puts text in a free slot of the 32 on-screen message slots. */
 void McSave_InitWork(s32 port, s32 mode);
 s32 McSave_RequestCardInfo(void);
-s32 McSave_RequestDir(void);
-void McSave_Noop(void);
 void ui_w28_j_draw_pulse_yellow(s32 enabled);
 void ui_w28_j_draw_pulse_magenta(s32 enabled);
 void ui_w34_j_noop_a(void);

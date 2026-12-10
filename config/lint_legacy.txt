@@ -1013,7 +1013,6 @@ src/game/ui/ui_menu5.c
 src/game/ui/ui_ops.c
 src/game/ui/ui_ops.h
 src/game/ui/ui_ops2.c
-src/game/ui/ui_ops3.c
 src/game/ui/ui_panel_a.c
 src/game/ui/ui_panel_a.h
 src/game/ui/ui_panel_a2.c
