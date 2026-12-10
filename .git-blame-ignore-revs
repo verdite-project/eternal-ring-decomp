@@ -1,0 +1,5 @@
+# Commits that only reformat; git blame skips them with
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format every C source and header with tools/format.py
+2158ca2aedbdcbd85279b255cfd37264f3f66e92
