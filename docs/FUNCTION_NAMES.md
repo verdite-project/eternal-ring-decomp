@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 96 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 213 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 215 |
 | 1 | subsystem clear, exact role guessed | 13 |
 | 0 | best guess | 1815 |
 
@@ -360,6 +360,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00193F68` | `func_00193F68` - -> `StormSpell_FadeOut` 2 | state 2 of the storm spell (D_0034C218[2]): stops the looping sound at frame 40, shrinks the ring effect and fades the camera flash |
 | 2026-12-10 | `001941C8` | `func_001941C8` - -> `BarrierSpell_Init` 3 | init of spell kind 0x45: prints "barrier redo!!" when it replaces a running copy, sets the player aura timer to 600 frames |
 | 2026-12-10 | `001942C8` | `func_001942C8` - -> `BarrierSpell_Update` 2 | update of spell kind 0x45 (D_0034BD68), whose init is BarrierSpell_Init: keeps the spell at the camera and draws the aura particle, faded in and out over the aura timer |
+| 2026-12-10 | `00191E10` | `func_00191E10` - -> `CureSpell_Update` 2 | update of spell kind 0x3D (D_0034BD68) whose init is map_zone_a_cure_init: spawns its two bursts at frames 110 and 80, plays its sounds, runs the flash and clears game_work_state.unk_272[0] (a status gate) at frame 60 |
+| 2026-12-10 | `001922C0` | `func_001922C0` - -> `CureSpell_Flash` 2 | called by CureSpell_Update below frame 80: a camera flash of colour (0, 24, 16) that rises over 16 frames and falls over 64 |
 
 ## Functions
 
@@ -1919,6 +1921,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001918B8` | player_w40_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `00191908` | map_zone_a_orb_update | 0 | inherited from the handover, not reviewed |
 | `00191DC8` | map_zone_a_cure_init | 0 | inherited from the handover, not reviewed |
+| `00191E10` | CureSpell_Update | 2 | update of spell kind 0x3D (D_0034BD68) whose init is map_zone_a_cure_init: spawns its two bursts at frames 110 and 80, plays its sounds, runs the flash and clears game_work_state.unk_272[0] (a status gate) at frame 60 |
+| `001922C0` | CureSpell_Flash | 2 | called by CureSpell_Update below frame 80: a camera flash of colour (0, 24, 16) that rises over 16 frames and falls over 64 |
 | `001923D0` | map_zone_a_heal_init_b | 0 | inherited from the handover, not reviewed |
 | `001929F0` | player_w31_e_screen_flash_init | 0 | inherited from the handover, not reviewed |
 | `00192D30` | player_w31_e_homing_spell_init | 0 | inherited from the handover, not reviewed |
