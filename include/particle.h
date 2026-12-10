@@ -204,6 +204,16 @@ typedef struct {
     u8 pad_88[8];
 } ParticleWorkFall;
 
+/* Kinds whose scale swings around a base size: the period of the swing in frames, the base size
+   and the amplitude. */
+typedef struct {
+    u8 pad_00[0x54];
+    s32 period;
+    u8 pad_58[0x30];
+    f32 base;
+    f32 amplitude;
+} ParticleWorkScalePulse;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */

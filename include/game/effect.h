@@ -163,4 +163,7 @@ void Particle_InitBounce(Particle *particle);
 void Particle_InitArc(Particle *particle);
 void Particle_CircleCamera(Particle *particle);
 void Particle_UpdateJitterFall(Particle *particle);
+void Particle_InitScalePulse(Particle *particle);
+void Particle_UpdateScalePulse(Particle *particle);
+void func_0015D388(Particle *particle);
 #endif

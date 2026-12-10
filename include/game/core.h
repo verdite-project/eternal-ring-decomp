@@ -6,6 +6,7 @@
 #include "actor.h"
 
 extern u8 *stage_asset_buf_a;
+extern u32 game_frame_counter;
 
 void Boot_InitSubsystems(void);
 void Boot_LoadCommonArchive(u8 *archive_buf);

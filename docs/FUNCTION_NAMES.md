@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 77 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 97 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 98 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -214,6 +214,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00136D88` | `func_00136D88` - -> `ModelCombat_TriggerArenaEffects` 2 | while channel 0 plays animation 1 it calls model_combat_arena_push for bone 21 at its frame 10 and for bone 18 at its frame 40 (bone effect inside the arena, sound either way); model_combat_pause calls it each frame |
 | 2026-12-10 | `00134790` | `func_00134790` - -> `Player_DebugMove` 2 | debug-pad free move: steps the actor 50 units forward/back/sideways/up/down and turns it by one degree per button, saves its position to anchor_pos and restores it on a button press; player_enter_debug_move starts it |
 | 2026-12-10 | `00137028` | `func_00137028` - -> `ModelCombat_DodgeJump` 2 | records the start position, takes the velocity and gravity of the given CombatDodge, plays its jump animation while moving and falling until the ground step lands (arena effect), then its landing animation and returns 1 when done; model_combat_dodge_back/right/left call it with their records |
+| 2026-12-10 | `0015D288` | `func_0015D288` - -> `Particle_InitScalePulse` 2 | Init callback of particle kind 37 (kind init table): sets base = scale[1], amplitude = half of scale[0] - scale[1], the pair Particle_UpdateScalePulse swings the scale with |
+| 2026-12-10 | `0015D2E0` | `func_0015D2E0` - -> `Particle_UpdateScalePulse` 3 | Sets scale[0..2] to base + amplitude * sin(2 pi * (frame counter mod period) / period) |
 
 ## Functions
 
@@ -1369,6 +1371,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015D240` | item_w44_g_reset_effect_timer | 0 | inherited from the handover, not reviewed |
 | `0015D250` | item_w44_g_disable_effect_timer | 0 | inherited from the handover, not reviewed |
 | `0015D280` | mapobj_act_b_noop_a | 0 | inherited from the handover, not reviewed |
+| `0015D288` | Particle_InitScalePulse | 2 | Init callback of particle kind 37 (kind init table): sets base = scale[1], amplitude = half of scale[0] - scale[1], the pair Particle_UpdateScalePulse swings the scale with |
+| `0015D2E0` | Particle_UpdateScalePulse | 3 | Sets scale[0..2] to base + amplitude * sin(2 pi * (frame counter mod period) / period) |
 | `0015D3E0` | mapobj_act_b_noop_b | 0 | inherited from the handover, not reviewed |
 | `0015D3E8` | mapobj_act_b_drift_fade_init | 0 | inherited from the handover, not reviewed |
 | `0015D600` | mapobj_act_b_sphere_orbit_init | 0 | inherited from the handover, not reviewed |
