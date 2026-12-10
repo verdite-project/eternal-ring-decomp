@@ -5,6 +5,7 @@
 #include "common.h"
 #include "sdk/libgraph.h"
 #include "game/core.h"
+#include "actor.h"
 
 #define TEX_OPS_A_GIF_MODE ((volatile s32 *)0x10003010)
 
@@ -37,10 +38,6 @@ extern sceGsLoadImage tex_gs_load_image;
 
 extern s32 System_GuardCheckStubA(s32 guard_flag, u8 *target);
 extern s32 printf(const s8 *fmt, ...);
-extern u8 *func_001126A0(u8 *data, TexOpsAModelInstance *model, s32 relocate);
-extern u8 *func_00112D30(u8 *data, TexOpsAModelInstance *model, s32 relocate);
-u8 *tex_ops_a_bind_anim_guarded(
-        s32 guard_flag, u8 *data, TexOpsAModelInstance *model, s32 relocate);
-u8 *tex_ops_a_bind_anim_pack_guarded(
-        s32 guard_flag, u8 *data, TexOpsAModelInstance *model, s32 relocate);
+u8 *tex_ops_a_bind_anim_guarded(s32 guard_flag, u8 *data, ModelInstance *model, s32 relocate);
+u8 *tex_ops_a_bind_anim_pack_guarded(s32 guard_flag, u8 *data, ModelInstance *model, s32 relocate);
 #endif

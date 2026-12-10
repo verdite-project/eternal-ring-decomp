@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 137 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 347 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 348 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -643,6 +643,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00115968` | `func_00115968` - -> `ModelPacket_MirrorAxes` 2 | adds to every vertex position its product with 2*((0,0,0,1) - axis), negating the components whose axis entry is 1 |
 | 2026-12-10 | `001132B0` | `func_001132B0` - -> `ModelAnim_StepActiveClip` 2 | Finds each bone's key in the active slot's track by the bank frame timer, Hermite-blends the bone rotation and position between that key and the next, then advances the bank timer and wraps it past the clip duration |
 | 2026-12-10 | `00113920` | `func_00113920` - -> `ModelAnim_CopyPartVerts` 2 | Aligns the arena to 16, copies every part's vertex vectors (part_defs[i].verts, vert_count) into it and points bones[i].verts at the copy; returns the arena end |
+| 2026-12-10 | `00112D30` | `func_00112D30` - -> `ModelAnim_BindPack` 2 | Takes a 0x110-byte AnimBank from the arena tail (16-aligned, zeroed), sets model->anim_bank, then binds each of the pack header's clip_count clips with func_001126A0 and returns the end |
 
 ## Functions
 
@@ -750,6 +751,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001124E8` | tex_ops_a_load_slot_buffers | 0 | inherited from the handover, not reviewed |
 | `00112638` | tex_ops_a_bind_anim_guarded | 0 | inherited from the handover, not reviewed |
 | `00112CC8` | tex_ops_a_bind_anim_pack_guarded | 0 | inherited from the handover, not reviewed |
+| `00112D30` | ModelAnim_BindPack | 2 | Takes a 0x110-byte AnimBank from the arena tail (16-aligned, zeroed), sets model->anim_bank, then binds each of the pack header's clip_count clips with func_001126A0 and returns the end |
 | `00113110` | core_w28_a_bind_anim_pack_static | 0 | inherited from the handover, not reviewed |
 | `001131C0` | tex_ops_a_hermite_blend | 0 | inherited from the handover, not reviewed |
 | `00113238` | tex_ops_a_select_anim_slot | 0 | inherited from the handover, not reviewed |

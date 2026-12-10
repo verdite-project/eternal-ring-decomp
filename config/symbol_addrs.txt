@@ -779,6 +779,7 @@ tex_ops_a_load_vram_half = 0x00112160; // type:func
 tex_ops_a_load_slot_buffers = 0x001124E8; // type:func
 tex_ops_a_bind_anim_guarded = 0x00112638; // type:func
 tex_ops_a_bind_anim_pack_guarded = 0x00112CC8; // type:func
+ModelAnim_BindPack = 0x00112D30; // type:func
 core_w28_a_bind_anim_pack_static = 0x00113110; // type:func
 tex_ops_a_hermite_blend = 0x001131C0; // type:func
 tex_ops_a_select_anim_slot = 0x00113238; // type:func

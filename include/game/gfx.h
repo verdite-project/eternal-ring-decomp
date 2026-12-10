@@ -169,6 +169,13 @@ typedef struct {
     u8 pad_08[8];
 } ModelPackHeader;
 
+/* An animation pack: clip_count clips, each bound by func_001126A0, follow this header and a
+   0x10-byte record per clip. */
+typedef struct {
+    u32 clip_count;
+    u8 pad_04[0xC];
+} AnimPackHeader;
+
 typedef struct {
     u8 slot;
     u8 pad_01;
@@ -302,6 +309,8 @@ extern u8 *tex_table_base_ptr;
 void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
 void Vu1_UploadMicroprograms(void);
+u8 *func_001126A0(u8 *data, ModelInstance *model, s32 relocate);
+u8 *ModelAnim_BindPack(u8 *data, ModelInstance *model, s32 relocate);
 u8 *func_00112E18(u8 *data, ModelInstance *model);
 void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
