@@ -191,6 +191,9 @@ extern s32 sound_stream_active;
 extern s32 D_0035C1D0;
 extern BgmDriverState *bgm_driver_state;
 extern BgmPackHeader *bgm_pack_header;
+/* CD read state words next to the read mode D_001F6BB0 (lui-addressed: part of a larger object) */
+extern s32 D_001F6BB4[];
+extern s32 D_001F6BBC[];
 extern s32 bgm_load_step;
 extern s32 bgm_pending_id;
 extern s32 bgm_transfer_substep;
@@ -266,6 +269,7 @@ void Sound_LoadStageBgm(void);
 void Sound_FreeStageBanks(void);
 void Sound_InitAudioNoReverb(void);
 void Sound_FreeStageBgm(void);
+void Sound_QueueBgmPack(s32 bgm_id, void *pack_buf);
 void Sound_ApplyBgmVolume(void);
 void Sound_UpdateSeVoices(void);
 s32 func_001768F0(Camera *camera, f32 *pos, f32 range, s32 sound_id, SeSpatialResult *out_spatial);

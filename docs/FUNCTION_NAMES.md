@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 121 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 323 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 326 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
 
@@ -603,6 +603,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001BCD68` | `func_001BCD68` - -> `Script_FillWords` 3 | stores the value into count consecutive words; the script VM clears a command slot and its work area with it |
 | 2026-12-10 | `001BCDA0` | `func_001BCDA0` - -> `Script_InitVms` 3 | points every script VM at the given code, clears its script id and first command, resets the run counter and rebinds the variable tables |
 | 2026-12-10 | `001BDAC0` | `func_001BDAC0` - -> `Script_ReadOperand` 3 | decodes one operand word by its low byte: immediate, or a table/local/global variable read; sets the VM error flag otherwise |
+| 2026-12-10 | `001BE4D8` | `func_001BE4D8` - -> `Script_LoadBgmPack` 2 | frees the stage BGM, reads CD entry 0x708 + args[0] into the arena, waits for the read, queues it as the BGM pack and waits for the load |
+| 2026-12-10 | `001BE5A0` | `func_001BE5A0` - -> `Script_LoadStageBgmPack` 2 | the Script_LoadBgmPack steps for the BGM pack the stage header names (bgm_kind) |
+| 2026-12-10 | `001BE678` | `func_001BE678` - -> `Script_PlayStream` 2 | starts stream slot args[0]/args[1] once, then waits for the stream command and resumes the stream |
 
 ## Functions
 
@@ -2670,6 +2673,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BE448` | script_op_set_range_params | 0 | inherited from the handover, not reviewed |
 | `001BE488` | script_op_trigger_action_a | 0 | inherited from the handover, not reviewed |
 | `001BE4B0` | script_op_trigger_action_b | 0 | inherited from the handover, not reviewed |
+| `001BE4D8` | Script_LoadBgmPack | 2 | frees the stage BGM, reads CD entry 0x708 + args[0] into the arena, waits for the read, queues it as the BGM pack and waits for the load |
+| `001BE5A0` | Script_LoadStageBgmPack | 2 | the Script_LoadBgmPack steps for the BGM pack the stage header names (bgm_kind) |
+| `001BE678` | Script_PlayStream | 2 | starts stream slot args[0]/args[1] once, then waits for the stream command and resumes the stream |
 | `001BE6D8` | script_op_stop_effect | 0 | inherited from the handover, not reviewed |
 | `001BE700` | script_get_target_entity | 0 | inherited from the handover, not reviewed |
 | `001BE7A0` | script_op_stop | 0 | inherited from the handover, not reviewed |
