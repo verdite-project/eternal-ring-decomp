@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 139 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 140 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -260,6 +260,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001649F8` | `func_001649F8` - -> `Sound_UpdateSeVoices` 2 | per frame over se_voice_slots: ends one-shots after 10 frames, keeps 3D voices volume/pan/bend from func_001768F0 (note on, controls, note off), fades state-100 voices by 4 |
 | 2026-12-10 | `00161CB8` | `func_00161CB8` - -> `Particle_UpdateFadingToss` 2 | the toss kind step (ParticleWorkToss): moves by vel, gravity on vel[1], shrinks the scale, orients to the velocity, then Particle_FadeColorInOut |
 | 2026-12-10 | `00161E00` | `effect_fx_orient_from_vel` 0 -> `Particle_OrientToVelocity` 2 | sets rot from the toss velocity (yaw atan2 x/z, pitch atan2 -y/xz) plus a quarter turn unless flag 0x100 |
+| 2026-12-10 | `00132278` | `func_00132278` - -> `ActorDebug_RunMenu` 2 | steps a cursor over the five-line actor_debug_menu table with the debug pad and starts the chosen line step handler on confirm |
 
 ## Functions
 
@@ -620,6 +621,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001321E8` | entity_act_e_deactivate | 0 | inherited from the handover, not reviewed |
 | `00132200` | entity_w48_i_init_debug_mode | 0 | inherited from the handover, not reviewed |
 | `00132268` | entity_act_e_init_health | 0 | inherited from the handover, not reviewed |
+| `00132278` | ActorDebug_RunMenu | 2 | steps a cursor over the five-line actor_debug_menu table with the debug pad and starts the chosen line step handler on confirm |
 | `00132340` | entity_act_e_debug_motion_stub | 0 | inherited from the handover, not reviewed |
 | `00132348` | entity_act_e_debug_sound_test | 0 | inherited from the handover, not reviewed |
 | `00132480` | entity_act_e_debug_transform_tuner | 0 | inherited from the handover, not reviewed |

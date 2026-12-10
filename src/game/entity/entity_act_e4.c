@@ -23,7 +23,7 @@ s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, EntityActEHitInfo *hit) {
         return 0;
     }
 
-    entity_w31_d_queue_step_handler(ctrl, func_00132278);
+    entity_w31_d_queue_step_handler(ctrl, ActorDebug_RunMenu);
 
     return 1;
 }

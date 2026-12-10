@@ -14,7 +14,14 @@ typedef struct AimLimits {
     f32 yaw_max;
 } AimLimits;
 
+/* One line of the actor debug menu: its label and the step handler it starts. */
+typedef struct ActorDebugMenuEntry {
+    char *label;
+    ActorStepFn step;
+} ActorDebugMenuEntry;
+
 extern sceVu0FVECTOR D_0032F530;
+extern ActorDebugMenuEntry actor_debug_menu[5];
 
 void entity_act_a_set_boss_flag(void);
 void entity_act_a_scroll_tex_and_shift_vram(void);
@@ -128,7 +135,7 @@ void entity_act_e_init_targets(ActorCtrl *ctrl);
 void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl);
 void entity_act_e_deactivate(ActorCtrl *ctrl);
 void func_00131930(ActorCtrl *ctrl, ModelInstance *actor, u16 entity_id);
-void func_00132278(ActorCtrl *ctrl);
+void ActorDebug_RunMenu(ActorCtrl *ctrl);
 void func_001325E8(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Actor_ResyncPeers(ActorCtrl *ctrl);
 void func_00132A08(ActorCtrl *ctrl, ModelInstance *actor);

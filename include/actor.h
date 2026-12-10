@@ -416,6 +416,12 @@ typedef struct ActorWorkBoneFx {
     u8 pad_50[0x8];
 } ActorWorkBoneFx;
 
+typedef struct ActorWorkDebugMenu {
+    u8 pad_00[0x24];
+    s32 cursor;
+    u8 pad_28[0x30];
+} ActorWorkDebugMenu;
+
 typedef struct ActorAuxSfx {
     u8 pad_00[0x150];
     u8 sfx_params[11][2];

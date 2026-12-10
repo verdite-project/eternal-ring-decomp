@@ -66,6 +66,6 @@ void entity_act_e_debug_transform_tuner(ActorCtrl *ctrl, ModelInstance *actor) {
     actor->rot[1] = (D_0035C494 * rad_scale) / 180.0f;
     actor->rot[2] = (D_0035C498 * rad_scale) / 180.0f;
     if ((pad_debug_buttons_held & pad_debug_buttons_pressed) & 0x4000) {
-        entity_w31_d_queue_step_handler(ctrl, func_00132278);
+        entity_w31_d_queue_step_handler(ctrl, ActorDebug_RunMenu);
     }
 }
