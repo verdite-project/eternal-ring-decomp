@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 80 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 152 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 153 |
 | 1 | subsystem clear, exact role guessed | 3 |
 | 0 | best guess | 1818 |
 
@@ -273,6 +273,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00134488` | `func_00134488` - -> `Player_AlertParentNearby` 2 | when the target, or failing that another living actor, is within 150 XZ and 1 unit of height, passes its position to player_alert_parent |
 | 2026-12-10 | `0015A800` | `func_0015A800` - -> `Particle_InitGrowTumble` 2 | Init callback of particle kind 18 (init table D_00330738): grow per frame from scale[0] to scale[1] over the duration, pitch flipped, colour step over the fade span; its update spins all three angles |
 | 2026-12-10 | `0015A8B8` | `func_0015A8B8` - -> `Particle_UpdateGrowTumble` 2 | Update callback of particle kind 18 (update table D_00330830): grows on the axes axis_flags leaves free, adds spin[0..2] to rot[0..2] with the angle wrap, colour fade |
+| 2026-12-10 | `0015B070` | `func_0015B070` - -> `Particle_InitFlyGrowFlipPitch` 2 | Init callback of particle kind 21 (init table D_00330738): Particle_InitFlyGrow with sub_state 0 and rot[0] negated after pitch_idx is taken from it |
 
 ## Functions
 
@@ -1417,6 +1418,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015AB28` | enemy_act_b_ember_start | 0 | inherited from the handover, not reviewed |
 | `0015AB40` | Particle_UpdateJitterFall | 2 | kind 19 update: each frame puts the particle at a random point within radius of a centre on x and z, drops it by a growing fall speed, optionally rolls it at random, and ends it below the floor height or when a scale shrinks below zero |
 | `0015ACF8` | Particle_InitFlyGrow | 2 | kind 20 init: pitch and yaw indexes, growth per frame from scale[0] to scale[1], timer, colour step |
+| `0015B070` | Particle_InitFlyGrowFlipPitch | 2 | Init callback of particle kind 21 (init table D_00330738): Particle_InitFlyGrow with sub_state 0 and rot[0] negated after pitch_idx is taken from it |
 | `0015B178` | enemy_w44_i_noop | 0 | inherited from the handover, not reviewed |
 | `0015B638` | enemy_w39_a_activate_timer_a | 0 | inherited from the handover, not reviewed |
 | `0015B650` | enemy_w39_a_steer_orbit_step | 0 | inherited from the handover, not reviewed |

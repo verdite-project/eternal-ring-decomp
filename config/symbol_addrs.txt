@@ -1816,6 +1816,7 @@ Particle_UpdateGrowTumble = 0x0015A8B8; // type:func
 enemy_act_b_ember_start = 0x0015AB28; // type:func
 Particle_UpdateJitterFall = 0x0015AB40; // type:func
 Particle_InitFlyGrow = 0x0015ACF8; // type:func
+Particle_InitFlyGrowFlipPitch = 0x0015B070; // type:func
 enemy_w44_i_noop = 0x0015B178; // type:func
 enemy_w39_a_activate_timer_a = 0x0015B638; // type:func
 enemy_w39_a_steer_orbit_step = 0x0015B650; // type:func
