@@ -27,8 +27,8 @@ void enemy_act_c_wait_step(ActorCtrl *ctrl, ModelInstance *actor) {
 
     if (entity_act_c_blend_channels(ctrl, 3, 9, ctrl->step_timer, 0xA, 0, 0.1f) != 0) {
         if (entity_motion_op_ba30(actor, 9) != 0) {
-            entity_w41_b_set_band_step_handler(ctrl, enemy_act_c_lunge, func_00154DD8,
-                    func_00154DD8, func_00154DD8, enemy_act_c_idle_turn);
+            entity_w41_b_set_band_step_handler(ctrl, enemy_act_c_lunge, Strafe_HopAroundTarget,
+                    Strafe_HopAroundTarget, Strafe_HopAroundTarget, enemy_act_c_idle_turn);
         }
 
         if (actor->bones[0].frame_timer >= 0x28U) {
@@ -48,7 +48,7 @@ void enemy_act_c_idle_turn(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 
     if (entity_w41_b_set_band_step_handler(
-                ctrl, enemy_act_c_lunge, func_00154DD8, func_00154DD8, func_00154DD8, NULL) != 0) {
+                ctrl, enemy_act_c_lunge, Strafe_HopAroundTarget, Strafe_HopAroundTarget, Strafe_HopAroundTarget, NULL) != 0) {
         return;
     }
 
@@ -63,6 +63,6 @@ void enemy_act_c_idle_turn(ActorCtrl *ctrl, ModelInstance *actor) {
     ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0]++;
     if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkLinked)->turn_start_yaw, delta_yaw,
                 ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0], 0x28) != 0) {
-        entity_w31_d_queue_step_handler(ctrl, func_00154DD8);
+        entity_w31_d_queue_step_handler(ctrl, Strafe_HopAroundTarget);
     }
 }

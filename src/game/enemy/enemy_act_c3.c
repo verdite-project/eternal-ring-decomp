@@ -42,7 +42,7 @@ void enemy_act_c_on_state_change(ActorCtrl *ctrl) {
 
     if (handler == enemy_act_c_init) {
         entity_w31_d_queue_step_handler(ctrl, enemy_act_c_wait_step);
-    } else if (handler == func_001554F8) {
+    } else if (handler == HomeReturn_WalkHome) {
         entity_w31_d_queue_step_handler(ctrl, enemy_act_c_idle_turn);
     }
 }
@@ -71,7 +71,7 @@ s32 enemy_act_c_check_linked_los(ActorCtrl *ctrl) {
     }
 
     handler = enemy_act_c_get_linked_handler(ctrl);
-    if (handler == func_001554F8) {
+    if (handler == HomeReturn_WalkHome) {
         return 1;
     }
 

@@ -11,8 +11,8 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 81 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 168 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 82 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 170 |
 | 1 | subsystem clear, exact role guessed | 5 |
 | 0 | best guess | 1818 |
 
@@ -292,6 +292,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00157718` | `func_00157718` - -> `WindZone_Init` 2 | Sets wind_zone_think as the update callback and queues wind_zone_setup as the first step of a wind zone controller. |
 | 2026-12-10 | `001578D8` | `func_001578D8` - -> `WindZone_CalcPush` 3 | Scales the zone facing by strength times the linear falloff over depth and half width of the camera position in the zone; 0 when the camera is outside. |
 | 2026-12-10 | `001577C0` | `func_001577C0` - -> `WindZone_PushCamera` 2 | Step of a wind zone: adds the push from WindZone_CalcPush to game_camera.pos x/z, damps the drift; the debug button queues wind_zone_setup again. |
+| 2026-12-10 | `00154DD8` | `func_00154DD8` - -> `Strafe_HopAroundTarget` 2 | Step of an enemy that hops sideways around its target on animation frames 19/47, damps its velocity between hops and on frames 9/34 counts the hops down and picks lunge, watch or walk-home steps. |
+| 2026-12-10 | `001551E8` | `func_001551E8` - -> `HomeReturn_WatchTarget` 2 | Step that turns to keep facing the target and after home_return_watch_time frames (or when the linked handler is the walk home) queues the walk back home. |
+| 2026-12-10 | `001554F8` | `func_001554F8` - -> `HomeReturn_WalkHome` 3 | Step that turns toward anchor_pos, walks there until within 300 units, turns half a circle and queues enemy_act_c_init. |
 
 ## Functions
 
@@ -1338,7 +1341,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00154B38` | enemy_act_c_init | 0 | inherited from the handover, not reviewed |
 | `00154BD0` | enemy_act_c_wait_step | 0 | inherited from the handover, not reviewed |
 | `00154CA8` | enemy_act_c_idle_turn | 0 | inherited from the handover, not reviewed |
+| `00154DD8` | Strafe_HopAroundTarget | 2 | Step of an enemy that hops sideways around its target on animation frames 19/47, damps its velocity between hops and on frames 9/34 counts the hops down and picks lunge, watch or walk-home steps. |
 | `001550C8` | enemy_act_c_hover_wait | 0 | inherited from the handover, not reviewed |
+| `001551E8` | HomeReturn_WatchTarget | 2 | Step that turns to keep facing the target and after home_return_watch_time frames (or when the linked handler is the walk home) queues the walk back home. |
+| `001554F8` | HomeReturn_WalkHome | 3 | Step that turns toward anchor_pos, walks there until within 300 units, turns half a circle and queues enemy_act_c_init. |
 | `00155820` | enemy_act_c_lunge | 0 | inherited from the handover, not reviewed |
 | `00155930` | enemy_act_c_on_hit | 0 | inherited from the handover, not reviewed |
 | `00155978` | enemy_act_c_on_state_change | 0 | inherited from the handover, not reviewed |

@@ -29,10 +29,10 @@ void enemy_act_c_hover_wait(ActorCtrl *ctrl) {
         case 1:
         case 2:
         case 3:
-            entity_w31_d_queue_step_handler(ctrl, func_00154DD8);
+            entity_w31_d_queue_step_handler(ctrl, Strafe_HopAroundTarget);
             break;
         case 4:
-            entity_w31_d_queue_step_handler(ctrl, func_001554F8);
+            entity_w31_d_queue_step_handler(ctrl, HomeReturn_WalkHome);
             break;
         }
     }

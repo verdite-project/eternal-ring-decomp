@@ -435,6 +435,17 @@ typedef struct ActorWorkDebugPlace {
     u8 pad_40[0x18];
 } ActorWorkDebugPlace;
 
+/* An enemy that strafes around its target in hops: the hops left and the factor its velocity
+   keeps per frame between hops (Strafe_HopAroundTarget). */
+typedef struct ActorWorkStrafe {
+    u8 pad_00[0xF];
+    s8 track_target;
+    s32 hops_left;
+    u8 pad_14[0x1C];
+    f32 damping;
+    u8 pad_34[0x24];
+} ActorWorkStrafe;
+
 /* The wind zone (wind_zone_*): the push strength at its source, the half width of the zone
    and its depth along the zone's facing (the push falls off linearly across both), and the
    drift it has given the camera, slowed every frame. */
