@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 148 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 371 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 372 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
@@ -679,6 +679,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00118FF8` | `func_00118FF8` - -> `Stage_LoadLightAndFog` 2 | Called by Stage_BeginPlay: builds the four GS clear RGBAQ words and the colour matrix rows from the stage header, keeps the base light and colour matrices for the time-of-day blend, loads the light matrix rows and saves the clear colour, fog vector and fog colour that ScriptOp_RestoreStageColors restores. |
 | 2026-12-10 | `001014F8` | `func_001014F8` - -> `GamePad_Update` 3 | Each frame reads the pad mode, requests analog or pressure mode as the pressure option wants, copies the pad report (zeroed when no pad) and counts down the rumble |
 | 2026-12-10 | `001032D8` | `func_001032D8` - -> `McSave_RunUnformatLoop` 2 | Shows the memory card screen and steps McSave_UpdateUnformat every frame (pad poll, sound, GS sync, frame counter in mc_save_work) until it returns -1 |
+| 2026-12-10 | `00101A58` | `func_00101A58` - -> `RingMenu_Run` 2 | main calls it to open the ring menu (mode 0 or 1); it runs RingMenu_Init then frames of RingMenu_Update until that returns -1 or -2, saving and restoring the display frame buffer pages around it |
 
 ## Functions
 
@@ -703,6 +704,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001017B0` | Boot_LoadCommonArchive | 0 | inherited from the handover, not reviewed (handover note: loads archive 4 into buffer and binds common resource table pointers) |
 | `00101898` | System_ClearWorkBuffers | 0 | inherited from the handover, not reviewed (handover note: clears game work buffers and resets 256 entity model slot texture states) |
 | `00101A50` | System_UnusedStub | 0 | inherited from the handover, not reviewed (handover note: no-op system init stub) |
+| `00101A58` | RingMenu_Run | 2 | main calls it to open the ring menu (mode 0 or 1); it runs RingMenu_Init then frames of RingMenu_Update until that returns -1 or -2, saving and restoring the display frame buffer pages around it |
 | `00101C00` | core_w44_b_draw_menu_overlay | 0 | inherited from the handover, not reviewed |
 | `00101CC0` | Vram_SaveTexturePages | 0 | inherited from the handover, not reviewed (handover note: stores GS VRAM pages 0x2640 and 0x3C40 to EE RAM) |
 | `00101DC8` | Vram_RestoreTexturePages | 0 | inherited from the handover, not reviewed (handover note: restores GS VRAM pages 0x2640 and 0x3C40 from EE RAM) |

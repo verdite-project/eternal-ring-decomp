@@ -128,6 +128,8 @@ typedef void (*RingMenuStateFn)(void);
 extern RingMenuWork ring_menu_work;
 extern RingMenuStateFn ring_menu_state_handlers[];
 extern RingMenuBuffer *ring_menu_buffer;
+/* the RingMenuBuffer the ring menu loop hands to RingMenu_Init */
+extern RingMenuBuffer ring_menu_storage;
 extern RingMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
 extern RingDef *spell_entry_table;
@@ -169,6 +171,7 @@ void ring_update_prompt_param(s32 slot_idx, s32 item_id, f32 scale);
 void ring_format_item_code(s32 param0, s32 param1, s8 *suffix, s32 code_num);
 void RingMenu_Init(s32 mode, void *buffer);
 s32 RingMenu_Update(void);
+s32 RingMenu_Run(s32 mode);
 void ring_draw_menu_prompts(void);
 void RingMenu_BuildCategoryList(s32 category, s32 skip_equipped);
 void ring_build_owned_list(void);

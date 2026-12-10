@@ -852,6 +852,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   differ); written `*&pad_report.held` (`PAD_REPORT_HELD`, `game/input.h`) it matches. Outside a
   loop both spellings give the same code (`Movie_PlayStream`).
 
+- A `long long` GS register word read for its low bits (`game_dbuff.disp[0].dispfb & 0x1FF` into an
+  `s32`) is `lw` in retail only when the source narrows first: `(s32)game_dbuff.disp[0].dispfb & 0x1FF`.
+  Without the cast it is `ld`, then `dsll32`/`dsra32` copies and one more saved register
+  (core/ring_menu_loop.c). The same loop wanted `GamePad_Update` called unprototyped: with the
+  prototype the following `lhu` of `pad_report.held` took `$2`, retail has `$3`.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`

@@ -164,7 +164,8 @@ typedef struct PlayerRenderWork {
     u8 pad_1B4[4];
     s16 rumble_power;
     s16 rumble_timer;
-    u8 pad_1BC[0x44];
+    s16 unk_1BC; /* counted down once per ring menu frame */
+    u8 pad_1BE[0x42];
 } PlayerRenderWork;
 
 extern PlayerRenderWork player_render_work;
