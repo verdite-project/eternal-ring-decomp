@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 92 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 93 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 204 |
 | 1 | subsystem clear, exact role guessed | 12 |
 | 0 | best guess | 1815 |
@@ -346,6 +346,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0012EBB0` | `func_0012EBB0` - -> `Matrix_ToEulerZYX` 2 | As Matrix_ToEulerYZX with the Z angle taken first (atan2f of the X axis in the XY plane) and the Y angle second; when the X axis points backwards the angles are flipped by PI. |
 | 2026-12-10 | `0012A8C8` | `func_0012A8C8` - -> `Inventory_AddItem` 2 | script op passes item id and count; adds count to the item, ring, ring-stock or magic table by id range and clamps 0..99 |
 | 2026-12-10 | `0012A658` | `func_0012A658` - -> `ItemDrop_Update` 2 | Called every frame from main: moves the falling item drops (item_drops, spawned by func_0012A450 when an enemy dies) and bounces them on the floor, then shows or hides the stage item models from their taken bits. |
+| 2026-12-10 | `0012B240` | `func_0012B240` - -> `Actor_AdvanceAnim` 3 | Advances the frame timer of every bone in the channel mask by frame_step, eases the bone toward the Hermite-interpolated keyframe pose by blend, and loops or holds a clip that ran out. |
 
 ## Functions
 
@@ -535,6 +536,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012B208` | entity_act_c_advance_ctrl | 0 | inherited from the handover, not reviewed |
 | `0012B218` | entity_act_c_step_ctrl_masked | 0 | inherited from the handover, not reviewed |
 | `0012B238` | entity_act_c_step_ctrl | 0 | inherited from the handover, not reviewed |
+| `0012B240` | Actor_AdvanceAnim | 3 | Advances the frame timer of every bone in the channel mask by frame_step, eases the bone toward the Hermite-interpolated keyframe pose by blend, and loops or holds a clip that ran out. |
 | `0012B540` | Actor_PlayAnim | 3 | Checks the id against the bank clip count, sets the channel loop/active bits and channel anim, and restarts every bone of the channel at keyframe 0 (entity_act_c_try_play_anim plays through it). |
 | `0012B5F8` | entity_act_c_seek_anim | 0 | inherited from the handover, not reviewed |
 | `0012B6B0` | entity_act_c_try_play_anim | 0 | inherited from the handover, not reviewed |

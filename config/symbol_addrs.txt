@@ -861,6 +861,7 @@ entity_act_c_advance_ctrl_masked = 0x0012B1F0; // type:func
 entity_act_c_advance_ctrl = 0x0012B208; // type:func
 entity_act_c_step_ctrl_masked = 0x0012B218; // type:func
 entity_act_c_step_ctrl = 0x0012B238; // type:func
+Actor_AdvanceAnim = 0x0012B240; // type:func
 Actor_PlayAnim = 0x0012B540; // type:func
 entity_act_c_seek_anim = 0x0012B5F8; // type:func
 entity_act_c_try_play_anim = 0x0012B6B0; // type:func

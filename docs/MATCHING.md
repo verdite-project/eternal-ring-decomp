@@ -284,7 +284,15 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   matches either way. The callee's own register allocation can show it too:
   `Actor_AimBoneAtTarget` (`actor_aim_bone.c`) gives `bone_idx` and `rates` retail's saved
   registers only with `f32 height` declared before `f32 *rates` (4 of 33 differ otherwise; the
-  parameter order decides the tie between two equally used pseudos).
+  parameter order decides the tie between two equally used pseudos). It also moves the entry
+  copies of the parameters: `Actor_AdvanceAnim` (`anim_play.c`) spills its `frame_step` to the
+  stack after the anim bank only with `f32 blend` declared before `s32 frame_step` (4 of 191
+  differ otherwise); its two callers in `entity_act_c.c` compile the same either way.
+- **A float argument of a call made without a prototype goes over as a double, and
+  `CALL_UNPROTOTYPED` with an `f64` parameter gives the same code.** `Actor_AdvanceAnim` passes
+  the blend factor to `tex_ops_a_hermite_blend` through the float-to-double conversion;
+  `CALL_UNPROTOTYPED(void, tex_ops_a_hermite_blend, (f32 *, f32 *, f32 *, f32 *, f32 *, f64))`
+  matches and is clang-clean, where an empty `()` parameter list gets two clang warnings.
 
 - **Identical stores at the end of both arms of an `if` are merged by cross-jumping, so retail
   shows them once after the join.** `Particle_UpdateFlyDir` (`particle_fly_fade.c`) subtracts

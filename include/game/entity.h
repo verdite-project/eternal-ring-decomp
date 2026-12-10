@@ -116,7 +116,7 @@ void Bone_AimAtPoint(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *ta
         AimLimits *limits, f32 rate);
 void Bone_AimAtPointDeg(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         f32 *limits_deg, f32 rate, f32 pitch_offset);
-void func_0012B240(ModelInstance *actor, s32 channel_mask, s32 step_delta, f32 blend_alpha);
+void Actor_AdvanceAnim(ModelInstance *actor, s32 channel_mask, f32 blend, s32 frame_step);
 s32 Aim_ClampDirection(
         f32 *out_vec, f32 *in_vec, f32 pitch_min, f32 pitch_max, f32 yaw_min, f32 yaw_max);
 void Actor_ResetAnimPose(ModelInstance *actor);
