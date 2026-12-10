@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/core.h"
 #include "item/item_w29_c.h"
 #include "game/gfx.h"
 #include "game/item.h"
@@ -7,7 +8,7 @@
 #include "game/ui.h"
 
 void item_w29_c_load_stage_data(void *dst_buf, s32 stage_id) {
-    func_001C16C0(stage_id + 0x320, dst_buf, 0, 1);
+    CdArchive_ReadEntry(stage_id + 0x320, dst_buf, 0, 1);
 }
 
 void item_w29_c_init_stage_model(ItemW29CModelInstance *model, u8 *model_buf, s32 anim_slot) {
@@ -34,7 +35,7 @@ void item_w29_c_load_se_voice_bank(void) {
 
     (void)reserved;
     pack = (ItemW29CVoicePack *)((memory_main_pool_addr & 0xFFFFFF00U) + 0x100);
-    func_001C16C0(2, pack, 0, 1);
+    CdArchive_ReadEntry(2, pack, 0, 1);
     FlushCache(0);
     bgm_driver_state->se_voice = SoundDriver_LoadVoice(4, (s32)((u8 *)pack + pack->header_offset),
             pack->header_size, (s32)((u8 *)pack + pack->sample_offset), pack->sample_size, 0);

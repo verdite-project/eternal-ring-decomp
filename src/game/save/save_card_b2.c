@@ -1,5 +1,6 @@
 /* Scripted bone/trig opcodes and CD archive initialization/read helpers. */
 #include "common.h"
+#include "game/core.h"
 #include "save/save_card_b.h"
 #include "game/save.h"
 #include "game/script.h"

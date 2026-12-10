@@ -2784,6 +2784,7 @@ save_card_b_cd_search_file = 0x001C1580; // type:func
 save_card_b_cd_seek_entry = 0x001C15D0; // type:func
 save_card_b_cd_seek_last = 0x001C1610; // type:func
 save_card_b_cd_read_header = 0x001C1630; // type:func
+CdArchive_ReadEntry = 0x001C16C0; // type:func
 CdArchive_PollSync = 0x001C17D0; // type:func
 CdArchive_UpdateRead = 0x001C17F0; // type:func
 CdArchive_WaitAll = 0x001C1880; // type:func

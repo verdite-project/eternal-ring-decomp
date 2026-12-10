@@ -10,12 +10,13 @@
 #include "sdk/libsdr.h"
 #include "sdk/sifrpc.h"
 #include "game/save.h"
+#include "game/ui.h"
 
 /* Boots IOP drivers, mounts ERDATA.BIN, and resets PS2 GS, DMAC, VIF/VU, MC, and audio hardware. */
 void Boot_InitHardware(void) {
     Boot_InitIopAndModules();
     save_card_b_cd_search_file("\\ERDATA.BIN;1");
-    save_card_b_cd_read_header(cd_archive_state[0], cd_archive_entries);
+    save_card_b_cd_read_header(cd_archive_state.base_lsn, cd_archive_entries);
     sceMcInit();
     sceDevVif0Reset();
     sceDevVu0Reset();

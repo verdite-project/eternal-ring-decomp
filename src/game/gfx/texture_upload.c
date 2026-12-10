@@ -4,6 +4,7 @@
 #include "core/guard_stubs.h"
 #include "sdk/eeregs.h"
 #include "sdk/eekernel.h"
+#include "game/core.h"
 #include "game/gfx.h"
 #include "game/ui.h"
 
@@ -63,7 +64,7 @@ u8 *Texture_UploadTableMode1(int guard_flag, u8 *base, int upload) {
 
     cursor = base;
     header = (TextureTableHeader *)cursor;
-    func_001C16C0(guard_flag, cursor, 0, 1);
+    CdArchive_ReadEntry(guard_flag, cursor, 0, 1);
     CdArchive_WaitAll();
     cursor += sizeof(TextureTableHeader);
     entry = (TextureTableEntry *)cursor;

@@ -1,5 +1,6 @@
 /* Font state reset, data loading, and GS glyph texture upload helpers. */
 #include "common.h"
+#include "game/core.h"
 #include "sdk/eeregs.h"
 #include "item/item_act_h.h"
 #include "sdk/libgraph.h"
@@ -16,7 +17,7 @@ void item_act_h_reset_font_state(void) {
 
 void item_act_h_init_font_data(u8 *font_buf) {
     Texture_UploadTableMode1(6, stage_asset_buf_a, 1);
-    func_001C16C0(5, icon_images, 0, 0);
+    CdArchive_ReadEntry(5, icon_images, 0, 0);
     CdArchive_WaitAll();
     D_0035C540 = font_buf;
     D_0035C548 = 0;

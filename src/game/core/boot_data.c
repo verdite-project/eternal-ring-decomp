@@ -33,7 +33,7 @@ void Boot_LoadCommonArchive(u8 *archive_buf) {
     CommonArchiveEntry *entry_cursor;
     s32 entry_index;
 
-    func_001C16C0(4, archive_buf, 0, 1);
+    CdArchive_ReadEntry(4, archive_buf, 0, 1);
     header = (CommonArchiveHeader *)archive_buf;
     entry_cursor = (CommonArchiveEntry *)(header + 1);
     for (entry_index = 0; entry_index < header->entry_count; entry_index++) {

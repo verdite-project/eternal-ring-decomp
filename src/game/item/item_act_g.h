@@ -11,13 +11,6 @@ typedef struct {
 } ItemActGCdReq;
 
 typedef struct {
-    u8 pad_00[0x24]; /* 0x00 */
-    s32 active_entry; /* 0x24 */
-    s32 sector_count; /* 0x28 */
-    s32 last_completed; /* 0x2C */
-} ItemActGCdArchive;
-
-typedef struct {
     f32 x; /* 0x00 */
     f32 y; /* 0x04 */
     f32 z; /* 0x08 */
@@ -40,7 +33,6 @@ typedef struct ItemActGParticle {
 
 typedef void (*ItemActGParticleInitFn)(ItemActGParticle *particle);
 
-extern ItemActGCdArchive cd_archive_state;
 extern ItemActGParticleInitFn D_00349640[];
 extern const s8 D_003559B0[];
 extern ItemActGParticle *D_0035B8D8;

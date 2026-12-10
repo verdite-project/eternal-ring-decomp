@@ -5,7 +5,30 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "game_work.h"
+#include "sdk/libcdvd.h"
 
+/* One file of the CD archive (its table is read at boot): sector offset from the archive start
+   and its length in sectors. */
+typedef struct {
+    u32 offset;
+    u32 sectors;
+} CdArchiveEntry;
+
+/* The CD archive reader: the archive's first sector (sceCdlFILE at the start), the read mode,
+   the entry being read (index + 1, 0 when idle), its sector count, the last entry finished and
+   the destination buffer. */
+typedef struct {
+    u32 base_lsn;
+    u8 pad_04[0x1C];
+    sceCdRMode read_mode;
+    s32 active_entry;
+    s32 sector_count;
+    s32 last_completed;
+    void *read_buf;
+} CdArchiveState;
+
+extern CdArchiveState cd_archive_state;
+extern CdArchiveEntry cd_archive_entries[];
 extern u8 *stage_asset_buf_a;
 extern u32 game_frame_counter;
 
@@ -142,4 +165,5 @@ void func_00115700(ModelInstance *slot, u8 *packet_end, Vec4 *color);
 void func_00110C00(s32 param0, s32 param1, s32 param2);
 void func_00119458(s32 param);
 ActorCtrl *func_00111348(f32 *pos, f32 *out_pos, f32 range);
+s32 CdArchive_ReadEntry(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 #endif

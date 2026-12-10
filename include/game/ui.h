@@ -59,7 +59,6 @@ void ui_menu_effect_step_back_by_rot(f32 *pos, f32 *rot);
 s32 CdArchive_PollSync(void);
 s32 CdArchive_UpdateRead(void);
 void CdArchive_WaitAll(void);
-s32 func_001C16C0(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 void McSave_InitWork(s32 port, s32 mode);
 s32 McSave_RequestCardInfo(void);
 s32 McSave_RequestDir(void);

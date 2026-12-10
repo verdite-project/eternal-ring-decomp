@@ -1,5 +1,6 @@
 /* CD stream request helpers, no-op stubs, and sine-eased point interpolation. */
 #include "common.h"
+#include "game/core.h"
 #include "item/item_act_g.h"
 #include "game/item.h"
 #include "sdk/math.h"
@@ -20,7 +21,7 @@ void item_act_g_request_cd_read(s32 entry_id, void *dst_buf) {
     if (cd_archive_state.active_entry == 0) {
         item_cd_req.dst_buf = dst_buf;
         item_cd_req.state = 2;
-        func_001C16C0(entry_id, dst_buf, 0, 0);
+        CdArchive_ReadEntry(entry_id, dst_buf, 0, 0);
 
         return;
     }
@@ -40,7 +41,7 @@ s32 item_act_g_poll_cd_read(void) {
     case 1:
         if (cd_archive_state.active_entry == 0) {
             item_cd_req.state = 2;
-            func_001C16C0(item_cd_req.entry_id, item_cd_req.dst_buf, 0, 0);
+            CdArchive_ReadEntry(item_cd_req.entry_id, item_cd_req.dst_buf, 0, 0);
         }
 
         break;

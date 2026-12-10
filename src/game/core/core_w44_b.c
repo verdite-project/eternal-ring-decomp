@@ -20,7 +20,7 @@ void core_w44_b_init_stage_resources(void) {
     for (slot_idx = 0; slot_idx < 5; slot_idx++) {
         entry = &spell_entry_table[game_work_state.equipped_rings[slot_idx]];
         if (entry->load_flag > 0) {
-            func_001C16C0(entry->spell_idx + 0x5DC, stage_asset_buf_a, 1, 1);
+            CdArchive_ReadEntry(entry->spell_idx + 0x5DC, stage_asset_buf_a, 1, 1);
             func_001122E8(stage_asset_buf_a, slot_idx);
         }
     }

@@ -6,21 +6,7 @@
 #include "core/memory.h"
 #include "sdk/libcdvd.h"
 #include "sdk/libmc.h"
-
-typedef struct {
-    u32 offset; /* 0x00 */
-    u32 sectors; /* 0x04 */
-} CdArchiveEntry;
-
-typedef struct {
-    u32 base_lsn; /* 0x00 */
-    u8 pad_04[0x1C]; /* 0x04 */
-    sceCdRMode read_mode; /* 0x20 */
-    s32 active_entry; /* 0x24 */
-    s32 sector_count; /* 0x28 */
-    s32 last_completed; /* 0x2C */
-    void *read_buf; /* 0x30 */
-} CdArchiveState;
+#include "game/ui.h"
 
 typedef struct {
     s32 frame_counter; /* 0x000 */
@@ -55,8 +41,6 @@ typedef struct {
     u8 pad_4C4[0x3C]; /* 0x4C4 */
 } McSaveWork;
 
-extern CdArchiveState cd_archive_state;
-extern CdArchiveEntry cd_archive_entries[];
 extern McSaveWork mc_save_work;
 extern u8 D_00356550[];
 

@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 116 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 117 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 311 |
 | 1 | subsystem clear, exact role guessed | 110 |
 | 0 | best guess | 1815 |
@@ -575,6 +575,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C0900` | `func_001C0900` - -> `ScriptCameraAim_Step` 2 | Adds the aim command pitch and yaw steps to game_camera.rot each frame and snaps to the target when ScriptCameraAim_GetRemainingSq is within the tolerance operand. |
 | 2026-12-10 | `001C05E8` | `func_001C05E8` - -> `ScriptOp_AimCameraAtEntity` 3 | Starts a camera aim at the script target entity position (minus a height operand) with ScriptCameraAim_Start, then steps it with ScriptCameraAim_Step. |
 | 2026-12-10 | `001BF418` | `func_001BF418` - -> `ScriptOp_RestoreStageColors` 2 | Copies stage_fog_color back into stage_control and rebuilds the four GS clear RGBAQ words from stage_clear_color, both filled at stage load by func_00118FF8. |
+| 2026-12-10 | `001C16C0` | `func_001C16C0` - -> `CdArchive_ReadEntry` 3 | sets the busy count and active entry, calls sceCdRead at the archive base LSN plus entry offset for the entry sector count into the buffer, optionally sceCdSync then clears the busy state |
 
 ## Functions
 
@@ -2687,6 +2688,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C15D0` | save_card_b_cd_seek_entry | 0 | inherited from the handover, not reviewed |
 | `001C1610` | save_card_b_cd_seek_last | 0 | inherited from the handover, not reviewed |
 | `001C1630` | save_card_b_cd_read_header | 0 | inherited from the handover, not reviewed |
+| `001C16C0` | CdArchive_ReadEntry | 3 | sets the busy count and active entry, calls sceCdRead at the archive base LSN plus entry offset for the entry sector count into the buffer, optionally sceCdSync then clears the busy state |
 | `001C17D0` | CdArchive_PollSync | 0 | inherited from the handover, not reviewed |
 | `001C17F0` | CdArchive_UpdateRead | 0 | inherited from the handover, not reviewed |
 | `001C1880` | CdArchive_WaitAll | 0 | inherited from the handover, not reviewed |
