@@ -7,6 +7,7 @@
 #include "game/core.h"
 #include "sdk/math.h"
 #include "game/effect.h"
+#include "game/enemy.h"
 #include "game/entity.h"
 
 extern s32 func_0012C208(void *slot, s32 mode);
@@ -46,7 +47,7 @@ void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 3:
         if (entity_w31_d_scale_velocity_and_move(ctrl, D_0035BB28) <= D_0035BB2C) {
-            entity_w31_d_queue_step_handler(ctrl, func_0013DF90);
+            entity_w31_d_queue_step_handler(ctrl, PatrolFlyer_Engage);
         }
 
         if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {

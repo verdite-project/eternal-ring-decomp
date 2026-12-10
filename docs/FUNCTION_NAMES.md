@@ -12,8 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 84 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 183 |
-| 1 | subsystem clear, exact role guessed | 10 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 184 |
+| 1 | subsystem clear, exact role guessed | 11 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -315,6 +315,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00140C18` | `func_00140C18` - -> `PerchFlyer_TakeOff` 2 | band step after player_flyer_perch_wait: sets a goal height 200 below, backs off, eases pitch and turns the yaw half a circle over 30 frames, then hands over to player_flyer_dispatch |
 | 2026-12-10 | `0013CF78` | `func_0013CF78` - -> `PatrolBoss_Advance` 1 | mode-0 sub-step of collision_w29_d_update: plays channel animation b and moves forward (sound at frame 46) until the animation ends, then switches to the tracked sub mode |
 | 2026-12-10 | `0013CE28` | `func_0013CE28` - -> `PatrolBoss_Die` 2 | on_damage step of the collision_w47_i boss: waits for its active flag to clear, plays the death animation and sound, deactivates 60 frames after the animation ends |
+| 2026-12-10 | `0013DF90` | `func_0013DF90` - -> `PatrolFlyer_Engage` 1 | PatrolFlyer step queued by its hover step when it engages: strafes around the target (PatrolFlyer_PickStrafeSpeed), queues collision_w47_h_flyer_attack when close in height, returns to the hover step after a random 120-240 frames in range |
+| 2026-12-10 | `0013E2F0` | `func_0013E2F0` - -> `PatrolFlyer_PickStrafeSpeed` 2 | returns the given speed signed toward the side of the target; within 15 degrees of it the sign follows the nearest peer velocity or the own velocity instead |
 
 ## Functions
 
@@ -895,6 +897,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013D828` | collision_w31_f_reset_motion_timers | 0 | inherited from the handover, not reviewed |
 | `0013DBC0` | PatrolFlyer_Init | 1 | AI kind 15 init (kind init table): wing-flap flyer callbacks, home yaw from the actor, default clip and engage ranges, deactivates when the parent is dead, else queues its hover step around the anchor |
 | `0013DEE8` | collision_w36_b_should_engage_target | 0 | inherited from the handover, not reviewed |
+| `0013DF90` | PatrolFlyer_Engage | 1 | PatrolFlyer step queued by its hover step when it engages: strafes around the target (PatrolFlyer_PickStrafeSpeed), queues collision_w47_h_flyer_attack when close in height, returns to the hover step after a random 120-240 frames in range |
+| `0013E2F0` | PatrolFlyer_PickStrafeSpeed | 2 | returns the given speed signed toward the side of the target; within 15 degrees of it the sign follows the nearest peer velocity or the own velocity instead |
 | `0013E410` | collision_w47_h_flyer_attack | 0 | inherited from the handover, not reviewed |
 | `0013E678` | collision_act_a_wing_flap_update | 0 | inherited from the handover, not reviewed |
 | `0013E758` | collision_act_a_free_voice | 0 | inherited from the handover, not reviewed |
