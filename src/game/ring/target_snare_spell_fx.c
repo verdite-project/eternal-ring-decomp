@@ -2,6 +2,7 @@
 #include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
+#include "sdk/libvu0.h"
 #include "sdk/stdlib.h"
 #include "sdk/string.h"
 #include "game/core.h"
@@ -84,4 +85,16 @@ void TargetSnareSpell_SpawnSpinRing(Spell *spell, f32 scale_a, f32 scale_b) {
 }
 
 INCLUDE_ASM(func_001A75D0);
-INCLUDE_ASM(func_001A7BD0);
+
+void func_001A7BD0(Spell *spell) {
+    sceVu0FVECTOR rot = { 0.0f, spell->rot[1], 0.0f, 1.0f };
+    Vec4 scale = D_00355D80;
+    Vec4 color = effect_color_128_vec4;
+
+    effect_particle_params.life = 0x5A;
+    effect_particle_params.ctrl = 0;
+    effect_particle_params.fade = 0;
+    PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 0x10;
+    SPELL_WORK(spell, SpellWorkMove)->active_slot =
+            Particle_Spawn(0x78, 0xA, spell->pos, rot, scale.vec, color.vec);
+}

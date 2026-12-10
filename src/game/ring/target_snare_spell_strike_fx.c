@@ -58,7 +58,42 @@ void TargetSnareSpell_SpawnRings(Spell *spell) {
     Particle_Spawn(0x23, 0x12, spell_pos, rot, scale.vec, color.vec);
 }
 
-INCLUDE_ASM(func_001A7FD0);
+void func_001A7FD0(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    {
+        Vec4 scale = effect_scale_one_vec4;
+        Vec4 color = D_00355E30;
+
+        Vector_Copy(pos, spell->pos);
+        pos[1] -= 64.0f;
+        effect_particle_params.life = 0x5A;
+        effect_particle_params.fade = 0xA;
+        effect_particle_params.ctrl = 0;
+        PARTICLE_CTRL_BYTE(&effect_particle_params, 2) |= 4;
+        effect_particle_extra.unk_04 = effect_particle_extra.unk_08 = effect_particle_extra.unk_0C =
+                0.0f;
+        menu_spell_get_palette_color(effect_particle_extra.color, 4, 1.0f);
+        menu_spell_get_palette_color(color.vec, 4, 1.5f);
+        scale.vec[0] = 4.0f;
+        scale.vec[1] = 10.0f;
+        Particle_Spawn(0x29, 0x12, pos, rot, scale.vec, color.vec);
+        scale.vec[0] = 4.0f;
+        scale.vec[1] = 14.0f;
+        pos[1] -= 64.0f;
+        Particle_Spawn(0x29, 0x12, pos, rot, scale.vec, color.vec);
+        scale.vec[0] = 4.0f;
+        scale.vec[1] = 10.0f;
+        pos[1] -= 64.0f;
+        Particle_Spawn(0x29, 0x12, pos, rot, scale.vec, color.vec);
+    }
+}
+
 INCLUDE_ASM(func_001A81B0);
 
 void TargetSnareSpell_SpawnSpark(Spell *spell) {
