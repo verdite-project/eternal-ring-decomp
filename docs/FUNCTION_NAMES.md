@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 95 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 208 |
-| 1 | subsystem clear, exact role guessed | 12 |
+| 1 | subsystem clear, exact role guessed | 13 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -353,6 +353,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00160518` | `func_00160518` - -> `Particle_UpdateBolt` 2 | Kind 50 entry of the particle update table D_00330830 (Particle_InitBolt is its init); fades the palette colour in its last 30 frames and on the ParticleWorkBolt spawn frame spawns the next segment and possibly one branch |
 | 2026-12-10 | `00157B60` | `func_00157B60` - -> `EnemyDebugMenu_RunMainPage` 2 | enemy_debug_menu_init opens it as the first page and the other pages return to it on button 0x4000; moves the cursor over the nine lines of enemy_debug_menu_pages and opens the selected page on button 0x2000 |
 | 2026-12-10 | `00158AD8` | `func_00158AD8` - -> `Particle_Spawn` 3 | takes the first free slot of the 0x200-particle pool, zeroes it, sets kind/model/pos/rot/scale/colour, copies effect_particle_params and calls the kind init callback; returns the particle or NULL |
+| 2026-12-10 | `00156178` | `func_00156178` - -> `Wyvern_FlyToGoalAndLand` 1 | step handler: turns toward the target or swims to the goal at 0x30/0x34/0x54, plays the land animation (anim 9) with a landing hit, folds the wings (anim 8), then queues enemy_w41_e_wyvern_combo_step |
 
 ## Functions
 
@@ -1465,6 +1466,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00155C98` | enemy_w30_a_enter_wyvern_init | 0 | inherited from the handover, not reviewed |
 | `00155ED8` | enemy_w30_a_wyvern_alert | 0 | inherited from the handover, not reviewed |
 | `00155F50` | enemy_w30_a_wyvern_chase | 0 | inherited from the handover, not reviewed |
+| `00156178` | Wyvern_FlyToGoalAndLand | 1 | step handler: turns toward the target or swims to the goal at 0x30/0x34/0x54, plays the land animation (anim 9) with a landing hit, folds the wings (anim 8), then queues enemy_w41_e_wyvern_combo_step |
 | `00156420` | enemy_w41_e_wyvern_combo_step | 0 | inherited from the handover, not reviewed |
 | `00156678` | enemy_w37_j_wyvern_sweep_step | 0 | inherited from the handover, not reviewed |
 | `00156A10` | enemy_wyvern_check_hit_range | 0 | inherited from the handover, not reviewed |

@@ -17,7 +17,7 @@ void enemy_w30_a_wyvern_alert(ActorCtrl *ctrl) {
             }
         }
     } else {
-        entity_w31_d_call_step_handler(ctrl, func_00156178);
+        entity_w31_d_call_step_handler(ctrl, Wyvern_FlyToGoalAndLand);
     }
 }
 
@@ -41,7 +41,7 @@ void enemy_w30_a_wyvern_chase(ActorCtrl *ctrl) {
             enemy_wyvern_reset_swim(ctrl);
             ctrl->step_state = 2;
         } else if (band == 0) {
-            entity_w31_d_queue_step_handler(ctrl, func_00156178);
+            entity_w31_d_queue_step_handler(ctrl, Wyvern_FlyToGoalAndLand);
         } else if (ctrl->step_timer > ctrl->wait_timer) {
             enemy_wyvern_check_dead(ctrl);
         }
@@ -69,7 +69,7 @@ void enemy_w30_a_wyvern_chase(ActorCtrl *ctrl) {
 
     if (ACTOR_WORK(ctrl, ActorWorkLinked)->turn_count >= 6 && ctrl->step_state == 1) {
         if (band == 0) {
-            entity_w31_d_queue_step_handler(ctrl, func_00156178);
+            entity_w31_d_queue_step_handler(ctrl, Wyvern_FlyToGoalAndLand);
         } else {
             entity_w31_d_queue_step_handler(ctrl, enemy_w37_j_wyvern_sweep_step);
         }

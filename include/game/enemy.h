@@ -225,9 +225,15 @@ typedef struct {
 
 /* Rest length of each bone of the wyvern's neck chain (bones 12 to 18). */
 extern f32 D_01ADE598[7];
+/* Wyvern tunables: the wing-fold blend rate and length, and the yaw window (degrees) in which
+   it turns in place instead of flying to its goal. */
+extern f32 D_0035C108;
+extern f32 D_0035C10C;
+extern f32 D_0035C110;
 
 void enemy_wyvern_on_collide(ActorCtrl *ctrl, EnemyHitInfo *hit);
 void enemy_wyvern_set_action(ActorCtrl *ctrl, EnemyActionFn action_fn);
+void enemy_wyvern_nop(void);
 void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor);
 void func_00156890(ActorCtrl *ctrl);
 s32 enemy_wyvern_check_hit_range(ActorCtrl *ctrl, f32 *target_pos);
@@ -249,7 +255,8 @@ void wind_zone_think(ActorCtrl *wind, ModelInstance *actor);
 f32 enemy_w30_a_linked_dist_xz(ActorCtrl *ctrl);
 void enemy_w30_a_enter_wyvern_init(ActorCtrl *ctrl);
 void func_00155CA8(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00156178(ActorCtrl *ctrl);
+void Wyvern_FlyToGoalAndLand(ActorCtrl *ctrl, ModelInstance *actor);
+void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, ModelInstance *actor);
 void enemy_w30_a_wyvern_alert(ActorCtrl *ctrl);
 void enemy_w30_a_wyvern_chase(ActorCtrl *ctrl);
 void enemy_w40_g_update_wing_aim(ActorCtrl *ctrl);

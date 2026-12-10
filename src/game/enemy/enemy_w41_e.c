@@ -57,7 +57,8 @@ void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (entity_act_c_is_anim_finished(actor, 0, 0x10) != 0) {
-            enemy_wyvern_nop(actor);
+            /* retail passes the actor to the empty stub */
+            CALL_UNPROTOTYPED(void, enemy_wyvern_nop, (ModelInstance *))(actor);
             ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0]--;
             if (ACTOR_WORK(ctrl, ActorWorkLinked)->anim_sub == 0) {
                 ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[2]++;

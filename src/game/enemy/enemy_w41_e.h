@@ -6,13 +6,10 @@
 #include "actor.h"
 #include "game/entity.h"
 
-// match: retail caller passes actor in $a0 to empty enemy_wyvern_nop stub
-extern void enemy_wyvern_nop(ModelInstance *actor);
 
 extern f32 D_0035C118;
 extern f32 D_0035C11C;
 extern f32 D_0035C120;
 extern f32 D_0035C124;
 
-void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, ModelInstance *actor);
 #endif

@@ -6,8 +6,6 @@
 #include "actor.h"
 #include "game/enemy.h"
 
-void enemy_wyvern_nop(void);
-
 extern f32 D_0035C134;
 extern u8 D_00330360[];
 extern u8 D_00330370[];

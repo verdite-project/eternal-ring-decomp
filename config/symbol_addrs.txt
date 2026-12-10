@@ -1784,6 +1784,7 @@ enemy_w30_a_dispatch_by_band = 0x00155BF0; // type:func
 enemy_w30_a_enter_wyvern_init = 0x00155C98; // type:func
 enemy_w30_a_wyvern_alert = 0x00155ED8; // type:func
 enemy_w30_a_wyvern_chase = 0x00155F50; // type:func
+Wyvern_FlyToGoalAndLand = 0x00156178; // type:func
 enemy_w41_e_wyvern_combo_step = 0x00156420; // type:func
 enemy_w37_j_wyvern_sweep_step = 0x00156678; // type:func
 enemy_wyvern_check_hit_range = 0x00156A10; // type:func

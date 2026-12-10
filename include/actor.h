@@ -304,6 +304,23 @@ typedef struct ActorWorkLinked {
     u8 pad_50[0x8];
 } ActorWorkLinked;
 
+/* The wyvern flying to a goal and landing there: whether its landing hit has been applied,
+   whether the wing-fold blend has finished, a frame counter for that blend and the goal position
+   (x and z, then y). */
+typedef struct ActorWorkWyvernLand {
+    u8 pad_00[0x8];
+    s8 hit_done;
+    s8 wings_folded;
+    u8 pad_0A[0x5];
+    s8 track_target;
+    s32 fold_timer;
+    u8 pad_14[0x1C];
+    f32 goal_x;
+    f32 goal_z;
+    u8 pad_38[0x1C];
+    f32 goal_y;
+} ActorWorkWyvernLand;
+
 typedef struct ActorWorkAnchor {
     u8 pad_00[0x8];
     s8 hit_flag;
