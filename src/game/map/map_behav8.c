@@ -26,7 +26,7 @@ void map_lurker_action_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (entity_act_c_is_anim_finished(actor, 0, 8) != 0) {
-            entity_w31_d_queue_step_handler(ctrl, func_0014A238);
+            entity_w31_d_queue_step_handler(ctrl, Lurker_Strafe);
 
             return;
         }

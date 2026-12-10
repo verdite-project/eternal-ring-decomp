@@ -21,7 +21,7 @@ void map_lurker_action_step(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 
     if (entity_w41_b_set_band_step_handler(
-                ctrl, map_lurker_action_attack, func_0014A238, NULL, NULL, NULL) != 0) {
+                ctrl, map_lurker_action_attack, Lurker_Strafe, NULL, NULL, NULL) != 0) {
         return;
     }
 
@@ -35,7 +35,7 @@ void map_lurker_action_step(ActorCtrl *ctrl, ModelInstance *actor) {
         ACTOR_WORK(ctrl, ActorWorkAim)->action_timer += 1;
         if (entity_lerp_actor_yaw(ctrl, ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], delta,
                     ACTOR_WORK(ctrl, ActorWorkAim)->action_timer, 0x14) != 0) {
-            entity_w41_b_set_band_step_handler(ctrl, map_lurker_action_attack, func_0014A238,
+            entity_w41_b_set_band_step_handler(ctrl, map_lurker_action_attack, Lurker_Strafe,
                     func_0014A500, func_00149EE8, map_lurker_action_idle);
         }
     }

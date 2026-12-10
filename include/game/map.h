@@ -4,6 +4,9 @@
 #include "common.h"
 #include "actor.h"
 
+extern f32 D_0035BDD0;
+extern f32 D_0035BDD4;
+
 void map_w30_b_nop(void);
 void map_w30_c_nop_init(void);
 void map_w30_c_nop_hit(void);
@@ -19,7 +22,7 @@ void map_w31_j_stalker_nop(void);
 void map_w44_a_wing_nop(void);
 void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad);
 void func_001459A8(void);
-void func_00145D08(void *ctrl, void *actor);
+void GuardianLeaper_Update(ActorCtrl *ctrl, ModelInstance *actor);
 void func_00191640(void);
 void func_001925D8(void);
 void func_00150350(ActorCtrl *ctrl);
@@ -34,7 +37,7 @@ void map_beholder_set_voice(ActorCtrl *ctrl, s32 slot, f32 volume);
 void map_sentry_action_idle(ActorCtrl *ctrl);
 void map_sentry_action_turn(ActorCtrl *ctrl, ModelInstance *actor);
 void func_00149EE8(ActorCtrl *ctrl, ModelInstance *actor);
-void func_0014A238(ActorCtrl *ctrl, ModelInstance *actor);
+void Lurker_Strafe(ActorCtrl *ctrl, ModelInstance *actor);
 void map_sentry_cleanup(ActorCtrl *ctrl, ModelInstance *actor);
 void map_sentry_on_hit(ActorCtrl *ctrl);
 void map_sentry_on_die(ActorCtrl *ctrl, void *target);

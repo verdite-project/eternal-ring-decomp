@@ -18,7 +18,7 @@ void map_w46_g_guardian_init(ActorCtrl *ctrl) {
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x1C, 0x20, 2);
     actor = ctrl->actor;
     ctrl->sight_range = D_0035BCD8 * D_0035BCD8;
-    ctrl->on_update = func_00145D08;
+    ctrl->on_update = GuardianLeaper_Update;
     ctrl->on_hit_b = ctrl->on_hit_a = map_zone_b_on_hit;
     ctrl->on_damage = map_zone_b_on_die;
     ctrl->on_default_mode = map_w35_j_can_react_a;

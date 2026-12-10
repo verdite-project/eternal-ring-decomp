@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 76 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 77 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 79 |
 | 1 | subsystem clear, exact role guessed | 2 |
 | 0 | best guess | 1819 |
 
@@ -193,6 +193,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00143480` | `func_00143480` - -> `Colossus_TurnToTarget` 3 | fifth band handler set by colossus_walk_alert; turns at once when the target is within 10 degrees, else plays anim 0xD and lerps the yaw toward the target over 40 frames, then back to colossus_walk_alert (same shape as Guardian_TurnToTarget) |
 | 2026-12-10 | `00144DE0` | `func_00144DE0` - -> `HoverEntity_UpdateTrailFx` 2 | hover_entity_update calls it every frame while active; spawns effect 0x70 at the actor once, keeps the handle that hover_entity_release_trail_fx releases, and moves the effect to the actor |
 | 2026-12-10 | `0014E258` | `func_0014E258` - -> `WingedFlyer_UpdateFx` 2 | map_w31_i_update_flyer (the on_update WingedFlyer_Init installs) calls it every frame; spawns effect 0x6C at the actor once, keeps the handle that map_w30_c_clear_effect releases, and moves the effect's particle to the actor |
+| 2026-12-10 | `0014A238` | `func_0014A238` - -> `Lurker_Strafe` 2 | second band handler of map_lurker_action_step; turns toward the target and moves the lurker sideways (side from entity_w36_h_anchor_side_sign inside its area, else func_0012CE88) while anim 0xB plays, then re-picks the band handler |
+| 2026-12-10 | `00145D08` | `func_00145D08` - -> `GuardianLeaper_Update` 2 | on_update installed by map_w46_g_guardian_init; aims the head bones while active, steps anim channels 2 and 1, wraps bone 2 pitch to -PI..PI while map_w30_f_attack_step runs and clears track_target each frame |
 
 ## Functions
 
@@ -884,6 +886,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00145578` | map_w30_f_attack_step | 0 | inherited from the handover, not reviewed |
 | `00145760` | map_w35_j_leap_attack | 0 | inherited from the handover, not reviewed |
 | `00145918` | map_w35_j_calc_leap_vel | 0 | inherited from the handover, not reviewed |
+| `00145D08` | GuardianLeaper_Update | 2 | on_update installed by map_w46_g_guardian_init; aims the head bones while active, steps anim channels 2 and 1, wraps bone 2 pitch to -PI..PI while map_w30_f_attack_step runs and clears track_target each frame |
 | `00145E08` | map_w35_j_check_target_in_sight | 0 | inherited from the handover, not reviewed |
 | `00145EA8` | map_w35_j_can_react_a | 0 | inherited from the handover, not reviewed |
 | `00145EC8` | map_w35_j_can_react_b | 0 | inherited from the handover, not reviewed |
@@ -962,6 +965,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00149D50` | map_lurker_action_idle | 0 | inherited from the handover, not reviewed |
 | `00149DD8` | map_lurker_action_alert | 0 | inherited from the handover, not reviewed |
 | `0014A0B8` | map_lurker_action_step | 0 | inherited from the handover, not reviewed |
+| `0014A238` | Lurker_Strafe | 2 | second band handler of map_lurker_action_step; turns toward the target and moves the lurker sideways (side from entity_w36_h_anchor_side_sign inside its area, else func_0012CE88) while anim 0xB plays, then re-picks the band handler |
 | `0014A3B0` | map_lurker_action_attack | 0 | inherited from the handover, not reviewed |
 | `0014A708` | map_w49_d_lurker_spit | 0 | inherited from the handover, not reviewed |
 | `0014A880` | map_lurker_cleanup | 0 | inherited from the handover, not reviewed |

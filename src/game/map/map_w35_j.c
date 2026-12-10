@@ -3,6 +3,7 @@
 #include "map/map_w35_j.h"
 #include "include_asm.h"
 #include "actor.h"
+#include "entity/entity_w31_d.h"
 #include "game/entity.h"
 #include "game/map.h"
 
@@ -73,7 +74,29 @@ void map_w35_j_calc_leap_vel(ActorCtrl *ctrl) {
 }
 
 INCLUDE_ASM(func_001459A8);
-INCLUDE_ASM(func_00145D08);
+
+void GuardianLeaper_Update(ActorCtrl *ctrl, ModelInstance *actor) {
+    if (ACTOR_WORK(ctrl, ActorWorkAim)->active_flag != 0) {
+        map_zone_b_aim_head_bones(ctrl, actor);
+        actor->bones[11].skip_anim = 1;
+    } else {
+        actor->bones[11].skip_anim = 0;
+    }
+
+    entity_act_c_step_ctrl_masked(ctrl, 2);
+    entity_act_c_step_ctrl_masked(ctrl, 1);
+    if (entity_w31_d_get_step_handler(ctrl) == map_w30_f_attack_step) {
+        while (actor->bones[2].rot[0] > PI) {
+            actor->bones[2].rot[0] -= TWO_PI;
+        }
+
+        while (actor->bones[2].rot[0] < -PI) {
+            actor->bones[2].rot[0] += TWO_PI;
+        }
+    }
+
+    ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
+}
 
 void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, MapW35JHit *hit) {
     f32 local_pos[4];
