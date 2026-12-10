@@ -738,6 +738,7 @@ ModelPacket_BindAltBoneMatrices = 0x0010CA48; // type:func
 ModelXform_BuildPartMatrix = 0x0010CAF0; // type:func (builds articulated model part local matrix on scratchpad and appends transform)
 ModelXform_BuildInstanceMatrix = 0x0010CBF8; // type:func (builds model instance world and view matrices on scratchpad)
 LightMatrix_BuildScaled = 0x0010CD98; // type:func (copies and scales directional lighting matrices via sceVu0DivVectorXYZ)
+LightMatrix_Build = 0x0010CE20; // type:func
 ModelXform_BuildPlanarMatrix = 0x0010D340; // type:func (builds planar X/Z-rotated shadow matrix projected onto XZ plane)
 ModelXform_BuildShadowViewMatrix = 0x0010D468; // type:func (builds scaled world matrix and shadow-flattened view matrix)
 ModelXform_BuildXyzViewMatrix = 0x0010D5E8; // type:func (builds XYZ Euler world matrix on scratchpad and view matrix)

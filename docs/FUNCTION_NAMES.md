@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 154 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 381 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 382 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
@@ -697,6 +697,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0010FF30` | `func_0010FF30` - -> `ModelCull_Test` 2 | returns 1 when the model is beyond the per-axis cull distance (setting flag 2), too deep in view space, off screen for its distance band, or beyond the squared cull distance |
 | 2026-12-10 | `00110198` | `func_00110198` - -> `ModelCull_TestWide` 2 | the ModelCull_Test checks with a wider mid-distance band (2400 instead of 1800) and screen margins |
 | 2026-12-10 | `00110418` | `func_00110418` - -> `ModelCull_TestSmall` 2 | for models of radius under 200 only: returns 1 when off screen or too deep beyond 1200 units, and sets flag 0x80 beyond 3600 |
+| 2026-12-10 | `0010CE20` | `func_0010CE20` - -> `LightMatrix_Build` 2 | light and colour matrices for a model: tinted toward ModelInstance.point_light when flags bit 3, flashed by flash_timer/32, else LightMatrix_BuildScaled body; the model draw paths pass the results to the VIF light packet |
 
 ## Functions
 
@@ -763,6 +764,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0010CAF0` | ModelXform_BuildPartMatrix | 0 | inherited from the handover, not reviewed (handover note: builds articulated model part local matrix on scratchpad and appends transform) |
 | `0010CBF8` | ModelXform_BuildInstanceMatrix | 0 | inherited from the handover, not reviewed (handover note: builds model instance world and view matrices on scratchpad) |
 | `0010CD98` | LightMatrix_BuildScaled | 0 | inherited from the handover, not reviewed (handover note: copies and scales directional lighting matrices via sceVu0DivVectorXYZ) |
+| `0010CE20` | LightMatrix_Build | 2 | light and colour matrices for a model: tinted toward ModelInstance.point_light when flags bit 3, flashed by flash_timer/32, else LightMatrix_BuildScaled body; the model draw paths pass the results to the VIF light packet |
 | `0010D340` | ModelXform_BuildPlanarMatrix | 0 | inherited from the handover, not reviewed (handover note: builds planar X/Z-rotated shadow matrix projected onto XZ plane) |
 | `0010D468` | ModelXform_BuildShadowViewMatrix | 0 | inherited from the handover, not reviewed (handover note: builds scaled world matrix and shadow-flattened view matrix) |
 | `0010D5E8` | ModelXform_BuildXyzViewMatrix | 0 | inherited from the handover, not reviewed (handover note: builds XYZ Euler world matrix on scratchpad and view matrix) |

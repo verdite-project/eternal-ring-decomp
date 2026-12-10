@@ -26,6 +26,9 @@ typedef union {
 /* The light matrix LightMatrix_BuildScaled scales per model (the light matrix debug page edits
    it); the stage load copies its rows from the stage file as ColorRow records. */
 extern ColorMatrix D_001F5880;
+/* -0.0f, the sign test of LightMatrix_Build; in the .sdata of a unit not identified yet and
+   read through lui, so declared without a size. */
+extern f32 D_0035B948[];
 extern ColorMatrix entity_color_matrix;
 /* The matrix the model cull tests multiply a model's world matrix by. */
 extern sceVu0FMATRIX D_001FF240;
@@ -418,6 +421,7 @@ s32 tex_ops_c_is_anim_finished(ModelInstance *model);
 s32 func_00113460(s32 entity, u8 param, f32 amount);
 void LightMatrix_BuildScaled(
         ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
+void LightMatrix_Build(ModelInstance *model, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
 u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);
 u8 *ModelAnim_CopyPartVerts(u8 *arena, ModelInstance *model);
