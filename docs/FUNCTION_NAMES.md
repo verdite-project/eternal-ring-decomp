@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 120 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 121 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 323 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
@@ -602,6 +602,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00180228` | `SparkBurstSpell_Update` 2 -> `FanBoltStrike_Update` 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
 | 2026-12-10 | `001BCD68` | `func_001BCD68` - -> `Script_FillWords` 3 | stores the value into count consecutive words; the script VM clears a command slot and its work area with it |
 | 2026-12-10 | `001BCDA0` | `func_001BCDA0` - -> `Script_InitVms` 3 | points every script VM at the given code, clears its script id and first command, resets the run counter and rebinds the variable tables |
+| 2026-12-10 | `001BDAC0` | `func_001BDAC0` - -> `Script_ReadOperand` 3 | decodes one operand word by its low byte: immediate, or a table/local/global variable read; sets the VM error flag otherwise |
 
 ## Functions
 
@@ -2646,6 +2647,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BCFB0` | script_vm_skip_op | 0 | inherited from the handover, not reviewed |
 | `001BD258` | save_w41_a_update_slots | 0 | inherited from the handover, not reviewed |
 | `001BD370` | save_w41_a_step_vm | 0 | inherited from the handover, not reviewed |
+| `001BDAC0` | Script_ReadOperand | 3 | decodes one operand word by its low byte: immediate, or a table/local/global variable read; sets the VM error flag otherwise |
 | `001BDB88` | save_w41_a_read_table_var | 0 | inherited from the handover, not reviewed |
 | `001BDC08` | save_w41_a_read_global_var | 0 | inherited from the handover, not reviewed |
 | `001BDC88` | save_w41_a_read_local_var | 0 | inherited from the handover, not reviewed |

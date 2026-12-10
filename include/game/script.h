@@ -108,7 +108,10 @@ typedef struct ScriptWorkSpinEntity {
 typedef struct ScriptExternalState {
     s32 state;
     s32 busy;
-    s32 pad_08[2];
+    s16 unk_08;
+    u16 unk_0A;
+    u8 pad_0C[0x34];
+    u32 words[0];
 } ScriptExternalState;
 
 typedef void (*ScriptOpFn)(ScriptCmd *cmd);
@@ -127,6 +130,8 @@ typedef struct ScriptVm {
 #define SCRIPT_CMD_WORK(cmd, type) ((type *)(cmd))
 /* A script variable at a byte address, read or written at the width of its type word. */
 #define SCRIPT_VAR(addr, type) (*(type *)(addr))
+/* One 16-bit half of a script code word: 0 the low half, 1 the high half. */
+#define SCRIPT_CODE_HALF(code, i) (((ScriptCodeWord *)(code))->half[i])
 
 extern s8 D_001FF990[];
 extern s8 D_001FF991[];
@@ -167,6 +172,7 @@ void save_w41_a_write_table_var(ScriptArg *src, u32 packed, s32 offset);
 void save_w41_a_write_global_var(ScriptArg *src, u32 packed, s32 offset);
 void save_w41_a_write_cur_local_var(ScriptArg *src, u32 packed, s32 offset);
 void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s32 offset);
+void Script_ReadOperand(ScriptVm *vm, u32 *operand, ScriptArg *out);
 u32 *func_001BDEE8(ScriptVm *script, u32 *code);
 void save_w32_j_write_target_s32(ScriptArg *target, s32 value);
 void save_w32_j_write_target_f32(ScriptArg *target, f32 value);
@@ -176,7 +182,8 @@ void script_op_wait(ScriptCmd *cmd);
 void script_op_run_async_task(ScriptCmd *cmd);
 void script_op_reset_state(ScriptCmd *cmd);
 s32 func_001BCE20(s32 param0, s32 param1);
-u32 *func_001BDFA0(u32 *code, s32 param);
+u32 *func_001BDFA0(u32 *code, s32 arg);
+void func_001BE218(ScriptCmd *cmd);
 void script_behav_hit_return_a(ActorCtrl *ctrl);
 void script_behav_burst_run(ActorCtrl *ctrl, ModelInstance *actor);
 void script_behav_hit_return_b(ActorCtrl *ctrl);

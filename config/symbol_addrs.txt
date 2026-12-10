@@ -2716,6 +2716,7 @@ script_vm_is_active = 0x001BCF48; // type:func
 script_vm_skip_op = 0x001BCFB0; // type:func
 save_w41_a_update_slots = 0x001BD258; // type:func
 save_w41_a_step_vm = 0x001BD370; // type:func
+Script_ReadOperand = 0x001BDAC0; // type:func
 save_w41_a_read_table_var = 0x001BDB88; // type:func
 save_w41_a_read_global_var = 0x001BDC08; // type:func
 save_w41_a_read_local_var = 0x001BDC88; // type:func

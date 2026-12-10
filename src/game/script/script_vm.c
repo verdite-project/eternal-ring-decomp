@@ -25,7 +25,6 @@ void Script_InitVms(u32 *code) {
         Script_FillWords(script_vm_contexts[i].cmds, sizeof(ScriptCmd) / sizeof(s32), 0);
         script_vm_contexts[i].script_id = 0;
     }
-
     func_001BE770();
 }
 
@@ -62,7 +61,6 @@ u32 *script_vm_skip_op(u32 *code) {
         code += arg * 2;
         break;
     }
-
     return code;
 }
 
@@ -84,7 +82,6 @@ s32 func_001BD028(void) {
             } while (save_w41_a_step_vm(vm) != 0);
         }
     }
-
     return D_0035C54C;
 }
 
@@ -106,7 +103,6 @@ s32 func_001BD0C0(void) {
             } while (save_w41_a_step_vm(vm) != 0);
         }
     }
-
     return D_0035C54C;
 }
 
@@ -138,15 +134,12 @@ s32 save_w41_a_update_slots(ScriptVm *script) {
                     D_0034CA10[opcode](slot);
                 }
             }
-
             D_0035C54C += 1;
         }
-
         slot++;
         i--;
         active_ptr += sizeof(ScriptCmd) / sizeof(s32);
     } while (i >= 0);
-
     return D_0035C54C;
 }
 
@@ -185,7 +178,6 @@ s32 save_w41_a_step_vm(ScriptVm *script) {
             if (offset != 0) {
                 code += offset;
             }
-
             break;
         case 0x197:
             code += 1;
@@ -207,15 +199,47 @@ s32 save_w41_a_step_vm(ScriptVm *script) {
             break;
         }
     } while (running);
-
     script->code = code;
-
     return result;
 }
 
 INCLUDE_ASM(func_001BD4C0);
 INCLUDE_ASM(func_001BD790);
-INCLUDE_ASM(func_001BDAC0);
+
+void Script_ReadOperand(ScriptVm *vm, u32 *operand, ScriptArg *out) {
+    u8 reserved[0x50]; /* unused: retail reserves the stack space */
+    u32 word = operand[0];
+    s32 value = operand[1];
+    s64 kind = word & 0xFF; /* 64-bit: retail sign-extends the jump table index */
+    u32 op = word >> 16;
+    u32 packed = word >> 8;
+
+    (void)reserved;
+    switch (kind) {
+    case 1:
+        save_w41_a_read_table_var(out, packed, value);
+        break;
+    case 2:
+        save_w41_a_read_local_var(out, vm, packed, value);
+        break;
+    case 3:
+        save_w41_a_read_global_var(out, packed, value);
+        break;
+    case 0:
+        out->type = op;
+        out->value.as_s32 = value;
+        break;
+    case 17:
+    case 18:
+    case 19:
+        out->type = word;
+        out->value.as_s32 = value;
+        break;
+    default:
+        D_001FF992[0] = 1;
+        break;
+    }
+}
 
 void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset) {
     u32 type = (packed >> 8) & 0xFFFF;
@@ -240,7 +264,6 @@ void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset) {
         out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
-
     out->type = type;
 }
 
@@ -251,7 +274,6 @@ void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset) {
     if (offset >= 0x3FD) {
         D_001FF99A[0] = 1;
     }
-
     switch (type) {
     case 0:
         out->value.as_s32 = SCRIPT_VAR(addr, s8);
@@ -271,7 +293,6 @@ void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset) {
         out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
-
     out->type = type;
 }
 
@@ -282,7 +303,6 @@ void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32
     if (offset >= 0x1FD) {
         D_001FF99B[0] = 1;
     }
-
     switch (type) {
     case 0:
         out->value.as_s32 = SCRIPT_VAR(addr, s8);
@@ -302,7 +322,6 @@ void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32
         out->value.as_s32 = SCRIPT_VAR(addr, s32);
         break;
     }
-
     out->type = type;
 }
 
@@ -334,7 +353,6 @@ void save_w41_a_write_global_var(ScriptArg *src, u32 packed, s32 offset) {
     if (offset >= 0x3FD) {
         D_001FF99A[0] = 1;
     }
-
     switch (type) {
     case 0:
     case 1:
@@ -359,7 +377,6 @@ void save_w41_a_write_cur_local_var(ScriptArg *src, u32 packed, s32 offset) {
     if (offset >= 0x1FD) {
         D_001FF99B[0] = 1;
     }
-
     switch (type) {
     case 0:
     case 1:
@@ -384,7 +401,6 @@ void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s3
     if (offset >= 0x1FD) {
         D_001FF99B[0] = 1;
     }
-
     switch (type) {
     case 0:
     case 1:
@@ -403,7 +419,30 @@ void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s3
 }
 
 INCLUDE_ASM(func_001BDEE8);
-INCLUDE_ASM(func_001BDFA0);
+
+u32 *func_001BDFA0(u32 *code, s32 arg) {
+    ScriptExternalState *ext = &D_0034B6E0;
+    u16 count;
+    u32 *dst;
+    s32 n;
+
+    (void)arg;
+    count = SCRIPT_CODE_HALF(code, 0);
+    ext->busy = count;
+    ext->state = (ext->state == 3) ? 3 : 1;
+    code++;
+    ext->unk_08 = SCRIPT_CODE_HALF(code, 1);
+    ext->unk_0A = SCRIPT_CODE_HALF(code, 0);
+    code++;
+    if (count != 0) {
+        dst = ext->words;
+        n = count;
+        do {
+            *dst++ = *code++;
+        } while (--n != 0);
+    }
+    return code;
+}
 
 void save_w32_j_write_target_s32(ScriptArg *target, s32 value) {
     ScriptArg write_buf;
@@ -489,5 +528,15 @@ void script_op_reset_state(ScriptCmd *cmd) {
     cmd->opcode = 0;
 }
 
-INCLUDE_ASM(func_001BE218);
+void func_001BE218(ScriptCmd *cmd) {
+    if (D_0034B6E0.busy == 0) {
+        if (D_0034B6E0.state == 0) {
+            cmd->opcode = 0;
+        }
+        if (D_0034B6E0.state == 3) {
+            cmd->opcode = 0;
+        }
+    }
+}
+
 INCLUDE_ASM(func_001BE250);
