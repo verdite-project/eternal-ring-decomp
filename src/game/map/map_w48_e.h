@@ -4,19 +4,7 @@
 
 #include "common.h"
 #include "sdk/libvu0.h"
-
-typedef struct {
-    f32 mat[4][4]; /* 0x00 */
-    u8 pad_40[0x60]; /* 0x40 */
-} MapW48EBone; /* 0xA0 */
-
-typedef struct {
-    u8 pad_00[0x50]; /* 0x000 */
-    f32 world_mat[4][4]; /* 0x050 */
-    f32 pos[4]; /* 0x090 */
-    u8 pad_A0[0x40]; /* 0x0A0 */
-    MapW48EBone *bones; /* 0x0E0 */
-} MapW48EActor;
+#include "actor.h"
 
 typedef struct {
     u8 pad_00[0x08]; /* 0x00 */
@@ -31,7 +19,7 @@ typedef struct {
 } MapW48EHitInfo;
 
 typedef struct {
-    MapW48EActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x0C]; /* 0x004 */
     s32 action_param; /* 0x010 */
     u8 pad_14[0x2C]; /* 0x014 */
@@ -44,7 +32,7 @@ typedef struct {
 } MapW48EWingCtrl;
 
 typedef struct {
-    MapW48EActor *actor; /* 0x000 */
+    ModelInstance *actor; /* 0x000 */
     u8 pad_04[0x38]; /* 0x004 */
     f32 roll_angle; /* 0x03C */
 } MapW48EFlyerCtrl;
