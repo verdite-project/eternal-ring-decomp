@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 136 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 137 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 342 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1815 |
@@ -637,6 +637,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001C2BB8` | `func_001C2BB8` - -> `McSave_ConfirmSlot` 3 | Draws the Save?/Load?/Overwrite? box with a Yes/No cursor; Yes returns state 4 (the save or load), No or cancel return state 2 (the slot list) |
 | 2026-12-10 | `001C3CF0` | `func_001C3CF0` - -> `McSave_AskFormat` 3 | Shows MEMORY CARD(PS2) is not formatted. Do you wish to format? with a Yes/No cursor; Yes returns state 200 (the format), No or cancel state 300 |
 | 2026-12-10 | `001C3EE8` | `func_001C3EE8` - -> `McSave_AskCheckAgain` 3 | Shows MEMORY CARD(PS2) must be formatted to save. Check MEMORY CARD(PS2) again? with a Yes/No cursor; Yes returns state 0 (the card check), No or cancel -1 (leave) |
+| 2026-12-10 | `001C92D0` | `func_001C92D0` - -> `DebugPage_TuneLightMatrix` 3 | pad arrows rotate the 4x4 debug_tune_mask; held 0x1000/0x4000 add/subtract 0.001 to each selected element of D_001F5880, the matrix LightMatrix_BuildScaled copies |
 
 ## Functions
 
@@ -2950,6 +2951,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C8D58` | Movie_OnMpegTimeStamp | 0 | inherited from the handover, not reviewed (handover note: libmpeg timestamp callback returning current PTS/DTS) |
 | `001C8DA0` | MovieVideo_CopyTwoAreas | 0 | inherited from the handover, not reviewed (handover note: copies split source buffers into split ring buffers) |
 | `001C8ED0` | Movie_PumpAudio | 0 | inherited from the handover, not reviewed (handover note: forwards waiting movie PCM samples to IOP audio) |
+| `001C92D0` | DebugPage_TuneLightMatrix | 3 | pad arrows rotate the 4x4 debug_tune_mask; held 0x1000/0x4000 add/subtract 0.001 to each selected element of D_001F5880, the matrix LightMatrix_BuildScaled copies |
 | `001C9B18` | Vector_Copy | 3 | One lq/sq quadword copy from src to dst. |
 | `001C9B28` | Vector_CopyQuadword | 3 | One lq/sq quadword copy from src to dst, a second copy of Vector_Copy. |
 | `001C9B38` | Vu0_LoadMatrix | 3 | lqc2 of four rows into vf1-vf4, the matrix the projection functions of the unit multiply by. |

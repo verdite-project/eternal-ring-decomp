@@ -15,6 +15,8 @@
 
 /* The camera matrix every model draw multiplies its world matrix by. */
 extern sceVu0FMATRIX world_view_matrix;
+/* The light matrix LightMatrix_BuildScaled scales per model (the light matrix debug page edits it). */
+extern sceVu0FMATRIX D_001F5880;
 
 /* One colour matrix row as Light_SetBrightnessMode builds and copies it: only 4-byte aligned,
    so a row copy moves it with unaligned double-word loads and stores. */
