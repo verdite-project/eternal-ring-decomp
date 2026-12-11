@@ -1,0 +1,56 @@
+diff --git a/include/game/gfx.h b/include/game/gfx.h
+index e30ec713..c2b7d670 100644
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -96,6 +96,33 @@ typedef struct ModelPartDef {
+     u32 pad_48[2];
+ } ModelPartDef;
+ 
++/* The head of a model's OMD data: its mesh slots, then its part definitions, follow. */
++typedef struct {
++    u16 part_count;
++    u16 pad_02;
++    u32 total_size;
++    u8 pad_08[8];
++} ModelOmdHeader;
++
++/* The part list head of a model's TP2 or OP2 data, 8 bytes into it: its part definitions follow. */
++typedef struct {
++    u16 part_count;
++    u8 pad_02[6];
++} ModelPartsHeader;
++
++/* A position in a model's OMD data, read as whatever record starts there. */
++typedef union {
++    u8 *byte;
++    ModelOmdHeader *header;
++    ModelPartsHeader *parts;
++    ModelOmdSlot *slot;
++    ModelPartDef *part;
++    ModelStripHeader *strip;
++    ModelOp2Link *link;
++    sceVu0FVECTOR *vec;
++    Uint128 *quad;
++} ModelOmdCursor;
++
+ /* One TM2 texture chunk: its header, then the image and the CLUT. */
+ typedef struct {
+     s32 data_offset;
+diff --git a/src/game/gfx/model_load.h b/src/game/gfx/model_load.h
+index 550af5de..5e61f59c 100644
+--- a/src/game/gfx/model_load.h
++++ b/src/game/gfx/model_load.h
+@@ -5,13 +5,6 @@
+ #include "gfx/model_matrix.h"
+ #include "actor.h"
+ 
+-typedef struct {
+-    u16 part_count; /* 0x00 */
+-    u16 pad02; /* 0x02 */
+-    u32 total_size; /* 0x04 */
+-    u8 pad08[8]; /* 0x08 */
+-} ModelOmdHeader; /* 0x10 */
+-
+ extern const char D_0035B918[];
+ extern const char D_003540E0[];
+ 

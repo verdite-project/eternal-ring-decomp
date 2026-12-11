@@ -1,0 +1,38 @@
+diff --git a/include/game/gfx.h b/include/game/gfx.h
+index b8b01669..ed2e2af0 100644
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -28,6 +28,33 @@ typedef union {
+ 
+ extern ColorMatrix entity_color_matrix;
+ 
++/* One 16-byte word of a GIF packet (a tag or a register's data), only 4-byte aligned: a copy
++   moves it with unaligned double-word loads and stores. */
++typedef struct {
++    u32 words[4];
++} GifQword;
++
++/* The write position in a GIF packet, used as a pointer and as a DMA address. */
++typedef union {
++    GifQword *qw;
++    u32 addr;
++} GifCursor;
++
++/* The draw staging area at the start of the scratchpad: the GIF tag of the primitive being
++   built and the write position in the current GIF packet. */
++typedef struct {
++    u8 pad_00[0x90];
++    GifQword gif_tag;
++    u8 pad_A0[0x40];
++    GifCursor cursor;
++} SprDrawArea;
++
++#define SPR_DRAW_AREA ((SprDrawArea *)0x70000000)
++
++/* Which of the two GIF packet buffers is being filled, and the two buffers. */
++extern s32 D_0035B898;
++extern GifQword *D_0035B920[2];
++
+ /* The RGBAQ data word of each GS double buffer's clear packets: [0] is clear0.rgbaq and
+    [DBUFF_CLEAR1_RGBAQ] is clear1.rgbaq (sceGsDBuff in sdk/libgraph.h). */
+ #define DBUFF_CLEAR1_RGBAQ 0x1E

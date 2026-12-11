@@ -1,0 +1,31 @@
+diff --git a/include/actor.h b/include/actor.h
+index 88358028..191c6b41 100644
+--- a/include/actor.h
++++ b/include/actor.h
+@@ -797,6 +797,26 @@ typedef struct SpellWorkSlot {
+     u8 pad_28[0x28];
+ } SpellWorkSlot;
+ 
++/* The bolts of the fan spell (spell 5): two flags in the word at 0x2C. The bolt draws its ring
++   sprite once, when the first is set and the second is not, and then sets the second. The test
++   reads the flags as a 64-bit word (the record is 8-aligned like Spell); the set writes the
++   32-bit word. */
++typedef struct SpellWorkFanBolt {
++    u8 pad_00[0x20];
++    u64 pad_20;
++    u32 pad_28;
++    union {
++        struct {
++            u32 pad_lo : 6;
++            u32 armed : 1;
++            u32 drawn : 1;
++            u32 pad_hi : 24;
++        } bits;
++        u32 word;
++    } ring;
++    u8 pad_30[0x20];
++} SpellWorkFanBolt;
++
+ /* The sky strike spell: the target it struck last and the height it started from. */
+ typedef struct SpellWorkSky {
+     u8 pad_00[0x24];

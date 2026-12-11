@@ -1,0 +1,64 @@
+diff --git a/config/symbol_addrs.txt b/config/symbol_addrs.txt
+index fe7cdd09..19d3e5f1 100644
+--- a/config/symbol_addrs.txt
++++ b/config/symbol_addrs.txt
+@@ -3152,6 +3152,7 @@ se_voice_scratch_slot = 0x00342960; // type:label (scratch SE voice slot)
+ effect_config_menus = 0x00342E80; // type:label (effect debug config menu state array)
+ shop_inventory_slots = 0x00347140; // type:label (shop inventory slot table)
+ ring_menu_state_handlers = 0x00348340; // type:label (ring menu step handler per ring_menu_work.state)
++area_names = 0x00349240; // type:label (save slot list area names, 32 chars each)
+ ring_select_bar = 0x003496C0; // type:label size:0x20 (game screen ring select bar)
+ hud_messages = 0x003496E0; // type:label size:0x2000 (game screen message list, 32 lines)
+ message_window = 0x0034B6E0; // type:label size:0x440 (script message window state and command list)
+diff --git a/include/game/save.h b/include/game/save.h
+index 0e23dbbf..2e8a3d83 100644
+--- a/include/game/save.h
++++ b/include/game/save.h
+@@ -25,7 +25,7 @@ typedef struct {
+     s32 active_slot;
+     s32 sub_step;
+     sceMcTblGetDir dir[8];
+-    u8 slot_headers[8][0x44];
++    char slot_titles[8][68];
+     s32 slot_to_dir[8];
+     s32 dir_to_slot[8];
+     s32 mc_fd;
+@@ -62,6 +62,8 @@ typedef struct {
+ } SavePackBuffer;
+ 
+ extern McSaveWork mc_save_work;
++/* the area names shown in the save slot list, indexed by the area number of a save's title */
++extern char area_names[][32];
+ 
+ void save_card_b_cd_init(void);
+ void save_card_b_cd_seek_entry(s32 entry_index);
+diff --git a/include/sdk/libmc.h b/include/sdk/libmc.h
+index f373f9ec..8ab59c8e 100644
+--- a/include/sdk/libmc.h
++++ b/include/sdk/libmc.h
+@@ -35,6 +35,25 @@ typedef struct sceMcTblGetDir {
+     unsigned char EntryName[32]; /* 0x20 */
+ } sceMcTblGetDir;
+ 
++/* icon.sys, the save's description file the system browser reads: the colours and lights of the
++   icon, the title (Shift-JIS) and the icon file names */
++typedef struct sceMcIconSys {
++    unsigned char Head[4];
++    unsigned short Reserv1;
++    unsigned short OffsLF;
++    unsigned int Reserv2;
++    unsigned int TransRate;
++    int BgColor[4][4];
++    float LightDir[3][4];
++    float LightColor[3][4];
++    float Ambient[4];
++    unsigned char TitleName[68];
++    unsigned char FnameView[64];
++    unsigned char FnameCopy[64];
++    unsigned char FnameDel[64];
++    unsigned char Reserve3[512];
++} sceMcIconSys;
++
+ int sceMcChdir(int port, int slot, char *name, char *pwd); /* definition in sce/ */
+ int sceMcClose(int arg); /* definition in sce/ */
+ int sceMcDelete(int port, int slot, char *name); /* definition in sce/ */

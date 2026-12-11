@@ -1,0 +1,32 @@
+diff --git a/include/game/script.h b/include/game/script.h
+index b3bc92db..ebb33dcd 100644
+--- a/include/game/script.h
++++ b/include/game/script.h
+@@ -82,6 +82,19 @@ typedef struct ScriptWorkCameraAim {
+     f32 target_yaw;
+ } ScriptWorkCameraAim;
+ 
++/* The state of the turn-view-to-point command (SCRIPT_CMD_WORK): the frame count since the
++   start, the frames spent close to the point, the frames the view did not move, the total
++   frames, and the view angles of the previous frame. */
++typedef struct ScriptWorkLookAt {
++    u8 pad_00[0x84];
++    s32 frame;
++    s32 near_frames;
++    s32 stall_frames;
++    s32 total_frames;
++    f32 prev_pitch;
++    f32 prev_yaw;
++} ScriptWorkLookAt;
++
+ /* The operands of the prop spin commands (SCRIPT_CMD_WORK): the prop slot, the angle added per
+    frame (degrees, turned into radians on the first frame) and the frames left. */
+ typedef struct ScriptWorkSpinProp {
+@@ -145,6 +158,7 @@ void func_001BF638(ScriptCmd *cmd);
+ void ScriptOp_GetCameraDistanceSq(ScriptCmd *cmd);
+ void ScriptOp_OpenMenu(ScriptCmd *cmd);
+ void ScriptOp_OpenShop(ScriptCmd *cmd);
++void func_001BFAC8(ScriptCmd *cmd);
+ void func_001BF940(ScriptCmd *cmd);
+ void ScriptOp_SpinPropX(ScriptCmd *cmd);
+ void ScriptOp_SpinPropY(ScriptCmd *cmd);

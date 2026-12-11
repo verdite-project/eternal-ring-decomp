@@ -1,0 +1,69 @@
+diff --git a/include/game/math.h b/include/game/math.h
+index 5738b858..a81657bc 100644
+--- a/include/game/math.h
++++ b/include/game/math.h
+@@ -80,6 +80,64 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
+             :                                \
+             : "r"(first), "r"(second))
+ 
++/* Projects three points through the loaded matrix to screen fixed-point values, left in
++   $vf16-$vf18 for VU0_PROJECT3_STORE (the shadow pass computes the screen addresses in between). */
++#define VU0_PROJECT3_LOAD(point0, point1, point2) \
++    __asm__ volatile("lqc2 $vf16, 0x0(%0)\n" \
++                     "lqc2 $vf17, 0x0(%1)\n" \
++                     "lqc2 $vf18, 0x0(%2)\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vmulax.xyzw ACC, $vf1, $vf16x\n" \
++                     "vmadday.xyzw ACC, $vf2, $vf16y\n" \
++                     "vmaddaz.xyzw ACC, $vf3, $vf16z\n" \
++                     "vmaddw.xyzw $vf16, $vf4, $vf16w\n" \
++                     "vmulax.xyzw ACC, $vf1, $vf17x\n" \
++                     "vmadday.xyzw ACC, $vf2, $vf17y\n" \
++                     "vmaddaz.xyzw ACC, $vf3, $vf17z\n" \
++                     "vdiv Q, $vf0w, $vf16w\n" \
++                     "vmaddw.xyzw $vf17, $vf4, $vf17w\n" \
++                     "vmulax.xyzw ACC, $vf1, $vf18x\n" \
++                     "vmadday.xyzw ACC, $vf2, $vf18y\n" \
++                     "vmaddaz.xyzw ACC, $vf3, $vf18z\n" \
++                     "vmaddw.xyzw $vf18, $vf4, $vf18w\n" \
++                     "vnop\n" \
++                     "vmulq.xyzw $vf26, $vf16, Q\n" \
++                     "vdiv Q, $vf0w, $vf17w\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vftoi4.xyzw $vf16, $vf26\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vmulq.xyzw $vf27, $vf17, Q\n" \
++                     "vdiv Q, $vf0w, $vf18w\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vftoi4.xyzw $vf17, $vf27\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vmulq.xyzw $vf28, $vf18, Q\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "vftoi4.xyzw $vf18, $vf28" \
++            : \
++            : "r"(point0), "r"(point1), "r"(point2))
++
++#define VU0_PROJECT3_STORE(screen0, screen1, screen2) \
++    __asm__ volatile("vnop\n" \
++                     "vnop\n" \
++                     "vnop\n" \
++                     "sqc2 $vf16, 0x0(%0)\n" \
++                     "sqc2 $vf17, 0x0(%1)\n" \
++                     "sqc2 $vf18, 0x0(%2)" \
++            : \
++            : "r"(screen0), "r"(screen1), "r"(screen2) \
++            : "memory")
++
+ #define VU0_PROJECT_TO_SCREEN(screen, point)             \
+     __asm__ volatile("lqc2 $vf16, 0x0(%1)\n"             \
+                      "vmulax.xyzw ACC, $vf1, $vf16x\n"   \

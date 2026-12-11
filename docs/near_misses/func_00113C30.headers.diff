@@ -1,0 +1,26 @@
+diff --git a/include/game/gfx.h b/include/game/gfx.h
+index 948713de..ee9fb7a1 100644
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -69,6 +69,21 @@ typedef struct {
+     u8 pad_10[0x10];
+ } ModelStripHeader;
+ 
++/* One vertex of a part's strip as the OMD file stores it: tri_count of them follow each
++   ModelStripHeader. */
++typedef struct {
++    u16 vert_index;
++    u8 pad_02[0xE];
++    f32 color[3];
++    u8 pad_1C[4];
++} ModelStripVertex;
++
++/* A position in a part's strip list, read as a strip header or a strip vertex. */
++typedef union {
++    ModelStripHeader *head;
++    ModelStripVertex *vert;
++} ModelStripCursor;
++
+ /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
+    strips, and its vertices and normals as quadwords. */
+ typedef struct ModelPartDef {

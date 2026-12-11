@@ -1,0 +1,52 @@
+diff --git a/include/game/gfx.h b/include/game/gfx.h
+index 948713de..71e4859f 100644
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -32,6 +32,15 @@ typedef union {
+ } ColorMatrix;
+ 
+ extern ColorMatrix entity_color_matrix;
++/* The stage file's base light matrix and light colour matrix, kept for the time-of-day blend
++   (it adds the sun direction to the first and tints the second with the sky colour). */
++extern sceVu0FMATRIX D_001FF280;
++extern sceVu0FMATRIX D_001FF2C0;
++/* The stage file's fog near distance ([0]), scaled by the time-of-day blend. Declared without
++   a size: retail addresses it absolutely, not through $gp. */
++extern f32 D_001FF318[];
++/* The sky colour of each hour (0-23) that the time-of-day blend interpolates. */
++extern sceVu0FVECTOR D_0032EAF0[24];
+ 
+ /* The RGBAQ data word of each GS double buffer's clear packets: [0] is clear0.rgbaq and
+    [DBUFF_CLEAR1_RGBAQ] is clear1.rgbaq (sceGsDBuff in sdk/libgraph.h). */
+@@ -69,6 +78,21 @@ typedef struct {
+     u8 pad_10[0x10];
+ } ModelStripHeader;
+ 
++/* One vertex of a part's strip as the OMD file stores it: tri_count of them follow each
++   ModelStripHeader. */
++typedef struct {
++    u16 vert_index;
++    u8 pad_02[0xE];
++    f32 color[3];
++    u8 pad_1C[4];
++} ModelStripVertex;
++
++/* A position in a part's strip list, read as a strip header or a strip vertex. */
++typedef union {
++    ModelStripHeader *head;
++    ModelStripVertex *vert;
++} ModelStripCursor;
++
+ /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
+    strips, and its vertices and normals as quadwords. */
+ typedef struct ModelPartDef {
+@@ -338,7 +362,8 @@ u8 *ModelAnim_BindClip(u8 *data, ModelInstance *model, s32 relocate);
+ u8 *ModelAnim_BindPack(u8 *data, ModelInstance *model, s32 relocate);
+ u8 *func_00112E18(u8 *data, ModelInstance *model);
+ void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
+-void func_00113ED8(s32 actor_ptr, s32 bone_id, f32 *out_pos, s32 mode);
++void func_00113ED8(ModelInstance *actor, s32 bone_idx, f32 *out_pos, s32 skip);
++s32 func_001141D0(ModelInstance *actor, s32 bone_idx);
+ void Texture_CaptureTableToSlot(void *buf, s32 slot_idx);
+ void func_0010F768(void);
+ void func_0010CA48(ModelInstance *model);

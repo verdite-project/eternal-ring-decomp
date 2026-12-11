@@ -1,0 +1,42 @@
+diff --git a/include/actor.h b/include/actor.h
+index ee5fd95f..dd02a750 100644
+--- a/include/actor.h
++++ b/include/actor.h
+@@ -92,7 +92,8 @@ typedef struct ModelInstance {
+ struct ActorInfo {
+     u8 pad_00[0x20];
+     f32 base_scale[4];
+-    u8 pad_30[6];
++    u8 pad_30[4];
++    u16 phase_flags; /* bit 0: the world phase (game_work_state.world_phase) the actor shows in */
+     u8 spawn_mode;
+     u8 pad_37;
+     u16 default_flags2;
+diff --git a/include/game_work.h b/include/game_work.h
+index 5ca5f793..6621e788 100644
+--- a/include/game_work.h
++++ b/include/game_work.h
+@@ -54,7 +54,7 @@ typedef struct {
+     s8 fade_mode; /* 0 none; 1, 2, 3: the full-screen fade func_00117FC0 draws */
+     s16 fade_level; /* 0 to 0xFF, the fade quad colour (2: 0xFF minus it) */
+     s8 fade_speed; /* added to fade_level each frame */
+-    u8 pad_219;
++    s8 world_phase; /* models show only when bit 0 of their ActorInfo.phase_flags equals it */
+     u8 cam_anchor_flag_a;
+     u8 cam_anchor_flag_b;
+     u8 unk_21C;
+@@ -186,9 +186,12 @@ typedef struct StageControl {
+     u16 item_count;
+     u8 pad_08[0x78];
+     StageFog fog;
+-    u8 pad_DC[6];
++    u8 pad_DC[4];
++    u8 distance_cull; /* nonzero: models the camera range check (func_0010FF30) rejects are skipped */
++    u8 pad_E1;
+     u8 profile_display;
+-    u8 pad_E3;
++    u8 pad_E3[0x3F];
++    u8 unk_122; /* stepped by the debug fog page (func_001C9680); no other reader found */
+ } StageControl;
+ 
+ extern StageControl *stage_control;

@@ -1,0 +1,20 @@
+diff --git a/include/game/entity.h b/include/game/entity.h
+index 085645b..f86274f 100644
+--- a/include/game/entity.h
++++ b/include/game/entity.h
+@@ -122,7 +122,14 @@ s32 Aim_ClampDirection(
+ void Actor_ResetAnimPose(ModelInstance *actor);
+ f32 Actor_CalcBoneTargetAngles(
+         f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
+-Spell *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
++Spell *func_0012C360(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
++/* The flags func_0012C360 passes to the spell it spawns: the low byte is the caster's
++   ActorCtrl.bit_index, stored alone before the word is read. */
++typedef union {
++    u32 word;
++    u8 bit_index;
++} ActorSpellFlags;
++extern ActorSpellFlags D_0035B978;
+ void Actor_WorldToLocalPos(f32 *out, ModelInstance *actor, f32 *pos);
+ void entity_act_c_set_bone_channel_mask_range(
+         ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);

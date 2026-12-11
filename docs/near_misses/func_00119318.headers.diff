@@ -1,0 +1,40 @@
+diff --git a/include/game/core.h b/include/game/core.h
+index fb247b60..53bbf212 100644
+--- a/include/game/core.h
++++ b/include/game/core.h
+@@ -33,19 +33,8 @@ extern u8 *stage_asset_buf_a;
+ extern u8 *stage_asset_buf_c;
+ extern u32 game_frame_counter;
+ 
+-/* The loaded stage file's header: its sound banks are found through sound_data (0, 1: sound
+-   effect voice header and samples; 2, 3: BGM voice; 4-7: sequences) and sound_sizes. */
+-typedef struct StageHeader {
+-    u8 pad_000[0x124];
+-    u8 bgm_mode; /* 1: four sequences (day and night), else one */
+-    u8 bgm_kind;
+-    u8 pad_126[2];
+-    s32 sound_data[8];
+-    s32 sound_sizes[8];
+-} StageHeader;
+-
+ typedef struct MemoryArena {
+-    StageHeader *stage_header;
++    StageControl *stage_header; /* the loaded stage file, also stage_control */
+     void *primary_base;
+     u8 *tail_base;
+     u8 *primary_cursor;
+@@ -55,6 +44,14 @@ typedef struct MemoryArena {
+     u8 *alt_tex_table; /* the stage texture table loaded but not uploaded with it */
+     u8 *mid_base;
+     u8 *vram_buf_b;
++    u32 pad_28[2];
++    ModelInstance *model_slots; /* the stage slot arrays, carved by func_00119318 */
++    ModelInstance *prop_slots;
++    ModelInstance *actor_slots;
++    ModelInstance *item_slots;
++    ModelInstance *linked_slots; /* one linked model per stage model slot */
++    u32 pad_44;
++    ModelInstance *actor_linked_slots;
+ } MemoryArena;
+ 
+ /* The in-game clock (6 words, saved whole). */

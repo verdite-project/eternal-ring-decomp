@@ -1,0 +1,21 @@
+diff --git a/include/actor.h b/include/actor.h
+index 93b201f4..e1e79143 100644
+--- a/include/actor.h
++++ b/include/actor.h
+@@ -819,6 +819,16 @@ typedef struct SpellWorkWave {
+     u8 pad_4C[0x4];
+ } SpellWorkWave;
+ 
++/* The beam spell (spell 9): its init copies the spawn parameters and their extra floats over the
++   record from max_timer on (item_w44_c_copy_block64); the extra floats carry the two ends of the
++   beam. */
++typedef struct SpellWorkBeam {
++    u8 pad_00[0x30];
++    f32 start[3];
++    f32 end[3];
++    u8 pad_48[0x8];
++} SpellWorkBeam;
++
+ typedef struct SpellExtraHits {
+     u8 pad_00[0x80];
+     u8 hit_bits[32];

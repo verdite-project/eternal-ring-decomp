@@ -1,0 +1,92 @@
+diff --git a/config/symbol_addrs.txt b/config/symbol_addrs.txt
+index c3714cbe..228bc365 100644
+--- a/config/symbol_addrs.txt
++++ b/config/symbol_addrs.txt
+@@ -3255,6 +3255,7 @@ stage_item_model_slots = 0x0035B8AC; // type:s32 (pointer to stage item model sl
+ item_info_table = 0x0035B8D0; // type:label (pointer to common archive item info table)
+ spell_entry_table = 0x0035B8DC; // type:label (pointer to common archive spell entry table)
+ spell_def_table = 0x0035B8E0; // type:label (pointer to common archive spell def table)
++tex_slot_upper_bank = 0x0035B8E4; // type:s32 (nonzero: texture slot buffers go to the upper VRAM bank, models shift their TEX0 pages to match)
+ magic_info_table = 0x0035B8E8; // type:label (pointer to common archive magic info table)
+ ring_info_table = 0x0035B8EC; // type:label (pointer to common archive ring info table)
+ stage_control = 0x0035B8F0; // type:label (pointer to active stage control struct)
+diff --git a/include/game/gfx.h b/include/game/gfx.h
+index e30ec713..9411b93e 100644
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -48,6 +48,8 @@ extern sceVu0FVECTOR D_0032EAF0[24];
+ 
+ extern u64 game_dbuff_clear_rgbaq[];
+ extern u64 game_dbuff_context2_clear_rgbaq[];
++/* nonzero while the texture slot buffers sit in the upper VRAM bank (toggled on every slot load) */
++extern s32 tex_slot_upper_bank;
+ /* A unit scale vector and a colour of 128 per channel that particle spawners copy. */
+ extern const Vec4 D_00354390;
+ extern const Vec4 D_003543A0;
+@@ -96,6 +98,9 @@ typedef struct ModelPartDef {
+     u32 pad_48[2];
+ } ModelPartDef;
+ 
++/* The scratchpad word that holds the part a model pass is working on. */
++#define SPR_CUR_PART_DEF (*(ModelPartDef **)0x700000D4)
++
+ /* One TM2 texture chunk: its header, then the image and the CLUT. */
+ typedef struct {
+     s32 data_offset;
+diff --git a/src/game/core/system_init.c b/src/game/core/system_init.c
+index b15b8ec7..b2f2f236 100644
+--- a/src/game/core/system_init.c
++++ b/src/game/core/system_init.c
+@@ -34,7 +34,7 @@ void System_ClearWorkBuffers(void) {
+     Memory_ZeroWords(&game_clock_state, 6);
+     Player_InitStats();
+     Memory_ZeroWords(&item_use_request, 0x10);
+-    D_0035B8E4 = 0;
++    tex_slot_upper_bank = 0;
+     for (i = 0; i < 0x100; i++) {
+         func_00103F68(&entity_model_slots[i]);
+         entity_model_slots[i].tex_bank_shifted = 0;
+diff --git a/src/game/core/system_init.h b/src/game/core/system_init.h
+index 897bbc00..675adc46 100644
+--- a/src/game/core/system_init.h
++++ b/src/game/core/system_init.h
+@@ -8,5 +8,4 @@
+ #include "actor.h"
+ 
+ extern u32 stage_entity_spawn_flags[];
+-extern s32 D_0035B8E4;
+ #endif
+diff --git a/src/game/gfx/tex_ops_a.h b/src/game/gfx/tex_ops_a.h
+index b9b4531a..d20b3e3d 100644
+--- a/src/game/gfx/tex_ops_a.h
++++ b/src/game/gfx/tex_ops_a.h
+@@ -33,7 +33,6 @@ extern u8 tex_slot_page_bufs[];
+ extern u8 tex_slot_clut_bufs[];
+ extern const s8 D_003541B0[];
+ extern const s8 D_003541C8[];
+-extern s32 D_0035B8E4;
+ extern sceGsLoadImage tex_gs_load_image;
+ 
+ extern s32 System_GuardCheckStubA(s32 guard_flag, u8 *target);
+diff --git a/src/game/gfx/tex_ops_a2.c b/src/game/gfx/tex_ops_a2.c
+index 891d70b1..e3a67b7d 100644
+--- a/src/game/gfx/tex_ops_a2.c
++++ b/src/game/gfx/tex_ops_a2.c
+@@ -7,7 +7,7 @@
+ void tex_ops_a_load_slot_buffers(s32 slot) {
+     sceGsLoadImage load_img;
+ 
+-    if (D_0035B8E4 != 0) {
++    if (tex_slot_upper_bank != 0) {
+         sceGsSetDefLoadImage(&load_img, 0x3C20, 1, 0, 0, 0, 0x40, 0x20);
+         FlushCache(0);
+         sceGsExecLoadImage(&load_img, tex_slot_clut_bufs + (slot << 13));
+@@ -23,7 +23,7 @@ void tex_ops_a_load_slot_buffers(s32 slot) {
+         sceGsExecLoadImage(&load_img, tex_slot_page_bufs + (slot << 16));
+     }
+ 
+-    D_0035B8E4 = (D_0035B8E4 == 0);
++    tex_slot_upper_bank = (tex_slot_upper_bank == 0);
+ }
+ 
+ u8 *tex_ops_a_bind_anim_guarded(s32 guard_flag, u8 *data, ModelInstance *model, s32 relocate) {

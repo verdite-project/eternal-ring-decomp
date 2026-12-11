@@ -1,0 +1,46 @@
+diff --git a/config/symbol_addrs.txt b/config/symbol_addrs.txt
+index fe7ff0e..1e46c1d 100644
+--- a/config/symbol_addrs.txt
++++ b/config/symbol_addrs.txt
+@@ -2799,6 +2799,7 @@ arena_center_pos = 0x0032FD80; // type:label (arena origin / center position vec
+ bgm_driver_state_buf = 0x00340960; // type:label (BGM driver state storage)
+ se_voice_slots = 0x003409E0; // type:label (SE voice / prompt slot array)
+ se_voice_scratch_slot = 0x00342960; // type:label (scratch SE voice slot)
++element_stat_names = 0x003429E0; // type:label size:0x80 (FIRE ... DARK, STR: the seven stat names of the status panel)
+ effect_config_menus = 0x00342E80; // type:label (effect debug config menu state array)
+ shop_inventory_slots = 0x00347140; // type:label (shop inventory slot table)
+ ring_menu_state_handlers = 0x00348340; // type:label (ring menu step handler per ring_menu_work.state)
+diff --git a/include/game/ring.h b/include/game/ring.h
+index 7d25f56..648cea9 100644
+--- a/include/game/ring.h
++++ b/include/game/ring.h
+@@ -15,7 +15,7 @@ typedef struct {
+ /* The ring/item menu work buffer (ring_menu_buffer): list entries, names, per-entry ids and
+    flags, then the description text. */
+ typedef struct {
+-    u8 pad_00[0x20];
++    s16 unk_00[16];
+     RingMenuListEntry list_items[128];
+     u8 pad_0220[0x12];
+     s16 menu_mode;
+diff --git a/include/game/ui.h b/include/game/ui.h
+index 0567358..3d1cfc1 100644
+--- a/include/game/ui.h
++++ b/include/game/ui.h
+@@ -44,6 +44,7 @@ typedef struct {
+ extern ListMenu effect_config_menus[];
+ extern UiImageHeader *ui_image_headers[128];
+ extern u8 *ui_image_data;
++extern char element_stat_names[8][16];
+ 
+ void ui_menu_effect_noop_a(void);
+ void ui_menu_effect_noop_b(void);
+@@ -100,7 +101,7 @@ void Ui_InitImageTable(UiImageBlock *block);
+ void func_001BAE58(void);
+ void func_00166CD0(void);
+ void func_00169FC8(s32 x, s32 y);
+-void func_0016A808(s32 x, s32 y, s32 height, s32 active);
++void func_0016A808(s32 pos_x, s32 pos_y, s32 width, s32 compare);
+ s32 func_0016B6F0(s32 mode, s32 param1);
+ void func_00177858(s32 pos_x, s32 pos_y, const char *text);
+ void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);

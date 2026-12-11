@@ -1,0 +1,224 @@
+/*
+ * func_001750F0 (0x1750F0): near 12 of 786.
+ * Best attempt so far, kept for reference; not part of the build
+ * (docs/NEAR_MISSES.md says how to try it).
+ */
+s32 func_001750F0(void) {
+    char text[0x40];
+    s32 alpha;
+    s32 fade;
+    s32 result;
+    s32 i;
+    s32 sel;
+    s32 id;
+
+    fade = ring_menu_work.frame_count % 32;
+    alpha = fade < 16 ? fade : 32 - fade;
+    alpha = alpha * 4 + 0x40;
+    switch (item_tex_state->state) {
+    case 0:
+        func_0016C9A0();
+        if (D_0035C4D8 != 0) {
+            item_act_a_draw_item_icon(1, 0, 0x80, 0xCA);
+        }
+        item_act_a_draw_item_icon(0, 1, 0xD0, 0xCA);
+        item_act_a_draw_item_icon(5, 2, 0x138, 0xCA);
+        item_act_a_draw_item_icon(4, 4, 0x1A0, 0xCA);
+        if (D_0035C4D8 == 0) {
+            ring_menu_buffer->name_list.flags |= 8;
+        } else {
+            ring_menu_buffer->name_list.flags &= ~8;
+        }
+        result = func_0016CAC0(&ring_menu_buffer->name_list);
+        if (result == 9) {
+            ring_clear_menu_selection();
+            ring_menu_work.result = -1;
+        }
+        if (result == 2) {
+            ring_clear_menu_selection();
+            for (i = 63; i >= 0; i--) {
+                D_01ADE990[i].active = 0;
+            }
+            for (i = 0; i < ring_menu_buffer->name_list.item_count; i++) {
+                D_01ADE990[i] = shop_inventory_slots[shop_menu_idx][i];
+                D_01ADE990[i].count = ring_menu_buffer->name_list.chosen_counts[i];
+            }
+            ring_build_magic_menu_entries();
+            ring_menu_buffer->name_list.prev_selected = 999;
+            ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
+            ring_menu_buffer->name_list.icon_id = 1;
+            ring_menu_buffer->name_list.flags = 0x20C;
+            ring_menu_buffer->name_list.selected = 0;
+            item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
+            item_tex_state->state++;
+        }
+        func_00167B20(0x20, 0x40, 0x200, 0, 0x80);
+        sel = ring_menu_buffer->name_list.selected;
+        id = ring_menu_buffer->name_list.slot_indices[sel];
+        if (ring_menu_buffer->name_list.entry_types[sel] == 0) {
+            item_act_h_draw_text_fmt_a(0x38, 0x44, item_info_table[id].name);
+            item_act_h_draw_text_fmt_b(0x50, 0x52, "_773Type: Item");
+            item_act_h_draw_text_fmt_c(0x140, 0x48, item_info_table[id].desc, 0x555);
+        }
+        if (ring_menu_buffer->name_list.entry_types[sel] == 1) {
+            item_act_h_draw_text_fmt_a(0x38, 0x44, ring_info_table[id].name);
+            item_act_h_draw_text_fmt_b(0x50, 0x52, "_773Type: Weapon");
+            item_act_h_draw_text_fmt_c(0x140, 0x48, ring_info_table[id].desc, 0x555);
+        }
+        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
+        sprintf(text, "~%4d", D_0035C4D4);
+        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
+        sprintf(text, "~%4d", D_0035C4D8);
+        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        break;
+    case 1:
+        if (D_0035C4D8 == D_0035C4DC) {
+            item_act_a_draw_item_icon(1, 0, 0x80, 0xCA);
+        }
+        item_act_a_draw_item_icon(0, 9, 0xD0, 0xCA);
+        item_act_a_draw_item_icon(5, 2, 0x138, 0xCA);
+        item_act_a_draw_item_icon(4, 4, 0x1A0, 0xCA);
+        func_0016C9F0();
+        result = func_0016CAC0(&ring_menu_buffer->name_list);
+        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
+        sprintf(text, "~%4d", D_0035C4D4);
+        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
+        sprintf(text, "~%4d", D_0035C4D8);
+        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        item_act_h_draw_text_fmt_b(0x198, 0x20, "Gems Selected :");
+        sprintf(text, "~%4d", D_0035C4DC);
+        func_001689C0(0x21C, 0x20, text, 0, 0x100);
+        if (result == 4 && D_0035C4D8 == D_0035C4DC) {
+            item_tex_state->fade_timer = 0;
+            ring_menu_buffer->name_list.flags |= 0x10;
+            item_tex_state->state++;
+        }
+        if (result == 9) {
+            ring_build_shop_list(shop_menu_idx);
+            for (i = 0; i < ring_menu_entry_count; i++) {
+                ring_menu_buffer->name_list.chosen_counts[i] = D_01ADE990[i].count;
+            }
+            ring_menu_buffer->name_list.prev_selected = 999;
+            ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
+            ring_menu_buffer->name_list.icon_id = 1;
+            ring_menu_buffer->name_list.flags = 0x104;
+            ring_menu_buffer->name_list.selected = 0;
+            item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
+            item_tex_state->state = 0;
+        }
+        break;
+    case 2:
+        item_act_a_draw_item_icon(0, 0, 0x80, 0xCA);
+        item_act_a_draw_item_icon(1, 1, 0xD0, 0xCA);
+        item_act_a_draw_item_icon(5, 2, 0x138, 0xCA);
+        func_0016CAC0(&ring_menu_buffer->name_list);
+        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
+        sprintf(text, "~%4d", D_0035C4D4);
+        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
+        sprintf(text, "~%4d", D_0035C4D8);
+        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        item_act_h_draw_text_fmt_b(0x198, 0x20, "Gems Selected :");
+        sprintf(text, "~%4d", D_0035C4DC);
+        func_001689C0(0x21C, 0x20, text, 0, 0x100);
+        UiPanel_DrawBackground(0xAA, 0x4A, 0x12C, 0x34, 0xF0);
+        func_00167B20(0xA8, 0x48, 0xF0, 0x18, 0x80);
+        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xE4, 0x4E, "_883Is this okay?");
+        func_0017ADC0(0xF8, item_tex_state->fade_timer * 14 + 0x5E, 0x98, 0xC, 0x202080, alpha);
+        if (item_tex_state->fade_timer == 0) {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x120, 0x5E, "Yes");
+        } else {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x120, 0x5E, "_444Yes");
+        }
+        if (item_tex_state->fade_timer == 1) {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x120, 0x6C, "No");
+        } else {
+            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x120, 0x6C, "_444No");
+        }
+        if (((pad_buttons_held & 0x10) && (pad_buttons_pressed & 0x10)) || ((pad_buttons_held & 0x40) && (pad_buttons_pressed & 0x40))) {
+            CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(3);
+            item_tex_state->fade_timer = item_tex_state->fade_timer == 0;
+        } else if ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000)) {
+            CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(1);
+            if (item_tex_state->fade_timer == 1) {
+                item_tex_state->state = 10;
+            } else {
+                item_tex_state->fade_timer = 0;
+                item_tex_state->state++;
+            }
+        } else if ((pad_buttons_held & 0x2000) && (pad_buttons_pressed & 0x2000)) {
+            item_tex_state->state = 10;
+        }
+        break;
+    case 3:
+        if (ring_menu_work.frame_count % 3 == 0) {
+            item_tex_state->fade_timer++;
+            if (ring_menu_work.frame_count % 6 == 0) {
+                CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(4);
+            }
+        }
+        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
+        sprintf(text, "~%4d", D_0035C4D4 - item_tex_state->fade_timer);
+        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
+        sprintf(text, "~%4d", D_0035C4D8 - item_tex_state->fade_timer);
+        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        if (item_tex_state->fade_timer == D_0035C4D8) {
+            item_tex_state->state = 10;
+            for (i = 0; i < 64; i++) {
+                sel = ring_menu_buffer->name_list.slot_indices[i];
+                magic_level_table[sel] -= ring_menu_buffer->name_list.chosen_counts[i];
+            }
+            for (i = 0; i < 64; i++) {
+                if (D_01ADE990[i].count != 0) {
+                    if (D_01ADE990[i].kind == 0) {
+                        sel = D_01ADE990[i].item_id;
+                        item_icon_flags[sel] += D_01ADE990[i].count;
+                        player_render_work.items_bought += D_01ADE990[i].count;
+                    }
+                    if (D_01ADE990[i].kind == 1) {
+                        sel = D_01ADE990[i].item_id;
+                        ring_icon_flags[sel] += D_01ADE990[i].count;
+                        player_render_work.items_bought += D_01ADE990[i].count;
+                    }
+                }
+            }
+        }
+        break;
+    case 10:
+        D_0035C4D4 = 0;
+        for (i = 0; i < 64; i++) {
+            D_0035C4D4 += magic_level_table[i];
+        }
+        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
+        sprintf(text, "~%4d", D_0035C4D4);
+        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
+        sprintf(text, "~%4d", 0);
+        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(2);
+        ring_build_shop_list(shop_menu_idx);
+        ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
+        ring_menu_buffer->name_list.prev_selected = 999;
+        ring_menu_buffer->name_list.pos_x = 0x20;
+        ring_menu_buffer->name_list.pos_y = 0x60;
+        ring_menu_buffer->name_list.width = 0x200;
+        ring_menu_buffer->name_list.height = 0x44;
+        ring_menu_buffer->name_list.page_rows = 5;
+        ring_menu_buffer->name_list.icon_id = 1;
+        ring_menu_buffer->name_list.flags = 0x104;
+        ring_menu_buffer->name_list.selected = 0;
+        item_act_c_reset_list_menu(&ring_menu_buffer->name_list);
+        item_tex_state->state = 0;
+        break;
+    }
+    ring_menu_work.frame_count++;
+    return ring_menu_work.result;
+}
