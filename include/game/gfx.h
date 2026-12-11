@@ -328,6 +328,7 @@ void ModelXform_BuildSkyBillboardMatrix(
 void Matrix_BuildEulerZyx(sceVu0FMATRIX out_mat, sceVu0FVECTOR rot);
 void Matrix_Multiply3x3(sceVu0FMATRIX dst, sceVu0FMATRIX lhs, sceVu0FMATRIX rhs);
 void Bone_TransformChildren(Bone *bone);
+void GifPrim_DrawWorldLine(f32 *pos0, f32 *pos1, s32 *color0, s32 *color1, s32 depth_bias);
 u8 *Model_BindSubOmd(u8 *data, ModelInstance *model);
 u8 *Model_LoadOmdHeaderOnlyFile(char *filename, u8 *buf, ModelInstance *model, s32 unused);
 u8 *Model_BindOmdHeaderOnly(u8 *data, ModelInstance *model, s32 unused);

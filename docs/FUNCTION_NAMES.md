@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 155 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 156 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 386 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -702,6 +702,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0011C7A0` | `func_0011C7A0` - -> `Player_ClimbToFloor` 2 | the mirror of Player_FallToFloor: raises eye_height_offset up to floor_height with a climb_frames-squared speed, no sound or damage |
 | 2026-12-10 | `0011C3A8` | `func_0011C3A8` - -> `Player_StepWalkCycle` 2 | advances player_render_work.walk_phase modulo 40 while moving, sets the Walk option bob height from it, and every fourth cycle with mode flag 0x800 calls Player_GainExp(1, 1) |
 | 2026-12-10 | `00107A60` | `func_00107A60` - -> `Bone_TransformChildren` 3 | multiplies the matrix of each child of the bone (child, then the sibling chain) by the bone matrix on VU0; callers run it over every bone of a model |
+| 2026-12-10 | `001091B8` | `func_001091B8` - -> `GifPrim_DrawWorldLine` 3 | projects two world points through world_view_matrix and sends a GIF line primitive (PRIM 1) with a colour per end and a depth bias added to z |
 
 ## Functions
 
@@ -758,6 +759,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00107E48` | game_loop_a_send_vif1_matrix_packet | 0 | inherited from the handover, not reviewed |
 | `00108508` | game_loop_a_noop_a | 0 | inherited from the handover, not reviewed |
 | `00108510` | game_loop_a_noop_b | 0 | inherited from the handover, not reviewed |
+| `001091B8` | GifPrim_DrawWorldLine | 3 | projects two world points through world_view_matrix and sends a GIF line primitive (PRIM 1) with a colour per end and a depth bias added to z |
 | `00109610` | gfx_w28_h_send_vif1_part | 0 | inherited from the handover, not reviewed |
 | `0010C4C0` | DrawEnv_PutOffscreen | 0 | inherited from the handover, not reviewed (handover note: copies 128x128 offscreen source and sets 256x128 draw env) |
 | `0010C630` | DrawEnv_PutScreen | 0 | inherited from the handover, not reviewed (handover note: restores active context1 draw environment) |
