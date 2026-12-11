@@ -831,6 +831,32 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   With `-fno-strict-aliasing`, or with one of the `[3]` copies stored through a union member
   (a cast, so not usable), the reloads appear (`func_00113460` 18 -> 9 differ, the rest a
   register swap). Retail's lint-clean spelling of that store is not found yet.
+- **A conditional value stored once is a ternary; `if`/`else` stores in each arm.**
+  `LightMatrix_Build` (`light_matrix.c`) squares each light offset keeping its sign:
+  `dir[0] = dir[0] < D ? -dir[0] * dir[0] : dir[0] * dir[0];` gives retail's one `swc1` after
+  the merge (in the next compare's delay slot); the `if`/`else` form stores in both arms
+  (272 of 326 differ before, 0 after).
+- **A `.sdata` word read through `lui`/`%lo` is an incomplete-array extern.** The -0.0f that
+  `LightMatrix_Build` compares against sits in `.sdata` but retail loads it with `lui` and
+  `%lo`: `extern f32 D_0035B948[];` read as `D_0035B948[0]` gives that; a scalar extern or a
+  definition is `$gp`-relative (confirms the carried-over `-G 8` rule below).
+- **`list[count++] = item` stores the item first; retail's count-first order is
+  `count++; list[count - 1] = item;`.** `Particle_DrawAll` (`particle_draw.c`) with a global
+  count: the post-increment form stores the pointer, then the count (6 differ);
+  `(count += 1) - 1` also matches. A local copy of the index gives 29-53 differ.
+- **A reused `u32` for a packet base keeps retail's register.** The bone binders of
+  `model_packet_bones.c` compute `base = model->mesh_count * 0x60 + 0x10;` then
+  `base = (u32)model->alt_packet_end - base;` in the same variable; a second local or one
+  expression allocates the sum elsewhere.
+- **Bounds tested as separate `if (...) return 1;` statements stay separate compares;
+  `a < lo || a > hi` in one condition becomes an unsigned range test (`addiu`, `sltiu`).**
+  `ModelCull_Test` (`model_cull.c`); the reverse holds where retail has the `sltiu` form
+  (the screen tests of `func_0010FB18`, `func_0010AAA0`).
+- **A flag ORed into a scratchpad word "only if" is stored either way when written as a
+  ternary.** In `func_0010AAA0` (near miss, `gfx/sky_draw.c` attempt) retail loads the word
+  before the clip test and stores it on both paths:
+  `spr[0][3] = (cond) ? spr[0][3] | 0x8000 : spr[0][3];` (289 -> 172 differ with the other
+  steps); its one-point remainder loop keeps `if (cond) spr[0][3] |= 0x8000;`.
 
 - **Fields read through a second base register belong to an embedded record.** Retail
   `Stage_LoadLightAndFog` (`core/stage_scene.c`) forms `addiu $30, $18, 0x80` once and reads
