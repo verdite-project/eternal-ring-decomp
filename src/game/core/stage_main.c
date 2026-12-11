@@ -19,7 +19,7 @@ void Stage_BeginPlay(void) {
     s32 i;
     f32 eye;
 
-    memory_arena->tail_base = func_00118FF8(memory_arena->tail_base);
+    memory_arena->tail_base = Stage_LoadLightAndFog(memory_arena->tail_base);
     stage_control = memory_arena->stage_header;
     stage_model_slots = memory_arena->model_slots;
     stage_prop_model_slots = memory_arena->prop_slots;

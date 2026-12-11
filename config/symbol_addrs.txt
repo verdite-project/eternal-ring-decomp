@@ -810,6 +810,7 @@ GsVram_ShiftUp = 0x00116298; // type:func
 stage_debug_guard_log = 0x001163F8; // type:func
 Stage_BeginPlay = 0x00117418; // type:func
 stage_shift_overlay_queue = 0x00117F88; // type:func
+Stage_LoadLightAndFog = 0x00118FF8; // type:func
 Stage_SelectTextureTable = 0x00119458; // type:func
 stage_clear_effect_slots = 0x001194B8; // type:func
 game_loop_c_clear_effect_slots = 0x00119510; // type:func

@@ -29,7 +29,7 @@ void Display_SwapBuffers(void) {
     void *draw_env;
 
     (void)unused;
-    if (stage_control != NULL && stage_control->profile_display != 0) {
+    if (stage_control != NULL && stage_control->fog.profile_display != 0) {
         tex_ops_a_load_vram_half(0);
     }
 
@@ -54,7 +54,7 @@ void Display_SwapBuffers(void) {
     FlushCache(0);
     sceGsSwapDBuff(&game_dbuff_context2, context2_buffer_half);
     context2_buffer_half = context2_buffer_half == 0;
-    if (stage_control != NULL && stage_control->profile_display != 0) {
+    if (stage_control != NULL && stage_control->fog.profile_display != 0) {
         tex_ops_a_load_vram_half(1);
     }
 }

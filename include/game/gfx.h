@@ -15,14 +15,6 @@
 
 /* The camera matrix every model draw multiplies its world matrix by. */
 extern sceVu0FMATRIX world_view_matrix;
-/* The light matrix LightMatrix_BuildScaled scales per model (the light matrix debug page edits it). */
-extern sceVu0FMATRIX D_001F5880;
-
-/* One colour matrix row as Light_SetBrightnessMode builds and copies it: only 4-byte aligned,
-   so a row copy moves it with unaligned double-word loads and stores. */
-typedef struct {
-    f32 v[4];
-} ColorRow;
 
 /* The colour matrix the light code multiplies vertex colours by (rows 0-2 scale R, G, B):
    a VU0 matrix to the light code, three ColorRow records to Light_SetBrightnessMode. */
@@ -31,6 +23,9 @@ typedef union {
     ColorRow row[4];
 } ColorMatrix;
 
+/* The light matrix LightMatrix_BuildScaled scales per model (the light matrix debug page edits
+   it); the stage load copies its rows from the stage file as ColorRow records. */
+extern ColorMatrix D_001F5880;
 extern ColorMatrix entity_color_matrix;
 /* The stage file's base light matrix and light colour matrix, kept for the time-of-day blend
    (it adds the sun direction to the first and tints the second with the sky colour). */
@@ -45,6 +40,10 @@ extern sceVu0FVECTOR D_0032EAF0[24];
 /* The RGBAQ data word of each GS double buffer's clear packets: [0] is clear0.rgbaq and
    [DBUFF_CLEAR1_RGBAQ] is clear1.rgbaq (sceGsDBuff in sdk/libgraph.h). */
 #define DBUFF_CLEAR1_RGBAQ 0x1E
+
+/* The GS RGBAQ word of a clear colour given as r, g, b floats (alpha 0x80, q 1). */
+#define GS_CLEAR_RGBAQ(c) \
+    ((u64)(c)[0] | (u64)(c)[1] << 8 | (u64)(c)[2] << 16 | 0x80000000 | 0x100000000)
 
 extern u64 game_dbuff_clear_rgbaq[];
 extern u64 game_dbuff_context2_clear_rgbaq[];

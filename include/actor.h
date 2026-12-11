@@ -5,6 +5,12 @@
 #include "particle.h"
 #include "sdk/libvu0.h"
 
+/* One colour or light matrix row as Light_SetBrightnessMode and the stage load copy it: only
+   4-byte aligned, so a row copy moves it with unaligned double-word loads and stores. */
+typedef struct {
+    f32 v[4];
+} ColorRow;
+
 /* One node of a model's hierarchy. A model is an array of them; a model pointer points at
    its first bone. */
 typedef struct Bone {

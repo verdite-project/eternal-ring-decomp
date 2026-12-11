@@ -170,7 +170,7 @@ void GsVram_CopyRectReverse(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s3
 void Memory_ConfigureArenas(s32 reset_defaults);
 void func_00110C00(s32 param0, s32 param1, s32 param2);
 void Stage_SelectTextureTable(s32 table);
-u8 *func_00118FF8(u8 *end);
+u8 *Stage_LoadLightAndFog(u8 *end);
 void Stage_BeginPlay(void);
 void Stage_CullModelsByArea(void);
 ActorCtrl *Actor_FindNearestInRange(f32 *pos, f32 *out_pos, f32 range);

@@ -168,16 +168,23 @@ typedef struct PlayerRenderWork {
 
 extern PlayerRenderWork player_render_work;
 
-/* The fog block of StageControl (script_op_set_fog_range keeps a pointer to it): the vector
-   the VU code reads, with the near and far distances in its last two words, and the fog colour. */
+/* The colour, light and fog block of StageControl (script_op_set_fog_range keeps a pointer to
+   it): the GS clear colour, the light colour and light matrices, the fog vector the VU code
+   reads, with the near and far distances in its last two words, and the fog colour. */
 typedef struct StageFog {
-    u8 pad_00[0x40];
+    f32 clear_color[4]; /* r, g, b of the GS clear colour */
+    ColorRow light_color[3]; /* rows 0-2 of entity_color_matrix */
     f32 fog_vec[2];
     f32 fog_near;
     f32 fog_far;
     u32 red;
     u32 green;
     u32 blue;
+    u8 pad_5C[6];
+    u8 profile_display;
+    u8 has_ambient; /* zero: entity_color_matrix row 3 (the ambient colour) is black */
+    f32 ambient[3];
+    ColorRow light_matrix[3]; /* rows 0-2 of D_001F5880 */
 } StageFog;
 
 /* The loaded stage file's header, the stage's control record (stage_control and
@@ -191,9 +198,6 @@ typedef struct StageControl {
     u16 item_count;
     u8 pad_08[0x78];
     StageFog fog;
-    u8 pad_DC[6];
-    u8 profile_display;
-    u8 pad_E3[0x3D];
     u8 time_of_day_light; /* nonzero: the sky, lights and fog follow the game clock */
     u8 unk_121;
     u8 pad_122[2];
@@ -210,8 +214,9 @@ typedef struct StageControl {
 } StageControl;
 
 extern StageControl *stage_control;
-/* The stage file's clear colour (r, g, b as floats) and fog colour (r, g, b as integers), kept
-   to restore stage_control and the GS clear colours. */
+/* The stage file's clear colour (r, g, b as floats), fog vector and fog colour (r, g, b as
+   integers), kept to restore stage_control and the GS clear colours. */
 extern f32 stage_clear_color[4];
+extern f32 D_001FF310[];
 extern s32 stage_fog_color[4];
 #endif

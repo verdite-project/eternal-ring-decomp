@@ -78,7 +78,7 @@ void DebugPage_TuneLightMatrix(void) {
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 4; j++) {
                 if (debug_tune_mask[i][j] != 0) {
-                    D_001F5880[i][j] += 0.001f;
+                    D_001F5880.m[i][j] += 0.001f;
                 }
             }
         }
@@ -88,7 +88,7 @@ void DebugPage_TuneLightMatrix(void) {
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 4; j++) {
                 if (debug_tune_mask[i][j] != 0) {
-                    D_001F5880[i][j] -= 0.001f;
+                    D_001F5880.m[i][j] -= 0.001f;
                 }
             }
         }

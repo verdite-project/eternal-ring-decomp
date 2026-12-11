@@ -79,7 +79,7 @@ void TimeOfDay_UpdateLight(void) {
     Vector_Scale(light[0], light[0], 0.25f);
     Vector_Scale(light[1], light[1], 0.25f);
     Vector_Scale(light[2], light[2], 0.25f);
-    sceVu0CopyMatrix(D_001F5880, light);
+    sceVu0CopyMatrix(D_001F5880.m, light);
     stage_control->fog.fog_near = D_001FF318[0] * ((0.5f - sky[0]) * 5.0f + 1.0f);
     fog[0] = sky[0] * stage_fog_color[0];
     fog[1] = sky[1] * stage_fog_color[1];

@@ -10,8 +10,6 @@
 #include "game/core.h"
 #include "game/script.h"
 
-extern f32 D_001FF310[];
-
 void script_op_set_fog_range(ScriptCmd *cmd);
 void script_op_reset_fog_range(ScriptCmd *cmd);
 void script_op_apply_camera_anchor(ScriptCmd *cmd);
