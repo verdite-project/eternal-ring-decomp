@@ -893,6 +893,14 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`player/player_control.c`) matches with `abs(phase % 40 - 20)` (declared in `sdk/stdlib.h`);
   `if (x < 0) x = -x;` gives `slt`/`movz`, `ABS()` (`common.h`) a different block layout.
 
+- **The R5900 short-loop padding counts each `asm` statement as one instruction.** ee-gcc
+  pads a loop it thinks too short with `nop`s (the R5900 short-loop erratum), and an inline
+  `asm` statement counts as one instruction however many it holds. `Bone_TransformChildren`
+  (`gfx/model_gif_draw.c`) multiplies each sibling matrix with VU0 in a loop: with the multiply
+  as one `asm` statement the loop gets 2 padding `nop`s; as 3 statements it is not padded, but
+  dbr does not steal the loop-head load into a `bnel`; as 6 statements
+  (`VU0_MATRIX_MULTIPLY_IN_PLACE`, `game/math.h`) it matches.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
