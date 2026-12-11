@@ -99,4 +99,7 @@ void player_w49_h_spell_c_init(Spell *spell);
 void player_w49_h_spell_e_init(Spell *spell);
 void player_w49_h_spell_g_init(Spell *spell);
 void player_w50_h_burst_spell_init(Spell *spell);
+void Player_StepWalkCycle(void);
+void Player_FallToFloor(void);
+void Player_ClimbToFloor(void);
 #endif

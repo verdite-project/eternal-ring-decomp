@@ -32,7 +32,7 @@ void Stage_BeginPlay(void) {
     Vector_Copy(game_camera.rot, save_camera_anchor.vec1);
     eye = game_camera.pos[1] + player_render_work.height;
     player_render_work.eye_height_offset = eye;
-    player_render_work.unk_EC = eye;
+    player_render_work.floor_height = eye;
     count = stage_control->slot_count;
     slot = stage_model_slots;
     if (count != 0) {

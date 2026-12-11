@@ -13,6 +13,7 @@
 
 struct _reent;
 
+int abs(int x); /* gcc builtin: no definition in sce/ */
 double atof(const char *ascii); /* definition in sce/ */
 int atoi(void *str); /* definition in sce/ */
 void qsort(void *base, unsigned int n, unsigned int size, int (*cmp)()); /* definition in sce/ */

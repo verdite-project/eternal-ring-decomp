@@ -12,9 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 154 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 383 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 386 |
 | 1 | subsystem clear, exact role guessed | 122 |
-| 1 | subsystem clear, exact role guessed | 121 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -699,6 +698,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `00110418` | `func_00110418` - -> `ModelCull_TestSmall` 2 | for models of radius under 200 only: returns 1 when off screen or too deep beyond 1200 units, and sets flag 0x80 beyond 3600 |
 | 2026-12-10 | `0010CE20` | `func_0010CE20` - -> `LightMatrix_Build` 2 | light and colour matrices for a model: tinted toward ModelInstance.point_light when flags bit 3, flashed by flash_timer/32, else LightMatrix_BuildScaled body; the model draw paths pass the results to the VIF light packet |
 | 2026-12-10 | `0010EC20` | `func_0010EC20` - -> `Particle_DrawAll` 2 | collects the active particles of memory_work_buf_primary into a list, then draws them in passes: model particles with flag 0x10, plain models, sprites (flag 0x20, func_00108798), additive models (flag 4) after GsState_SetAlpha; clears particles whose timer ran out |
+| 2026-12-10 | `0011C620` | `func_0011C620` - -> `Player_FallToFloor` 2 | moves player_render_work.eye_height_offset down to floor_height with a fall_frames-squared speed, plays the landing sounds and adds fall damage after more than 16 frames |
+| 2026-12-10 | `0011C7A0` | `func_0011C7A0` - -> `Player_ClimbToFloor` 2 | the mirror of Player_FallToFloor: raises eye_height_offset up to floor_height with a climb_frames-squared speed, no sound or damage |
+| 2026-12-10 | `0011C3A8` | `func_0011C3A8` - -> `Player_StepWalkCycle` 2 | advances player_render_work.walk_phase modulo 40 while moving, sets the Walk option bob height from it, and every fourth cycle with mode flag 0x800 calls Player_GainExp(1, 1) |
 
 ## Functions
 
@@ -873,8 +875,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00119D10` | core_w43_i_init_player_render | 0 | inherited from the handover, not reviewed |
 | `00119DF0` | Ring_UpdateAccessoryFlags | 2 | Clears game_work_state.mode_flags and sets one bit per accessory ring id in equipped_rings[5..9]; the bits are read by the ring charge speed (0x100), the game clock (0x200) and the level-up code (0x400) |
 | `00119F30` | core_w43_i_reset_camera_vectors | 0 | inherited from the handover, not reviewed |
+| `0011C3A8` | Player_StepWalkCycle | 2 | advances player_render_work.walk_phase modulo 40 while moving, sets the Walk option bob height from it, and every fourth cycle with mode flag 0x800 calls Player_GainExp(1, 1) |
 | `0011C518` | core_w33_h_apply_platform_delta | 0 | inherited from the handover, not reviewed |
 | `0011C598` | core_w33_h_decay_camera_recoil | 0 | inherited from the handover, not reviewed |
+| `0011C620` | Player_FallToFloor | 2 | moves player_render_work.eye_height_offset down to floor_height with a fall_frames-squared speed, plays the landing sounds and adds fall damage after more than 16 frames |
+| `0011C7A0` | Player_ClimbToFloor | 2 | the mirror of Player_FallToFloor: raises eye_height_offset up to floor_height with a climb_frames-squared speed, no sound or damage |
 | `0011CE58` | game_loop_d_sync_actor_saved_camera | 0 | inherited from the handover, not reviewed |
 | `0011CEF8` | game_loop_d_sync_actor_camera | 0 | inherited from the handover, not reviewed |
 | `00120C78` | core_w33_i_noop | 0 | inherited from the handover, not reviewed |

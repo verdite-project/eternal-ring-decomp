@@ -11,7 +11,7 @@ void core_w43_i_init_player_render(void) {
     player_render_work.radius = 100.0f;
     player_render_work.height = 150.0f;
     player_render_work.eye_height_offset = zero_val;
-    player_render_work.unk_EC = zero_val;
+    player_render_work.floor_height = zero_val;
     player_render_work.unk_170 = 0;
     player_render_work.unk_C3 = 0;
     player_render_work.platform_actor = NULL;
@@ -92,9 +92,9 @@ void core_w43_i_reset_camera_vectors(void) {
     Vector_CopyQuadword(player_render_work.cam_vec_c, zero_vec);
     Vector_CopyQuadword(player_render_work.cam_vec_d, zero_vec);
     player_render_work.cam_dist = 200.0f;
-    player_render_work.unk_E8 = 0;
+    player_render_work.walk_bob_height = 0.0f;
     player_render_work.cam_path.active = 0;
-    player_render_work.unk_CE = 0;
-    player_render_work.unk_CC = 0;
-    player_render_work.unk_C8 = 0;
+    player_render_work.climb_frames = 0;
+    player_render_work.fall_frames = 0;
+    player_render_work.walk_phase = 0;
 }

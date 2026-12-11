@@ -73,7 +73,8 @@ typedef struct {
     s16 status_timers[8]; /* per status effect (0 = poison); nonzero while it lasts */
     u16 unk_282; /* takes unk_28C each frame */
     s8 dialog_trigger;
-    u8 pad_285[3];
+    s8 walk_exp_countdown; /* walk cycles left until the next experience point (mode flag 0x800) */
+    u8 pad_286[2];
     u32 mode_flags;
     u16 unk_28C;
     s16 dialog_id;
@@ -116,18 +117,21 @@ typedef struct PlayerRenderWork {
     sceVu0FVECTOR cam_vec_d;
     u8 pad_C0[3];
     u8 unk_C3;
-    u8 pad_C4[4];
-    s16 unk_C8;
+    u8 unk_C4;
+    u8 falling; /* set while the feet drop towards floor_height */
+    u8 climbing; /* set while the feet rise to floor_height */
+    u8 unk_C7;
+    s16 walk_phase; /* 0 to 39, the walk cycle that drives walk_bob_height */
     u8 pad_CA[2];
-    s16 unk_CC;
-    s16 unk_CE;
+    s16 fall_frames;
+    s16 climb_frames;
     u8 pad_D0[8];
     ModelInstance *platform_actor;
     f32 radius;
     f32 height;
     f32 eye_height_offset;
-    s32 unk_E8;
-    f32 unk_EC;
+    f32 walk_bob_height; /* the up and down offset of the Walk effect option */
+    f32 floor_height; /* the height eye_height_offset falls or climbs to */
     u8 pad_F0[4];
     f32 cam_dist;
     ModelInstance *unk_F8;
