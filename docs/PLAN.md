@@ -165,20 +165,20 @@ For the maintainers. Each needs a yes or no before the affected functions can la
    them as asm. These three are the `exact, blocked by rule` rows of this kind in
    [NEAR_MISSES.md](NEAR_MISSES.md); the fourth row in that state, func_001C9680, is blocked
    by a raw pointer cast instead (decision 5).
-2. **`pref` instructions.** Twelve functions that have rows with what is known about them
-   contain `pref`, which C cannot produce: func_00104D48, func_00106230, func_00106A38,
-   func_00109FD8, func_0010A530, func_0010B188, func_0010C090, func_0010E690, func_001152D8,
-   func_00115408, func_0011CF80 and func_0011D9E0 (26,768 bytes). Six more in the
-   never-attempted range contain it too: func_0011E488, func_0011F818, func_00121438,
-   func_00121720, func_001220A0 and func_00122580 (15,340 bytes; 42,108 bytes for all
-   eighteen). Rule 23 allows asm only as a header macro around VU0 instructions plus a few
-   helper moves (`tools/lint.py`, `asm_in_h`); one legacy file, `gfx/gfx_w29_h.c`, already
-   matches a function with an inline `pref` statement and is counted by `asm_in_c`. The Shadow Tower Abyss project's policy, which this one
-   follows, allows VU0 header macros plus three named exceptions (quadword copy, `ei`, DMA
-   wait). The proposed route is one more named exception: a single `pref` macro in one header,
-   accepted by the lint check by name. Related and also open: `Vector_Copy` and
-   `Vector_CopyQuadword` keep inline asm in a `.c` file (register copy helpers with no VU0
-   instruction).
+2. **`pref` instructions.** Twelve functions in the ranges worked so far contain `pref`,
+   which C cannot produce: func_00104D48, func_00106230, func_00106A38, func_00109FD8,
+   func_0010A530, func_0010B188, func_0010C090, func_0010E690, func_001152D8, func_00115408,
+   func_0011CF80 and func_0011D9E0 (26,768 bytes). Six more in the never-attempted range
+   contain it too: func_0011E488, func_0011F818, func_00121438, func_00121720, func_001220A0
+   and func_00122580 (15,340 bytes; 42,108 bytes for all eighteen). Rule 23 allows asm only
+   as a header macro around VU0 instructions plus a few helper moves (`tools/lint.py`,
+   `asm_in_h`); one legacy file, `gfx/gfx_w29_h.c`, already matches a function with an inline
+   `pref` statement and is counted by `asm_in_c`. The Shadow Tower Abyss project's policy,
+   which this one follows, allows VU0 header macros plus three named exceptions (quadword
+   copy, `ei`, DMA wait). The proposed route is one more named exception: a single `pref`
+   macro in one header, accepted by the lint check by name. Related and also open:
+   `Vector_Copy` and `Vector_CopyQuadword` keep inline asm in a `.c` file (register copy
+   helpers with no VU0 instruction).
 3. **Calls retail made without a prototype in scope.** AGENTS.md rule 15: the caller keeps a
    commented file-local declaration when the true prototype's header is not otherwise needed,
    else writes `CALL_UNPROTOTYPED(ret, fn, (params))(args)` (`include/common.h`). It is in use
