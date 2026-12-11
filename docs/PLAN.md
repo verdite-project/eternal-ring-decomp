@@ -10,12 +10,12 @@ Measured with `make progress` on a clean build:
 
 | | functions | code bytes | |
 | --- | ---: | ---: | ---: |
-| game (`src/game/`) | 2,586 / 2,830 | 586,304 / 838,368 | 69.93% |
+| game (`src/game/`) | 2,593 / 2,830 | 589,548 / 838,368 | 70.32% |
 | Sony SDK, libc, libm, libgcc (`src/sce/`) | 762 / 779 | 129,872 / 138,716 | 93.62% |
-| overall | 3,348 / 3,609 | 716,176 / 977,084 | 73.30% |
+| overall | 3,355 / 3,609 | 719,420 / 977,084 | 73.63% |
 
 When the repository was taken over, 1,915 of the 2,830 game functions were matched, 274,296
-bytes or 32.7% of the game code. 244 game functions are left, 252,064 bytes; each has a row
+bytes or 32.7% of the game code. 237 game functions are left, 248,820 bytes; each has a row
 in [NEAR_MISSES.md](NEAR_MISSES.md).
 
 "Matched" means byte-identical: every C unit is compiled with the period toolchain, placed in
@@ -46,7 +46,7 @@ A newcomer will see two kinds of source file under `src/game/`:
   is a piece of a larger retail file, often in the wrong directory (enemy code under
   `collision/`, the script VM's pieces under `libdev/` and `save/`), and many include a
   per-file header under `src/game/`. They are listed in `config/lint_legacy.txt` (750 of the
-  1,138 game `.c` files). Their lint counts are held to floors in `config/lint_floors.txt`,
+  1,143 game `.c` files). Their lint counts are held to floors in `config/lint_floors.txt`,
   which only go down: a change may remove findings, never add them.
 
 ## Map of the game's code by address
@@ -61,12 +61,12 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 | --- | --- | --- | ---: |
 | 0x1000C0-0x103518 | `main`, frame tick, display init, memory arenas, game pad, ring menu loop, title sequence, CD read wait | `core/frame_tick.c`, `core/memory.c`, `input/game_pad_update.c`, `core/ring_menu_loop.c`, `core/title_sequence.c`; `main` in no unit. `main` and the title sequence (func_00101F20) are separate retail files (each has its own copies of the memory card strings) | 6 |
 | 0x103518-0x104D48 | model file loaders (`Model_LoadTp2`/`Omd`/`Op2`/`Vmd`/`HmdFile` and their parsers), TEX0 bank shift, a debug texture tool | legacy fragments; the loaders are one retail file from about 0x103518 to past 0x103EC8 (proven) | 9 |
-| 0x104D48-0x109FD8 | graphics: model and sprite packet helpers | legacy fragments; being worked on now | 16 |
+| 0x104D48-0x109FD8 | graphics: VU0 model draws that build GIF packets (lights, fog, projection) and the bone transform; VIF1 light and matrix packet senders; VIF1 DMA chain senders for model packets; immediate-mode GIF primitives drawn through the scratchpad draw area into the GIF packet double buffer; per-bone textured strip draws | `gfx/model_gif_draw.c` (0x104D48-0x107BE0), legacy `core/game_loop_a.c` (the VIF1 light/matrix senders, misnamed), `gfx/vu1_model_send.c` (0x107F50-0x108508), `gfx/gif_prim.c` (0x108518-0x109610), legacy `gfx/gfx_w28_h.c`; 0x109738-0x109FD8 in no unit yet (boundaries unproven) | 12 |
 | 0x109FD8-0x110CB0 | fogged strip draws and sky draw, model packet bone binders, light matrix, afterimage and letterbox overlays, particle draw, frame backup, VU0 projection and model cull tests, GS state setters | `gfx/model_packet_bones.c`, `gfx/light_matrix.c`, `gfx/screen_overlay.c`, `effect/particle_draw.c`, `gfx/frame_backup.c`, `gfx/model_cull.c`, `gfx/gs_state.c` (one retail file with its neighbour: consecutive `.bss` packet buffers), `gfx/draw_env.c` | 11 |
 | 0x110CB0-0x115CE8 | time-of-day light, TM2 and texture table upload, animation pack/clip binding, model animation steps, part marker search, model shadow pass, model packet colour and mirror edits | `core/time_of_day_light.c`, `gfx/texture_upload.c`, `gfx/anim_clip_bind.c`, `gfx/anim_pack_bind.c`, `gfx/model_anim.c`, `gfx/model_packet_edit.c`, legacy `gfx/tex_ops_*.c` | 13 |
 | 0x115CE8-0x119FE0 | GS VRAM rectangle copies, stage load, stage model setup and shadow lists, frame draw with fades, stage colours and matrices, model slot arrays, stage model init, shadow receiver pass | `gfx/vram_copy.c`, `core/stage_main.c`, `core/stage_scene.c`, `core/stage_models.c` (boundaries unproven) | 8 |
-| 0x119FE0-0x11E488 | core code | legacy fragments; being worked on now | 11 |
-| 0x11E488-0x122FD8 | core code | two legacy fragments; never attempted | 11 |
+| 0x119FE0-0x11E488 | the player's first-person controller: the per-frame update called from `main` (input, turning, walking, ring select bar, casting, camera), angle-step helpers, an unreferenced free-fly camera, walk cycle, fall and climb to the floor, platform and camera recoil, weapon model step, death camera; then the two player collision movers chosen per stage | `player/player_control.c` (0x119FE0-0x11C518), legacy `core/core_w33_h.c`, `player/player_motion.c` (0x11C620-0x11CE58), legacy `core/game_loop_d.c`; the movers (from 0x11CF80) in no unit. Probably one retail file with the two fragments inside it (inferred from the calls; no shared data proves it) | 8 |
+| 0x11E488-0x122FD8 | never attempted. Its legacy neighbours `core/core_w33_i.c` (bone and spell hit checks against the player and actors) and `core/core_w45_h.c` (a point-against-capsule test), and six functions that contain `pref`, suggest collision and hit tests; unproven | two legacy fragments, the rest in no unit | 11 |
 | 0x122FD8-0x12532C | collision geometry tests (result record in the scratchpad at 0x70000000, VU0 macros); two are called from `main` | `collision/range_xz.c`, legacy fragments | 5 |
 | 0x125330-0x128A04 | per-stage hooks: init table at 0x32F080, update table at 0x32F210, draw hooks at 0x32F3A0; the orb ceremony timeline steps | `map/stage_*.c`; the legacy neighbours named `core_w32_d`, `gfx_*`, `entity_act_a*` are stage hooks too | 7 |
 | 0x128A18-0x12FA18 | per-stage draw hooks, light brightness, item drops and inventory, actor animation play/reset, attacks on the player, bone aim, matrix to Euler angles, debug value editors | `gfx/light_brightness.c`, `item/item_drop.c`, `entity/anim_play.c`, `entity/bone_aim.c`, `entity/matrix_euler.c`, `debug/debug_tune.c`, ... | 8 |
@@ -96,26 +96,29 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 
 ## What is left
 
-Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (244 functions, 252,064 bytes):
+Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (237 functions, 248,820 bytes):
 
 | state | functions | bytes |
 | --- | ---: | ---: |
-| near (an attempt exists) | 135 | 97,252 |
-| exact, blocked by rule | 5 | 2,268 |
+| near (an attempt exists) | 145 | 103,308 |
+| exact, blocked by rule | 4 | 2,100 |
 | blocked by another function | 10 | 14,452 |
-| needs records | 5 | 6,256 |
-| analysed | 7 | 14,344 |
-| not attempted | 55 | 80,588 |
-| in progress | 27 | 36,904 |
+| needs records | 6 | 6,424 |
+| analysed | 9 | 23,048 |
+| not attempted | 63 | 99,488 |
 
-- **A few instructions off.** 48 functions are 10 instructions or fewer off, 11 of them by 2:
+- **A few instructions off.** 52 functions are 10 instructions or fewer off, 11 of them by 2:
   func_00103160, func_001139C8, func_001150C8, func_00126A78, func_00142788, func_00144718,
   func_00155CA8, func_00157E40, func_0015B180, func_00166410, func_001808E8. Most of these
   are a register swap or a store-order tie that dozens of hand-written spellings did not move.
   They are the natural candidates for an automated permuter; none has been run yet (see the
   open decisions). Before that, try the code-generation facts in [MATCHING.md](MATCHING.md)
   that came later than the attempt (the control-byte bit-field, chained stores, loop-body
-  temporaries, `sceVu0FVECTOR` initialisers): several rows predate them.
+  temporaries, `sceVu0FVECTOR` initialisers): several rows predate them. Some rows come in
+  families where one fix should close several: func_00108A18 and func_00109090 (identical
+  bodies), func_0011B9D0 and func_0011BAB0 (the same body with the yaw or pitch angle), and
+  func_00108518 with func_00108798, func_00109398, func_00108B40 and func_00108E00 (the same
+  GIF primitive code with other registers or vertex counts; inferred, not tested).
 - **Blocked by a still-asm owner of shared data.** A string or local initialiser belongs to the
   first function in the file that uses it; C for a later user would emit a second copy. The
   chains:
@@ -131,18 +134,22 @@ Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (244 functions, 252,064 bytes):
 - **Shared records first.** func_00164CA0 (`StageControl.se_map`), func_0017A300 (a
   bit-field view of `GameWork` 0x268), func_0017C738 (typed `ActorCtrl` callbacks; about 16
   legacy callbacks must take one signature, see its notes), func_001BA038 (an `ActorCtrl`
-  64-bit bit-field word and several members), func_001BB2C8 (`ActorAttack` status entries).
-  Many near rows also list records they need.
-- **Large functions never attempted (or only analysed).** `main` (2.9 KB), the title sequence
+  64-bit bit-field word and several members), func_001BB2C8 (`ActorAttack` status entries),
+  and `Memory_ConfigureArenas` (func_001012C8), which is exact in its draft but needs a unit
+  of its own (retail compiled it without `Memory_ZeroWords`' prototype in scope) and names for
+  three data symbols. Many near rows also list records they need: the player controller
+  (func_0011CB58, func_0011BB90, func_00119FE0) needs the camera matrix globals named and a
+  `StageParams` record for the per-stage table D_001F5910.
+- **Large functions never attempted (or only analysed).** `main` (2.9 KB), the player's
+  per-frame update func_00119FE0 (6.6 KB, analysed with a plan in its notes), the title sequence
   func_00101F20 (4.7 KB), the stage load func_00116450 (4.0 KB), the frame draw func_00117FC0
   (4.1 KB), the stage model setup func_00117630 (2.4 KB), the menu functions func_00167B20,
   func_00169FC8, func_0016AFB8, func_0016B6F0, the HUD draws func_00177858, func_00178028,
   func_00178C60, func_00179B30, the collision tests func_00122FD8, func_00123DF8,
   func_001245A8, func_00124BE8 (they need VU0 macros and a collision result record), and the
-  seven functions that need `pref`.
-- **The range 0x11E488-0x122FD4** (11 functions, 18,480 bytes, between two legacy fragments)
-  has never been attempted.
-- **In progress.** 0x104D48-0x109FD8 and 0x119FE0-0x11E488 are being worked on now.
+  eighteen functions that contain `pref` (open decision 2).
+- **The range 0x11E488-0x122FD4** (11 functions, 18,480 bytes, around two legacy fragments)
+  has never been attempted; six of its functions contain `pref`.
 
 ## Open decisions
 
@@ -155,11 +162,18 @@ For the maintainers. Each needs a yes or no before the affected functions can la
    `-Wreturn-type` flags them, and rule 28 with the zero-findings rule for new files blocks
    them. Options: a lint exemption with a kept one-line reason (like rule 21's kept
    spellings); a marker macro in `include/common.h` that documents the fall-through; or leave
-   them as asm.
-2. **`pref` instructions.** func_00109FD8, func_0010A530, func_0010B188, func_0010C090,
-   func_0010E690, func_001152D8 and func_00115408 contain `pref`, which C cannot produce.
-   Rule 23 allows asm only as a header macro around VU0 instructions plus a few helper moves
-   (`tools/lint.py`, `asm_in_h`). The Shadow Tower Abyss project's policy, which this one
+   them as asm. These three are the `exact, blocked by rule` rows of this kind in
+   [NEAR_MISSES.md](NEAR_MISSES.md); the fourth row in that state, func_001C9680, is blocked
+   by a raw pointer cast instead (decision 5).
+2. **`pref` instructions.** Twelve functions that have rows with what is known about them
+   contain `pref`, which C cannot produce: func_00104D48, func_00106230, func_00106A38,
+   func_00109FD8, func_0010A530, func_0010B188, func_0010C090, func_0010E690, func_001152D8,
+   func_00115408, func_0011CF80 and func_0011D9E0 (26,768 bytes). Six more in the
+   never-attempted range contain it too: func_0011E488, func_0011F818, func_00121438,
+   func_00121720, func_001220A0 and func_00122580 (15,340 bytes; 42,108 bytes for all
+   eighteen). Rule 23 allows asm only as a header macro around VU0 instructions plus a few
+   helper moves (`tools/lint.py`, `asm_in_h`); one legacy file, `gfx/gfx_w29_h.c`, already
+   matches a function with an inline `pref` statement and is counted by `asm_in_c`. The Shadow Tower Abyss project's policy, which this one
    follows, allows VU0 header macros plus three named exceptions (quadword copy, `ei`, DMA
    wait). The proposed route is one more named exception: a single `pref` macro in one header,
    accepted by the lint check by name. Related and also open: `Vector_Copy` and
@@ -183,7 +197,7 @@ For the maintainers. Each needs a yes or no before the affected functions can la
    (retail addresses it from the fog pointer). Options: let `StageFog` run past 0xA3 (moving
    `time_of_day_light`, `unk_121` and the byte into it); a separate record for the block from
    `StageControl` + 0x80 to + 0x124; or leave it as asm.
-6. **Running a permuter.** No permuter has been run. The 48 rows at 10 or fewer are ready
+6. **Running a permuter.** No permuter has been run. The 52 rows at 10 or fewer are ready
    (each has a draft). Open: whether to run one, who does, and how a result lands: permuter
    output must be rewritten to pass every rule (lint `match_artifacts` rejects its leftovers),
    and the build's SHA-1 check, not the permuter's score, decides.
@@ -200,9 +214,9 @@ Matching is not the end. In order:
    - `label_files` 663: game `.c` file names with a work-batch label, fragment letter or number;
    - `label_funcs` 955: game function names in `config/symbol_addrs.txt` with a work-batch or
      file label (each needs a real name with evidence, or `func_<ADDR>`);
-   - `d_refs` 1,211: references to `D_<ADDR>` data placeholders in legacy files (another 767
+   - `d_refs` 1,211: references to `D_<ADDR>` data placeholders in legacy files (another 775
      in new files are counted for information).
-2. **Name the data**: 331 of 1,873 game globals have names (`make progress`, readability).
+2. **Name the data**: 333 of 1,800 game globals have names (`make progress`, readability).
 3. **Remove the per-file headers** under `src/game` (267 left, `game_headers_in_src`) by moving
    each record and prototype to its subsystem header.
 4. **Data ownership**: define every data object in the C file that owns it, in retail order
@@ -235,7 +249,9 @@ rebase (it currently lists certainty 1 twice).
    gp-relative stores look identical there: only the build's SHA-1 check decides.
 6. When it matches, make it meet [AGENTS.md](../AGENTS.md) (names with evidence through
    `tools/rename.py`, prototypes in the subsystem header, no new casts or `extern`s), run
-   `tools/format.py` on the touched sources, and run `tools/lint.py`.
+   `FORMAT_UNCRUSTIFY=1 tools/format.py <files>` on the touched sources (lint's `format`
+   check runs the formatter with uncrustify; plain `tools/format.py` drops the blank lines
+   uncrustify adds, and lint then reports `format=N`), and run `tools/lint.py`.
 7. `make progress` again and compare the matched function list with the copy from step 2:
    nothing may have dropped out. Delete the draft from `near_misses/` and the row from
    [NEAR_MISSES.md](NEAR_MISSES.md) in the same commit.

@@ -1,5 +1,5 @@
 /*
- * Memory_ConfigureArenas (0x1012C8): exact, blocked by rule.
+ * Memory_ConfigureArenas (0x1012C8): needs records.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */

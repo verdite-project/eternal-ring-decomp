@@ -1,0 +1,54 @@
+diff --git a/include/game/gfx.h b/include/game/gfx.h
+index 95162f46..de71e606 100644
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -86,9 +86,11 @@ typedef struct {
+ /* One strip of a model part as the OMD file stores it. */
+ typedef struct {
+     u16 tri_count;
+-    u16 pad_02[3];
++    u16 pad_02[2];
++    u16 prim;
+     GsTex0Bits tex0;
+-    u8 pad_10[0x10];
++    u8 pad_10[8];
++    u64 tex1;
+ } ModelStripHeader;
+ 
+ /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
+@@ -251,11 +253,21 @@ typedef struct {
+     u32 xyz[4];
+ } GifTexVertex;
+ 
++/* One vertex of a model strip as the strip draw writes it: the strip ST, Q, colour and position. */
++typedef struct {
++    u64 st;
++    f32 q;
++    u32 q_pad;
++    u32 rgbaq[4];
++    u32 xyz[4];
++} GifStripVertex;
++
+ /* The write position in a GIF packet, as a pointer to what is written next and as a DMA address. */
+ typedef union {
+     GifQword *qw;
+     GsAdPair *pair;
+     GifTexVertex *tex_vert;
++    GifStripVertex *strip_vert;
+ } GifCursor;
+ 
+ /* The immediate-mode draw area of the scratchpad: the GIF tag of the primitive being built, the
+diff --git a/include/gs_reg.h b/include/gs_reg.h
+index e75b1e1e..53e7ac34 100644
+--- a/include/gs_reg.h
++++ b/include/gs_reg.h
+@@ -9,7 +9,9 @@
+ #define GS_REG_UV 0x03
+ #define GS_REG_XYZ2 0x05
+ #define GS_REG_TEX0_1 0x06
++#define GS_REG_TEX0_2 0x07
+ #define GS_REG_CLAMP_1 0x08
++#define GS_REG_CLAMP_2 0x09
+ #define GS_REG_TEX1_1 0x14
+ #define GS_REG_TEX1_2 0x15
+ #define GS_REG_TEX2_1 0x16

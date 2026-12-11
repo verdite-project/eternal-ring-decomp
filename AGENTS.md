@@ -99,7 +99,9 @@ author and the reviewer.
     decompilation in comments. Do not document game logic. Keep a comment only for a constraint
     the code cannot state: a retail quirk, a hardware need, a kept-for-match reason (a plain
     one-line reason; the old `// match:` prefix is not used for new comments). ASCII only.
-27. Run `tools/format.py` on every touched file before every commit; `--check` must pass; files
+27. Run `FORMAT_UNCRUSTIFY=1 tools/format.py <files>` (or `--uncrustify`) on every touched file
+    before every commit; lint `format` checks with uncrustify, so plain `tools/format.py`, which
+    drops the blank lines uncrustify adds, makes it fail. `--check --uncrustify` must pass; files
     under `src/` and `include/` are committed mode 644, never executable (lint `file_modes`),
     with LF line endings (lint `line_endings`).
 28. Zero warnings from the period build. Every file under `src/game` and `include/` passes modern

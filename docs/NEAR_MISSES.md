@@ -36,7 +36,6 @@ tree). These files are not built, formatted or linted. Non-matching C never goes
     prototype) must be fixed in `include/` first; the text says which.
   - `analysed`: the function was read and described; no serious attempt yet.
   - `not attempted`: nothing has been tried; the text gives what is known.
-  - `in progress`: being worked on now; the row will be filled in when that work lands.
 - **what differs / what blocks it**: the difference to retail as it stood, the leading
   hypothesis and what was ruled out, when the notes give them.
 - **attempt**: links to the draft, the notes and the header diff.
@@ -73,7 +72,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x1000C0 | `main` | 2,928 | not in a unit yet | not attempted | 2.9 KB. Owns its own copies of the memory card strings, so it is a retail file of its own (not shared with the title sequence). | - |
 | 0x100F70 | `func_00100F70` | 492 | not in a unit yet | analysed | Display init. Needs names for the data it touches (D_001FF100/140/180/1C0, D_0035B898); a new file may not add `D_` references beyond the floor and `tools/rename.py` cannot rename data yet. | - |
 | 0x101270 | `Memory_ResetArenas` | 88 | `core/memory.c` | near 5 | Store order of the 4/C arena stores. A diagnostic store through `u32` gives retail's order: `MemoryArena.primary_base` may be `u32` in retail (func_00125A38 matches either way). | [Memory_ResetArenas.c](near_misses/Memory_ResetArenas.c) |
-| 0x1012C8 | `Memory_ConfigureArenas` | 168 | `core/memory.c` | exact, blocked by rule | Matches with the last `Memory_ZeroWords` call through `CALL_UNPROTOTYPED`. Not committed: it ends in `jal` + epilogue where `Memory_InitArenas` (same file today) ends in `j`, so it saw `Memory_ZeroWords` unprototyped and is likely a separate retail file (rule 9: needs its own unit), and it needs three data names (`d_refs`). | [Memory_ConfigureArenas.c](near_misses/Memory_ConfigureArenas.c) |
+| 0x1012C8 | `Memory_ConfigureArenas` | 168 | `core/memory.c` | needs records | Exact in the draft, with the last `Memory_ZeroWords` call through `CALL_UNPROTOTYPED`; what it waits for is a unit split and three data names, not a rule decision. It ends in `jal` + epilogue where `Memory_InitArenas` (same file today) ends in `j`, so it saw `Memory_ZeroWords` unprototyped and is likely a separate retail file (rule 9: needs its own unit), and it needs three data names (`d_refs`). | [Memory_ConfigureArenas.c](near_misses/Memory_ConfigureArenas.c) |
 | 0x101F20 | `func_00101F20` | 4,668 | `core/title_sequence.c` | not attempted | Title sequence, 4.7 KB. Separate retail file from `main` (own copies of the memory card strings). | - |
 | 0x103160 | `func_00103160` | 376 | `core/title_sequence.c` | near 2 | CD read wait loop: retail passes `GsState_SetFogColor(0, 0, 0)` as `$4 = 0; daddu $5, $4` (copies of the first zero). | [func_00103160.c](near_misses/func_00103160.c) |
 | 0x103598 | `func_00103598` | 312 | not in a unit yet | not attempted | Model file reader (OMD/OP2 family); only machine-decompiled so far. | - |
@@ -86,26 +85,22 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x1040C8 | `func_001040C8` | 568 | not in a unit yet | analysed | Debug texture-base tool: a 0x10110 frame (a 64 KB unused stack buffer); owns its format string. | - |
 | 0x1045E8 | `func_001045E8` | 1,884 | not in a unit yet | not attempted | 1.9 KB. | - |
 
-## 0x104D48-0x109FD8: Graphics: model and sprite packet helpers (being worked on now)
+## 0x104D48-0x109FD8: Graphics: VU0 model draws that build GIF packets, VIF1 model packet senders, immediate-mode GIF primitives, per-bone textured strip draws
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x104D48 | `func_00104D48` | 5,348 | not in a unit yet | in progress | - | - |
-| 0x106230 | `func_00106230` | 2,052 | not in a unit yet | in progress | - | - |
-| 0x106A38 | `func_00106A38` | 4,136 | not in a unit yet | in progress | - | - |
-| 0x107A60 | `func_00107A60` | 384 | not in a unit yet | in progress | - | - |
-| 0x107F50 | `func_00107F50` | 844 | not in a unit yet | in progress | - | - |
-| 0x1082A0 | `func_001082A0` | 612 | not in a unit yet | in progress | - | - |
-| 0x108518 | `func_00108518` | 640 | not in a unit yet | in progress | - | - |
-| 0x108798 | `func_00108798` | 640 | not in a unit yet | in progress | - | - |
-| 0x108A18 | `func_00108A18` | 296 | not in a unit yet | in progress | - | - |
-| 0x108B40 | `func_00108B40` | 700 | not in a unit yet | in progress | - | - |
-| 0x108E00 | `func_00108E00` | 656 | not in a unit yet | in progress | - | - |
-| 0x109090 | `func_00109090` | 296 | not in a unit yet | in progress | - | - |
-| 0x1091B8 | `func_001091B8` | 480 | not in a unit yet | in progress | - | - |
-| 0x109398 | `func_00109398` | 628 | not in a unit yet | in progress | - | - |
-| 0x109738 | `func_00109738` | 1,104 | not in a unit yet | in progress | - | - |
-| 0x109B88 | `func_00109B88` | 1,104 | not in a unit yet | in progress | - | - |
+| 0x104D48 | `func_00104D48` | 5,348 | `gfx/model_gif_draw.c` | not attempted | VU0 model draw that builds GIF packets (lights, fog, projection), 5.2 KB. Needs `pref` (rule 23; see PLAN.md, open decisions). | - |
+| 0x106230 | `func_00106230` | 2,052 | `gfx/model_gif_draw.c` | not attempted | VU0 model draw that builds GIF packets, 2 KB. Needs `pref` (rule 23). | - |
+| 0x106A38 | `func_00106A38` | 4,136 | `gfx/model_gif_draw.c` | not attempted | VU0 model draw that builds GIF packets, 4 KB. Needs `pref` (rule 23). | - |
+| 0x108518 | `func_00108518` | 640 | `gfx/gif_prim.c` | near 45 of 160 | Immediate-mode GIF primitive through the scratchpad draw area (`SprGifArea`) into the GIF packet double buffer. Three differences: the scratchpad base and the `gif_packet_bufs` address swap `$3`/`$9` (local allocation priority); the second scheduling pass moves the zero A+D pair stores ahead of the constant-register stores (the first pass order nearly matches); a 4-instruction swap in the loop. A cursor variable for the buffer store (150), moving the cursor assignment, the buffer pointer local first and the buffer store first (all 45) tried. Hypothesis: one fix here closes func_00108798, func_00109398, func_00108B40 and func_00108E00 too (same family; inferred, not tested). | [func_00108518.c](near_misses/func_00108518.c) |
+| 0x108798 | `func_00108798` | 640 | `gfx/gif_prim.c` | near 45 | Same code as func_00108518 with the context-2 GS registers (0x15/0x09/0x07/0x17); the func_00108518 draft adapted gives the same 45. Not drafted separately. | - |
+| 0x108A18 | `func_00108A18` | 296 | `gfx/gif_prim.c` | near 6 of 74 | Two-vertex GIF primitive. Inside the loop retail loads the cursor before the vertex word; the draft does it the other way (a scheduler tie). `end = q + 2` and the vertex store before `cursor->qw = end` got it to 6. `do`/`while`, pointer increments, a reversed `for`, a comma expression and scratchpad access without the pointer change nothing. | [func_00108A18.c](near_misses/func_00108A18.c) |
+| 0x108B40 | `func_00108B40` | 700 | `gfx/gif_prim.c` | not attempted | Same family as func_00108518 (four vertices, per-vertex colours, the uv rectangle picked by `i & 1` / `i < 2`). Not drafted; try it after func_00108518. | - |
+| 0x108E00 | `func_00108E00` | 656 | `gfx/gif_prim.c` | not attempted | Same family as func_00108518 (tag order 0x8002/0x8004/0x8003, TEX1 0x60). Not drafted; try it after func_00108518. | - |
+| 0x109090 | `func_00109090` | 296 | `gfx/gif_prim.c` | near 6 | Body identical to func_00108A18 and no callers; the func_00108A18 draft applies as is. | - |
+| 0x109398 | `func_00109398` | 628 | `gfx/gif_prim.c` | not attempted | Same family as func_00108518 (TEX1 data 0). Not drafted; try it after func_00108518. | - |
+| 0x109738 | `func_00109738` | 1,104 | not in a unit yet | near 162 of 277 | Per-bone textured strip draw. Structure right, instruction count within one. Retail keeps 0x70000000 in `$30` for the whole function; the draft builds 0x700000A0 with `lui`/`ori` and hoists the 0x700000D4 part word into a saved register instead. Needs two VU0 header macros, `ModelStripHeader` members and a typed view of D_002CEAC0. | [func_00109738.c](near_misses/func_00109738.c) [notes](near_misses/func_00109738.md) [headers](near_misses/func_00109738.headers.diff) |
+| 0x109B88 | `func_00109B88` | 1,104 | not in a unit yet | near 162 | Same code as func_00109738 with the PRIM mask 0xFFCFFFFF (clears FGE and ABE); the func_00109738 draft applies with that constant. | - |
 
 ## 0x109FD8-0x110CB0: Graphics: fogged strip and sky draws, screen overlays, particle draw, VU0 projection, GS state setters
 
@@ -154,36 +149,33 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x119670 | `func_00119670` | 328 | `core/stage_models.c` | near 14 | Stage model init from its spawn record. Body exact (`ModelXform_BuildWorldMatrixScaled` through `CALL_UNPROTOTYPED`); only the prologue interleave differs (retail interleaves three saves with address setups). Flags ruled out; same class as func_00166410. | [func_00119670.c](near_misses/func_00119670.c) |
 | 0x1198E8 | `func_001198E8` | 792 | not in a unit yet | near 141 of 194 | Shadow receiver pass. Instruction count 194 vs 190; needs records for the receiver list entries, the per-stage range table D_001F5910 and two members. Two calls were unprototyped in retail. | [func_001198E8.c](near_misses/func_001198E8.c) [notes](near_misses/func_001198E8.md) |
 
-## 0x119FE0-0x11E488: Core code (being worked on now)
+## 0x119FE0-0x11E488: The player's first-person controller (per-frame update, turning, weapon model, death camera) and the two per-stage player collision movers
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x119FE0 | `func_00119FE0` | 6,636 | not in a unit yet | in progress | - | - |
-| 0x11B9D0 | `func_0011B9D0` | 220 | not in a unit yet | in progress | - | - |
-| 0x11BAB0 | `func_0011BAB0` | 220 | not in a unit yet | in progress | - | - |
-| 0x11BB90 | `func_0011BB90` | 2,068 | not in a unit yet | in progress | - | - |
-| 0x11C3A8 | `func_0011C3A8` | 364 | not in a unit yet | in progress | - | - |
-| 0x11C620 | `func_0011C620` | 380 | not in a unit yet | in progress | - | - |
-| 0x11C7A0 | `func_0011C7A0` | 180 | not in a unit yet | in progress | - | - |
-| 0x11C858 | `func_0011C858` | 768 | not in a unit yet | in progress | - | - |
-| 0x11CB58 | `func_0011CB58` | 768 | not in a unit yet | in progress | - | - |
-| 0x11CF80 | `func_0011CF80` | 2,652 | not in a unit yet | in progress | - | - |
-| 0x11D9E0 | `func_0011D9E0` | 2,728 | not in a unit yet | in progress | - | - |
+| 0x119FE0 | `func_00119FE0` | 6,636 | `player/player_control.c` | analysed | The player's per-frame update, called once per frame from `main`: pad input, turning, walking, the collision mover, ring select bar, spell casting, weapon slot load, view matrices. Plan: land func_0011CB58 first (it shares the matrix tail and the camera matrix names), name the movement input bits, then attempt it phase by phase. | [notes](near_misses/func_00119FE0.md) |
+| 0x11B9D0 | `func_0011B9D0` | 220 | `player/player_control.c` | near 3 | Angle step towards a target (XZ yaw): `Vec_AngleXZ(from, to) - angle`, wrapped into -PI..PI, clamped to the maximum step. The two wrap tests and sums read `step` (`$f2`) where retail reads `diff` (`$f3`): cse makes the longer-lived copy canonical. Moving `step = diff` into an `else` fixes the tests but swaps which register is the copy (4). | [func_0011B9D0.c](near_misses/func_0011B9D0.c) [notes](near_misses/func_0011B9D0.md) |
+| 0x11BAB0 | `func_0011BAB0` | 220 | `player/player_control.c` | near 3 | Same body as func_0011B9D0 with `Vec_AnglePitch` (the pitch step); not tried separately. Whatever closes func_0011B9D0 should close this one. | - |
+| 0x11BB90 | `func_0011BB90` | 2,068 | `player/player_control.c` | analysed | Free-fly camera driven only by the held pad buttons; nothing calls it and no pointer to it exists on the disc (dead code). Uses `cam_vec_c`/`cam_vec_d` as `s32` velocity counters (needs an `s32` view or a retype of those `PlayerRenderWork` members; `core_w43_i.c` copies them as quadwords), velocities at +0x60/+0x68, the turn speed in `fog_scroll_delta[0..1]` (the camera turn velocity, misnamed), the camera path walk and the same matrix tail as func_0011CB58. Needs the D_001FF100/D_001FF180 names and that retype first. | - |
+| 0x11C858 | `func_0011C858` | 768 | `player/player_motion.c` | near 73 | First-person weapon model step (animate, bones, light, blade trail points, swing hits). The draft is a scratch shape with local prototypes, raw offsets and an asm label; it cannot land until the declarations in its notes are fixed. Left: two stack slots swapped, an address hoisted in the prologue, the hit-mark clear loop's registers and the loop tail. | [func_0011C858.c](near_misses/func_0011C858.c) [notes](near_misses/func_0011C858.md) |
+| 0x11CB58 | `func_0011CB58` | 768 | `player/player_motion.c` | near 11 | Death camera: hp forced to 0, the eye height sinks, the pitch swings to HALF_PI, then the view matrices. Retail stores the pitch speed (`fog_scroll_delta[0]`) once after the `if`/`else` and keeps the value for `rot[0] += ...`; the draft stores in both arms (cross-jumped) and reloads. A `$16`/`$17` swap probably follows from that. Needs camera matrix externs, a `StageParams` record and two prototypes. | [func_0011CB58.c](near_misses/func_0011CB58.c) [notes](near_misses/func_0011CB58.md) |
+| 0x11CF80 | `func_0011CF80` | 2,652 | not in a unit yet | not attempted | Player collision mover, picked per stage by func_00119FE0 (`D_001F5910[stage].unk_00`). Needs `pref` (rule 23). Not in a unit: the gap runs on to 0x120C78. | - |
+| 0x11D9E0 | `func_0011D9E0` | 2,728 | not in a unit yet | not attempted | The other player collision mover (see func_0011CF80). Needs `pref` (rule 23). | - |
 
 ## 0x11E488-0x122FD8: Core code, never attempted
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x11E488 | `func_0011E488` | 5,008 | not in a unit yet | not attempted | - | - |
-| 0x11F818 | `func_0011F818` | 4,884 | not in a unit yet | not attempted | - | - |
+| 0x11E488 | `func_0011E488` | 5,008 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
+| 0x11F818 | `func_0011F818` | 4,884 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
 | 0x120B30 | `func_00120B30` | 176 | not in a unit yet | not attempted | - | - |
 | 0x120BE0 | `func_00120BE0` | 152 | not in a unit yet | not attempted | - | - |
 | 0x120DA0 | `func_00120DA0` | 332 | not in a unit yet | not attempted | - | - |
 | 0x120EF0 | `func_00120EF0` | 1,348 | not in a unit yet | not attempted | - | - |
-| 0x121438 | `func_00121438` | 744 | not in a unit yet | not attempted | - | - |
-| 0x121720 | `func_00121720` | 2,428 | not in a unit yet | not attempted | - | - |
-| 0x1220A0 | `func_001220A0` | 1,248 | not in a unit yet | not attempted | - | - |
-| 0x122580 | `func_00122580` | 1,028 | not in a unit yet | not attempted | - | - |
+| 0x121438 | `func_00121438` | 744 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
+| 0x121720 | `func_00121720` | 2,428 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
+| 0x1220A0 | `func_001220A0` | 1,248 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
+| 0x122580 | `func_00122580` | 1,028 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
 | 0x122B68 | `func_00122B68` | 1,132 | not in a unit yet | not attempted | - | - |
 
 ## 0x122FD8-0x128A18: Collision geometry tests (0x122FD8-0x12532C), per-stage init and update hooks (0x125330-0x128A04)

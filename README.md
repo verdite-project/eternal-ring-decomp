@@ -4,7 +4,7 @@ A byte-for-byte matching decompilation of **Eternal Ring** (FromSoftware, 2000) 
 
 Compilers: the game is built with `ee-gcc 2.9-ee-991111-01` (`-O2 -G 8 -fno-edge-lcm`; three units without `-fno-edge-lcm`); most Sony SDK units with `ee-gcc 2.9-ee-990721`; libc/libm/libgcc, libvu0 and `sifrpc_ops` with `ee-gcc 2.9-ee-991111-01` (`-G 0`). `ee-gcc 2.96` is used only for its SCE `ee-as 2.10` (libvu0, `sifrpc_ops`); see `tools/compile_c.sh`; the link is GNU `ld 2.10` built from source (`tools/setup.sh`).
 
-**Status (measured 2026-12-11, `make progress` on a clean build):** `716,176 / 977,084` code bytes (`73.30%`), `3,348 / 3,609` functions: the game (`src/game/`) `2,586 / 2,830` functions, `586,304 / 838,368` bytes, `69.93%`; the SDK, CRT and C libraries (`src/sce/`) `762 / 779` functions, `129,872 / 138,716` bytes, `93.62%`. What is left and the open decisions: [`docs/PLAN.md`](docs/PLAN.md); every unmatched game function and its best attempt: [`docs/NEAR_MISSES.md`](docs/NEAR_MISSES.md).
+**Status (measured 2026-12-11, `make progress` on a clean build):** `719,420 / 977,084` code bytes (`73.63%`), `3,355 / 3,609` functions: the game (`src/game/`) `2,593 / 2,830` functions, `589,548 / 838,368` bytes, `70.32%`; the SDK, CRT and C libraries (`src/sce/`) `762 / 779` functions, `129,872 / 138,716` bytes, `93.62%`. What is left and the open decisions: [`docs/PLAN.md`](docs/PLAN.md); every unmatched game function and its best attempt: [`docs/NEAR_MISSES.md`](docs/NEAR_MISSES.md).
 
 > No game data is in this repository. You supply your own disc image (`Eternal Ring.iso`); `tools/extract_elf.py` extracts `SLUS_200.15` and `er.rom` and verifies their SHA-1 digests.
 
@@ -106,7 +106,7 @@ found so far, with one example each (the reasons are in [`docs/MATCHING.md`](doc
 
 ## Progress
 
-`ninja progress` (after `./build.sh`) prints the current numbers from the objdiff report (`build/report.json`); `tools/progress.py --write` writes the pages to `docs/progress/`, which is not committed. Still to do: the 244 game functions that are not C yet ([`docs/NEAR_MISSES.md`](docs/NEAR_MISSES.md)), and the four VU1 microprograms in the ELF's `.DVP.overlay` sections; the plan is in [`docs/PLAN.md`](docs/PLAN.md).
+`ninja progress` (after `./build.sh`) prints the current numbers from the objdiff report (`build/report.json`); `tools/progress.py --write` writes the pages to `docs/progress/`, which is not committed. Still to do: the 237 game functions that are not C yet ([`docs/NEAR_MISSES.md`](docs/NEAR_MISSES.md)), and the four VU1 microprograms in the ELF's `.DVP.overlay` sections; the plan is in [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Credits & Licence
 
