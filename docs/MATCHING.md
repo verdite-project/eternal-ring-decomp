@@ -883,6 +883,15 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   Without the cast it is `ld`, then `dsll32`/`dsra32` copies and one more saved register
   (core/ring_menu_loop.c). The same loop wanted `GamePad_Update` called unprototyped: with the
   prototype the following `lhu` of `pad_report.held` took `$2`, retail has `$3`.
+- **A float built in several statements keeps its own register.** `Player_FallToFloor` and
+  `Player_ClimbToFloor` (`player/player_motion.c`) clamp a speed between two constants: written
+  `step = (f32)(n * n) * 0.125f + 1.0f;` the product takes `$f0` and the constants `$f1`/`$f2`
+  (17 of 45 differ); written `step = (f32)(n * n); step *= 0.125f; step += 1.0f;` the product
+  stays in `$f2` as in retail. Storing the landing difference back into the same local
+  (`step = floor - eye; if (step < 0.0002f)`) gives retail's compare registers too.
+- **`abs()` is the builtin and gives retail's `bltzl`/`negu`.** `Player_StepWalkCycle`
+  (`player/player_control.c`) matches with `abs(phase % 40 - 20)` (declared in `sdk/stdlib.h`);
+  `if (x < 0) x = -x;` gives `slt`/`movz`, `ABS()` (`common.h`) a different block layout.
 
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
