@@ -722,6 +722,7 @@ Display_SwapBuffers = 0x00104378; // type:func (swaps both GS display double buf
 GifDma_SendSprChain = 0x00104478; // type:func (submits SPR source-chain DMA transfer on GIF channel 2)
 GifDma_SendNormal = 0x001044D8; // type:func (submits normal SPR DMA transfer on GIF channel 2)
 GifDma_SendChainWithTag = 0x00104548; // type:func (flushes cache and triggers tagged GIF DMA chain via D_0032EAE0)
+Bone_TransformChildren = 0x00107A60; // type:func
 game_loop_a_set_spr_gif_tag = 0x00107BE0; // type:func
 game_loop_a_send_vif1_light_packet = 0x00107BF8; // type:func
 game_loop_a_send_vif1_matrix_packet = 0x00107E48; // type:func

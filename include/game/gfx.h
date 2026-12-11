@@ -235,6 +235,31 @@ typedef struct {
     u8 pad_03[0xD];
 } ModelPackEntry;
 
+/* One 16-byte word of a GIF packet (a GIF tag or one vertex register's data). In the scratchpad
+   it is only 4-byte aligned, so a copy moves it with unaligned double-word loads and stores. */
+typedef struct {
+    u32 words[4];
+} GifQword;
+
+/* The write position in a GIF packet, as a pointer and as a DMA address. */
+typedef union {
+    GifQword *qw;
+    u32 addr;
+} GifCursor;
+
+/* The immediate-mode draw area of the scratchpad: the GIF tag of the primitive being built, the
+   tags of the two A+D blocks that set up its texture, and the write position in the GIF packet
+   being filled (one for the untextured primitives, one for the textured ones). */
+typedef struct {
+    u8 pad_00[0x90];
+    GifQword prim_tag;
+    GifQword tex_tag;
+    GifQword tex2_tag;
+    u8 pad_C0[0x20];
+    GifCursor cursor;
+    GifCursor tex_cursor;
+} SprGifArea;
+
 /* One corner of a screen sprite: GS primitive coordinates (12.4 fixed point) and depth. */
 typedef struct {
     s32 pos_x;
@@ -245,6 +270,14 @@ typedef struct {
 
 void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
 void func_00109398(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
+
+#define SPR_GIF_AREA ((SprGifArea *)0x70000000)
+
+/* The two GIF packet buffers the immediate-mode draws fill in turn, and which one is filled now
+   (it flips after each packet is sent). */
+extern GifQword *gif_packet_bufs[2];
+extern s32 gif_packet_index;
+
 void Backdrop_DrawSkyQuad(void);
 void Backdrop_DrawHorizonBand(void);
 void Backdrop_DrawDepthFogLayers(void);
@@ -294,6 +327,7 @@ void ModelXform_BuildSkyBillboardMatrix(
         ModelInstance *inst, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
 void Matrix_BuildEulerZyx(sceVu0FMATRIX out_mat, sceVu0FVECTOR rot);
 void Matrix_Multiply3x3(sceVu0FMATRIX dst, sceVu0FMATRIX lhs, sceVu0FMATRIX rhs);
+void Bone_TransformChildren(Bone *bone);
 u8 *Model_BindSubOmd(u8 *data, ModelInstance *model);
 u8 *Model_LoadOmdHeaderOnlyFile(char *filename, u8 *buf, ModelInstance *model, s32 unused);
 u8 *Model_BindOmdHeaderOnly(u8 *data, ModelInstance *model, s32 unused);
@@ -425,7 +459,6 @@ void LightMatrix_BuildScaled(
 /* Cleared before the particle passes; the model draws read it. */
 extern u64 D_0035B940;
 
-void func_00107A60(Bone *bone);
 void func_00106230(ModelInstance *model, s32 arg);
 void func_0010A530(ModelInstance *model, f32 *color);
 s32 func_00109FD8(ModelInstance *model, f32 *color);

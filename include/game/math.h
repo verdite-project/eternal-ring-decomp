@@ -352,6 +352,54 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
             : "r"(dst), "r"(matrix), "r"(src)            \
             : "memory")
 
+/* Multiplies a matrix in place by the one VU0_LOAD_MATRIX loaded, with the pipeline waits of the
+   bone hierarchy pass. Six statements, not one: the compiler counts each asm statement as one
+   instruction when it pads short loops, and the hierarchy loop is not padded. */
+#define VU0_MATRIX_MULTIPLY_IN_PLACE(matrix)               \
+    __asm__ volatile("lqc2 $vf22, 0x0(%0)\n"               \
+                     "lqc2 $vf23, 0x10(%0)\n"              \
+                     "lqc2 $vf24, 0x20(%0)\n"              \
+                     "lqc2 $vf25, 0x30(%0)\n"              \
+            :                                              \
+            : "r"(matrix));                                \
+    __asm__ volatile("vnop\n"                              \
+                     "vnop\n"                              \
+                     "vnop\n"                              \
+                     "vmulax.xyzw ACC, $vf1, $vf22x\n"     \
+                     "vmadday.xyzw ACC, $vf2, $vf22y\n"    \
+                     "vmaddaz.xyzw ACC, $vf3, $vf22z\n"    \
+                     "vmaddw.xyzw $vf22, $vf4, $vf22w\n"); \
+    __asm__ volatile("vnop\n"                              \
+                     "vnop\n"                              \
+                     "vnop\n"                              \
+                     "vmulax.xyzw ACC, $vf1, $vf23x\n"     \
+                     "vmadday.xyzw ACC, $vf2, $vf23y\n"    \
+                     "vmaddaz.xyzw ACC, $vf3, $vf23z\n"    \
+                     "vmaddw.xyzw $vf23, $vf4, $vf23w\n"); \
+    __asm__ volatile("vnop\n"                              \
+                     "vnop\n"                              \
+                     "vnop\n"                              \
+                     "vmulax.xyzw ACC, $vf1, $vf24x\n"     \
+                     "vmadday.xyzw ACC, $vf2, $vf24y\n"    \
+                     "vmaddaz.xyzw ACC, $vf3, $vf24z\n"    \
+                     "vmaddw.xyzw $vf24, $vf4, $vf24w\n"); \
+    __asm__ volatile("vnop\n"                              \
+                     "vnop\n"                              \
+                     "vnop\n"                              \
+                     "vmulax.xyzw ACC, $vf1, $vf25x\n"     \
+                     "vmadday.xyzw ACC, $vf2, $vf25y\n"    \
+                     "vmaddaz.xyzw ACC, $vf3, $vf25z\n"    \
+                     "vmaddw.xyzw $vf25, $vf4, $vf25w\n"); \
+    __asm__ volatile("vnop\n"                              \
+                     "vnop\n"                              \
+                     "vnop\n"                              \
+                     "sqc2 $vf22, 0x0(%0)\n"               \
+                     "sqc2 $vf23, 0x10(%0)\n"              \
+                     "sqc2 $vf24, 0x20(%0)\n"              \
+                     "sqc2 $vf25, 0x30(%0)\n"              \
+            :                                              \
+            : "r"(matrix))
+
 #define VU0_VECTOR_APPLY_MATRIX(dst, matrix, src)        \
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n"              \
                      "lqc2 $vf2, 0x10(%1)\n"             \

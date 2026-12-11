@@ -59,7 +59,7 @@ void Particle_DrawAll(void) {
 
         if (model->render_flags & 1) {
             for (j = 0; j < model->part_count; j++) {
-                func_00107A60(&model->bones[j]);
+                Bone_TransformChildren(&model->bones[j]);
             }
         }
 

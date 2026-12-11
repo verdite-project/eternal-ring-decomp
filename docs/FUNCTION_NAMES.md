@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 154 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 155 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 386 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -701,6 +701,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0011C620` | `func_0011C620` - -> `Player_FallToFloor` 2 | moves player_render_work.eye_height_offset down to floor_height with a fall_frames-squared speed, plays the landing sounds and adds fall damage after more than 16 frames |
 | 2026-12-10 | `0011C7A0` | `func_0011C7A0` - -> `Player_ClimbToFloor` 2 | the mirror of Player_FallToFloor: raises eye_height_offset up to floor_height with a climb_frames-squared speed, no sound or damage |
 | 2026-12-10 | `0011C3A8` | `func_0011C3A8` - -> `Player_StepWalkCycle` 2 | advances player_render_work.walk_phase modulo 40 while moving, sets the Walk option bob height from it, and every fourth cycle with mode flag 0x800 calls Player_GainExp(1, 1) |
+| 2026-12-10 | `00107A60` | `func_00107A60` - -> `Bone_TransformChildren` 3 | multiplies the matrix of each child of the bone (child, then the sibling chain) by the bone matrix on VU0; callers run it over every bone of a model |
 
 ## Functions
 
@@ -751,6 +752,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00104478` | GifDma_SendSprChain | 0 | inherited from the handover, not reviewed (handover note: submits SPR source-chain DMA transfer on GIF channel 2) |
 | `001044D8` | GifDma_SendNormal | 0 | inherited from the handover, not reviewed (handover note: submits normal SPR DMA transfer on GIF channel 2) |
 | `00104548` | GifDma_SendChainWithTag | 0 | inherited from the handover, not reviewed (handover note: flushes cache and triggers tagged GIF DMA chain via D_0032EAE0) |
+| `00107A60` | Bone_TransformChildren | 3 | multiplies the matrix of each child of the bone (child, then the sibling chain) by the bone matrix on VU0; callers run it over every bone of a model |
 | `00107BE0` | game_loop_a_set_spr_gif_tag | 0 | inherited from the handover, not reviewed |
 | `00107BF8` | game_loop_a_send_vif1_light_packet | 0 | inherited from the handover, not reviewed |
 | `00107E48` | game_loop_a_send_vif1_matrix_packet | 0 | inherited from the handover, not reviewed |
