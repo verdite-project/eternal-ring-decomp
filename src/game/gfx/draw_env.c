@@ -9,17 +9,17 @@
 void DrawEnv_PutOffscreen(void) {
     GsDrawPacket packet;
 
-    CALL_UNPROTOTYPED(
-            s32, func_00115CE8, (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
+    CALL_UNPROTOTYPED(s32, GsVram_CopyRectReverse,
+            (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
             0x3780, 2, 0, 0, 0, 64, 64, 0x3840, 2, 0, 0, 0);
-    CALL_UNPROTOTYPED(
-            s32, func_00115CE8, (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
+    CALL_UNPROTOTYPED(s32, GsVram_CopyRectReverse,
+            (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
             0x3780, 2, 0, 0, 0, 64, 64, 0x3840, 2, 0, 64, 0);
-    CALL_UNPROTOTYPED(
-            s32, func_00115CE8, (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
+    CALL_UNPROTOTYPED(s32, GsVram_CopyRectReverse,
+            (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
             0x3780, 2, 0, 0, 0, 64, 64, 0x3840, 2, 0, 0, 64);
-    CALL_UNPROTOTYPED(
-            s32, func_00115CE8, (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
+    CALL_UNPROTOTYPED(s32, GsVram_CopyRectReverse,
+            (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
             0x3780, 2, 0, 0, 0, 64, 64, 0x3840, 2, 0, 64, 64);
     packet.tag[0] = 0x8008;
     packet.tag[1] = 0x10000000;

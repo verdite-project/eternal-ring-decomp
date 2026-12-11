@@ -11,7 +11,7 @@ void Vram_BackupFrame(void) {
     if (context1_buffer_half != 0) {
         for (row = 0; row < 10; row++) {
             for (col = 0; col < 7; col++) {
-                CALL_UNPROTOTYPED(s32, func_00115CE8,
+                CALL_UNPROTOTYPED(s32, GsVram_CopyRectReverse,
                         (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(0x8C0, 10, 0,
                         row * 64, col * 32, 64, 32, 0x1180, 10, 0, row * 64, col * 32);
             }
@@ -19,7 +19,7 @@ void Vram_BackupFrame(void) {
     } else {
         for (row = 0; row < 10; row++) {
             for (col = 0; col < 7; col++) {
-                CALL_UNPROTOTYPED(s32, func_00115CE8,
+                CALL_UNPROTOTYPED(s32, GsVram_CopyRectReverse,
                         (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
                         0, 10, 0, row * 64, col * 32, 64, 32, 0x1180, 10, 0, row * 64, col * 32);
             }
@@ -37,7 +37,7 @@ void Vram_RestoreFrame(void) {
     if (context1_buffer_half != 0) {
         for (row = 0; row < 10; row++) {
             for (col = 0; col < 7; col++) {
-                CALL_UNPROTOTYPED(s32, func_00115CE8,
+                CALL_UNPROTOTYPED(s32, GsVram_CopyRectReverse,
                         (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(0x1180, 10, 0,
                         row * 64, col * 32, 64, 32, 0x8C0, 10, 0, row * 64, col * 32);
             }
@@ -45,7 +45,7 @@ void Vram_RestoreFrame(void) {
     } else {
         for (row = 0; row < 10; row++) {
             for (col = 0; col < 7; col++) {
-                CALL_UNPROTOTYPED(s32, func_00115CE8,
+                CALL_UNPROTOTYPED(s32, GsVram_CopyRectReverse,
                         (s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))(
                         0x1180, 10, 0, row * 64, col * 32, 64, 32, 0, 10, 0, row * 64, col * 32);
             }
