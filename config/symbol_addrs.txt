@@ -678,6 +678,7 @@ _sceIDC = 0x001F0220; // type:func (sdk_quarantined)
 
 // game:
 main = 0x001000C0; // type:func
+GameLoop_BeginFrame = 0x00100C30; // type:func
 core_w44_b_init_stage_resources = 0x00100E00; // type:func
 System_GuardCheckStubA = 0x00100EC0; // type:func (returns 1 with 0x80-byte reserved stack pad)
 System_GuardCheckStubB = 0x00100ED0; // type:func (returns 1 with 0x80-byte reserved stack pad)

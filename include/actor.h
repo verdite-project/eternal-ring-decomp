@@ -582,7 +582,8 @@ struct ActorCtrl {
     u16 unk_5E;
     u8 unk_60;
     u8 mark_expired;
-    u8 pad_62[2];
+    u8 unk_62;
+    u8 unk_63;
     s16 health;
     s16 hit_damage;
     u16 player_damage;

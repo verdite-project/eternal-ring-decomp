@@ -71,11 +71,11 @@ typedef struct {
     s16 active_item; /* the selected item id; cleared when its count drops to zero */
     s16 unk_270;
     s16 status_timers[8]; /* per status effect (0 = poison); nonzero while it lasts */
-    u8 pad_282[2];
+    u16 unk_282; /* takes unk_28C each frame */
     s8 dialog_trigger;
     u8 pad_285[3];
     u32 mode_flags;
-    u8 pad_28C[2];
+    u16 unk_28C;
     s16 dialog_id;
     u8 pad_290[4];
     s8 overlay_queue[4];

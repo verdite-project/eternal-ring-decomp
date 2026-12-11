@@ -13,7 +13,7 @@ How sure the name is accurate and representative:
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 148 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 372 |
-| 1 | subsystem clear, exact role guessed | 121 |
+| 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
@@ -680,12 +680,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001014F8` | `func_001014F8` - -> `GamePad_Update` 3 | Each frame reads the pad mode, requests analog or pressure mode as the pressure option wants, copies the pad report (zeroed when no pad) and counts down the rumble |
 | 2026-12-10 | `001032D8` | `func_001032D8` - -> `McSave_RunUnformatLoop` 2 | Shows the memory card screen and steps McSave_UpdateUnformat every frame (pad poll, sound, GS sync, frame counter in mc_save_work) until it returns -1 |
 | 2026-12-10 | `00101A58` | `func_00101A58` - -> `RingMenu_Run` 2 | main calls it to open the ring menu (mode 0 or 1); it runs RingMenu_Init then frames of RingMenu_Update until that returns -1 or -2, saving and restoring the display frame buffer pages around it |
+| 2026-12-10 | `00100C30` | `func_00100C30` - -> `GameLoop_BeginFrame` 1 | main calls it once per frame: it clears the per-frame hit and damage fields of every active actor, counts down the status and aura timers unless the clock is paused, and recomputes elem_power (70 percent while status 3 lasts) |
 
 ## Functions
 
 | address | name | certainty | evidence |
 | --- | --- | ---: | --- |
 | `001000C0` | main | 0 | inherited from the handover, not reviewed |
+| `00100C30` | GameLoop_BeginFrame | 1 | main calls it once per frame: it clears the per-frame hit and damage fields of every active actor, counts down the status and aura timers unless the clock is paused, and recomputes elem_power (70 percent while status 3 lasts) |
 | `00100E00` | core_w44_b_init_stage_resources | 0 | inherited from the handover, not reviewed |
 | `00100EC0` | System_GuardCheckStubA | 0 | inherited from the handover, not reviewed (handover note: returns 1 with 0x80-byte reserved stack pad) |
 | `00100ED0` | System_GuardCheckStubB | 0 | inherited from the handover, not reviewed (handover note: returns 1 with 0x80-byte reserved stack pad) |

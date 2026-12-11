@@ -140,6 +140,7 @@ void game_loop_c_noop_d(void);
 void game_loop_c_set_render_masks(void);
 void game_loop_d_sync_actor_saved_camera(void);
 void game_loop_d_sync_actor_camera(void);
+void GameLoop_BeginFrame(void);
 void stage_model_step_scroll_phase(ModelInstance *model);
 void stage_model_wave_scroll_phase(ModelInstance *model);
 void stage_model_draw_alt_pass(ModelInstance *model);
