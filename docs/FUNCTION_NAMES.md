@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 156 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 386 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 388 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -703,6 +703,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `0011C3A8` | `func_0011C3A8` - -> `Player_StepWalkCycle` 2 | advances player_render_work.walk_phase modulo 40 while moving, sets the Walk option bob height from it, and every fourth cycle with mode flag 0x800 calls Player_GainExp(1, 1) |
 | 2026-12-10 | `00107A60` | `func_00107A60` - -> `Bone_TransformChildren` 3 | multiplies the matrix of each child of the bone (child, then the sibling chain) by the bone matrix on VU0; callers run it over every bone of a model |
 | 2026-12-10 | `001091B8` | `func_001091B8` - -> `GifPrim_DrawWorldLine` 3 | projects two world points through world_view_matrix and sends a GIF line primitive (PRIM 1) with a colour per end and a depth bias added to z |
+| 2026-12-10 | `001082A0` | `func_001082A0` - -> `ModelPacket_SendToVu1` 2 | builds a VIF1 DMA chain that unpacks world_view_matrix, a light and a colour matrix and the fog terms into VU1 memory and calls the given packet, binds the model bone matrices into its packet, then starts VIF1 DMA |
+| 2026-12-10 | `00107F50` | `func_00107F50` - -> `ModelPacket_SendToVu1WithVectors` 2 | the ModelPacket_SendToVu1 chain with the caller view matrix, two more vectors unpacked at VU1 0x40 and 0x41 and the stage fog vector by reference |
 
 ## Functions
 
@@ -757,6 +759,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00107BE0` | game_loop_a_set_spr_gif_tag | 0 | inherited from the handover, not reviewed |
 | `00107BF8` | game_loop_a_send_vif1_light_packet | 0 | inherited from the handover, not reviewed |
 | `00107E48` | game_loop_a_send_vif1_matrix_packet | 0 | inherited from the handover, not reviewed |
+| `00107F50` | ModelPacket_SendToVu1WithVectors | 2 | the ModelPacket_SendToVu1 chain with the caller view matrix, two more vectors unpacked at VU1 0x40 and 0x41 and the stage fog vector by reference |
+| `001082A0` | ModelPacket_SendToVu1 | 2 | builds a VIF1 DMA chain that unpacks world_view_matrix, a light and a colour matrix and the fog terms into VU1 memory and calls the given packet, binds the model bone matrices into its packet, then starts VIF1 DMA |
 | `00108508` | game_loop_a_noop_a | 0 | inherited from the handover, not reviewed |
 | `00108510` | game_loop_a_noop_b | 0 | inherited from the handover, not reviewed |
 | `001091B8` | GifPrim_DrawWorldLine | 3 | projects two world points through world_view_matrix and sends a GIF line primitive (PRIM 1) with a colour per end and a depth bias added to z |

@@ -5,6 +5,7 @@
 #include "sdk/libmpeg.h"
 #include "sdk/libvu0.h"
 #include "actor.h"
+#include "gs_reg.h"
 
 /* The uncached alias of a pointer into EE main memory. */
 #define EE_UNCACHED_PTR(p) ((u8 *)(((u32)(p) & 0x0FFFFFFF) | 0x20000000))
@@ -241,10 +242,20 @@ typedef struct {
     u32 words[4];
 } GifQword;
 
-/* The write position in a GIF packet, as a pointer and as a DMA address. */
+/* One vertex of a textured immediate-mode primitive in a GIF packet: the ST, RGBAQ and XYZ2
+   register data. */
+typedef struct {
+    f32 st[3];
+    u32 st_pad;
+    u32 rgbaq[4];
+    u32 xyz[4];
+} GifTexVertex;
+
+/* The write position in a GIF packet, as a pointer to what is written next and as a DMA address. */
 typedef union {
     GifQword *qw;
-    u32 addr;
+    GsAdPair *pair;
+    GifTexVertex *tex_vert;
 } GifCursor;
 
 /* The immediate-mode draw area of the scratchpad: the GIF tag of the primitive being built, the
@@ -273,6 +284,18 @@ void func_00109398(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 p
 
 #define SPR_GIF_AREA ((SprGifArea *)0x70000000)
 
+/* A write position in a VIF1 DMA chain: DMA tags and VIF codes as words, data rows inline. */
+typedef union {
+    u32 *word;
+    ColorRow *row;
+} Vu1PacketCursor;
+
+/* The VIF1 DMA chain buffers the VU1 model packet senders build (fixed addresses past the
+   executable). */
+extern u32 D_01ADCA20[];
+extern u32 D_01ADCBB0[];
+/* The fog terms the VU1 model packets carry with them. */
+extern ColorRow D_001FF330;
 /* The two GIF packet buffers the immediate-mode draws fill in turn, and which one is filled now
    (it flips after each packet is sent). */
 extern GifQword *gif_packet_bufs[2];
@@ -436,6 +459,10 @@ s32 ModelCull_TestWide(ModelInstance *model);
 s32 ModelCull_TestSmall(ModelInstance *model);
 void Vram_RestoreFrame(void);
 void ModelPacket_BindBoneMatrices(ModelInstance *model);
+void ModelPacket_SendToVu1WithVectors(void *packet, sceVu0FMATRIX view_mat, sceVu0FMATRIX light_mat,
+        sceVu0FMATRIX color_mat, f32 *vec0, f32 *vec1, ModelInstance *model);
+void ModelPacket_SendToVu1(
+        void *packet, sceVu0FMATRIX light_mat, sceVu0FMATRIX color_mat, ModelInstance *model);
 void ModelPacket_BindLinkedBoneMatrices(ModelInstance *model);
 void ModelPacket_BindSubBoneMatrices(ModelInstance *model);
 void ModelPacket_BindAltBoneMatrices(ModelInstance *model);
