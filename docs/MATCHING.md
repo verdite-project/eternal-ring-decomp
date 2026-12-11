@@ -832,6 +832,20 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (a cast, so not usable), the reloads appear (`func_00113460` 18 -> 9 differ, the rest a
   register swap). Retail's lint-clean spelling of that store is not found yet.
 
+- **Fields read through a second base register belong to an embedded record.** Retail
+  `Stage_LoadLightAndFog` (`core/stage_scene.c`) forms `addiu $30, $18, 0x80` once and reads
+  `0x63($30)`, `0x64($30)` and `0x70($30)` from it: those fields are members of `StageFog`, read
+  through `fog = &header->fog`. As `StageControl` members (`header->...`) the function was 76 of
+  199 off; moved into `StageFog` it was 3 off.
+- **With three stores in the branch-likely target, the last one in the source fills the
+  delay slot.** In `Stage_LoadLightAndFog`, `m[3][0] = 0; m[3][1] = 0; m[3][2] = 0;` matches
+  retail's `beql ..., sw $0, 0x38` followed by stores to 0x30 and 0x34. The order
+  `[2], [0], [1]` puts the `[1]` store in the slot.
+- **A float argument converted by `fptodp` before a `jal` means the callee had no prototype
+  in scope.** The float is promoted to double. `func_001198E8` calls
+  `Model_IsBeyondRangeXZ` and `func_0010B188` this way, and
+  `CALL_UNPROTOTYPED(s32, Model_IsBeyondRangeXZ, ())(...)` produces the `fptodp` call.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`
