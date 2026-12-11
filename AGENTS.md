@@ -85,8 +85,9 @@ author and the reviewer.
     spellings, `pad`/`unused` locals, empty statements and file-local declarations are allowed
     only when the plain form fails, and each carries a one-line comment saying why (on the same
     line or the line before). Try the real cause first (right type, right prototype, right unit).
-22. No `#if`/`#ifdef` to please a compiler. No `NONMATCHING` C in the tree: a function is matched
-    C or it is `INCLUDE_ASM`.
+22. No `#if`/`#ifdef` to please a compiler. No `NONMATCHING` C under `src/`: a function is
+    matched C or it is `INCLUDE_ASM`. Best attempts that do not match yet live only in
+    `docs/near_misses/`, which nothing builds or lints.
 23. No inline asm in `.c` files. VU0/COP2 code may use asm only as a macro defined in a header.
 24. Per-unit compiler options live only in `config/game_cflags.txt`, one unit per line, with a
     comment saying why. A unit that needs its own flags is evidence of a separate retail unit.
@@ -117,8 +118,10 @@ author and the reviewer.
 
 ## Working limits
 33. After three distinct failed approaches on one function (or one typed rewrite), stop: keep it
-    as `INCLUDE_ASM` (or on its old form), record the best attempt and what was tried in your own
-    notes, move on.
+    as `INCLUDE_ASM` (or on its old form), record the best attempt as
+    `docs/near_misses/<name>.c` (what was tried and ruled out in `<name>.md`, header changes it
+    needs in `<name>.headers.diff`) and update its row in `docs/NEAR_MISSES.md`, move on. When a
+    function matches, its draft and row go in the same commit.
 34. Agents work alone: no sub-agents. No `git stash` when several worktrees share one
     repository. Stay in your own checkout and branch; a shared header has one owner at a time.
 35. Report what was verified by building separately from what was inferred.
