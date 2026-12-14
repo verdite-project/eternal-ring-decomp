@@ -13,7 +13,7 @@ void save_card_b_get_entity_bone_pos(ScriptCmd *cmd) {
             script_get_target_entity(cmd->args[0].value.as_s32, cmd->args[1].value.as_s32);
 
     if (entity != NULL) {
-        func_00113ED8((s32)entity, cmd->args[2].value.as_s32, pos, cmd->args[3].value.as_s32);
+        func_00113ED8(entity, cmd->args[2].value.as_s32, pos, cmd->args[3].value.as_s32);
         /* retail called this without a prototype: the float goes over as a double */
         CALL_UNPROTOTYPED(void, save_w32_j_write_target_f32, (ScriptArg *, f64))(
                 &cmd->args[4], pos[0]);

@@ -166,9 +166,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x11E488 | `func_0011E488` | 5,008 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
 | 0x11F818 | `func_0011F818` | 4,884 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
-| 0x120B30 | `func_00120B30` | 176 | not in a unit yet | not attempted | - | - |
-| 0x120BE0 | `func_00120BE0` | 152 | not in a unit yet | not attempted | - | - |
-| 0x120DA0 | `func_00120DA0` | 332 | not in a unit yet | not attempted | - | - |
 | 0x120EF0 | `func_00120EF0` | 1,348 | not in a unit yet | not attempted | - | - |
 | 0x121438 | `func_00121438` | 744 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
 | 0x121720 | `func_00121720` | 2,428 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |

@@ -4,6 +4,16 @@
 #include "common.h"
 #include "actor.h"
 
+/* The result of the collision tests, written to the scratchpad: the contact point and whether
+   anything was hit. */
+typedef struct CollisionResult {
+    f32 point[4];
+    s32 hit;
+    f32 distance;
+} CollisionResult;
+
+#define COLLISION_RESULT ((CollisionResult *)0x70000000)
+
 extern f32 D_0035BAF0;
 extern f32 D_0035BAF4;
 extern f32 D_0035BAF8;
@@ -123,6 +133,8 @@ void collision_w47_i_boss_init(ActorCtrl *ctrl);
 s32 PartSpin_Step(ActorCtrl *ctrl, ModelInstance *actor);
 void PartSpin_PlaceOnCircle(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_i_part_idle(ActorCtrl *ctrl, ModelInstance *actor);
-s32 func_00120DA0(ActorCtrl *slot, s32 mode);
+s32 Actor_TestTaggedBonesHitPlayer(ActorCtrl *slot, s32 mode);
+void Actor_FallToFloor(ActorCtrl *ctrl);
+void Actor_ClimbToFloor(ActorCtrl *ctrl);
 void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s32 sub_mode);
 #endif

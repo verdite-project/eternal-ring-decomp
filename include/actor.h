@@ -574,12 +574,14 @@ struct ActorCtrl {
     u16 entity_id;
     u8 bit_index;
     u8 active;
-    u8 work[0x50];
-    u16 unk_58;
+    u8 work[0x4C];
+    f32 floor_height;
+    u8 falling;
+    u8 climbing;
     u8 flags;
     u8 step_mode;
     s16 reset_flag;
-    u16 unk_5E;
+    s16 climb_frames;
     u8 unk_60;
     u8 mark_expired;
     u8 unk_62;
@@ -642,7 +644,7 @@ struct ActorCtrl {
 #define ACTOR_WORK(ctrl, type) ((type *)(ctrl))
 #define ACTOR_AUX(ctrl, type) ((type *)(ctrl))
 /* 0x58..0x5F as one word: bits 16..23 are `flags` */
-#define ACTOR_STATUS_BITS(ctrl) (*(u64 *)&(ctrl)->unk_58)
+#define ACTOR_STATUS_BITS(ctrl) (*(u64 *)&(ctrl)->falling)
 /* 0x70..0x77 as one word: bits 48 and 49 are sub_flag_a and sub_flag_b */
 #define ACTOR_ACTION_BITS(ctrl) (*(u64 *)&(ctrl)->prev_step_timer)
 

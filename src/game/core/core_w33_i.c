@@ -7,7 +7,8 @@
 
 void core_w33_i_noop(void) {}
 
-s32 core_w33_i_check_bone_player_hit(s32 actor, s32 bone_id, s32 mode, f32 radius, f32 height) {
+s32 core_w33_i_check_bone_player_hit(
+        ModelInstance *actor, s32 bone_id, s32 mode, f32 radius, f32 height) {
     f32 bone_pos[4];
     f32 target_pos[4];
 

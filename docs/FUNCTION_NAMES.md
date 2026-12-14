@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 162 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 391 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 394 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -714,6 +714,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001BB030` | `func_001BB030` - -> `Player_UpdateElemPower` 2 | Recomputes game_work_state.elem_power from elem_levels plus Ring_GetElemBonus of each equipped ring and Accessory_GetElemBonus of the equipped accessory, then copies it to unk_90 and sets ring_seen_bits for each owned ring; Player_InitStats calls it. |
 | 2026-12-14 | `001BBC00` | `func_001BBC00` - -> `Spell_CalcHealPower` 3 | HealSpell_Update and HealWaveSpell_Update pass the player stats and the spell element powers; returns the summed scaled positive powers / 0x1000 |
 | 2026-12-14 | `001BFAC8` | `func_001BFAC8` - -> `ScriptOp_TurnViewToPoint` 3 | script command handler: copies the operand point into the scripted camera path look_at target with a turn acceleration, ends when the view faces the point, stalls, or after 2400 frames |
+| 2026-12-14 | `00120B30` | `func_00120B30` - -> `Actor_FallToFloor` 2 | Moves the actor model down toward ActorCtrl.floor_height with a speed growing with the square of the fall frame count (clamped to 4..32) and clears the falling flag on landing, like Player_FallToFloor does for the player |
+| 2026-12-14 | `00120BE0` | `func_00120BE0` - -> `Actor_ClimbToFloor` 2 | Twin of Actor_FallToFloor that moves the actor up to ActorCtrl.floor_height (speed n*n/8+1, at most 8) and sets the climbing flag, like Player_ClimbToFloor |
+| 2026-12-14 | `00120DA0` | `func_00120DA0` - -> `Actor_TestTaggedBonesHitPlayer` 2 | Walks the 32 bone tags of the actor data and, for each tag of the given kind, tests every marker point of that bone against the player cylinder (core_w45_d_point_cylinder); returns 1 on the first hit, 0 at the 0xFF end tag |
 
 ## Functions
 
@@ -899,9 +902,12 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0011C7A0` | Player_ClimbToFloor | 2 | the mirror of Player_FallToFloor: raises eye_height_offset up to floor_height with a climb_frames-squared speed, no sound or damage |
 | `0011CE58` | game_loop_d_sync_actor_saved_camera | 0 | inherited from the handover, not reviewed |
 | `0011CEF8` | game_loop_d_sync_actor_camera | 0 | inherited from the handover, not reviewed |
+| `00120B30` | Actor_FallToFloor | 2 | Moves the actor model down toward ActorCtrl.floor_height with a speed growing with the square of the fall frame count (clamped to 4..32) and clears the falling flag on landing, like Player_FallToFloor does for the player |
+| `00120BE0` | Actor_ClimbToFloor | 2 | Twin of Actor_FallToFloor that moves the actor up to ActorCtrl.floor_height (speed n*n/8+1, at most 8) and sets the climbing flag, like Player_ClimbToFloor |
 | `00120C78` | core_w33_i_noop | 0 | inherited from the handover, not reviewed |
 | `00120C80` | core_w33_i_check_bone_player_hit | 0 | inherited from the handover, not reviewed |
 | `00120D08` | core_w33_i_check_spell_actor_hit | 0 | inherited from the handover, not reviewed |
+| `00120DA0` | Actor_TestTaggedBonesHitPlayer | 2 | Walks the 32 bone tags of the actor data and, for each tag of the given kind, tests every marker point of that bone against the player cylinder (core_w45_d_point_cylinder); returns 1 on the first hit, 0 at the 0xFF end tag |
 | `00122988` | core_w45_h_test_point_capsule | 0 | inherited from the handover, not reviewed |
 | `001239B0` | core_w45_d_drop_onto_triangle | 0 | inherited from the handover, not reviewed |
 | `00123BA8` | Model_IsBeyondRangeXZ | 3 | returns 1 when the point lies outside the square or the circle of the given radius around the model position in x/z, else 0 |

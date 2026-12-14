@@ -6,7 +6,7 @@
 
 /* func_0012FC38 has this body inlined */
 static inline s32 entity_try_applyInline(ActorCtrl *slot, s32 mode) {
-    if (func_00120DA0(slot, mode) != 0) {
+    if (Actor_TestTaggedBonesHitPlayer(slot, mode) != 0) {
         func_0012C208(slot, mode);
 
         return 1;
