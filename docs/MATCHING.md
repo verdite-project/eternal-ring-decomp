@@ -1066,6 +1066,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   !(flags & 0x20)` in one condition compiles to one `andi 0x21`; retail's two branches come from
   reading the flags into a local and testing bit 0 in its own `if`. Example: func_00117630
   (near miss).
+- **A loop guarded by an explicit `if (count > 0)` puts the index init after the guard.**
+  `for (i = 0; i < count && !found; i++)` sets `i = 0` before the entry test, so the index
+  cannot reuse the register of a value read before the test; retail's
+  `if (count > 0) { i = 0; do { ... i++; } while (i < count && !found); }` sets it in the
+  preheader, and a field read into a local at the top (`write = stream->stamp_write`) then
+  shares the index register. Example: `MovieStream_IsStampAt` (`gfx/movie_stream_stamps.c`).
 
 - **A local that first holds the loaded value and then takes the result gives retail's copy.**
   `func_00142788` (`map/stalker_turn_speed.c`) clamps a speed and returns it; retail stores and

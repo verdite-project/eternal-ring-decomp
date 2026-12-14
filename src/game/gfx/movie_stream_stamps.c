@@ -1,7 +1,37 @@
-/* Video elementary-stream PTS/DTS timestamp queue insertion (viBufModifyPts..viBufPutTs). */
+/* Video elementary-stream PTS/DTS timestamp queue insertion (IsPtsInRegion..viBufPutTs). */
 #include "gfx/movie.h"
 #include "sdk/eekernel.h"
 #include "game/save.h"
+
+static inline s32 MovieStream_IsInRegionInline(s32 target, s32 pos, s32 len, s32 size) {
+    return (target + size - pos) % size < len;
+}
+
+s32 MovieStream_IsStampAt(MovieStreamBuffer *stream, s32 stop) {
+    s32 size = stream->block_count << 11;
+    s32 count = stream->stamp_count;
+    s32 write = stream->stamp_write;
+    s32 found = 0;
+    s32 result = 0;
+    s32 i;
+
+    if (count > 0) {
+        i = 0;
+        do {
+            MovieTimeStamp *stamp = &stream->stamps[(write - count + stream->stamp_capacity + i) %
+                                                    stream->stamp_capacity];
+
+            if (MovieStream_IsInRegionInline(stop, stamp->pos, stamp->len, size)) {
+                found = 1;
+                result = 1;
+            }
+
+            i++;
+        } while (i < count && !found);
+    }
+
+    return result;
+}
 
 int MovieStream_TrimStamps(MovieStreamBuffer *stream, MovieTimeStamp *new_stamp) {
     MovieTimeStamp *stamp;

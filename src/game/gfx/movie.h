@@ -229,7 +229,7 @@ int MovieStream_Delete(MovieStreamBuffer *stream);
 int MovieStream_IsActive(MovieStreamBuffer *stream);
 int MovieStream_GetCount(MovieStreamBuffer *stream);
 void MovieStream_Flush(MovieStreamBuffer *stream);
-int MovieStream_IsStampAt(MovieStreamBuffer *stream, s32 stop);
+s32 MovieStream_IsStampAt(MovieStreamBuffer *stream, s32 stop);
 int MovieStream_TrimStamps(MovieStreamBuffer *stream, MovieTimeStamp *new_stamp);
 int MovieStream_PutStamp(MovieStreamBuffer *stream, MovieTimeStamp *stamp);
 int MovieStream_GetStamp(MovieStreamBuffer *stream, MovieTimeStamp *stamp_out);

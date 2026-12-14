@@ -368,7 +368,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x1C6160 | `MovieDisplay_BuildFieldPackets` | 916 | not in a unit yet | near 16 of 229 | Prologue only: retail computes the texture base as `rows * (buffer_width << 6)`; the draft always folds to `(rows << 6) * buffer_width`. Every spelling tried; the value may come from something gcc cannot fold. | [MovieDisplay_BuildFieldPackets.c](near_misses/MovieDisplay_BuildFieldPackets.c) |
-| 0x1C8120 | `MovieStream_IsStampAt` | 156 | not in a unit yet | near 16 of 39 | Retail has no divide trap on `% size`: the region test is a static inline (Sony vibuf.c's `IsPtsInRegion` shape). Left: registers of the two flags and load order. | [MovieStream_IsStampAt.c](near_misses/MovieStream_IsStampAt.c) |
 | 0x1C8460 | `MovieStream_GetStamp` | 416 | not in a unit yet | near 25 of 104 | Register allocation: retail keeps `count` in `$9` with a copy in `$8` (first index and final `min`). Hypothesis: a second local `n = count`. | [MovieStream_GetStamp.c](near_misses/MovieStream_GetStamp.c) |
 
 ## 0x1C8EE0-0x1C9B18: Debug pages (debug/debug_pages.c)
