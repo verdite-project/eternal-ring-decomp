@@ -1042,6 +1042,30 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   identical store runs can then cross-jump. The macros are `COLLISION_HIT`,
   `COLLISION_DISTANCE` and `COLLISION_POINT(i)` (`game/collision.h`). Example:
   `Collision_TestSegmentCylinder` (`collision/segment_cylinder.c`).
+- **Stepping a union cursor keeps the load and the pointer step apart.** Walking a data block
+  with a union of record pointers (`ModelOmdCursor`: `cursor.parts++` to skip a record, then
+  `cursor.parts->part_count`) gives retail's separate load and `addiu`; a `u8 *` set to
+  `data + 8` folds the offset into the load. Example: `Model_ParseOp2` (`gfx/model_omd_bind.c`).
+- **A loop bound re-read through the array gives the reversed counter and a second read.**
+  Writing the inner bound as `model->part_defs[i].strip_count` (not through the `part` local)
+  gave retail's countdown and its second read of the count. Index into `model->bones[i]`
+  directly for retail's address-sum order; a `Bone *` local swaps the `addu` operands. Example:
+  `Model_ParseOp2`, `Model_ParseTp2` (`gfx/model_tp2_load.c`).
+- **A bit field of a member of an 8-aligned record is accessed as a doubleword.** Setting one
+  bit of `sceGsClear.prim` (a bit-field record inside the 8-aligned clear packet) compiles to
+  `ld`/`or`/`sd`; through a `sceGsPrim *` local it is `lw`/`ori`/`sw`, as retail. Example:
+  `Display_Init` (`core/display_init.c`).
+- **Stores of one value: the last source store comes first.** Chains of stores of the same
+  register (the context-2 GS register words in `Display_Init`) come out with the last store of
+  the source first; a search over source orders found retail's order.
+- **A union local merges a halfword into a word.** `union { u32 bits; u16 held; } buttons;`
+  assigned through `.held` and read through `.bits` gives retail's `and`/`or` merge of the
+  pad halfword. A `u64 fbp = (u32)page;` local gives retail's `lwu` for the following
+  `fbp & 0x1FF`. Example: `Debug_ViewFramePages` (`debug/frame_page_view.c`).
+- **Two tests of one flags word fold into one mask unless they are split.** `!(flags & 1) &&
+  !(flags & 0x20)` in one condition compiles to one `andi 0x21`; retail's two branches come from
+  reading the flags into a local and testing bit 0 in its own `if`. Example: func_00117630
+  (near miss).
 
 ### Inline asm
 

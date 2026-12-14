@@ -2,7 +2,7 @@
  * func_001038F8 (0x1038F8): near 68 of 70.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
- * Needs the header changes in func_001038F8.headers.diff.
+ * Builds against the current headers.
  * The file holds more than this function (a whole unit or its neighbours).
  */
 #include "common.h"
