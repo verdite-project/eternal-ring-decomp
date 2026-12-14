@@ -78,7 +78,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x103A28 | `func_00103A28` | 292 | not in a unit yet | not attempted | Model loader; only machine-decompiled so far. | - |
 | 0x103EC8 | `func_00103EC8` | 160 | not in a unit yet | near 32 of 35 | HMD relocation: retail keeps three pointers (end, group, entry walker) and an aligned outer loop head; the draft merges group and walker and rotates the outer loop. | [func_00103EC8.c](near_misses/func_00103EC8.c) [notes](near_misses/func_00103EC8.md) [headers](near_misses/func_00103EC8.headers.diff) |
 | 0x103F68 | `func_00103F68` | 348 | not in a unit yet | near 56 | Model TEX0 bank shift. Retail stores to 0x700000D4 with an unhoisted `lui` inside the outer loop; every register is one higher in retail (one extra early pseudo); part index copied before the shared `mult`; 0x20 frame with no saved registers. | [func_00103F68.c](near_misses/func_00103F68.c) [notes](near_misses/func_00103F68.md) [headers](near_misses/func_00103F68.headers.diff) |
-| 0x1040C8 | `func_001040C8` | 568 | not in a unit yet | analysed | Debug texture-base tool: a 0x10110 frame (a 64 KB unused stack buffer); owns its format string. | - |
 | 0x1045E8 | `func_001045E8` | 1,884 | not in a unit yet | not attempted | 1.9 KB. | - |
 
 ## 0x104D48-0x109FD8: Graphics: VU0 model draws that build GIF packets, VIF1 model packet senders, immediate-mode GIF primitives, per-bone textured strip draws

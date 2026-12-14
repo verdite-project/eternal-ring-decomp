@@ -738,6 +738,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001036D0` | `func_001036D0` - -> `Model_ParseTp2ToArena` 2 | Same TP2 part-list walk as Model_ParseTp2, but always allocates the part nodes from the arena pointer its caller passes and always copies the rest pose. |
 | 2026-12-14 | `00103CD8` | `func_00103CD8` - -> `Model_ParseOp2` 2 | Model_LoadOp2File hands it the OP2 file after its read check; it binds the TP2-style part list, then the OP2 links (op2_extra) and sets render flag 0x4000. |
 | 2026-12-14 | `00100F70` | `func_00100F70` - -> `Display_Init` 2 | Called once from main at boot: sets up both GS double buffers (sceGsSetDefDBuff, 640x224, the second retargeted to the context 2 registers), the two view-screen matrices and uploads the VU1 microprograms. |
+| 2026-12-14 | `001040C8` | `func_001040C8` - -> `Debug_ViewFramePages` 2 | Prints the page it shows (tbp:%d) while up and down step the frame buffer page of both display environments by 8; circle ends it and restores the 640-wide double buffer and the original pages. |
 
 ## Functions
 
@@ -787,6 +788,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00103DB8` | Model_LoadVmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and binds VMD animation buffer into model instance) |
 | `00103E30` | Model_ParseVmd | 0 | inherited from the handover, not reviewed (handover note: binds VMD entry count and pointer and returns end pointer) |
 | `00103E50` | Model_LoadHmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and parses HMD scratchpad group hierarchy into model instance) |
+| `001040C8` | Debug_ViewFramePages | 2 | Prints the page it shows (tbp:%d) while up and down step the frame buffer page of both display environments by 8; circle ends it and restores the 640-wide double buffer and the original pages. |
 | `00104300` | Display_SwapMainBuffer | 0 | inherited from the handover, not reviewed (handover note: syncs vblank, sets half-offset, swaps context1 DBuff) |
 | `00104378` | Display_SwapBuffers | 0 | inherited from the handover, not reviewed (handover note: swaps both GS display double buffers on vblank) |
 | `00104478` | GifDma_SendSprChain | 0 | inherited from the handover, not reviewed (handover note: submits SPR source-chain DMA transfer on GIF channel 2) |

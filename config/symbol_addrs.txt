@@ -721,6 +721,7 @@ Model_ParseOp2 = 0x00103CD8; // type:func
 Model_LoadVmdFile = 0x00103DB8; // type:func (guards and binds VMD animation buffer into model instance)
 Model_ParseVmd = 0x00103E30; // type:func (binds VMD entry count and pointer and returns end pointer)
 Model_LoadHmdFile = 0x00103E50; // type:func (guards and parses HMD scratchpad group hierarchy into model instance)
+Debug_ViewFramePages = 0x001040C8; // type:func
 Display_SwapMainBuffer = 0x00104300; // type:func (syncs vblank, sets half-offset, swaps context1 DBuff)
 Display_SwapBuffers = 0x00104378; // type:func (swaps both GS display double buffers on vblank)
 GifDma_SendSprChain = 0x00104478; // type:func (submits SPR source-chain DMA transfer on GIF channel 2)

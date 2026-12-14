@@ -80,6 +80,7 @@ typedef struct {
 extern s8 debug_tune_mask[4][4];
 
 void DebugPage_TuneLightMatrix(void);
+void Debug_ViewFramePages(void);
 void DebugTune_EditS16(DebugTuneS16 *entries, s32 count, char *format, s32 wrap);
 void DebugTune_EditS32(DebugTuneS32 *entries, s32 count, char *format, s32 wrap);
 void DebugTune_EditF32(DebugTuneF32 *entries, s32 count, char *format, s32 wrap);
