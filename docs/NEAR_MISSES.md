@@ -173,7 +173,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x122FD8 | `func_00122FD8` | 1,840 | `collision/triangle_tests.c` | not attempted | Collision test (result record in the scratchpad at 0x70000000). Needs VU0 header macros and a `CollisionResult` record. | - |
+| 0x122FD8 | `func_00122FD8` | 1,840 | `collision/triangle_tests.c` | near 176 of 460 | Upright cylinder against a triangle (walls): plane test, horizontal casts with `Collision_TestRayTriangle`, then the three edges against the axis. Retail flow and length; left is float register allocation before the early return and one reloaded direction component in the edge loop (48 differ aligned). Permuter candidate. | [func_00122FD8.c](near_misses/func_00122FD8.c) [notes](near_misses/func_00122FD8.md) |
 | 0x1245A8 | `func_001245A8` | 1,596 | not in a unit yet | near 121 of 399 | Look-at target picker called from `main`: the camera ray against actor cylinders and prop hit meshes, then the nearest item and drop in front of the camera. Retail length and flow; left is register allocation (loop counters, one hoisted base in the item loop). Permuter candidate. | [func_001245A8.c](near_misses/func_001245A8.c) [notes](near_misses/func_001245A8.md) |
 | 0x124BE8 | `func_00124BE8` | 1,860 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |
 | 0x126250 | `func_00126250` | 232 | `map/stage_update.c` | near 26 of 58 | Register allocation of the flag-store block. | [func_00126250.c](near_misses/func_00126250.c) |
