@@ -1067,6 +1067,72 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   reading the flags into a local and testing bit 0 in its own `if`. Example: func_00117630
   (near miss).
 
+- **A local that first holds the loaded value and then takes the result gives retail's copy.**
+  `func_00142788` (`map/stalker_turn_speed.c`) clamps a speed and returns it; retail stores and
+  returns a `mov.s` copy of the clamped value. Written `current = *speed; value = current + ...;`
+  (clamp `value`) `current = value; *speed = current; return current;` it matches; storing and
+  returning `value` directly, or copying it into a fresh `result` local, stays 3 instructions off.
+- **One local reused for a second integer value can give retail's register.** `func_00115408`
+  (`gfx/model_packet_effects.c`) converts a wave index from a float and adds it to the table
+  phase. Assigned to the same local that held the frame angle (`angle = (sq[0] + sq[2]) /
+  180000.0f * 2048.0f;`) the conversion lands in retail's register; the conversion inline in
+  the index, or in a separate local, stays 2 off.
+- **A two-store zero chain fixes the order of a byte and a halfword store.** `func_00144718`
+  (`enemy/hover_patrol.c`) clears `step_timer` and `hit_flag` after a call: written
+  `ctrl->step_timer = ACTOR_WORK(ctrl, ActorWorkAnchor)->hit_flag = 0;` retail's `sb` comes
+  first and the `sh` fills the delay slot; separate statements, or the chain the other way
+  round, stay 2 off.
+- **Where a store sits among independent statements can decide the store order of the tail.**
+  `Particle_InitRingBurst` (`effect/particle_ring_burst.c`) stores `particle->timer` from the
+  duration right after reading it; written at the end with the other tail stores, `sw timer` and
+  `sb sub_state` come out swapped (all 5040 orders of the tail stores stay 2 off).
+- **A buffer read through a `void *` and then viewed as its record keeps two copies of the
+  pointer.** `func_001589C0` (`gfx/model_pack.c`) reads the pack header from disc into the
+  pack and then walks it: `buf = data; CdArchive_ReadEntry(1, buf, 0, 1); header = buf;`
+  matches, together with reading `count = header->count` after the entry list pointer is
+  taken (so the load is shared with the first loop test). One `header` pointer for both stays
+  13 off.
+- **An array argument passed through a pointer local taken before the loop changes the stack
+  slots.** `Particle_UpdateRingBurst` (`effect/particle_ring_burst.c`) passes its size vector
+  to `Particle_Spawn` in a loop; with `size_vec = scale.vec;` before the loop and `size_vec` in
+  the call the spilled addresses take retail's slots; `scale.vec` in the call swaps two slots,
+  and the pointer set earlier (before `Vector_Copy`) is 29 off.
+- **Reading a field into a local early in a block can move a store ahead of it.**
+  `func_00132A08` (`entity/debug_mode.c`) sets up the debug animation viewer: with
+  `slot = actor->anim_bank->active_slot;` read before the camera save and the `step_state`
+  increment, and `clip = slot` stored later, the whole init block takes retail's order; the
+  read written inline in the `clip` store stays 8 off.
+- **A compare on a copy of the value can pick the register.** `func_00110C00`
+  (`core/time_of_day_light.c`) advances the game clock: `delta = now; if (delta < target)
+  delta = target - delta; else delta = 86400 - (delta - target);` matches, the same compare
+  on `now` stays 9 off.
+- **A shared zero read back late keeps the float constants in retail's registers.**
+  `func_0019B270` (`ring/wave_spell.c`) reads the zero it reuses back from the particle record
+  just before its first use, after the colour stores; read right after the store that sets it,
+  the last block is 10 off.
+- **A local that holds an intermediate before its own value can give retail's registers.**
+  `func_00159600` (`effect/particle_spray.c`) computes `step_x = speed * cos_pitch; horiz =
+  step_x;` before `step_x` takes the x step, and reads `pos_y = particle->pos[1];` before the
+  signed step, as it does for x. The first change takes it from 11 to 3 off, the second to 0.
+- **The same assignment in both arms of an `if` can give retail's registers where one shared
+  assignment after it does not.** `func_00144520` (`enemy/hover_patrol.c`) picks the anchor
+  as its target whether or not the beacon test runs the clamp: written `} else if (...) {
+  clamp; target = ctrl->anchor_pos; } else { target = ctrl->anchor_pos; }` it matches; one
+  `target = ctrl->anchor_pos;` after the inner `if` swaps two saved registers (14 off).
+- **A compare bound held in an unsigned local keeps a mask the literal loses.**
+  `func_00164198` (`sound/sound_bgm_volume.c`) tests the clock hour for night: with `u32
+  last_day_hour = 11;` and `(hour - 6 & 0xFF) > last_day_hour ? 2 : 0` retail's `andi`, `sltu`
+  and `sll` come out; against the literal 11 the compare folds to `sltiu`/`movn` (5 off), a
+  `u8` copy of the hour drops the mask entirely (24 off), an `s32` bound is 1 off.
+- **A field read into a local before an unrelated store moves a constant's setup.**
+  `func_001608F0` (`effect/particle_bolt.c`) reads the bolt's palette mode into `mode` before
+  storing the angle constant and passes `mode >> 4` to the first palette call; read inline in
+  the call, the constant's `lui` is scheduled before the first call instead of after (16 off).
+- **A global read in every test, not copied to a local, can be what retail did.**
+  `func_001765B0` (`ui/menu_key_repeat.c`) tests `pad_buttons_held` against six masks; with
+  the held buttons copied into a local first the copy takes a register that shifts everything
+  after it (33 off, whatever the declaration order); reading the global in each test matches.
+
 ### Inline asm
 
 Game code holds asm only as header macros (AGENTS.md rule 23): the VU0 macros of
@@ -1267,6 +1333,63 @@ statement it counts as one instruction for the short-loop padding above.
   `for (;;) { if (found) { ...; break; } ... }` is not rotated. If one exit must skip the store
   after the loop, use a `goto` past that store. Example: the pick loops of `func_001BC810`
   (near miss).
+
+## Using the permuter
+
+[decomp-permuter](https://github.com/simonlindholm/decomp-permuter) rewrites a draft at random
+(statement order, temporaries, operand order, declaration order) and keeps every variant that
+compiles closer to retail. It finds register and scheduling ties that hand-written spellings
+miss; it does not find missing code, a different callee or a different control flow. A setup
+for this tree needs four files per function:
+
+- **`base.c`**: the draft, with its header diff applied to a throwaway copy of `include/` and
+  the headers under `src/` (never to the checkout), the function's `INCLUDE_ASM` lines removed
+  (a draft that is only the function goes into its unit in place of its `INCLUDE_ASM` line).
+  Preprocess with the period compiler itself, `ee-gcc -E -P -mips3 -EL -nostdinc` with the
+  include order of `tools/compile_c.sh`, so that `__R5900` and the 64-bit `long` come out as in
+  the build. Fix callee names the tree has renamed since the draft: a call without a prototype
+  still compiles (`-Wimplicit-function-declaration` shows it) but is not the call the unit makes.
+- **`target.o`**: `asm/funcs/<name>.s` assembled on its own with the game assembler (`-G 8`),
+  reduced to the function's code with every relocated field zeroed (the low 26 bits for
+  `R_MIPS_26`; the low 16 for `HI16`, `LO16`, `GPREL16` and `LITERAL`) and checked word for word
+  against the retail `.text`.
+- **`compile.sh`**: the game pipeline of `tools/compile_c.sh` for one file (the 991111 `cc1`,
+  `-O2 -mips3 -EL -nostdinc -G 8 -fno-edge-lcm` or the unit's line in
+  `config/game_cflags.txt`, the delay-slot-filling ee-as with `-G 8`, both under the
+  `period_obstack` preload), then the same reduction as the target.
+- **`settings.toml`**: `compiler_type = "gcc"`, the objdump `mips-linux-gnu-objdump -drz -m
+  mips:5900`, and `[weight_overrides]` with `perm_remove_ast = 0` and `perm_remove_var = 0`
+  (passes that delete code or merge variables produce programs that are not the function).
+
+The permuter prints every candidate from its own syntax tree, and that printer drops an
+`__attribute__` written after a declarator: `Uint128` loses `mode(TI)`, the `sceVu0FVECTOR`
+family loses `aligned(16)`. The compile script must put those declarations back from `base.c`
+before compiling. Check each setup by compiling the permuter's re-print of `base.c` (parse and
+print without changes): it must give the same code as `base.c`. Prove the setup once on
+matched functions: their base scores 0, and with two independent statements swapped
+(`func_001152D8`, 2 instructions off) the score rises and the permuter finds its way back to 0
+within a minute.
+
+Run it with `--stack-diffs --no-ignore-branch-targets --stop-on-zero --better-only` (frame
+offsets and branch targets count, so 0 means the same bytes apart from relocated fields).
+About 20 minutes on 3 threads per function is enough to tell: the matches it found took 1 to
+5 minutes, and a run whose best has not moved for 10 minutes rarely moves again. A lower
+score is not always fewer differing instructions; compile the best candidate and count again
+as `tools/match.py diff` does. When the best candidate carries a plausible change, write that
+change into the draft and run again from it: `func_00159600` went from 11 to 3 off in the
+first run and to 0 in under a minute from the new form.
+
+**A winner is a lead, not the result.** Compare its function with the re-printed base, apply
+each change on its own to find the one that carries the match, then write that change in the
+style of [AGENTS.md](../AGENTS.md) in the real unit (role-named locals, no leftover
+temporaries, no dead expressions), build, and commit it as any other match. When only a
+construct the rules forbid carries it (an empty `do { } while (0);`, a statement with no
+effect, a cast that hides the type), keep that form in the draft, say in its notes which
+construct carries it, and leave the row to the maintainers (`exact, blocked by rule` when it
+reaches 0). `func_00142788`, `func_00144718`, `func_00115408`, `Particle_InitRingBurst`,
+`func_00132A08`, `func_00110C00`, `func_0019B270`, `func_00159600`, `func_00144520`,
+`func_00164198`, `func_001608F0` and `func_001765B0` were found this way; the facts above say
+what carried each.
 
 ## Carried over from another project: verify before relying on
 

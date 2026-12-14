@@ -1,5 +1,5 @@
 /*
- * func_001A47B0 (0x1A47B0): near 17.
+ * func_001A47B0 (0x1A47B0): near 7.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * The file holds more than this function (a whole unit or its neighbours).
@@ -53,7 +53,8 @@ void func_001A47B0(Spell *spell) {
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
     rot[0] = 0.0f;
-    rot[1] = PI - (f32)(game_frame_counter & 0x1FF) * (2 * PI) * (1.0f / 512.0f);
+    a = (f32)(game_frame_counter & 0x1FF) * (2 * PI) * (1.0f / 512.0f);
+    rot[1] = PI - a;
     scale.vec[1] *= grow;
     rot[2] = 0.0f;
     menu_spell_get_palette_color(color.vec, 4, 1.0f);

@@ -1,5 +1,5 @@
 /*
- * func_0017B380 (0x17B380): near 54.
+ * func_0017B380 (0x17B380): near 38.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
@@ -18,6 +18,7 @@ void func_0017B380(s32 *color0, s32 *color1, s32 *color2, s32 *color3, SpriteVer
     GifTexVertex *end;
     GifQword *buf;
     s32 qwc;
+    s32 pos_y;
 
     SPR_GIF_AREA->tex_tag.words[0] = 0x8004;
     SPR_GIF_AREA->tex_tag.words[1] = 0x10004000;
@@ -95,8 +96,9 @@ void func_0017B380(s32 *color0, s32 *color1, s32 *color2, s32 *color3, SpriteVer
     v2->st[0] = tex_uv[2];
     v3->xyz[0] = verts[3].pos_x;
     v2->st[1] = tex_uv[3];
+    pos_y = verts[3].pos_y;
     v2->st_pad = 0;
-    v3->xyz[1] = verts[3].pos_y;
+    v3->xyz[1] = pos_y;
     v2->st[2] = 1.0f;
     v3->xyz[2] = verts[0].pos_z;
     v3->st[0] = tex_uv[2];
