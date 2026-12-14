@@ -160,18 +160,18 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x11CF80 | `func_0011CF80` | 2,652 | not in a unit yet | not attempted | Player collision mover, picked per stage by func_00119FE0 (`D_001F5910[stage].unk_00`). Needs `pref` (rule 23). Not in a unit: the gap runs on to 0x120C78. | - |
 | 0x11D9E0 | `func_0011D9E0` | 2,728 | not in a unit yet | not attempted | The other player collision mover (see func_0011CF80). Needs `pref` (rule 23). | - |
 
-## 0x11E488-0x122FD8: Core code, never attempted
+## 0x11E488-0x122FD8: Actor collision movers, actor and player hit tests, floor queries over the stage hit meshes
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x11E488 | `func_0011E488` | 5,008 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
-| 0x11F818 | `func_0011F818` | 4,884 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
-| 0x120EF0 | `func_00120EF0` | 1,348 | not in a unit yet | not attempted | - | - |
-| 0x121438 | `func_00121438` | 744 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
-| 0x121720 | `func_00121720` | 2,428 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
-| 0x1220A0 | `func_001220A0` | 1,248 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
-| 0x122580 | `func_00122580` | 1,028 | not in a unit yet | not attempted | Contains `pref` (rule 23). | - |
-| 0x122B68 | `func_00122B68` | 1,132 | not in a unit yet | not attempted | - | - |
+| 0x11E488 | `func_0011E488` | 5,008 | `collision/actor_collision.c` | analysed | Per-frame actor collision mover, called from `main` (twin of func_0011F818). Clears the floor-step counters (`Actor_FallToFloor`/`Actor_ClimbToFloor`), pushes actors apart and off the player (`core_w45_d_cylinder_cylinder`, 0.8 of the height), then for each stage model whose hit mesh is in range moves the mesh into the scratchpad with VU0 (`pref`, the loop of func_00121438) and runs the wall test func_00122FD8 and the floor drops. Plan: land func_00121438 first (same mesh walk and records), then this one phase by phase. | - |
+| 0x11F818 | `func_0011F818` | 4,884 | `collision/actor_collision.c` | analysed | Twin of func_0011E488 (same calls, same literal values; what tells the two apart is not read yet). Whatever lands one should carry over. | - |
+| 0x120EF0 | `func_00120EF0` | 1,348 | `collision/collision_queries.c` | analysed | The player's weapon swing against the actors, called from the weapon model step func_0011C858: the blade segment from the weapon point table D_0035B8CC, `func_00123DF8` per live actor, a once-per-swing hit bit per actor in `player_render_work` +0x140, the actor's `on_check_guard` callback, damage through func_001BB2C8 (`spell_damage_attacker_buf`/`_target_buf`) and a hit spark. Needs the `PlayerRenderWork` hit bits, the `ActorCtrl` callback types (see func_0017C738) and the inline `sqrtf`. | - |
+| 0x121438 | `func_00121438` | 744 | `collision/collision_queries.c` | near 90 of 184 | Floor height under a point over the stage hit meshes (`pref`). Right length and frame; register allocation: retail spills three locals that the draft keeps in registers (or, with one counter, puts the transform counter in a saved register). Needs the hit mesh records and two VU0 macros (headers diff). | [func_00121438.c](near_misses/func_00121438.c) [notes](near_misses/func_00121438.md) [headers](near_misses/func_00121438.headers.diff) |
+| 0x121720 | `func_00121720` | 2,428 | `collision/collision_queries.c` | not attempted | A player collision pass over the stage hit meshes (`pref`; `Stage_CullModelsByArea`, `Player_FallToFloor`, `Player_ClimbToFloor`, the wall test func_00122FD8), called from `core_w32_d_reset_stage_and_spells` and a script op. Same mesh walk as func_00121438. | - |
+| 0x1220A0 | `func_001220A0` | 1,248 | `collision/collision_queries.c` | not attempted | Drops the stage actors onto the stage hit meshes (`pref`, `active_actor_slots`), called from `core_w32_d_reset_stage_and_spells`. Same mesh walk as func_00121438. | - |
+| 0x122580 | `func_00122580` | 1,028 | `collision/collision_queries.c` | not attempted | Drops the stage props onto the stage hit meshes (`pref`, `stage_prop_model_slots`, `Matrix_Multiply` with D_001F5800). No caller in code or data. | - |
+| 0x122B68 | `func_00122B68` | 1,132 | `collision/sphere_triangle.c` | near 31 of 283 | Sphere against triangle (plane distance, barycentric test, else the edges as capsules). Left: the registers of the dominant-axis components and a reloaded `-0.0f`. Needs two VU0 macros and the capsule test's parameter order (headers diff). | [func_00122B68.c](near_misses/func_00122B68.c) [notes](near_misses/func_00122B68.md) [headers](near_misses/func_00122B68.headers.diff) |
 
 ## 0x122FD8-0x128A18: Collision geometry tests (0x122FD8-0x12532C), per-stage init and update hooks (0x125330-0x128A04)
 
