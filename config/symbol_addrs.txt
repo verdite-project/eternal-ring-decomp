@@ -707,6 +707,8 @@ Movie_PlayText0 = 0x001033F0; // type:func (clears pad state, plays TEXT0.PSS, a
 Movie_PlayEndingStaff = 0x00103470; // type:func (plays TEXT1.PSS and STAFF.PSS ending sequence movies)
 Movie_UnusedStub = 0x00103510; // type:func (no-op movie slot stub)
 Model_LoadTp2File = 0x00103518; // type:func (guards and parses TP2 model geometry buffer into instance)
+Model_ParseTp2 = 0x00103598; // type:func
+Model_ParseTp2ToArena = 0x001036D0; // type:func
 Model_AllocPartNodes = 0x001037F8; // type:func (16-byte aligns arena pointer and assigns part node array)
 Model_ResetTransform = 0x00103848; // type:func (resets model position and rotation vectors to origin with w=1)
 Model_LoadOmdFile = 0x00103878; // type:func (guards and parses OMD hierarchy/slot buffer into instance)
@@ -714,6 +716,7 @@ Model_BindSubOmd = 0x00103B50; // type:func (binds secondary OMD slot table and 
 Model_LoadOmdHeaderOnlyFile = 0x00103BA0; // type:func (guards and binds OMD header/slot table into model instance)
 Model_BindOmdHeaderOnly = 0x00103C20; // type:func (binds OMD slot table and part defs without copying transforms)
 Model_LoadOp2File = 0x00103C70; // type:func (guards and parses OP2 geometry/extra table into model instance)
+Model_ParseOp2 = 0x00103CD8; // type:func
 Model_LoadVmdFile = 0x00103DB8; // type:func (guards and binds VMD animation buffer into model instance)
 Model_ParseVmd = 0x00103E30; // type:func (binds VMD entry count and pointer and returns end pointer)
 Model_LoadHmdFile = 0x00103E50; // type:func (guards and parses HMD scratchpad group hierarchy into model instance)

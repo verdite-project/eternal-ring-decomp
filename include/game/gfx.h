@@ -116,6 +116,33 @@ typedef struct ModelPartDef {
     u32 pad_48[2];
 } ModelPartDef;
 
+/* The head of a model's OMD data: its mesh slots, then its part definitions, follow. */
+typedef struct {
+    u16 part_count;
+    u16 pad_02;
+    u32 total_size;
+    u8 pad_08[8];
+} ModelOmdHeader;
+
+/* The part list head of a model's TP2 or OP2 data, 8 bytes into it: its part definitions follow. */
+typedef struct {
+    u16 part_count;
+    u8 pad_02[6];
+} ModelPartsHeader;
+
+/* A position in a model's OMD, TP2 or OP2 data, read as whatever record starts there. */
+typedef union {
+    u8 *byte;
+    ModelOmdHeader *header;
+    ModelPartsHeader *parts;
+    ModelOmdSlot *slot;
+    ModelPartDef *part;
+    ModelStripHeader *strip;
+    ModelOp2Link *link;
+    sceVu0FVECTOR *vec;
+    Uint128 *quad;
+} ModelOmdCursor;
+
 /* One TM2 texture chunk: its header, then the image and the CLUT. */
 typedef struct {
     s32 data_offset;
@@ -487,9 +514,9 @@ void ModelPacket_BindAltBoneMatrices(ModelInstance *model);
 void GsState_SetAlpha(s32 a, s32 b, s32 c, s32 d, s32 fix, s32 context);
 void GsState_SetTest(s32 alpha_test, s32 alpha_method, s32 alpha_ref, s32 alpha_fail,
         s32 dest_alpha_test, s32 dest_alpha_mode, s32 depth_test, s32 depth_method, s32 context);
-u8 *func_00103598(u8 *data, ModelInstance *model, s32 skip_alloc);
-u8 *func_00103CD8(u8 *data, ModelInstance *model);
-u8 *func_001036D0(u8 *data, ModelInstance *model, u8 **tex_cursor);
+u8 *Model_ParseTp2(u8 *data, ModelInstance *model, s32 skip_alloc);
+u8 *Model_ParseOp2(u8 *data, ModelInstance *model);
+u8 *Model_ParseTp2ToArena(u8 *data, ModelInstance *model, u8 **arena);
 u8 *ModelAnim_BindClipToNewBank(u8 *data, ModelInstance *model, u8 **arena);
 u8 *func_00103EC8(u8 *data, ModelInstance *model);
 s32 MovieAudio_SendTwoAreas(s32 first_dest, s32 first_dest_size, s32 second_dest,

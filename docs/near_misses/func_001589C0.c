@@ -27,10 +27,10 @@ u8 *func_001589C0(u8 *data) {
     data += count * sizeof(ModelPackEntry);
     for (i = 0; i < header->count; i++) {
         if (entry[i].kind != 0) {
-            data = func_001129B0(func_00103CD8(data, &entity_model_slots[entry[i].slot]),
+            data = func_001129B0(Model_ParseOp2(data, &entity_model_slots[entry[i].slot]),
                     &entity_model_slots[entry[i].slot], &tex);
         } else {
-            data = func_001036D0(data, &entity_model_slots[entry[i].slot], &tex);
+            data = Model_ParseTp2ToArena(data, &entity_model_slots[entry[i].slot], &tex);
         }
     }
     tex_table_base_ptr = data;

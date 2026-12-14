@@ -1,4 +1,4 @@
-/* OMD hierarchy slot binding helpers and OP2 file loader entry. */
+/* OMD hierarchy slot binding helpers, OP2 file loader and OP2 parser. */
 #include "gfx/model_load.h"
 #include "core/guard_stubs.h"
 #include "sdk/stdio.h"
@@ -55,5 +55,40 @@ u8 *Model_LoadOp2File(char *filename, u8 *buf, ModelInstance *model) {
         printf("Cannot Read OP2 File\n");
     }
 
-    return func_00103CD8(buf, model);
+    return Model_ParseOp2(buf, model);
+}
+
+u8 *Model_ParseOp2(u8 *data, ModelInstance *model) {
+    ModelOmdCursor cursor;
+    ModelPartDef *part;
+    ModelStripHeader *strip;
+    s32 i;
+    s32 j;
+
+    cursor.byte = data;
+    cursor.parts++;
+    model->part_count = model->mesh_count = cursor.parts->part_count;
+    cursor.parts++;
+    model->part_defs = cursor.part;
+    cursor.part += model->part_count;
+    for (i = 0; i < model->part_count; i++) {
+        part = &model->part_defs[i];
+        part->strips = cursor.strip;
+        for (j = 0; j < model->part_defs[i].strip_count; j++) {
+            strip = cursor.strip;
+            cursor.strip++;
+            cursor.byte += strip->tri_count * 0x20;
+        }
+
+        part->verts = cursor.vec;
+        cursor.vec += part->vert_count;
+        part->norms = cursor.quad;
+        cursor.quad += part->norm_count;
+    }
+
+    model->op2_extra = cursor.link;
+    model->render_flags |= 0x4000;
+    cursor.link += model->part_count;
+
+    return cursor.byte;
 }

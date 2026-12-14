@@ -734,6 +734,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00123708` | `func_00123708` - -> `Collision_TestRayTriangle` 3 | Clears the scratchpad hit flag, returns when the direction is parallel to the triangle plane, takes the distance along the direction to the plane and rejects it below zero or beyond the given maximum, then tests the hit point with barycentric weights on the dominant-axis plane; writes hit, distance and point to the collision result |
 | 2026-12-14 | `00123DF8` | `func_00123DF8` - -> `Collision_TestSegmentCylinder` 3 | Tests the segment from an origin along a unit direction for a length against an upright cylinder (base point, radius, height): rejects it by height and reach, projects the cylinder axis onto the horizontal path, and writes hit, the distance along the segment to the cylinder wall and the contact point to the collision result; the dive attack of collision_w47_h tests its path against the player cylinder |
 | 2026-12-14 | `00124BE8` | `func_00124BE8` - -> `Player_UpdateItemPickup` 2 | Called each frame from main while the pickup view runs (started by the action button on an item target without a script): holds the targeted item or drop in front of the camera turned towards it and shows its name; a second press pulls it in, and once it arrives it is added to the stock, removed from the stage and the function returns 1. |
+| 2026-12-14 | `00103598` | `func_00103598` - -> `Model_ParseTp2` 2 | Model_LoadTp2File hands it the TP2 file after its read check; it binds the part list (part definitions, strips, vertices, normals) and returns the end of the data. |
+| 2026-12-14 | `001036D0` | `func_001036D0` - -> `Model_ParseTp2ToArena` 2 | Same TP2 part-list walk as Model_ParseTp2, but always allocates the part nodes from the arena pointer its caller passes and always copies the rest pose. |
+| 2026-12-14 | `00103CD8` | `func_00103CD8` - -> `Model_ParseOp2` 2 | Model_LoadOp2File hands it the OP2 file after its read check; it binds the TP2-style part list, then the OP2 links (op2_extra) and sets render flag 0x4000. |
 
 ## Functions
 
@@ -769,6 +772,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00103470` | Movie_PlayEndingStaff | 0 | inherited from the handover, not reviewed (handover note: plays TEXT1.PSS and STAFF.PSS ending sequence movies) |
 | `00103510` | Movie_UnusedStub | 0 | inherited from the handover, not reviewed (handover note: no-op movie slot stub) |
 | `00103518` | Model_LoadTp2File | 0 | inherited from the handover, not reviewed (handover note: guards and parses TP2 model geometry buffer into instance) |
+| `00103598` | Model_ParseTp2 | 2 | Model_LoadTp2File hands it the TP2 file after its read check; it binds the part list (part definitions, strips, vertices, normals) and returns the end of the data. |
+| `001036D0` | Model_ParseTp2ToArena | 2 | Same TP2 part-list walk as Model_ParseTp2, but always allocates the part nodes from the arena pointer its caller passes and always copies the rest pose. |
 | `001037F8` | Model_AllocPartNodes | 0 | inherited from the handover, not reviewed (handover note: 16-byte aligns arena pointer and assigns part node array) |
 | `00103848` | Model_ResetTransform | 0 | inherited from the handover, not reviewed (handover note: resets model position and rotation vectors to origin with w=1) |
 | `00103878` | Model_LoadOmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and parses OMD hierarchy/slot buffer into instance) |
@@ -776,6 +781,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00103BA0` | Model_LoadOmdHeaderOnlyFile | 0 | inherited from the handover, not reviewed (handover note: guards and binds OMD header/slot table into model instance) |
 | `00103C20` | Model_BindOmdHeaderOnly | 0 | inherited from the handover, not reviewed (handover note: binds OMD slot table and part defs without copying transforms) |
 | `00103C70` | Model_LoadOp2File | 0 | inherited from the handover, not reviewed (handover note: guards and parses OP2 geometry/extra table into model instance) |
+| `00103CD8` | Model_ParseOp2 | 2 | Model_LoadOp2File hands it the OP2 file after its read check; it binds the TP2-style part list, then the OP2 links (op2_extra) and sets render flag 0x4000. |
 | `00103DB8` | Model_LoadVmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and binds VMD animation buffer into model instance) |
 | `00103E30` | Model_ParseVmd | 0 | inherited from the handover, not reviewed (handover note: binds VMD entry count and pointer and returns end pointer) |
 | `00103E50` | Model_LoadHmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and parses HMD scratchpad group hierarchy into model instance) |

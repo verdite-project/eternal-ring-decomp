@@ -5,13 +5,6 @@
 #include "gfx/model_matrix.h"
 #include "actor.h"
 
-typedef struct {
-    u16 part_count; /* 0x00 */
-    u16 pad02; /* 0x02 */
-    u32 total_size; /* 0x04 */
-    u8 pad08[8]; /* 0x08 */
-} ModelOmdHeader; /* 0x10 */
-
 extern const char D_0035B918[];
 extern const char D_003540E0[];
 
