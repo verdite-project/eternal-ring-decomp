@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 173 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 414 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 415 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -749,6 +749,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0015C0E0` | `func_0015C0E0` - -> `Particle_UpdateDrop` 2 | update callback of particle kind 29 (Particle_InitDrop sets its velocity): falls by that velocity and, past the floor height, spawns spell 0x26 and a splash particle, then fades the colour |
 | 2026-12-14 | `0015F408` | `func_0015F408` - -> `Particle_BurstVortex` 2 | vortex state 3 (D_00330928[3], kind 47, after Particle_LiftVortex sets it): spawns one or two flash particles in the palette of the vortex magic |
 | 2026-12-14 | `00133A60` | `func_00133A60` - -> `WingFlyer_FlyStep` 2 | the step entity_act_f_init_wings queues: rests, then flies 400 units along a yaw toward the target or a random turn, easing over 60 frames, and flaps wing bones 20 to 23 |
+| 2026-12-14 | `00137CE0` | `func_00137CE0` - -> `Sentinel_TurnAndHop` 2 | Queued by the sentinel idle and dash start with a target yaw; eases rot[1] to it with turn anims 10-13, then hops sideways (anims 8/9, alternating turn_side) and picks melee, beam or dash by the target band. |
 
 ## Functions
 
@@ -1307,6 +1308,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001378D8` | Stalker_KeepDistance | 2 | turns toward the target, damps the move speed when it points the wrong way, accelerates away (to -3) inside target_dist and toward (to 4) outside it, and moves forward; the stalker steps call it with their range thresholds and 210 |
 | `001379A0` | Sentinel_Init | 2 | installs the sentinel callbacks (model_behav_sentinel_update, _clear_beam, _on_damage, _on_death, model_w46_i_sentinel_on_alert), clears its beam and work state and queues model_behav_sentinel_idle |
 | `00137A10` | model_behav_sentinel_idle | 0 | inherited from the handover, not reviewed |
+| `00137CE0` | Sentinel_TurnAndHop | 2 | Queued by the sentinel idle and dash start with a target yaw; eases rot[1] to it with turn anims 10-13, then hops sideways (anims 8/9, alternating turn_side) and picks melee, beam or dash by the target band. |
 | `001381D0` | Sentinel_MeleeStrike | 2 | plays sfx 1 and anim 16, in close range plays sfx 0 and applies a hit while bone 3 is in frames 30-43, then back to model_behav_sentinel_idle |
 | `00138370` | model_w46_i_sentinel_beam | 0 | inherited from the handover, not reviewed |
 | `00138540` | model_behav_sentinel_update | 0 | inherited from the handover, not reviewed |

@@ -14,7 +14,7 @@ void model_w41_d_sentinel_start_dash(ActorCtrl *ctrl, s32 band) {
     ACTOR_WORK(ctrl, ActorWorkSpawn)->dash_count = band;
     raw_angle -= (f32)(s32)(raw_angle / TWO_PI) * TWO_PI;
     ACTOR_WORK(ctrl, ActorWorkSpawn)->offset_y = raw_angle - PI;
-    entity_w31_d_queue_step_handler(ctrl, func_00137CE0);
+    entity_w31_d_queue_step_handler(ctrl, Sentinel_TurnAndHop);
 }
 
 void model_w41_d_init_biped(ActorCtrl *ctrl) {

@@ -63,11 +63,11 @@ void model_behav_sentinel_idle(ActorCtrl *ctrl, ModelInstance *target) {
             if (abs_yaw <= (f64)((5.0f * PI) / 180.0f)) {
                 ACTOR_WORK(ctrl, ActorWorkBeam)->dash_count = entity_rand_range(1, 6);
                 ACTOR_WORK(ctrl, ActorWorkBeam)->target_yaw = target->rot[1];
-                entity_w31_d_queue_step_handler(ctrl, func_00137CE0);
+                entity_w31_d_queue_step_handler(ctrl, Sentinel_TurnAndHop);
             } else {
                 ACTOR_WORK(ctrl, ActorWorkBeam)->dash_count = entity_rand_range(1, 6);
                 ACTOR_WORK(ctrl, ActorWorkBeam)->target_yaw = target->rot[1] + delta_yaw;
-                entity_w31_d_queue_step_handler(ctrl, func_00137CE0);
+                entity_w31_d_queue_step_handler(ctrl, Sentinel_TurnAndHop);
             }
         }
 

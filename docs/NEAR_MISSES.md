@@ -187,7 +187,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x137CE0 | `func_00137CE0` | 1,264 | not in a unit yet | not attempted | Six-state jump table. | - |
 
 ## 0x13A490-0x142A68: Flying enemies and bosses
 

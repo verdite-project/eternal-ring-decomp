@@ -65,7 +65,7 @@ void model_behav_stalk_attack(ActorCtrl *ctrl, ModelInstance *target);
 void model_behav_stalk_on_damage(ActorCtrl *ctrl);
 void model_behav_stalk_update(ActorCtrl *ctrl, ModelInstance *target);
 void Sentinel_Init(ActorCtrl *ctrl);
-void func_00137CE0(ActorCtrl *ctrl, ModelInstance *target);
+void Sentinel_TurnAndHop(ActorCtrl *ctrl, ModelInstance *target);
 void model_behav_sentinel_idle(ActorCtrl *ctrl, ModelInstance *target);
 void model_behav_sentinel_update(ActorCtrl *ctrl, ModelInstance *target);
 void model_behav_sentinel_clear_beam(ActorCtrl *ctrl);

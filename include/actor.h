@@ -465,12 +465,15 @@ typedef struct ActorWorkBeam {
     u8 pad_09[0x5];
     s8 turn_side;
     s8 sub_phase;
-    u8 pad_10[0x4];
+    s32 turn_frames;
     s32 idle_frames;
-    u8 pad_18[0x10];
+    s32 hop_anim;
+    u8 pad_1C[0xC];
     s32 dash_count;
     s32 unk_2C;
-    u8 pad_30[0x18];
+    f32 start_yaw;
+    f32 turn_delta;
+    u8 pad_38[0x10];
     union {
         struct ModelBehavBeam *beam;
         s32 raw;
