@@ -66,7 +66,7 @@ void RingMenu_Init(s32 mode, void *buffer) {
     }
 
     ring_menu_list_entries = ring_menu_buffer->list_items;
-    func_001BB030();
+    Player_UpdateElemPower();
     item_act_g_reset_cd_req();
     item_act_g_play_cancel_sfx(1);
 }

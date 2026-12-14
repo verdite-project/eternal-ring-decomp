@@ -772,7 +772,7 @@ void *func_0016E638(u8 *icon_tex_buf, void *buffer) {
 
     ring_menu_list_entries = ring_menu_buffer->list_items;
     item_tex_state->magic_tex_buf = stage_asset_buf_a;
-    func_001BB030();
+    Player_UpdateElemPower();
     item_act_g_reset_cd_req();
 
     return buffer + 0x20000;
@@ -838,7 +838,7 @@ void func_0016FB60(void) {
         for (i = 0; i < 5; i++) {
             if (item_tex_state->timer == game_work_state.equipped_rings[i]) {
                 game_work_state.equipped_rings[i] = item_tex_state->slot_idx;
-                func_001BB030();
+                Player_UpdateElemPower();
                 break;
             }
         }

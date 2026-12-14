@@ -75,7 +75,7 @@ void func_00172390(void) {
             player_render_work.unk_172 = id;
             if (id == 0) {
                 ring_format_accessory_name();
-                func_001BB030();
+                Player_UpdateElemPower();
                 ring_menu_work.equip_slots[0] = 0;
                 ring_menu_work.step = 0;
             } else {
@@ -99,7 +99,7 @@ void func_00172390(void) {
         if (D_001F6BBC[0] == ring_menu_work.equip_slots[6] + 1) {
             item_w29_c_init_stage_model(&D_00204360, D_0035B864, player_render_work.unk_172);
             ring_format_accessory_name();
-            func_001BB030();
+            Player_UpdateElemPower();
             ring_menu_work.equip_slots[0] = 0;
             ring_menu_work.step = 0;
         }

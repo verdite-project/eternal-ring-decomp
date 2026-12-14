@@ -24,7 +24,7 @@ void item_w29_c_init_stage_model(ModelInstance *model, u8 *model_buf, s32 anim_s
     model->scale[2] = 1.0f;
     model->scale[1] = 1.0f;
     model->scale[0] = 1.0f;
-    player_render_work.unk_172 = (s8)anim_slot;
+    player_render_work.accessory_id = (s8)anim_slot;
     tex_ops_a_select_anim_slot((s32)model, 0);
     Texture_SendTexFlush();
 }

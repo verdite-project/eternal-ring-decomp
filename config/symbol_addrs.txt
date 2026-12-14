@@ -2779,6 +2779,7 @@ ui_w29_g_reset_actor_and_update_range = 0x001BADD0; // type:func
 Actor_UpdateRangeCallbacks = 0x001BAE58; // type:func
 actor_update_range_flag = 0x001BAEE0; // type:func
 Player_InitStats = 0x001BAF58; // type:func
+Player_UpdateElemPower = 0x001BB030; // type:func
 Ring_GetElemBonus = 0x001BB1D8; // type:func
 Accessory_GetElemBonus = 0x001BB250; // type:func
 Damage_CalcAgainstActor = 0x001BB2C8; // type:func

@@ -35,7 +35,7 @@ void ring_format_accessory_name(void) {
     u8 accessory_id;
 
     (void)unused;
-    accessory_id = player_render_work.unk_172;
+    accessory_id = player_render_work.accessory_id;
     if (accessory_id == 0) {
         sprintf(D_00344A60, "");
     } else {

@@ -28,8 +28,8 @@ void Inventory_AddItem(s32 item_id, s32 count) {
         slot = item_id - 200;
         ring_icon_flags[slot] += count;
         if (ring_icon_flags[slot] <= 0) {
-            if (player_render_work.unk_172 == slot) {
-                player_render_work.unk_172 = 0;
+            if (player_render_work.accessory_id == slot) {
+                player_render_work.accessory_id = 0;
             }
         }
 

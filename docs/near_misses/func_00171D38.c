@@ -99,7 +99,7 @@ void func_00171D38(void) {
                 }
             }
             RingMenu_FormatEquippedLabels();
-            func_001BB030();
+            Player_UpdateElemPower();
             ring_menu_work.equip_slots[0] = 0;
             item_act_a_move_cursor_to_slot(sel + 2, ring_menu_work.equip_slots[1], 0xC);
             return;
@@ -131,7 +131,7 @@ void func_00171D38(void) {
                 }
             }
             RingMenu_FormatEquippedLabels();
-            func_001BB030();
+            Player_UpdateElemPower();
             ring_menu_work.equip_slots[0] = 0;
             item_act_a_move_cursor_to_slot(sel + 2, ring_menu_work.equip_slots[1], 0xC);
         }

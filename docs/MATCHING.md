@@ -1067,6 +1067,14 @@ statement it counts as one instruction for the short-loop padding above.
   `rand() % 256 < chance` the compare is `slt r, chance` and a `beqz` (`Damage_CalcAgainstActor`,
   `Damage_CalcAgainstPlayer`).
 
+- **A test retail repeats is a test of a narrowed copy.** `Player_UpdateElemPower`
+  (`libdev/player_stats.c`) tests the accessory id (`lbu`) twice: `beqz` to the epilogue, then
+  the copy in the delay slot and `beqz` around the bonus call. Written
+  `if (id != 0) { s16 accessory = id; if (accessory != 0) ... }` cse cannot prove the second test
+  equal to the first and keeps both; any spelling on the same `u8` (nested `if`, early `return`,
+  a `u8` helper) folds them. The ring loop of the same function needs `s16 ring = rings[i];` in
+  the loop body to load the id straight into the argument register.
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).

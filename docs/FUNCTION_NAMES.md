@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 160 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 390 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 391 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -711,6 +711,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001BE250` | `func_001BE250` - -> `ScriptOp_StopAllVms` 3 | Command handler (clears its own opcode) that clears the script id and every command opcode of all 24 VMs. |
 | 2026-12-14 | `001BB2C8` | `func_001BB2C8` - -> `Damage_CalcAgainstActor` 2 | menu_spell_apply_actor_damage calls it after filling the attacker and actor target records; it sums the attack powers against the target stats (time-of-day element bonus) into craft_preview_result.damage and rolls the status effects into the target status timers. |
 | 2026-12-14 | `001BB750` | `func_001BB750` - -> `Damage_CalcAgainstPlayer` 2 | menu_spell_apply_player_damage calls it after filling the player target record; the same damage sum as Damage_CalcAgainstActor with the player aura timers (no damage, element 6 ignored, no status) and a minimum of 1. |
+| 2026-12-14 | `001BB030` | `func_001BB030` - -> `Player_UpdateElemPower` 2 | Recomputes game_work_state.elem_power from elem_levels plus Ring_GetElemBonus of each equipped ring and Accessory_GetElemBonus of the equipped accessory, then copies it to unk_90 and sets ring_seen_bits for each owned ring; Player_InitStats calls it. |
 
 ## Functions
 
@@ -2818,6 +2819,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BAE58` | Actor_UpdateRangeCallbacks | 2 | For every active actor slot, updates its range flag (actor_update_range_flag) and calls its out-of-range (unk_E0) or in-range callback; called from the stage reset |
 | `001BAEE0` | actor_update_range_flag | 0 | inherited from the handover, not reviewed |
 | `001BAF58` | Player_InitStats | 2 | Sets the new-game player state: level 1, next_exp from level_exp_table, 64 HP, no MP, default options, cleared element levels; then recomputes element power; called from System_Init |
+| `001BB030` | Player_UpdateElemPower | 2 | Recomputes game_work_state.elem_power from elem_levels plus Ring_GetElemBonus of each equipped ring and Accessory_GetElemBonus of the equipped accessory, then copies it to unk_90 and sets ring_seen_bits for each owned ring; Player_InitStats calls it. |
 | `001BB1D8` | Ring_GetElemBonus | 3 | Fills seven s16 with half of the ring definition elem_power values of ring_id |
 | `001BB250` | Accessory_GetElemBonus | 3 | Fills seven s16 with half of ring_info_table[accessory_id].elem_power |
 | `001BB2C8` | Damage_CalcAgainstActor | 2 | menu_spell_apply_actor_damage calls it after filling the attacker and actor target records; it sums the attack powers against the target stats (time-of-day element bonus) into craft_preview_result.damage and rolls the status effects into the target status timers. |

@@ -239,7 +239,7 @@ void *ShopMenu_Init(s32 shop_idx, void *buffer) {
     }
 
     ring_menu_list_entries = ring_menu_buffer->list_items;
-    func_001BB030();
+    Player_UpdateElemPower();
     ring_build_shop_list(shop_idx);
     ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
     ring_menu_buffer->name_list.prev_selected = 999;

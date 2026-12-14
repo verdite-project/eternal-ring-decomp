@@ -35,7 +35,7 @@ void player_add_hp(s32 amount);
 s32 func_001BBC00(s16 *stats, s16 *elem_power);
 void player_add_mp(s32 amount);
 void Player_InitStats(void);
-void func_001BB030(void);
+void Player_UpdateElemPower(void);
 void Ring_GetElemBonus(s32 ring_id, s16 *bonus);
 void Accessory_GetElemBonus(s32 accessory_id, s16 *bonus);
 void Stage_PushOverlayQueue(s32 kind);

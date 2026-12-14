@@ -145,7 +145,7 @@ typedef struct PlayerRenderWork {
     s16 unk_166;
     u8 pad_168[8];
     s16 unk_170;
-    u8 unk_172;
+    u8 accessory_id; /* the equipped accessory, 0 for none */
     u8 pad_173;
     s32 mask_174;
     s32 mask_178;

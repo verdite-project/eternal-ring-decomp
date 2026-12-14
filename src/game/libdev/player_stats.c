@@ -36,11 +36,52 @@ void Player_InitStats(void) {
         game_work_state.elem_levels[i] = 0;
     }
 
-    func_001BB030();
+    Player_UpdateElemPower();
     item_act_h_reset_font_state();
 }
 
-INCLUDE_ASM(func_001BB030);
+void Player_UpdateElemPower(void) {
+    s16 bonus[16];
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 8; i++) {
+        game_work_state.elem_power[i] = game_work_state.elem_levels[i];
+    }
+
+    for (i = 0; i < 10; i++) {
+        s16 ring = game_work_state.equipped_rings[i];
+
+        if (ring != 0) {
+            Ring_GetElemBonus(ring, bonus);
+            for (j = 0; j < 7; j++) {
+                game_work_state.elem_power[j] += bonus[j];
+            }
+        }
+    }
+
+    if (player_render_work.accessory_id != 0) {
+        s16 accessory = player_render_work.accessory_id;
+
+        /* tested again through the s16 copy, as retail does */
+        if (accessory != 0) {
+            Accessory_GetElemBonus(accessory, bonus);
+            for (j = 0; j < 7; j++) {
+                game_work_state.elem_power[j] += bonus[j];
+            }
+        }
+
+        for (i = 0; i < 8; i++) {
+            game_work_state.unk_90[i] = game_work_state.elem_power[i];
+        }
+
+        for (i = 0; i < 128; i++) {
+            if (ring_owned_counts[i] != 0) {
+                game_work_state.ring_seen_bits[i / 32] |= 1 << i;
+            }
+        }
+    }
+}
 
 void Ring_GetElemBonus(s32 ring_id, s16 *bonus) {
     s32 i;

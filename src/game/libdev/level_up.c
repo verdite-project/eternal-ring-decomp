@@ -90,7 +90,7 @@ void Player_GainExp(s32 exp_gain, s32 play_se) {
                 }
             }
 
-            func_001BB030();
+            Player_UpdateElemPower();
             if (play_se != 0 && shown == 0) {
                 HudMessage_Add("Level up!", 0x883);
                 shown = 1;
