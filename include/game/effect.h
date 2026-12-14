@@ -298,6 +298,7 @@ void Particle_UpdateSpiralRise(Particle *particle);
 void Particle_InitVortex(Particle *particle);
 void Particle_RaiseVortex(Particle *particle);
 void Particle_LiftVortex(Particle *particle);
+void Particle_BurstVortex(Particle *particle);
 void Particle_InitCenteredGlow(Particle *particle);
 void Particle_UpdateCenteredGlow(Particle *particle);
 void Particle_UpdateGlowRise(Particle *particle);

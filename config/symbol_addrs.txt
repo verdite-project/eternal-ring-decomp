@@ -2013,6 +2013,7 @@ mapobj_act_a_update_vortex = 0x0015EF70; // type:func
 Particle_RaiseVortex = 0x0015F000; // type:func
 mapobj_act_a_vortex_hover = 0x0015F1A0; // type:func
 Particle_LiftVortex = 0x0015F2B0; // type:func
+Particle_BurstVortex = 0x0015F408; // type:func
 item_w44_g_init_orb_slot = 0x0015F868; // type:func
 effect_emit_c_orb_slot_update = 0x0015F880; // type:func
 effect_emit_c_beam_init = 0x001602A0; // type:func

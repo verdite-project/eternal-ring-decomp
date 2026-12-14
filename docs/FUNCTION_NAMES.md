@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 173 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 412 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 413 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -747,6 +747,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00103A28` | `func_00103A28` - -> `Model_ParseOmdKeepPartDefs` 3 | Same OMD header walk as Model_ParseOmd but it skips the file part definitions and builds the bones from the part definitions the model already has. |
 | 2026-12-14 | `00131930` | `func_00131930` - -> `Actor_InitCtrl` 3 | binds the controller to its model, resets the bone animation state, clears the handlers and queues the entity id start step |
 | 2026-12-14 | `0015C0E0` | `func_0015C0E0` - -> `Particle_UpdateDrop` 2 | update callback of particle kind 29 (Particle_InitDrop sets its velocity): falls by that velocity and, past the floor height, spawns spell 0x26 and a splash particle, then fades the colour |
+| 2026-12-14 | `0015F408` | `func_0015F408` - -> `Particle_BurstVortex` 2 | vortex state 3 (D_00330928[3], kind 47, after Particle_LiftVortex sets it): spawns one or two flash particles in the palette of the vortex magic |
 
 ## Functions
 
@@ -2088,6 +2089,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015F000` | Particle_RaiseVortex | 2 | vortex state 0 (D_00330928[0], kind 47): flies in along the spawn angles while rising, slows above -250 and aims at the centre D_00354DD0 before setting state 1 |
 | `0015F1A0` | mapobj_act_a_vortex_hover | 0 | inherited from the handover, not reviewed |
 | `0015F2B0` | Particle_LiftVortex | 2 | vortex state 2 (D_00330928[2], kind 47): spins up round the centre D_00354DD0 while the radius shrinks by 0.92 a frame and the vortex rises to -140, then sets state 3 |
+| `0015F408` | Particle_BurstVortex | 2 | vortex state 3 (D_00330928[3], kind 47, after Particle_LiftVortex sets it): spawns one or two flash particles in the palette of the vortex magic |
 | `0015F868` | item_w44_g_init_orb_slot | 0 | inherited from the handover, not reviewed |
 | `0015F880` | effect_emit_c_orb_slot_update | 0 | inherited from the handover, not reviewed |
 | `001602A0` | effect_emit_c_beam_init | 0 | inherited from the handover, not reviewed |
