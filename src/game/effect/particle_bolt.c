@@ -104,7 +104,37 @@ again:
     (void)color;
 }
 
-INCLUDE_ASM(func_001608F0);
+void func_001608F0(Particle *particle) {
+    f32 pos[4];
+    Vec4 scale;
+    f32 color[4];
+    f32 spread;
+    s32 mode;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    scale = D_00354DB0;
+    memset(color, 0, sizeof(color));
+    color[3] = 1.0f;
+    spread = particle->scale[2] * 64.0f;
+    if ((PARTICLE_WORK(particle, ParticleWorkBolt)->segments & 3) == 0) {
+        effect_particle_params.life = 0xC;
+        effect_particle_params.ctrl = 0;
+        effect_particle_params.fade = 8;
+        mode = PARTICLE_WORK(particle, ParticleWorkBolt)->mode;
+        effect_particle_extra.unk_10 = DEG_TO_RAD(60.0f);
+        menu_spell_get_palette_color(effect_particle_extra.color, mode >> 4, 1.5f);
+        menu_spell_get_palette_color(
+                color, PARTICLE_WORK(particle, ParticleWorkBolt)->mode >> 4, 1.0f);
+        scale.vec[1] =
+                (((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 2.75f) + 0.75f) * particle->scale[2];
+        Vector_Copy(pos, particle->pos);
+        pos[0] += spread * 0.5f - spread * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f));
+        pos[1] += spread * 0.5f - spread * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f));
+        pos[2] += spread * 0.5f - spread * ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f));
+        Particle_Spawn(0x22, 0x10, pos, particle->rot, &scale, color);
+    }
+}
 
 s32 Particle_SteerBoltToTarget(Particle *particle, f32 *target_pos, f32 *rot) {
     ParticleWorkBolt *bolt;

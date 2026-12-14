@@ -228,7 +228,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x15F408 | `func_0015F408` | 1,116 | not in a unit yet | not attempted | Expected to share func_001608F0's constant-placement problem. | - |
 | 0x15F958 | `func_0015F958` | 976 | `effect/particle_orb_gather.c` | near 80 of 244 | Orb gather, state 0. The move section: retail recomputes `&D_00210BB0[id]` per statement into alternating registers; and the target store / `pos[1]` load order at the top (630 orders tried). Shares the move-section problem with func_0015FD28. | [func_0015F958.c](near_misses/func_0015F958.c) |
 | 0x15FD28 | `func_0015FD28` | 1,400 | `effect/particle_orb_gather.c` | near 142 of 350 | Orb gather, state 1. Same instruction count as retail. Move section: retail keeps `&D[slot]` unfolded with 4/8 offsets; the draft folds `D+4`/`D+8` into the symbol. Find the spelling on func_0015F958 first and carry it over. | [func_0015FD28.c](near_misses/func_0015FD28.c) |
-| 0x1608F0 | `func_001608F0` | 500 | `effect/particle_bolt.c` | near 16 of 125 | Bolt segment burst. The 1/65536 constant is set before the first palette call in the draft, after it in retail; the parameter stores schedule around it. Store orders, a rand-scale local, a static inline tried. | [func_001608F0.c](near_misses/func_001608F0.c) |
 
 ## 0x161CB8-0x165580: Particle helpers, effect aim, sound BGM and sound-effect layer
 
