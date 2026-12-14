@@ -11,7 +11,7 @@ s32 item_w44_h_poll_menu_choice(s32 mode) {
     s32 result;
 
     result = 0;
-    choice = func_0016B6F0(0x11, mode);
+    choice = ListMenu_Update(0x11, mode);
     if (choice == 8) {
         result = -1;
     } else if (choice & 0x100) {

@@ -199,7 +199,7 @@ void func_0016FB60(void);
 void func_0016FD70(void);
 void func_00170AC0(void);
 void func_00170D18(void);
-s32 func_0016B6F0(s32 mode, s32 param1);
+s32 ListMenu_Update(s32 mode, s32 param1);
 void func_00177858(s32 pos_x, s32 pos_y, const char *text);
 void func_00178028(s32 pos_x, s32 pos_y, const char *text);
 void func_0017ADC0(s32 x, s32 y, s32 width, s32 height, s32 color, s32 alpha);

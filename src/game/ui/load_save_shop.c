@@ -41,7 +41,7 @@ void LoadMenu_PickCard(void) {
         func_00166CD0();
         func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
         CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Load Data");
-        choice = func_0016B6F0(6, 0);
+        choice = ListMenu_Update(6, 0);
         if (choice == 0) {
             ring_clear_menu_selection();
             if (D_0035C4D0 == 0) {
@@ -128,7 +128,7 @@ void SaveMenu_PickCard(void) {
         func_00166CD0();
         MenuBar_DrawStyled(0xB0, 8, 0x80, 0xC0, 2);
         CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Save Data");
-        choice = func_0016B6F0(6, 0);
+        choice = ListMenu_Update(6, 0);
         if (choice == 0) {
             ring_clear_menu_selection();
             if (D_0035C4D0 == 0) {

@@ -58,7 +58,7 @@ void func_00172390(void) {
     StatusPanel_DrawElementPowers(0x168, 0x1A, 0xC0, ring_menu_work.equip_slots[0]);
     mode = ring_menu_work.equip_slots[0];
     if (mode == 1) {
-        func_0016B6F0(0xA, -1);
+        ListMenu_Update(0xA, -1);
         item_w28_i_draw_item_preview(3, ring_menu_work.equip_slots[7], 0x18, 0x38);
         result = func_0016CAC0(&ring_menu_buffer->name_list);
         if (result == 1) {
@@ -93,7 +93,7 @@ void func_00172390(void) {
             ring_menu_work.equip_slots[0] = 3;
         }
     } else if (ring_menu_work.equip_slots[0] == 3) {
-        func_0016B6F0(0xA, -1);
+        ListMenu_Update(0xA, -1);
         item_w28_i_draw_item_preview(3, ring_menu_work.equip_slots[7], 0x18, 0x38);
         McSave_DrawAccessIcon(0x230, 0xB2, 0);
         if (D_001F6BBC[0] == ring_menu_work.equip_slots[6] + 1) {

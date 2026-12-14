@@ -25,7 +25,7 @@ void func_00171D38(void) {
         effect_emit_a_noop(0x174, 0x20, 1);
     }
     if (ring_menu_work.equip_slots[0] == 0) {
-        result = func_0016B6F0(sel + 2, 0);
+        result = ListMenu_Update(sel + 2, 0);
         if (result == 0) {
             ring_clear_menu_selection();
             ring_menu_work.state = 1;
@@ -61,7 +61,7 @@ void func_00171D38(void) {
     }
     mode = ring_menu_work.equip_slots[0];
     if (mode == 1) {
-        func_0016B6F0(sel + 2, -1);
+        ListMenu_Update(sel + 2, -1);
         item_w28_i_draw_item_preview(1, ring_menu_work.equip_slots[7], sel != 0 ? 0x130 : 0x18, 0x38);
         result = func_0016CAC0(&ring_menu_buffer->name_list);
         if (result == mode) {
@@ -101,14 +101,14 @@ void func_00171D38(void) {
         }
     }
     if (ring_menu_work.equip_slots[0] == 2) {
-        func_0016B6F0(sel + 2, -1);
+        ListMenu_Update(sel + 2, -1);
         McSave_DrawAccessIcon(0x18, 0xB8, 0);
         if (D_001F6BB4[0] == 0) {
             CdArchive_ReadEntry(ring_menu_work.equip_slots[6], stage_asset_buf_a, 1, 0);
             ring_menu_work.equip_slots[0] = 3;
         }
     } else if (ring_menu_work.equip_slots[0] == 3) {
-        func_0016B6F0(sel + 2, -1);
+        ListMenu_Update(sel + 2, -1);
         item_w28_i_draw_item_preview(1, ring_menu_work.equip_slots[7], sel != 0 ? 0x130 : 0x18, 0x38);
         McSave_DrawAccessIcon(0x18, 0xB8, 0);
         if (D_001F6BBC[0] == ring_menu_work.equip_slots[6] + 1) {

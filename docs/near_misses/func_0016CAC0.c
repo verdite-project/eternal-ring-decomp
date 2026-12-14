@@ -1,5 +1,5 @@
 /*
- * func_0016CAC0 (0x16CAC0): near 771 of 827; blocked by func_0016B6F0.
+ * func_0016CAC0 (0x16CAC0): near 771 of 827; the plain string format's owner ListMenu_Update is matched.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * Needs the header changes in func_0016CAC0.headers.diff.

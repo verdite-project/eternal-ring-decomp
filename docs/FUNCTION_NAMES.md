@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 173 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 174 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 417 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -752,6 +752,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00137CE0` | `func_00137CE0` - -> `Sentinel_TurnAndHop` 2 | Queued by the sentinel idle and dash start with a target yaw; eases rot[1] to it with turn anims 10-13, then hops sideways (anims 8/9, alternating turn_side) and picks melee, beam or dash by the target band. |
 | 2026-12-14 | `0011BB90` | `func_0011BB90` - -> `Player_StepFreeFlyCamera` 2 | Dead code (no caller or pointer): moves and turns the camera from the held pad buttons with eased step counters, can follow the scripted camera path, then builds the camera matrices like Player_StepDeathCamera. |
 | 2026-12-14 | `00164CA0` | `func_00164CA0` - -> `Sound_StartSeVoice` 2 | Every sound effect play call fills se_voice_scratch_ptr and returns its result; maps the id through StageControl.se_map, takes a free se_voice_slots entry and keys the note with SoundDriver_NoteOn (returns the slot or an error code 0x50-0x54). |
+| 2026-12-14 | `0016B6F0` | `func_0016B6F0` - -> `ListMenu_Update` 3 | Animates the open and close of one effect_config_menus list menu, draws its rows, and returns its event (8 on cancel, 0x100 + item on confirm, 0x200 + item on a cursor move). |
 
 ## Functions
 
@@ -2224,6 +2225,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0016B5D8` | effect_emit_a_noop | 0 | inherited from the handover, not reviewed |
 | `0016B5E8` | ListMenu_Open | 2 | Sets the list menu state to 1 with the given selection, resets every entry to the start position and sends the cursor to the selected entry; effect_emit_a_close_menu beside it sets the state back to 0 |
 | `0016B6C8` | effect_emit_a_close_menu | 0 | inherited from the handover, not reviewed |
+| `0016B6F0` | ListMenu_Update | 3 | Animates the open and close of one effect_config_menus list menu, draws its rows, and returns its event (8 on cancel, 0x100 + item on confirm, 0x200 + item on a cursor move). |
 | `0016BFB0` | item_w28_i_draw_item_preview | 0 | inherited from the handover, not reviewed |
 | `0016CA38` | item_act_c_reset_list_menu | 0 | inherited from the handover, not reviewed |
 | `0016E368` | item_act_c_upload_slot_icon | 0 | inherited from the handover, not reviewed |

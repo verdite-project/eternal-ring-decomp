@@ -101,9 +101,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   with `SoundDriver_PlaySequence`; with a `return;` after each call the last arm kept `jal`
   plus the shared epilogue (13 of 91 off), without them all three are `j`.
 - **`return result;` inside a `switch` case lets gcc propagate the case value.** In
-  func_0016B6F0 (`status_panel.c`, not matched) a case that ends with `return state;` had
+  `ListMenu_Update` (`status_panel.c`) a case that ends with `return state;` had
   gcc load the case constant into the return register; `break` to one shared `return`
-  keeps retail's reload of the variable (6 of 338 off from 40).
+  keeps retail's reload of the variable (6 of 338 off from 40). The rest came from calling
+  `item_act_g_play_cancel_sfx` and `func_00177858` through `CALL_UNPROTOTYPED(s32, ...)`, as
+  every other caller in that unit does (the `int` return of the unprototyped call moved two
+  saved registers, 6 to 4 off), and from storing `cur_x` before `cur_y` in the second arm (4
+  to 0).
 - **A `u8` local keeps retail's `andi 0xFF` in range tests on a byte field.**
   `StatusPanel_DrawClock` (`status_panel.c`) copies the clock's hour byte into `u8 hour` and
   picks its icon with six independent range tests on it, which gives retail's `andi` ahead of
@@ -1539,7 +1543,7 @@ effect, a cast that hides the type), keep that form in the draft, say in its not
 construct carries it, and leave the row to the maintainers (`exact, blocked by rule` when it
 reaches 0). `func_00142788`, `func_00144718`, `func_00115408`, `Particle_InitRingBurst`,
 `func_00132A08`, `func_00110C00`, `func_0019B270`, `func_00159600`, `func_00144520`,
-`func_00164198`, `func_001608F0` and `func_001765B0` were found this way; the facts above say
+`func_00164198`, `func_001608F0`, `func_001765B0` and `ListMenu_Update` were found this way; the facts above say
 what carried each.
 
 ## Carried over from another project: verify before relying on
