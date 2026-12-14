@@ -474,6 +474,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   4th argument, read from `Spell` +0x70 while `effect_particle_params.life` is stored, loads
   before the store only when read as the `SpellElemPower` pointer (as in
   `MissileSpell_Launch`); as `spell->kind` (s32) it stays after.
+- **A store into a record member is not taken to alias a global scalar.** After
+  `gif_packet_bufs[gif_packet_index]->words[0] = n;` gcc keeps the index and the buffer pointer
+  it already loaded (alias.c treats a varying-address store into a struct as unable to hit a
+  fixed-address scalar); retail `MenuParticle_DrawAll` (`ui/menu_particle_draw.c`) reads
+  `gif_packet_index` again after the store. The same store made through a plain `u32 *` local
+  (`tag_word = buf->words; *tag_word = n;`) reloads it, and with that the register allocation
+  and loop hoisting of the whole function fall into place.
 - **A byte self-store survives only through a bit-field.** `func_0019DD48` re-stores the top
   byte of a particle's `ctrl` (`lbu` + `sb` of the same value); `p[3] = p[3]`, `|= 0` and
   `&= 0xFF` on a `u8` are all folded away. Through `PARTICLE_CTRL_BITS(params)->top` (an 8-bit

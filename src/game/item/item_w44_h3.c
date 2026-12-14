@@ -8,7 +8,7 @@ void item_w44_h_update_particles(void) {
     ItemW44HParticle *particle;
 
     remaining = 0x7FF;
-    particle = D_0035B8D8;
+    particle = menu_particle_pool;
     do {
         remaining--;
         if (particle->active_id != 0) {

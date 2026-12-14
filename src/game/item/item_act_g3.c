@@ -9,7 +9,7 @@ void item_act_g_spawn_particles(s32 count, s32 type, ItemActGVec4 *pos, s32 extr
     s32 slot_idx;
     ItemActGParticle *particle;
 
-    particle = D_0035B8D8;
+    particle = menu_particle_pool;
     for (i = 0; i < count; i++) {
         for (slot_idx = 0; slot_idx < 0x800; slot_idx++, particle++) {
             if (particle->active_id == 0) {

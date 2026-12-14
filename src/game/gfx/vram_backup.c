@@ -18,7 +18,7 @@ void Vram_SaveTexturePages(void) {
     sceGsSetDefStoreImage(&transfer, VRAM_PAGE_PRIMARY_ADDR, VRAM_PAGE_BUF_WIDTH, VRAM_PSMCT32, 0,
             0, VRAM_PAGE_WIDTH, VRAM_PAGE_PRIMARY_HEIGHT);
     FlushCache(0);
-    sceGsExecStoreImage(&transfer, D_002CEAC0);
+    sceGsExecStoreImage(&transfer, gfx_work_buffer);
     VRAM_WAIT_TRANSFER_IDLE();
     sceGsSetDefStoreImage(&transfer, VRAM_PAGE_SECONDARY_ADDR, VRAM_PAGE_BUF_WIDTH, VRAM_PSMCT32, 0,
             0, VRAM_PAGE_WIDTH, VRAM_PAGE_SECONDARY_HEIGHT);
@@ -34,7 +34,7 @@ void Vram_RestoreTexturePages(void) {
     sceGsSetDefLoadImage(&transfer, VRAM_PAGE_PRIMARY_ADDR, VRAM_PAGE_BUF_WIDTH, VRAM_PSMCT32, 0, 0,
             VRAM_PAGE_WIDTH, VRAM_PAGE_PRIMARY_HEIGHT);
     FlushCache(0);
-    sceGsExecLoadImage(&transfer, D_002CEAC0);
+    sceGsExecLoadImage(&transfer, gfx_work_buffer);
     VRAM_WAIT_TRANSFER_IDLE();
     sceGsSetDefLoadImage(&transfer, VRAM_PAGE_SECONDARY_ADDR, VRAM_PAGE_BUF_WIDTH, VRAM_PSMCT32, 0,
             0, VRAM_PAGE_WIDTH, VRAM_PAGE_SECONDARY_HEIGHT);

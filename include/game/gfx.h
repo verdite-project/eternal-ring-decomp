@@ -256,11 +256,26 @@ typedef struct {
     u32 xyz[4];
 } GifTexVertex;
 
+/* One corner of a screen sprite: GS primitive coordinates (12.4 fixed point) and depth. */
+typedef struct {
+    s32 pos_x;
+    s32 pos_y;
+    s32 pos_z;
+    s32 pad;
+} SpriteVertex;
+
+/* One vertex of an untextured point in a GIF packet: the RGBAQ and XYZ2 register data. */
+typedef struct {
+    u32 rgbaq[4];
+    SpriteVertex xyz;
+} GifPointVertex;
+
 /* The write position in a GIF packet, as a pointer to what is written next and as a DMA address. */
 typedef union {
     GifQword *qw;
     GsAdPair *pair;
     GifTexVertex *tex_vert;
+    GifPointVertex *point_vert;
 } GifCursor;
 
 /* The immediate-mode draw area of the scratchpad: the GIF tag of the primitive being built, the
@@ -275,14 +290,6 @@ typedef struct {
     GifCursor cursor;
     GifCursor tex_cursor;
 } SprGifArea;
-
-/* One corner of a screen sprite: GS primitive coordinates (12.4 fixed point) and depth. */
-typedef struct {
-    s32 pos_x;
-    s32 pos_y;
-    s32 pos_z;
-    s32 pad;
-} SpriteVertex;
 
 void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
 void func_00109398(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
@@ -305,6 +312,9 @@ extern ColorRow D_001FF330;
    (it flips after each packet is sent). */
 extern GifQword *gif_packet_bufs[2];
 extern s32 gif_packet_index;
+/* An EE work buffer: the backup of the scratch VRAM texture pages, and the projected positions of
+   the menu particles while their packet is built. */
+extern SpriteVertex gfx_work_buffer[];
 
 void Backdrop_DrawSkyQuad(void);
 void Backdrop_DrawHorizonBand(void);

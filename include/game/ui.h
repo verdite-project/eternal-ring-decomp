@@ -267,6 +267,7 @@ void Hud_Reset(void);
 void Hud_ClearOverlays(void);
 void RingCharge_Update(void);
 void MenuParticle_StepDrift(MenuParticle *particle);
+void MenuParticle_DrawAll(void);
 s32 func_001765B0(s32 delay);
 void func_001789C8(s32 pos_x, s32 pos_y, s32 frame);
 void func_00179B30(s32 style);

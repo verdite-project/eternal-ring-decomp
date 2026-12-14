@@ -20,7 +20,6 @@ typedef struct sceGsLoadImage {
     Uint128 packet[6];
 } sceGsLoadImage;
 
-extern u8 D_002CEAC0[];
 extern u8 D_002EEAC0[];
 
 extern void sceGsSetDefStoreImage(sceGsStoreImage *transfer, s16 vram_addr, s16 buf_width,

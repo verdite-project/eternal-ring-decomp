@@ -140,6 +140,37 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
             :                                            \
             : "r"(screen), "r"(point))
 
+/* VU0_PROJECT_TO_SCREEN that also copies one quadword (a vertex colour) from src to dst while the
+   division runs. */
+#define VU0_PROJECT_TO_SCREEN_COPY(screen, point, dst, src) \
+    __asm__ volatile("lqc2 $vf16, 0x0(%1)\n"                \
+                     "vmulax.xyzw ACC, $vf1, $vf16x\n"      \
+                     "vmadday.xyzw ACC, $vf2, $vf16y\n"     \
+                     "vmaddaz.xyzw ACC, $vf3, $vf16z\n"     \
+                     "vmaddw.xyzw $vf16, $vf4, $vf16w\n"    \
+                     "lqc2 $vf17, 0x0(%3)\n"                \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "vdiv Q, $vf0w, $vf16w\n"              \
+                     "sqc2 $vf17, 0x0(%2)\n"                \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "vmulq.xyzw $vf26, $vf16, Q\n"         \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "vftoi4.xyzw $vf16, $vf26\n"           \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "vnop\n"                               \
+                     "sqc2 $vf16, 0x0(%0)\n"                \
+            :                                               \
+            : "r"(screen), "r"(point), "r"(dst), "r"(src)   \
+            : "memory")
+
 #define VU0_PROJECT_TO_SCREEN3(screen0, screen1, screen2, point0, point1, point2)             \
     __asm__ volatile("lqc2 $vf16, 0(%3)\n"                                                    \
                      "vmulax.xyzw ACC, $vf1, $vf16x\n"                                        \

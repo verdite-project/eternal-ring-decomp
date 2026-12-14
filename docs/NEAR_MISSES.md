@@ -302,7 +302,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x175DD8 | `func_00175DD8` | 1,432 | `ui/frame_box.c` | analysed | Frame box: nine func_00178700 draws (3rd parameter is z, 5th the height); a dead `alpha / 1000` keeps its trap. | - |
 | 0x1765B0 | `func_001765B0` | 288 | `ui/menu_key_repeat.c` | near 62 | Menu key repeat. gcse hoists all six `held & mask` into the entry block; retail recomputes each in place. Hypothesis: `held` is not a plain local in retail (a second global read, or a macro over a pad record). | [func_001765B0.c](near_misses/func_001765B0.c) |
 | 0x1768F0 | `func_001768F0` | 424 | `sound/se_pan.c` | near 55 of 105 | Sound-effect distance volume/pan. Retail keeps the `diff > 180` wrap as `beql` where the draft if-converts; the -1 constant is re-created for the final clamp. Needs a three-word result record. | [func_001768F0.c](near_misses/func_001768F0.c) |
-| 0x177098 | `func_00177098` | 568 | `ui/menu_particle_draw.c` | not attempted | VU0 + GIF packet. | - |
 | 0x177858 | `func_00177858` | 1,996 | `ui/hud_draw.c` | not attempted | HUD draw, 2 KB. | - |
 | 0x178028 | `func_00178028` | 1,752 | `ui/hud_draw.c` | not attempted | HUD draw, 1.8 KB. | - |
 | 0x178700 | `func_00178700` | 712 | `ui/hud_draw.c` | not attempted | Textured strip draw (scratchpad packet family); prototype in item.h. | - |

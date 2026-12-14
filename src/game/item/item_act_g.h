@@ -35,7 +35,7 @@ typedef void (*ItemActGParticleInitFn)(ItemActGParticle *particle);
 
 extern ItemActGParticleInitFn D_00349640[];
 extern const s8 D_003559B0[];
-extern ItemActGParticle *D_0035B8D8;
+extern ItemActGParticle *menu_particle_pool;
 extern ItemActGCdReq item_cd_req;
 
 extern s32 printf(const s8 *fmt, ...);

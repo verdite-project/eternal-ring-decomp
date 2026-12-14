@@ -16,6 +16,6 @@ typedef void (*ItemW44HParticleUpdateFn)(ItemW44HParticle *particle);
 
 extern s8 D_00345DD8[][0x50];
 extern ItemW44HParticleUpdateFn D_00349680[];
-extern ItemW44HParticle *D_0035B8D8;
+extern ItemW44HParticle *menu_particle_pool;
 extern const s8 D_0035C1E8[];
 #endif

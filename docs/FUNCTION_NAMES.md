@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 166 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 396 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 397 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -723,6 +723,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0011B9D0` | `func_0011B9D0` - -> `Player_YawStepToward` 3 | Returns the turn from angle towards the ground-plane heading from one point to another (Vec_AngleXZ), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | 2026-12-14 | `0011BAB0` | `func_0011BAB0` - -> `Player_PitchStepToward` 3 | Returns the turn from angle towards the pitch from one point to another (Vec_AnglePitch), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | 2026-12-14 | `0011CB58` | `func_0011CB58` - -> `Player_StepDeathCamera` 2 | Forces the hp to 0, lowers the eye height every frame, swings the camera pitch towards HALF_PI and rebuilds the view matrices; the per-frame player update runs it in place of the controls. |
+| 2026-12-14 | `00177098` | `func_00177098` - -> `MenuParticle_DrawAll` 2 | Walks the 0x800-entry menu particle pool, projects each active particle and writes its colour and screen position into a GIF point packet, retiring particles whose timer reached zero |
 
 ## Functions
 
@@ -2217,6 +2218,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00176F98` | MenuParticle_StepDrift | 2 | Menu particle step callback (step table entries 0 and 3): adds the velocity to the position, damps x/z by 0.99, scales y by 1.01 and lowers the alpha by 2 |
 | `00176FF8` | item_act_h_step_particle_lerp | 0 | inherited from the handover, not reviewed |
 | `00177070` | item_act_h_step_particle_fall | 0 | inherited from the handover, not reviewed |
+| `00177098` | MenuParticle_DrawAll | 2 | Walks the 0x800-entry menu particle pool, projects each active particle and writes its colour and screen position into a GIF point packet, retiring particles whose timer reached zero |
 | `001772D0` | item_act_h_reset_font_state | 0 | inherited from the handover, not reviewed |
 | `001772E8` | item_act_h_init_font_data | 0 | inherited from the handover, not reviewed |
 | `00177350` | item_act_h_upload_glyph_tex | 0 | inherited from the handover, not reviewed |
