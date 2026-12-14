@@ -168,7 +168,7 @@ void entity_act_e_debug_transform_tuner(ActorCtrl *ctrl, ModelInstance *actor);
 s32 entity_act_e_debug_enter_cam(ActorCtrl *ctrl);
 void entity_act_e_sync_entity_id(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_setup_callbacks(ActorCtrl *ctrl);
-void func_00133A60(ActorCtrl *ctrl, ModelInstance *actor);
+void WingFlyer_FlyStep(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_idle_turn(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_select_next(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_strafe_circle(ActorCtrl *ctrl, ModelInstance *actor);

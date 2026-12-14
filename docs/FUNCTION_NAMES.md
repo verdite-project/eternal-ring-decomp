@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 173 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 413 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 414 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -748,6 +748,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00131930` | `func_00131930` - -> `Actor_InitCtrl` 3 | binds the controller to its model, resets the bone animation state, clears the handlers and queues the entity id start step |
 | 2026-12-14 | `0015C0E0` | `func_0015C0E0` - -> `Particle_UpdateDrop` 2 | update callback of particle kind 29 (Particle_InitDrop sets its velocity): falls by that velocity and, past the floor height, spawns spell 0x26 and a splash particle, then fades the colour |
 | 2026-12-14 | `0015F408` | `func_0015F408` - -> `Particle_BurstVortex` 2 | vortex state 3 (D_00330928[3], kind 47, after Particle_LiftVortex sets it): spawns one or two flash particles in the palette of the vortex magic |
+| 2026-12-14 | `00133A60` | `func_00133A60` - -> `WingFlyer_FlyStep` 2 | the step entity_act_f_init_wings queues: rests, then flies 400 units along a yaw toward the target or a random turn, easing over 60 frames, and flaps wing bones 20 to 23 |
 
 ## Functions
 
@@ -1227,6 +1228,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00133750` | entity_act_f_retreat | 0 | inherited from the handover, not reviewed |
 | `00133868` | entity_act_f_jump_arc | 0 | inherited from the handover, not reviewed |
 | `001339F8` | entity_act_f_init_wings | 0 | inherited from the handover, not reviewed |
+| `00133A60` | WingFlyer_FlyStep | 2 | the step entity_act_f_init_wings queues: rests, then flies 400 units along a yaw toward the target or a random turn, easing over 60 frames, and flaps wing bones 20 to 23 |
 | `00133F28` | entity_w44_e_death_fall | 0 | inherited from the handover, not reviewed |
 | `00134070` | player_motion_idle_blend | 0 | inherited from the handover, not reviewed |
 | `00134088` | player_idle_enter | 0 | inherited from the handover, not reviewed |

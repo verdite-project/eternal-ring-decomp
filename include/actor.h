@@ -411,6 +411,26 @@ typedef struct ActorWorkSpawnY {
     f32 spawn_y;
 } ActorWorkSpawnY;
 
+/* The wing-flapping flyer of entity_act_f_init_wings: a hit flag per flight, the flights aimed at
+   the target, the frames to rest between flights, the flight frame count, two wing flap angles
+   with their directions, and the flight yaw, start position and travel. */
+typedef struct ActorWorkWingFlight {
+    u8 pad_00[0x8];
+    s8 hit_flag;
+    u8 pad_09[0x7];
+    s32 dives;
+    s32 unk_14;
+    s32 rest_timer;
+    s32 flight_frames;
+    s32 wing_angle_a;
+    s32 wing_dir_a;
+    s32 wing_angle_b;
+    s32 wing_dir_b;
+    f32 flight_yaw;
+    f32 start_pos[3];
+    f32 flight_delta[3];
+} ActorWorkWingFlight;
+
 /* The orb's work area: the bone effect it keeps linked and its drift offsets. */
 typedef struct ActorWorkLinkedFx {
     u8 pad_00[0x2C];

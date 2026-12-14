@@ -1151,6 +1151,7 @@ entity_act_f_on_hit_bc = 0x001336E0; // type:func
 entity_act_f_retreat = 0x00133750; // type:func
 entity_act_f_jump_arc = 0x00133868; // type:func
 entity_act_f_init_wings = 0x001339F8; // type:func
+WingFlyer_FlyStep = 0x00133A60; // type:func
 entity_w44_e_death_fall = 0x00133F28; // type:func
 player_motion_idle_blend = 0x00134070; // type:func
 player_idle_enter = 0x00134088; // type:func

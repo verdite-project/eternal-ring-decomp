@@ -117,5 +117,5 @@ void entity_act_f_init_wings(ActorCtrl *ctrl) {
     ctrl->unk_E0 = effect_free_voice_cb;
     ctrl->on_damage = entity_w44_e_death_fall;
     ctrl->flags |= 8;
-    entity_w31_d_queue_step_handler(ctrl, func_00133A60);
+    entity_w31_d_queue_step_handler(ctrl, WingFlyer_FlyStep);
 }
