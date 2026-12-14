@@ -311,10 +311,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   copies of the parameters: `Actor_AdvanceAnim` (`anim_play.c`) spills its `frame_step` to the
   stack after the anim bank only with `f32 blend` declared before `s32 frame_step` (4 of 191
   differ otherwise); its two callers in `entity_act_c.c` compile the same either way.
-  `func_00115408` takes its `f32 amplitude` before the `s32 period` (unlike `func_001152D8`): `func_00126CA0`
-  (`stage_motion_hooks.c`) loads `$f12` ahead of the packet and leaves the limit for the delay
-  slot only in that order (2 of 104 differ otherwise, in one of its two identical calls); the
-  four other calls in three units match either way.
+  `func_00115408` takes its `f32 amplitude` before the `s32 period` (unlike `func_001152D8`):
+  `func_00126CA0` (`stage_motion_hooks.c`) loads `$f12` ahead of the packet and leaves the limit
+  for the delay slot only in that order (2 of 104 differ otherwise, in one of its two identical
+  calls); the four other calls in three units match either way.
 - **A float argument of a call made without a prototype goes over as a double, and
   `CALL_UNPROTOTYPED` with an `f64` parameter gives the same code.** `Actor_AdvanceAnim` passes
   the blend factor to `tex_ops_a_hermite_blend` through the float-to-double conversion;
@@ -1049,6 +1049,12 @@ statement it counts as one instruction for the short-loop padding above.
   copy of the first. `func_00127198` (`stage_actor_hooks.c`) writes every access as
   `stage_model_slots[n]...` (through a `slots` local, 247 of 261 differ; as global reads, 127)
   and `model->bones[n]...` in each arm (a `bones` local drops the copy in each arm).
+- **A pointer global that each block reads again into its own local gives retail's
+  allocation where one reused local does not.** `func_00128EB8` (`stage_draw_hooks.c`) walks
+  `stage_model_slots` in five blocks; with `slots1 = stage_model_slots;` ... `slots5 = ...` read
+  at the top of each block 9 of 655 differ (the rest was the loop counter); with one `slots`
+  local assigned five times 85 differ (the live ranges join into one pseudo across all five
+  blocks).
 - **A wrap written in both arms of an `if` is cross-jumped and keeps the arms' constants.**
   The same `func_00127198` turns a prop's angle up in one arm and down in the other, then wraps it
   against PI. Retail stores the angle once at the join and compares with the PI and -PI the arms

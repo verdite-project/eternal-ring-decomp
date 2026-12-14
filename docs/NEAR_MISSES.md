@@ -178,18 +178,18 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x122FD8 | `func_00122FD8` | 1,840 | not in a unit yet | not attempted | Collision test (result record in the scratchpad at 0x70000000). Needs VU0 header macros and a `CollisionResult` record. | - |
-| 0x123708 | `func_00123708` | 676 | not in a unit yet | near 83 of 167 | Segment/ray against triangle. Right length. Retail writes the weight computation and tests once per dominant-axis case and cross-jumps them; per-case locals, static inlines, full copies, `&&` chains, early returns tried. Needs VU0 macros and `CollisionResult`. | [func_00123708.c](near_misses/func_00123708.c) [notes](near_misses/func_00123708.md) |
+| 0x123708 | `func_00123708` | 676 | not in a unit yet | near 51 of 169 | Segment/ray against triangle. Control flow and length match with one product per axis case and the rest after the join; register allocation left. Needs two VU0 macros (headers diffs) and `CollisionResult`. | [func_00123708.c](near_misses/func_00123708.c) [notes](near_misses/func_00123708.md) |
 | 0x123DF8 | `func_00123DF8` | 1,400 | not in a unit yet | not attempted | Collision test; needs VU0 macros and `CollisionResult`. | - |
 | 0x1245A8 | `func_001245A8` | 1,596 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |
 | 0x124BE8 | `func_00124BE8` | 1,860 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |
 | 0x126250 | `func_00126250` | 232 | `map/stage_update.c` | near 26 of 58 | Register allocation of the flag-store block. | [func_00126250.c](near_misses/func_00126250.c) |
-| 0x127868 | `func_00127868` | 1,468 | not in a unit yet | not attempted | Owns `.rodata` 0x3543F0-0x354470 and a string; builds a VIF light packet; needs fog and RGBAQ records. | - |
+| 0x127868 | `func_00127868` | 1,468 | not in a unit yet | near 299 of 367 | Owns `.rodata` 0x3543F0-0x354470 and a string, so it cannot sit in a new unit as INCLUDE_ASM; the draft reads the rodata through externs. Register allocation left. | [func_00127868.c](near_misses/func_00127868.c) [notes](near_misses/func_00127868.md) |
 
 ## 0x128A18-0x12FA18: Per-stage draw hooks, item drops, actor animation, attacks, bone aim
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x128A18 | `func_00128A18` | 1,172 | not in a unit yet | not attempted | Per-stage draw hook; many untyped globals. | - |
+| 0x128A18 | `func_00128A18` | 1,172 | `map/stage_draw_hooks.c` | near 191 of 291 | Per-stage draw hook. This build turns the TEX0 tag choice into `movn` where retail branches. | [func_00128A18.c](near_misses/func_00128A18.c) [notes](near_misses/func_00128A18.md) |
 | 0x12A320 | `func_0012A320` | 304 | `item/item_drop.c` | near 21 of 76 | Item stage reset. Register choice only. A duplicated bit test in case 2 gives retail's registers but cross-jumping keeps the wrong copy; try case 2 before case 1 in the source, or the test as a macro used in both cases. | [func_0012A320.c](near_misses/func_0012A320.c) |
 | 0x12C208 | `func_0012C208` | 220 | not in a unit yet | near 5 of 55 | Actor attack hits the player (`Actor_AttackPlayer`). The order of five independent stores into the two `DamageTarget` buffers. Store-order climbs, an inlined target init with all 24 orders, `DamageTarget *` locals: 5 at best. | [func_0012C208.c](near_misses/func_0012C208.c) |
 | 0x12C360 | `func_0012C360` | 132 | not in a unit yet | near 28 of 32 | Spawn spell from actor. All register allocation: retail copies `ctrl` to `$3` because the bit index load takes `$4`. Computing the attack pointer first fixed pos/rot. Try the flags union written through a pointer. | [func_0012C360.c](near_misses/func_0012C360.c) [headers](near_misses/func_0012C360.headers.diff) |
