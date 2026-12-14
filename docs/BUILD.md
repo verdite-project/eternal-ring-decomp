@@ -76,7 +76,10 @@ assembler gets `-I asm`. `asm/funcs/<name>.s` holds:
 
 A piece belongs to the lowest-address function that references it, if
 only functions reference it, only by address (`lui`/`addiu`, `la`), and it
-reads as a NUL-terminated string at an 8-aligned address; a jump table is
+reads as a NUL-terminated string at an 8-aligned address (a lone NUL
+followed by non-zero bytes before the next symbol is not `""` but a table
+whose first byte is zero: `func_00127868`'s position table at 0x354410,
+copied through a pointer, so the code only takes its address); a jump table is
 a run of words pointing into the function that references it. Everything
 else (variables, tables, data that data points at) is file scope and stays
 where it is: in a gap data unit, referenced by name, until the unit defines

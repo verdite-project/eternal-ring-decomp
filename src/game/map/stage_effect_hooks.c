@@ -1,10 +1,26 @@
 #include "common.h"
+#include "include_asm.h"
 #include "particle.h"
 #include "game/core.h"
 #include "game/effect.h"
 #include "game/gfx.h"
 #include "game/map.h"
 #include "sdk/string.h"
+
+const Vec4 D_003543D0 = { { 0.0f, 32.0f, 0.0f, 1.0f } };
+const Vec4 D_003543E0 = { { 48.0f, 48.0f, 48.0f, 128.0f } };
+/* func_00127868: the orb models' scale, their rotation, and the six orbs' home positions */
+const Vec4 D_003543F0 = { { 0.34f, 0.34f, 0.34f, 1.0f } };
+const Vec4 D_00354400 = { { -1.2f, 0.0f, 0.0f, 1.0f } };
+
+const Vec4 D_00354410[6] = {
+    { { -40.0f, -155.038f, 315.668f, 1.0f } },
+    { { -80.0f, -140.45f, 275.668f, 1.0f } },
+    { { -40.0f, -125.856f, 235.668f, 1.0f } },
+    { { 40.0f, -155.038f, 315.668f, 1.0f } },
+    { { 80.0f, -140.45f, 275.668f, 1.0f } },
+    { { 40.0f, -125.856f, 235.668f, 1.0f } },
+};
 
 void func_001276B0(void) {
     Vec4 pos = D_003543D0;
@@ -63,3 +79,5 @@ void Texture_LoadAltTableTm2(s32 index) {
     raw = chunk.ptr;
     Texture_LoadTm2(raw);
 }
+
+INCLUDE_ASM(func_00127868);

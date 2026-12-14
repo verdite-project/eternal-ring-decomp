@@ -1,7 +1,7 @@
 /*
- * func_00127868 (0x127868): near 299 of 367.
+ * func_00127868 (0x127868): near 294 of 367 (69 aligned).
  * Best attempt so far, kept for reference; not part of the build
- * (the function stays INCLUDE_ASM outside any unit).
+ * (the function is INCLUDE_ASM in map/stage_effect_hooks.c, which defines its data).
  */
 #include "common.h"
 #include "actor.h"
@@ -45,11 +45,11 @@ void func_00127868(void) {
     control = stage_control;
     actors = stage_actor_model_slots;
     orb = D_00210BB0;
+    item_count = control->item_count;
     actors[1].flags &= ~1;
     actors[11].flags &= ~1;
     actors[12].flags &= ~1;
     actors[13].flags &= ~1;
-    item_count = control->item_count;
     if (game_camera.pos[2] > -3000.0f) {
         actors[11].flags |= 1;
         actors[13].flags |= 1;

@@ -275,6 +275,8 @@ def analyse(funcs, n2a, retail):
         if any(u[1] not in ADDRESS_OPS for u in users):
             continue    # loaded, stored or shared: a variable or a table, file scope
         sl = str_len(data, off)
+        if sl == 1 and any(data[off + 1:nxt - vbase]):
+            sl = None
         if sl is not None and tgt + sl <= nxt and tgt % 8 == 0:
             pieces.setdefault(owner.name, []).append(Piece(sec, tgt, "string", sl, 8, owner))
             continue
