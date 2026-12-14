@@ -134,6 +134,8 @@ extern RingMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
 extern RingDef *spell_entry_table;
 extern s8 ring_owned_counts[128];
+/* one bit per ring id whose ring_owned_counts entry is not zero */
+extern u32 D_01ADE968[4];
 extern RingInfo *ring_info_table;
 extern RingShopSlot shop_inventory_slots[][64];
 /* the gem shop's copy of the open shop's inventory, with the quantity bought per slot */

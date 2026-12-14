@@ -107,6 +107,7 @@ extern s32 hud_hp_flash_timer;
 extern char D_0035C340[];
 extern s32 menu_key_repeat_frames;
 extern s32 D_0035B844;
+extern s32 D_003468DC[];
 extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
 /* the memory card port the load/save menu works on (0 slot 1, 1 slot 2) */
