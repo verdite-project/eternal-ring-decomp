@@ -7,7 +7,6 @@
 #include "actor.h"
 #include "game/script.h"
 
-extern u8 D_001FFAA4[];
 extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;

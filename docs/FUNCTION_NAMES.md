@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 173 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 415 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 416 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -750,6 +750,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0015F408` | `func_0015F408` - -> `Particle_BurstVortex` 2 | vortex state 3 (D_00330928[3], kind 47, after Particle_LiftVortex sets it): spawns one or two flash particles in the palette of the vortex magic |
 | 2026-12-14 | `00133A60` | `func_00133A60` - -> `WingFlyer_FlyStep` 2 | the step entity_act_f_init_wings queues: rests, then flies 400 units along a yaw toward the target or a random turn, easing over 60 frames, and flaps wing bones 20 to 23 |
 | 2026-12-14 | `00137CE0` | `func_00137CE0` - -> `Sentinel_TurnAndHop` 2 | Queued by the sentinel idle and dash start with a target yaw; eases rot[1] to it with turn anims 10-13, then hops sideways (anims 8/9, alternating turn_side) and picks melee, beam or dash by the target band. |
+| 2026-12-14 | `0011BB90` | `func_0011BB90` - -> `Player_StepFreeFlyCamera` 2 | Dead code (no caller or pointer): moves and turns the camera from the held pad buttons with eased step counters, can follow the scripted camera path, then builds the camera matrices like Player_StepDeathCamera. |
 
 ## Functions
 
@@ -937,6 +938,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00119F30` | core_w43_i_reset_camera_vectors | 0 | inherited from the handover, not reviewed |
 | `0011B9D0` | Player_YawStepToward | 3 | Returns the turn from angle towards the ground-plane heading from one point to another (Vec_AngleXZ), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | `0011BAB0` | Player_PitchStepToward | 3 | Returns the turn from angle towards the pitch from one point to another (Vec_AnglePitch), wrapped into -PI..PI and clamped to plus or minus max_step. |
+| `0011BB90` | Player_StepFreeFlyCamera | 2 | Dead code (no caller or pointer): moves and turns the camera from the held pad buttons with eased step counters, can follow the scripted camera path, then builds the camera matrices like Player_StepDeathCamera. |
 | `0011C3A8` | Player_StepWalkCycle | 2 | advances player_render_work.walk_phase modulo 40 while moving, sets the Walk option bob height from it, and every fourth cycle with mode flag 0x800 calls Player_GainExp(1, 1) |
 | `0011C518` | core_w33_h_apply_platform_delta | 0 | inherited from the handover, not reviewed |
 | `0011C598` | core_w33_h_decay_camera_recoil | 0 | inherited from the handover, not reviewed |

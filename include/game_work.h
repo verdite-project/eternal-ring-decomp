@@ -108,13 +108,15 @@ typedef struct CameraPath {
 typedef struct PlayerRenderWork {
     sceVu0FMATRIX camera_matrix;
     f32 anchor_pos[4];
-    u8 pad_50[0x20];
+    u8 pad_50[0x10];
+    f32 fly_velocity[4];
     f32 fog_scroll_delta[3];
     u8 pad_7C[4];
     sceVu0FVECTOR cam_vec_a;
     sceVu0FVECTOR cam_vec_b;
-    sceVu0FVECTOR cam_vec_c;
-    sceVu0FVECTOR cam_vec_d;
+    /* step counters of the free-fly camera (signed, clamped, eased back to 0) */
+    sceVu0IVECTOR cam_vec_c;
+    sceVu0IVECTOR cam_vec_d;
     u8 pad_C0[3];
     u8 unk_C3;
     u8 unk_C4;

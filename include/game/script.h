@@ -174,6 +174,8 @@ extern s8 D_001FF993[];
 extern s8 D_001FF994[];
 extern s8 D_001FF99A[];
 extern s8 D_001FF99B[];
+/* set and cleared by two script ops; while set the free-fly camera does not turn */
+extern s8 D_001FFAA4[];
 extern ScriptOpFn D_0034CA10[];
 extern void *script_var_tables[];
 extern ScriptOpFn D_0034CCA0[];
