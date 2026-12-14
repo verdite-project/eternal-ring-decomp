@@ -1,7 +1,7 @@
 # main (0x1000C0)
 
 State: first full draft, 241 off on an opcode-aligned diff (735 against 732 instructions),
-with the header change in main.headers.diff.
+with `McSaveWork` 8-aligned (now in the tree).
 
 What it does, in order:
 
@@ -32,8 +32,8 @@ Found in this draft:
 
 - The memory card test reads the two `slot_has_data` bytes with one `ld` and a 0xFFFF << 32
   mask: two byte tests in one condition fold into one load whose width follows the alignment
-  of the record, so retail's `McSaveWork` is 8-aligned (see main.headers.diff; some member of
-  the original record is a 64-bit type).
+  of the record, so retail's `McSaveWork` is 8-aligned (now in `game/save.h`; some member of the
+  original record is a 64-bit type).
 - The frame loop is a `do`/`while` entered with a `goto` to its end; with `while (1)` and a
   `break` the pad block moves to the end of the function.
 - The pad edge tests are separate `if`s; the range tests of the prompt (`>= 4`, `< -3`) and

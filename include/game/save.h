@@ -38,7 +38,8 @@ typedef struct {
     s32 card_free_kb[2];
     s32 card_format;
     u8 pad_4C4[0x3C];
-} McSaveWork;
+    /* 8-aligned in retail: tests of both slot_has_data bytes load them as one doubleword */
+} __attribute__((aligned(8))) McSaveWork;
 
 /* The save data image in stage_asset_buf_a: copies of the game state arrays, written to and
    read from the memory card file, and a flag set once it was filled. */

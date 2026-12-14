@@ -1,7 +1,7 @@
 /*
  * main (0x1000C0): first full draft, 241 off on an opcode-aligned diff (735 against 732
  * instructions). Not part of the build (docs/NEAR_MISSES.md says how to try it).
- * Needs the header change in main.headers.diff. The six string symbols are declared here
+ * Builds against the tree headers. The six string symbols are declared here
  * instead of being defined: they belong to this file in retail.
  */
 #include "common.h"
