@@ -89,6 +89,9 @@ author and the reviewer.
     matched C or it is `INCLUDE_ASM`. Best attempts that do not match yet live only in
     `docs/near_misses/`, which nothing builds or lints.
 23. No inline asm in `.c` files. VU0/COP2 code may use asm only as a macro defined in a header.
+    The R5900 cache prefetch `pref` is written with `EE_PREFETCH(hint, addr)` from
+    `include/ee_cache.h`, the only non-VU0 asm macro allowed so far (provisional, pending the
+    maintainers' decision: `docs/PLAN.md`, open decision 2).
 24. Per-unit compiler options live only in `config/game_cflags.txt`, one unit per line, with a
     comment saying why. A unit that needs its own flags is evidence of a separate retail unit.
 25. A static inline that reproduces retail inlining is named `<Function>Inline`; shared ones live

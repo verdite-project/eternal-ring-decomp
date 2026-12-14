@@ -17,8 +17,8 @@ volatile                   35   # `volatile` without a comment on the same or th
 aligned                    12   # `__attribute__((aligned` without a comment on the same or the previous line
 section                     0   # `__attribute__((section` without a comment on the same or the previous line
 register                    0   # `register` without a comment on the same or the previous line
-asm_in_c                    5   # game .c files with inline asm (asm belongs in a header macro)
-asm_in_h                    0   # header asm outside the policy (a #define'd asm("..." : ...) with a VU0 instruction)
+asm_in_c                    4   # game .c files with inline asm (asm belongs in a header macro)
+asm_in_h                    0   # header asm outside the policy (a #define'd asm("..." : ...) with a VU0 instruction, or the named EE_PREFETCH pref macro)
 preproc_if                  3   # #if/#ifdef/#ifndef/#elif in game code (include guards excepted)
 nonmatching                 0   # NONMATCHING anywhere
 comment_addr              516   # comments with an address (0x00XXXXXX)

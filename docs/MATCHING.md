@@ -901,6 +901,24 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   dbr does not steal the loop-head load into a `bnel`; as 6 statements
   (`VU0_MATRIX_MULTIPLY_IN_PLACE`, `game/math.h`) it matches.
 
+### Inline asm
+
+Game code holds asm only as header macros (AGENTS.md rule 23): the VU0 macros of
+`game/math.h`, and one named non-VU0 exception, `EE_PREFETCH(hint, addr)` in `ee_cache.h`,
+which emits the R5900 cache prefetch `pref hint, offset(base)` that C cannot produce
+(provisional, pending the maintainers' decision: [PLAN.md](PLAN.md), open decision 2).
+`tools/lint.py` (`asm_in_h`) accepts it by name and nothing else that is not VU0. The address
+is an `"m"` operand, so gcc folds the offset into the instruction; retail always uses hint 0:
+
+    do {
+        EE_PREFETCH(0, src + 3); /* pref 0, 0x30(src) */
+        Vu0_ProjectToScreen3(dst, dst + 1, dst + 2, src, src + 1, src + 2);
+
+`gfx_w29_h_project_vertices` (`gfx/gfx_w29_h.c`) matches with it exactly as with its old
+`__asm__ volatile("pref 0x0, 0x30(%0)" : : "r"(src))` statement in the `.c`. The macro is not
+`volatile` and clobbers nothing, like the VU0 macros in a `static inline`; like any `asm`
+statement it counts as one instruction for the short-loop padding above.
+
 ### SDK units (ee-gcc 2.9-ee-990721, `-O2 -G 0`)
 
 - **INCLUDE_ASM works in `src/sce` units** as in game units (the assembler searches `asm/`

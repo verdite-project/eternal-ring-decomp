@@ -322,14 +322,17 @@ def make_spelling(kind, want_commented):
 # Inline-asm policy (from the Shadow Tower Abyss decomp's tools/check_inline_asm.py): asm only
 # for VU0 (COP2) code, only as the body of a macro defined in a header, in the
 # asm("..." : ...) form; besides VU0 instructions (or a .word of a COP2 opcode) only the helper
-# moves, quadword loads/stores and loop steps in ASM_HELPERS.
+# moves, quadword loads/stores and loop steps in ASM_HELPERS. Named exceptions: the macros in
+# ASM_NAMED (macro name -> the only instructions its asm may hold, no VU0 instruction needed);
+# provisional, see docs/PLAN.md, open decision 2.
 ASM = re.compile(r"\b(?:__asm__|__asm|asm)\b")
 ASM_QUALIFIED = re.compile(r"(?:\s*(?:__volatile__|__volatile|volatile)\b)?\s*\(")
 VU0_OP = re.compile(r"(?:lqc2|sqc2|qmtc2|qmfc2|ctc2|cfc2|v[a-z0-9]+)(?:\.(?:[xyzw]+|n?i))*$")
 ASM_HELPERS = {"lq", "sq", "lwc1", "swc1", "mfc1", "mtc1", "move", "addi", "addiu", "bne", "bnez", "nop"}
+ASM_NAMED = {"EE_PREFETCH": {"pref"}}  # include/ee_cache.h: the R5900 cache prefetch
 
 
-def _asm_statement(body, bare, at):
+def _asm_statement(body, bare, at, named=None):
     m = ASM_QUALIFIED.match(bare, at)
     if not m:
         return 'only the asm("..." : ...) form is allowed'
@@ -350,6 +353,11 @@ def _asm_statement(body, bare, at):
         if not line or line.startswith(".set"):
             continue
         op = line.split()[0]
+        if named is not None:
+            if op not in named:
+                return f"`{op}` is not allowed in this macro"
+            vu0 = True
+            continue
         word = re.fullmatch(r"\.word\s+(0x[0-9A-Fa-f]{8})", line)
         if VU0_OP.match(op) or (word and int(word[1], 16) >> 26 == 0x12):
             vu0 = True
@@ -379,10 +387,11 @@ def make_asm_checks():
                            if t.group()[0] in "\"'" else t.group(), body)
             for a in ASM.finditer(bare):
                 line = text.count("\n", 0, m.start()) + 1
-                if not re.match(r"\s*#\s*define\b", body):
+                define = re.match(r"\s*#\s*define\s+(\w+)", body)
+                if not define:
                     err = "inline asm outside a #define"
                 else:
-                    err = _asm_statement(body, bare, a.end())
+                    err = _asm_statement(body, bare, a.end(), ASM_NAMED.get(define[1]))
                 if err:
                     out.append((line, err))
         return out
@@ -900,7 +909,8 @@ DESCRIPTIONS = {
     "section": "`__attribute__((section` without a comment on the same or the previous line",
     "register": "`register` without a comment on the same or the previous line",
     "asm_in_c": "game .c files with inline asm (asm belongs in a header macro)",
-    "asm_in_h": "header asm outside the policy (a #define'd asm(\"...\" : ...) with a VU0 instruction)",
+    "asm_in_h": "header asm outside the policy (a #define'd asm(\"...\" : ...) with a VU0 instruction, "
+                "or the named EE_PREFETCH pref macro)",
     "preproc_if": "#if/#ifdef/#ifndef/#elif in game code (include guards excepted)",
     "nonmatching": "NONMATCHING anywhere",
     "comment_addr": "comments with an address (0x00XXXXXX)",
