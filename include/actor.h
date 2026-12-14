@@ -123,7 +123,9 @@ struct ActorInfo {
     u16 default_flags2;
     u8 pad_3A[2];
     u8 area; /* the stage area the model belongs to (StageControl.area_visible) */
-    u8 pad_3D[0x2F];
+    u8 pad_3D;
+    u16 unk_3E;
+    u8 pad_40[0x2C];
     u16 unk_6C;
     u8 parent_index;
     u8 placement_index;

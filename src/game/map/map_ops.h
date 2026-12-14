@@ -7,7 +7,6 @@
 
 extern f32 D_0035BDE4;
 extern f32 D_0035BDE8;
-extern s16 D_001FFB06[];
 extern f32 D_0035BE00;
 extern f32 D_0035BE04;
 extern f32 D_0035BE08;

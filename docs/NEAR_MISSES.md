@@ -191,7 +191,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x128A18 | `func_00128A18` | 1,172 | not in a unit yet | not attempted | Per-stage draw hook; many untyped globals. | - |
 | 0x12A320 | `func_0012A320` | 304 | `item/item_drop.c` | near 21 of 76 | Item stage reset. Register choice only. A duplicated bit test in case 2 gives retail's registers but cross-jumping keeps the wrong copy; try case 2 before case 1 in the source, or the test as a macro used in both cases. | [func_0012A320.c](near_misses/func_0012A320.c) |
-| 0x12AA70 | `func_0012AA70` | 1,452 | not in a unit yet | not attempted | Per-stage draw hook. | - |
 | 0x12C208 | `func_0012C208` | 220 | not in a unit yet | near 5 of 55 | Actor attack hits the player (`Actor_AttackPlayer`). The order of five independent stores into the two `DamageTarget` buffers. Store-order climbs, an inlined target init with all 24 orders, `DamageTarget *` locals: 5 at best. | [func_0012C208.c](near_misses/func_0012C208.c) |
 | 0x12C360 | `func_0012C360` | 132 | not in a unit yet | near 28 of 32 | Spawn spell from actor. All register allocation: retail copies `ctrl` to `$3` because the bit index load takes `$4`. Computing the attack pointer first fixed pos/rot. Try the flags union written through a pointer. | [func_0012C360.c](near_misses/func_0012C360.c) [headers](near_misses/func_0012C360.headers.diff) |
 

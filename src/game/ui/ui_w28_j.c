@@ -3,6 +3,7 @@
 #include "ui/ui_w28_j.h"
 #include "game/gfx.h"
 #include "game/ui.h"
+#include "game/player.h"
 
 void ui_w28_j_draw_pulse_yellow(s32 enabled) {
     s32 alpha;

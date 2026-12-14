@@ -4,6 +4,4 @@
 
 #include "common.h"
 
-extern s16 D_001FFB04[];
-extern s16 D_001FFB08[];
 #endif

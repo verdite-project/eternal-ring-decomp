@@ -7,6 +7,7 @@
 #include "game/gfx.h"
 #include "game/core.h"
 #include "game/libdev.h"
+#include "game/player.h"
 
 void gfx_update_ambient_lightning(void) {
     ModelInstance *slot;

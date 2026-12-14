@@ -4,6 +4,7 @@
 #include "game/effect.h"
 #include "game/entity.h"
 #include "game/map.h"
+#include "game/player.h"
 
 void map_guardian_action_lunge(ActorCtrl *ctrl, ModelInstance *actor) {
     s16 state;

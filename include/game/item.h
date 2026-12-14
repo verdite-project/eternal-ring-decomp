@@ -28,7 +28,7 @@ extern s32 D_0035C4E8;
 extern s8 ring_icon_flags[16];
 extern s8 item_icon_flags[128];
 
-void func_0012AA70(s32 item_id);
+void Item_Use(s32 item_id);
 void Inventory_AddItem(s32 item_id, s32 count);
 
 /* One entry of the icon image table loaded with the font data: a 32x32 8-bit image and its
@@ -43,9 +43,15 @@ extern IconImage icon_images[];
 /* One item of item_info_table (common archive entry 6, 0x80 bytes per item id): its name and
    description. */
 typedef struct {
-    u8 pad_00[4];
+    u8 use_kind;
+    u8 consume_mode;
+    u8 consume_chance; /* out of 256, when consume_mode is neither 0 (always) nor 1 (never) */
+    u8 pad_03;
     char name[0x14];
-    char desc[0x68];
+    char desc[0x40];
+    s32 amount;
+    s32 amount2;
+    u8 pad_60[0x20];
 } ItemInfo;
 
 /* One magic spell of magic_info_table (common archive entry 7, 0x80 bytes per magic id): two
@@ -59,6 +65,8 @@ typedef struct {
 } MagicInfo;
 
 extern ItemInfo *item_info_table;
+/* A copy of the ItemInfo of the item last used. */
+extern ItemInfo item_used_info;
 extern MagicInfo *magic_info_table;
 
 /* The ring craft menu state (item_tex_state): its state, the fade-in timer, the texture buffers,
@@ -80,7 +88,7 @@ typedef struct {
 } ItemTexState;
 
 /* An item use the menu hands to the main loop (item_use_request, 0x40 bytes): the loop uses
-   item_id through func_0012AA70 on its next pass and clears the request. */
+   item_id through Item_Use on its next pass and clears the request. */
 typedef struct {
     s16 pending;
     s16 item_id;

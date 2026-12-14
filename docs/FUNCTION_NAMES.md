@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 163 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 164 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 395 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -719,6 +719,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00120DA0` | `func_00120DA0` - -> `Actor_TestTaggedBonesHitPlayer` 2 | Walks the 32 bone tags of the actor data and, for each tag of the given kind, tests every marker point of that bone against the player cylinder (core_w45_d_point_cylinder); returns 1 on the first hit, 0 at the 0xFF end tag |
 | 2026-12-14 | `00127840` | `func_00127840` - -> `Texture_LoadAltTableTm2` 3 | Loads the TM2 image at the 1-based index of the alternate stage texture table (memory_arena->alt_tex_table) through Texture_LoadTm2. |
 | 2026-12-14 | `00126A78` | `func_00126A78` - -> `Stage_SlideAndWrapModels` 2 | Moves 16 stage models 8 units along -z each frame, wrapping them from -1700 back to 3000 and tilting them past -1400; with the flag at 0x20006B set it holds them at their spawn z instead. |
+| 2026-12-14 | `0012AA70` | `func_0012AA70` - -> `Item_Use` 3 | the main loop calls it with item_use_request.item_id and the active item; it takes one of the item stock and applies the effect of the item use kind (HP, MP, ailment cures, element experience) |
 
 ## Functions
 
@@ -958,6 +959,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012A450` | ItemDrop_Spawn | 2 | Takes a free item_drops slot, copies the stage item model whose model_id matches into its model at pos/rot and builds its world matrix; kind 1 drops it to the floor height (func_00121438); ItemDrop_Update in the same unit updates these drops |
 | `0012A658` | ItemDrop_Update | 2 | Called every frame from main: moves the falling item drops (item_drops, spawned by func_0012A450 when an enemy dies) and bounces them on the floor, then shows or hides the stage item models from their taken bits. |
 | `0012A8C8` | Inventory_AddItem | 2 | script op passes item id and count; adds count to the item, ring, ring-stock or magic table by id range and clamps 0..99 |
+| `0012AA70` | Item_Use | 3 | the main loop calls it with item_use_request.item_id and the active item; it takes one of the item stock and applies the effect of the item use kind (HP, MP, ailment cures, element experience) |
 | `0012B020` | entity_w41_c_add_hp | 0 | inherited from the handover, not reviewed |
 | `0012B058` | entity_w41_c_add_mp | 0 | inherited from the handover, not reviewed |
 | `0012B090` | entity_w41_c_add_element_exp | 0 | inherited from the handover, not reviewed |

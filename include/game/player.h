@@ -6,6 +6,11 @@
 
 /* Set while the player is in combat (a byte inside player_render_work). */
 extern u8 player_combat_flag[];
+/* The four ailment timers that items of use kinds 0x3B to 0x3E clear. */
+extern s16 D_001FFB02[];
+extern s16 D_001FFB04[];
+extern s16 D_001FFB06[];
+extern s16 D_001FFB08[];
 extern f32 D_0035BB8C;
 extern f32 D_0035BB90;
 extern f32 D_0035BB94;

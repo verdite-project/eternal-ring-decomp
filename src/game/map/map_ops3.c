@@ -3,6 +3,7 @@
 #include "game/entity.h"
 #include "actor.h"
 #include "game/map.h"
+#include "game/player.h"
 
 void map_guardian_action_idle(ActorCtrl *ctrl) {
     entity_act_c_blend_channels(ctrl, 7, 0, ctrl->step_timer, 0x14, 1, 0.2f);

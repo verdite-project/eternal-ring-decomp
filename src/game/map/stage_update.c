@@ -18,7 +18,7 @@ void Stage_Update(void) {
     stage_update_table[current_stage_id]();
     if (game_work_state.unk_26C == 0) {
         if (item_use_request.pending != 0) {
-            func_0012AA70(item_use_request.item_id);
+            Item_Use(item_use_request.item_id);
             item_use_request.pending = 0;
             item_use_request.item_id = 0;
         }
@@ -26,7 +26,7 @@ void Stage_Update(void) {
         if (game_work_state.clock_pause_b == 0) {
             if ((pad_buttons_held & 1) && (pad_buttons_pressed & 1) &&
                     game_work_state.active_item != 0) {
-                func_0012AA70(game_work_state.active_item);
+                Item_Use(game_work_state.active_item);
             }
 
             if ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000)) {
