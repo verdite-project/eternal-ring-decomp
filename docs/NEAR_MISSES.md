@@ -174,7 +174,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x122FD8 | `func_00122FD8` | 1,840 | `collision/triangle_tests.c` | not attempted | Collision test (result record in the scratchpad at 0x70000000). Needs VU0 header macros and a `CollisionResult` record. | - |
-| 0x1245A8 | `func_001245A8` | 1,596 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |
+| 0x1245A8 | `func_001245A8` | 1,596 | not in a unit yet | near 121 of 399 | Look-at target picker called from `main`: the camera ray against actor cylinders and prop hit meshes, then the nearest item and drop in front of the camera. Retail length and flow; left is register allocation (loop counters, one hoisted base in the item loop). Permuter candidate. | [func_001245A8.c](near_misses/func_001245A8.c) [notes](near_misses/func_001245A8.md) |
 | 0x124BE8 | `func_00124BE8` | 1,860 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |
 | 0x126250 | `func_00126250` | 232 | `map/stage_update.c` | near 26 of 58 | Register allocation of the flag-store block. | [func_00126250.c](near_misses/func_00126250.c) |
 | 0x127868 | `func_00127868` | 1,468 | not in a unit yet | near 299 of 367 | Owns `.rodata` 0x3543F0-0x354470 and a string, so it cannot sit in a new unit as INCLUDE_ASM; the draft reads the rodata through externs. Register allocation left. | [func_00127868.c](near_misses/func_00127868.c) [notes](near_misses/func_00127868.md) |
