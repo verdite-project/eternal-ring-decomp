@@ -2109,6 +2109,7 @@ item_act_a_draw_item_icon = 0x00167998; // type:func
 MenuCursor_Draw = 0x001680F0; // type:func
 item_act_a_set_cursor_target = 0x00168328; // type:func
 item_act_a_move_cursor_to_slot = 0x00168358; // type:func
+MenuBar_DrawStyled = 0x001686A8; // type:func
 StatusPanel_DrawStatBadge = 0x00168CD8; // type:func
 StatusPanel_DrawStats = 0x00169020; // type:func
 StatusPanel_PickStatColor = 0x00169480; // type:func

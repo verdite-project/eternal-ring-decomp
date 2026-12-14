@@ -78,7 +78,7 @@ void func_0016EBF8(void) {
         }
     } else if (item_tex_state->vars[0] == 1) {
         for (i = 0; i < 6; i++) {
-            func_001686A8((pos_x[i] - 0xF0) * item_tex_state->vars[1] / 16 + 0xF0,
+            MenuBar_DrawStyled((pos_x[i] - 0xF0) * item_tex_state->vars[1] / 16 + 0xF0,
                     (pos_y[i] - 0x60) * item_tex_state->vars[1] / 16 + 0x60, item_tex_state->vars[1] * 2, 0x60, i / 3);
         }
 
@@ -95,7 +95,7 @@ void func_0016EBF8(void) {
                 x = pos_x[i] + item_tex_state->vars[1] * 16;
             }
 
-            func_001686A8(x, pos_y[i], 0x20, 0x60, i / 3);
+            MenuBar_DrawStyled(x, pos_y[i], 0x20, 0x60, i / 3);
         }
 
         item_tex_state->vars[1]++;
@@ -125,7 +125,7 @@ void func_0016EBF8(void) {
             }
 
             side = i / 3;
-            func_001686A8(pos_x[i], pos_y[i], alpha, 0x90, side);
+            MenuBar_DrawStyled(pos_x[i], pos_y[i], alpha, 0x90, side);
             magic_id = D_01ADE978[i]->magic_id;
             if (magic_id != 0) {
                 item_act_h_draw_text_fmt_c(pos_x[i] + 0x1E, pos_y[i] + 3, magic_info_table[magic_id].name, name_color);
@@ -263,8 +263,8 @@ void func_0016EBF8(void) {
             if (item_tex_state->vars[0] == 8) {
                 func_00167B20(0xA0, 0x28, 0x100, 0, 0x80);
                 CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xCE, 0x32, "Cancel Combination.");
-                func_001686A8(0xF0, 0x68, (item_tex_state->vars[1] == 0) ? 0x80 : 0x30, 0x40, 2);
-                func_001686A8(0xF0, 0x7C, (item_tex_state->vars[1] == 1) ? 0x80 : 0x30, 0x40, 2);
+                MenuBar_DrawStyled(0xF0, 0x68, (item_tex_state->vars[1] == 0) ? 0x80 : 0x30, 0x40, 2);
+                MenuBar_DrawStyled(0xF0, 0x7C, (item_tex_state->vars[1] == 1) ? 0x80 : 0x30, 0x40, 2);
                 if (item_tex_state->vars[1] == 0) {
                     CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x12E, 0x6A, "_666Yes");
                     CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x128, 0x7E, "_333Back");
@@ -310,8 +310,8 @@ void func_0016EBF8(void) {
             if (item_tex_state->vars[0] == 9) {
                 func_00167B20(0xA0, 0x28, 0x100, 0, 0x80);
                 CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xDA, 0x32, "Is this thy wish?");
-                func_001686A8(0xF0, 0x68, (item_tex_state->vars[1] == 0) ? blink : 0x30, 0x40, 2);
-                func_001686A8(0xF0, 0x7C, (item_tex_state->vars[1] == 1) ? blink : 0x30, 0x40, 2);
+                MenuBar_DrawStyled(0xF0, 0x68, (item_tex_state->vars[1] == 0) ? blink : 0x30, 0x40, 2);
+                MenuBar_DrawStyled(0xF0, 0x7C, (item_tex_state->vars[1] == 1) ? blink : 0x30, 0x40, 2);
                 if (item_tex_state->vars[1] == 0) {
                     CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x116, 0x6A, "_666Combine");
                     CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x128, 0x7E, "_333Back");

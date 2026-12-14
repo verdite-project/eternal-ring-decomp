@@ -1961,7 +1961,7 @@ void ControllerMenu_Update(void) {
     func_00166CD0();
     func_001683B0(0x88, 8, 0x80, 0x110, 1);
     func_00177858(0xB0, 0xA, "Controller Configuration");
-    func_001686A8(0x58, 0x20, 0x80, 0x170, 2);
+    MenuBar_DrawStyled(0x58, 0x20, 0x80, 0x170, 2);
     func_00177858(0x11C, 0x22, button_config_names[config]);
     if (config != 0) {
         func_001689C0(0x40, 0x24, "l", 0, pulse);

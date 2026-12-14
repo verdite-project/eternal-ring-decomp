@@ -126,7 +126,7 @@ void SaveMenu_PickCard(void) {
     ring_menu_work.step++;
     if (ring_menu_work.equip_slots[0] == 0) {
         func_00166CD0();
-        func_001686A8(0xB0, 8, 0x80, 0xC0, 2);
+        MenuBar_DrawStyled(0xB0, 8, 0x80, 0xC0, 2);
         CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Save Data");
         choice = func_0016B6F0(6, 0);
         if (choice == 0) {
@@ -144,7 +144,7 @@ void SaveMenu_PickCard(void) {
         }
     } else {
         func_00166CD0();
-        func_001686A8(0xB0, 8, 0x80, 0xC0, 2);
+        MenuBar_DrawStyled(0xB0, 8, 0x80, 0xC0, 2);
         CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Save Data");
         func_0016AFB8(0x18, 0xB8, 0);
         if (D_001F6BBC[0] == game_work_state.dialog_id + 0x4B0 + 1) {
@@ -160,7 +160,7 @@ void SaveMenu_Run(void) {
     s32 result;
 
     func_00166CD0();
-    func_001686A8(0x24, 8, 0x80, 0x1D8, 2);
+    MenuBar_DrawStyled(0x24, 8, 0x80, 0x1D8, 2);
     CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x8C, 0xA, "Save Data - ");
     if (mc_menu_port == 0) {
         CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(

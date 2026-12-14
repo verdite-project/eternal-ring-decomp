@@ -77,5 +77,61 @@ void item_act_a_move_cursor_to_slot(s32 slot_idx, s32 row_idx, s32 duration) {
 }
 
 INCLUDE_ASM(func_001683B0);
-INCLUDE_ASM(func_001686A8);
+
+void MenuBar_DrawStyled(s32 pos_x, s32 pos_y, s32 alpha, s32 width, s32 style) {
+    s32 pos[2][4];
+    s32 rgba[4];
+    f32 tex_uv[4];
+    s32 x_end;
+    s32 x_mid;
+
+    pos[0][3] = 0;
+    pos[0][2] = 0;
+    pos[1][3] = 0;
+    pos[1][2] = 0;
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
+    rgba[3] = alpha;
+    rgba[2] = 0x80;
+    rgba[1] = 0x80;
+    rgba[0] = 0x80;
+    func_00166410((style == 0) ? 4 : (style == 1) ? 0x27 : 0x28, 0, 0);
+    tex_uv[0] = 0.0f;
+    tex_uv[1] = 0.0f;
+    tex_uv[2] = 0.3749f;
+    tex_uv[3] = 1.0f;
+    pos[0][0] = (pos_x + GS_SCREEN_ORIGIN_X) * 16;
+    pos[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y) * 16;
+    pos[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 48) * 16;
+    pos[1][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 16) * 16;
+    func_00178700(rgba, pos, 0x400788055D30A640ULL, tex_uv, 0x302B4000, 1);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+
+    x_end = width + GS_SCREEN_ORIGIN_X + 48;
+    x_mid = pos_x + 48;
+    tex_uv[0] = 0.375f;
+    tex_uv[1] = 0.0f;
+    tex_uv[2] = 0.6249f;
+    tex_uv[3] = 1.0f;
+    pos[0][0] = (pos_x + GS_SCREEN_ORIGIN_X + 48) * 16;
+    pos[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y) * 16;
+    pos[1][0] = (pos_x + x_end) * 16;
+    pos[1][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 16) * 16;
+    func_00178700(rgba, pos, 0x400788055D30A640ULL, tex_uv, 0x302B4000, 1);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+
+    tex_uv[0] = 0.625f;
+    tex_uv[1] = 0.0f;
+    tex_uv[2] = 1.0f;
+    tex_uv[3] = 1.0f;
+    pos[0][0] = (pos_x + x_end) * 16;
+    pos[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y) * 16;
+    pos[1][0] = (x_mid + x_end) * 16;
+    pos[1][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 16) * 16;
+    func_00178700(rgba, pos, 0x400788055D30A640ULL, tex_uv, 0x302B4000, 1);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+}
+
 INCLUDE_ASM(func_001689C0);

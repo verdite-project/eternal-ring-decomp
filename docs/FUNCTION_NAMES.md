@@ -12,9 +12,9 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 398 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 399 |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 398 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 399 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -728,6 +728,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00177098` | `func_00177098` - -> `MenuParticle_DrawAll` 2 | Walks the 0x800-entry menu particle pool, projects each active particle and writes its colour and screen position into a GIF point packet, retiring particles whose timer reached zero |
 | 2026-12-14 | `0016A808` | `func_0016A808` - -> `StatusPanel_DrawElementPowers` 2 | Prints each of the seven element names with its game_work_state.elem_power value and, when asked to preview, the ring_menu_buffer value with an arrow in colour 5 (higher) or 6 (lower). |
 | 2026-12-14 | `001746C0` | `func_001746C0` - -> `ControllerMenu_Update` 3 | Draws the Controller Configuration screen: shows the button_config option name with left/right arrows, steps game_work_state.button_config with the pad and returns to the ring menu on cancel. |
+| 2026-12-14 | `001686A8` | `func_001686A8` - -> `MenuBar_DrawStyled` 2 | Draws a bar from three sprites (left cap, a middle stretched to width, right cap) with texture 4, 0x27 or 0x28 by style; the menu screens draw their option and title boxes with it. |
 
 ## Functions
 
@@ -2165,6 +2166,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001680F0` | MenuCursor_Draw | 2 | Steps item_cursor_interp into menu_cursor_x/y while it runs, draws the eight-by-eight frame animation of UI image 7 at the cursor and records the drawn position |
 | `00168328` | item_act_a_set_cursor_target | 0 | inherited from the handover, not reviewed |
 | `00168358` | item_act_a_move_cursor_to_slot | 0 | inherited from the handover, not reviewed |
+| `001686A8` | MenuBar_DrawStyled | 2 | Draws a bar from three sprites (left cap, a middle stretched to width, right cap) with texture 4, 0x27 or 0x28 by style; the menu screens draw their option and title boxes with it. |
 | `00168CD8` | StatusPanel_DrawStatBadge | 2 | Draws the 16x8 badge image 11 + stat index (indices 1 and 3 swapped) at (x, y); func_001694A0 calls it for the seven stat rows of the status panel |
 | `00169020` | StatusPanel_DrawStats | 3 | Draws the player name, ~LEVEL, H P, M P, EXP and NEXT labels with the values of game_work_state (level, cur/max hp and mp, exp, next_exp) in the status panel frame |
 | `00169480` | StatusPanel_PickStatColor | 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; func_001694A0 colours each stat value with it |
