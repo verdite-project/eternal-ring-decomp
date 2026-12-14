@@ -15,7 +15,6 @@
 #include "game/math.h"
 #include "game/player.h"
 
-extern const Vec4 D_00354380;
 
 void func_001245A8(void) {
     f32 eye[4];
