@@ -5,7 +5,7 @@
 #include "game/math.h"
 
 void core_w45_h_test_point_capsule(
-        f32 *point, f32 *base, f32 *axis, f32 reach_squared, f32 length) {
+        f32 *point, f32 reach_squared, f32 *base, f32 *axis, f32 length) {
     f32 offset[4];
     f32 from_base[4];
     f32 unused[4];

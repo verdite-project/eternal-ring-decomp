@@ -136,5 +136,7 @@ void collision_w47_i_part_idle(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Actor_TestTaggedBonesHitPlayer(ActorCtrl *slot, s32 mode);
 void Actor_FallToFloor(ActorCtrl *ctrl);
 void Actor_ClimbToFloor(ActorCtrl *ctrl);
+void Collision_TestSphereTriangle(
+        f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *centre, f32 radius);
 void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s32 sub_mode);
 #endif

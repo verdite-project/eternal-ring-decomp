@@ -1022,6 +1022,18 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   prints the table size ("Expression hash table (N buckets") and the PRE order; the hash of an
   expression includes the characters of any symbol name in it, so renaming a global can move
   it too.
+- **Case blocks that share a tail after their loads are full copies, merged by cross-jumping.**
+  When each arm of an `if`/`else` chain loads its own operands, computes the first product
+  and branches into one shared run of products, the source repeats the whole computation in
+  every arm with the operands read straight from the arrays (no per-arm operand locals). Each
+  arm is one block, so local allocation gives every copy the same registers and the final jump
+  pass merges the identical tails, leaving only the loads and the first product per arm. A
+  case reached from two places in retail (`if (x > y) { if (x > z) A else C } else if (y > z)
+  B else C`) is written twice. Work that follows the shared tail in retail's same block (here
+  the divisions, scheduled around the next compare's constant load) is written once after the
+  join. Example: `Collision_TestSphereTriangle` (`collision/sphere_triangle.c`, the barycentric
+  weights on the dominant-axis plane): one product per arm with operand locals stayed 31 off,
+  the full copies with the divisions inside the arms 4 off, the divisions after the join 0.
 
 ### Inline asm
 

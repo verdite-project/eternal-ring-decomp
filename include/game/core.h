@@ -127,7 +127,7 @@ void core_w45_d_drop_onto_triangle(f32 *corner_a, f32 *corner_b, f32 *corner_c, 
 void core_w45_d_cylinder_cylinder(
         f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height);
 void core_w45_d_point_cylinder(f32 *point, f32 *origin, f32 radius_squared, f32 height);
-void core_w45_h_test_point_capsule(f32 *point, f32 *base, f32 *axis, f32 reach_squared, f32 length);
+void core_w45_h_test_point_capsule(f32 *point, f32 reach_squared, f32 *base, f32 *axis, f32 length);
 void Debug_ClearPadFlag(void);
 void Debug_PrintVector4(f32 *coords);
 void Display_SwapMainBuffer(void);

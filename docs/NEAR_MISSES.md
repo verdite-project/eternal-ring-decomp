@@ -168,7 +168,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x121720 | `func_00121720` | 2,428 | `collision/collision_queries.c` | not attempted | A player collision pass over the stage hit meshes (`pref`; `Stage_CullModelsByArea`, `Player_FallToFloor`, `Player_ClimbToFloor`, the wall test func_00122FD8), called from `core_w32_d_reset_stage_and_spells` and a script op. Same mesh walk as func_00121438. | - |
 | 0x1220A0 | `func_001220A0` | 1,248 | `collision/collision_queries.c` | not attempted | Drops the stage actors onto the stage hit meshes (`pref`, `active_actor_slots`), called from `core_w32_d_reset_stage_and_spells`. Same mesh walk as func_00121438. | - |
 | 0x122580 | `func_00122580` | 1,028 | `collision/collision_queries.c` | not attempted | Drops the stage props onto the stage hit meshes (`pref`, `stage_prop_model_slots`, `Matrix_Multiply` with D_001F5800). No caller in code or data. | - |
-| 0x122B68 | `func_00122B68` | 1,132 | `collision/sphere_triangle.c` | near 31 of 283 | Sphere against triangle (plane distance, barycentric test, else the edges as capsules). Left: the registers of the dominant-axis components and a reloaded `-0.0f`. Needs two VU0 macros and the capsule test's parameter order (headers diff). | [func_00122B68.c](near_misses/func_00122B68.c) [notes](near_misses/func_00122B68.md) [headers](near_misses/func_00122B68.headers.diff) |
 
 ## 0x122FD8-0x128A18: Collision geometry tests (0x122FD8-0x12532C), per-stage init and update hooks (0x125330-0x128A04)
 

@@ -583,4 +583,60 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
             :                                         \
             : "r"(dst), "r"(src)                      \
             : "memory")
+
+/* VU0 sequences the triangle collision tests write inline. */
+
+/* The edges a - b and c - b of a triangle and their cross product (the unnormalised normal). */
+#define VU0_TRIANGLE_EDGES_NORMAL(edge_a, edge_c, normal, a, b, c)          \
+    __asm__ volatile("lqc2 $vf16, 0(%3)\n"                                  \
+                     "lqc2 $vf17, 0(%4)\n"                                  \
+                     "lqc2 $vf18, 0(%5)\n"                                  \
+                     "vnop\n"                                               \
+                     "vnop\n"                                               \
+                     "vsub.xyz $vf19, $vf16, $vf17\n"                       \
+                     "vsub.xyz $vf20, $vf18, $vf17\n"                       \
+                     "vnop\n"                                               \
+                     "vnop\n"                                               \
+                     "vnop\n"                                               \
+                     "vopmula.xyz ACC, $vf19, $vf20\n"                      \
+                     "vopmsub.xyz $vf16, $vf20, $vf19\n"                    \
+                     "sqc2 $vf19, 0(%0)\n"                                  \
+                     "sqc2 $vf20, 0(%1)\n"                                  \
+                     "vnop\n"                                               \
+                     "sqc2 $vf16, 0(%2)\n"                                  \
+            :                                                               \
+            : "r"(edge_a), "r"(edge_c), "r"(normal), "r"(a), "r"(b), "r"(c) \
+            : "memory")
+
+/* v.xyz = v.xyz * v.xyz */
+#define VU0_VECTOR_SQUARE_XYZ(v)                      \
+    __asm__ volatile("lqc2 $vf16, 0x0(%0)\n"          \
+                     "vnop\n"                         \
+                     "vnop\n"                         \
+                     "vnop\n"                         \
+                     "vmul.xyz $vf16, $vf16, $vf16\n" \
+                     "vnop\n"                         \
+                     "vnop\n"                         \
+                     "vnop\n"                         \
+                     "sqc2 $vf16, 0x0(%0)\n"          \
+            :                                         \
+            : "r"(v)                                  \
+            : "memory")
+
+/* square.xyz = square.xyz squared, and offset.xyz = point - base */
+#define VU0_SQUARE_AND_OFFSET(square, point, base, offset)    \
+    __asm__ volatile("lqc2 $vf16, 0x0(%0)\n"                  \
+                     "lqc2 $vf17, 0x0(%1)\n"                  \
+                     "lqc2 $vf18, 0x0(%2)\n"                  \
+                     "vnop\n"                                 \
+                     "vmul.xyz $vf16, $vf16, $vf16\n"         \
+                     "vnop\n"                                 \
+                     "vsub.xyz $vf19, $vf17, $vf18\n"         \
+                     "vnop\n"                                 \
+                     "sqc2 $vf16, 0x0(%0)\n"                  \
+                     "vnop\n"                                 \
+                     "sqc2 $vf19, 0x0(%3)\n"                  \
+            :                                                 \
+            : "r"(square), "r"(point), "r"(base), "r"(offset) \
+            : "memory")
 #endif
