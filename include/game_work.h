@@ -223,6 +223,6 @@ extern StageControl *stage_control;
 /* The stage file's clear colour (r, g, b as floats), fog vector and fog colour (r, g, b as
    integers), kept to restore stage_control and the GS clear colours. */
 extern f32 stage_clear_color[4];
-extern f32 D_001FF310[];
+extern f32 stage_loaded_fog_vec[];
 extern s32 stage_fog_color[4];
 #endif

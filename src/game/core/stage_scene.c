@@ -45,7 +45,7 @@ u8 *Stage_LoadLightAndFog(u8 *end) {
     D_001F5880.row[1] = fog->light_matrix[1];
     D_001F5880.row[2] = fog->light_matrix[2];
     Vector_Copy(stage_clear_color, fog->clear_color);
-    Vector_Copy(D_001FF310, fog->fog_vec);
+    Vector_Copy(stage_loaded_fog_vec, fog->fog_vec);
     Vector_CopyQuadword(stage_fog_color, &fog->red);
     game_work_state.alt_tex_table_active = 0;
 

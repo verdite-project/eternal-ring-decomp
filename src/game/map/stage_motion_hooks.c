@@ -97,7 +97,7 @@ void func_00126CA0(void) {
             model, model->omd_packet_end, 2, &color);
     if (D_001FFAA9[0] == 0) {
         frame = game_frame_counter & 0xF;
-        D_01ADE260[0] = frame;
+        stage_hook_vars[0] = frame;
         GsVram_CopyRectReverse(0x2A40, 1, 0x13, frame << 6, 0, 0x40, 0x40, 0x2A40, 1, 0x13, 0, 0);
     }
 }

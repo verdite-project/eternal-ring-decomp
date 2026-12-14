@@ -16,8 +16,8 @@ void core_w32_d_reset_stage_and_spells(void) {
     s32 saved_timer;
 
     /* retail called it with no prototype in scope, so as returning int */
-    CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))(D_01ADE260, 0x20);
-    CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))(D_01ADE2E0, 0x20);
+    CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))(stage_hook_vars, 0x20);
+    CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))(stage_hook_floats, 0x20);
     entity_w49_c_init_controllers(
             stage_control->active_slots, active_actor_slots, stage_actor_model_slots);
     Actor_UpdateRangeCallbacks();

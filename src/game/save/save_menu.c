@@ -13,6 +13,6 @@ void script_op_set_fog_range(ScriptCmd *cmd) {
 }
 
 void script_op_reset_fog_range(ScriptCmd *cmd) {
-    Vector_Copy(stage_control->fog.fog_vec, D_001FF310);
+    Vector_Copy(stage_control->fog.fog_vec, stage_loaded_fog_vec);
     cmd->opcode = 0;
 }
