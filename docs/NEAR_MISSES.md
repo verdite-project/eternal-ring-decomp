@@ -344,7 +344,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x1C2FC8 | `func_001C2FC8` | 104 | `save/mc_save_load.c` | exact, blocked by rule | Exact as `s32` with no `return` on the path that does nothing (func_001C3118 tests its value); reads the save directory path prefix owned by func_001C2448. | [func_001C2FC8.c](near_misses/func_001C2FC8.c) [notes](near_misses/func_001C2FC8.md) |
-| 0x1C3980 | `func_001C3980` | 880 | `save/mc_save_load.c` | exact | Load state machine. Reads the path prefix (func_001C2448) and the do-not-remove warning and save file name format (func_001C3118). | [func_001C3980.c](near_misses/func_001C3980.c) [notes](near_misses/func_001C3980.md) |
 | 0x1C4118 | `func_001C4118` | 292 | `save/mc_save_load.c` | exact | Format wait; reads the do-not-remove warning owned by func_001C3118. | [func_001C4118.c](near_misses/func_001C4118.c) [notes](near_misses/func_001C4118.md) |
 | 0x1C4B40 | `func_001C4B40` | 684 | `save/mc_save_load.c` | exact, blocked by rule | icon.sys build; its local initialiser points at func_001C3118's icon file name. Exact only with a raw pointer cast for the 5-byte head copy. | [func_001C4B40.c](near_misses/func_001C4B40.c) [notes](near_misses/func_001C4B40.md) [headers](near_misses/func_001C4B40.headers.diff) |
 
