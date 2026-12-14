@@ -16,6 +16,11 @@
 
 /* The camera matrix every model draw multiplies its world matrix by. */
 extern sceVu0FMATRIX world_view_matrix;
+/* The matrix the camera matrix D_001FF180 is multiplied by to give world_view_matrix. */
+extern sceVu0FMATRIX D_001FF100;
+/* The world to camera matrix: rotation by the camera angles, then the eye translation
+   (PlayerRenderWork.camera_matrix is the inverse of its rotation). */
+extern sceVu0FMATRIX D_001FF180;
 
 /* The colour matrix the light code multiplies vertex colours by (rows 0-2 scale R, G, B):
    a VU0 matrix to the light code, three ColorRow records to Light_SetBrightnessMode. */

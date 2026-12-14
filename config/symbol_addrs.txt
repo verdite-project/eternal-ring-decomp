@@ -857,6 +857,7 @@ core_w33_h_apply_platform_delta = 0x0011C518; // type:func
 core_w33_h_decay_camera_recoil = 0x0011C598; // type:func
 Player_FallToFloor = 0x0011C620; // type:func
 Player_ClimbToFloor = 0x0011C7A0; // type:func
+Player_StepDeathCamera = 0x0011CB58; // type:func
 game_loop_d_sync_actor_saved_camera = 0x0011CE58; // type:func
 game_loop_d_sync_actor_camera = 0x0011CEF8; // type:func
 Actor_FallToFloor = 0x00120B30; // type:func

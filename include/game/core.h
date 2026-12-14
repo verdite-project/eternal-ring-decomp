@@ -68,6 +68,16 @@ typedef struct GameClock {
     u32 unk_10[2];
 } GameClock;
 
+/* One entry per stage: per-stage settings (unk_00 picks the player collision mover). */
+typedef struct StageParams {
+    s8 unk_00;
+    u8 pad_01[3];
+    f32 unk_04;
+    f32 unk_08;
+    s32 unk_0C;
+    u8 pad_10[0x10];
+} StageParams;
+
 /* Where a stage prop or actor was placed (ActorInfo.placement_index picks the entry; saved with
    the game). */
 typedef struct StagePlacement {
@@ -84,6 +94,7 @@ extern StagePlacement stage_actor_placements[];
 /* Per stage, one bit per item model (StageControl.item_count): set once the item is taken. */
 extern u8 stage_field_state_b[][16];
 extern s32 current_stage_id;
+extern StageParams D_001F5910[];
 extern u8 stage_world_flags[];
 extern u32 stage_entity_spawn_flags[];
 extern MemoryArena memory_arena_work;

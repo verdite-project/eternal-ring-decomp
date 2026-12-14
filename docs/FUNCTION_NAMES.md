@@ -12,7 +12,8 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 166 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 395 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 166 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 396 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -722,6 +723,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0012AA70` | `func_0012AA70` - -> `Item_Use` 3 | the main loop calls it with item_use_request.item_id and the active item; it takes one of the item stock and applies the effect of the item use kind (HP, MP, ailment cures, element experience) |
 | 2026-12-14 | `0011B9D0` | `func_0011B9D0` - -> `Player_YawStepToward` 3 | Returns the turn from angle towards the ground-plane heading from one point to another (Vec_AngleXZ), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | 2026-12-14 | `0011BAB0` | `func_0011BAB0` - -> `Player_PitchStepToward` 3 | Returns the turn from angle towards the pitch from one point to another (Vec_AnglePitch), wrapped into -PI..PI and clamped to plus or minus max_step. |
+| 2026-12-14 | `0011CB58` | `func_0011CB58` - -> `Player_StepDeathCamera` 2 | Forces the hp to 0, lowers the eye height every frame, swings the camera pitch towards HALF_PI and rebuilds the view matrices; the per-frame player update runs it in place of the controls. |
 
 ## Functions
 
@@ -907,6 +909,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0011C598` | core_w33_h_decay_camera_recoil | 0 | inherited from the handover, not reviewed |
 | `0011C620` | Player_FallToFloor | 2 | moves player_render_work.eye_height_offset down to floor_height with a fall_frames-squared speed, plays the landing sounds and adds fall damage after more than 16 frames |
 | `0011C7A0` | Player_ClimbToFloor | 2 | the mirror of Player_FallToFloor: raises eye_height_offset up to floor_height with a climb_frames-squared speed, no sound or damage |
+| `0011CB58` | Player_StepDeathCamera | 2 | Forces the hp to 0, lowers the eye height every frame, swings the camera pitch towards HALF_PI and rebuilds the view matrices; the per-frame player update runs it in place of the controls. |
 | `0011CE58` | game_loop_d_sync_actor_saved_camera | 0 | inherited from the handover, not reviewed |
 | `0011CEF8` | game_loop_d_sync_actor_camera | 0 | inherited from the handover, not reviewed |
 | `00120B30` | Actor_FallToFloor | 2 | Moves the actor model down toward ActorCtrl.floor_height with a speed growing with the square of the fall frame count (clamped to 4..32) and clears the falling flag on landing, like Player_FallToFloor does for the player |

@@ -107,6 +107,8 @@ void player_w50_h_burst_spell_init(Spell *spell);
 f32 Player_YawStepToward(f32 *from, f32 *to, f32 angle, f32 max_step);
 f32 Player_PitchStepToward(f32 *from, f32 *to, f32 angle, f32 max_step);
 void Player_StepWalkCycle(void);
+void func_0011CF80(void);
+void func_0011D9E0(void);
 void Player_FallToFloor(void);
 void Player_ClimbToFloor(void);
 #endif

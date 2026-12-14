@@ -904,6 +904,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (3 of 55 differ). As one chain, `if (abs_diff < max_step) step = diff; else if ...`, the copy
   exists only on its own path and the function matches; dbr still puts the copy into the
   delay slot of the first branch, as retail has it.
+- **A store at the join followed by a register copy is a cross-jumped arm tail.**
+  `Player_StepDeathCamera` (`player/player_motion.c`) stores the pitch speed once after its
+  `if`/`else` and copies the stored value into another register for the next sum. Each arm is
+  written `fog_scroll_delta[0] -= 0.002f; speed = fog_scroll_delta[0];`: the two identical tails
+  (store, copy) are merged by cross-jumping. Reading `speed` after the join reloads the member
+  (11 of 192 differ); one store after the join from a value set in the arms delays the store and
+  shifts every register after it.
 
 - **The R5900 short-loop padding counts each `asm` statement as one instruction.** ee-gcc
   pads a loop it thinks too short with `nop`s (the R5900 short-loop erratum), and an inline
