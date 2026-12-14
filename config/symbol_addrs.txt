@@ -1949,6 +1949,7 @@ Particle_UpdateJitterFall = 0x0015AB40; // type:func
 Particle_InitFlyGrow = 0x0015ACF8; // type:func
 Particle_InitFlyGrowFlipPitch = 0x0015B070; // type:func
 enemy_w44_i_noop = 0x0015B178; // type:func
+Particle_InitRingBurst = 0x0015B180; // type:func
 enemy_w39_a_activate_timer_a = 0x0015B638; // type:func
 enemy_w39_a_steer_orbit_step = 0x0015B650; // type:func
 enemy_w39_a_noop_a = 0x0015B7D0; // type:func

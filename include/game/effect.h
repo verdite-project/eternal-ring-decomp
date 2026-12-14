@@ -271,6 +271,8 @@ void Particle_InitGrowTumble(Particle *particle);
 void Particle_UpdateGrowTumble(Particle *particle);
 void Particle_InitFlyGrow(Particle *particle);
 void Particle_InitFlyGrowFlipPitch(Particle *particle);
+void Particle_InitRingBurst(Particle *particle);
+void func_0015B250(Particle *particle);
 void Particle_InitScatter(Particle *particle);
 void Particle_UpdateBounceFade(Particle *particle);
 void Particle_InitBounce(Particle *particle);

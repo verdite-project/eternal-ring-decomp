@@ -188,6 +188,20 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkSwell;
 
+/* Kinds that spawn a ring of particles of kind spawn_kind facing the camera each frame: the
+   growth of the ring radius per frame, the pitch it faces, the radius and the colour change per
+   frame. */
+typedef struct {
+    u8 pad_00[0x58];
+    s32 spawn_kind;
+    u8 pad_5C[0x14];
+    f32 grow;
+    f32 pitch;
+    u8 pad_78[8];
+    f32 radius;
+    f32 color_step[3];
+} ParticleWorkRingBurst;
+
 /* The orb-slot kind (48): the orb (index into D_00210BB0) the particle drives. */
 typedef struct {
     u8 pad_00[0x54];
