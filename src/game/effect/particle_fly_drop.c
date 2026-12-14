@@ -87,7 +87,23 @@ void Particle_InitFlyDrop(Particle *particle) {
     particle->sub_state = 0;
 }
 
-INCLUDE_ASM(Particle_UpdateFlyDrop);
+void Particle_UpdateFlyDrop(Particle *particle) {
+    /* retail calls both steps with jal: the parameter's address, taken here and resolved back
+       into a register, keeps gcc from turning them into sibling calls */
+    Particle **self = &particle;
+
+    if (particle->timer > (u32)(particle->fade_start + particle->duration)) {
+        Particle_FlyDropMove(*self);
+    } else if (particle->timer <= (u32)particle->duration) {
+        if (particle->timer == (u32)particle->duration) {
+            PARTICLE_WORK(particle, ParticleWorkFlyDrop)->vel[0] /= 3.0f;
+            PARTICLE_WORK(particle, ParticleWorkFlyDrop)->vel[1] /= 3.0f;
+            PARTICLE_WORK(particle, ParticleWorkFlyDrop)->vel[2] /= 3.0f;
+        }
+
+        Particle_FlyDropFall(particle);
+    }
+}
 
 void Particle_InitArcBolt(Particle *particle) {
     PARTICLE_WORK(particle, ParticleWorkArcBolt)->base_pitch = particle->rot[0];

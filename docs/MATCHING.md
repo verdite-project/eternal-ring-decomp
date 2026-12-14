@@ -90,6 +90,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   reason comment on the line above gives the unprototyped call's argument code, keeps the `j`
   and is clang-clean (`status_panel.c`). One reason comment per kept declaration: lint counts
   a declaration whose previous line is not its comment as `extern_in_c`/`proto_conflict`.
+- **A `jal` plus epilogue where gcc gives a tail `j`, with no stack frame to spare: take a
+  local's address.** gcc drops its sibling calls when the RTL holds an `ADDRESSOF`, which a
+  scalar whose address is taken and then only dereferenced leaves until it is resolved back
+  into a register. `Particle_UpdateFlyDrop` (`particle_fly_drop.c`) keeps retail's two `jal`
+  and 0x10 frame with `Particle **self = &particle;` and one call through `*self`; an unused
+  local array also stops the tail calls but gives a 0x20 frame.
 - **A float parameter takes no integer argument slot.** Under this EABI floats go in `$f12`
   upwards whatever their position among the integer parameters, so a wrapper forwards one
   without a single instruction. `entity_motion_op_b890` (`entity_ops3.c`) takes a trailing

@@ -249,7 +249,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x162108 | `Particle_UpdateFlyDrop` | 156 | `effect/particle_fly_drop.c` | near 6 | `Particle_UpdateFlyDrop`: retail keeps a 0x10 frame with `jal` and a shared epilogue for both calls; the draft turns both into sibling calls (`j`). An unused local array gives `jal` but a 0x20 frame (6 off); `do { } while (0)` adds an alignment `nop`. | - |
 | 0x1627A0 | `func_001627A0` | 416 | not in a unit yet | near 67 of 92 | Floating ember update. Retail keeps the `/ 60 * 128` per branch and shares only the three colour stores; the draft cross-jumps them. Needs a `ParticleWorkEmber` overlay. | [func_001627A0.c](near_misses/func_001627A0.c) |
 | 0x162D80 | `func_00162D80` | 168 | `effect/particle_scatter_end.c` | near 29 of 42 | Retail keeps a `do`/`while` with a guard, the byte in one register and the count copied to its own register. The best variant was not kept. | - |
 | 0x163368 | `func_00163368` | 312 | `effect/particle_fly_drop_step.c` | near 16 of 78 | Particle spawn between two orb slots. Register choice of the 1/100 constant and the params/extra base registers plus three store slots. Hill-climbed 15 stores twice. | [func_00163368.c](near_misses/func_00163368.c) |
