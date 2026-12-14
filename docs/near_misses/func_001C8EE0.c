@@ -1,9 +1,8 @@
 /*
- * func_001C8EE0 (0x1C8EE0): near 85 of 249.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- * Needs the header changes in func_001C8EE0.headers.diff.
- * The file holds more than this function (a whole unit or its neighbours).
+ * func_001C8EE0 (0x1C8EE0): near 85 of 249 (src/game/debug/debug_pages.c).
+ * Best attempt so far, kept for reference; not part of the build.
+ * Needs the header changes in func_001C8EE0.headers.diff, game_work.h, actor.h and
+ * game/core.h in the unit, and the externs D_0035C40C and D_001F666C (s32).
  */
 static inline void spin(s32 count) {
     for (; count != 0; count--) {
@@ -11,7 +10,7 @@ static inline void spin(s32 count) {
 }
 
 void func_001C8EE0(s32 mode) {
-    u8 cull = stage_control->distance_cull;
+    u8 cull = stage_control->fog.distance_cull;
     ModelInstance *model;
     s32 i;
     s32 j;
@@ -31,12 +30,12 @@ void func_001C8EE0(s32 mode) {
                     continue;
                 }
 
-                if (func_0010FF30(model)) {
+                if (ModelCull_Test(model)) {
                     continue;
                 }
             }
 
-            if ((model->info->phase_flags & 1) != game_work_state.world_phase) {
+            if ((model->info->phase_flags & 1) != game_work_state.alt_tex_table_active) {
                 continue;
             }
 
@@ -55,11 +54,11 @@ void func_001C8EE0(s32 mode) {
                 continue;
             }
 
-            if (cull && func_0010FF30(model)) {
+            if (cull && ModelCull_Test(model)) {
                 continue;
             }
 
-            if ((model->info->phase_flags & 1) != game_work_state.world_phase) {
+            if ((model->info->phase_flags & 1) != game_work_state.alt_tex_table_active) {
                 continue;
             }
 
@@ -86,7 +85,7 @@ void func_001C8EE0(s32 mode) {
                 continue;
             }
 
-            if ((model->info->phase_flags & 1) != game_work_state.world_phase) {
+            if ((model->info->phase_flags & 1) != game_work_state.alt_tex_table_active) {
                 continue;
             }
 
@@ -95,7 +94,7 @@ void func_001C8EE0(s32 mode) {
         break;
     case 2:
         if (D_0035C40C == 0) {
-            func_001C92D0();
+            DebugPage_TuneLightMatrix();
             if ((pad_debug_buttons_held & 0x800) && (pad_debug_buttons_pressed & 0x800)) {
                 D_0035C40C = 1;
             }

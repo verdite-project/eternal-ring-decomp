@@ -1,6 +1,7 @@
 /*
- * func_001BC810 (0x1BC810): near 206 of 245 (src/game/ring/forge_roll.c).
+ * func_001BC810 (0x1BC810): near 205 of 244 (src/game/ring/forge_roll.c).
  * Best attempt so far, kept for reference; not part of the build.
+ * Needs game/effect.h, game/item.h and game/libdev.h in the unit.
  */
 s32 func_001BC810(EffectOrbSlot **orbs) {
     s32 weight[6];
@@ -144,5 +145,8 @@ second_done:
         }
         result = ((total >= 15) ? 9 : result) + 40 + first * 10;
     }
-    return (result < 101) ? result : 127;
+    if (result >= 101) {
+        result = 127;
+    }
+    return result;
 }

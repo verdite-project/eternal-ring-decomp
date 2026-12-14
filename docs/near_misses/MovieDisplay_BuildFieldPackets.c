@@ -1,9 +1,8 @@
 /*
- * MovieDisplay_BuildFieldPackets (0x1C6160): near 16 of 229.
+ * MovieDisplay_BuildFieldPackets (0x1C6160): near 16 of 229, registers only.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
-
 void MovieDisplay_BuildFieldPackets(
         MovieDisplay *display, u32 packet_start, u32 picture, s32 field) {
     s32 screen_rect[4];
@@ -12,7 +11,8 @@ void MovieDisplay_BuildFieldPackets(
     s32 mb_height = display->picture_height >> 4;
     s32 field_height = display->height / 2;
     s32 buffer_width = (display->width + 63) / 64;
-    s32 texture_base = ((field_height + 31) / 32) * (buffer_width * 64);
+    s32 stride = (display->width + 63) / 64 * 64;
+    s32 texture_base = (field_height + 31) / 32 * stride;
     s32 packet = (packet_start & EE_PHYSICAL_ADDRESS_MASK) | EE_UNCACHED_ALIAS;
     s32 x;
     s32 y;
