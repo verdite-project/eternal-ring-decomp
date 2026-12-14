@@ -341,7 +341,7 @@ void func_0016EBF8(void) {
                             D_01ADE978[i]->unk_30 = 0;
                         }
 
-                        func_001BCE20(0x1BBC, 0);
+                        Script_StartVm(0x1BBC, 0);
                     }
                 } else {
                     result = func_001765B0(0xC);

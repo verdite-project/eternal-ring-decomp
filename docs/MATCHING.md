@@ -1041,6 +1041,19 @@ statement it counts as one instruction for the short-loop padding above.
   counter (and a separate temp for a track's part index, then `part = n;`) took the function
   from 31 to 12 off; a fresh `strips` local gave retail's registers to the wrong pseudos.
 
+- **A counter incremented in each arm of an `if` outranks one incremented once after it.**
+  `Script_RunVmCommands` (`script/script_vm.c`) counts the active commands; retail keeps the
+  count in the second saved register, ahead of the opcode pointer and the loop counter. With one
+  `count++` after the dispatch it gets the last one (11 of 64 differ); written `if (opcode &
+  0x8000) { count++; } else { dispatch; count++; }` it matches (with a `count++` in each of the
+  three dispatch arms it outranks the command pointer instead). The references in the source
+  set the allocation priority, before reorg duplicates the increment into the delay slots.
+- **An operand loop indexed through the record keeps retail's address sums.**
+  `Script_IssueCommand` (`script/script_vm.c`) reads the operands with
+  `for (i = 0; i < count; i++) Script_ReadOperand(vm, code, &vm->cmds[slot].args[i]);`; with an
+  `ScriptArg *arg` stepped through the loop the command address is formed once and the operand
+  base from it (10 off), with the index gcc forms `vm + (slot * size + offset)` as retail.
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).

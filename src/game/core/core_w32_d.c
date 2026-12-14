@@ -22,7 +22,7 @@ void core_w32_d_reset_stage_and_spells(void) {
     Actor_UpdateRangeCallbacks();
     Ring_UpdateAccessoryFlags();
     stage_init_table[current_stage_id]();
-    func_001BCE20(0x7FFF, 0);
+    Script_StartVm(0x7FFF, 0);
     func_0012A320(current_stage_id);
     func_00121720();
     func_001220A0();

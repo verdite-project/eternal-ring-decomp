@@ -390,12 +390,8 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x1BCE20 | `func_001BCE20` | 292 | `script/script_vm.c` | near 9 of 73 | Start a script on a free VM: `if (vm == NULL)` gives `bnez` where retail has `bnel` with the load in the slot. | [func_001BCE20.c](near_misses/func_001BCE20.c) |
 | 0x1BCF68 | `func_001BCF68` | 72 | `script/script_vm.c` | exact, blocked by rule | First free command slot: falls off the end after `if (i == 16)` (retail returns `$2 = 16`, the compare constant). Rule 28 (clang `-Wreturn-type`). | [func_001BCF68.c](near_misses/func_001BCF68.c) |
-| 0x1BD158 | `func_001BD158` | 256 | `script/script_vm.c` | near 11 | Runs a VM's 16 commands: three registers rotate (command pointer, busy count, loop counter). | [func_001BD158.c](near_misses/func_001BD158.c) |
 | 0x1BD790 | `func_001BD790` | 812 | `script/script_vm.c` | near 144 | Script assignment expression. Retail if-converts the int `= operand` leaf (`xori` + `movz`) and the final int/float select; the draft branches. | [func_001BD790.c](near_misses/func_001BD790.c) |
-| 0x1BDEE8 | `func_001BDEE8` | 184 | `script/script_vm.c` | near 10 | Opcode 0x196: retail splits the code word in `$16` (`andi` first), saves `$31` before `$16`, other `addu` operand order. | [func_001BDEE8.c](near_misses/func_001BDEE8.c) |
-| 0x1BE250 | `func_001BE250` | 116 | `script/script_vm.c` | near 9 | Stop every VM: retail keeps `i` and `i + 1` in two registers. | [func_001BE250.c](near_misses/func_001BE250.c) |
 
 ## 0x1BE2C8-0x1C20E8: Script commands, CD archive reader, memory card screen
 

@@ -30,7 +30,47 @@ void Script_InitVms(u32 *code) {
     Script_BindModelTables();
 }
 
-INCLUDE_ASM(func_001BCE20);
+s32 Script_StartVm(s32 script_id, ModelInstance *target) {
+    u8 reserved[0x50]; /* unused: retail reserves the stack space */
+    ScriptVm *vm = NULL;
+    u32 i;
+    u32 word;
+    s32 arg;
+    u32 j;
+
+    (void)reserved;
+    for (i = 0; i < 24; i++) {
+        if (script_vm_contexts[i].script_id == 0) {
+            vm = &script_vm_contexts[i];
+            break;
+        }
+    }
+
+    if (vm == NULL) {
+        D_001FF990[0] = 1;
+
+        return 0;
+    }
+
+    vm->target = target;
+    vm->script_id = script_id;
+    vm->code = D_0035C550;
+    while (1) {
+        word = *vm->code;
+        arg = word & 0xFFFF;
+        if ((word >> 16) == 0x190 && arg == script_id) {
+            break;
+        }
+
+        vm->code = script_vm_skip_op(vm->code);
+    }
+
+    for (j = 0; j < 16; j++) {
+        vm->cmds[j].opcode = 0;
+    }
+
+    return i;
+}
 
 s32 script_vm_is_active(s32 slot_idx) {
     return script_vm_contexts[slot_idx].script_id != 0;
@@ -79,7 +119,7 @@ s32 func_001BD028(void) {
         if (vm->script_id != 0) {
             script_vm_current = vm;
             do {
-                if (func_001BD158(vm) != 0) {
+                if (Script_RunVmCommands(vm) != 0) {
                     break;
                 }
             } while (save_w41_a_step_vm(vm) != 0);
@@ -111,7 +151,42 @@ s32 func_001BD0C0(void) {
     return D_0035C54C;
 }
 
-INCLUDE_ASM(func_001BD158);
+s32 Script_RunVmCommands(ScriptVm *vm) {
+    ScriptCmd *slot;
+    s32 *active_ptr;
+    s32 count;
+    s32 i;
+
+    slot = vm->cmds;
+    count = 0;
+    active_ptr = &slot->opcode;
+    i = 15;
+    do {
+        s32 opcode = *active_ptr;
+
+        if (opcode != 0) {
+            if (opcode & 0x8000) {
+                count++;
+            } else {
+                if (opcode >= 0xC8) {
+                    D_0034CE30[opcode - 0xC8](slot);
+                } else if (opcode >= 0x64) {
+                    D_0034CCA0[opcode - 0x64](slot);
+                } else {
+                    D_0034CA10[opcode](slot);
+                }
+
+                count++;
+            }
+        }
+
+        slot++;
+        i--;
+        active_ptr += sizeof(ScriptCmd) / sizeof(s32);
+    } while (i >= 0);
+
+    return count;
+}
 
 s32 save_w41_a_update_slots(ScriptVm *script) {
     ScriptCmd *slot;
@@ -203,7 +278,7 @@ s32 save_w41_a_step_vm(ScriptVm *script) {
             break;
         default:
             running = cont;
-            code = func_001BDEE8(script, code);
+            code = Script_IssueCommand(script, code);
             result = 1;
             break;
         }
@@ -528,7 +603,23 @@ void save_w41_a_write_local_var(ScriptArg *src, ScriptVm *script, u32 packed, s3
     }
 }
 
-INCLUDE_ASM(func_001BDEE8);
+u32 *Script_IssueCommand(ScriptVm *vm, u32 *code) {
+    u32 word = *code++;
+    s32 count = word & 0xFFFF;
+    u32 opcode = word >> 16;
+    s32 slot = func_001BCF68(vm);
+    s32 i;
+
+    vm->cmds[slot].opcode = opcode;
+    for (i = 0; i < count; i++) {
+        Script_ReadOperand(vm, code, &vm->cmds[slot].args[i]);
+        code += 2;
+    }
+
+    Script_FillWords(&vm->cmds[slot].step, 8, 0);
+
+    return code;
+}
 
 u32 *func_001BDFA0(u32 *code, s32 arg) {
     MessageWindow *ext = &message_window;
@@ -623,7 +714,7 @@ void script_op_wait(ScriptCmd *cmd) {
 void script_op_run_async_task(ScriptCmd *cmd) {
     if (cmd->step == 0) {
         cmd->step = 1;
-        cmd->state = func_001BCE20(cmd->args[0].value.as_s32, 0);
+        cmd->state = Script_StartVm(cmd->args[0].value.as_s32, 0);
         if (cmd->args[1].value.as_s32 == 1) {
             cmd->opcode = 0;
         }
@@ -651,4 +742,16 @@ void func_001BE218(ScriptCmd *cmd) {
     }
 }
 
-INCLUDE_ASM(func_001BE250);
+void ScriptOp_StopAllVms(ScriptCmd *cmd) {
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 24; i++) {
+        script_vm_contexts[i].script_id = 0;
+        for (j = 0; j < 16; j++) {
+            script_vm_contexts[i].cmds[j].opcode = 0;
+        }
+    }
+
+    cmd->opcode = 0;
+}

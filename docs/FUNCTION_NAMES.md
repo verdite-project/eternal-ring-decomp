@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 156 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 160 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 388 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -705,6 +705,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-10 | `001091B8` | `func_001091B8` - -> `GifPrim_DrawWorldLine` 3 | projects two world points through world_view_matrix and sends a GIF line primitive (PRIM 1) with a colour per end and a depth bias added to z |
 | 2026-12-10 | `001082A0` | `func_001082A0` - -> `ModelPacket_SendToVu1` 2 | builds a VIF1 DMA chain that unpacks world_view_matrix, a light and a colour matrix and the fog terms into VU1 memory and calls the given packet, binds the model bone matrices into its packet, then starts VIF1 DMA |
 | 2026-12-10 | `00107F50` | `func_00107F50` - -> `ModelPacket_SendToVu1WithVectors` 2 | the ModelPacket_SendToVu1 chain with the caller view matrix, two more vectors unpacked at VU1 0x40 and 0x41 and the stage fog vector by reference |
+| 2026-12-14 | `001BCE20` | `func_001BCE20` - -> `Script_StartVm` 3 | Takes the first VM with no script, sets its target and script id, walks the code to the 0x190 label whose operand is the id and clears its 16 commands; returns the VM index (callers start stage and model scripts with it). |
+| 2026-12-14 | `001BD158` | `func_001BD158` - -> `Script_RunVmCommands` 3 | Calls every non-paused command of a VM (opcode without bit 0x8000) through the three opcode handler tables and returns how many commands are active. |
+| 2026-12-14 | `001BDEE8` | `func_001BDEE8` - -> `Script_IssueCommand` 3 | Reads a command word (opcode high half, operand count low half), takes a free command slot, reads the operands into it and clears its step and state; the step loop calls it for every opcode it does not handle itself. |
+| 2026-12-14 | `001BE250` | `func_001BE250` - -> `ScriptOp_StopAllVms` 3 | Command handler (clears its own opcode) that clears the script id and every command opcode of all 24 VMs. |
 
 ## Functions
 
@@ -2823,8 +2827,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BCD30` | player_add_mp | 0 | inherited from the handover, not reviewed |
 | `001BCD68` | Script_FillWords | 3 | stores the value into count consecutive words; the script VM clears a command slot and its work area with it |
 | `001BCDA0` | Script_InitVms | 3 | points every script VM at the given code, clears its script id and first command, resets the run counter and rebinds the variable tables |
+| `001BCE20` | Script_StartVm | 3 | Takes the first VM with no script, sets its target and script id, walks the code to the 0x190 label whose operand is the id and clears its 16 commands; returns the VM index (callers start stage and model scripts with it). |
 | `001BCF48` | script_vm_is_active | 0 | inherited from the handover, not reviewed |
 | `001BCFB0` | script_vm_skip_op | 0 | inherited from the handover, not reviewed |
+| `001BD158` | Script_RunVmCommands | 3 | Calls every non-paused command of a VM (opcode without bit 0x8000) through the three opcode handler tables and returns how many commands are active. |
 | `001BD258` | save_w41_a_update_slots | 0 | inherited from the handover, not reviewed |
 | `001BD370` | save_w41_a_step_vm | 0 | inherited from the handover, not reviewed |
 | `001BD4C0` | Script_EvalCondition | 3 | evaluates the count comparisons of a script condition (float when either operand has type 6), joins them with or (mode 0) or and, stores the code pointer and returns the jump offset when false |
@@ -2836,12 +2842,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BDD80` | save_w41_a_write_global_var | 0 | inherited from the handover, not reviewed |
 | `001BDDF8` | save_w41_a_write_cur_local_var | 0 | inherited from the handover, not reviewed |
 | `001BDE70` | save_w41_a_write_local_var | 0 | inherited from the handover, not reviewed |
+| `001BDEE8` | Script_IssueCommand | 3 | Reads a command word (opcode high half, operand count low half), takes a free command slot, reads the operands into it and clears its step and state; the step loop calls it for every opcode it does not handle itself. |
 | `001BE018` | save_w32_j_write_target_s32 | 0 | inherited from the handover, not reviewed |
 | `001BE0B0` | save_w32_j_write_target_f32 | 0 | inherited from the handover, not reviewed |
 | `001BE150` | script_op_nop | 0 | inherited from the handover, not reviewed |
 | `001BE158` | script_op_wait | 0 | inherited from the handover, not reviewed |
 | `001BE178` | script_op_run_async_task | 0 | inherited from the handover, not reviewed |
 | `001BE1E0` | script_op_reset_state | 0 | inherited from the handover, not reviewed |
+| `001BE250` | ScriptOp_StopAllVms | 3 | Command handler (clears its own opcode) that clears the script id and every command opcode of all 24 VMs. |
 | `001BE2C8` | script_op_set_pair | 0 | inherited from the handover, not reviewed |
 | `001BE2F8` | script_op_set_packed_pair | 0 | inherited from the handover, not reviewed |
 | `001BE338` | script_op_get_packed_pair | 0 | inherited from the handover, not reviewed |

@@ -33,7 +33,7 @@ void Stage_Update(void) {
                 if (player_render_work.unk_160 != 0xFF) {
                     model = player_render_work.unk_F8;
                     if (model->info->unk_6C != 0) {
-                        func_001BCE20(model->info->unk_6C, model);
+                        Script_StartVm(model->info->unk_6C, model);
                     } else {
                         player_render_work.unk_162 = 0;
                         game_work_state.clock_pause_b = 1;
@@ -42,7 +42,7 @@ void Stage_Update(void) {
                 } else {
                     model = player_render_work.unk_F8;
                     if (model != NULL && model->info->unk_6C != 0) {
-                        func_001BCE20(model->info->unk_6C, model);
+                        Script_StartVm(model->info->unk_6C, model);
                     }
                 }
             }
