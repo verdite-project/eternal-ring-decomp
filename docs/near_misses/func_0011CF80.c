@@ -1,5 +1,5 @@
 /*
- * func_0011CF80 (0x11CF80): near 159 of 666 (117 after aligning).
+ * func_0011CF80 (0x11CF80): near 155 of 666 (111 after aligning).
  * Best attempt so far, kept for reference; not part of the build (docs/NEAR_MISSES.md
  * says how to try it).
  */
@@ -135,7 +135,8 @@ void func_0011CF80(void) {
             n--;
             dst += 3;
         } while (n != 0);
-        n = hmd->vert_count % 3;
+        n = hmd->vert_count;
+        n %= 3u;
         groups = hmd->group_count;
         p.group = hmd->groups;
         n--;
@@ -204,7 +205,8 @@ void func_0011CF80(void) {
         Vu0_LoadMatrix(model->world_mat);
         dst = COLLISION_VERTS;
         src = hmd->verts;
-        n = hmd->vert_count / 3;
+        n = hmd->vert_count;
+        n /= 3u;
         n--;
         while (n != -1) {
             EE_PREFETCH(0, src + 3);

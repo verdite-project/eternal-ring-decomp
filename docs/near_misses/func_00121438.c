@@ -1,5 +1,5 @@
 /*
- * func_00121438 (0x121438): near 14 of 186 (15 after aligning).
+ * func_00121438 (0x121438): near 11 of 186 (14 after aligning).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
@@ -63,7 +63,8 @@ s32 func_00121438(f32 *pos, f32 *out_y) {
             n--;
             q.vert += 3;
         } while (n != 0);
-        n = hmd->vert_count % 3;
+        n = hmd->vert_count;
+        n %= 3u;
         groups = hmd->group_count;
         p.group = hmd->groups;
         n--;

@@ -1,5 +1,5 @@
 /*
- * func_00120EF0 (0x120EF0): near 268 of 337 (67 after aligning; the draft is 334 long).
+ * func_00120EF0 (0x120EF0): near 271 of 337 (67 after aligning when drafted; the draft is 334 long).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */

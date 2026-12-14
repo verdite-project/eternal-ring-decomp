@@ -1,5 +1,5 @@
 /*
- * func_001220A0 (0x1220A0): near 238 of 312 (148 after aligning; the draft is 306 long).
+ * func_001220A0 (0x1220A0): near 244 of 312 (148 after aligning when drafted; the draft is 306 long).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */

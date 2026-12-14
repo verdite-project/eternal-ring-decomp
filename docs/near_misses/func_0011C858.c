@@ -1,5 +1,5 @@
 /*
- * func_0011C858 (0x11C858): near 72.
+ * func_0011C858 (0x11C858): near 68.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
@@ -37,7 +37,7 @@ void func_0011C858(void) {
             Matrix_Multiply(&weapon->bones[i], weapon->world_mat, &weapon->bones[i]);
         }
         LightMatrix_BuildScaled(weapon, light_mat, color_mat);
-        ModelPacket_BindBoneMatrices(weapon);
+        CALL_UNPROTOTYPED(s32, ModelPacket_BindBoneMatrices, (ModelInstance *))(weapon);
         frame = weapon->anim_bank->frame_timer;
         func_00113ED8(weapon, player_render_work.model_data[3], (f32 *)(D_0035B8CC + frame * 32), 0);
         func_00113ED8(weapon, player_render_work.model_data[3], (f32 *)(D_0035B8CC + frame * 32 + 0x10), 1);

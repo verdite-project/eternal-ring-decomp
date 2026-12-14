@@ -1,5 +1,5 @@
 /*
- * func_0011D9E0 (0x11D9E0): near 163 of 682 (115 after aligning; the draft is 684 long).
+ * func_0011D9E0 (0x11D9E0): near 159 of 682 (109 after aligning; the draft is 684 long).
  * Best attempt so far, kept for reference; not part of the build (docs/NEAR_MISSES.md
  * says how to try it).
  */
@@ -142,7 +142,8 @@ void func_0011D9E0(void) {
             n--;
             dst += 3;
         } while (n != 0);
-        n = hmd->vert_count % 3;
+        n = hmd->vert_count;
+        n %= 3u;
         groups = hmd->group_count;
         p.group = hmd->groups;
         n--;
@@ -214,7 +215,8 @@ void func_0011D9E0(void) {
         Vu0_LoadMatrix(model->world_mat);
         dst = COLLISION_VERTS;
         src = hmd->verts;
-        n = hmd->vert_count / 3;
+        n = hmd->vert_count;
+        n /= 3u;
         n--;
         while (n != -1) {
             EE_PREFETCH(0, src + 3);

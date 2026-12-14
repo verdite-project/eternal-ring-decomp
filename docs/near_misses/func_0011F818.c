@@ -1,10 +1,11 @@
 /*
- * func_0011F818 (0x11F818): near 1105 of 1228 (537 after aligning).
+ * func_0011F818 (0x11F818): near 1104 of 1228 (537 after aligning when drafted).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
 #include "ee_cache.h"
 #include "game_work.h"
+#include "game/collision.h"
 #include "game/core.h"
 #include "game/gfx.h"
 #include "game/math.h"
@@ -12,7 +13,6 @@
 
 extern ModelInstance player_actor_data;
 extern ActorCtrl *D_01ADDE60[];
-void func_00122FD8(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 radius, f32 height, f32 *pos);
 
 void func_0011F818(void) {
     s32 k;
@@ -110,7 +110,7 @@ void func_0011F818(void) {
                     continue;
                 }
                 COLLISION_RESULT->hit = 0;
-                core_w45_d_cylinder_cylinder(actor->pos, player_actor_data.pos, radius, height,
+                core_w45_d_cylinder_cylinder(actor->pos, radius, height, player_actor_data.pos,
                         player_actor_data.radius, player_actor_data.height);
                 if (COLLISION_HIT == 0) {
                     continue;
@@ -140,7 +140,7 @@ void func_0011F818(void) {
                     continue;
                 }
                 COLLISION_RESULT->hit = 0;
-                core_w45_d_cylinder_cylinder(actor->pos, other->pos, radius, height, other->radius, other->height);
+                core_w45_d_cylinder_cylinder(actor->pos, radius, height, other->pos, other->radius, other->height);
                 if (COLLISION_HIT == 0) {
                     continue;
                 }
@@ -227,7 +227,7 @@ void func_0011F818(void) {
                     if (entry->color[0] == 0xFF) {
                         pos[1] = actor->pos[1];
                         do {
-                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, radius, height, pos);
+                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
                             if (COLLISION_HIT != 0) {
                                 push[0] = pos[0] - COLLISION_POINT(0);
                                 push[1] = 0.0f;
@@ -269,7 +269,7 @@ void func_0011F818(void) {
                     if (entry->color[0] == 0xFF) {
                         pos[1] = actor->pos[1];
                         do {
-                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, radius, height, pos);
+                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
                             if (COLLISION_HIT != 0) {
                                 push[0] = pos[0] - COLLISION_POINT(0);
                                 push[1] = 0.0f;
@@ -387,7 +387,7 @@ void func_0011F818(void) {
                     if (entry->color[0] == 0xFF) {
                         pos[1] = actor->pos[1];
                         do {
-                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, radius, height, pos);
+                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
                             if (COLLISION_HIT != 0) {
                                 push[0] = pos[0] - COLLISION_POINT(0);
                                 push[1] = 0.0f;
@@ -428,7 +428,7 @@ void func_0011F818(void) {
                     if (entry->color[0] == 0xFF) {
                         pos[1] = actor->pos[1];
                         do {
-                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, radius, height, pos);
+                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
                             if (COLLISION_HIT != 0) {
                                 push[0] = pos[0] - COLLISION_POINT(0);
                                 push[1] = 0.0f;
