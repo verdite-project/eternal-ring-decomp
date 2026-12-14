@@ -1,5 +1,5 @@
 /*
- * func_0016D7A8 (0x16D7A8): near 4 of 173.
+ * func_0016D7A8 (0x16D7A8): exact, blocked by rule.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
@@ -9,8 +9,9 @@ void func_0016D7A8(s32 frame, s32 pos_x, s32 pos_y, s32 value) {
     f32 tex_uv[4];
     f32 fill_u;
     s32 fill_width;
+    s32 *y_ref;
 
-    func_00110748(0, 1, 0, 1, 0, 1);
+    GsState_SetAlpha(0, 1, 0, 1, 0, 1);
     fill_u = (f32)value * 0.999f * 0.03125f;
     fill_width = value * 208 / 32;
     coords[0][3] = 0;
@@ -34,6 +35,7 @@ void func_0016D7A8(s32 frame, s32 pos_x, s32 pos_y, s32 value) {
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 
+    y_ref = &pos_y;
     func_00166410(0x25, 0, 0);
     rgba[2] = 0x80;
     rgba[1] = 0x80;
@@ -54,7 +56,7 @@ void func_0016D7A8(s32 frame, s32 pos_x, s32 pos_y, s32 value) {
     }
 
     coords[0][0] = (pos_x + GS_SCREEN_ORIGIN_X) * 16;
-    coords[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y) * 16;
+    coords[0][1] = (*y_ref + GS_SCREEN_ORIGIN_Y) * 16;
     coords[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 256) * 16;
     coords[1][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 16) * 16;
     func_00178700(rgba, coords, 0x40078805A1306640ULL, tex_uv, 0x302B4000, 1);

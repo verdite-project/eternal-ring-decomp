@@ -1,5 +1,5 @@
 /*
- * func_00166BE8 (0x166BE8): near 3 of 57.
+ * func_00166BE8 (0x166BE8): exact, blocked by rule.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
@@ -46,5 +46,4 @@ s32 func_00166BE8(s32 item_id) {
     if (item_id == 0x64) {
         return 13;
     }
-    return 100;
 }

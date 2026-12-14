@@ -1,5 +1,5 @@
 /*
- * func_00187BD8 (0x187BD8): near 11 of 232.
+ * func_00187BD8 (0x187BD8): near 9 of 232.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * The file holds more than this function (a whole unit or its neighbours).
@@ -56,13 +56,13 @@ void func_00187BD8(Spell *spell) {
     }
 
     effect_particle_extra.unk_10 = 0.0f;
-    zero = effect_particle_extra.unk_10;
     effect_particle_params.life = 8;
     effect_particle_params.fade = 4;
     effect_particle_params.ctrl = 0;
     effect_particle_extra.color[0] = 160.0f;
     effect_particle_extra.color[1] = 176.0f;
     effect_particle_extra.color[2] = 192.0f;
+    zero = effect_particle_extra.unk_10;
     rot[0] = rot[1] = rot[2] = zero;
     scale.vec[0] = zero;
     color.vec[2] = 96.0f;
