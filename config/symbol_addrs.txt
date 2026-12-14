@@ -1968,6 +1968,7 @@ Particle_InitChain = 0x0015BAA8; // type:func
 Particle_UpdateChain = 0x0015BAE0; // type:func
 Particle_PickChainTurn = 0x0015BE00; // type:func
 Particle_InitDrop = 0x0015C020; // type:func
+Particle_UpdateDrop = 0x0015C0E0; // type:func
 enemy_act_a_init_fall_fade = 0x0015C510; // type:func
 enemy_act_a_update_fall_fade = 0x0015C5E0; // type:func
 enemy_act_a_init_scale_pulse = 0x0015C6C0; // type:func

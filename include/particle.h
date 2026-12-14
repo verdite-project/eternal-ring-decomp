@@ -126,7 +126,8 @@ typedef struct {
 } ParticleWorkGoal;
 
 /* Kinds that fall from a height to a floor and burst there: the frames since launch, the
-   floor height, the launch speed and the velocity it gives along pitch_idx and yaw_idx. */
+   floor height, the launch speed and the velocity it gives along pitch_idx and yaw_idx, and the
+   colour they brighten toward near the floor. */
 typedef struct {
     u8 pad_00[0x5C];
     s32 floor_y;
@@ -134,7 +135,8 @@ typedef struct {
     u8 pad_64[0xC];
     f32 speed;
     f32 vel[3];
-    u8 pad_80[0x10];
+    u8 pad_80[4];
+    f32 glow_color[3];
 } ParticleWorkDrop;
 
 /* Kinds that grow as a chain of segments, each spawning the next one at a random turn from

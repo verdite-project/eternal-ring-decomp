@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 173 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 411 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 412 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -746,6 +746,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001038F8` | `func_001038F8` - -> `Model_ParseOmd` 3 | Model_LoadOmdFile hands it the OMD file buffer; it reads the part count from the OMD header, binds the slot and part definition arrays, builds the bone matrices and returns the end of the file. |
 | 2026-12-14 | `00103A28` | `func_00103A28` - -> `Model_ParseOmdKeepPartDefs` 3 | Same OMD header walk as Model_ParseOmd but it skips the file part definitions and builds the bones from the part definitions the model already has. |
 | 2026-12-14 | `00131930` | `func_00131930` - -> `Actor_InitCtrl` 3 | binds the controller to its model, resets the bone animation state, clears the handlers and queues the entity id start step |
+| 2026-12-14 | `0015C0E0` | `func_0015C0E0` - -> `Particle_UpdateDrop` 2 | update callback of particle kind 29 (Particle_InitDrop sets its velocity): falls by that velocity and, past the floor height, spawns spell 0x26 and a splash particle, then fades the colour |
 
 ## Functions
 
@@ -2042,6 +2043,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015BAE0` | Particle_UpdateChain | 2 | kind 28 update: on the last frame while segments_left > 0 it picks a turn, spawns kind 28 again one segment length further along pitch and yaw with segments_left - 1, sometimes twice; afterwards it fades the colour over the last 30 frames |
 | `0015BE00` | Particle_PickChainTurn | 2 | draws the next segment pitch and yaw of a chain particle within the spread, wraps them to -PI..PI and pulls a turn inside the turn window halfway back to the previous angle; called by the chain update before it spawns the next segment |
 | `0015C020` | Particle_InitDrop | 2 | init callback of particle kind 29: clears the frame count and sets the horizontal velocity from speed, pitch and yaw; its update falls to the floor height and spawns the burst |
+| `0015C0E0` | Particle_UpdateDrop | 2 | update callback of particle kind 29 (Particle_InitDrop sets its velocity): falls by that velocity and, past the floor height, spawns spell 0x26 and a splash particle, then fades the colour |
 | `0015C510` | enemy_act_a_init_fall_fade | 0 | inherited from the handover, not reviewed |
 | `0015C5E0` | enemy_act_a_update_fall_fade | 0 | inherited from the handover, not reviewed |
 | `0015C6C0` | enemy_act_a_init_scale_pulse | 0 | inherited from the handover, not reviewed |
