@@ -1,5 +1,5 @@
 /*
- * func_001BA848 (0x1BA848): near 12 of 54 (src/game/player/player_frame.c).
+ * func_001BA848 (0x1BA848): near 42 of 54 (src/game/player/player_frame.c).
  * Best attempt so far, kept for reference; not part of the build.
  */
 #include "common.h"

@@ -1,5 +1,5 @@
 /*
- * func_00127868 (0x127868): near 294 of 367 (69 aligned).
+ * func_00127868 (0x127868): near 296 of 367 (73 aligned).
  * Best attempt so far, kept for reference; not part of the build
  * (the function is INCLUDE_ASM in map/stage_effect_hooks.c, which defines its data).
  */
