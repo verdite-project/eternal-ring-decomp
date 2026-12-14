@@ -490,6 +490,8 @@ extern u64 D_0035B940;
 void func_00106230(ModelInstance *model, s32 arg);
 void func_0010A530(ModelInstance *model, f32 *color);
 s32 func_00109FD8(ModelInstance *model, f32 *color);
+s32 func_00109738(ModelInstance *model, f32 *color);
+void func_00109B88(ModelInstance *model, f32 *color);
 s32 func_00108798(s32 *color, sceVu0IVECTOR *verts, u64 tex0, void *work, u32 arg);
 void LightMatrix_Build(ModelInstance *model, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);

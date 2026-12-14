@@ -112,7 +112,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x10B188 | `func_0010B188` | 3,848 | not in a unit yet | not attempted | 3.8 KB shadow strip draw (called per visible caster by func_001198E8). Needs `pref` (rule 23). | - |
 | 0x10C090 | `func_0010C090` | 1,072 | not in a unit yet | not attempted | Needs `pref` (rule 23). | - |
 | 0x10E468 | `func_0010E468` | 232 | `gfx/screen_overlay.c` | near 48 of 58 | Afterimage sprite: retail branches for the `u64` TEX0 choice where the draft uses `movz`. | [func_0010E468.c](near_misses/func_0010E468.c) |
-| 0x10E690 | `func_0010E690` | 1,420 | `effect/particle_draw.c` | not attempted | Particle draw helper in effect/particle_draw.c. Needs `pref` (rule 23). | - |
 | 0x10FB18 | `func_0010FB18` | 776 | not in a unit yet | near 153 of 194 | VMD point cull (no reference to it on the disc: dead code). Loop 1 hoists every scratchpad address; retail keeps a `lui` per access. `goto` loops, `volatile` and `count +=` forms tried. Needs a VU0 batch projection macro without a memory clobber. | [func_0010FB18.c](near_misses/func_0010FB18.c) [headers](near_misses/func_0010FB18.headers.diff) |
 | 0x110588 | `func_00110588` | 236 | `gfx/gs_state.c` | near 49 of 61 | GS state setter: store scheduling. The draft holds it together with func_00110678. | [func_00110588.c](near_misses/func_00110588.c) |
 | 0x110678 | `func_00110678` | 204 | `gfx/gs_state.c` | near 39 of 51 | GS state setter: store scheduling; 24 block orders change nothing. | [func_00110678.c](near_misses/func_00110678.c) |
