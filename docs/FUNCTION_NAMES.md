@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 170 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 403 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 408 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 

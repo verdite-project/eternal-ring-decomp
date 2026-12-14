@@ -15,6 +15,7 @@
 #include "game/input.h"
 #include "game/item.h"
 #include "game/map.h"
+#include "game/player.h"
 #include "game/ring.h"
 #include "game/save.h"
 #include "game/sound.h"
@@ -28,7 +29,6 @@ void func_00119FE0(void);
 void func_0011E488(void);
 void func_0011F818(void);
 void func_001245A8(void);
-s32 func_00124BE8(GameWork *work);
 s32 func_001750F0(void);
 void func_00178C60(GameWork *work);
 void func_0017DA70(void);
@@ -257,7 +257,7 @@ int main(void) {
             }
             if (game_work_state.cam_anchor_flag_b == 0) {
                 *(s32 *)&game_work_state.pad_168[0x98] = MessageWindow_Update();
-            } else if (game_work_state.cam_anchor_flag_b == 2 && func_00124BE8(&game_work_state) != 0) {
+            } else if (game_work_state.cam_anchor_flag_b == 2 && CALL_UNPROTOTYPED(s32, Player_UpdateItemPickup, (GameWork *))(&game_work_state) != 0) {
                 game_work_state.clock_pause_b = 0;
                 game_work_state.cam_anchor_flag_b = 0;
             }
