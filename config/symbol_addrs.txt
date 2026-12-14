@@ -713,6 +713,8 @@ Model_ParseTp2ToArena = 0x001036D0; // type:func
 Model_AllocPartNodes = 0x001037F8; // type:func (16-byte aligns arena pointer and assigns part node array)
 Model_ResetTransform = 0x00103848; // type:func (resets model position and rotation vectors to origin with w=1)
 Model_LoadOmdFile = 0x00103878; // type:func (guards and parses OMD hierarchy/slot buffer into instance)
+Model_ParseOmd = 0x001038F8; // type:func
+Model_ParseOmdKeepPartDefs = 0x00103A28; // type:func
 Model_BindSubOmd = 0x00103B50; // type:func (binds secondary OMD slot table and packet bounds into model instance)
 Model_LoadOmdHeaderOnlyFile = 0x00103BA0; // type:func (guards and binds OMD header/slot table into model instance)
 Model_BindOmdHeaderOnly = 0x00103C20; // type:func (binds OMD slot table and part defs without copying transforms)

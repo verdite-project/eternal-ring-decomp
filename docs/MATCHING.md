@@ -1071,6 +1071,20 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   with a union of record pointers (`ModelOmdCursor`: `cursor.parts++` to skip a record, then
   `cursor.parts->part_count`) gives retail's separate load and `addiu`; a `u8 *` set to
   `data + 8` folds the offset into the load. Example: `Model_ParseOp2` (`gfx/model_omd_bind.c`).
+- **Copies of one pointer stay apart when the copy outlives the original.** cse names a class
+  of equal registers after the member whose last use comes latest, and every read in the block
+  goes through that one. `Model_ParseOmd` (`gfx/model_alloc.c`) keeps the data pointer, the
+  union cursor and the header pointer in three saved registers, with the header read through the
+  cursor and the cursor stepped in place: that comes from ending with `cursor.byte = data +
+  header->total_size; return cursor.byte;`, which makes the cursor the last-used copy. With
+  `return data + header->total_size;` the parameter outlives both copies, cse folds them into
+  it, and gcse then rewrites the cursor steps from the parameter (37 of 75 off, 70
+  instructions). `Model_ParseOmdKeepPartDefs` (same unit) is the same.
+- **An unused return value still moves the registers after the call.** The part loops of
+  `Model_ParseOmd` and `Model_ParseOmdKeepPartDefs` call `ModelXform_BuildPartMatrix`, which
+  returns nothing, as if it returned an `int` (`CALL_UNPROTOTYPED`, as in
+  `effect/particle_draw.c`): with the `void` prototype the loop test after the call takes `$2`
+  where retail takes `$3`.
 - **A loop bound re-read through the array gives the reversed counter and a second read.**
   Writing the inner bound as `model->part_defs[i].strip_count` (not through the `part` local)
   gave retail's countdown and its second read of the count. Index into `model->bones[i]`

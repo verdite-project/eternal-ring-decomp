@@ -383,6 +383,8 @@ void func_00110678(void);
 u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model);
 void Model_ResetTransform(ModelInstance *model);
 u8 *Model_LoadOmdFile(char *filename, u8 *buf, ModelInstance *model, s32 skip_alloc);
+u8 *Model_ParseOmd(u8 *data, ModelInstance *model, s32 skip_alloc);
+u8 *Model_ParseOmdKeepPartDefs(u8 *data, ModelInstance *model, s32 skip_alloc);
 void ModelXform_BuildInstanceMatrix(ModelInstance *inst);
 void ModelXform_BuildPlanarMatrix(ModelInstance *inst);
 void ModelXform_BuildShadowViewMatrix(ModelInstance *inst);

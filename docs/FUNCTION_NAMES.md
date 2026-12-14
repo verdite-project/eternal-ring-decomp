@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 170 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 172 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 411 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -743,6 +743,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0015B180` | `func_0015B180` - -> `Particle_InitRingBurst` 2 | Sets up the ring-burst work that Particle_UpdateRingBurst reads each frame: the pitch from rot[0], the radius and its growth over the duration, and the colour step per frame. |
 | 2026-12-14 | `0015B250` | `func_0015B250` - -> `Particle_UpdateRingBurst` 2 | Per-frame update of the ring-burst particle that Particle_InitRingBurst sets up: grows the radius, steps the colour, faces the camera and spawns eight particles of its spawn_kind around the ring. |
 | 2026-12-14 | `001BA920` | `func_001BA920` - -> `Player_PoisonWobble` 2 | Its only caller runs it while status_timers[0] (poison) is nonzero; it rolls the camera on a 128-frame cycle of that timer, takes 2 HP at each peak and tints the screen |
+| 2026-12-14 | `001038F8` | `func_001038F8` - -> `Model_ParseOmd` 3 | Model_LoadOmdFile hands it the OMD file buffer; it reads the part count from the OMD header, binds the slot and part definition arrays, builds the bone matrices and returns the end of the file. |
+| 2026-12-14 | `00103A28` | `func_00103A28` - -> `Model_ParseOmdKeepPartDefs` 3 | Same OMD header walk as Model_ParseOmd but it skips the file part definitions and builds the bones from the part definitions the model already has. |
 
 ## Functions
 
@@ -784,6 +786,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001037F8` | Model_AllocPartNodes | 0 | inherited from the handover, not reviewed (handover note: 16-byte aligns arena pointer and assigns part node array) |
 | `00103848` | Model_ResetTransform | 0 | inherited from the handover, not reviewed (handover note: resets model position and rotation vectors to origin with w=1) |
 | `00103878` | Model_LoadOmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and parses OMD hierarchy/slot buffer into instance) |
+| `001038F8` | Model_ParseOmd | 3 | Model_LoadOmdFile hands it the OMD file buffer; it reads the part count from the OMD header, binds the slot and part definition arrays, builds the bone matrices and returns the end of the file. |
+| `00103A28` | Model_ParseOmdKeepPartDefs | 3 | Same OMD header walk as Model_ParseOmd but it skips the file part definitions and builds the bones from the part definitions the model already has. |
 | `00103B50` | Model_BindSubOmd | 0 | inherited from the handover, not reviewed (handover note: binds secondary OMD slot table and packet bounds into model instance) |
 | `00103BA0` | Model_LoadOmdHeaderOnlyFile | 0 | inherited from the handover, not reviewed (handover note: guards and binds OMD header/slot table into model instance) |
 | `00103C20` | Model_BindOmdHeaderOnly | 0 | inherited from the handover, not reviewed (handover note: binds OMD slot table and part defs without copying transforms) |

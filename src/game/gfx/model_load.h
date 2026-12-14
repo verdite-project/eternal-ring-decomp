@@ -7,6 +7,4 @@
 
 extern const char D_0035B918[];
 extern const char D_003540E0[];
-
-extern u8 *func_001038F8(u8 *data, ModelInstance *model, s32 skip_alloc);
 #endif

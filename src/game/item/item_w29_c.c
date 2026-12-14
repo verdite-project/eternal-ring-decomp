@@ -17,7 +17,7 @@ void item_w29_c_init_stage_model(ModelInstance *model, u8 *model_buf, s32 anim_s
 
     (void)reserved;
     player_render_work.model_data = model_buf;
-    tex_data = core_w28_a_bind_anim_pack_static(func_001038F8(model_buf + 0x100, model, 1), model);
+    tex_data = core_w28_a_bind_anim_pack_static(Model_ParseOmd(model_buf + 0x100, model, 1), model);
     D_0035B8CC = tex_data;
     Texture_UploadTable(tex_data, 1);
     core_w29_a_set_packet_prim_bits(model, model->omd_packet_end, 0xC0000);
