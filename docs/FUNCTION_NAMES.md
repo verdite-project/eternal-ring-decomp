@@ -11,7 +11,9 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 166 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 398 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 398 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -725,6 +727,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0011CB58` | `func_0011CB58` - -> `Player_StepDeathCamera` 2 | Forces the hp to 0, lowers the eye height every frame, swings the camera pitch towards HALF_PI and rebuilds the view matrices; the per-frame player update runs it in place of the controls. |
 | 2026-12-14 | `00177098` | `func_00177098` - -> `MenuParticle_DrawAll` 2 | Walks the 0x800-entry menu particle pool, projects each active particle and writes its colour and screen position into a GIF point packet, retiring particles whose timer reached zero |
 | 2026-12-14 | `0016A808` | `func_0016A808` - -> `StatusPanel_DrawElementPowers` 2 | Prints each of the seven element names with its game_work_state.elem_power value and, when asked to preview, the ring_menu_buffer value with an arrow in colour 5 (higher) or 6 (lower). |
+| 2026-12-14 | `001746C0` | `func_001746C0` - -> `ControllerMenu_Update` 3 | Draws the Controller Configuration screen: shows the button_config option name with left/right arrows, steps game_work_state.button_config with the pad and returns to the ring menu on cancel. |
 
 ## Functions
 
@@ -2191,6 +2194,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00173738` | WeaponsMenu_Update | 2 | draws the Weapons title, lists sound_w49_a_build_ring_list(0) entries by ring_info_table name and shows the element panel |
 | `00173A20` | OptionsMenu_Update | 3 | Draws the Options screen: walk effect, vibration, analog buttons and sensitivity, ring display, gauge visibility. |
 | `001741C8` | SoundMenu_Update | 3 | Draws the Sound Settings screen: stereo/mono output and the BGM and sound-effect volume bars. |
+| `001746C0` | ControllerMenu_Update | 3 | Draws the Controller Configuration screen: shows the button_config option name with left/right arrows, steps game_work_state.button_config with the pad and returns to the ring menu on cancel. |
 | `001748E0` | LoadMenu_PickCard | 2 | draws the Load Data title, opens list menu 6 and stores the chosen memory card port before switching to the load screen |
 | `00174AD0` | LoadMenu_Run | 2 | draws Load Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 1) / McSave_UpdateScreen |
 | `00174C30` | SaveMenu_PickCard | 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |

@@ -2138,6 +2138,7 @@ MagGemMenu_Update = 0x001734F8; // type:func
 WeaponsMenu_Update = 0x00173738; // type:func
 OptionsMenu_Update = 0x00173A20; // type:func
 SoundMenu_Update = 0x001741C8; // type:func
+ControllerMenu_Update = 0x001746C0; // type:func
 LoadMenu_PickCard = 0x001748E0; // type:func
 LoadMenu_Run = 0x00174AD0; // type:func
 SaveMenu_PickCard = 0x00174C30; // type:func

@@ -145,6 +145,7 @@ void RingsMenu_Update(void);
 void WeaponsMenu_Update(void);
 void OptionsMenu_Update(void);
 void SoundMenu_Update(void);
+void ControllerMenu_Update(void);
 void LoadMenu_PickCard(void);
 void LoadMenu_Run(void);
 void SaveMenu_PickCard(void);

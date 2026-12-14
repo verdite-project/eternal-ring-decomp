@@ -764,7 +764,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `SoundMenu_Update` (`ui/status_panel.c`): with the `if (a >= 16) a = 32 - a;` form gcc keeps
   the menu work address in a saved register from the first load (100 off); the ternary into a
   second variable and the result back into the first matches. The gem shop screen in
-  `ui/load_save_shop.c` has the same head.
+  `ui/load_save_shop.c` has the same head. `ControllerMenu_Update` (same file) branches instead
+  (`beqz`/`b`) and keeps the remainder apart from the loaded count and the quotient: it matches
+  with `ring_menu_work.frame_count % 32` written out in the test and in both arms; the remainder
+  in a local first is 7 of 136 off (the quotient takes the remainder's register).
 - **Two lines drawn in every case of a help-text `switch` are two direct calls per case.**
   `OptionsMenu_Update` and `SoundMenu_Update`: retail has one shared tail call for the second
   line; that is gcc cross-jumping identical tails, not a shared `text` variable (which moves the
