@@ -96,6 +96,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   into a register. `Particle_UpdateFlyDrop` (`particle_fly_drop.c`) keeps retail's two `jal`
   and 0x10 frame with `Particle **self = &particle;` and one call through `*self`; an unused
   local array also stops the tail calls but gives a 0x20 frame.
+- **An explicit `return;` after a call in the last arm of an `if`/`else if` chain can cost
+  the tail call.** `Sound_StepBgmSlot` (`sound_bgm_cycle.c`) ends each of its three mode arms
+  with `SoundDriver_PlaySequence`; with a `return;` after each call the last arm kept `jal`
+  plus the shared epilogue (13 of 91 off), without them all three are `j`.
 - **A float parameter takes no integer argument slot.** Under this EABI floats go in `$f12`
   upwards whatever their position among the integer parameters, so a wrapper forwards one
   without a single instruction. `entity_motion_op_b890` (`entity_ops3.c`) takes a trailing

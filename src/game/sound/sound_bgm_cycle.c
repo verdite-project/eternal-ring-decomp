@@ -64,4 +64,37 @@ void Sound_UpdateBgm(void) {
     }
 }
 
-INCLUDE_ASM(func_00163E50);
+void Sound_StepBgmSlot(s32 step) {
+    s32 mode;
+
+    if (SoundDriver_IsSequencePlaying(bgm_driver_state->seq_ids[bgm_driver_state->current_slot]) !=
+            0) {
+        SoundDriver_StopSequence(bgm_driver_state->seq_ids[bgm_driver_state->current_slot]);
+        mode = bgm_driver_state->mode;
+        if (mode == 1) {
+            bgm_driver_state->slot_active[bgm_driver_state->current_slot] = 0;
+            bgm_driver_state->current_slot += step;
+            if (bgm_driver_state->current_slot == 4) {
+                bgm_driver_state->current_slot = 0;
+            }
+
+            if (bgm_driver_state->current_slot < 0) {
+                bgm_driver_state->current_slot = 3;
+            }
+
+            bgm_driver_state->slot_active[bgm_driver_state->current_slot] = 1;
+            bgm_driver_state->fade_step = 0;
+            SoundDriver_PlaySequence(bgm_driver_state->seq_ids[bgm_driver_state->current_slot], 1);
+        } else if (mode == 2) {
+            bgm_driver_state->slot_active[bgm_driver_state->current_slot] = 0;
+            bgm_driver_state->current_slot = bgm_driver_state->current_slot == 0;
+            bgm_driver_state->slot_active[bgm_driver_state->current_slot] = 1;
+            bgm_driver_state->fade_step = 0;
+            SoundDriver_PlaySequence(bgm_driver_state->seq_ids[bgm_driver_state->current_slot], 1);
+        } else if (mode == 0) {
+            bgm_driver_state->slot_active[bgm_driver_state->current_slot] = 1;
+            bgm_driver_state->fade_step = 0;
+            SoundDriver_PlaySequence(bgm_driver_state->seq_ids[bgm_driver_state->current_slot], 1);
+        }
+    }
+}

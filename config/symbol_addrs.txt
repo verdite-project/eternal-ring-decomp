@@ -2049,6 +2049,7 @@ Sound_FreeStageBanks = 0x00163A58; // type:func
 Sound_FreeExtraVoiceAndReset = 0x00163C08; // type:func
 Sound_FadeOutAndStopAll = 0x00163C68; // type:func
 Sound_UpdateBgm = 0x00163CA8; // type:func
+Sound_StepBgmSlot = 0x00163E50; // type:func
 Sound_InitAudioSystem = 0x00163FC8; // type:func
 Sound_InitAudioNoReverb = 0x00164068; // type:func
 Sound_StepAndPollBgm = 0x001640C8; // type:func

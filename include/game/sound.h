@@ -263,7 +263,7 @@ s32 sound_w41_i_step_load_bgm_pack(void);
 void sound_w47_e_build_item_list(void);
 void sound_w49_a_build_ring_list(s32 mode);
 void Sound_UpdateBgm(void);
-void func_00163E50(s32 step);
+void Sound_StepBgmSlot(s32 step);
 void Sound_LoadStageSeVoice(void);
 void Sound_LoadStageBgm(void);
 void Sound_FreeStageBanks(void);

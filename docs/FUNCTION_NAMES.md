@@ -12,9 +12,9 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 400 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 401 |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 400 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 401 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -730,6 +730,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001746C0` | `func_001746C0` - -> `ControllerMenu_Update` 3 | Draws the Controller Configuration screen: shows the button_config option name with left/right arrows, steps game_work_state.button_config with the pad and returns to the ring menu on cancel. |
 | 2026-12-14 | `001686A8` | `func_001686A8` - -> `MenuBar_DrawStyled` 2 | Draws a bar from three sprites (left cap, a middle stretched to width, right cap) with texture 4, 0x27 or 0x28 by style; the menu screens draw their option and title boxes with it. |
 | 2026-12-14 | `0016AFB8` | `func_0016AFB8` - -> `McSave_DrawAccessIcon` 2 | callers: drawn every frame of the memory card unformat loop of the title sequence and on the save data screen; body: a turning four-corner diamond (sinf/cosf of four quarter angles) above a pulsing bar |
+| 2026-12-14 | `00163E50` | `func_00163E50` - -> `Sound_StepBgmSlot` 2 | body: stops the playing BGM sequence and starts another slot: mode 1 steps the four slots by step (wrapping), mode 2 toggles its two slots, mode 0 restarts the current one |
 
 ## Functions
 
@@ -2107,6 +2108,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00163C08` | Sound_FreeExtraVoiceAndReset | 0 | inherited from the handover, not reviewed |
 | `00163C68` | Sound_FadeOutAndStopAll | 0 | inherited from the handover, not reviewed |
 | `00163CA8` | Sound_UpdateBgm | 2 | per frame: steps the BGM fade, and when the sequence ends picks the next slot (day/evening/night/morning by game_clock_state.hour in mode 1, alternating in mode 2) and plays it |
+| `00163E50` | Sound_StepBgmSlot | 2 | body: stops the playing BGM sequence and starts another slot: mode 1 steps the four slots by step (wrapping), mode 2 toggles its two slots, mode 0 restarts the current one |
 | `00163FC8` | Sound_InitAudioSystem | 0 | inherited from the handover, not reviewed |
 | `00164068` | Sound_InitAudioNoReverb | 1 | Initialises the sound driver, sound effect slots and BGM state like Sound_InitAudioSystem but adds no reverb; no direct callers |
 | `001640C8` | Sound_StepAndPollBgm | 0 | inherited from the handover, not reviewed |
