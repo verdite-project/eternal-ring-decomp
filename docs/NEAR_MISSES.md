@@ -197,8 +197,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x13D088 | `func_0013D088` | 752 | not in a unit yet | exact, blocked by rule | Patrol boss turn and charge (`PatrolBoss_TurnAndCharge`, would be collision/patrol_boss_turn.c 0x13D088-0x13D378). Matches only declared `s32` with no `return` (as `void` the compiler clobbers `$v0` in a delay slot, one instruction short); rule 28 (clang `-Wreturn-type`). | [func_0013D088.c](near_misses/func_0013D088.c) |
 | 0x13EBA8 | `func_0013EBA8` | 684 | `enemy/hover_flyer.c` | near (one constant) | 0.2f is loaded once into `$f21` and reused after the call; retail loads it twice and keeps only `$f20` saved. The frame needs an unused `f32[4]`. If/else, ternary, `/ 5.0f`, flags tried; next: the `.cse` dump. | [func_0013EBA8.c](near_misses/func_0013EBA8.c) |
 | 0x1418B8 | `func_001418B8` | 1,380 | `enemy/orb_stalker.c` | near (25 short) | One draft; the draft is 25 instructions shorter and saves `$f21`, which retail does not. Retail shares one func_00142788 call between the three turn cases: restructure as one `turn` per case, then a single call and a single yaw wrap. | [func_001418B8.c](near_misses/func_001418B8.c) |
-| 0x142788 | `func_00142788` | 104 | not in a unit yet | near 2 | Retail does `mov.s $f2, $f0` and stores `$f2` (the stored value is a copy of the clamp result). 50+ spellings tried (chains, store-then-reload, inline clamps, ternaries). Next: `.lreg`/`.greg` dumps. | [func_00142788.c](near_misses/func_00142788.c) |
-| 0x1427F0 | `func_001427F0` | 108 | not in a unit yet | near ~17 | Retail keeps PI in `$f0` and loads `*speed` after it. | [func_001427F0.c](near_misses/func_001427F0.c) |
+| 0x1427F0 | `func_001427F0` | 108 | `map/stalker_turn_speed.c` | near ~17 | Retail keeps PI in `$f0` and loads `*speed` after it. | [func_001427F0.c](near_misses/func_001427F0.c) |
 
 ## 0x142A68-0x150350: Hovering and ground enemies
 
