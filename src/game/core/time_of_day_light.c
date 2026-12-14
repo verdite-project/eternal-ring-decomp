@@ -11,7 +11,30 @@
 #define FOG_CLEAR_RGBAQ(c) \
     ((u64)(f32)(c)[0] | (u64)(f32)(c)[1] << 8 | (u64)(f32)(c)[2] << 16 | 0x80000000 | 0x100000000)
 
-INCLUDE_ASM(func_00110C00);
+void func_00110C00(s32 hour, s32 minute, s32 second) {
+    u32 frames;
+    s32 now_hour;
+    s32 now_minute;
+    s32 now_second;
+    s32 now;
+    s32 delta;
+    s32 target;
+
+    frames = game_clock_state.frames;
+    now_second = frames % 60;
+    now_minute = frames / 60 % 60;
+    now_hour = (frames / 3600 + 12) % 24;
+    target = minute * 60 + second + (hour + 12) * 3600;
+    now = now_second + now_minute * 60 + (now_hour + 12) * 3600;
+    delta = now;
+    if (delta < target) {
+        delta = target - delta;
+    } else {
+        delta = 86400 - (delta - target);
+    }
+
+    game_clock_state.frames += delta;
+}
 
 void TimeOfDay_UpdateLight(void) {
     sceVu0FMATRIX light;

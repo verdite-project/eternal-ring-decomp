@@ -109,7 +109,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x10FB18 | `func_0010FB18` | 776 | not in a unit yet | near 153 of 194 | VMD point cull (no reference to it on the disc: dead code). Loop 1 hoists every scratchpad address; retail keeps a `lui` per access. `goto` loops, `volatile` and `count +=` forms tried. Needs a VU0 batch projection macro without a memory clobber. | [func_0010FB18.c](near_misses/func_0010FB18.c) [headers](near_misses/func_0010FB18.headers.diff) |
 | 0x110588 | `func_00110588` | 236 | `gfx/gs_state.c` | near 49 of 61 | GS state setter: store scheduling. The draft holds it together with func_00110678. | [func_00110588.c](near_misses/func_00110588.c) |
 | 0x110678 | `func_00110678` | 204 | `gfx/gs_state.c` | near 39 of 51 | GS state setter: store scheduling; 24 block orders change nothing. | [func_00110678.c](near_misses/func_00110678.c) |
-| 0x110C00 | `func_00110C00` | 176 | `core/time_of_day_light.c` | near 9 of 44 | `mult` order and the target/now registers. | [func_00110C00.c](near_misses/func_00110C00.c) |
 
 ## 0x110CB0-0x115CE8: Time-of-day light, texture loading, animation binding, model animation, model shadow pass, model packet edits
 
