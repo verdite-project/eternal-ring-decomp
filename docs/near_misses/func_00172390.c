@@ -36,7 +36,7 @@ void func_00172390(void) {
         }
         buf = ring_menu_buffer;
         buf->name_list.item_count = ring_menu_entry_count + 1;
-        buf->name_list.selected = (player_render_work.unk_172 == 0) ? (owned != 0) : 0;
+        buf->name_list.selected = (player_render_work.accessory_id == 0) ? (owned != 0) : 0;
         buf->name_list.flags = 0x2B;
         buf->name_list.prev_selected = 999;
         buf->name_list.pos_x = 0x18;
@@ -72,7 +72,7 @@ void func_00172390(void) {
         }
         if (result == 4) {
             id = ring_menu_list_entries[ring_menu_buffer->name_list.selected - 1].slot_id;
-            player_render_work.unk_172 = id;
+            player_render_work.accessory_id = id;
             if (id == 0) {
                 ring_format_accessory_name();
                 Player_UpdateElemPower();
@@ -97,7 +97,7 @@ void func_00172390(void) {
         item_w28_i_draw_item_preview(3, ring_menu_work.equip_slots[7], 0x18, 0x38);
         McSave_DrawAccessIcon(0x230, 0xB2, 0);
         if (D_001F6BBC[0] == ring_menu_work.equip_slots[6] + 1) {
-            item_w29_c_init_stage_model(&D_00204360, D_0035B864, player_render_work.unk_172);
+            item_w29_c_init_stage_model(&D_00204360, D_0035B864, player_render_work.accessory_id);
             ring_format_accessory_name();
             Player_UpdateElemPower();
             ring_menu_work.equip_slots[0] = 0;

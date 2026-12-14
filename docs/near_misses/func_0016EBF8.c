@@ -1,8 +1,4 @@
-/*
- * func_0016EBF8 (0x16EBF8): near 734 of 990.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- */
+extern char D_00342E38[][8];
 void func_0016EBF8(void) {
     s32 pos_x[6] = { 0x30, 0x10, 0x30, 0x160, 0x180, 0x160 };
     s32 pos_y[6] = { 0x4C, 0x6E, 0x90, 0x4C, 0x6E, 0x90 };
@@ -69,7 +65,7 @@ void func_0016EBF8(void) {
             id = ring_menu_list_entries[ring_menu_buffer->name_list.selected].slot_id;
             item_tex_state->upload_active = 1;
             item_tex_state->timer = id;
-            ring_upload_64x64_texture(0x2740, item_tex_state->icon_tex_buf + ((id == 0x7F ? 0 : id) << 14));
+            ring_upload_64x64_texture(0x2740, item_tex_state->icon_tex_buf + ((id != 0x7F ? id : 0) << 14));
             item_tex_state->vars[0] = 1;
             item_tex_state->vars[1] = 0;
         } else if (result == 9) {
@@ -116,12 +112,12 @@ void func_0016EBF8(void) {
 
             name_color = 0x444;
             if (cur == i) {
-                name_color = (state == 8) ? 0x444 : 0x777;
+                name_color = (state != 8) ? 0x777 : 0x444;
             }
 
             tag_color = 0x441;
             if (cur == i) {
-                tag_color = (state == 8) ? 0x441 : 0x772;
+                tag_color = (state != 8) ? 0x772 : 0x441;
             }
 
             side = i / 3;

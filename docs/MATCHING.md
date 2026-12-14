@@ -100,6 +100,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   the tail call.** `Sound_StepBgmSlot` (`sound_bgm_cycle.c`) ends each of its three mode arms
   with `SoundDriver_PlaySequence`; with a `return;` after each call the last arm kept `jal`
   plus the shared epilogue (13 of 91 off), without them all three are `j`.
+- **`return result;` inside a `switch` case lets gcc propagate the case value.** In
+  func_0016B6F0 (`status_panel.c`, not matched) a case that ends with `return state;` had
+  gcc load the case constant into the return register; `break` to one shared `return`
+  keeps retail's reload of the variable (6 of 338 off from 40).
 - **A `u8` local keeps retail's `andi 0xFF` in range tests on a byte field.**
   `StatusPanel_DrawClock` (`status_panel.c`) copies the clock's hour byte into `u8 hour` and
   picks its icon with six independent range tests on it, which gives retail's `andi` ahead of
@@ -117,6 +121,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   pulse is `if (phase >= 32) { 64 - phase } else { phase }` while the first is written the
   other way round; written like the first, the second pulse inverted its branch and moved its
   two arms (gcc lays out the then-arm as the fall-through).
+- **`(state != k) ? hi : lo` gives `movn`, `(state == k) ? lo : hi` gives `movz`.** The sense
+  of the written test decides which conditional move gcc emits for a two-constant select
+  (func_0016EBF8 colour picks; `(id != 0x7F) ? id : 0` likewise).
 - **A float parameter takes no integer argument slot.** Under this EABI floats go in `$f12`
   upwards whatever their position among the integer parameters, so a wrapper forwards one
   without a single instruction. `entity_motion_op_b890` (`entity_ops3.c`) takes a trailing

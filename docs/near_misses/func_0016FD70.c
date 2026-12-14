@@ -1,8 +1,4 @@
-/*
- * func_0016FD70 (0x16FD70): blocked by func_0016EBF8.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- */
+extern char D_00342E38[][8];
 void func_0016FD70(void) {
     s32 pos_x[6] = { 0x30, 0x10, 0x30, 0x160, 0x180, 0x160 };
     s32 pos_y[6] = { 0x4C, 0x6E, 0x90, 0x4C, 0x6E, 0x90 };
@@ -77,12 +73,12 @@ void func_0016FD70(void) {
 
             name_color = 0x444;
             if (cur == i) {
-                name_color = (state == 8) ? 0x444 : 0x777;
+                name_color = (state != 8) ? 0x777 : 0x444;
             }
 
             tag_color = 0x441;
             if (cur == i) {
-                tag_color = (state == 8) ? 0x441 : 0x772;
+                tag_color = (state != 8) ? 0x772 : 0x441;
             }
 
             side = i / 3;

@@ -1,8 +1,3 @@
-/*
- * func_00171D38 (0x171D38): near 208 of 406.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- */
 void func_00171D38(void) {
     s32 sel;
     s32 result;
@@ -36,10 +31,10 @@ void func_00171D38(void) {
             ring_menu_work.state = 1;
             item_act_a_set_cursor_target(-0x80, ring_menu_work.page_index * 16 + 0x70, 8);
         } else if (result & 0x100) {
-            slot = result & 0xFF;
+            result &= 0xFF;
             ring_menu_work.equip_slots[0] = 1;
             ring_menu_work.equip_slots[7] = 0;
-            ring_menu_work.equip_slots[1] = slot;
+            ring_menu_work.equip_slots[1] = result;
             item_act_a_set_cursor_target(sel == 0 ? 0x10 : 0x120, 0x68, 0xC);
             for (k = 0; k < 8; k++) {
                 ring_menu_buffer->elem_power[k] = game_work_state.elem_power[k];
@@ -47,7 +42,7 @@ void func_00171D38(void) {
             RingMenu_BuildCategoryList(ring_menu_work.equip_menu_sel, 1);
             ring_menu_buffer->name_list.item_count = ring_menu_entry_count + 1;
             ring_menu_buffer->name_list.selected =
-                    game_work_state.equipped_rings[sel * 5 + slot] == 0 ? ring_menu_entry_count != 0 : 0;
+                    game_work_state.equipped_rings[sel * 5 + result] == 0 ? ring_menu_entry_count != 0 : 0;
             ring_menu_buffer->name_list.prev_selected = 999;
             ring_menu_buffer->name_list.pos_x = sel == 0 ? 0x18 : 0x138;
             ring_menu_buffer->name_list.flags = 3;

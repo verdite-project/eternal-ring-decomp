@@ -1,19 +1,17 @@
-/*
- * func_001750F0 (0x1750F0): near 12 of 786.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- */
+#include "game/input.h"
 s32 func_001750F0(void) {
     char text[0x40];
     s32 alpha;
-    s32 fade;
     s32 result;
     s32 i;
     s32 sel;
     s32 id;
 
-    fade = ring_menu_work.frame_count % 32;
-    alpha = fade < 16 ? fade : 32 - fade;
+    if (ring_menu_work.frame_count % 32 < 16) {
+        alpha = ring_menu_work.frame_count % 32;
+    } else {
+        alpha = 32 - ring_menu_work.frame_count % 32;
+    }
     alpha = alpha * 4 + 0x40;
     switch (item_tex_state->state) {
     case 0:
