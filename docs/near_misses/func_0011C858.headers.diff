@@ -1,11 +1,10 @@
 diff --git a/include/game_work.h b/include/game_work.h
-index 622147d2..621f70cc 100644
 --- a/include/game_work.h
 +++ b/include/game_work.h
-@@ -115,7 +115,9 @@ typedef struct PlayerRenderWork {
-     sceVu0FVECTOR cam_vec_b;
-     sceVu0FVECTOR cam_vec_c;
-     sceVu0FVECTOR cam_vec_d;
+@@ -117,7 +117,9 @@
+     /* step counters of the free-fly camera (signed, clamped, eased back to 0) */
+     sceVu0IVECTOR cam_vec_c;
+     sceVu0IVECTOR cam_vec_d;
 -    u8 pad_C0[3];
 +    u8 pad_C0;
 +    u8 unk_C1; /* counted down when the weapon swing animation ends */
@@ -13,12 +12,3 @@ index 622147d2..621f70cc 100644
      u8 unk_C3;
      u8 unk_C4;
      u8 falling; /* set while the feet drop towards floor_height */
-@@ -137,7 +139,7 @@ typedef struct PlayerRenderWork {
-     ModelInstance *unk_F8;
-     u8 *model_data;
-     CameraPath cam_path;
--    u8 pad_140[0x20];
-+    u8 swing_hit_bits[0x20]; /* one bit per actor: already hit by the current weapon swing */
-     u8 unk_160;
-     u8 unk_161;
-     u8 unk_162;

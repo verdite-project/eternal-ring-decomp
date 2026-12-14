@@ -5,6 +5,7 @@
  */
 /* Scratch declarations: see func_0011C858.md and func_0011C858.headers.diff. */
 extern u8 *D_0035B8CC;
+extern ModelInstance D_00204360;
 void func_00120EF0(ModelInstance *model, s32 mode);
 
 void func_0011C858(void) {
