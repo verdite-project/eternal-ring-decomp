@@ -683,6 +683,7 @@ core_w44_b_init_stage_resources = 0x00100E00; // type:func
 System_GuardCheckStubA = 0x00100EC0; // type:func (returns 1 with 0x80-byte reserved stack pad)
 System_GuardCheckStubB = 0x00100ED0; // type:func (returns 1 with 0x80-byte reserved stack pad)
 Boot_InitHardware = 0x00100EE0; // type:func (boots IOP drivers, ERDATA.BIN, GS/DMA/VIF/VU/MC/SPU)
+Display_Init = 0x00100F70; // type:func
 Memory_InitArenas = 0x00101160; // type:func (clears 21MB pool, configures main/mid/tail arenas)
 Memory_ZeroWords = 0x00101200; // type:func (32-bit word zero loop)
 Memory_CopyWords = 0x00101238; // type:func (32-bit word copy loop)

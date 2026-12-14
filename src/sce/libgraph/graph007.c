@@ -8,7 +8,7 @@ int sceGsSetDefClear(sceGsClear *cl, short ztst, short x, short y, short w, shor
     cl->test_1_addr = 0x47;
     cl->test_1 = 0x00030000;
     cl->prim_addr = 0;
-    cl->prim = 6;
+    *(unsigned long long *)&cl->prim = 6;
     cl->rgbaq_addr = 1;
     cl->rgbaq = (u_long128)r | ((u_long128)g << 8) | ((u_long128)b << 16) | ((u_long128)a << 24) |
                 ((u_long128)0x3F800000 << 32);

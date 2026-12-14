@@ -10,6 +10,5 @@ extern sceGsDBuff game_dbuff;
 extern sceGsDBuff game_dbuff_context2;
 extern u8 D_0032EAE0[];
 extern s32 context1_buffer_half;
-extern s32 context2_buffer_half;
 extern s32 vsync_even_field;
 #endif

@@ -65,12 +65,27 @@ typedef struct {
     long long test_addr; /* 0x78 */
 } sceGsDrawEnv;
 
+/* The GS PRIM register as bit fields, in 32-bit units. */
+typedef struct {
+    unsigned int PRIM : 3;
+    unsigned int IIP : 1;
+    unsigned int TME : 1;
+    unsigned int FGE : 1;
+    unsigned int ABE : 1;
+    unsigned int AA1 : 1;
+    unsigned int FST : 1;
+    unsigned int CTXT : 1;
+    unsigned int FIX : 1;
+    unsigned int pad11 : 21;
+    unsigned int pad32;
+} sceGsPrim;
+
 /* The (data, address) register pair list sceGsSetDefClear fills: six GS
    register writes, TEST_1 / PRIM / RGBAQ / XYZ2 / XYZ2 / TEST_1. */
 typedef struct {
     unsigned long long test_1; /* 0x00 */
     unsigned long long test_1_addr; /* 0x08 */
-    unsigned long long prim; /* 0x10 */
+    sceGsPrim prim; /* 0x10 */
     unsigned long long prim_addr; /* 0x18 */
     unsigned long long rgbaq; /* 0x20 */
     unsigned long long rgbaq_addr; /* 0x28 */

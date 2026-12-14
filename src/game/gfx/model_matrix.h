@@ -21,6 +21,5 @@ typedef struct {
 
 extern sceVu0FMATRIX D_001F57C0;
 extern sceVu0FMATRIX D_001FF100;
-extern sceVu0FMATRIX D_001FF140;
 extern f32 game_camera_rot[];
 #endif

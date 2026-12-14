@@ -21,6 +21,10 @@ extern sceVu0FMATRIX D_001FF100;
 /* The world to camera matrix: rotation by the camera angles, then the eye translation
    (PlayerRenderWork.camera_matrix is the inverse of its rotation). */
 extern sceVu0FMATRIX D_001FF180;
+/* The view-screen matrix of a narrow field of view, the second one the display setup builds. */
+extern sceVu0FMATRIX D_001FF140;
+/* A matrix the display setup sets to identity. */
+extern sceVu0FMATRIX D_001FF1C0;
 
 /* The colour matrix the light code multiplies vertex colours by (rows 0-2 scale R, G, B):
    a VU0 matrix to the light code, three ColorRow records to Light_SetBrightnessMode. */
@@ -477,6 +481,8 @@ void Texture_LoadTm2(TextureHeader *header);
 extern u8 *tex_table_base_ptr;
 /* Which half of the double-buffered frame the GS draws into this frame (context 1 or 2). */
 extern s32 context1_buffer_half;
+/* The same for the context 2 double buffer. */
+extern s32 context2_buffer_half;
 /* The A+D packet buffers of the GS state setters (GsAdCursor in gs_reg.h walks them). */
 extern u32 D_01ADD530[];
 extern u32 D_01ADD6C0[];

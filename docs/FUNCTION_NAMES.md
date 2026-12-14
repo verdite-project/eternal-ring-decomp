@@ -737,6 +737,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00103598` | `func_00103598` - -> `Model_ParseTp2` 2 | Model_LoadTp2File hands it the TP2 file after its read check; it binds the part list (part definitions, strips, vertices, normals) and returns the end of the data. |
 | 2026-12-14 | `001036D0` | `func_001036D0` - -> `Model_ParseTp2ToArena` 2 | Same TP2 part-list walk as Model_ParseTp2, but always allocates the part nodes from the arena pointer its caller passes and always copies the rest pose. |
 | 2026-12-14 | `00103CD8` | `func_00103CD8` - -> `Model_ParseOp2` 2 | Model_LoadOp2File hands it the OP2 file after its read check; it binds the TP2-style part list, then the OP2 links (op2_extra) and sets render flag 0x4000. |
+| 2026-12-14 | `00100F70` | `func_00100F70` - -> `Display_Init` 2 | Called once from main at boot: sets up both GS double buffers (sceGsSetDefDBuff, 640x224, the second retargeted to the context 2 registers), the two view-screen matrices and uploads the VU1 microprograms. |
 
 ## Functions
 
@@ -748,6 +749,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00100EC0` | System_GuardCheckStubA | 0 | inherited from the handover, not reviewed (handover note: returns 1 with 0x80-byte reserved stack pad) |
 | `00100ED0` | System_GuardCheckStubB | 0 | inherited from the handover, not reviewed (handover note: returns 1 with 0x80-byte reserved stack pad) |
 | `00100EE0` | Boot_InitHardware | 0 | inherited from the handover, not reviewed (handover note: boots IOP drivers, ERDATA.BIN, GS/DMA/VIF/VU/MC/SPU) |
+| `00100F70` | Display_Init | 2 | Called once from main at boot: sets up both GS double buffers (sceGsSetDefDBuff, 640x224, the second retargeted to the context 2 registers), the two view-screen matrices and uploads the VU1 microprograms. |
 | `00101160` | Memory_InitArenas | 0 | inherited from the handover, not reviewed (handover note: clears 21MB pool, configures main/mid/tail arenas) |
 | `00101200` | Memory_ZeroWords | 0 | inherited from the handover, not reviewed (handover note: 32-bit word zero loop) |
 | `00101238` | Memory_CopyWords | 0 | inherited from the handover, not reviewed (handover note: 32-bit word copy loop) |

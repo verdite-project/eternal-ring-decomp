@@ -130,6 +130,7 @@ void core_w45_d_point_cylinder(f32 *point, f32 *origin, f32 radius_squared, f32 
 void core_w45_h_test_point_capsule(f32 *point, f32 reach_squared, f32 *base, f32 *axis, f32 length);
 void Debug_ClearPadFlag(void);
 void Debug_PrintVector4(f32 *coords);
+void Display_Init(void);
 void Display_SwapMainBuffer(void);
 void Display_SwapBuffers(void);
 s32 McSave_RunUnformatLoop(void);
