@@ -23,6 +23,8 @@ extern f32 D_0035BBB0;
 /* Height of the player's eye above its position (inside player_render_work). */
 extern f32 player_eye_height_offset[];
 
+/* The item pickup view, once a frame from main: 1 once the item is taken. */
+s32 Player_UpdateItemPickup(void);
 void player_spell_rotate_dir_a(f32 *vec, f32 angle);
 void player_spell_rotate_dir_b(f32 *vec, f32 angle);
 void player_flyer_noop_a(void);

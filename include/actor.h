@@ -117,7 +117,8 @@ struct ActorInfo {
     f32 pos[4];
     u8 pad_10[0x10];
     f32 base_scale[4];
-    u8 pad_30[6];
+    s32 item_id; /* an item model's id: items below 200, rings to 300, spell rings to 500, then magic */
+    u8 pad_34[2];
     u8 spawn_mode;
     u8 pad_37;
     u16 default_flags2;

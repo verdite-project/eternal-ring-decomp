@@ -875,6 +875,7 @@ core_w45_d_cylinder_cylinder = 0x00123C28; // type:func
 core_w45_d_point_cylinder = 0x00123D70; // type:func
 Collision_TestSegmentCylinder = 0x00123DF8; // type:func
 game_loop_b_sphere_cylinder = 0x00124370; // type:func
+Player_UpdateItemPickup = 0x00124BE8; // type:func
 core_w32_d_reset_stage_and_spells = 0x00125330; // type:func
 core_w32_d_noop_a = 0x001254E8; // type:func
 core_w32_d_noop_b = 0x001254F0; // type:func

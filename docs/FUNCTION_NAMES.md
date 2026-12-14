@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 170 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 402 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 403 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -733,6 +733,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00122B68` | `func_00122B68` - -> `Collision_TestSphereTriangle` 3 | Clears the scratchpad hit flag, takes the plane distance of a centre point to a triangle and stops when it is not under the radius, then tests the foot point with barycentric weights and else the three edges as capsules (core_w45_h_test_point_capsule with the squared radius); writes hit, distance and contact point to the collision result |
 | 2026-12-14 | `00123708` | `func_00123708` - -> `Collision_TestRayTriangle` 3 | Clears the scratchpad hit flag, returns when the direction is parallel to the triangle plane, takes the distance along the direction to the plane and rejects it below zero or beyond the given maximum, then tests the hit point with barycentric weights on the dominant-axis plane; writes hit, distance and point to the collision result |
 | 2026-12-14 | `00123DF8` | `func_00123DF8` - -> `Collision_TestSegmentCylinder` 3 | Tests the segment from an origin along a unit direction for a length against an upright cylinder (base point, radius, height): rejects it by height and reach, projects the cylinder axis onto the horizontal path, and writes hit, the distance along the segment to the cylinder wall and the contact point to the collision result; the dive attack of collision_w47_h tests its path against the player cylinder |
+| 2026-12-14 | `00124BE8` | `func_00124BE8` - -> `Player_UpdateItemPickup` 2 | Called each frame from main while the pickup view runs (started by the action button on an item target without a script): holds the targeted item or drop in front of the camera turned towards it and shows its name; a second press pulls it in, and once it arrives it is added to the stock, removed from the stage and the function returns 1. |
 
 ## Functions
 
@@ -936,6 +937,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00123D70` | core_w45_d_point_cylinder | 0 | inherited from the handover, not reviewed |
 | `00123DF8` | Collision_TestSegmentCylinder | 3 | Tests the segment from an origin along a unit direction for a length against an upright cylinder (base point, radius, height): rejects it by height and reach, projects the cylinder axis onto the horizontal path, and writes hit, the distance along the segment to the cylinder wall and the contact point to the collision result; the dive attack of collision_w47_h tests its path against the player cylinder |
 | `00124370` | game_loop_b_sphere_cylinder | 0 | inherited from the handover, not reviewed |
+| `00124BE8` | Player_UpdateItemPickup | 2 | Called each frame from main while the pickup view runs (started by the action button on an item target without a script): holds the targeted item or drop in front of the camera turned towards it and shows its name; a second press pulls it in, and once it arrives it is added to the stock, removed from the stage and the function returns 1. |
 | `00125330` | core_w32_d_reset_stage_and_spells | 0 | inherited from the handover, not reviewed |
 | `001254E8` | core_w32_d_noop_a | 0 | inherited from the handover, not reviewed |
 | `001254F0` | core_w32_d_noop_b | 0 | inherited from the handover, not reviewed |

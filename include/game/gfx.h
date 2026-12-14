@@ -66,6 +66,8 @@ extern sceVu0FVECTOR D_0032EAF0[24];
 
 extern u64 game_dbuff_clear_rgbaq[];
 extern u64 game_dbuff_context2_clear_rgbaq[];
+/* The forward vector (0, 0, 1) that the look-at and item pickup code turn by the camera angles. */
+extern const Vec4 D_00354380;
 /* A unit scale vector and a colour of 128 per channel that particle spawners copy. */
 extern const Vec4 D_00354390;
 extern const Vec4 D_003543A0;
