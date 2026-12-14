@@ -1,7 +1,8 @@
 /*
- * func_0017A300 (0x17A300): near 334.
+ * func_0017A300 (0x17A300): near 294 of 361.
  * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
+ * (docs/NEAR_MISSES.md says how to try it). Uses the func_00178700 prototype from
+ * func_00178700.headers.diff.
  */
 #include "common.h"
 #include "sdk/eeregs.h"
@@ -13,7 +14,7 @@
 #include "game/ui.h"
 
 s32 func_0017A300(void) {
-    s32 verts[2][4];
+    SpriteVertex verts[2];
     s32 color[4];
     f32 tex_uv[4];
     s32 alpha;
@@ -22,6 +23,7 @@ s32 func_0017A300(void) {
     s32 fade;
     s32 len;
     s32 i;
+    RingSelectBar *bar;
 
     if (game_work_state.unk_26C == 0 && game_work_state.menu_request == 0 &&
         game_work_state.ring_window_always == 1) {
@@ -40,61 +42,62 @@ s32 func_0017A300(void) {
         alpha = ring_select_bar.timer * 8;
     }
 
-    if (game_work_state.equipped_rings[ring_select_bar.slot] != 0) {
-        len = strlen(spell_entry_table[game_work_state.equipped_rings[ring_select_bar.slot]].name);
+    bar = &ring_select_bar;
+    if (game_work_state.equipped_rings[bar->slot] != 0) {
+        len = strlen(spell_entry_table[game_work_state.equipped_rings[bar->slot]].name);
         item_act_h_draw_text_fmt_d(((0x90 - len * 8) >> 1) + 0x1BC, 0x1C,
-            spell_entry_table[game_work_state.equipped_rings[ring_select_bar.slot]].name, alpha / 16);
+            spell_entry_table[game_work_state.equipped_rings[bar->slot]].name, alpha / 16);
     }
 
     GsState_SetAlpha(0, 1, 0, 1, 0, 1);
-    verts[0][0] = 0x8640;
+    verts[0].pos_x = 0x8640;
     color[0] = 0x80;
     tex_uv[0] = 0.01f;
     tex_uv[2] = 0.499f;
     tex_uv[3] = 0.999f;
-    verts[0][1] = 0x7940;
-    verts[1][0] = 0x87C0;
-    verts[1][1] = 0x7AC0;
-    verts[1][2] = 0x124F7F0;
+    verts[0].pos_y = 0x7940;
+    verts[1].pos_x = 0x87C0;
+    verts[1].pos_y = 0x7AC0;
+    verts[1].pos_z = 0x124F7F0;
     color[2] = 0x80;
     color[1] = 0x80;
     color[3] = alpha;
     tex_uv[1] = 0.0f;
-    verts[0][2] = 0x124F7F0;
-    verts[0][3] = 0;
-    verts[1][3] = 0;
+    verts[0].pos_z = 0x124F7F0;
+    verts[0].pad = 0;
+    verts[1].pad = 0;
     func_00178700(color, verts, 0x4007F805DD30B940ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 
-    verts[0][1] = 0x7940;
+    verts[0].pos_y = 0x7940;
     tex_uv[0] = 0.5f;
     tex_uv[1] = 0.001f;
     tex_uv[2] = 0.749f;
     tex_uv[3] = 0.999f;
-    verts[0][0] = 0x87C0;
-    verts[1][0] = 0x91C0;
-    verts[1][1] = 0x7AC0;
-    verts[1][2] = 0x124F7F0;
-    verts[0][2] = 0x124F7F0;
-    verts[0][3] = 0;
-    verts[1][3] = 0;
+    verts[0].pos_x = 0x87C0;
+    verts[1].pos_x = 0x91C0;
+    verts[1].pos_y = 0x7AC0;
+    verts[1].pos_z = 0x124F7F0;
+    verts[0].pos_z = 0x124F7F0;
+    verts[0].pad = 0;
+    verts[1].pad = 0;
     func_00178700(color, verts, 0x4007F805DD30B940ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 
-    verts[0][1] = 0x7940;
+    verts[0].pos_y = 0x7940;
     tex_uv[0] = 0.75f;
     tex_uv[1] = 0.001f;
     tex_uv[2] = 0.999f;
     tex_uv[3] = 1.0f;
-    verts[0][0] = 0x91C0;
-    verts[1][0] = 0x9280;
-    verts[1][1] = 0x7AC0;
-    verts[1][2] = 0x124F7F0;
-    verts[0][2] = 0x124F7F0;
-    verts[0][3] = 0;
-    verts[1][3] = 0;
+    verts[0].pos_x = 0x91C0;
+    verts[1].pos_x = 0x9280;
+    verts[1].pos_y = 0x7AC0;
+    verts[1].pos_z = 0x124F7F0;
+    verts[0].pos_z = 0x124F7F0;
+    verts[0].pad = 0;
+    verts[1].pad = 0;
     func_00178700(color, verts, 0x4007F805DD30B940ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
@@ -117,28 +120,28 @@ s32 func_0017A300(void) {
             color[2] = 0x80;
             color[1] = 0x80;
             color[0] = 0x80;
-            fade = (ring_select_bar.slot == i ? pulse : 0x20) - (0x80 - alpha);
+            fade = (bar->slot == i ? pulse : 0x20) - (0x80 - alpha);
             if (fade < 0) {
                 fade = 0;
             }
             color[3] = fade;
             IconImage_Upload(game_work_state.equipped_rings[i], 0);
             Texture_SendTexFlush();
-            verts[0][0] = (i * 32 + 0x878) * 16;
-            verts[0][1] = 0x7980;
-            verts[1][0] = (i * 32 + 0x898) * 16;
-            verts[1][1] = 0x7A80;
-            verts[0][2] = 0x124F870;
-            verts[0][3] = 0;
-            verts[1][2] = 0x124F870;
-            verts[1][3] = 0;
+            verts[0].pos_x = (i * 32 + 0x878) * 16;
+            verts[0].pos_y = 0x7980;
+            verts[1].pos_x = (i * 32 + 0x898) * 16;
+            verts[1].pos_y = 0x7A80;
+            verts[0].pos_z = 0x124F870;
+            verts[0].pad = 0;
+            verts[1].pos_z = 0x124F870;
+            verts[1].pad = 0;
             func_00178700(color, verts, 0x4007FE8555307B00ULL, tex_uv, 0x306B4000, 1);
             while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
             }
         }
     }
 
-    if (--ring_select_bar.timer <= 0) {
-        ring_select_bar.timer = 0;
+    if (--bar->timer <= 0) {
+        bar->timer = 0;
     }
 }

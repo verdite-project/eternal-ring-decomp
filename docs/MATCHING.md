@@ -1219,6 +1219,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   each value between the stores. Where retail loads all the inputs first and then stores, the
   source computed every value into locals before the first store (func_00106A38 draft, 386 to
   379).
+- **A `static inline` function's pointer parameter becomes a register of its own; an array read
+  straight off the stack pointer was written in the caller.** Inlining copies every argument into
+  a new pseudo, so a caller's local array passed to an inline helper is read through
+  `daddu $n, $29, $0` and `0($n)`. The func_0017ADC0 draft (message window fill) had that copy
+  for its colour array while retail reads `0($29)`..`0xC($29)` in the vertex loop; with the packet
+  code written in the function, an `area = SPR_GIF_AREA` local used for the tag stores and for
+  the cursor read and store inside the loop (retail's in-loop `lui` load and `lui $1` store;
+  through `SPR_GIF_AREA->` loop.c hoists both addresses) and `vert = verts;` before the loop (one
+  stepped vertex pointer; `verts[i].x` makes one per member), every register came out as retail's
+  (68 to 30 of 143, the rest schedule).
 
 - **The order of a prototype's pointer and float parameters changes only the callers.** With
   the EABI, float arguments and pointer arguments take separate register sequences, so

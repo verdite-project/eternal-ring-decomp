@@ -1,5 +1,5 @@
 /*
- * func_00101F20 (0x101F20): near 1,100 of 1,149 (462 after aligning).
+ * func_00101F20 (0x101F20): near 1,088 of 1,149.
  * First full draft, kept for reference; not part of the build.
  */
 #include "common.h"
@@ -60,6 +60,8 @@ s32 func_00101F20(s32 skip_intro) {
     s32 i;
     s32 demo_toggle;
     s32 next_toggle;
+    /* never read: gives the frame retail's size */
+    s32 unused[4];
 
     cursor = 0;
     demo_toggle = 0;
