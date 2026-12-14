@@ -12,7 +12,39 @@
 #include "game/sound.h"
 #include "include_asm.h"
 
-INCLUDE_ASM(func_001B19F0);
+void func_001B19F0(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    s32 i;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[0] = rot[1] = 0.0f;
+    rot[3] = 1.0f;
+    scale = D_00356020;
+    color = D_00356030;
+    effect_particle_params.life = 0x28;
+    effect_particle_extra.unk_00 = 2.0f;
+    effect_particle_params.fade = 0x1E;
+    effect_particle_params.ctrl = 0;
+    scale.vec[0] = scale.vec[1] = scale.vec[2] = scale.vec[3] = 1.0f;
+    effect_particle_extra.unk_04 = 0.0f;
+    effect_particle_extra.color[1] = effect_particle_extra.color[0] = 128.0f;
+    effect_particle_extra.color[2] = 48.0f;
+    color.vec[1] = color.vec[0] = 64.0f;
+    color.vec[2] = 24.0f;
+    for (i = 0; i < 16; i++) {
+        rot[2] = (f32)i * TWO_PI / 16.0f;
+        Particle_Spawn(0xC, 0xC, spell->pos, rot, scale.vec, color.vec);
+    }
+
+    sound_ops_a_play_se_3d(0x1FB, 0x3C006C, spell->pos, 2560.0f);
+    spell->state = 1;
+    spell->timer = 0xC9;
+}
 
 void func_001B1BC0(Spell *spell) {
     f32 pos[4];

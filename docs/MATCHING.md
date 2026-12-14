@@ -1545,7 +1545,8 @@ effect, a cast that hides the type), keep that form in the draft, say in its not
 construct carries it, and leave the row to the maintainers (`exact, blocked by rule` when it
 reaches 0). `func_00142788`, `func_00144718`, `func_00115408`, `Particle_InitRingBurst`,
 `func_00132A08`, `func_00110C00`, `func_0019B270`, `func_00159600`, `func_00144520`,
-`func_00164198`, `func_001608F0`, `func_001765B0`, `ListMenu_Update` and `ShopMenu_Run` were found this way; the facts above say
+`func_00164198`, `func_001608F0`, `func_001765B0`, `ListMenu_Update`, `ShopMenu_Run` and `func_001B19F0` (the four 1.0f scale stores as one chain
+`scale.vec[0] = scale.vec[1] = scale.vec[2] = scale.vec[3] = 1.0f;`) were found this way; the facts above say
 what carried each.
 
 ## Carried over from another project: verify before relying on
