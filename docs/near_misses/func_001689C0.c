@@ -1,8 +1,19 @@
 /*
- * func_001689C0 (0x1689C0): near 6 of 197.
+ * func_001689C0 (0x1689C0): exact, blocked by rule.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
+ * Needs func_001689C0.headers.diff and, in its unit, game/gfx.h and sdk/eeregs.h.
+ * Exact only with the space test reading the character through the inline helper below
+ * (see func_001689C0.md); with a plain `*str == ' '` it is 4 off.
  */
+#include "game/gfx.h"
+#include "sdk/eeregs.h"
+
+/* the permuter's form; no evidence that retail had such a helper */
+static inline char MenuText_PeekCharInline(char *text) {
+    return *text;
+}
+
 void func_001689C0(s32 pos_x, s32 pos_y, char *str, s32 color, s32 scale) {
     s32 pos[2][4];
     s32 rgba[4];
@@ -17,7 +28,7 @@ void func_001689C0(s32 pos_x, s32 pos_y, char *str, s32 color, s32 scale) {
     pos[0][2] = 0;
     pos[1][3] = 0;
     pos[1][2] = 0;
-    func_00110748(0, 1, 0, 1, 0, 1);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
     rgba[3] = 0x80;
     rgb = &ui_text_colors[color];
     rgba[0] = rgb->r * scale / 256;
@@ -25,7 +36,7 @@ void func_001689C0(s32 pos_x, s32 pos_y, char *str, s32 color, s32 scale) {
     rgba[2] = rgb->b * scale / 256;
     func_00166410(9, 0, 0);
     while (*str != '\0') {
-        if (*str == ' ') {
+        if (MenuText_PeekCharInline(str) == ' ') {
             str++;
             pos_x += advance;
             continue;
@@ -44,7 +55,7 @@ void func_001689C0(s32 pos_x, s32 pos_y, char *str, s32 color, s32 scale) {
         tex_uv[1] = frame_u[glyph / 8];
         tex_uv[2] = tex_uv[0] + 0.1249f;
         tex_uv[3] = tex_uv[1] + 0.1249f;
-        Texture_SendTexFlush();
+        CALL_UNPROTOTYPED(s32, Texture_SendTexFlush, (void))();
         pos[0][0] = (pos_x + GS_SCREEN_ORIGIN_X) * 16;
         pos[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y) * 16;
         pos[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 16) * 16;
