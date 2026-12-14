@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 168 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 169 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 402 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -731,6 +731,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00163E50` | `func_00163E50` - -> `Sound_StepBgmSlot` 2 | body: stops the playing BGM sequence and starts another slot: mode 1 steps the four slots by step (wrapping), mode 2 toggles its two slots, mode 0 restarts the current one |
 | 2026-12-14 | `00169FC8` | `func_00169FC8` - -> `StatusPanel_DrawClock` 2 | Prints the stage name, turns a sprite by the game hour, picks one of six time-of-day icons, pulses a bar and prints the day count with its ordinal suffix; the status screens call it at the top right. |
 | 2026-12-14 | `00122B68` | `func_00122B68` - -> `Collision_TestSphereTriangle` 3 | Clears the scratchpad hit flag, takes the plane distance of a centre point to a triangle and stops when it is not under the radius, then tests the foot point with barycentric weights and else the three edges as capsules (core_w45_h_test_point_capsule with the squared radius); writes hit, distance and contact point to the collision result |
+| 2026-12-14 | `00123708` | `func_00123708` - -> `Collision_TestRayTriangle` 3 | Clears the scratchpad hit flag, returns when the direction is parallel to the triangle plane, takes the distance along the direction to the plane and rejects it below zero or beyond the given maximum, then tests the hit point with barycentric weights on the dominant-axis plane; writes hit, distance and point to the collision result |
 
 ## Functions
 
@@ -927,6 +928,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00120DA0` | Actor_TestTaggedBonesHitPlayer | 2 | Walks the 32 bone tags of the actor data and, for each tag of the given kind, tests every marker point of that bone against the player cylinder (core_w45_d_point_cylinder); returns 1 on the first hit, 0 at the 0xFF end tag |
 | `00122988` | core_w45_h_test_point_capsule | 0 | inherited from the handover, not reviewed |
 | `00122B68` | Collision_TestSphereTriangle | 3 | Clears the scratchpad hit flag, takes the plane distance of a centre point to a triangle and stops when it is not under the radius, then tests the foot point with barycentric weights and else the three edges as capsules (core_w45_h_test_point_capsule with the squared radius); writes hit, distance and contact point to the collision result |
+| `00123708` | Collision_TestRayTriangle | 3 | Clears the scratchpad hit flag, returns when the direction is parallel to the triangle plane, takes the distance along the direction to the plane and rejects it below zero or beyond the given maximum, then tests the hit point with barycentric weights on the dominant-axis plane; writes hit, distance and point to the collision result |
 | `001239B0` | core_w45_d_drop_onto_triangle | 0 | inherited from the handover, not reviewed |
 | `00123BA8` | Model_IsBeyondRangeXZ | 3 | returns 1 when the point lies outside the square or the circle of the given radius around the model position in x/z, else 0 |
 | `00123C28` | core_w45_d_cylinder_cylinder | 0 | inherited from the handover, not reviewed |

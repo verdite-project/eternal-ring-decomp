@@ -173,8 +173,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x122FD8 | `func_00122FD8` | 1,840 | not in a unit yet | not attempted | Collision test (result record in the scratchpad at 0x70000000). Needs VU0 header macros and a `CollisionResult` record. | - |
-| 0x123708 | `func_00123708` | 676 | not in a unit yet | near 51 of 169 | Segment/ray against triangle. Control flow and length match with one product per axis case and the rest after the join; register allocation left. Needs two VU0 macros (headers diffs) and `CollisionResult`. | [func_00123708.c](near_misses/func_00123708.c) [notes](near_misses/func_00123708.md) |
+| 0x122FD8 | `func_00122FD8` | 1,840 | `collision/triangle_tests.c` | not attempted | Collision test (result record in the scratchpad at 0x70000000). Needs VU0 header macros and a `CollisionResult` record. | - |
 | 0x123DF8 | `func_00123DF8` | 1,400 | not in a unit yet | not attempted | Collision test; needs VU0 macros and `CollisionResult`. | - |
 | 0x1245A8 | `func_001245A8` | 1,596 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |
 | 0x124BE8 | `func_00124BE8` | 1,860 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |

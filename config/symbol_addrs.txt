@@ -868,6 +868,7 @@ core_w33_i_check_spell_actor_hit = 0x00120D08; // type:func
 Actor_TestTaggedBonesHitPlayer = 0x00120DA0; // type:func
 core_w45_h_test_point_capsule = 0x00122988; // type:func
 Collision_TestSphereTriangle = 0x00122B68; // type:func
+Collision_TestRayTriangle = 0x00123708; // type:func
 core_w45_d_drop_onto_triangle = 0x001239B0; // type:func
 Model_IsBeyondRangeXZ = 0x00123BA8; // type:func
 core_w45_d_cylinder_cylinder = 0x00123C28; // type:func
