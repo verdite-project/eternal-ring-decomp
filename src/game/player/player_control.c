@@ -3,12 +3,56 @@
 #include "game_work.h"
 #include "game/core.h"
 #include "game/libdev.h"
+#include "game/math.h"
 #include "game/player.h"
 #include "sdk/stdlib.h"
 
 INCLUDE_ASM(func_00119FE0);
-INCLUDE_ASM(func_0011B9D0);
-INCLUDE_ASM(func_0011BAB0);
+
+f32 Player_YawStepToward(f32 *from, f32 *to, f32 angle, f32 max_step) {
+    f32 diff;
+    f32 abs_diff;
+    f32 step;
+
+    diff = Vec_AngleXZ(from, to) - angle;
+    abs_diff = (diff > 0.0f) ? diff : -diff;
+    if (abs_diff < max_step) {
+        step = diff;
+    } else if (abs_diff < PI) {
+        step = (diff < -0.0f) ? -max_step : max_step;
+    } else if (diff < -0.0f) {
+        abs_diff = diff + TWO_PI;
+        step = (abs_diff < max_step) ? abs_diff : max_step;
+    } else {
+        abs_diff = TWO_PI - diff;
+        step = (abs_diff < max_step) ? -abs_diff : -max_step;
+    }
+
+    return step;
+}
+
+f32 Player_PitchStepToward(f32 *from, f32 *to, f32 angle, f32 max_step) {
+    f32 diff;
+    f32 abs_diff;
+    f32 step;
+
+    diff = Vec_AnglePitch(from, to) - angle;
+    abs_diff = (diff > 0.0f) ? diff : -diff;
+    if (abs_diff < max_step) {
+        step = diff;
+    } else if (abs_diff < PI) {
+        step = (diff < -0.0f) ? -max_step : max_step;
+    } else if (diff < -0.0f) {
+        abs_diff = diff + TWO_PI;
+        step = (abs_diff < max_step) ? abs_diff : max_step;
+    } else {
+        abs_diff = TWO_PI - diff;
+        step = (abs_diff < max_step) ? -abs_diff : -max_step;
+    }
+
+    return step;
+}
+
 INCLUDE_ASM(func_0011BB90);
 
 void Player_StepWalkCycle(void) {

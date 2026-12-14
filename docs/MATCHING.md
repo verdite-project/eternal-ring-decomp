@@ -896,6 +896,14 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **`abs()` is the builtin and gives retail's `bltzl`/`negu`.** `Player_StepWalkCycle`
   (`player/player_control.c`) matches with `abs(phase % 40 - 20)` (declared in `sdk/stdlib.h`);
   `if (x < 0) x = -x;` gives `slt`/`movz`, `ABS()` (`common.h`) a different block layout.
+- **A result variable copied from another local before an `if` chain takes that local's uses
+  away.** `Player_YawStepToward` (`player/player_control.c`) returns `diff` when it is small and
+  a clamped value otherwise. Written `step = diff; if (!(abs_diff < max_step)) {...}`, the copy
+  outlives `diff`, cse (and again cse after loop, following the jump into the last two arms)
+  makes `step` the canonical register, and those arms read `step` where retail reads `diff`
+  (3 of 55 differ). As one chain, `if (abs_diff < max_step) step = diff; else if ...`, the copy
+  exists only on its own path and the function matches; dbr still puts the copy into the
+  delay slot of the first branch, as retail has it.
 
 - **The R5900 short-loop padding counts each `asm` statement as one instruction.** ee-gcc
   pads a loop it thinks too short with `nop`s (the R5900 short-loop erratum), and an inline

@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 164 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 166 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 395 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -720,6 +720,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00127840` | `func_00127840` - -> `Texture_LoadAltTableTm2` 3 | Loads the TM2 image at the 1-based index of the alternate stage texture table (memory_arena->alt_tex_table) through Texture_LoadTm2. |
 | 2026-12-14 | `00126A78` | `func_00126A78` - -> `Stage_SlideAndWrapModels` 2 | Moves 16 stage models 8 units along -z each frame, wrapping them from -1700 back to 3000 and tilting them past -1400; with the flag at 0x20006B set it holds them at their spawn z instead. |
 | 2026-12-14 | `0012AA70` | `func_0012AA70` - -> `Item_Use` 3 | the main loop calls it with item_use_request.item_id and the active item; it takes one of the item stock and applies the effect of the item use kind (HP, MP, ailment cures, element experience) |
+| 2026-12-14 | `0011B9D0` | `func_0011B9D0` - -> `Player_YawStepToward` 3 | Returns the turn from angle towards the ground-plane heading from one point to another (Vec_AngleXZ), wrapped into -PI..PI and clamped to plus or minus max_step. |
+| 2026-12-14 | `0011BAB0` | `func_0011BAB0` - -> `Player_PitchStepToward` 3 | Returns the turn from angle towards the pitch from one point to another (Vec_AnglePitch), wrapped into -PI..PI and clamped to plus or minus max_step. |
 
 ## Functions
 
@@ -898,6 +900,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00119D10` | core_w43_i_init_player_render | 0 | inherited from the handover, not reviewed |
 | `00119DF0` | Ring_UpdateAccessoryFlags | 2 | Clears game_work_state.mode_flags and sets one bit per accessory ring id in equipped_rings[5..9]; the bits are read by the ring charge speed (0x100), the game clock (0x200) and the level-up code (0x400) |
 | `00119F30` | core_w43_i_reset_camera_vectors | 0 | inherited from the handover, not reviewed |
+| `0011B9D0` | Player_YawStepToward | 3 | Returns the turn from angle towards the ground-plane heading from one point to another (Vec_AngleXZ), wrapped into -PI..PI and clamped to plus or minus max_step. |
+| `0011BAB0` | Player_PitchStepToward | 3 | Returns the turn from angle towards the pitch from one point to another (Vec_AnglePitch), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | `0011C3A8` | Player_StepWalkCycle | 2 | advances player_render_work.walk_phase modulo 40 while moving, sets the Walk option bob height from it, and every fourth cycle with mode flag 0x800 calls Player_GainExp(1, 1) |
 | `0011C518` | core_w33_h_apply_platform_delta | 0 | inherited from the handover, not reviewed |
 | `0011C598` | core_w33_h_decay_camera_recoil | 0 | inherited from the handover, not reviewed |
