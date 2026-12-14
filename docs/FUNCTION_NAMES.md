@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 170 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 409 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 410 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -740,6 +740,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00100F70` | `func_00100F70` - -> `Display_Init` 2 | Called once from main at boot: sets up both GS double buffers (sceGsSetDefDBuff, 640x224, the second retargeted to the context 2 registers), the two view-screen matrices and uploads the VU1 microprograms. |
 | 2026-12-14 | `001040C8` | `func_001040C8` - -> `Debug_ViewFramePages` 2 | Prints the page it shows (tbp:%d) while up and down step the frame buffer page of both display environments by 8; circle ends it and restores the 640-wide double buffer and the original pages. |
 | 2026-12-14 | `0015B180` | `func_0015B180` - -> `Particle_InitRingBurst` 2 | Sets up the ring-burst work that func_0015B250 reads each frame: the pitch from rot[0], the radius and its growth over the duration, and the colour step per frame. |
+| 2026-12-14 | `0015B180` | `func_0015B180` - -> `Particle_InitRingBurst` 2 | Sets up the ring-burst work that Particle_UpdateRingBurst reads each frame: the pitch from rot[0], the radius and its growth over the duration, and the colour step per frame. |
+| 2026-12-14 | `0015B250` | `func_0015B250` - -> `Particle_UpdateRingBurst` 2 | Per-frame update of the ring-burst particle that Particle_InitRingBurst sets up: grows the radius, steps the colour, faces the camera and spawns eight particles of its spawn_kind around the ring. |
 
 ## Functions
 
@@ -2017,7 +2019,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015ACF8` | Particle_InitFlyGrow | 2 | kind 20 init: pitch and yaw indexes, growth per frame from scale[0] to scale[1], timer, colour step |
 | `0015B070` | Particle_InitFlyGrowFlipPitch | 2 | Init callback of particle kind 21 (init table D_00330738): Particle_InitFlyGrow with sub_state 0 and rot[0] negated after pitch_idx is taken from it |
 | `0015B178` | enemy_w44_i_noop | 0 | inherited from the handover, not reviewed |
-| `0015B180` | Particle_InitRingBurst | 2 | Sets up the ring-burst work that func_0015B250 reads each frame: the pitch from rot[0], the radius and its growth over the duration, and the colour step per frame. |
+| `0015B180` | Particle_InitRingBurst | 2 | Sets up the ring-burst work that Particle_UpdateRingBurst reads each frame: the pitch from rot[0], the radius and its growth over the duration, and the colour step per frame. |
+| `0015B250` | Particle_UpdateRingBurst | 2 | Per-frame update of the ring-burst particle that Particle_InitRingBurst sets up: grows the radius, steps the colour, faces the camera and spawns eight particles of its spawn_kind around the ring. |
 | `0015B638` | enemy_w39_a_activate_timer_a | 0 | inherited from the handover, not reviewed |
 | `0015B650` | enemy_w39_a_steer_orbit_step | 0 | inherited from the handover, not reviewed |
 | `0015B7D0` | enemy_w39_a_noop_a | 0 | inherited from the handover, not reviewed |
