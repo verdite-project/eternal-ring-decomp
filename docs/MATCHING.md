@@ -1042,6 +1042,31 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   identical store runs can then cross-jump. The macros are `COLLISION_HIT`,
   `COLLISION_DISTANCE` and `COLLISION_POINT(i)` (`game/collision.h`). Example:
   `Collision_TestSegmentCylinder` (`collision/segment_cylinder.c`).
+- **Constant-address stores and record-pointer loads can be mixed on one scratchpad word.**
+  Where retail stores a scratchpad word with its own `lui $1` and reads it back as `lui` plus an
+  offset, write the store `*&REC->field = x;` and the read `REC->field` (the record pointer
+  macro without `*&`). With a plain constant-address macro for both, cse makes one register for
+  the address and the loop optimiser hoists it out of the part loop; the mixed spelling gives
+  retail's two forms and drops the hoisted register (func_00109738 draft: retail's length, but
+  the freed register then goes to another invariant, so the count did not improve there).
+- **A second copy of a hoisted global base comes from a local set inside the loop.** Retail's
+  `daddu` copy of the `gif_packet_bufs` address before a strip loop (one copy for the packet
+  start, the other for the send) came from `bufs = gif_packet_bufs;` written after the strip
+  count is read, with only the packet start reading `bufs[gif_packet_index]` and the send left
+  on the global. Example: the func_00109FD8 and func_0010A530 drafts (59 to 57, 69 to 67).
+- **Test a table entry before reading it into a local.** `if (tracks[slot][i].part_index ==
+  0xFFFF) continue; index = tracks[slot][i].part_index;` (the entry read twice in the source)
+  gives retail's register for the test and the copy after it; reading into `index` first and
+  testing the local moves both. Example: the func_00104D48 and func_00106230 drafts (300 from
+  340, 43 from 45).
+- **Long VU0 blocks in a loop: the number of asm statements changes the schedule.** The light
+  loop of func_00104D48 came closest written as four or
+  more asm statements (353 as one block, 343 as two, 340 as four). Join them with `;` in the
+  macro: a `do { } while (0)` around the statements changes the code.
+- **A counter that crosses calls takes a saved register for every use.** func_0010AAA0 reused
+  its projection counter for the strip vertex count; the inner loop then ran on a saved register
+  where retail uses a temporary. A separate variable for the inner count gave retail's
+  registers (33 to 17).
 - **Stepping a union cursor keeps the load and the pointer step apart.** Walking a data block
   with a union of record pointers (`ModelOmdCursor`: `cursor.parts++` to skip a record, then
   `cursor.parts->part_count`) gives retail's separate load and `addiu`; a `u8 *` set to
