@@ -28,6 +28,12 @@ extern ActorDebugMenuEntry actor_debug_menu[5];
    (entity_w43_j_run_step_and_check_changed) or count down the wait timer
    (entity_w43_j_tick_wait_timer). Called with the controller and its model instance. */
 extern s32 (*actor_step_modes[])(ActorCtrl *ctrl, ModelInstance *actor);
+
+/* Per entity id: the target range a controller starts with and the step handler it is queued
+   with when it is set up. */
+extern ActorTargetRange entity_target_ranges[];
+extern ActorStepFn entity_start_steps[];
+
 void entity_act_a_set_boss_flag(void);
 void entity_act_a_scroll_tex_and_shift_vram(void);
 void entity_act_a_shift_vram_large(void);
@@ -149,7 +155,7 @@ ActorCtrl *entity_act_d_find_first_child(ActorCtrl *parent, ActorCtrl *ctrls, s3
 void entity_act_e_init_targets(ActorCtrl *ctrl);
 void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl);
 void entity_act_e_deactivate(ActorCtrl *ctrl);
-void func_00131930(ActorCtrl *ctrl, ModelInstance *actor, u16 entity_id);
+void Actor_InitCtrl(ActorCtrl *ctrl, ModelInstance *actor, s32 entity_id);
 void Actor_Update(ActorCtrl *ctrl);
 void ActorDebug_RunMenu(ActorCtrl *ctrl);
 void ActorDebug_PlaceAtCamera(ActorCtrl *ctrl, ModelInstance *actor);

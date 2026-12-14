@@ -5,10 +5,7 @@
 #include "common.h"
 #include "actor.h"
 
-typedef void (*EntityW49CStepFn)(ActorCtrl *ctrl, ModelInstance *actor);
-
 extern u8 stage_entity_spawn_flags[][32];
-extern EntityW49CStepFn D_00330080[];
 extern s32 current_stage_id;
 extern s32 D_0035BF1C;
 #endif

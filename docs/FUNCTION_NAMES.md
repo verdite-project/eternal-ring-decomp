@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 172 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 173 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 411 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -745,6 +745,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001BA920` | `func_001BA920` - -> `Player_PoisonWobble` 2 | Its only caller runs it while status_timers[0] (poison) is nonzero; it rolls the camera on a 128-frame cycle of that timer, takes 2 HP at each peak and tints the screen |
 | 2026-12-14 | `001038F8` | `func_001038F8` - -> `Model_ParseOmd` 3 | Model_LoadOmdFile hands it the OMD file buffer; it reads the part count from the OMD header, binds the slot and part definition arrays, builds the bone matrices and returns the end of the file. |
 | 2026-12-14 | `00103A28` | `func_00103A28` - -> `Model_ParseOmdKeepPartDefs` 3 | Same OMD header walk as Model_ParseOmd but it skips the file part definitions and builds the bones from the part definitions the model already has. |
+| 2026-12-14 | `00131930` | `func_00131930` - -> `Actor_InitCtrl` 3 | binds the controller to its model, resets the bone animation state, clears the handlers and queues the entity id start step |
 
 ## Functions
 
@@ -1189,6 +1190,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001316A8` | entity_w49_c_init_controllers | 0 | inherited from the handover, not reviewed |
 | `001318A0` | entity_act_d_find_first_child | 0 | inherited from the handover, not reviewed |
 | `001318D8` | Actor_AttachChild | 2 | appends child to the end of the parent child/sibling chain unless it is already there (as a node or a node child); entity_w49_c_init_controllers links each controller to its parent with it |
+| `00131930` | Actor_InitCtrl | 3 | binds the controller to its model, resets the bone animation state, clears the handlers and queues the entity id start step |
 | `00131D40` | Actor_Update | 2 | per-frame controller update: spell mark countdown, death (on_damage) and hit (on_hit_a/b) dispatch, step_timer++, runs actor_step_modes[step_mode], wraps the model rotation to -pi..pi and calls on_update |
 | `00132020` | entity_w43_j_run_step_and_check_changed | 0 | inherited from the handover, not reviewed |
 | `00132060` | entity_w43_j_tick_wait_timer | 0 | inherited from the handover, not reviewed |

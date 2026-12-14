@@ -7,9 +7,9 @@
 void script_op_stop_actor_se(ScriptCmd *cmd) {
     ActorCtrl *slot = &active_actor_slots[cmd->args[0].value.as_s32];
 
-    if (slot->voice_id < 0x50U) {
-        Sound_StopOrFadeSeSlot(slot->voice_id, 1);
-        slot->voice_id = 0x50U;
+    if (slot->voice_id[0] < 0x50U) {
+        Sound_StopOrFadeSeSlot(slot->voice_id[0], 1);
+        slot->voice_id[0] = 0x50U;
     }
 
     cmd->opcode = 0;

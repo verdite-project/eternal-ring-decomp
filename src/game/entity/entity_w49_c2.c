@@ -20,7 +20,7 @@ void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *a
         }
 
         ctrl->bit_index = i;
-        func_00131930(ctrl, actor, actor->data->entity_id);
+        Actor_InitCtrl(ctrl, actor, actor->data->entity_id);
         ctrl->unk_6A = params->init_param;
         if (params->spawn_mode == 2) {
             if ((stage_entity_spawn_flags[current_stage_id][i / 8] >> (i % 8)) & 1) {
@@ -53,7 +53,7 @@ void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *a
     ctrl = ctrls;
     for (i = 0; i < count; i++, ctrl++) {
         if (!(ctrl->flags & 0x80)) {
-            entity_w31_d_call_step_handler(ctrl, D_00330080[ctrl->entity_id]);
+            entity_w31_d_call_step_handler(ctrl, entity_start_steps[ctrl->entity_id]);
         }
     }
 }

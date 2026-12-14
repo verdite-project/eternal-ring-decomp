@@ -22,7 +22,7 @@ void entity_act_e_init_targets(ActorCtrl *ctrl) {
 }
 
 void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl) {
-    func_00131930(ctrl, ctrl->actor, ctrl->entity_id);
+    Actor_InitCtrl(ctrl, ctrl->actor, ctrl->entity_id);
 }
 
 void entity_act_e_deactivate(ActorCtrl *ctrl) {

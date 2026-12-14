@@ -21,7 +21,7 @@ void effect_orb_update_child_rings(ActorCtrl *ctrl) {
 
     while (node != NULL) {
         if (entity_w41_b_has_entity_id(node, 0x30) != 0 && !(node->flags & 0x80)) {
-            ring_update_prompt_param(node->voice_id, param, D_0035BFE0);
+            ring_update_prompt_param(node->voice_id[0], param, D_0035BFE0);
         }
 
         node = node->sibling;

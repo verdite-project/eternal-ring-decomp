@@ -20,17 +20,17 @@ s32 entity_play_sfx_1c6(ActorCtrl *slot) {
 }
 
 u8 entity_alloc_voice(ActorCtrl *slot, s32 index, s32 packed_param, f32 *pos, f32 range) {
-    if (slot->voice_id >= 0x50U) {
-        slot->voice_id = sound_ops_a_play_se_3d_loop(
+    if (slot->voice_id[0] >= 0x50U) {
+        slot->voice_id[0] = sound_ops_a_play_se_3d_loop(
                 slot->actor->data->sfx_ids[index + 0x10], packed_param, pos, range);
     }
 
-    return slot->voice_id;
+    return slot->voice_id[0];
 }
 
 void entity_free_voice(ActorCtrl *slot, s32 stop_flag) {
-    if (slot->voice_id < 0x50U) {
-        Sound_StopOrFadeSeSlot(slot->voice_id, stop_flag != 0);
-        slot->voice_id = 0x50U;
+    if (slot->voice_id[0] < 0x50U) {
+        Sound_StopOrFadeSeSlot(slot->voice_id[0], stop_flag != 0);
+        slot->voice_id[0] = 0x50U;
     }
 }

@@ -44,9 +44,9 @@ s32 PartSpin_Step(ActorCtrl *ctrl, ModelInstance *actor) {
 
     ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1] += ctrl->velocity[2];
     PartSpin_PlaceOnCircle(ctrl, actor);
-    if (ctrl->voice_id != 0x50) {
+    if (ctrl->voice_id[0] != 0x50) {
         ring_update_prompt_param(
-                ctrl->voice_id, (s32)(ctrl->velocity[2] * 127.0f / D_0035BAF8), -1.0f);
+                ctrl->voice_id[0], (s32)(ctrl->velocity[2] * 127.0f / D_0035BAF8), -1.0f);
     }
 
     ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = state;

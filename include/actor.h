@@ -115,7 +115,7 @@ typedef struct ModelInstance {
 /* The spawn record of a stage actor (ModelInstance.info). */
 struct ActorInfo {
     f32 pos[4];
-    u8 pad_10[0x10];
+    f32 rot[4];
     f32 base_scale[4];
     s32 item_id; /* an item model's id: items below 200, rings to 300, spell rings to 500, then magic */
     u8 pad_34[2];
@@ -126,7 +126,9 @@ struct ActorInfo {
     u8 area; /* the stage area the model belongs to (StageControl.area_visible) */
     u8 pad_3D;
     u16 unk_3E;
-    u8 pad_40[0x2C];
+    u8 pad_40[0xC];
+    f32 far_threshold; /* replaces the controller's last target range threshold when set */
+    u8 pad_50[0x1C];
     u16 unk_6C;
     u8 parent_index;
     u8 placement_index;
@@ -403,6 +405,12 @@ typedef struct ActorWorkSpawn {
     u8 pad_50[0x8];
 } ActorWorkSpawn;
 
+/* The height of the spawn position, set for every actor when its controller is set up. */
+typedef struct ActorWorkSpawnY {
+    u8 pad_00[0x50];
+    f32 spawn_y;
+} ActorWorkSpawnY;
+
 /* The orb's work area: the bone effect it keeps linked and its drift offsets. */
 typedef struct ActorWorkLinkedFx {
     u8 pad_00[0x2C];
@@ -616,9 +624,11 @@ struct ActorCtrl {
     s16 wait_timer;
     u64 sub_flag_a : 1;
     u64 sub_flag_b : 1;
-    u64 unk_76 : 14;
+    u64 unk_76_2 : 1;
+    u64 unk_76_3 : 13;
     u8 unk_78;
-    u8 voice_id;
+    /* the sound slot of its looping voice (0x50: none); an array: the init clears it in a loop */
+    u8 voice_id[1];
     u16 spell_mark;
     u16 unk_7C;
     s16 spell_rank;
@@ -710,9 +720,11 @@ typedef struct ActorAttack {
 struct ActorData {
     f32 radius;
     f32 height;
-    u8 pad_08[2];
+    u8 unk_08; /* bits 0 and 1 set: the controller starts with flags bits 0 and 1 clear */
+    u8 pad_09;
     u8 entity_id;
-    u8 pad_0B[5];
+    u8 pad_0B;
+    f32 tune_scale; /* the model's tune_scale, when not zero */
     ActorAttack attacks[8];
     s16 stats[8];
     s16 exp_reward;

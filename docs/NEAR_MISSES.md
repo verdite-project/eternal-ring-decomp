@@ -187,7 +187,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x131930 | `func_00131930` | 1,036 | `entity/actor_ctrl.c` | not attempted | Big actor init: struct copies via `ldl`/`ldr`. | - |
 | 0x133A60 | `func_00133A60` | 1,220 | not in a unit yet | not attempted | 1.2 KB; `entity_alloc_voice`'s 5-parameter prototype is in place. | - |
 | 0x137CE0 | `func_00137CE0` | 1,264 | not in a unit yet | not attempted | Six-state jump table. | - |
 
