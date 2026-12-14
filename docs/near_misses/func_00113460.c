@@ -1,7 +1,8 @@
 /*
- * func_00113460 (0x113460): near 18 of 136.
+ * func_00113460 (0x113460): near 10 of 137.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
+ * Needs the header changes in func_00113460.headers.diff.
  */
 s32 func_00113460(ModelInstance *model, u8 slot, f32 amount) {
     AnimTrack *track;
@@ -19,8 +20,8 @@ s32 func_00113460(ModelInstance *model, u8 slot, f32 amount) {
     settled = 0;
     n = model->part_count;
     track = model->anim_bank->tracks[slot];
+    bone = model->bones;
     if (n != 0) {
-        bone = model->bones;
         do {
             if (bone->skip_anim != 0 || (keyframe = track->keyframes) == NULL) {
                 settled++;

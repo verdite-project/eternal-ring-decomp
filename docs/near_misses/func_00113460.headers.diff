@@ -1,0 +1,11 @@
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -531,7 +531,7 @@
+ s32 func_00114450(s32 entity, s32 param);
+ void ModelAnim_StepActiveClip(ModelInstance *model);
+ s32 tex_ops_c_is_anim_finished(ModelInstance *model);
+-s32 func_00113460(s32 entity, u8 param, f32 amount);
++s32 func_00113460(ModelInstance *model, u8 slot, f32 amount);
+ void LightMatrix_BuildScaled(
+         ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
+ 
