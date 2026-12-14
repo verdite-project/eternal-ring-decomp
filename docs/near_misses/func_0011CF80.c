@@ -1,7 +1,7 @@
 /*
  * func_0011CF80 (0x11CF80): near 159 of 666 (117 after aligning).
  * Best attempt so far, kept for reference; not part of the build (docs/NEAR_MISSES.md
- * says how to try it). Needs func_00121438.headers.diff and func_00121720.headers.diff.
+ * says how to try it).
  */
 #include "common.h"
 #include "actor.h"

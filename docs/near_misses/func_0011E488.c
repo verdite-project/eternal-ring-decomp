@@ -1,7 +1,7 @@
 /*
  * func_0011E488 (0x11E488): near 1041 of 1253 (481 after aligning).
  * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
+ * (docs/NEAR_MISSES.md says how to try it).
  */
 #include "ee_cache.h"
 #include "game_work.h"

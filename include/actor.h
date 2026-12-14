@@ -106,7 +106,7 @@ typedef struct ModelInstance {
     s16 flash_timer;
     u8 *sub_packet_end;
     u16 model_index;
-    u8 pad_15A;
+    u8 unk_15A;
     u8 tex_bank_shifted;
     f32 tune_scale;
     u8 pad_160[0x20];
@@ -118,7 +118,7 @@ struct ActorInfo {
     f32 rot[4];
     f32 base_scale[4];
     s32 item_id; /* an item model's id: items below 200, rings to 300, spell rings to 500, then magic */
-    u8 pad_34[2];
+    u16 unk_34;
     u8 spawn_mode;
     u8 pad_37;
     u16 default_flags2;
@@ -754,7 +754,8 @@ struct ActorData {
     s16 init_hp;
     s16 sfx_ids[32];
     u16 unk_1E4;
-    u8 pad_1E6[6];
+    s16 unk_1E6;
+    u8 pad_1E8[4];
     s16 mp_reward;
 };
 

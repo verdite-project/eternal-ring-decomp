@@ -1,7 +1,7 @@
 /*
  * func_001220A0 (0x1220A0): near 238 of 312 (148 after aligning; the draft is 306 long).
  * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
+ * (docs/NEAR_MISSES.md says how to try it).
  */
 #include "ee_cache.h"
 #include "game/math.h"

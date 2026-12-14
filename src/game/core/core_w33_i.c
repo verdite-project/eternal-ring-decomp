@@ -33,7 +33,7 @@ s32 core_w33_i_check_spell_actor_hit(CoreW33IActorSlot *slot, Spell *spell, s32 
         reach = meta->radius_a;
         if (meta->shape_a != 0) {
             core_w45_d_cylinder_cylinder(
-                    actor->pos, spell->pos, actor->radius, actor->height, reach, meta->height_a);
+                    actor->pos, actor->radius, actor->height, spell->pos, reach, meta->height_a);
         } else {
             goto sphere_check;
         }
@@ -45,7 +45,7 @@ sphere_check:
                     actor->pos, spell->pos, actor->radius, actor->height, reach);
         } else {
             core_w45_d_cylinder_cylinder(
-                    actor->pos, spell->pos, actor->radius, actor->height, reach, meta->height_b);
+                    actor->pos, actor->radius, actor->height, spell->pos, reach, meta->height_b);
         }
     }
 

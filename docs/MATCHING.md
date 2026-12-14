@@ -1501,6 +1501,14 @@ statement it counts as one instruction for the short-loop padding above.
   pixels-then-`*= 16` form of its sprite corners (see the gcse hash table fact) then gave retail's
   two y givs, and `CALL_UNPROTOTYPED` on two calls made it exact.
 
+- **A callee that retail calls without a prototype changes the registers after the call, even
+  when nothing reads its result.** Check every callee of a near miss with the implicit `int`
+  form (`CALL_UNPROTOTYPED(s32, ...)`) before anything else. The collision pass func_00121720
+  (`collision_queries.c`) went from 49 to 8 of 607 with `Player_FallToFloor` called that way; a
+  local for the eye height read up front with the other stage reads, and the second vertex count
+  as `n = hmd->vert_count; n /= 3u;` (one variable, so the load lands in the count's register;
+  `3u` keeps retail's `divu`) gave the rest.
+
 ## Using the permuter
 
 [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) rewrites a draft at random
@@ -1556,8 +1564,8 @@ construct carries it, and leave the row to the maintainers (`exact, blocked by r
 reaches 0). `func_00142788`, `func_00144718`, `func_00115408`, `Particle_InitRingBurst`,
 `func_00132A08`, `func_00110C00`, `func_0019B270`, `func_00159600`, `func_00144520`,
 `func_00164198`, `func_001608F0`, `func_001765B0`, `ListMenu_Update`, `ShopMenu_Run`, `func_001B19F0` (the four 1.0f scale stores as one chain
-`scale.vec[0] = scale.vec[1] = scale.vec[2] = scale.vec[3] = 1.0f;`) and `func_001C2448` were
-found this way; the facts above say
+`scale.vec[0] = scale.vec[1] = scale.vec[2] = scale.vec[3] = 1.0f;`), `func_001C2448` and
+`func_00121720` were found this way; the facts above say
 what carried each.
 
 ## Carried over from another project: verify before relying on

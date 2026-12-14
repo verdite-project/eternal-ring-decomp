@@ -139,12 +139,13 @@ typedef struct PlayerRenderWork {
     ModelInstance *unk_F8;
     u8 *model_data;
     CameraPath cam_path;
-    u8 pad_140[0x20];
+    u8 swing_hit_bits[0x20]; /* one bit per actor: already hit by the current weapon swing */
     u8 unk_160;
     u8 unk_161;
     u8 unk_162;
-    u8 pad_163[3];
-    s16 unk_166;
+    u8 unk_163;
+    s16 unk_164;
+    u16 unk_166;
     u8 pad_168[8];
     s16 unk_170;
     u8 accessory_id; /* the equipped accessory, 0 for none */

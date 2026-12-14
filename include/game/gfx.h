@@ -216,7 +216,7 @@ typedef struct {
 /* A model's HMD data (ModelInstance.hmd_data): group_count ModelHmdGroup records, each followed
    by its entries. An entry's target is a scratchpad quadword index until the loader relocates it. */
 typedef struct {
-    u32 target;
+    f32 *target;
     s32 color[3];
 } ModelHmdEntry;
 
@@ -229,14 +229,16 @@ typedef struct {
 typedef union {
     ModelHmdGroup *group;
     ModelHmdEntry *entry;
+    sceVu0FVECTOR *vert;
 } ModelHmdCursor;
 
 typedef struct {
     u32 group_count;
     ModelHmdGroup *groups;
-    u8 *tail;
-    u32 tail_count;
-    u8 pad_10[0x10];
+    sceVu0FVECTOR *verts;
+    u32 vert_count;
+    f32 radius;
+    u8 pad_14[0xC];
 } ModelHmdHeader;
 
 /* A position in a model's draw packet, read as whatever record starts there. */

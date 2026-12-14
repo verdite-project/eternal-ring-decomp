@@ -1,7 +1,7 @@
 /*
  * func_00121438 (0x121438): near 14 of 186 (15 after aligning).
  * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
+ * (docs/NEAR_MISSES.md says how to try it).
  */
 #include "common.h"
 #include "actor.h"

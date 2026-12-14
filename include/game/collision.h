@@ -13,6 +13,8 @@ typedef struct CollisionResult {
 } CollisionResult;
 
 #define COLLISION_RESULT ((CollisionResult *)0x70000000)
+/* where the collision tests put a model hit mesh vertices, moved into the world */
+#define COLLISION_VERTS ((sceVu0FVECTOR *)0x70000100)
 
 /* The same fields, each reached at its own constant address. Through COLLISION_RESULT-> a run of
    stores in one block shares a base register; retail addresses every field on its own there. */
@@ -39,7 +41,7 @@ void colossus_set_core_visible(ModelInstance *actor, s32 hidden);
 void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
 void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate);
 void func_00121720(void);
-s32 func_001220A0(void);
+void func_001220A0(void);
 s32 Model_IsBeyondRangeXZ(ModelInstance *model, f32 *point, f32 range);
 s32 func_00121438(f32 *pos, f32 *out_y);
 void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
@@ -149,4 +151,5 @@ void Collision_TestRayTriangle(
 void Collision_TestSphereTriangle(
         f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *centre, f32 radius);
 void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s32 sub_mode);
+void func_00122FD8(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *pos, f32 radius, f32 height);
 #endif

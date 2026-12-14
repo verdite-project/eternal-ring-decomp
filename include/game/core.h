@@ -137,7 +137,7 @@ void core_w44_b_draw_menu_overlay(void);
 void core_w44_d_sync_slot_transforms(void);
 void core_w45_d_drop_onto_triangle(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *point);
 void core_w45_d_cylinder_cylinder(
-        f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height);
+        f32 *base, f32 radius, f32 height, f32 *other_base, f32 other_radius, f32 other_height);
 void core_w45_d_point_cylinder(f32 *point, f32 *origin, f32 radius_squared, f32 height);
 void core_w45_h_test_point_capsule(f32 *point, f32 reach_squared, f32 *base, f32 *axis, f32 length);
 void Debug_ClearPadFlag(void);

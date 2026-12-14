@@ -26,7 +26,7 @@ void core_w32_d_reset_stage_and_spells(void) {
     Script_StartVm(0x7FFF, 0);
     func_0012A320(current_stage_id);
     func_00121720();
-    func_001220A0();
+    CALL_UNPROTOTYPED(s32, func_001220A0, (void))();
     if (player_render_work.aura_timer_a != 0) {
         saved_timer = player_render_work.aura_timer_a;
         effect_w29_b_spawn_spell(SPELL_DEF(spell_entry_table[0x55].spell_idx)->spell_id,
