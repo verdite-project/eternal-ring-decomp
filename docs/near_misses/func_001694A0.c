@@ -53,13 +53,13 @@ void func_001694A0(s32 pos_x, s32 pos_y) {
         func_001689C0(pos_x + 0xE0 + i * 0x38, pos_y + 0x53, text,
                 StatusPanel_PickStatColor(game_work_state.elem_levels[i]), 0xF0);
     }
-    if (player_render_work.unk_172 != 0) {
-        item_act_h_draw_text_fmt_b(pos_x + 0x40, pos_y + 0x5D, ring_info_table[player_render_work.unk_172].name);
+    if (player_render_work.accessory_id != 0) {
+        item_act_h_draw_text_fmt_b(pos_x + 0x40, pos_y + 0x5D, ring_info_table[player_render_work.accessory_id].name);
         func_0016ACF0(pos_x + 0x26, pos_y + 0x5D, 3, 6, 0x80);
         for (i = 0; i < 7; i++) {
-            sprintf(text, "~%3d", ring_info_table[player_render_work.unk_172].elem_power[i]);
+            sprintf(text, "~%3d", ring_info_table[player_render_work.accessory_id].elem_power[i]);
             func_001689C0(pos_x + 0xE0 + i * 0x38, pos_y + 0x5D, text,
-                    StatusPanel_PickStatColor(ring_info_table[player_render_work.unk_172].elem_power[i]), 0xF0);
+                    StatusPanel_PickStatColor(ring_info_table[player_render_work.accessory_id].elem_power[i]), 0xF0);
         }
     } else {
         item_act_h_draw_text_fmt_b(pos_x + 0x40, pos_y + 0x5D, "NO EQUIP");

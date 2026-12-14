@@ -1420,6 +1420,30 @@ statement it counts as one instruction for the short-loop padding above.
   `for (;;) { if (found) { ...; break; } ... }` is not rotated. If one exit must skip the store
   after the loop, use a `goto` past that store. Example: the pick loops of `func_001BC810`
   (near miss).
+- **A pointer local to a global keeps one base register across joins.** With
+  `McSaveWork *work = &mc_save_work;` every access after a join goes through one register;
+  written as direct `mc_save_work.x` accesses, the address is rebuilt with `lui`/`addiu %lo`
+  after each join (gcse does not carry the `lo_sum` address over). Retail can mix both: the
+  func_001C3118 draft (exact, waits on its owner) reads most fields through `work` and clears
+  `pad_0C` in every poll block, tests one slot and reads one sync result directly; the
+  func_001C4118 draft needs the local.
+- **A screen x written as `col * 32 + 0x50` is a giv of the counter; a position variable is
+  not.** The strength-reduced giv gets its start value after the hoisted loop constants and can
+  share a register with a value that is dead inside the loop; a `pos_x = 0x50; ... pos_x += 0x20`
+  variable is set first and keeps its own register. The func_00170D18 draft went from 80 to 44
+  of 676 off by dropping its position variable in four icon loops; the func_0016DFF8 draft
+  (exact) computes `x = pos_x + i * 56 + 48` in the loop body and places its text at `x - 28`.
+- **Independent range `if`s become a `movz` chain; a `switch` with grouped cases a jump
+  table.** Retail's `sltu`/`movz` run picking an icon per column (`col - 3` against 2 unsigned,
+  and so on, then `col == 12`, `col == 13`) is `if (col >= 3 && col <= 5) icon = col + ...;`
+  written six times without `else` (func_00170D18 draft).
+- **A `?:` compared with a call result is computed into a local before the call.** In
+  `if (poll() == (id == 127 ? 0 : id) + 300)` the call is evaluated first and the `?:` becomes a
+  branch after it; every coordinate gcse hoists to the function entry is then set on three
+  paths. `disc_id = id == 127 ? 0 : id;` before the `if` gives retail's `xori`/`movz` ahead of the
+  call. The func_0016DA60 draft went from 455 to 355 instructions (retail 357) with it; the
+  pixels-then-`*= 16` form of its sprite corners (see the gcse hash table fact) then gave retail's
+  two y givs, and `CALL_UNPROTOTYPED` on two calls made it exact.
 
 ## Using the permuter
 

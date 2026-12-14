@@ -1,0 +1,12 @@
+diff --git a/include/game/ui.h b/include/game/ui.h
+index 4fd8b94c..42ee05b9 100644
+--- a/include/game/ui.h
++++ b/include/game/ui.h
+@@ -137,6 +137,7 @@ void func_001694A0(s32 pos_x, s32 mode);
+ void func_0016C2D8(s32 kind, s32 id, s32 pos_x, s32 pos_y, s32 mode);
+ void func_00168E28(s32 pos_x, s32 pos_y, s32 stereo_alpha, s32 mono_alpha);
+ void func_0016D7A8(s32 row, s32 pos_x, s32 pos_y, s32 level);
++void func_0016DA60(s32 ring_id, s32 pos_x, s32 pos_y);
+ void func_0016DFF8(s32 pos_x, s32 pos_y, s16 *elem_power);
+ void McSave_DrawAccessIcon(s32 pos_x, s32 pos_y, s32 mode);
+ void RingMenu_UpdateMainList(void);

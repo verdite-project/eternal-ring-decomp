@@ -1,11 +1,9 @@
 /*
- * func_00170D18 (0x170D18): blocked by func_0016DA60.
+ * func_00170D18 (0x170D18): near 18 of 676; blocked by func_0016DA60.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
+ * Needs the header changes in func_00170D18.headers.diff.
  */
-/* draft: the Back string is owned by asm func_0016DA60; menu title fields are raw */
-extern u32 D_01ADE968[];
-extern char D_00355160[];
 void func_00170D18(void) {
     char text[0x50];
     s32 alpha;
@@ -13,12 +11,13 @@ void func_00170D18(void) {
     s32 col;
     s32 icon;
     s32 prev;
-    s32 pos_x;
     s32 shade;
-    s32 old;
+    u16 old;
+    s32 blink;
+    s32 shown;
 
-    func_001683B0(0xC8, 0xA, 0x80, *(s16 *)((u8 *)effect_config_menus + 0x37A2), 0);
-    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xE4, 0xC, (char *)effect_config_menus + 0x3850);
+    func_001683B0(0xC8, 0xA, 0x80, effect_config_menus[20].width, 0);
+    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xE4, 0xC, effect_config_menus[20].labels[2]);
     if (item_tex_state->vars[5] == 1) {
         func_0016DA60(item_tex_state->vars[6], 0, 0);
         if (D_001F6BB4[0] == 0) {
@@ -30,9 +29,9 @@ void func_00170D18(void) {
         if ((pad_buttons_held & 0x2000) && (pad_buttons_pressed & 0x2000)) {
             CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(2);
             item_tex_state->vars[7] = 5;
-            item_tex_state->vars[5] = 0;
             item_tex_state->vars[6] = 0;
             item_tex_state->vars[1] = 0;
+            item_tex_state->vars[5] = 0;
         }
     } else {
         if (item_tex_state->vars[7] > 0) {
@@ -40,47 +39,36 @@ void func_00170D18(void) {
         } else {
             item_tex_state->vars[7] = 0;
         }
-        alpha = item_tex_state->frame_count % 64;
-        alpha = (alpha < 32 ? alpha : 64 - alpha) * 2 + 0x40;
+        blink = item_tex_state->frame_count % 64;
+        if (blink < 32) {
+            alpha = blink;
+        } else {
+            alpha = 64 - blink;
+        }
+        alpha = alpha * 2 + 0x40;
         item_act_a_draw_all_category_icons(0xC, 0x1F);
         func_00167B20(0xC, 0x98, 0x19C, 0x1E, 0x60);
         func_00167B20(0x1F0, 0x98, 0x40, 0x1E, 0x60);
         prev = 999;
         for (row = 0; row < 6; row++) {
-            pos_x = 0x50;
             for (col = 0; col < 17; col++) {
-                icon = row + 0x6E;
-                if (col >= 9 && row > 3) {
-                    icon = 0x75;
-                }
-                effect_w28_e_draw_item_icon(icon, pos_x, row * 16 + 0x1C, 0x80, 0x70, prev != icon);
-                pos_x += 0x20;
+                icon = col < 9 ? row + 0x6E : row > 3 ? 0x75 : row + 0x6E;
+                effect_w28_e_draw_item_icon(icon, col * 32 + 0x50, row * 16 + 0x1C, 0x80, 0x70, prev != icon);
                 prev = icon;
             }
         }
-        pos_x = 0x50;
         for (col = 0; col < 17; col++) {
-            if (col < 12) {
-                icon = col / 3;
-            } else if (col == 12) {
-                icon = 4;
-            } else if (col == 13) {
-                icon = 5;
-            } else {
-                icon = 7;
-            }
-            effect_w28_e_draw_item_icon(icon + 0x6E, pos_x, 0x80, 0x80, 0x70, prev != icon);
-            pos_x += 0x20;
+            icon = col < 12 ? col / 3 : col == 12 ? 4 : col == 13 ? 5 : 7;
+            effect_w28_e_draw_item_icon(icon + 0x6E, col * 32 + 0x50, 0x80, 0x80, 0x70, prev != icon);
             prev = icon;
         }
         for (row = 0; row < 6; row++) {
-            pos_x = 0x50;
-            for (col = 0; col < 17; col++, pos_x += 0x20) {
+            for (col = 0; col < 17; col++) {
                 if (row >= 4) {
                     if (col >= 9) {
                         continue;
                     }
-                    icon = row * 10 + 1 + col + 0x28;
+                    icon = 1 + col + row * 10 + 0x28;
                 } else if (row == 1) {
                     icon = col + 0x3D;
                 } else if (row == 3) {
@@ -88,59 +76,43 @@ void func_00170D18(void) {
                 } else {
                     icon = row * 20 + col + 1;
                 }
-                if (!((game_work_state.ring_seen_bits[icon / 32] >> (icon % 32)) & 1)) {
-                    icon = 0x74;
-                }
-                if (icon != 0x74) {
-                    shade = ((D_01ADE968[icon / 32] >> (icon % 32)) & 1) ? 0x80 : 0x30;
+                shown = (((s32)game_work_state.ring_seen_bits[icon / 32] >> (icon % 32)) & 1) ? icon : 0x74;
+                if (shown != 0x74) {
+                    shade = !(((s32)D_01ADE968[icon / 32] >> (icon % 32)) & 1) ? 0x30 : 0x80;
                 } else {
                     shade = 0x40;
                 }
-                effect_w28_e_draw_item_icon(icon, pos_x, row * 16 + 0x1C, shade, 0x80, prev != icon);
-                prev = icon;
+                effect_w28_e_draw_item_icon(shown, col * 32 + 0x50, row * 16 + 0x1C, shade, 0x80, prev != shown);
+                prev = shown;
             }
         }
-        pos_x = 0x50;
         for (col = 0; col < 14; col++) {
-            switch (col) {
-            case 0:
-            case 1:
-            case 2:
+            if (col >= 0 && col <= 2) {
                 icon = col + 0x12;
-                break;
-            case 3:
-            case 4:
-            case 5:
+            }
+            if (col >= 3 && col <= 5) {
                 icon = col + 0x4B;
-                break;
-            case 6:
-            case 7:
-            case 8:
+            }
+            if (col >= 6 && col <= 8) {
                 icon = col + 0x34;
-                break;
-            case 9:
-            case 10:
-            case 11:
+            }
+            if (col >= 9 && col <= 11) {
                 icon = col + 0x1D;
-                break;
-            case 12:
+            }
+            if (col == 12) {
                 icon = 0x5A;
-                break;
-            case 13:
+            }
+            if (col == 13) {
                 icon = 0x64;
-                break;
             }
-            if (!((game_work_state.ring_seen_bits[icon / 32] >> (icon % 32)) & 1)) {
-                icon = 0x74;
-            }
-            if (icon != 0x74) {
-                shade = ((D_01ADE968[icon / 32] >> (icon % 32)) & 1) ? 0x80 : 0x30;
+            shown = (((s32)game_work_state.ring_seen_bits[icon / 32] >> (icon % 32)) & 1) ? icon : 0x74;
+            if (shown != 0x74) {
+                shade = !(((s32)D_01ADE968[icon / 32] >> (icon % 32)) & 1) ? 0x30 : 0x80;
             } else {
                 shade = 0x40;
             }
-            effect_w28_e_draw_item_icon(icon, pos_x, 0x80, shade, 0x80, prev != icon);
-            pos_x += 0x20;
-            prev = icon;
+            effect_w28_e_draw_item_icon(shown, col * 32 + 0x50, 0x80, shade, 0x80, prev != shown);
+            prev = shown;
         }
         switch (func_001765B0(3)) {
         case 0x80:
@@ -184,7 +156,7 @@ void func_00170D18(void) {
         }
         if (item_tex_state->vars[1] == 0) {
             item_tex_state->vars[2] = -1;
-            if (item_tex_state->vars[0] < 0x11) {
+            if (item_tex_state->vars[0] >= 0 && item_tex_state->vars[0] < 0x11) {
                 item_tex_state->vars[2] = item_tex_state->vars[0] + 1;
             }
             if (item_tex_state->vars[0] >= 0x11 && item_tex_state->vars[0] < 0x22) {
@@ -221,7 +193,7 @@ void func_00170D18(void) {
                 item_tex_state->vars[2] = 0x64;
             }
             if (item_tex_state->vars[2] != -1) {
-                if (!((game_work_state.ring_seen_bits[item_tex_state->vars[2] / 32] >> item_tex_state->vars[2]) & 1)) {
+                if (!(((s32)game_work_state.ring_seen_bits[item_tex_state->vars[2] / 32] >> item_tex_state->vars[2]) & 1)) {
                     item_tex_state->vars[2] = 0;
                 }
                 if (item_tex_state->vars[2] != 0) {
@@ -237,15 +209,15 @@ void func_00170D18(void) {
         }
         if (item_tex_state->vars[2] > 0) {
             func_0016C2D8(1, item_tex_state->vars[2], 0x20, 0x96, 0xFF);
-            if ((D_01ADE968[item_tex_state->vars[2] / 32] >> item_tex_state->vars[2]) & 1) {
+            if (((s32)D_01ADE968[item_tex_state->vars[2] / 32] >> item_tex_state->vars[2]) & 1) {
                 item_act_h_draw_text_fmt_b(0x140, 0xA6, "_777QTY Owned:");
                 sprintf(text, "_777%2d", ring_owned_counts[item_tex_state->vars[2]]);
                 item_act_h_draw_text_fmt_b(0x1A0, 0xA6, text);
                 item_act_h_draw_text_fmt_b(0x140, 0xB0, "_777MP used  :");
-                if (spell_entry_table[item_tex_state->vars[2]].unk_06 != 0) {
-                    sprintf(text, "_777--");
+                if (spell_entry_table[item_tex_state->vars[2]].unk_06 == 0) {
+                    sprintf(text, "_777%2d", spell_entry_table[item_tex_state->vars[2]].mp_cost);
                 } else {
-                    sprintf(text, "_777%2d", (s8)spell_entry_table[item_tex_state->vars[2]].mp_cost);
+                    sprintf(text, "_777--");
                 }
                 item_act_h_draw_text_fmt_b(0x1A0, 0xB0, text);
             } else {
@@ -257,7 +229,7 @@ void func_00170D18(void) {
         effect_emit_a_draw_element_icon(1, 0x1F8, 0xA8, 0x80, 0x80);
         effect_emit_a_draw_element_icon(0, 0x1F8, 0xBA, 0x80, 0x80);
         item_act_h_draw_text_fmt_b(0x218, 0xAB, "_777See Detail");
-        item_act_h_draw_text_fmt_b(0x218, 0xBD, D_00355160);
+        CALL_UNPROTOTYPED(s32, item_act_h_draw_text_fmt_b, (s32, s32, const char *))(0x218, 0xBD, "_777Back");
         if ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000) && item_tex_state->vars[7] == 0) {
             if (item_tex_state->vars[2] > 0) {
                 CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(1);

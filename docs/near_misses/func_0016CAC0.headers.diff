@@ -1,0 +1,13 @@
+diff --git a/include/game/ui.h b/include/game/ui.h
+index 4fd8b94c..b5b39994 100644
+--- a/include/game/ui.h
++++ b/include/game/ui.h
+@@ -98,6 +98,8 @@ typedef struct {
+ } MenuParticle;
+ 
+ extern ListMenu effect_config_menus[];
++/* short labels, indexed by a magic info record's unk_01 */
++extern char D_00342E38[][8];
+ /* the element names the status panels print beside the element powers */
+ extern char elem_names[8][16];
+ extern RingSelectBar ring_select_bar;

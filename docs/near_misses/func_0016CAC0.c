@@ -1,7 +1,8 @@
 /*
- * func_0016CAC0 (0x16CAC0): blocked by func_0016B6F0.
+ * func_0016CAC0 (0x16CAC0): near 771 of 827; blocked by func_0016B6F0.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
+ * Needs the header changes in func_0016CAC0.headers.diff.
  */
 s32 func_0016CAC0(RingMenuList *list) {
     char text[16];
@@ -103,7 +104,7 @@ s32 func_0016CAC0(RingMenuList *list) {
             s32 gems = D_0035C4D4 - D_0035C4D8;
 
             sprintf(text, "~   %3d     %3d (%3d)", list->item_kinds[i], list->chosen_counts[i], list->icon_ids[i]);
-            func_001689C0(list->pos_x + text_x + 0xF0, list->pos_y + top + row * 14 + 2, text,
+            func_001689C0(list->pos_x + text_x + 0xF0, list->pos_y + top + (row * 14 + 2), text,
                     (gems < list->item_kinds[i]) ? 2 : (i != list->selected), 0x100);
             if (gems < list->item_kinds[i]) {
                 sprintf(label, "_448%s", list->names[i]);
@@ -114,17 +115,17 @@ s32 func_0016CAC0(RingMenuList *list) {
             item_act_h_draw_text_fmt_a(list->pos_x + text_x, list->pos_y + top + row * 14, label);
         } else if (list->flags & 0x200) {
             sprintf(text, "~   %3d     %3d (%3d)", list->item_kinds[i], list->chosen_counts[i], list->icon_ids[i]);
-            func_001689C0(list->pos_x + text_x + 0xF0, list->pos_y + top + row * 14 + 2, text, i != list->selected,
+            func_001689C0(list->pos_x + text_x + 0xF0, list->pos_y + top + (row * 14 + 2), text, i != list->selected,
                     0x100);
             item_act_h_draw_text_fmt_a(list->pos_x + text_x, list->pos_y + top + row * 14, list->names[i]);
         } else {
             item_act_h_draw_text_fmt_a(list->pos_x + text_x, list->pos_y + top + row * 14, list->names[i]);
             sprintf(text, "~%3d", list->icon_ids[i]);
-            func_001689C0(list->pos_x + text_x + list->width - 0x30, list->pos_y + top + row * 14 + 2, text,
+            func_001689C0(list->pos_x + text_x + list->width - 0x30, list->pos_y + top + (row * 14 + 2), text,
                     i != list->selected, 0x100);
             if (list->flags & 0x400) {
                 sprintf(text, "_773(%s)", D_00342E38[magic_info_table[list->categories[i]].unk_01]);
-                item_act_h_draw_text_fmt_b(list->pos_x + text_x + 0xC8, list->pos_y + 2 + top + row * 14, text);
+                item_act_h_draw_text_fmt_b(list->pos_x + text_x + 0xC8, list->pos_y + 2 + (top + row * 14), text);
             }
         }
     }
@@ -272,8 +273,8 @@ s32 func_0016CAC0(RingMenuList *list) {
             }
         }
 
-        if (player_render_work.unk_172 > 0 && !(list->flags & 0x20)) {
-            Accessory_GetElemBonus(player_render_work.unk_172, ring_menu_buffer->elem_bonus);
+        if (player_render_work.accessory_id > 0 && !(list->flags & 0x20)) {
+            Accessory_GetElemBonus(player_render_work.accessory_id, ring_menu_buffer->elem_bonus);
             for (j = 0; j < 8; j++) {
                 ring_menu_buffer->elem_power[j] += ring_menu_buffer->elem_bonus[j];
             }
