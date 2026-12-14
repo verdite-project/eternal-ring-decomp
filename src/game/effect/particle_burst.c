@@ -40,4 +40,44 @@ void Particle_InitMotion(Particle *particle) {
     particle->sub_state = 1;
 }
 
-INCLUDE_ASM(Particle_UpdateMotion);
+void Particle_UpdateMotion(Particle *particle) {
+    f32 speed;
+    f32 horiz;
+    f32 step_x;
+    f32 step_z;
+    f32 lift;
+    f32 angle;
+    f32 cos_yaw;
+    f32 size;
+    f32 fade;
+    f32 shade;
+
+    speed = PARTICLE_WORK(particle, ParticleWorkMotion)->speed;
+    cos_yaw = PARTICLE_WORK(particle, ParticleWorkMotion)->cos_yaw;
+    horiz = speed * PARTICLE_WORK(particle, ParticleWorkMotion)->cos_pitch;
+    step_x = horiz * PARTICLE_WORK(particle, ParticleWorkMotion)->sin_yaw;
+    step_z = horiz * cos_yaw;
+    lift = speed * PARTICLE_WORK(particle, ParticleWorkMotion)->sin_pitch;
+    angle = particle->rot[2] + PARTICLE_WORK(particle, ParticleWorkMotion)->spin;
+    particle->rot[2] = angle;
+    particle->pos[0] -= step_x;
+    particle->pos[1] -= lift;
+    particle->pos[2] -= step_z;
+    PARTICLE_WORK(particle, ParticleWorkMotion)->speed =
+            speed + PARTICLE_WORK(particle, ParticleWorkMotion)->accel;
+    angle -= (angle > PI) ? TWO_PI : ((angle < -PI) ? -TWO_PI : 0.0f);
+    particle->rot[2] = angle;
+    size = particle->scale[2] + (f32)(0x3C - particle->timer) * 0.01f;
+    particle->scale[2] = size;
+    particle->scale[1] = size;
+    particle->scale[0] = size;
+    fade = -5.0f;
+    if (particle->timer >= 0x1F) {
+        fade = 1.0f;
+    }
+
+    shade = particle->color[2] + fade;
+    particle->color[2] = shade;
+    particle->color[1] = shade;
+    particle->color[0] = shade;
+}
