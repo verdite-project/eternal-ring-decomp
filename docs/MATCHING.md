@@ -1044,6 +1044,16 @@ statement it counts as one instruction for the short-loop padding above.
   `strip.head = defs[part].strips; part = defs[part].strip_count;` with `part` as the strip
   counter (and a separate temp for a track's part index, then `part = n;`) took the function
   from 31 to 12 off; a fresh `strips` local gave retail's registers to the wrong pseudos.
+- **A register copy of a pointer (`daddu $8, $7, $0`) that retail then uses in later blocks is a
+  global or member read again in the source, not a local.** gcse replaces the second read with a
+  copy of the first. `func_00127198` (`stage_actor_hooks.c`) writes every access as
+  `stage_model_slots[n]...` (through a `slots` local, 247 of 261 differ; as global reads, 127)
+  and `model->bones[n]...` in each arm (a `bones` local drops the copy in each arm).
+- **A wrap written in both arms of an `if` is cross-jumped and keeps the arms' constants.**
+  The same `func_00127198` turns a prop's angle up in one arm and down in the other, then wraps it
+  against PI. Retail stores the angle once at the join and compares with the PI and -PI the arms
+  loaded: the wrap is written at the end of each arm. Written once after the `if`, loop.c hoists
+  PI before the loop and reuses an earlier -PI through a copy (from 145 of 264 to 0).
 
 - **A counter incremented in each arm of an `if` outranks one incremented once after it.**
   `Script_RunVmCommands` (`script/script_vm.c`) counts the active commands; retail keeps the

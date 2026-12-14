@@ -183,7 +183,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x1245A8 | `func_001245A8` | 1,596 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |
 | 0x124BE8 | `func_00124BE8` | 1,860 | not in a unit yet | not attempted | Collision test called from `main`; needs VU0 macros and `CollisionResult`. | - |
 | 0x126250 | `func_00126250` | 232 | `map/stage_update.c` | near 26 of 58 | Register allocation of the flag-store block. | [func_00126250.c](near_misses/func_00126250.c) |
-| 0x127198 | `func_00127198` | 1,044 | `map/stage_actor_hooks.c` | near (one-register shift) | Retail copies `stage_model_slots` into a second register at the start and uses it for the wrap section; the draft keeps one. `Bone_AimAtPoint` was called unprototyped (a double 1.0 argument) and its last call is a tail call, which the `CALL_UNPROTOTYPED` form cannot give. | [func_00127198.c](near_misses/func_00127198.c) |
 | 0x127868 | `func_00127868` | 1,468 | not in a unit yet | not attempted | Owns `.rodata` 0x3543F0-0x354470 and a string; builds a VIF light packet; needs fog and RGBAQ records. | - |
 
 ## 0x128A18-0x12FA18: Per-stage draw hooks, item drops, actor animation, attacks, bone aim
