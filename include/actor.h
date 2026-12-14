@@ -671,12 +671,19 @@ extern ModelInstance *stage_actor_linked_slots;
    by index (DamageTarget.resist_table points at stats; how far it reads is not
    known), the experience and MP it gives when killed, its starting health and 32 sound ids
    (each entry also carries a bone tag: kind in bits 13..15, bone index in bits 0..7). */
+/* One status effect an attack can inflict: the chance out of 256 and the timer it sets. */
+typedef struct ActorAttackStatus {
+    s16 chance;
+    s16 duration;
+} ActorAttackStatus;
+
 /* One attack of an actor (ActorData.attacks; the player's is GameWork.player_attack): the
-   damage code reads it through DamageTarget.attack; hit_se is played when it hits. */
+   damage code reads it through DamageTarget.attack; power per element, hit_se is played when
+   it hits, status per status effect (DamageTarget.status_timers). */
 typedef struct ActorAttack {
-    u8 pad_00[0xE];
+    s16 power[7];
     s16 hit_se;
-    u8 pad_10[0x20];
+    ActorAttackStatus status[8];
 } ActorAttack;
 
 struct ActorData {

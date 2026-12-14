@@ -1054,6 +1054,19 @@ statement it counts as one instruction for the short-loop padding above.
   `ScriptArg *arg` stepped through the loop the command address is formed once and the operand
   base from it (10 off), with the index gcc forms `vm + (slot * size + offset)` as retail.
 
+- **`(void)&local` stops jump.c's conditional moves for that local.** `Damage_CalcAgainstActor`
+  (`libdev/player_stats.c`) picks the element of the hour with six independent
+  `if (hour >= a && hour < b) elem = k;`, six `movz` in retail. With `(void)&elem;` (added
+  against a clang warning) every `if` became a branch (262 of 283 off): the address-taken local
+  is not a plain register when jump.c turns `if (c) x = k;` into a conditional move. Without it
+  the chain matches (clang does not warn here). The same function needed `abs()` for retail's
+  `bgez`/`negu` and `bltzl`/`negu`, the attack read through the global in the loop
+  (`spell_damage_attacker_buf.attack->power[i]`, hoisted by loop.c with its own `lui`), and one
+  local reused for the stat, the scaled stat, the resistance root and the damage total.
+- **`rand() % 256 <= chance - 1` is retail's `addiu -1; slt; bnel` status roll.** Written
+  `rand() % 256 < chance` the compare is `slt r, chance` and a `beqz` (`Damage_CalcAgainstActor`,
+  `Damage_CalcAgainstPlayer`).
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).

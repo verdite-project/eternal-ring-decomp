@@ -26,7 +26,7 @@ s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power
     }
 
     effect_w29_b_init_actor_target(spell->kind, &spell_damage_target_buf, actor_slot);
-    func_001BB2C8();
+    Damage_CalcAgainstActor();
     damage = (s32)((f32)craft_preview_result.damage * power_scale);
     actor_slot->hit_damage += damage;
     entity_w43_j_dispatch_event(actor_slot, craft_preview_result.event_flags);
@@ -49,7 +49,7 @@ s32 menu_spell_apply_player_damage(Spell *spell, s32 kind, f32 power_scale) {
     }
 
     effect_w29_b_init_player_target(spell->kind, &spell_damage_target_buf);
-    func_001BB750();
+    Damage_CalcAgainstPlayer();
     damage = (s32)((f32)craft_preview_result.damage * power_scale);
     game_work_state.unk_20E += damage;
 

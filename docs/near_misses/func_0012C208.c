@@ -22,7 +22,7 @@ s16 func_0012C208(ActorCtrl *ctrl, s32 attack_idx) {
     spell_damage_target_buf.guard_rate = 0;
     spell_damage_target_buf.extra_data = game_work_state.unk_272;
     spell_damage_target_buf.unk_10 = 0x10;
-    func_001BB750();
+    Damage_CalcAgainstPlayer();
     game_work_state.unk_20E += craft_preview_result.damage;
     if (craft_preview_result.damage != 0) {
         sound_ops_a_play_se_simple(ctrl->actor->data->attacks[attack_idx].hit_se, 0x7F);

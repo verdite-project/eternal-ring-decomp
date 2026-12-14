@@ -4,14 +4,14 @@
 #include "common.h"
 #include "actor.h"
 
-/* One side of a damage calculation (func_001BB2C8, func_001BB750): the attack, the stats it
-   reads by index, the guard rate and the extra values of that side. */
+/* One side of a damage calculation (Damage_CalcAgainstActor, Damage_CalcAgainstPlayer): the
+   attack, the stats it reads by index, the guard rate (a bit per status effect it resists) and its status timers. */
 typedef struct DamageTarget {
     ActorAttack *attack;
     s16 *resist_table;
     u16 guard_rate;
     u8 pad_0A[2];
-    void *extra_data;
+    s16 *status_timers;
     s32 unk_10;
 } DamageTarget;
 
@@ -39,8 +39,8 @@ void func_001BB030(void);
 void Ring_GetElemBonus(s32 ring_id, s16 *bonus);
 void Accessory_GetElemBonus(s32 accessory_id, s16 *bonus);
 void Stage_PushOverlayQueue(s32 kind);
-void func_001BB2C8(void);
-void func_001BB750(void);
+void Damage_CalcAgainstActor(void);
+void Damage_CalcAgainstPlayer(void);
 void Player_GainExp(s32 exp_gain, s32 play_se);
 s32 actor_update_range_flag(ActorCtrl *slot);
 void Ui_DrawGreyPulse(s32 enabled);

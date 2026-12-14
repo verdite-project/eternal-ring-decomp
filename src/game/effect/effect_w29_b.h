@@ -14,13 +14,7 @@ typedef union {
     } parts;
 } EffectW29BSplitWord;
 
-typedef struct {
-    s16 resist_table[0x129]; /* 0x000 */
-    u8 equip_data[0x20]; /* 0x252 */
-} EffectW29BPlayerStats;
-
 extern f32 D_001FF470[];
-extern EffectW29BPlayerStats D_001FF8B0;
 extern SpellStateFunc D_0034BB30[];
 extern SpellStateFunc D_0034C0E0[];
 

@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 160 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 388 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 390 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -709,6 +709,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001BD158` | `func_001BD158` - -> `Script_RunVmCommands` 3 | Calls every non-paused command of a VM (opcode without bit 0x8000) through the three opcode handler tables and returns how many commands are active. |
 | 2026-12-14 | `001BDEE8` | `func_001BDEE8` - -> `Script_IssueCommand` 3 | Reads a command word (opcode high half, operand count low half), takes a free command slot, reads the operands into it and clears its step and state; the step loop calls it for every opcode it does not handle itself. |
 | 2026-12-14 | `001BE250` | `func_001BE250` - -> `ScriptOp_StopAllVms` 3 | Command handler (clears its own opcode) that clears the script id and every command opcode of all 24 VMs. |
+| 2026-12-14 | `001BB2C8` | `func_001BB2C8` - -> `Damage_CalcAgainstActor` 2 | menu_spell_apply_actor_damage calls it after filling the attacker and actor target records; it sums the attack powers against the target stats (time-of-day element bonus) into craft_preview_result.damage and rolls the status effects into the target status timers. |
+| 2026-12-14 | `001BB750` | `func_001BB750` - -> `Damage_CalcAgainstPlayer` 2 | menu_spell_apply_player_damage calls it after filling the player target record; the same damage sum as Damage_CalcAgainstActor with the player aura timers (no damage, element 6 ignored, no status) and a minimum of 1. |
 
 ## Functions
 
@@ -2818,6 +2820,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BAF58` | Player_InitStats | 2 | Sets the new-game player state: level 1, next_exp from level_exp_table, 64 HP, no MP, default options, cleared element levels; then recomputes element power; called from System_Init |
 | `001BB1D8` | Ring_GetElemBonus | 3 | Fills seven s16 with half of the ring definition elem_power values of ring_id |
 | `001BB250` | Accessory_GetElemBonus | 3 | Fills seven s16 with half of ring_info_table[accessory_id].elem_power |
+| `001BB2C8` | Damage_CalcAgainstActor | 2 | menu_spell_apply_actor_damage calls it after filling the attacker and actor target records; it sums the attack powers against the target stats (time-of-day element bonus) into craft_preview_result.damage and rolls the status effects into the target status timers. |
+| `001BB750` | Damage_CalcAgainstPlayer | 2 | menu_spell_apply_player_damage calls it after filling the player target record; the same damage sum as Damage_CalcAgainstActor with the player aura timers (no damage, element 6 ignored, no status) and a minimum of 1. |
 | `001BBD40` | craft_clear_preview | 0 | inherited from the handover, not reviewed |
 | `001BBD78` | Stage_PushOverlayQueue | 2 | inserts kind + 1 at the front of GameWork.overlay_queue, moving it up if present, else shifting the others down; stage_shift_overlay_queue removes from the same queue |
 | `001BBEB8` | player_award_enemy_exp | 0 | inherited from the handover, not reviewed |

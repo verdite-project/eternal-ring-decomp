@@ -3,6 +3,7 @@
 #include "effect/effect_w29_b.h"
 #include "sdk/string.h"
 #include "actor.h"
+#include "game/core.h"
 #include "game/effect.h"
 #include "game/math.h"
 #include "game/collision.h"
@@ -54,15 +55,15 @@ void effect_w29_b_init_actor_target(
         target->attack = attack;
         target->resist_table = meta->stats;
         target->guard_rate = meta->unk_1E4;
-        target->extra_data = actor_slot->part_vals;
+        target->status_timers = actor_slot->part_vals;
     }
 }
 
 void effect_w29_b_init_player_target(ActorAttack *attack, DamageTarget *target) {
     target->attack = attack;
-    target->resist_table = D_001FF8B0.resist_table;
+    target->resist_table = game_work_state.elem_power;
     target->guard_rate = 0;
-    target->extra_data = D_001FF8B0.equip_data;
+    target->status_timers = game_work_state.status_timers;
 }
 
 void effect_w29_b_max_actor_mark(ActorCtrl *actor_slot, s32 value) {
