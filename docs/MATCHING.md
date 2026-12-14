@@ -384,11 +384,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   before the draw call move (3 of 84 instructions differ), written out as the bare `while` it
   matches. `UiBorder_DrawVLine` and the other sprite draws of the unit match with the macro.
 - **A function declared with a value type that returns no value keeps the return register
-  live on every exit.** `func_0013D088` (the patrol boss turn-and-charge step, package 11)
+  live on every exit.** `func_0013D088` (the patrol boss turn-and-charge step)
   matches only as `s32` with no `return` value: as `void`, reorg fills the delay slot of
   the `beqz` to the epilogue with `addiu $2, $0, 4` and the function is one instruction
   short. Written as `s32` the build matches, but host clang reports `-Wreturn-type`, so it is
-  not committed (see match/pkg11/func_0013D088/).
+  not committed (draft: [func_0013D088.c](near_misses/func_0013D088.c)).
 - **A clamp written as one nested conditional gives `bc1tl` into a shared store; the
   `if`/`else if` form gives `bc1f` and a `b`.** `Flyer_Circle` (`flyer_circle.c`)
   matches with a file-local `CLAMP(x, lo, hi)` (`x < lo ? lo : hi < x ? hi : x`) and with
@@ -659,7 +659,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   order. `TrapSpell_AwaitTrigger` (`trap_spell.c`, 4 off), `func_001A81B0`
   (`target_snare_spell_strike_fx.c`, 3) and `StormSpell_Strike` (`storm_spell.c`, 9) matched
   on that change alone; `func_001A53E8` went from 88 to 9 off. When a control-byte store is part
-  of a store-order difference, try both forms before searching orders. Package 31 closed three
+  of a store-order difference, try both forms before searching orders. The same change closed three
   more this way after exhaustive order searches had failed: `func_001B6738`
   (`bright_bolt_spell.c`, 3 off), `func_001B5010` (`halo_bolt_spell_burst.c`, 12) and
   `func_001B4570` (`pillar_spell_drop.c`, 13). In `func_0018B1E8` (`target_orb_spell.c`, 74 off:
