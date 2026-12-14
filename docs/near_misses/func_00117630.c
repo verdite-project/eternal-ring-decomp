@@ -1,5 +1,5 @@
 /*
- * func_00117630 (0x117630): first full draft, 168 off on an opcode-aligned diff (598 instructions,
+ * func_00117630 (0x117630): first full draft, 167 off on an opcode-aligned diff (598 instructions,
  * as retail). Not part of the build (docs/NEAR_MISSES.md says how to try it).
  * The local declarations and the two byte reads through the fog pointer stand in for names
  * the headers do not have yet (see func_00117630.md).
@@ -57,7 +57,7 @@ void func_00117630(void) {
     D_0035B83C = dist * dist;
     Vector_Copy(&D_001FF330, stage_control->fog.fog_vec);
     D_0035B8C4 = 0;
-    layer = game_work_state.unk_21D;
+    layer = game_work_state.alt_tex_table_active;
     sceGsSyncPath(0, 0);
 
     model = stage_model_slots;
