@@ -511,6 +511,21 @@ typedef struct ActorWorkDebugPlace {
     u8 pad_40[0x18];
 } ActorWorkDebugPlace;
 
+/* The debug animation viewer: play state, the clip and frame shown, and the camera it holds. */
+typedef struct ActorWorkDebugAnim {
+    u8 pad_00[0x8];
+    s8 playing;
+    s8 reverse;
+    s8 camera_held;
+    u8 pad_0B[0x1D];
+    s32 clip;
+    s32 frame;
+    f32 camera_x;
+    f32 camera_z;
+    f32 camera_rot[3];
+    u8 pad_44[0x14];
+} ActorWorkDebugAnim;
+
 /* An enemy that strafes around its target in hops: the hops left and the factor its velocity
    keeps per frame between hops (Strafe_HopAroundTarget). */
 typedef struct ActorWorkStrafe {

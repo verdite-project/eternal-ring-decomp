@@ -185,7 +185,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x131930 | `func_00131930` | 1,036 | `entity/actor_ctrl.c` | not attempted | Big actor init: struct copies via `ldl`/`ldr`. | - |
-| 0x132A08 | `func_00132A08` | 660 | `entity/debug_mode.c` | near 8 of 165 | Debug animation viewer step. All in the `step_state == 0` init block: register for `step_state + 1`, and the `step_state` store scheduled before the anim bank reload. Needs an `ActorWorkDebugAnim` overlay. All 120 orders of the five middle init stores tried; next: a static inline for the three identical camera-save blocks. | [func_00132A08.c](near_misses/func_00132A08.c) |
 | 0x133A60 | `func_00133A60` | 1,220 | not in a unit yet | not attempted | 1.2 KB; `entity_alloc_voice`'s 5-parameter prototype is in place. | - |
 | 0x137CE0 | `func_00137CE0` | 1,264 | not in a unit yet | not attempted | Six-state jump table. | - |
 
