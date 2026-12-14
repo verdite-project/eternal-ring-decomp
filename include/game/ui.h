@@ -184,7 +184,7 @@ void ui_w35_e_noop_m(void);
 void ui_w35_e_noop_n(void);
 void Ui_InitImageTable(UiImageBlock *block);
 void func_00166CD0(void);
-void func_00169FC8(s32 x, s32 y);
+void StatusPanel_DrawClock(s32 x, s32 y);
 void StatusPanel_DrawElementPowers(s32 pos_x, s32 pos_y, s32 width, s32 preview);
 void func_0016C760(s32 pos_x, s32 pos_y, s32 lit);
 void func_0016C9A0(void);
@@ -203,6 +203,8 @@ void func_00177858(s32 pos_x, s32 pos_y, const char *text);
 void func_00178028(s32 pos_x, s32 pos_y, const char *text);
 void func_0017ADC0(s32 x, s32 y, s32 width, s32 height, s32 color, s32 alpha);
 void func_0017B000(s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi);
+void func_0017B380(s32 *rgba0, s32 *rgba1, s32 *rgba2, s32 *rgba3, s32 (*coords)[4], u64 prim,
+        f32 *tex_uv, u32 tex0_hi);
 void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 void ListMenu_Open(s32 menu_id, s32 selected);
 void func_0016AB80(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha);

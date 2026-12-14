@@ -24,7 +24,7 @@ void LoadMenu_PickCard(void) {
         if (D_0035C4D0 != 2) {
             slide = (8 - ring_menu_work.step) * 2;
             StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
-            func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
+            StatusPanel_DrawClock(0x288 - (slide * 0xF8) / 16, 0x14);
             StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         } else {
             ring_menu_work.step = 8;

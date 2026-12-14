@@ -100,6 +100,23 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   the tail call.** `Sound_StepBgmSlot` (`sound_bgm_cycle.c`) ends each of its three mode arms
   with `SoundDriver_PlaySequence`; with a `return;` after each call the last arm kept `jal`
   plus the shared epilogue (13 of 91 off), without them all three are `j`.
+- **A `u8` local keeps retail's `andi 0xFF` in range tests on a byte field.**
+  `StatusPanel_DrawClock` (`status_panel.c`) copies the clock's hour byte into `u8 hour` and
+  picks its icon with six independent range tests on it, which gives retail's `andi` ahead of
+  the compares.
+- **One local reused for several roles can be what puts a value in retail's saved register.**
+  `StatusPanel_DrawClock` keeps its time-of-day icon, the pulse level and the day number in one
+  local `level`; with a separate `day` local the day count went to an argument register and
+  the tail was 121 instructions off, with the shared local 108.
+- **One call per `switch` case, not a format pointer and one call after the `switch`.** In
+  `StatusPanel_DrawClock` retail's four ordinal cases each load their own string and the day
+  into the argument registers and jump to a shared `jal sprintf`: that is gcc cross-jumping
+  four identical-tailed calls. A `fmt` local set per case and one call after the `switch`
+  compiled 5 instructions shorter; four `sprintf` calls gave retail's length (108 to 55 off).
+- **The sense of an `if`/`else` decides which arm falls through.** The clock's second bar
+  pulse is `if (phase >= 32) { 64 - phase } else { phase }` while the first is written the
+  other way round; written like the first, the second pulse inverted its branch and moved its
+  two arms (gcc lays out the then-arm as the fall-through).
 - **A float parameter takes no integer argument slot.** Under this EABI floats go in `$f12`
   upwards whatever their position among the integer parameters, so a wrapper forwards one
   without a single instruction. `entity_motion_op_b890` (`entity_ops3.c`) takes a trailing
@@ -991,7 +1008,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `StatusPanel_DrawElementPowers` (`ui/status_panel.c`) had every instruction right but four
   spill slots rotated (8 of 222 differ); writing the four sprite coordinates first in pixels and
   then scaling each with `*= 16` adds instructions that cse keeps and later passes fold away,
-  which moved the table from 99 to 101 buckets and gave retail's slots. The `-da` `.gcse` dump
+  which moved the table from 99 to 101 buckets and gave retail's slots. `StatusPanel_DrawClock`
+  had two slots swapped (4 of 528 off); the same pixels-then-`*= 16` form on its first sprite
+  (exactly its eight coordinates; splitting the first two or three left it as it was, other
+  counts gave 15 to 17 off) fixed it. The `-da` `.gcse` dump
   prints the table size ("Expression hash table (N buckets") and the PRE order; the hash of an
   expression includes the characters of any symbol name in it, so renaming a global can move
   it too.

@@ -274,7 +274,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x168E28 | `func_00168E28` | 504 | `ui/status_panel.c` | near 10 of 126 | Store order fixed; retail adds 0x40 to `pos_x` then `x`, the draft folds 0x40 into `x`. | [func_00168E28.c](near_misses/func_00168E28.c) |
 | 0x1694A0 | `func_001694A0` | 2,180 | `ui/status_panel.c` | near 502 of 535 | Same length; ~20 position values are kept in stack slots in retail and the constant 1 in a spill slot shared with the loop counter: the source probably held the colour in a variable and computed positions into locals up front. Owns the element-name initialiser that func_0016DFF8 copies. | [func_001694A0.c](near_misses/func_001694A0.c) |
-| 0x169FC8 | `func_00169FC8` | 2,112 | `ui/status_panel.c` | not attempted | 2.1 KB. | - |
 | 0x16B6F0 | `func_0016B6F0` | 1,352 | `ui/status_panel.c` | not attempted | 1.4 KB. Owns the `"%s"` literal that func_0016CAC0 reads. | - |
 | 0x16C2D8 | `func_0016C2D8` | 1,156 | `ui/status_panel.c` | near 28 of 289 | Entry icon/name/description draw. Six stores after `func_00110748` (retail `rgba[3]`, four position zeros, then `rgba[2..0]`) and the ring pointer register (retail `$16`). | [func_0016C2D8.c](near_misses/func_0016C2D8.c) |
 | 0x16CAC0 | `func_0016CAC0` | 3,300 | `ui/status_panel.c` | blocked by func_0016B6F0 | Prints `"%s"`, owned by the still-asm func_0016B6F0. Draft 699 of 813 opcode-equal: retail spills `top` and two row values; more live pseudos in its source. | [func_0016CAC0.c](near_misses/func_0016CAC0.c) |

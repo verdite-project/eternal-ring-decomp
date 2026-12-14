@@ -194,7 +194,215 @@ void UiBorder_DrawVLine(s32 pos_x, s32 pos_y, s32 height) {
     GS_WAIT_TRANSFER_IDLE();
 }
 
-INCLUDE_ASM(func_00169FC8);
+/* The clock panel of the status screens: the stage name, the dial turned to the hour, the
+   time-of-day icon, a pulsing bar and the day count. */
+void StatusPanel_DrawClock(s32 pos_x, s32 pos_y) {
+    s32 corner_dx[4];
+    s32 corner_dy[4];
+    s32 coords[4][4];
+    s32 rgba[4];
+    s32 corner_rgba[4][4];
+    f32 tex_uv[4];
+    char text[64];
+    f32 dial_angle;
+    s32 dial_x;
+    s32 dial_y;
+    u8 hour;
+    /* one local for the time-of-day icon, the bar's pulse and the day number: retail keeps
+       all three in the same saved register */
+    s32 level;
+    s32 phase;
+    s32 title_mid_x;
+
+    title_mid_x = pos_x + 0x70;
+    dial_x = pos_x + GS_SCREEN_ORIGIN_X + 56;
+    dial_y = pos_y + GS_SCREEN_ORIGIN_Y + 56;
+    dial_angle = (f32)game_clock_state.hour * 6.283185f / 24.0f;
+    corner_dx[0] = sinf(5.497787f - dial_angle) * 62.225395f;
+    corner_dy[0] = cosf(5.497787f - dial_angle) * 31.112698f;
+    corner_dx[1] = sinf(3.9269905f - dial_angle) * 62.225395f;
+    corner_dy[1] = cosf(3.9269905f - dial_angle) * 31.112698f;
+    corner_dx[2] = sinf(0.7853981f - dial_angle) * 62.225395f;
+    corner_dy[2] = cosf(0.7853981f - dial_angle) * 31.112698f;
+    corner_dx[3] = sinf(2.3561945f - dial_angle) * 62.225395f;
+    corner_dy[3] = cosf(2.3561945f - dial_angle) * 31.112698f;
+    func_00167B20(pos_x, pos_y, 0xA0, 0x34, 0x80);
+    UiBorder_DrawHLine(pos_x + 6, pos_y + 31, 0xD8, 0x80);
+    func_00177858(title_mid_x - strlen(stage_names[current_stage_id]) * 6, pos_y + 18,
+            stage_names[current_stage_id]);
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
+    rgba[2] = 0x80;
+    rgba[1] = 0x80;
+    rgba[0] = 0x80;
+    rgba[3] = 0x80;
+    tex_uv[0] = 0.001f;
+    tex_uv[1] = 0.999f;
+    tex_uv[2] = 0.999f;
+    tex_uv[3] = 0.001f;
+    func_00166410(0x18, 0, 0);
+    /* the dial face, placed in pixels and then scaled to GS units: the extra statements set
+       retail's spill slot order (the compiler notes, gcse hash table) */
+    coords[0][0] = pos_x + GS_SCREEN_ORIGIN_X + 12;
+    coords[0][1] = pos_y + GS_SCREEN_ORIGIN_Y + 78;
+    coords[1][0] = pos_x + GS_SCREEN_ORIGIN_X + 12;
+    coords[1][1] = pos_y + GS_SCREEN_ORIGIN_Y + 34;
+    coords[2][0] = pos_x + GS_SCREEN_ORIGIN_X + 100;
+    coords[2][1] = pos_y + GS_SCREEN_ORIGIN_Y + 78;
+    coords[3][0] = pos_x + GS_SCREEN_ORIGIN_X + 100;
+    coords[3][1] = pos_y + GS_SCREEN_ORIGIN_Y + 34;
+    coords[0][0] *= 16;
+    coords[0][1] *= 16;
+    coords[1][0] *= 16;
+    coords[1][1] *= 16;
+    coords[2][0] *= 16;
+    coords[2][1] *= 16;
+    coords[3][0] *= 16;
+    coords[3][1] *= 16;
+    func_0017B000(rgba, coords, 0x40078805DD30A640ULL, tex_uv, 0x200000);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+
+    /* the sprite turned to the hour, its corners rotated around the dial centre */
+    tex_uv[0] = 0.001f;
+    tex_uv[1] = 0.999f;
+    tex_uv[2] = 0.999f;
+    tex_uv[3] = 0.001f;
+    func_00166410(0x19, 0, 0);
+    coords[0][0] = (dial_x + corner_dx[0]) * 16;
+    coords[0][1] = (dial_y + corner_dy[0]) * 16;
+    coords[1][0] = (dial_x + corner_dx[1]) * 16;
+    coords[1][1] = (dial_y + corner_dy[1]) * 16;
+    coords[2][0] = (dial_x + corner_dx[2]) * 16;
+    coords[2][1] = (dial_y + corner_dy[2]) * 16;
+    coords[3][0] = (dial_x + corner_dx[3]) * 16;
+    coords[3][1] = (dial_y + corner_dy[3]) * 16;
+    func_0017B000(rgba, coords, 0x40078805DD30A640ULL, tex_uv, 0x200000);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+
+    tex_uv[0] = 0.001f;
+    tex_uv[1] = 0.999f;
+    tex_uv[2] = 0.999f;
+    tex_uv[3] = 0.001f;
+    rgba[2] = 0x60;
+    rgba[1] = 0x60;
+    rgba[0] = 0x60;
+    rgba[3] = 0x80;
+    func_00166410(0x1A, 0, 0);
+    coords[0][0] = (dial_x - 44) * 16;
+    coords[0][1] = (dial_y + 22) * 16;
+    coords[1][0] = (dial_x - 44) * 16;
+    coords[1][1] = (dial_y - 22) * 16;
+    coords[2][0] = (dial_x + 44) * 16;
+    coords[2][1] = (dial_y + 22) * 16;
+    coords[3][0] = (dial_x + 44) * 16;
+    coords[3][1] = (dial_y - 22) * 16;
+    func_0017B000(rgba, coords, 0x40078805DD30A640ULL, tex_uv, 0x200000);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+
+    /* the time-of-day icon: six four-hour buckets, night spanning midnight */
+    hour = game_clock_state.hour;
+    if (hour < 2 || hour >= 22) {
+        level = 5;
+    }
+
+    if (hour >= 2 && hour < 6) {
+        level = 3;
+    }
+
+    if (hour >= 6 && hour < 10) {
+        level = 2;
+    }
+
+    if (hour >= 10 && hour < 14) {
+        level = 4;
+    }
+
+    if (hour >= 14 && hour < 18) {
+        level = 0;
+    }
+
+    if (hour >= 18 && hour < 22) {
+        level = 1;
+    }
+
+    func_00166410(level + 0x1B, 0, 0);
+    /* the bar: its two ends pulse half a period apart */
+    phase = ring_menu_work.frame_count % 64;
+    if (phase < 32) {
+        level = phase;
+    } else {
+        level = 64 - phase;
+    }
+
+    corner_rgba[0][2] = level + 0x60;
+    corner_rgba[0][1] = level + 0x60;
+    corner_rgba[0][0] = level + 0x60;
+    corner_rgba[0][3] = 0x80;
+    corner_rgba[3][2] = level + 0x60;
+    corner_rgba[3][1] = level + 0x60;
+    corner_rgba[3][0] = level + 0x60;
+    corner_rgba[3][3] = 0x80;
+    phase = (ring_menu_work.frame_count + 32) % 64;
+    if (phase >= 32) {
+        level = 64 - phase;
+    } else {
+        level = phase;
+    }
+
+    corner_rgba[1][2] = level + 0x60;
+    corner_rgba[1][1] = level + 0x60;
+    corner_rgba[1][0] = level + 0x60;
+    corner_rgba[1][3] = 0x80;
+    corner_rgba[2][2] = level + 0x60;
+    corner_rgba[2][1] = level + 0x60;
+    tex_uv[0] = 0.001f;
+    tex_uv[2] = 0.749f;
+    coords[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 108) * 16;
+    coords[3][0] = (pos_x + GS_SCREEN_ORIGIN_X + 204) * 16;
+    coords[3][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 56) * 16;
+    coords[2][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 68) * 16;
+    corner_rgba[2][0] = level + 0x60;
+    corner_rgba[2][3] = 0x80;
+    tex_uv[1] = 0.001f;
+    tex_uv[3] = 0.749f;
+    coords[0][0] = (pos_x + GS_SCREEN_ORIGIN_X + 108) * 16;
+    coords[2][0] = (pos_x + GS_SCREEN_ORIGIN_X + 204) * 16;
+    coords[1][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 56) * 16;
+    coords[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 68) * 16;
+    func_0017B380(corner_rgba[0], corner_rgba[1], corner_rgba[2], corner_rgba[3], coords,
+            0x400788055D30A640ULL, tex_uv, 0x200000);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+
+    /* retail reads the day count as a signed halfword */
+    level = (s16)game_clock_state.day + 1;
+    if (level >= 1000) {
+        level = 999;
+    }
+
+    if (level < 10 || level / 10 % 10 != 1) {
+        switch (level % 10) {
+        case 1:
+            sprintf(text, "%3dst day", level);
+            break;
+        case 2:
+            sprintf(text, "%3dnd day", level);
+            break;
+        case 3:
+            sprintf(text, "%3drd day", level);
+            break;
+        default:
+            sprintf(text, "%3dth day", level);
+            break;
+        }
+    } else {
+        sprintf(text, "%3dth day", level);
+    }
+
+    item_act_h_draw_text_fmt_b(pos_x + 0x74, pos_y + 0x2E, text);
+}
 
 void StatusPanel_DrawElementPowers(s32 pos_x, s32 pos_y, s32 width, s32 preview) {
     s32 pos[2][4];
@@ -1081,7 +1289,7 @@ void item_act_d_close_ring_menu(void) {
     func_00166CD0();
     step_scaled = (8 - ring_menu_work.step) * 2;
     StatusPanel_DrawStats(0x1C, step_scaled * 0xC - 0xB0);
-    func_00169FC8(0x288 - ((step_scaled * 0xF8) / 16), 0x14);
+    StatusPanel_DrawClock(0x288 - ((step_scaled * 0xF8) / 16), 0x14);
     StatusPanel_DrawElementPowers(0x1A0, 0xE0 - ((step_scaled * 0x74) / 16), 0x90, 0);
     func_0016B6F0(0, -1);
     ring_menu_work.step += 1;
@@ -1109,7 +1317,7 @@ void RingMenu_UpdateMainList(void) {
     }
 
     StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
-    func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
+    StatusPanel_DrawClock(0x288 - (slide * 0xF8) / 16, 0x14);
     StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
     choice = func_0016B6F0(0, (slide == 0x10) ? 0 : -1);
     if (choice == 9) {
@@ -1175,7 +1383,7 @@ void RingMenu_UpdateEquipList(void) {
     if (ring_menu_work.equip_slots[0] == 0) {
         func_00166CD0();
         StatusPanel_DrawStats(0x1C, 0x10);
-        func_00169FC8(0x190, 0x14);
+        StatusPanel_DrawClock(0x190, 0x14);
         StatusPanel_DrawElementPowers(0x1A0, 0x6C, 0x90, 0);
         func_0016B6F0(0, -1);
         value = func_0016B6F0(1, 0);
@@ -1203,7 +1411,7 @@ void RingMenu_UpdateEquipList(void) {
         slide = 0x10 - step;
         StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
         value = 0x288 - (slide * 0xF8) / 16;
-        func_00169FC8(value, 0x14);
+        StatusPanel_DrawClock(value, 0x14);
         (void)&height;
         if (ring_menu_work.equip_menu_sel == 0) {
             value = 0x1A0 - (step * 0x38) / 16;
@@ -1260,7 +1468,7 @@ void StatusMenu_ShowDetail(void) {
             func_00166CD0();
             slide = (8 - ring_menu_work.step) * 2;
             StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
-            func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
+            StatusPanel_DrawClock(0x288 - (slide * 0xF8) / 16, 0x14);
             StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         }
     } else if (ring_menu_work.step < 0x19) {
@@ -1294,7 +1502,7 @@ void item_act_e_menu_top(void) {
     if (ring_menu_work.equip_slots[0] == 0) {
         func_00166CD0();
         StatusPanel_DrawStats(0x1C, 0x10);
-        func_00169FC8(0x190, 0x14);
+        StatusPanel_DrawClock(0x190, 0x14);
         StatusPanel_DrawElementPowers(0x1A0, 0x6C, 0x90, 0);
         func_0016B6F0(0, -1);
         choice = func_0016B6F0(4, 0);
@@ -1321,7 +1529,7 @@ void item_act_e_menu_top(void) {
         func_00166CD0();
         slide = 0x10 - step;
         StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
-        func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
+        StatusPanel_DrawClock(0x288 - (slide * 0xF8) / 16, 0x14);
         StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         ring_menu_work.step++;
         if (ring_menu_work.step >= 0x11) {
@@ -1356,7 +1564,7 @@ void item_act_e_menu_sub(void) {
     if (ring_menu_work.equip_slots[0] == 0) {
         func_00166CD0();
         StatusPanel_DrawStats(0x1C, 0x10);
-        func_00169FC8(0x190, 0x14);
+        StatusPanel_DrawClock(0x190, 0x14);
         StatusPanel_DrawElementPowers(0x1A0, 0x6C, 0x90, 0);
         func_0016B6F0(0, -1);
         choice = func_0016B6F0(5, 0);
@@ -1383,7 +1591,7 @@ void item_act_e_menu_sub(void) {
         func_00166CD0();
         slide = 0x10 - step;
         StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
-        func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
+        StatusPanel_DrawClock(0x288 - (slide * 0xF8) / 16, 0x14);
         StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         ring_menu_work.step++;
         if (ring_menu_work.step >= 0x11) {

@@ -94,6 +94,8 @@ extern StagePlacement stage_actor_placements[];
 /* Per stage, one bit per item model (StageControl.item_count): set once the item is taken. */
 extern u8 stage_field_state_b[][16];
 extern s32 current_stage_id;
+/* the name of each stage as the status screens print it, 0x18 bytes per entry */
+extern char stage_names[][0x18];
 extern StageParams D_001F5910[];
 extern u8 stage_world_flags[];
 extern u32 stage_entity_spawn_flags[];

@@ -12,9 +12,9 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 401 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 402 |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 401 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 402 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -731,6 +731,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001686A8` | `func_001686A8` - -> `MenuBar_DrawStyled` 2 | Draws a bar from three sprites (left cap, a middle stretched to width, right cap) with texture 4, 0x27 or 0x28 by style; the menu screens draw their option and title boxes with it. |
 | 2026-12-14 | `0016AFB8` | `func_0016AFB8` - -> `McSave_DrawAccessIcon` 2 | callers: drawn every frame of the memory card unformat loop of the title sequence and on the save data screen; body: a turning four-corner diamond (sinf/cosf of four quarter angles) above a pulsing bar |
 | 2026-12-14 | `00163E50` | `func_00163E50` - -> `Sound_StepBgmSlot` 2 | body: stops the playing BGM sequence and starts another slot: mode 1 steps the four slots by step (wrapping), mode 2 toggles its two slots, mode 0 restarts the current one |
+| 2026-12-14 | `00169FC8` | `func_00169FC8` - -> `StatusPanel_DrawClock` 2 | Prints the stage name, turns a sprite by the game hour, picks one of six time-of-day icons, pulses a bar and prints the day count with its ordinal suffix; the status screens call it at the top right. |
 
 ## Functions
 
@@ -2175,6 +2176,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00169480` | StatusPanel_PickStatColor | 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; func_001694A0 colours each stat value with it |
 | `00169D28` | UiBorder_DrawHLine | 2 | Horizontal twin of UiBorder_DrawVLine: a strip of UI image 6 one pixel tall and width wide at (x, y); StatusPanel_DrawStats draws its separator lines with it |
 | `00169E80` | UiBorder_DrawVLine | 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
+| `00169FC8` | StatusPanel_DrawClock | 2 | Prints the stage name, turns a sprite by the game hour, picks one of six time-of-day icons, pulses a bar and prints the day count with its ordinal suffix; the status screens call it at the top right. |
 | `0016A808` | StatusPanel_DrawElementPowers | 2 | Prints each of the seven element names with its game_work_state.elem_power value and, when asked to preview, the ring_menu_buffer value with an arrow in colour 5 (higher) or 6 (lower). |
 | `0016AE58` | UiOption_DrawChoice | 2 | draws the upper or lower half of UI image 0x34 (two stacked option words); func_00173A20 calls it in pairs at x 0x198/0x1F8 per option row, alpha 0x80 for the half matching the game_work_state option byte and 0x30 for the other |
 | `0016AFB8` | McSave_DrawAccessIcon | 2 | callers: drawn every frame of the memory card unformat loop of the title sequence and on the save data screen; body: a turning four-corner diamond (sinf/cosf of four quarter angles) above a pulsing bar |
