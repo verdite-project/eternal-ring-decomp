@@ -1,0 +1,123 @@
+diff --git a/include/actor.h b/include/actor.h
+index b3bd9132..a4d2d1e7 100644
+--- a/include/actor.h
++++ b/include/actor.h
+@@ -51,7 +51,8 @@ typedef struct ModelOmdSlot {
+ /* One mesh link of an OP2 model (ModelInstance.op2_extra, render flag 0x4000): the part id it
+    follows, replaced by the unk_06 of the animation track with that part id when a clip binds. */
+ typedef struct ModelOp2Link {
+-    u8 pad_00[8];
++    s32 vert_count;
++    u8 pad_04[4];
+     s32 part_id;
+     s32 resolved;
+ } ModelOp2Link;
+diff --git a/include/game/gfx.h b/include/game/gfx.h
+index d7e9a31e..a7d69f00 100644
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -86,10 +86,21 @@ typedef struct {
+ /* One strip of a model part as the OMD file stores it. */
+ typedef struct {
+     u16 tri_count;
++    u16 pad_02[2];
++    u16 prim;
++    u64 tex0;
++    u8 pad_10[8];
++    u64 tex1;
++} ModelStripHeader;
++
++/* One vertex of a model strip as the OMD file stores it, after its ModelStripHeader: the index
++   of its position in the part and its texture coordinates. */
++typedef struct {
++    u16 vert_index;
+     u16 pad_02[3];
+-    GsTex0Bits tex0;
++    u64 st;
+     u8 pad_10[0x10];
+-} ModelStripHeader;
++} ModelStripVert;
+ 
+ /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
+    strips, and its vertices and normals as quadwords. */
+@@ -251,11 +262,21 @@ typedef struct {
+     u32 xyz[4];
+ } GifTexVertex;
+ 
++/* One vertex of a model strip as the strip draws write it: ST, Q, RGBAQ and XYZ2 data. */
++typedef struct {
++    u64 st;
++    f32 q;
++    u32 q_pad;
++    u32 rgbaq[4];
++    u32 xyz[4];
++} GifStripVertex;
++
+ /* The write position in a GIF packet, as a pointer to what is written next and as a DMA address. */
+ typedef union {
+     GifQword *qw;
+     GsAdPair *pair;
+     GifTexVertex *tex_vert;
++    GifStripVertex *strip_vert;
+ } GifCursor;
+ 
+ /* The immediate-mode draw area of the scratchpad: the GIF tag of the primitive being built, the
+@@ -283,6 +304,8 @@ void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
+ void func_00109398(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
+ 
+ #define SPR_GIF_AREA ((SprGifArea *)0x70000000)
++/* The scratchpad as the model draws use it: one projected screen vertex per part vertex. */
++#define SPR_SCREEN_VERTS ((sceVu0IVECTOR *)0x70000000)
+ 
+ /* A write position in a VIF1 DMA chain: DMA tags and VIF codes as words, data rows inline. */
+ typedef union {
+diff --git a/include/game/math.h b/include/game/math.h
+index 2d82bd56..3ac1373b 100644
+--- a/include/game/math.h
++++ b/include/game/math.h
+@@ -61,6 +61,17 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
+             :                                \
+             : "r"(matrix))
+ 
++/* The strip draws' vertex copy: the colour is loaded once (VU0_LOAD_STRIP_COLOR), then per vertex
++   the screen position is loaded and both are stored into the GIF vertex. */
++#define VU0_LOAD_STRIP_COLOR(color) __asm__("lqc2 $vf17, 0x0(%0)\n" : : "r"(color))
++#define VU0_LOAD_STRIP_POS(screen) __asm__("lqc2 $vf16, 0x0(%0)\n" : : "r"(screen))
++#define VU0_STORE_STRIP_VERTEX(vertex) \
++    __asm__("vnop\n"                   \
++            "sqc2 $vf17, 0x10(%0)\n"   \
++            "sqc2 $vf16, 0x20(%0)\n"   \
++            :                          \
++            : "r"(vertex))
++
+ #define VU0_LOAD_LIGHT_DIRECTIONS(rows)      \
+     __asm__ volatile("lqc2 $vf5, 0x0(%0)\n"  \
+                      "lqc2 $vf6, 0x10(%0)\n" \
+diff --git a/include/game_work.h b/include/game_work.h
+index 622147d2..2e7289ed 100644
+--- a/include/game_work.h
++++ b/include/game_work.h
+@@ -186,7 +186,8 @@ typedef struct StageFog {
+     u32 red;
+     u32 green;
+     u32 blue;
+-    u8 pad_5C[6];
++    u8 pad_5C[5];
++    u8 fog_on; /* nonzero: the model draws set the fog bit of their primitives */
+     u8 profile_display;
+     u8 has_ambient; /* zero: entity_color_matrix row 3 (the ambient colour) is black */
+     f32 ambient[3];
+diff --git a/include/gs_reg.h b/include/gs_reg.h
+index e75b1e1e..53e7ac34 100644
+--- a/include/gs_reg.h
++++ b/include/gs_reg.h
+@@ -9,7 +9,9 @@
+ #define GS_REG_UV 0x03
+ #define GS_REG_XYZ2 0x05
+ #define GS_REG_TEX0_1 0x06
++#define GS_REG_TEX0_2 0x07
+ #define GS_REG_CLAMP_1 0x08
++#define GS_REG_CLAMP_2 0x09
+ #define GS_REG_TEX1_1 0x14
+ #define GS_REG_TEX1_2 0x15
+ #define GS_REG_TEX2_1 0x16

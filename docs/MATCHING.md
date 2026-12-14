@@ -905,6 +905,31 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   dbr does not steal the loop-head load into a `bnel`; as 6 statements
   (`VU0_MATRIX_MULTIPLY_IN_PLACE`, `game/math.h`) it matches.
 
+- **Identical local initialisers share one `.rodata` constant within a unit.**
+  `sceVu0FVECTOR color = {128.0f, 128.0f, 128.0f, 128.0f};` is copied from an anonymous
+  read-only constant with `ld`/`sd`; a second function of the same unit with the same
+  initialiser copies the same constant. So the functions that share one must land in that unit
+  in address order: the first user owns the constant. Example: func_00104D48, func_00106230 and
+  func_00106A38 (near misses, `gfx/model_gif_draw.c`).
+- **A count-down loop has two spellings.** `for (n = count - 1; n != -1; n--)` decrements at
+  the bottom and compares with -1; `for (n = count; --n != -1;)` decrements before the test at
+  the top. Retail uses both, in the same function. In func_00106230 (near miss) choosing the
+  right one per loop took the draft from 234 to 130 differing instructions.
+- **A packet loop that sends only when full is `for (;;)` with `continue`.** Retail's strip
+  loop jumps straight back after `strip_count--` on the "still fits" path and decrements again
+  after the send with the test at the bottom. `for (;;) { ...; if (fits) { strip_count--;
+  continue; } send; if (--strip_count == 0) break; }` gives it; a `do`/`while` sends the "fits"
+  path through the shared test and hoists the constant 1. Example: func_00106230 (near miss,
+  85 to 48).
+- **A pointer local that gets no register is put back as its constant.** A local set to a
+  constant address (`SprGifArea *area = SPR_GIF_AREA;`) is a global pseudo with a known value.
+  If global allocation gives it no register (priority floor(log2(refs)) x refs / live length,
+  refs weighted by loop depth), reload replaces each use with the constant and the accesses
+  become `lui $1` constant-address forms, so the local seems to have no effect. Loop
+  optimisation decides which constants are hoisted and compete with it. Example:
+  func_00109738 (near miss), where the hoisted address of another scratchpad word wins the
+  register retail gives the local.
+
 ### Inline asm
 
 Game code holds asm only as header macros (AGENTS.md rule 23): the VU0 macros of
