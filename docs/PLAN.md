@@ -207,7 +207,7 @@ For the maintainers. Each needs a yes or no before the affected functions can la
    past 0xA3 (moving `time_of_day_light`, `unk_121` and the byte into it); a separate record
    for the block from `StageControl` + 0x80 to + 0x124; or leave it as asm.
 6. **The permuter.** It has been run on the closest rows: 51 rows record a run (minutes,
-   threads and outcome), and about thirty functions were matched with its help. A winner is
+   threads and outcome), and about twenty functions were matched with its help. A winner is
    reduced to the smallest ordinary source change that keeps the match before it is committed
    (lint `match_artifacts` rejects its leftovers), and the build's SHA-1 check, not the
    permuter's score, decides. Forms that only work through a construct the rules forbid (an
