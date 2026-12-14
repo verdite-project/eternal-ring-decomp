@@ -55,7 +55,7 @@ void func_00172390(void) {
     ring_menu_work.step++;
     func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
     CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xE0, 0xA, "Weapons equipped");
-    func_0016A808(0x168, 0x1A, 0xC0, ring_menu_work.equip_slots[0]);
+    StatusPanel_DrawElementPowers(0x168, 0x1A, 0xC0, ring_menu_work.equip_slots[0]);
     mode = ring_menu_work.equip_slots[0];
     if (mode == 1) {
         func_0016B6F0(0xA, -1);

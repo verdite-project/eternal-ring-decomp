@@ -194,7 +194,75 @@ void UiBorder_DrawVLine(s32 pos_x, s32 pos_y, s32 height) {
 }
 
 INCLUDE_ASM(func_00169FC8);
-INCLUDE_ASM(func_0016A808);
+
+void StatusPanel_DrawElementPowers(s32 pos_x, s32 pos_y, s32 width, s32 preview) {
+    s32 pos[2][4];
+    s32 rgba[4];
+    f32 tex_uv[4];
+    char text[16];
+    s32 i;
+    s32 tex_offset;
+    s32 row_y;
+    s32 y_off;
+    s32 row;
+    s32 bottom;
+
+    func_00167B20(pos_x, pos_y, width, 60, 0x80);
+    pos[0][3] = 0;
+    pos[0][2] = 0;
+    pos[1][3] = 0;
+    pos[1][2] = 0;
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
+    rgba[2] = 0x80;
+    rgba[1] = 0x80;
+    rgba[0] = 0x80;
+    rgba[3] = 0x80;
+    tex_uv[0] = 0.0f;
+    tex_uv[1] = 0.0f;
+    tex_uv[2] = 1.0f;
+    tex_uv[3] = 1.0f;
+    for (i = 0; i < 7; i++) {
+        tex_offset = (i == 1) ? 3 : i;
+        if (i == 3) {
+            tex_offset = 1;
+        }
+
+        func_00166410(tex_offset + 0xB, 0, 0);
+        pos[0][0] = pos_x + GS_SCREEN_ORIGIN_X + 20;
+        y_off = i * 11 + GS_SCREEN_ORIGIN_Y + 8;
+        pos[0][1] = pos_y + y_off;
+        pos[1][0] = pos_x + GS_SCREEN_ORIGIN_X + 36;
+        bottom = pos_y + 8;
+        pos[1][1] = bottom + y_off;
+        pos[0][0] *= 16;
+        pos[0][1] *= 16;
+        pos[1][0] *= 16;
+        pos[1][1] *= 16;
+        func_00178700(rgba, pos, 0x4007880511306640ULL, tex_uv, 0x302B4000, 1);
+        while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+        }
+
+        sprintf(text, "~%s", elem_names[i]);
+        row = i * 11 + 8;
+        row_y = pos_y + row;
+        func_001689C0(pos_x + 42, row_y, text, 0, 0x100);
+        sprintf(text, "~%3d", game_work_state.elem_power[i]);
+        func_001689C0(pos_x + 124, row_y, text, 1, 0x100);
+        if (preview == 1) {
+            if (game_work_state.elem_power[i] < ring_menu_buffer->elem_power[i]) {
+                func_001689C0(pos_x + 171, row_y, "r", 0, 0x100);
+                sprintf(text, "~%3d", ring_menu_buffer->elem_power[i]);
+                func_001689C0(pos_x + 192, row_y, text, 5, 0x100);
+            }
+
+            if (ring_menu_buffer->elem_power[i] < game_work_state.elem_power[i]) {
+                func_001689C0(pos_x + 171, row_y, "r", 0, 0x100);
+                sprintf(text, "~%3d", ring_menu_buffer->elem_power[i]);
+                func_001689C0(pos_x + 192, row_y, text, 6, 0x100);
+            }
+        }
+    }
+}
 
 void func_0016AB80(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha) {
     s32 pos[2][4];
@@ -920,7 +988,7 @@ void item_act_d_close_ring_menu(void) {
     step_scaled = (8 - ring_menu_work.step) * 2;
     StatusPanel_DrawStats(0x1C, step_scaled * 0xC - 0xB0);
     func_00169FC8(0x288 - ((step_scaled * 0xF8) / 16), 0x14);
-    func_0016A808(0x1A0, 0xE0 - ((step_scaled * 0x74) / 16), 0x90, 0);
+    StatusPanel_DrawElementPowers(0x1A0, 0xE0 - ((step_scaled * 0x74) / 16), 0x90, 0);
     func_0016B6F0(0, -1);
     ring_menu_work.step += 1;
     if (ring_menu_work.step >= 9) {
@@ -948,7 +1016,7 @@ void RingMenu_UpdateMainList(void) {
 
     StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
     func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
-    func_0016A808(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
+    StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
     choice = func_0016B6F0(0, (slide == 0x10) ? 0 : -1);
     if (choice == 9) {
         ring_clear_menu_selection();
@@ -1014,7 +1082,7 @@ void RingMenu_UpdateEquipList(void) {
         func_00166CD0();
         StatusPanel_DrawStats(0x1C, 0x10);
         func_00169FC8(0x190, 0x14);
-        func_0016A808(0x1A0, 0x6C, 0x90, 0);
+        StatusPanel_DrawElementPowers(0x1A0, 0x6C, 0x90, 0);
         func_0016B6F0(0, -1);
         value = func_0016B6F0(1, 0);
         switch (value) {
@@ -1058,7 +1126,7 @@ void RingMenu_UpdateEquipList(void) {
             height = step * 3 + 0x90;
         }
 
-        func_0016A808(value, 0x6C - (step * 0x52) / 16, height, 0);
+        StatusPanel_DrawElementPowers(value, 0x6C - (step * 0x52) / 16, height, 0);
         ring_menu_work.step++;
         if (ring_menu_work.step >= 0x11) {
             ring_clear_menu_selection();
@@ -1099,7 +1167,7 @@ void StatusMenu_ShowDetail(void) {
             slide = (8 - ring_menu_work.step) * 2;
             StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
             func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
-            func_0016A808(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
+            StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         }
     } else if (ring_menu_work.step < 0x19) {
         func_00166CD0();
@@ -1133,7 +1201,7 @@ void item_act_e_menu_top(void) {
         func_00166CD0();
         StatusPanel_DrawStats(0x1C, 0x10);
         func_00169FC8(0x190, 0x14);
-        func_0016A808(0x1A0, 0x6C, 0x90, 0);
+        StatusPanel_DrawElementPowers(0x1A0, 0x6C, 0x90, 0);
         func_0016B6F0(0, -1);
         choice = func_0016B6F0(4, 0);
         switch (choice) {
@@ -1160,7 +1228,7 @@ void item_act_e_menu_top(void) {
         slide = 0x10 - step;
         StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
         func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
-        func_0016A808(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
+        StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         ring_menu_work.step++;
         if (ring_menu_work.step >= 0x11) {
             ring_clear_menu_selection();
@@ -1195,7 +1263,7 @@ void item_act_e_menu_sub(void) {
         func_00166CD0();
         StatusPanel_DrawStats(0x1C, 0x10);
         func_00169FC8(0x190, 0x14);
-        func_0016A808(0x1A0, 0x6C, 0x90, 0);
+        StatusPanel_DrawElementPowers(0x1A0, 0x6C, 0x90, 0);
         func_0016B6F0(0, -1);
         choice = func_0016B6F0(5, 0);
         switch (choice) {
@@ -1222,7 +1290,7 @@ void item_act_e_menu_sub(void) {
         slide = 0x10 - step;
         StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
         func_00169FC8(0x288 - (slide * 0xF8) / 16, 0x14);
-        func_0016A808(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
+        StatusPanel_DrawElementPowers(0x1A0, 0xE0 - (slide * 0x74) / 16, 0x90, 0);
         ring_menu_work.step++;
         if (ring_menu_work.step >= 0x11) {
             ring_clear_menu_selection();

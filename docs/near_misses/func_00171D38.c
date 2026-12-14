@@ -20,12 +20,12 @@ void func_00171D38(void) {
     ring_menu_work.step++;
     func_001683B0(0x90, 8, 0x80, 0x100, 1);
     if (sel == 0) {
-        func_0016A808(0x168, 0x1A, 0xC0, ring_menu_work.equip_slots[0]);
+        StatusPanel_DrawElementPowers(0x168, 0x1A, 0xC0, ring_menu_work.equip_slots[0]);
         CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xC2, 0xA, "(L) Mag Ring equipped");
         effect_emit_a_noop(0x50, 0x20, 0);
     }
     if (sel == 1) {
-        func_0016A808(0x28, 0x1A, 0xC0, ring_menu_work.equip_slots[0]);
+        StatusPanel_DrawElementPowers(0x28, 0x1A, 0xC0, ring_menu_work.equip_slots[0]);
         CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0xBC, 0xA, "(R) Attr Ring equipped");
         effect_emit_a_noop(0x174, 0x20, 1);
     }

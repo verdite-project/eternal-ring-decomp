@@ -98,6 +98,8 @@ typedef struct {
 } MenuParticle;
 
 extern ListMenu effect_config_menus[];
+/* the element names the status panels print beside the element powers */
+extern char elem_names[8][16];
 extern RingSelectBar ring_select_bar;
 extern HudMessage hud_messages[32];
 extern MessageWindow message_window;
@@ -180,7 +182,7 @@ void ui_w35_e_noop_n(void);
 void Ui_InitImageTable(UiImageBlock *block);
 void func_00166CD0(void);
 void func_00169FC8(s32 x, s32 y);
-void func_0016A808(s32 x, s32 y, s32 height, s32 active);
+void StatusPanel_DrawElementPowers(s32 pos_x, s32 pos_y, s32 width, s32 preview);
 void func_0016C760(s32 pos_x, s32 pos_y, s32 lit);
 void func_0016C9A0(void);
 void func_0016C9F0(void);

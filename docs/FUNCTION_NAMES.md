@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 166 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 397 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 398 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -724,6 +724,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0011BAB0` | `func_0011BAB0` - -> `Player_PitchStepToward` 3 | Returns the turn from angle towards the pitch from one point to another (Vec_AnglePitch), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | 2026-12-14 | `0011CB58` | `func_0011CB58` - -> `Player_StepDeathCamera` 2 | Forces the hp to 0, lowers the eye height every frame, swings the camera pitch towards HALF_PI and rebuilds the view matrices; the per-frame player update runs it in place of the controls. |
 | 2026-12-14 | `00177098` | `func_00177098` - -> `MenuParticle_DrawAll` 2 | Walks the 0x800-entry menu particle pool, projects each active particle and writes its colour and screen position into a GIF point packet, retiring particles whose timer reached zero |
+| 2026-12-14 | `0016A808` | `func_0016A808` - -> `StatusPanel_DrawElementPowers` 2 | Prints each of the seven element names with its game_work_state.elem_power value and, when asked to preview, the ring_menu_buffer value with an arrow in colour 5 (higher) or 6 (lower). |
 
 ## Functions
 
@@ -2166,6 +2167,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00169480` | StatusPanel_PickStatColor | 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; func_001694A0 colours each stat value with it |
 | `00169D28` | UiBorder_DrawHLine | 2 | Horizontal twin of UiBorder_DrawVLine: a strip of UI image 6 one pixel tall and width wide at (x, y); StatusPanel_DrawStats draws its separator lines with it |
 | `00169E80` | UiBorder_DrawVLine | 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
+| `0016A808` | StatusPanel_DrawElementPowers | 2 | Prints each of the seven element names with its game_work_state.elem_power value and, when asked to preview, the ring_menu_buffer value with an arrow in colour 5 (higher) or 6 (lower). |
 | `0016AE58` | UiOption_DrawChoice | 2 | draws the upper or lower half of UI image 0x34 (two stacked option words); func_00173A20 calls it in pairs at x 0x198/0x1F8 per option row, alpha 0x80 for the half matching the game_work_state option byte and 0x30 for the other |
 | `0016B438` | effect_emit_a_draw_element_icon | 0 | inherited from the handover, not reviewed |
 | `0016B5D8` | effect_emit_a_noop | 0 | inherited from the handover, not reviewed |

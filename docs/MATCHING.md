@@ -958,6 +958,20 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   optimisation decides which constants are hoisted and compete with it. Example:
   func_00109738 (near miss), where the hoisted address of another scratchpad word wins the
   register retail gives the local.
+- **The stack slots of hoisted values follow gcse's hash table, whose size follows the
+  function's instruction count.** gcse (PRE) copies each loop-invariant expression it hoists into
+  a new pseudo, walking its expression hash table bucket by bucket; the table has about
+  (instructions after cse) / 2 buckets, and the bucket of an expression is its hash modulo
+  that size. When several such pseudos are spilled, they get stack slots in that pseudo order. So
+  two sources that compile to the same instructions can still spill in another slot order, and
+  a few instructions more or fewer before gcse (even ones that vanish later) reorder the slots.
+  `StatusPanel_DrawElementPowers` (`ui/status_panel.c`) had every instruction right but four
+  spill slots rotated (8 of 222 differ); writing the four sprite coordinates first in pixels and
+  then scaling each with `*= 16` adds instructions that cse keeps and later passes fold away,
+  which moved the table from 99 to 101 buckets and gave retail's slots. The `-da` `.gcse` dump
+  prints the table size ("Expression hash table (N buckets") and the PRE order; the hash of an
+  expression includes the characters of any symbol name in it, so renaming a global can move
+  it too.
 
 ### Inline asm
 
