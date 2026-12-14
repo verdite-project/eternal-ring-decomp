@@ -44,4 +44,3 @@ void Memory_CopyWords(void *dst, const void *src, s32 word_count) {
 }
 
 INCLUDE_ASM(Memory_ResetArenas);
-INCLUDE_ASM(Memory_ConfigureArenas);

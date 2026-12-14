@@ -33,6 +33,12 @@ extern u8 *stage_asset_buf_a;
 extern u8 *stage_asset_buf_c;
 extern u32 game_frame_counter;
 
+/* The default layout of the memory pool arenas (Memory_ConfigureArenas can restore it). */
+#define MEMORY_ARENA_MAIN_OFFSET 0x200000
+#define MEMORY_ARENA_PRIMARY_SIZE 0x1000000
+#define MEMORY_ARENA_MID_SIZE 0x80000
+#define MEMORY_ARENA_TAIL_SIZE 0x280000
+
 typedef struct MemoryArena {
     StageControl *stage_header; /* the loaded stage file, also stage_control */
     void *primary_base;
@@ -100,6 +106,12 @@ extern StageParams D_001F5910[];
 extern u8 stage_world_flags[];
 extern u32 stage_entity_spawn_flags[];
 extern MemoryArena memory_arena_work;
+/* the memory pool and the offset and sizes its arenas are carved with */
+extern u8 memory_pool_storage[];
+extern u32 memory_arena_main_offset;
+extern u32 memory_arena_primary_size;
+extern u32 memory_arena_mid_size;
+extern u32 memory_arena_tail_size;
 extern MemoryArena *memory_arena;
 extern GameClock game_clock_state;
 extern GameWork game_work_state;

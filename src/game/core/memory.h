@@ -7,17 +7,9 @@
 
 #define MEMORY_POOL_CLEAR_WORDS 0x540000
 #define MEMORY_ARENA_SUB_OFFSET 0x30000
-#define MEMORY_ARENA_MAIN_OFFSET 0x200000
-#define MEMORY_ARENA_PRIMARY_SIZE 0x1000000
-#define MEMORY_ARENA_MID_SIZE 0x80000
-#define MEMORY_ARENA_TAIL_SIZE 0x280000
 #define MEMORY_WORK_BUF_PRIMARY_WORDS 0x4800
 #define MEMORY_WORK_BUF_SECONDARY_WORDS 0x6000
 
-extern u32 memory_arena_primary_size;
-extern u32 memory_arena_mid_size;
-extern u32 memory_arena_tail_size;
-extern u32 memory_arena_main_offset;
 extern u32 memory_arena_sub_offset;
 extern u8 *D_0035B86C;
 extern u8 *D_0035B870;
@@ -25,7 +17,6 @@ extern u8 *memory_main_pool_addr;
 extern u8 *stage_asset_buf_a;
 extern u8 *stage_asset_buf_b;
 extern u8 *stage_asset_buf_c;
-extern u8 memory_pool_storage[];
 extern u8 D_0185C700[];
 extern u8 D_018BC700[];
 #endif
