@@ -1,15 +1,11 @@
-/*
- * func_00164CA0 (0x164CA0): needs records.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- */
+/* Starts a sound effect voice from the request in se_voice_scratch_ptr: maps the id through the
+   stage table, takes a free slot and keys the note (plain, positional or positional with range). */
 #include "common.h"
-#include "include_asm.h"
 #include "game_work.h"
 #include "game/item.h"
 #include "game/sound.h"
 
-s32 func_00164CA0(void) {
+s32 Sound_StartSeVoice(void) {
     SeSpatialResult spatial;
     SeVoiceSlot *slot;
     s32 index;
@@ -33,6 +29,7 @@ s32 func_00164CA0(void) {
             break;
         }
     }
+
     if (index == -1) {
         return 0x51;
     }
@@ -51,18 +48,20 @@ s32 func_00164CA0(void) {
     } else {
         slot->pitch = bgm_driver_state_alt->stage_se_voice;
     }
+
     slot->channel = sound % 10000;
     slot->state = se_voice_scratch_ptr->state;
     switch (slot->state) {
     case 0:
         slot->volume = Sound_ScaleSeVolume(se_voice_scratch_ptr->sound_id);
-        slot->note_key = SoundDriver_NoteOn(index, slot->pitch, 0, slot->channel, slot->program,
-                slot->volume, 0, 0x3F);
+        slot->note_key = SoundDriver_NoteOn(
+                index, slot->pitch, 0, slot->channel, slot->program, slot->volume, 0, 0x3F);
         if (slot->note_key < 0) {
             return 0x52;
         }
-        slot->playing = 1;
+
         slot->active = 1;
+        slot->playing = 1;
         break;
     case 1:
         if (se_voice_scratch_ptr->pos == NULL) {
@@ -73,21 +72,24 @@ s32 func_00164CA0(void) {
         } else {
             slot->pos = se_voice_scratch_ptr->pos;
         }
-        slot->volume = Sound_ScaleSeVolume(func_001768F0(&game_camera, slot->pos,
-                se_voice_scratch_ptr->range, slot->sound_id, &spatial));
+
+        slot->volume = Sound_ScaleSeVolume(func_001768F0(
+                &game_camera, slot->pos, se_voice_scratch_ptr->range, slot->sound_id, &spatial));
         slot->pan = spatial.pan;
         slot->bend = spatial.bend;
         if (slot->volume == 0) {
             return 0x54;
         }
+
         slot->state = 0;
         slot->note_key = SoundDriver_NoteOn(index, slot->pitch, 0, slot->channel, slot->program,
                 slot->volume, slot->bend, slot->pan);
         if (slot->note_key < 0) {
             return 0x52;
         }
-        slot->playing = 1;
+
         slot->active = 1;
+        slot->playing = 1;
         break;
     case 2:
         if (se_voice_scratch_ptr->pos == NULL) {
@@ -98,9 +100,10 @@ s32 func_00164CA0(void) {
         } else {
             slot->pos = se_voice_scratch_ptr->pos;
         }
+
         slot->range = se_voice_scratch_ptr->range;
-        slot->volume = Sound_ScaleSeVolume(func_001768F0(&game_camera, slot->pos, slot->range,
-                slot->sound_id, &spatial));
+        slot->volume = Sound_ScaleSeVolume(
+                func_001768F0(&game_camera, slot->pos, slot->range, slot->sound_id, &spatial));
         slot->pan = spatial.pan;
         slot->bend = spatial.bend;
         slot->note_key = SoundDriver_NoteOn(index, slot->pitch, 0, slot->channel, slot->program,
@@ -108,8 +111,9 @@ s32 func_00164CA0(void) {
         if (slot->note_key < 0) {
             return 0x52;
         }
-        slot->playing = 1;
+
         slot->active = 1;
+        slot->playing = 1;
         break;
     default:
         break;

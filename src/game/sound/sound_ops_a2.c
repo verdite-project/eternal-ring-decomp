@@ -16,7 +16,7 @@ s32 sound_ops_a_play_se_simple(s32 se_id, s32 packed_param) {
     se_voice_scratch_ptr->program = program;
     se_voice_scratch_ptr->flags = 0;
 
-    return func_00164CA0();
+    return Sound_StartSeVoice();
 }
 
 s32 sound_ops_a_play_se_loop(s32 se_id, s32 packed_param) {
@@ -33,7 +33,7 @@ s32 sound_ops_a_play_se_loop(s32 se_id, s32 packed_param) {
     se_voice_scratch_ptr->program = program;
     se_voice_scratch_ptr->flags = 1;
 
-    return func_00164CA0();
+    return Sound_StartSeVoice();
 }
 
 s32 sound_ops_a_play_se_3d(s32 se_id, s32 packed_param, f32 *pos, f32 range) {
@@ -52,7 +52,7 @@ s32 sound_ops_a_play_se_3d(s32 se_id, s32 packed_param, f32 *pos, f32 range) {
     se_voice_scratch_ptr->pos = pos;
     se_voice_scratch_ptr->range = range;
 
-    return func_00164CA0();
+    return Sound_StartSeVoice();
 }
 
 s32 sound_ops_a_play_se_3d_loop(s32 se_id, s32 packed_param, f32 *pos, f32 range) {
@@ -71,5 +71,5 @@ s32 sound_ops_a_play_se_3d_loop(s32 se_id, s32 packed_param, f32 *pos, f32 range
     se_voice_scratch_ptr->pos = pos;
     se_voice_scratch_ptr->range = range;
 
-    return func_00164CA0();
+    return Sound_StartSeVoice();
 }

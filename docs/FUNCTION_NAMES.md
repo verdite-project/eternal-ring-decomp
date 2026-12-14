@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 173 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 416 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 417 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -751,6 +751,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00133A60` | `func_00133A60` - -> `WingFlyer_FlyStep` 2 | the step entity_act_f_init_wings queues: rests, then flies 400 units along a yaw toward the target or a random turn, easing over 60 frames, and flaps wing bones 20 to 23 |
 | 2026-12-14 | `00137CE0` | `func_00137CE0` - -> `Sentinel_TurnAndHop` 2 | Queued by the sentinel idle and dash start with a target yaw; eases rot[1] to it with turn anims 10-13, then hops sideways (anims 8/9, alternating turn_side) and picks melee, beam or dash by the target band. |
 | 2026-12-14 | `0011BB90` | `func_0011BB90` - -> `Player_StepFreeFlyCamera` 2 | Dead code (no caller or pointer): moves and turns the camera from the held pad buttons with eased step counters, can follow the scripted camera path, then builds the camera matrices like Player_StepDeathCamera. |
+| 2026-12-14 | `00164CA0` | `func_00164CA0` - -> `Sound_StartSeVoice` 2 | Every sound effect play call fills se_voice_scratch_ptr and returns its result; maps the id through StageControl.se_map, takes a free se_voice_slots entry and keys the note with SoundDriver_NoteOn (returns the slot or an error code 0x50-0x54). |
 
 ## Functions
 
@@ -2167,6 +2168,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001649F8` | Sound_UpdateSeVoices | 2 | per frame over se_voice_slots: ends one-shots after 10 frames, keeps 3D voices volume/pan/bend from func_001768F0 (note on, controls, note off), fades state-100 voices by 4 |
 | `00164C08` | Sound_ForceFadeAllSeVoices | 0 | inherited from the handover, not reviewed |
 | `00164C50` | Sound_StopAllSeVoices | 0 | inherited from the handover, not reviewed |
+| `00164CA0` | Sound_StartSeVoice | 2 | Every sound effect play call fills se_voice_scratch_ptr and returns its result; maps the id through StageControl.se_map, takes a free se_voice_slots entry and keys the note with SoundDriver_NoteOn (returns the slot or an error code 0x50-0x54). |
 | `00165018` | Sound_ScaleSeVolume | 0 | inherited from the handover, not reviewed |
 | `00165080` | Sound_StopOrFadeSeSlot | 0 | inherited from the handover, not reviewed |
 | `001650E8` | sound_ops_a_play_se_simple | 0 | inherited from the handover, not reviewed |

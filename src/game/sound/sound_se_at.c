@@ -20,7 +20,7 @@ s32 Sound_PlaySeAtPoint(
     se_voice_scratch_ptr->local_pos[2] = pos_z;
     se_voice_scratch_ptr->pos = 0;
 
-    return func_00164CA0();
+    return Sound_StartSeVoice();
 }
 
 s32 Sound_PlaySeLoopAtPoint(
@@ -41,5 +41,5 @@ s32 Sound_PlaySeLoopAtPoint(
     se_voice_scratch_ptr->local_pos[2] = pos_z;
     se_voice_scratch_ptr->pos = 0;
 
-    return func_00164CA0();
+    return Sound_StartSeVoice();
 }

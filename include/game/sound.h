@@ -278,6 +278,6 @@ s32 Sound_PlaySeLoopAtPoint(
 void func_00164198(void);
 s32 Sound_PlaySeAtPoint(
         s32 se_id, s32 sound_id, s32 program, f32 pos_x, f32 pos_y, f32 pos_z, f32 range);
-s32 func_00164CA0(void);
+s32 Sound_StartSeVoice(void);
 s32 sound_ops_a_play_se_simple(s32 se_id, s32 packed_param);
 #endif

@@ -220,6 +220,7 @@ typedef struct StageControl {
     s32 sound_sizes[8];
     u8 pad_168[0x74118];
     u8 area_visible[256][32]; /* per area: the other areas whose models stay drawn, 0xFF ends */
+    s16 se_map[1]; /* per sound effect id: its sound (bank * 10000 + sound), -1 none */
 } StageControl;
 
 extern StageControl *stage_control;
