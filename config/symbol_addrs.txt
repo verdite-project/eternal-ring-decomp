@@ -2869,6 +2869,7 @@ script_op_trigger_event_121720 = 0x001BF9C0; // type:func
 script_op_start_dialog = 0x001BF9E8; // type:func
 ScriptOp_OpenShop = 0x001BFA50; // type:func
 script_op_set_rumble = 0x001BFA90; // type:func
+ScriptOp_TurnViewToPoint = 0x001BFAC8; // type:func
 script_op_stop_actor_se = 0x001BFEB8; // type:func
 script_op_clear_camera_offset = 0x001BFF20; // type:func
 script_op_noop_stub = 0x001BFF40; // type:func

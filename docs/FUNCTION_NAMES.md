@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 161 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 162 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 391 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -713,6 +713,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001BB750` | `func_001BB750` - -> `Damage_CalcAgainstPlayer` 2 | menu_spell_apply_player_damage calls it after filling the player target record; the same damage sum as Damage_CalcAgainstActor with the player aura timers (no damage, element 6 ignored, no status) and a minimum of 1. |
 | 2026-12-14 | `001BB030` | `func_001BB030` - -> `Player_UpdateElemPower` 2 | Recomputes game_work_state.elem_power from elem_levels plus Ring_GetElemBonus of each equipped ring and Accessory_GetElemBonus of the equipped accessory, then copies it to unk_90 and sets ring_seen_bits for each owned ring; Player_InitStats calls it. |
 | 2026-12-14 | `001BBC00` | `func_001BBC00` - -> `Spell_CalcHealPower` 3 | HealSpell_Update and HealWaveSpell_Update pass the player stats and the spell element powers; returns the summed scaled positive powers / 0x1000 |
+| 2026-12-14 | `001BFAC8` | `func_001BFAC8` - -> `ScriptOp_TurnViewToPoint` 3 | script command handler: copies the operand point into the scripted camera path look_at target with a turn acceleration, ends when the view faces the point, stalls, or after 2400 frames |
 
 ## Functions
 
@@ -2910,6 +2911,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BF9E8` | script_op_start_dialog | 0 | inherited from the handover, not reviewed |
 | `001BFA50` | ScriptOp_OpenShop | 2 | Sets GameWork.menu_request to 0xA, which main runs as the screen of func_001750F0 (item and weapon types, gems owned and needed), and finishes when it is cleared. |
 | `001BFA90` | script_op_set_rumble | 0 | inherited from the handover, not reviewed |
+| `001BFAC8` | ScriptOp_TurnViewToPoint | 3 | script command handler: copies the operand point into the scripted camera path look_at target with a turn acceleration, ends when the view faces the point, stalls, or after 2400 frames |
 | `001BFEB8` | script_op_stop_actor_se | 0 | inherited from the handover, not reviewed |
 | `001BFF20` | script_op_clear_camera_offset | 0 | inherited from the handover, not reviewed |
 | `001BFF40` | script_op_noop_stub | 0 | inherited from the handover, not reviewed |

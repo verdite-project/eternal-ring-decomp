@@ -393,7 +393,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x1BFAC8 | `func_001BFAC8` | 1,004 | not in a unit yet | near 16 of 251 | Turn view to point. Register numbers and load order in the init block. Needs its own unit 0x1BFAC8-0x1BFEB8 and a look-at work record; a `-0.0f` literal lands in this file's `.sdata`. | [func_001BFAC8.c](near_misses/func_001BFAC8.c) [headers](near_misses/func_001BFAC8.headers.diff) |
 | 0x1C1E38 | `McSave_WatchPorts` | 632 | `save/mc_save_update.c` | near 8 of 158 | `McSave_WatchPorts`: only the status-path tail: retail reloads `&mc_save_work` for `op_seq++`, so the load is not hoisted above the port store. | [McSave_WatchPorts.c](near_misses/McSave_WatchPorts.c) |
 
 ## 0x1C20E8-0x1C4DEC: Memory card (save/mc_save_load.c, one retail file)
