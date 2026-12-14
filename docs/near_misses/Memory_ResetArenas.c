@@ -1,5 +1,5 @@
 /*
- * Memory_ResetArenas (0x101270): near 5.
+ * Memory_ResetArenas (0x101270): near 2.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
@@ -15,9 +15,9 @@ void Memory_ResetArenas(void) {
     arena->mid_base = cursor;
     D_0035B86C = memory_arena_sub_offset + pool;
     cursor += memory_arena_mid_size;
-    arena->tail_base = cursor;
     D_0035B864 = pool;
     D_0035B870 = pool;
     memory_arena = arena;
+    arena->tail_base = cursor;
     arena->tail_cursor = cursor;
 }

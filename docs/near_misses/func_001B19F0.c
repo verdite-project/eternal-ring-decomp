@@ -1,5 +1,5 @@
 /*
- * func_001B19F0 (0x1B19F0): near 4.
+ * func_001B19F0 (0x1B19F0): near 2.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * The file holds more than this function (a whole unit or its neighbours).
@@ -28,6 +28,8 @@ void func_001B19F0(Spell *spell) {
     memset(pos, 0, sizeof(pos));
     pos[3] = 1.0f;
     memset(rot, 0, sizeof(rot));
+    rot[0] = rot[1] = 0.0f;
+    rot[3] = 1.0f;
     scale = D_00356020;
     color = D_00356030;
     effect_particle_params.life = 0x28;
@@ -36,10 +38,9 @@ void func_001B19F0(Spell *spell) {
     effect_particle_params.ctrl = 0;
     scale.vec[1] = 1.0f;
     scale.vec[2] = 1.0f;
-    rot[3] = 1.0f;
     scale.vec[3] = 1.0f;
     scale.vec[0] = 1.0f;
-    effect_particle_extra.unk_04 = rot[0] = rot[1] = 0.0f;
+    effect_particle_extra.unk_04 = 0.0f;
     effect_particle_extra.color[1] = effect_particle_extra.color[0] = 128.0f;
     effect_particle_extra.color[2] = 48.0f;
     color.vec[1] = color.vec[0] = 64.0f;
