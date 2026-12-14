@@ -1,5 +1,5 @@
 /*
- * func_001BD790 (0x1BD790): near 12 of 203.
+ * func_001BD790 (0x1BD790): near 50 of 204 (the rest is the shift).
  * Best attempt so far, kept for reference; not part of the build.
  */
 u32 *func_001BD790(ScriptVm *script, u32 *code) {
@@ -104,7 +104,7 @@ u32 *func_001BD790(ScriptVm *script, u32 *code) {
     target.value.as_s32 = is_float ? result.as_s32 : ivalue;
     packed = dest.type;
     param = dest.value.as_s32;
-    kind = packed;
+    kind = packed & 0xFF;
     shift = (u32)packed >> 8;
     switch (kind) {
     case 1:
