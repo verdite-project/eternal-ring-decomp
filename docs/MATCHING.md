@@ -481,6 +481,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `gif_packet_index` again after the store. The same store made through a plain `u32 *` local
   (`tag_word = buf->words; *tag_word = n;`) reloads it, and with that the register allocation
   and loop hoisting of the whole function fall into place.
+- **Two `== 0` tests of neighbouring record fields can become one wide load.** In
+  `func_0017A300` (`ui/ring_select_bar.c`) retail loads the 64-bit word at `game_work_state`
+  +0x268 and masks it with `0xFFFF00000000` to test the bytes at +0x26C and +0x26D. That needs no
+  64-bit view: `game_work_state.unk_26C == 0 && game_work_state.menu_request == 0` gives the
+  same load and mask (fold merges the two field comparisons into one masked load in the widest
+  mode the record's alignment allows). A masked `ld`/`lw` test over several fields is the first
+  sign of this.
 - **A byte self-store survives only through a bit-field.** `func_0019DD48` re-stores the top
   byte of a particle's `ctrl` (`lbu` + `sb` of the same value); `p[3] = p[3]`, `|= 0` and
   `&= 0xFF` on a `u8` are all folded away. Through `PARTICLE_CTRL_BITS(params)->top` (an 8-bit

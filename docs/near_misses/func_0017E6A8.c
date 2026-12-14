@@ -1,5 +1,5 @@
 /*
- * func_0017E6A8 (0x17E6A8): near 131 of 422.
+ * func_0017E6A8 (0x17E6A8): near 118 of 422.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * The file holds more than this function (a whole unit or its neighbours).
@@ -74,11 +74,11 @@ void func_0017E6A8(Spell *spell) {
         }
     } else {
         effect_particle_params.life = 1;
-        effect_particle_params.ctrl = 0;
         effect_particle_params.fade = 0;
-        effect_particle_extra.unk_0C = 0.0f;
         effect_particle_extra.unk_04 = 0.0f;
+        effect_particle_params.ctrl = 0;
         effect_particle_extra.unk_08 = 0.0f;
+        effect_particle_extra.unk_0C = 0.0f;
         if (spell->timer < 0x20) {
             scale.vec[0] = scale.vec[1] = scale.vec[2] = (f32)spell->timer * 0.03125f;
         }
@@ -87,8 +87,9 @@ void func_0017E6A8(Spell *spell) {
         for (i = 0; i < 4; i++) {
             pitch = spell->rot[0] + PI / 16.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 8.0f);
             yaw = spell->rot[1] + PI / 16.0f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 8.0f);
+            pitch = -pitch;
             dist = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 32.0f + 80.0f;
-            pitch = -pitch * 4096.0f / TWO_PI;
+            pitch = pitch * 4096.0f / TWO_PI;
             yaw = (yaw + PI) * 4096.0f / TWO_PI;
             pitch_idx = (s32)pitch & 0xFFF;
             Vector_Copy(pos, spell->pos);
