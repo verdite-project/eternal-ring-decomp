@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 170 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 410 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 411 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -742,6 +742,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0015B180` | `func_0015B180` - -> `Particle_InitRingBurst` 2 | Sets up the ring-burst work that func_0015B250 reads each frame: the pitch from rot[0], the radius and its growth over the duration, and the colour step per frame. |
 | 2026-12-14 | `0015B180` | `func_0015B180` - -> `Particle_InitRingBurst` 2 | Sets up the ring-burst work that Particle_UpdateRingBurst reads each frame: the pitch from rot[0], the radius and its growth over the duration, and the colour step per frame. |
 | 2026-12-14 | `0015B250` | `func_0015B250` - -> `Particle_UpdateRingBurst` 2 | Per-frame update of the ring-burst particle that Particle_InitRingBurst sets up: grows the radius, steps the colour, faces the camera and spawns eight particles of its spawn_kind around the ring. |
+| 2026-12-14 | `001BA920` | `func_001BA920` - -> `Player_PoisonWobble` 2 | Its only caller runs it while status_timers[0] (poison) is nonzero; it rolls the camera on a 128-frame cycle of that timer, takes 2 HP at each peak and tints the screen |
 
 ## Functions
 
@@ -2865,6 +2866,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B9DB0` | ui_menu_effect_calc_pulse_scale | 0 | inherited from the handover, not reviewed |
 | `001B9E88` | ui_w36_j_spell_spawn_impact | 0 | inherited from the handover, not reviewed |
 | `001B9F20` | ui_w36_j_spell_align_to_target | 0 | inherited from the handover, not reviewed |
+| `001BA920` | Player_PoisonWobble | 2 | Its only caller runs it while status_timers[0] (poison) is nonzero; it rolls the camera on a 128-frame cycle of that timer, takes 2 HP at each peak and tints the screen |
 | `001BAAA8` | ui_w28_j_draw_pulse_yellow | 0 | inherited from the handover, not reviewed |
 | `001BAB00` | ui_w28_j_draw_pulse_magenta | 0 | inherited from the handover, not reviewed |
 | `001BAB58` | Ui_DrawGreyPulse | 2 | When enabled, draws a fullscreen grey (0xA0) quad whose alpha pulses with the D_001FFB06 counter, like its neighbours ui_w28_j_draw_pulse_yellow/magenta |

@@ -25,7 +25,7 @@ void func_001BA848(void) {
     game_work_state.damage_flash--;
 }
 
-void func_001BA920(s32 draw) {
+void Player_PoisonWobble(s32 draw) {
     s32 phase;
     s32 level;
 

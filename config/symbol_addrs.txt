@@ -2795,6 +2795,7 @@ ui_menu_effect_pulse_core_orb = 0x001B9A38; // type:func
 ui_menu_effect_calc_pulse_scale = 0x001B9DB0; // type:func
 ui_w36_j_spell_spawn_impact = 0x001B9E88; // type:func
 ui_w36_j_spell_align_to_target = 0x001B9F20; // type:func
+Player_PoisonWobble = 0x001BA920; // type:func
 ui_w28_j_draw_pulse_yellow = 0x001BAAA8; // type:func
 ui_w28_j_draw_pulse_magenta = 0x001BAB00; // type:func
 Ui_DrawGreyPulse = 0x001BAB58; // type:func

@@ -1072,6 +1072,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `if (count > 0) { i = 0; do { ... i++; } while (i < count && !found); }` sets it in the
   preheader, and a field read into a local at the top (`write = stream->stamp_write`) then
   shares the index register. Example: `MovieStream_IsStampAt` (`gfx/movie_stream_stamps.c`).
+- **A folded value written as `x = c ? a - y : y;` is not the same as `x = y; if (c) x = a - y;`.**
+  The if-assign form gives the copy and the folded value one pseudo, which shifts every later
+  register by one and lets cse keep a -1 constant across the join; the conditional expression
+  keeps them apart, and retail then rebuilds the constant after the join. Example:
+  `Player_PoisonWobble` (`player/player_frame.c`, 16 off as if-assign).
 
 - **A local that first holds the loaded value and then takes the result gives retail's copy.**
   `func_00142788` (`map/stalker_turn_speed.c`) clamps a speed and returns it; retail stores and

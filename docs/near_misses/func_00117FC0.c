@@ -17,7 +17,7 @@ void func_00106A38(ModelInstance *model, s32 mode, u64 tex0);
 void func_00108E00(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
 void func_0010E690(StageFog *fog);
 void func_001BA848(void);
-void func_001BA920(s32 mode);
+void Player_PoisonWobble(s32 mode);
 void Screen_DrawLetterbox(u8 top, u8 bottom);
 s32 tex_ops_b_check_depth_cull(ModelInstance *model);
 extern ModelInstance *D_00202F60[];
@@ -236,7 +236,7 @@ void func_00117FC0(void) {
         break;
     }
     if (game_work_state.status_timers[0] != 0) {
-        func_001BA920(pulse[0]);
+        Player_PoisonWobble(pulse[0]);
     }
     if (game_work_state.status_timers[1] != 0) {
         ui_w28_j_draw_pulse_yellow(pulse[1]);
