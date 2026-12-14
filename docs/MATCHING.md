@@ -1182,6 +1182,36 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `func_001765B0` (`ui/menu_key_repeat.c`) tests `pad_buttons_held` against six masks; with
   the held buttons copied into a local first the copy takes a register that shifts everything
   after it (33 off, whatever the declaration order); reading the global in each test matches.
+- **A one-element array cleared by a loop over its size can be what retail compiled.**
+  `Actor_InitCtrl` (`entity/actor_ctrl.c`) sets the controller's voice id with `for (i = 0;
+  (u32)i < sizeof(ctrl->voice_id); i++) ctrl->voice_id[i] = 0x50;` on a `u8 voice_id[1]`
+  member, next to the same loop over `channel_anims`; a plain store of the byte schedules the
+  block differently. The other users read `voice_id[0]` and build the same.
+- **An `int` scaled by a `double` literal converts before the widening.**
+  `Particle_BurstVortex` (`effect/particle_vortex_burst.c`) writes `(f32)value * 0.5 + 1.0`
+  into a float: retail converts the byte to single, widens it, and does the arithmetic in
+  double, which is what this form compiles to.
+- **A flag's type can fix the saved-register order.** `WingFlyer_FlyStep`
+  (`entity/wing_flyer.c`) keeps a `u8 toward_target` flag; as an `s32` the same code takes its
+  saved registers in another order.
+- **Two constant-1 flag stores come out in reverse source order.** `Sound_StartSeVoice`
+  (`sound/se_voice_start.c`) writes `slot->active = 1; slot->playing = 1;` in each started
+  case; the two stores come out in the reverse order, as retail has them. This confirms the
+  reverse-order rule for independent constant stores (last section) under this toolchain.
+- **One local for a choice, then a single call, where retail has one call site.**
+  `Sentinel_TurnAndHop` (`model/sentinel_turn.c`) picks the turn animation into `anim` in
+  each branch and calls `entity_motion_op_b540` once after them; a call in each branch is a
+  different layout.
+- **A block of independent setup stores can need a search over orders.**
+  `Player_StepFreeFlyCamera` (`player/player_control.c`) clears the move bits and sets four
+  speed fields at its start; of the 720 orders of its six opening statements, the one that
+  gives retail's schedule is `held = pad_buttons_held;`, `unk_C4 = 0;`, then `cam_vec_a[0]`,
+  `cam_vec_a[2]`, `cam_vec_b[0]`, `cam_vec_b[1]`. A short script that writes every order and
+  builds each finds it in minutes.
+- **A flag or-ed after an `if` block can fill the branch delay slot.** The draft of
+  `func_0017C738` (`item/spell_hit_test.c`) writes `if (menu_spell_apply_actor_damage(...))
+  { ... } result |= 0x200;`; retail's `ori` sits in the delay slot of the branch around the
+  block.
 
 - **Reads of a local whose address escaped are not moved past stores through a pointer.** A
   local array handed to an asm block (or to any call) may alias every `f32 *` store, so
