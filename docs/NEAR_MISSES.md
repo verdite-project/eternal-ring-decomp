@@ -206,7 +206,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x144520 | `func_00144520` | 500 | `enemy/hover_patrol.c` | near 14 of 125 | Hover patrol step. Only a `$17`/`$18` swap: retail puts `actor` in `$18` and `&ctrl->anchor_pos` in `$17`. Anchor local, compare operand order, a copy of `actor` tried. Needs two `.sdata` externs and its prototype in game/enemy.h. | [func_00144520.c](near_misses/func_00144520.c) |
 
 ## 0x150350-0x1598A8: Enemies (sentinel, wyvern, enemy debug menu), particle spawn and motion
 
