@@ -18,7 +18,7 @@ void func_0011C858(void) {
     s32 n;
     u32 frame;
     f32 *trail;
-    u8 *flags;
+    PlayerRenderWork *work;
 
     weapon = &D_00204360;
     part_count = weapon->part_count;
@@ -59,9 +59,9 @@ void func_0011C858(void) {
         }
         if (tex_ops_c_is_anim_finished(weapon)) {
             player_render_work.unk_C1--;
-            flags = &player_render_work.swing_hit_bits[31];
+            work = &player_render_work;
             for (i = 31; i >= 0; i--) {
-                *flags-- = 0;
+                work->swing_hit_bits[i] = 0;
             }
         }
         if (*(s16 *)(player_render_work.model_data + 4) < (s32)frame &&

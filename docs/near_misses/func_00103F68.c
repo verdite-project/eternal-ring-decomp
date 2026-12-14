@@ -1,9 +1,16 @@
 /*
- * func_00103F68 (0x103F68): near 56.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- * Needs the header changes in func_00103F68.headers.diff.
+ * func_00103F68 (0x103F68): near 33 off on an opcode-aligned diff (90 against 87
+ * instructions). Best attempt so far, kept for reference; not part of the build
+ * (docs/NEAR_MISSES.md says how to try it). Builds against the tree headers.
  */
+#include "common.h"
+#include "actor.h"
+#include "game/gfx.h"
+
+extern s32 D_0035B8E4;
+typedef struct { u8 pad[0xD4]; ModelPartDef *cur_part_def; } SprT;
+#define SPR ((SprT *)0x70000000)
+
 void func_00103F68(ModelInstance *model) {
     u8 unused[0x20];
     s32 tbp_step;
@@ -14,9 +21,10 @@ void func_00103F68(ModelInstance *model) {
     s32 n;
     ModelPartDef *def;
     ModelStripHeader *strip;
+    ModelOmdCursor cursor;
 
     (void)unused;
-    if (tex_slot_upper_bank != 0) {
+    if (D_0035B8E4 != 0) {
         if (model->tex_bank_shifted == 0) {
             tbp_step = 0x100;
             model->tex_bank_shifted = 1;
@@ -44,14 +52,16 @@ void func_00103F68(ModelInstance *model) {
             part = i;
         }
         def = &model->part_defs[part];
-        strip = def->strips;
-        spr_cur_part_def = def;
+        cursor.strip = def->strips;
+        *&SPR->cur_part_def = def;
         n = def->strip_count;
         do {
+            strip = cursor.strip;
             strip->tex0.tbp0 += tbp_step;
             strip->tex0.cbp += cbp_step;
             n--;
-            strip = strip + 1 + strip->tri_count;
+            cursor.strip++;
+            cursor.byte += strip->tri_count * 0x20;
         } while (n != 0);
     }
 }

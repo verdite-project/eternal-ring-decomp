@@ -1,5 +1,5 @@
 /*
- * func_00117FC0 (0x117FC0): first full draft, 348 off on an opcode-aligned diff (1,031 against
+ * func_00117FC0 (0x117FC0): draft, 321 off on an opcode-aligned diff (1,031 against
  * 1,037 instructions). Not part of the build (docs/NEAR_MISSES.md says how to try it).
  * The local declarations stand in for prototypes and records the headers do not have yet.
  */
@@ -62,9 +62,9 @@ void func_00117FC0(void) {
 
     k = 0;
     fog = &stage_control->fog;
-    actor_count = stage_control->active_slots;
     slot_count = stage_control->slot_count;
     prop_count = stage_control->prop_count;
+    actor_count = stage_control->active_slots;
     cull = fog->pad_5C[4];
     layer = (s8)game_work_state.alt_tex_table_active;
     sceGsSyncPath(0, 0);
@@ -75,9 +75,10 @@ void func_00117FC0(void) {
     for (k = 0; k < slot_count; k++, model++) {
         flags = model->flags;
         if (!(flags & 1)) {
-        if (!(flags & 0x20) && (*(u16 *)&model->info->pad_30[4] & 1) == layer &&
+        if (!(flags & 0x20) && (*(u16 *)model->info->pad_34 & 1) == layer &&
                 (model->flags2 & 0x40) && (cull == 0 || ModelCull_Test(model) == 0)) {
-            D_00202F60[D_0035B8C4++] = model;
+            D_0035B8C4++;
+            D_00202F60[D_0035B8C4 - 1] = model;
             ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
             for (i = 0; i < model->part_count; i++) {
                 ModelXform_BuildPartMatrix(model, &model->bones[i], model->bones[i].mat);
@@ -96,7 +97,7 @@ void func_00117FC0(void) {
 
     model = stage_prop_model_slots;
     for (k = 0; k < prop_count; k++, model++) {
-        if (!(model->flags & 1) && (*(u16 *)&model->info->pad_30[4] & 1) == layer && (model->flags2 & 0x40) &&
+        if (!(model->flags & 1) && (*(u16 *)model->info->pad_34 & 1) == layer && (model->flags2 & 0x40) &&
                 (cull == 0 || ModelCull_TestWide(model) == 0)) {
             ModelXform_BuildInstanceMatrix(model);
             for (i = 0; i < model->part_count; i++) {
@@ -122,7 +123,7 @@ void func_00117FC0(void) {
         if (flags & 0x20) {
             continue;
         }
-        if ((*(u16 *)&model->info->pad_30[4] & 1) != layer) {
+        if ((*(u16 *)model->info->pad_34 & 1) != layer) {
             continue;
         }
         if (model->ctrl->flags & 4) {

@@ -1,35 +1,40 @@
 /*
- * func_00103EC8 (0x103EC8): near 32 of 35.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- * Needs the header changes in func_00103EC8.headers.diff.
+ * func_00103EC8 (0x103EC8): near 23 off on an opcode-aligned diff (36 against 40
+ * instructions). Best attempt so far, kept for reference; not part of the build
+ * (docs/NEAR_MISSES.md says how to try it). Builds against the tree headers.
  */
-u8 *func_00103EC8(void *data, ModelInstance *model) {
-    ModelHmdHeader *hmd = data;
+#include "common.h"
+#include "actor.h"
+#include "game/gfx.h"
+
+u8 *func_00103EC8(u8 *data, ModelInstance *model) {
+    ModelHmdHeader *hmd = (ModelHmdHeader *)data;
     ModelHmdCursor end;
-    ModelHmdCursor p;
+    ModelHmdGroup *group;
+    ModelHmdEntry *entry;
     u32 count;
     u32 i;
     u32 n;
     u32 j;
 
-    end.byte = data;
     count = hmd->group_count;
-    model->hmd_data = end.byte;
-    end.byte += sizeof(ModelHmdHeader);
+    end.group = (ModelHmdGroup *)data;
+    model->hmd_data = end.group;
+    end.group = (ModelHmdGroup *)((ModelHmdHeader *)end.group + 1);
     hmd->groups = end.group;
-    p.group = end.group;
+    group = end.group;
     for (i = 0; i < count; i++) {
-        n = p.group->entry_count;
-        p.group++;
+        n = group->entry_count;
+        entry = group->entries;
         end.group++;
-        for (j = n; j != 0; j--) {
-            p.entry->target = (p.entry->target << 4) + 0x70000100;
-            p.entry++;
+        for (j = 0; j < n; j++) {
+            entry->target = (entry->target << 4) + 0x70000100;
+            entry++;
         }
         end.entry += n;
+        group = (ModelHmdGroup *)entry;
     }
     hmd = model->hmd_data;
-    hmd->tail = end.byte;
-    return end.byte + hmd->tail_count * sizeof(ModelHmdEntry);
+    hmd->tail = (u8 *)end.entry;
+    return (u8 *)(end.entry + hmd->tail_count);
 }

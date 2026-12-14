@@ -1183,6 +1183,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   the held buttons copied into a local first the copy takes a register that shifts everything
   after it (33 off, whatever the declaration order); reading the global in each test matches.
 
+- **Reads of a local whose address escaped are not moved past stores through a pointer.** A
+  local array handed to an asm block (or to any call) may alias every `f32 *` store, so
+  `uv[0][0] = refl[0][0] * r + 0.5f; uv[0][1] = refl[0][1] * r + 0.5f; ...` reloads and computes
+  each value between the stores. Where retail loads all the inputs first and then stores, the
+  source computed every value into locals before the first store (func_00106A38 draft, 386 to
+  379).
+
 ### Inline asm
 
 Game code holds asm only as header macros (AGENTS.md rule 23): the VU0 macros of

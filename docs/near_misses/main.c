@@ -1,7 +1,7 @@
 /*
- * main (0x1000C0): first full draft, 241 off on an opcode-aligned diff (735 against 732
+ * main (0x1000C0): draft, 172 off on an opcode-aligned diff (731 against 732
  * instructions). Not part of the build (docs/NEAR_MISSES.md says how to try it).
- * Builds against the tree headers. The six string symbols are declared here
+ * Needs main.headers.diff applied. The six string symbols are declared here
  * instead of being defined: they belong to this file in retail.
  */
 #include "common.h"
@@ -46,9 +46,7 @@ extern struct sceCdlFILE D_00340940;
 int main(void) {
     s32 from_ending;
     s32 choice;
-    s32 stage;
     s32 result;
-    s32 mode;
 
     from_ending = 0;
     game_frame_counter = 0;
@@ -176,13 +174,12 @@ int main(void) {
         Sound_LoadStageSeVoice();
         Sound_LoadStageBgm();
         Stage_BeginPlay();
-        stage = current_stage_id;
         if (D_0035C1D0 == 0) {
             while (sceCdSearchFile(&D_00340940, D_00353E70) == 0) {
             }
             D_0035C1D0 = 1;
         }
-        Sound_PlayStreamedChunk(stage);
+        Sound_PlayStreamedChunk(current_stage_id);
         core_w32_d_reset_stage_and_spells();
         game_work_state.unk_26C = 0;
         game_work_state.cam_anchor_flag_a = 0;
@@ -206,7 +203,6 @@ int main(void) {
                 item_act_f_close_quick_item_bar();
                 game_work_state.unk_26C = 1;
             }
-            stage = current_stage_id;
             if (game_work_state.cam_anchor_flag_b == 0) {
                 GameLoop_BeginFrame();
                 if (D_0035B844 == 0) {
@@ -219,7 +215,7 @@ int main(void) {
                 if (game_work_state.menu_request == 0) {
                     func_00119FE0();
                 }
-                Stage_CullModelsByArea();
+                CALL_UNPROTOTYPED(s32, Stage_CullModelsByArea, (s32))(current_stage_id);
                 func_001245A8();
                 Stage_Update();
                 tex_ops_c_run_active_callbacks();
@@ -234,7 +230,7 @@ int main(void) {
                 shockwave_update_all();
                 ItemDrop_Update();
             }
-            func_00117630(stage);
+            func_00117630(current_stage_id);
             Sound_StepAndPollBgm();
             func_00128940();
             func_00117FC0(current_stage_id);
@@ -256,7 +252,7 @@ int main(void) {
                 Sound_PlayStreamedChunk(current_stage_id);
             }
             if (game_work_state.cam_anchor_flag_b == 0) {
-                *(s32 *)&game_work_state.pad_168[0x98] = MessageWindow_Update();
+                game_work_state.unk_200 = MessageWindow_Update();
             } else if (game_work_state.cam_anchor_flag_b == 2 && CALL_UNPROTOTYPED(s32, Player_UpdateItemPickup, (GameWork *))(&game_work_state) != 0) {
                 game_work_state.clock_pause_b = 0;
                 game_work_state.cam_anchor_flag_b = 0;
@@ -274,11 +270,11 @@ int main(void) {
                 sceGsSetDefDBuff(&game_dbuff, 0, 640, 224, 0, 0, 1);
                 GsState_SetTest(1, 0, 0xFF, 1, 0, 0, 1, 0, 1);
                 Vram_BackupFrame();
-                mode = 0;
                 if (game_work_state.dialog_trigger == 1) {
-                    mode = 1;
+                    result = RingMenu_Run(1);
+                } else {
+                    result = RingMenu_Run(0);
                 }
-                result = RingMenu_Run(mode);
                 sceGsSetDefDBuff(&game_dbuff, 0, 640, 224, 3, 0x30, 1);
                 pad_buttons_pressed = 0;
                 pad_buttons_held = 0;
@@ -300,10 +296,10 @@ int main(void) {
                 if (player_render_work.unk_1BC != 0) {
                     player_render_work.unk_1BC--;
                 }
-                (*(s32 *)game_work_state.pad_290)++;
+                game_work_state.unk_290++;
                 pad_buttons_pressed = ~pad_buttons_held;
                 pad_debug_buttons_pressed = ~pad_debug_buttons_held;
-                *(s32 *)&game_work_state.pad_168[0x9C] = *(s32 *)&game_work_state.pad_168[0x98];
+                game_work_state.unk_204 = game_work_state.unk_200;
             }
         frame_end:
             if (D_0035B844 != 0) {
@@ -313,33 +309,25 @@ int main(void) {
         } while (game_work_state.cam_anchor_flag_b != 1 || (u16)player_render_work.unk_170 != 0);
 
         if (game_work_state.cam_anchor_flag_b == 1) {
-            if (save_camera_anchor.active_flag == 1000) {
-                from_ending = 0;
-                Sound_FreeStageBanks();
+            if (save_camera_anchor.active_flag != 1000) {
                 Pad_SetRumble(0, 0, 0);
+                core_w44_d_sync_slot_transforms();
+                game_loop_c_clear_effect_slots();
+                stage_clear_effect_slots();
+                shockwave_clear_all();
+                game_work_state.cam_anchor_flag_b = 0;
+                Sound_FreeStageBanks();
                 stage_control = NULL;
-                Movie_PlayEndingStaff();
-                continue;
+                goto load_stage;
             }
-            Pad_SetRumble(0, 0, 0);
-            core_w44_d_sync_slot_transforms();
-            game_loop_c_clear_effect_slots();
-            stage_clear_effect_slots();
-            shockwave_clear_all();
-            game_work_state.cam_anchor_flag_b = 0;
-            Sound_FreeStageBanks();
-            stage_control = NULL;
-            goto load_stage;
-        }
-        if (game_work_state.cam_anchor_flag_b == 3) {
+        } else if (game_work_state.cam_anchor_flag_b == 3) {
             from_ending = 1;
             Pad_SetRumble(0, 0, 0);
             shockwave_clear_all();
             Sound_FreeStageBanks();
             stage_control = NULL;
             continue;
-        }
-        if (game_work_state.cam_anchor_flag_b == 4) {
+        } else if (game_work_state.cam_anchor_flag_b == 4) {
             Pad_SetRumble(0, 0, 0);
             game_loop_c_clear_effect_slots();
             stage_clear_effect_slots();
@@ -349,14 +337,20 @@ int main(void) {
             stage_control = NULL;
             core_w44_b_init_stage_resources();
             goto load_stage;
+        } else {
+            Pad_SetRumble(0, 0, 0);
+            core_w44_d_sync_slot_transforms();
+            game_loop_c_clear_effect_slots();
+            stage_clear_effect_slots();
+            shockwave_clear_all();
+            Sound_FreeStageBanks();
+            stage_control = NULL;
+            goto new_game;
         }
-        Pad_SetRumble(0, 0, 0);
-        core_w44_d_sync_slot_transforms();
-        game_loop_c_clear_effect_slots();
-        stage_clear_effect_slots();
-        shockwave_clear_all();
+        from_ending = 0;
         Sound_FreeStageBanks();
+        Pad_SetRumble(0, 0, 0);
         stage_control = NULL;
-        goto new_game;
+        Movie_PlayEndingStaff();
     }
 }

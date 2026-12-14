@@ -1,7 +1,7 @@
 # main (0x1000C0)
 
-State: first full draft, 241 off on an opcode-aligned diff (735 against 732 instructions),
-with `McSaveWork` 8-aligned (now in the tree).
+State: draft, 172 off on an opcode-aligned diff (731 against 732 instructions). Needs
+`main.headers.diff` (three `GameWork` members); `McSaveWork` is 8-aligned in the tree.
 
 What it does, in order:
 
@@ -48,3 +48,16 @@ the camera anchor stores in the new-game path, the reads of `GameWork` 0x200/0x2
 
 The six strings the function uses are its own (a retail file of its own, see the row); the
 draft declares them instead of defining them.
+
+## Last pass
+
+241 to 172:
+
+- no `stage` local: `Stage_CullModelsByArea` called unprototyped with `current_stage_id` (213);
+- the code after the frame loop as an `if`/`else if` chain, with the ending path (state 1000) at
+  the end of the loop body (178);
+- `GameWork` members at 0x200, 0x204 and 0x290 instead of padding (174, `main.headers.diff`);
+- `RingMenu_Run` called in each arm, so the arms cross-jump as in retail (172).
+
+Left: retail rebuilds the `mc_save_work` and `game_work_state` addresses where the draft keeps
+the hoisted high parts in registers, and the registers that follow.

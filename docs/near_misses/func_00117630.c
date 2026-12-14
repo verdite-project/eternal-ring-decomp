@@ -1,5 +1,5 @@
 /*
- * func_00117630 (0x117630): first full draft, 167 off on an opcode-aligned diff (598 instructions,
+ * func_00117630 (0x117630): draft, 148 off on an opcode-aligned diff (598 instructions,
  * as retail). Not part of the build (docs/NEAR_MISSES.md says how to try it).
  * The local declarations and the two byte reads through the fog pointer stand in for names
  * the headers do not have yet (see func_00117630.md).
@@ -49,8 +49,8 @@ void func_00117630(void) {
     fog = &stage_control->fog;
     cull = fog->pad_5C[4];
     slot_count = stage_control->slot_count;
-    prop_count = stage_control->prop_count;
     actor_count = stage_control->active_slots;
+    prop_count = stage_control->prop_count;
     item_count = stage_control->item_count;
     dist = (f32)((u8 *)fog)[0xA2] * 300.0f;
     D_0035B838 = dist;
@@ -66,8 +66,9 @@ void func_00117630(void) {
         flags = model->flags;
         if (!(flags & 1)) {
         if (!(flags & 0x20) && !(model->flags2 & 0x40) &&
-                (*(u16 *)&model->info->pad_30[4] & 1) == layer && (cull == 0 || ModelCull_Test(model) == 0)) {
-            D_00202F60[D_0035B8C4++] = model;
+                (*(u16 *)model->info->pad_34 & 1) == layer && (cull == 0 || ModelCull_Test(model) == 0)) {
+            D_0035B8C4++;
+            D_00202F60[D_0035B8C4 - 1] = model;
             ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
             parts = model->part_count;
             for (i = 0; i < parts; i++) {
@@ -89,7 +90,7 @@ void func_00117630(void) {
     model = stage_prop_model_slots;
     for (n = prop_count; n != 0; n--) {
         next = model + 1;
-        if (!(model->flags & 1) && !(model->flags2 & 0x40) && (*(u16 *)&model->info->pad_30[4] & 1) == layer &&
+        if (!(model->flags & 1) && !(model->flags2 & 0x40) && (*(u16 *)model->info->pad_34 & 1) == layer &&
                 (cull == 0 || ModelCull_TestWide(model) == 0)) {
             ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
             parts = model->part_count;
@@ -111,7 +112,7 @@ void func_00117630(void) {
     model = stage_item_model_slots;
     for (n = item_count; n != 0; n--) {
         next = model + 1;
-        if (!(model->flags & 1) && !(model->flags2 & 0x40) && (*(u16 *)&model->info->pad_30[4] & 1) == layer &&
+        if (!(model->flags & 1) && !(model->flags2 & 0x40) && (*(u16 *)model->info->pad_34 & 1) == layer &&
                 (model->info->pad_3D == 0 || (game_work_state.mode_flags & 0x1000)) &&
                 (cull == 0 || ModelCull_Test(model) == 0)) {
             ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
@@ -166,7 +167,7 @@ void func_00117630(void) {
         if (model->ctrl->flags & 4) {
             continue;
         }
-        if ((*(u16 *)&model->info->pad_30[4] & 1) == layer && !(model->flags & 4)) {
+        if ((*(u16 *)model->info->pad_34 & 1) == layer && !(model->flags & 4)) {
             actors[count++] = model;
         }
     }
@@ -175,7 +176,8 @@ void func_00117630(void) {
     for (i = 0; i < count; i++) {
         model = actors[i];
         if (!(model->render_flags & 0x4000) && ModelCull_TestSmall(model) == 0) {
-            D_00203F60[D_0035B8C8++] = model->ctrl;
+            D_0035B8C8++;
+            D_00203F60[D_0035B8C8 - 1] = model->ctrl;
             ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
             parts = model->part_count;
             for (bone = model->bones, n = parts; n != 0; n--, bone++) {
@@ -204,7 +206,8 @@ void func_00117630(void) {
     for (i = 0; i < count; i++) {
         model = actors[i];
         if ((model->render_flags & 0x4000) && ModelCull_TestSmall(model) == 0) {
-            D_00203F60[D_0035B8C8++] = model->ctrl;
+            D_0035B8C8++;
+            D_00203F60[D_0035B8C8 - 1] = model->ctrl;
             ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
             parts = model->part_count;
             for (bone = model->bones, n = parts; n != 0; n--, bone++) {
