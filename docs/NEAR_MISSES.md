@@ -202,8 +202,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x144520 | `func_00144520` | 500 | not in a unit yet | near 14 of 125 | Hover patrol step. Only a `$17`/`$18` swap: retail puts `actor` in `$18` and `&ctrl->anchor_pos` in `$17`. Anchor local, compare operand order, a copy of `actor` tried. Needs two `.sdata` externs and its prototype in game/enemy.h. | [func_00144520.c](near_misses/func_00144520.c) |
-| 0x144718 | `func_00144718` | 532 | not in a unit yet | near 2 of 133 | Hover dive/strike step. In the take-off block retail stores `hit_flag` (`sb`) before `move_speed` and puts `sh step_timer` in the delay slot; the draft swaps the `sb` and the `sh`. All orders of the block, chains, `+= 1` tried. A scheduling tie. Needs five `.sdata` externs in game/enemy.h. | [func_00144718.c](near_misses/func_00144718.c) |
+| 0x144520 | `func_00144520` | 500 | `enemy/hover_patrol.c` | near 14 of 125 | Hover patrol step. Only a `$17`/`$18` swap: retail puts `actor` in `$18` and `&ctrl->anchor_pos` in `$17`. Anchor local, compare operand order, a copy of `actor` tried. Needs two `.sdata` externs and its prototype in game/enemy.h. | [func_00144520.c](near_misses/func_00144520.c) |
 
 ## 0x150350-0x1598A8: Enemies (sentinel, wyvern, enemy debug menu), particle spawn and motion
 

@@ -248,6 +248,13 @@ typedef struct {
 extern f32 D_01ADE598[7];
 /* Where the wyvern's neck chain (bones 12 to 18) is aimed this frame. */
 extern f32 D_01ADE510[7][4];
+/* Tunables of the hover dive and strike step (func_00144718): two turn rates in degrees, the
+   speed decay per frame, the take-off speed and the frames of the strike. */
+extern f32 D_0035BC5C;
+extern f32 D_0035BC68;
+extern f32 D_0035BC6C;
+extern f32 D_0035BC70;
+extern f32 D_0035BC74;
 /* Wyvern tunables: the wing-fold blend rate and length, and the yaw window (degrees) in which
    it turns in place instead of flying to its goal. */
 extern f32 D_0035C108;

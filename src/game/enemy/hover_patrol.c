@@ -1,15 +1,12 @@
-/*
- * func_00144718 (0x144718): near 2 of 133.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- */
 #include "common.h"
 #include "actor.h"
-#include "entity/entity_w31_d.h"
 #include "game/collision.h"
 #include "game/enemy.h"
 #include "game/entity.h"
 #include "game/map.h"
+#include "include_asm.h"
+
+INCLUDE_ASM(func_00144520);
 
 void func_00144718(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
@@ -26,11 +23,10 @@ void func_00144718(ActorCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (entity_motion_op_b890(ctrl, 0xB, ctrl->step_timer, 0x1E, 0, 0.08f) != 0) {
-            func_0012F9C0(ctrl, 6);
+            Actor_PlaySfx(ctrl, 6);
             ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed = D_0035BC70;
             ctrl->step_state++;
-            ctrl->step_timer = 0;
-            ACTOR_WORK(ctrl, ActorWorkAnchor)->hit_flag = 0;
+            ctrl->step_timer = ACTOR_WORK(ctrl, ActorWorkAnchor)->hit_flag = 0;
         } else {
             ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed *= D_0035BC6C;
         }
