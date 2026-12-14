@@ -1,5 +1,5 @@
 /*
- * func_001C4B40 (0x1C4B40): exact, blocked by rule; waits on func_001C3118.
+ * func_001C4B40 (0x1C4B40): exact, blocked by rule.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * Needs the header changes in func_001C4B40.headers.diff.

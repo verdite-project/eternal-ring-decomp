@@ -108,6 +108,7 @@ s32 McSave_OpenReadFile(char *path);
 s32 McSave_WriteFile(void *buf, s32 size);
 s32 McSave_ReadFile(void *buf, s32 size);
 s32 McSave_CloseFile(void);
+s32 func_001C2FC8(void);
 s32 func_001C3118(void);
 s32 func_001C3980(void);
 s32 McSave_AskFormat(void);
@@ -119,4 +120,5 @@ s32 McSave_ShowCardRemoved(void);
 s32 McSave_ShowNoSpace(void);
 s32 McSave_UpdateUnformat(void);
 s32 McSave_RunUnformat(void);
+void func_001C4B40(void);
 #endif

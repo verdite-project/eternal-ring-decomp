@@ -1473,7 +1473,7 @@ statement it counts as one instruction for the short-loop padding above.
   `McSaveWork *work = &mc_save_work;` every access after a join goes through one register;
   written as direct `mc_save_work.x` accesses, the address is rebuilt with `lui`/`addiu %lo`
   after each join (gcse does not carry the `lo_sum` address over). Retail can mix both: the
-  func_001C3118 draft (exact, waits on its owner) reads most fields through `work` and clears
+  save state machine func_001C3118 (`mc_save_load.c`) reads most fields through `work` and clears
   `pad_0C` in every poll block, tests one slot and reads one sync result directly; the
   func_001C4118 draft needs the local.
 - **A screen x written as `col * 32 + 0x50` is a giv of the counter; a position variable is

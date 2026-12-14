@@ -1,5 +1,5 @@
 /*
- * func_001C4118 (0x1C4118): exact; waits on func_001C3118.
+ * func_001C4118 (0x1C4118): exact.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */

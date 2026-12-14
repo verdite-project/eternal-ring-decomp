@@ -1,5 +1,5 @@
 /*
- * func_001C3980 (0x1C3980): exact; waits on func_001C2448 and func_001C3118.
+ * func_001C3980 (0x1C3980): exact.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
