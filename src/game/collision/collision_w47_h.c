@@ -60,7 +60,7 @@ void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             speed = sqrtf((ctrl->velocity[0] * ctrl->velocity[0]) +
                           (ctrl->velocity[1] * ctrl->velocity[1]) +
                           (ctrl->velocity[2] * ctrl->velocity[2]));
-            func_00123DF8(hit_start, hit_end, hit_dir, player_render_work.radius,
+            Collision_TestSegmentCylinder(hit_start, hit_end, hit_dir, player_render_work.radius,
                     player_render_work.height, speed);
             if (COLLISION_W47_H_COLLISION->hit != 0) {
                 func_0012C208(ctrl, 0);

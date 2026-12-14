@@ -873,6 +873,7 @@ core_w45_d_drop_onto_triangle = 0x001239B0; // type:func
 Model_IsBeyondRangeXZ = 0x00123BA8; // type:func
 core_w45_d_cylinder_cylinder = 0x00123C28; // type:func
 core_w45_d_point_cylinder = 0x00123D70; // type:func
+Collision_TestSegmentCylinder = 0x00123DF8; // type:func
 game_loop_b_sphere_cylinder = 0x00124370; // type:func
 core_w32_d_reset_stage_and_spells = 0x00125330; // type:func
 core_w32_d_noop_a = 0x001254E8; // type:func

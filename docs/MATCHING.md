@@ -1034,6 +1034,14 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   join. Example: `Collision_TestSphereTriangle` (`collision/sphere_triangle.c`, the barycentric
   weights on the dominant-axis plane): one product per arm with operand locals stayed 31 off,
   the full copies with the divisions inside the arms 4 off, the divisions after the join 0.
+- **`*&p->field` on a constant record pointer is a constant address per access.** With
+  `#define COLLISION_RESULT ((CollisionResult *)0x70000000)`, `COLLISION_RESULT->hit = 1;`
+  loads the record address into a register, and a block with several stores (hit, distance,
+  three point words) keeps that one base (`lui $3` once). `*&COLLISION_RESULT->hit` folds the
+  address to a constant first, so each store is its own `lui $1` form as in retail, and
+  identical store runs can then cross-jump. The macros are `COLLISION_HIT`,
+  `COLLISION_DISTANCE` and `COLLISION_POINT(i)` (`game/collision.h`). Example:
+  `Collision_TestSegmentCylinder` (`collision/segment_cylinder.c`).
 
 ### Inline asm
 

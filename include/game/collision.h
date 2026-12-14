@@ -14,6 +14,12 @@ typedef struct CollisionResult {
 
 #define COLLISION_RESULT ((CollisionResult *)0x70000000)
 
+/* The same fields, each reached at its own constant address. Through COLLISION_RESULT-> a run of
+   stores in one block shares a base register; retail addresses every field on its own there. */
+#define COLLISION_HIT (*&COLLISION_RESULT->hit)
+#define COLLISION_DISTANCE (*&COLLISION_RESULT->distance)
+#define COLLISION_POINT(i) (*&COLLISION_RESULT->point[i])
+
 extern f32 D_0035BAF0;
 extern f32 D_0035BAF4;
 extern f32 D_0035BAF8;
@@ -136,6 +142,8 @@ void collision_w47_i_part_idle(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Actor_TestTaggedBonesHitPlayer(ActorCtrl *slot, s32 mode);
 void Actor_FallToFloor(ActorCtrl *ctrl);
 void Actor_ClimbToFloor(ActorCtrl *ctrl);
+void Collision_TestSegmentCylinder(
+        f32 *base, f32 *origin, f32 *dir, f32 radius, f32 height, f32 length);
 void Collision_TestRayTriangle(
         f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *origin, f32 *dir, f32 max_distance);
 void Collision_TestSphereTriangle(
