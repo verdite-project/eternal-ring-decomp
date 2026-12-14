@@ -61,3 +61,11 @@ draft declares them instead of defining them.
 
 Left: retail rebuilds the `mc_save_work` and `game_work_state` addresses where the draft keeps
 the hoisted high parts in registers, and the registers that follow.
+
+## Third pass (no change kept, 172)
+
+- The new-game flag stores through the item and ring icon flag arrays (`item_icon_flags[1]`, `ring_icon_flags[1]`) instead of two byte externs: 730 instructions, same 172 on the row's measure (a few fewer on a plain opcode diff); not kept.
+- Tried, worse: a `McSaveWork *` local for the card checks (213 to 248), the frame loop as a `goto` loop (246), a `GameWork *` local in the state blocks (250 to 281).
+- Left: retail keeps only the high parts of `mc_save_work` and `game_work_state` in saved registers from the prologue and adds the low part at each use; the draft hoists the full addresses.
+
+This function has had its three hand passes; no further hand pass is planned.

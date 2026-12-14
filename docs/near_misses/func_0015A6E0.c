@@ -1,21 +1,21 @@
 /*
- * func_0015A6E0 (0x15A6E0): near 29 of 70.
- * Best attempt so far, kept for reference; not part of the build.
+ * func_0015A6E0 (0x15A6E0): near 36 of 70 (24 after aligning).
+ * Best attempt so far, kept for reference; not part of the build. Had its three passes.
  */
 #include "common.h"
 #include "particle.h"
 #include "game/effect.h"
 
-static inline s32 PartStateInline(ModelInstance *model, s32 state) {
-    return state < model->part_count;
+static inline s32 PartInRangeInline(ModelInstance *model, u32 index) {
+    return index < model->part_count;
 }
 
 static inline void func_00162D80Inline(ModelInstance *model) {
     s32 zeros;
     s32 i;
     s32 count;
-    Bone *bone;
     u8 value;
+    Bone *bone;
 
     zeros = 0;
     i = 0;
@@ -24,13 +24,14 @@ static inline void func_00162D80Inline(ModelInstance *model) {
         bone = model->bones;
         do {
             value = bone->hidden;
-            if (value != 0 && !PartStateInline(model, value)) {
+            if (value != 0 && !PartInRangeInline(model, value)) {
                 return;
             }
-            if (value == 0 || !PartStateInline(model, value)) {
-                if (zeros++ >= 2) {
-                    goto renumber;
+            if (value == 0 || value >= model->part_count) {
+                if (zeros >= 2) {
+                    break;
                 }
+                zeros++;
             }
             i++;
             bone++;
@@ -40,11 +41,11 @@ static inline void func_00162D80Inline(ModelInstance *model) {
     if (zeros < 2) {
         return;
     }
-renumber:
     for (i = 0; i < model->part_count; i++) {
         model->bones[i].hidden = i;
     }
 }
+
 static inline u16 item_w44_c_find_active_partInline(ModelInstance *model) {
     u16 count = model->part_count;
     s32 i = 0;

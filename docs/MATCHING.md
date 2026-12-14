@@ -1268,6 +1268,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   drafts a `static inline` test returning the comparison is computed into a register with
   `movz` before the caller branches on it; retail branches directly, so the test is written in
   place.
+- **Constant addresses used inside a `static inline` are not hoisted out of the caller's
+  loop.** In the func_001045E8 draft the loop optimiser hoists a scratchpad address per loop
+  into a register (a movable: threshold x savings x lifetime reaches the loop's size), where
+  retail rebuilds it at each access. With the vertex copy and the GIF tag copy written as
+  `static inline` helpers that use `*&SPR_LIT->...` inside, the addresses are built at each use
+  as in retail (80 to 35 on the aligned diff, same length). It did not keep a float constant
+  inside the func_00122580 drop loop.
 
 ### Inline asm
 

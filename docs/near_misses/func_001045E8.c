@@ -1,7 +1,7 @@
 /*
- * func_001045E8 (0x1045E8): first draft, 80 off on an opcode-aligned diff (474
- * against 471 instructions). Not part of the build (docs/NEAR_MISSES.md says how to try
- * it). Builds against the tree headers; the local types stand in for header records.
+ * func_001045E8 (0x1045E8): draft, 35 off on an opcode-aligned diff (474 against 471
+ * instructions). Not part of the build (docs/NEAR_MISSES.md says how to try it). Builds
+ * against the tree headers; the local types stand in for header records.
  */
 #include "common.h"
 #include "actor.h"
@@ -56,6 +56,30 @@ typedef struct {
 
 extern const LightColorF D_00354140;
 extern LitColor D_002EEAC0[];
+
+static inline s32 LitStrip_CopyVertexInline(s32 adc) {
+    SpriteVertex *screen;
+
+    screen = &gfx_work_buffer[(*&SPR_LIT->vert)->vert_index];
+    adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
+    (*&SPR_LIT->cursor)->xyz = *screen;
+    if (adc != 0) {
+        (*&SPR_LIT->cursor)->xyz.pad |= 0x8000;
+    }
+    (*&SPR_LIT->cursor)->rgbaq = D_002EEAC0[(*&SPR_LIT->vert)->norm_index];
+    (*&SPR_LIT->cursor)->rgbaq.rgbaq[3] = 0x80;
+    (*&SPR_LIT->cursor) = (*&SPR_LIT->cursor) + 1;
+    (*&SPR_LIT->vert) = (*&SPR_LIT->vert) + 1;
+    return adc;
+}
+
+static inline void LitPacket_PutTagInline(void) {
+    GifQword *dst;
+
+    dst = (GifQword *)(*&SPR_LIT->cursor);
+    *dst = (*&SPR_LIT->tag);
+    (*&SPR_LIT->cursor) = (LitVertex *)(dst + 1);
+}
 
 void func_001045E8(ModelInstance *model, s32 build) {
     LightColorF color;
@@ -161,20 +185,10 @@ void func_001045E8(ModelInstance *model, s32 build) {
             (*&SPR_LIT->cursor) = (LitVertex *)gif_packet_bufs[gif_packet_index];
             (*&SPR_LIT->vert) = (LitStripVert *)((*&SPR_LIT->strip) + 1);
             (*&SPR_LIT->tag).words[1] = ((((*&SPR_LIT->strip)->prim & 0x7FF) << 15) | 0x20004000) & 0xFFE7FFFF;
-            *(GifQword *)(*&SPR_LIT->cursor) = (*&SPR_LIT->tag);
-            (*&SPR_LIT->cursor) = (LitVertex *)((GifQword *)(*&SPR_LIT->cursor) + 1);
+            LitPacket_PutTagInline();
             adc = 0;
             for (tris--; tris != -1; tris--) {
-                screen = &gfx_work_buffer[(*&SPR_LIT->vert)->vert_index];
-                adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
-                (*&SPR_LIT->cursor)->xyz = *screen;
-                if (adc != 0) {
-                    (*&SPR_LIT->cursor)->xyz.pad |= 0x8000;
-                }
-                (*&SPR_LIT->cursor)->rgbaq = D_002EEAC0[(*&SPR_LIT->vert)->norm_index];
-                (*&SPR_LIT->cursor)->rgbaq.rgbaq[3] = 0x80;
-                (*&SPR_LIT->cursor) = (*&SPR_LIT->cursor) + 1;
-                (*&SPR_LIT->vert) = (*&SPR_LIT->vert) + 1;
+                adc = LitStrip_CopyVertexInline(adc);
             }
             (*&SPR_LIT->strip) = (LitStripHeader *)(*&SPR_LIT->vert);
             if (first) {

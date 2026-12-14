@@ -1,5 +1,5 @@
 /*
- * func_001220A0 (0x1220A0): near 220 of 312 (166 after aligning; the draft is 304 long).
+ * func_001220A0 (0x1220A0): near 238 of 312 (148 after aligning; the draft is 306 long).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
  */
@@ -110,43 +110,44 @@ void func_001220A0(void) {
             n--;
         }
         j = 0;
-    next_actor:
-        if (skip[j] == 0) {
-            actor = D_01ADDE60[j]->actor;
-            lowest = floor[j];
-            pos[0] = actor->pos[0];
-            pos[1] = actor->pos[1] - 80.0f;
-            pos[2] = actor->pos[2];
-            n = hmd->group_count;
-            p.group = hmd->groups;
-            do {
-                entry = p.group->entries;
-                tri = p.group->entry_count - 2;
-                if (entry->color[1] == 0xFF) {
-                    do {
-                        core_w45_d_drop_onto_triangle(
-                                entry[0].target, entry[1].target, entry[2].target, pos);
-                        if (COLLISION_HIT != 0) {
-                            if (COLLISION_POINT(1) < lowest) {
-                                actor->model_index = i;
-                                lowest = COLLISION_POINT(1);
+        goto drop_test;
+        do {
+            if (skip[j] == 0) {
+                actor = D_01ADDE60[j]->actor;
+                lowest = floor[j];
+                pos[0] = actor->pos[0];
+                pos[1] = actor->pos[1] - 80.0f;
+                pos[2] = actor->pos[2];
+                n = hmd->group_count;
+                p.group = hmd->groups;
+                do {
+                    entry = p.group->entries;
+                    tri = p.group->entry_count - 2;
+                    if (entry->color[1] == 0xFF) {
+                        do {
+                            core_w45_d_drop_onto_triangle(
+                                    entry[0].target, entry[1].target, entry[2].target, pos);
+                            if (COLLISION_HIT != 0) {
+                                if (COLLISION_POINT(1) < lowest) {
+                                    actor->model_index = i;
+                                    lowest = COLLISION_POINT(1);
+                                }
+                                landed[j] = 1;
                             }
-                            landed[j] = 1;
-                        }
-                        tri--;
-                        entry++;
-                    } while (tri != 0);
-                } else {
-                    entry += tri;
-                }
-                p.entry = entry + 2;
-                n--;
-            } while (n != 0);
-            floor[j] = lowest;
-        }
-        if (++j < count) {
-            goto next_actor;
-        }
+                            tri--;
+                            entry++;
+                        } while (tri != 0);
+                    } else {
+                        entry += tri;
+                    }
+                    p.entry = entry + 2;
+                    n--;
+                } while (n != 0);
+                floor[j] = lowest;
+            }
+            j++;
+        drop_test:;
+        } while (j < count);
     }
     ctrl = active_actor_slots;
     out = floor;

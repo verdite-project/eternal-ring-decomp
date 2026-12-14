@@ -1,5 +1,5 @@
 /*
- * func_00120EF0 (0x120EF0): near 268 of 337 (72 after aligning; the draft is 334 long).
+ * func_00120EF0 (0x120EF0): near 268 of 337 (67 after aligning; the draft is 334 long).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
  */
@@ -35,6 +35,7 @@ void func_00120EF0(ModelInstance *weapon, s32 mode) {
     s32 result;
     s32 prev_row;
     PlayerRenderWork *prw;
+    PlayerRenderWork *damage_prw;
 
     row = weapon->anim_bank->frame_timer * 32;
     Vector_Copy(tip, D_0035B8CC + row + player_render_work.model_data[2] * 16);
@@ -96,16 +97,18 @@ void func_00120EF0(ModelInstance *weapon, s32 mode) {
             }
         }
         if (result != 2) {
+            damage_prw = &player_render_work;
             if (game_work_state.mode_flags & 4) {
-                attack = *(ActorAttack *)(prw->model_data + 0xC);
+                attack = *(ActorAttack *)(damage_prw->model_data + 0xC);
                 attack.power[0] += attack.power[6] / 2;
             } else {
-                attack = *(ActorAttack *)(prw->model_data + 0xC);
+                attack = *(ActorAttack *)(damage_prw->model_data + 0xC);
             }
+            damage_prw = &player_render_work;
             ctrl->unk_60 |= 1;
+            ctrl->unk_62 |= damage_prw->model_data[0];
             spell_damage_attacker_buf.attack = &attack;
             spell_damage_attacker_buf.status_timers = game_work_state.status_timers;
-            ctrl->unk_62 |= prw->model_data[0];
             spell_damage_target_buf.status_timers = ctrl->part_vals;
             spell_damage_attacker_buf.resist_table = game_work_state.elem_power;
             spell_damage_target_buf.attack = ctrl->actor->data->attacks;

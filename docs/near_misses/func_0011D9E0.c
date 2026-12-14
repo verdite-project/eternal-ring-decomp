@@ -1,8 +1,7 @@
 /*
- * func_0011D9E0 (0x11D9E0): near 599 of 682 (119 after aligning).
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff and
- * func_00121720.headers.diff.
+ * func_0011D9E0 (0x11D9E0): near 163 of 682 (115 after aligning; the draft is 684 long).
+ * Best attempt so far, kept for reference; not part of the build (docs/NEAR_MISSES.md
+ * says how to try it). Needs func_00121438.headers.diff and func_00121720.headers.diff.
  */
 #include "common.h"
 #include "actor.h"
@@ -62,8 +61,8 @@ void func_0011D9E0(void) {
     side = game_work_state.alt_tex_table_active;
     floor = 65536.0f;
     actor_top = floor;
-    actor_count = stage_control->active_slots;
     slot_count = stage_control->slot_count;
+    actor_count = stage_control->active_slots;
     prop_count = stage_control->prop_count;
     model = stage_actor_model_slots;
     pos[0] = game_camera.pos[0];
