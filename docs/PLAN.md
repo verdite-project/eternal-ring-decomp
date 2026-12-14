@@ -10,12 +10,12 @@ Measured with `make progress` on a clean build:
 
 | | functions | code bytes | |
 | --- | ---: | ---: | ---: |
-| game (`src/game/`) | 2,671 / 2,830 | 646,720 / 838,368 | 77.14% |
+| game (`src/game/`) | 2,672 / 2,830 | 649,148 / 838,368 | 77.43% |
 | Sony SDK, libc, libm, libgcc (`src/sce/`) | 762 / 779 | 129,872 / 138,716 | 93.62% |
-| overall | 3,433 / 3,609 | 776,592 / 977,084 | 79.48% |
+| overall | 3,434 / 3,609 | 779,020 / 977,084 | 79.73% |
 
 When the repository was taken over, 1,915 of the 2,830 game functions were matched, 274,296
-bytes or 32.7% of the game code. 159 game functions are left, 191,648 bytes; each has a row
+bytes or 32.7% of the game code. 158 game functions are left, 189,220 bytes; each has a row
 in [NEAR_MISSES.md](NEAR_MISSES.md).
 
 "Matched" means byte-identical: every C unit is compiled with the period toolchain, placed in
@@ -66,7 +66,7 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 | 0x110CB0-0x115CE8 | time-of-day light, TM2 and texture table upload, animation pack/clip binding, model animation steps, part marker search, model shadow pass, model packet colour and mirror edits | `core/time_of_day_light.c`, `gfx/texture_upload.c`, `gfx/anim_clip_bind.c`, `gfx/anim_pack_bind.c`, `gfx/model_anim.c`, `gfx/model_packet_edit.c`, legacy `gfx/tex_ops_*.c` | 11 |
 | 0x115CE8-0x119FE0 | GS VRAM rectangle copies, stage load, stage model setup and shadow lists, frame draw with fades, stage colours and matrices, model slot arrays, stage model init, shadow receiver pass | `gfx/vram_copy.c`, `core/stage_main.c`, `core/stage_scene.c`, `core/stage_models.c` (boundaries unproven) | 8 |
 | 0x119FE0-0x11E488 | the player's first-person controller: the per-frame update called from `main` (input, turning, walking, ring select bar, casting, camera), angle-step helpers, an unreferenced free-fly camera, walk cycle, fall and climb to the floor, platform and camera recoil, weapon model step, death camera; then the two player collision movers chosen per stage | `player/player_control.c` (0x119FE0-0x11C518), legacy `core/core_w33_h.c`, `player/player_motion.c` (0x11C620-0x11CE58), legacy `core/game_loop_d.c`; the movers (from 0x11CF80) in no unit. Probably one retail file with the two fragments inside it (inferred from the calls; no shared data proves it) | 4 |
-| 0x11E488-0x122FD8 | the two per-frame actor collision movers, the player's weapon swing against the actors, floor height and player passes over the stage hit meshes, the stage actor and prop drops, sphere-triangle test | `collision/actor_collision.c` (0x11E488-0x120C78), legacy `core/core_w33_i.c`, `collision/collision_queries.c` (0x120DA0-0x122988), legacy `core/core_w45_h.c`, `collision/sphere_triangle.c` (boundaries unproven) | 7 |
+| 0x11E488-0x122FD8 | the two per-frame actor collision movers, the player's weapon swing against the actors, floor height and player passes over the stage hit meshes, the stage actor and prop drops, sphere-triangle test | `collision/actor_collision.c` (0x11E488-0x120C78), legacy `core/core_w33_i.c`, `collision/collision_queries.c` (0x120DA0-0x122988), legacy `core/core_w45_h.c`, `collision/sphere_triangle.c` (boundaries unproven) | 6 |
 | 0x122FD8-0x12532C | collision geometry tests (result record in the scratchpad at 0x70000000, VU0 macros), the look-at target picker and item pickup; two are called from `main` | `collision/triangle_tests.c`, `collision/range_xz.c`, `collision/segment_cylinder.c`, `player/item_pickup.c`, legacy fragments | 2 |
 | 0x125330-0x128A04 | per-stage hooks: init table at 0x32F080, update table at 0x32F210, draw hooks at 0x32F3A0; the orb ceremony timeline steps | `map/stage_*.c`; the legacy neighbours named `core_w32_d`, `gfx_*`, `entity_act_a*` are stage hooks too | 2 |
 | 0x128A18-0x12FA18 | per-stage draw hooks, light brightness, item drops and inventory, actor animation play/reset, attacks on the player, bone aim, matrix to Euler angles, debug value editors | `gfx/light_brightness.c`, `item/item_drop.c`, `entity/anim_play.c`, `entity/bone_aim.c`, `entity/matrix_euler.c`, `debug/debug_tune.c`, ... | 4 |
@@ -96,13 +96,13 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 
 ## What is left
 
-Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (159 functions, 191,648 bytes). Every one of
+Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (158 functions, 189,220 bytes). Every one of
 them has a row with a draft or notes; what has been tried on each is recorded in its row.
 
 | state | functions | bytes |
 | --- | ---: | ---: |
-| near, within 12 instructions | 32 | 21,204 |
-| near, further (including full drafts measured as "N off") | 112 | 157,112 |
+| near, within 12 instructions | 33 | 21,684 |
+| near, further (including full drafts measured as "N off") | 110 | 154,204 |
 | exact, blocked by a rule | 11 | 5,408 |
 | exact, waiting on another function | 2 | 1,816 |
 | blocked behind another function | 2 | 6,108 |
@@ -118,7 +118,7 @@ them has a row with a draft or notes; what has been tried on each is recorded in
   (func_00177858, func_00178028, func_00178C60, func_00179B30) and the status-panel screens
   are in the same position. Several drafts need header changes that are not in the tree
   yet (their `.headers.diff`).
-- **A few instructions off.** 32 functions are within 12 instructions, 8 of them by 2:
+- **A few instructions off.** 33 functions are within 12 instructions, 8 of them by 2:
   func_00103160, func_001139C8, func_001150C8, func_00155CA8, func_00157E40, func_00166410,
   func_001789C8, func_001808E8. Nearly all are compiler tie-breaks (a register swap, a
   store order, one delay-slot fill) that hand-written spellings and permuter runs did not
@@ -143,11 +143,12 @@ them has a row with a draft or notes; what has been tried on each is recorded in
 - **Shared records.** Several near rows list records or members they need first (their
   headers diffs): the player controller func_00119FE0 (`PlayerRenderWork` fields, ring and
   spell record fields), func_0017A300 (a bit-field view of `GameWork` 0x268), func_001BA038,
-  the hit-mesh walk family (func_00121438.headers.diff) and the model draws
-  (func_00106230.headers.diff).
-- **`pref`.** 15 of the functions left contain `pref` (func_00104D48, func_00106230,
+  the model draws (func_00106230.headers.diff) and the weapon model step
+  (func_0011C858.headers.diff). The header changes the hit-mesh walk family needed are in the
+  tree since func_00121720 matched.
+- **`pref`.** 14 of the functions left contain `pref` (func_00104D48, func_00106230,
   func_00106A38, func_00109FD8, func_0010A530, func_0010B188, func_0010C090, func_0011CF80,
-  func_0011D9E0, func_0011E488, func_0011F818, func_00121438, func_00121720, func_001220A0,
+  func_0011D9E0, func_0011E488, func_0011F818, func_00121438, func_001220A0,
   func_00122580); their drafts use `EE_PREFETCH` (open decision 2).
 
 ## Open decisions
@@ -182,7 +183,7 @@ For the maintainers. Each needs a yes or no before the affected functions can la
 2. **`pref` instructions.** The `EE_PREFETCH(hint, addr)` macro in `include/ee_cache.h` is the
    one non-VU0 asm macro, accepted by the lint check by name; it is provisional under rule 23
    and awaits confirmation. func_0010E690, func_001152D8, func_00115408 and the legacy
-   `gfx_w29_h_project_vertices` use it; 15 unmatched functions contain `pref` (see "What is
+   `gfx_w29_h_project_vertices` use it; 14 unmatched functions contain `pref` (see "What is
    left"). The Shadow Tower Abyss project's policy, which this one follows, allows VU0 header
    macros plus three named exceptions (quadword copy, `ei`, DMA wait); this would be a fourth.
    Related and also open: `Vector_Copy` and `Vector_CopyQuadword` keep inline asm in a `.c`
@@ -206,7 +207,7 @@ For the maintainers. Each needs a yes or no before the affected functions can la
    draft reads 0x121 and 0x122 through the fog pointer as well. Options: let `StageFog` run
    past 0xA3 (moving `time_of_day_light`, `unk_121` and the byte into it); a separate record
    for the block from `StageControl` + 0x80 to + 0x124; or leave it as asm.
-6. **The permuter.** It has been run on the closest rows: 51 rows record a run (minutes,
+6. **The permuter.** It has been run on the closest rows: 64 rows record a run (minutes,
    threads and outcome), and about twenty functions were matched with its help. A winner is
    reduced to the smallest ordinary source change that keeps the match before it is committed
    (lint `match_artifacts` rejects its leftovers), and the build's SHA-1 check, not the
@@ -278,8 +279,7 @@ rebase (check it against the Functions table after resolving one).
 4. Replace the `INCLUDE_ASM(<name>);` line with the draft from `near_misses/`, apply its
    header diff by hand (the headers have moved since), and update renamed callees and members.
    Some drafts share one `.headers.diff`, named after one member of the family:
-   func_00121438.headers.diff for the hit-mesh walk family (the collision movers, the floor
-   queries and drops, the weapon swing), func_00106230.headers.diff for the model GIF draws,
+   func_00106230.headers.diff for the model GIF draws,
    func_00109FD8.headers.diff for the strip draws; the row's attempt column links the ones it
    needs.
 5. Re-measure before you start: a row's instruction count was measured against the headers of
