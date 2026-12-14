@@ -897,6 +897,7 @@ gfx_scroll_stage_slot_14700 = 0x00126EB0; // type:func
 Stage_SpawnViewParticle = 0x00126F00; // type:func
 entity_act_a_set_boss_flag = 0x00127180; // type:func
 entity_act_a_scroll_tex_and_shift_vram = 0x00127658; // type:func
+Texture_LoadAltTableTm2 = 0x00127840; // type:func
 entity_act_a_shift_vram_large = 0x00128928; // type:func
 entity_act_a_noop_a = 0x00128A08; // type:func
 entity_act_a_noop_b = 0x00128A10; // type:func

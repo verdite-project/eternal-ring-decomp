@@ -13,6 +13,8 @@ extern void (*D_0032F3A0[])(void);
 
 extern const Vec4 D_003543B0;
 extern const Vec4 D_003543C0;
+extern const Vec4 D_003543D0;
+extern const Vec4 D_003543E0;
 extern f32 D_0035BC18;
 extern f32 guardian_leaper_spin_takeoff_blend;
 extern f32 guardian_leaper_spin_aim_offset_deg;
@@ -60,6 +62,8 @@ void Stage_SpinProps(void);
 void Stage_SpawnViewParticle(void);
 void func_001270E0(void);
 void func_001275B0(void);
+void func_001276B0(void);
+void Texture_LoadAltTableTm2(s32 index);
 void func_001254F8(void);
 void func_00125A38(void);
 void func_00125D00(void);

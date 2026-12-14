@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 162 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 163 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 394 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
@@ -717,6 +717,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00120B30` | `func_00120B30` - -> `Actor_FallToFloor` 2 | Moves the actor model down toward ActorCtrl.floor_height with a speed growing with the square of the fall frame count (clamped to 4..32) and clears the falling flag on landing, like Player_FallToFloor does for the player |
 | 2026-12-14 | `00120BE0` | `func_00120BE0` - -> `Actor_ClimbToFloor` 2 | Twin of Actor_FallToFloor that moves the actor up to ActorCtrl.floor_height (speed n*n/8+1, at most 8) and sets the climbing flag, like Player_ClimbToFloor |
 | 2026-12-14 | `00120DA0` | `func_00120DA0` - -> `Actor_TestTaggedBonesHitPlayer` 2 | Walks the 32 bone tags of the actor data and, for each tag of the given kind, tests every marker point of that bone against the player cylinder (core_w45_d_point_cylinder); returns 1 on the first hit, 0 at the 0xFF end tag |
+| 2026-12-14 | `00127840` | `func_00127840` - -> `Texture_LoadAltTableTm2` 3 | Loads the TM2 image at the 1-based index of the alternate stage texture table (memory_arena->alt_tex_table) through Texture_LoadTm2. |
 
 ## Functions
 
@@ -942,6 +943,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00126F00` | Stage_SpawnViewParticle | 2 | spawns particle 0x5D/0x3B at a random distance up to 800 along the camera view direction, jittered 1200 in x and z; a stage update table hook |
 | `00127180` | entity_act_a_set_boss_flag | 0 | inherited from the handover, not reviewed |
 | `00127658` | entity_act_a_scroll_tex_and_shift_vram | 0 | inherited from the handover, not reviewed |
+| `00127840` | Texture_LoadAltTableTm2 | 3 | Loads the TM2 image at the 1-based index of the alternate stage texture table (memory_arena->alt_tex_table) through Texture_LoadTm2. |
 | `00128928` | entity_act_a_shift_vram_large | 0 | inherited from the handover, not reviewed |
 | `00128A08` | entity_act_a_noop_a | 0 | inherited from the handover, not reviewed |
 | `00128A10` | entity_act_a_noop_b | 0 | inherited from the handover, not reviewed |
