@@ -24,7 +24,7 @@ s32 func_00103160(void) {
         FlushCache(0);
         Sprite_DrawFullscreenOverlayBoth(0, 0, 0, 0x80);
         sceGsSyncPath(0, 0);
-        func_0016AFB8(0x214, 0xAA, 1);
+        McSave_DrawAccessIcon(0x214, 0xAA, 1);
         CdArchive_UpdateRead();
         if (cd_archive_state.last_completed != 0) {
             break;

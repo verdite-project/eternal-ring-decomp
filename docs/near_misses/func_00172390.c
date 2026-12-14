@@ -86,7 +86,7 @@ void func_00172390(void) {
         }
     }
     if (ring_menu_work.equip_slots[0] == 2) {
-        func_0016AFB8(0x230, 0xB2, 0);
+        McSave_DrawAccessIcon(0x230, 0xB2, 0);
         item_w28_i_draw_item_preview(3, ring_menu_work.equip_slots[7], 0x18, 0x38);
         if (D_001F6BB4[0] == 0) {
             CdArchive_ReadEntry(ring_menu_work.equip_slots[6], D_0035B864, 1, 0);
@@ -95,7 +95,7 @@ void func_00172390(void) {
     } else if (ring_menu_work.equip_slots[0] == 3) {
         func_0016B6F0(0xA, -1);
         item_w28_i_draw_item_preview(3, ring_menu_work.equip_slots[7], 0x18, 0x38);
-        func_0016AFB8(0x230, 0xB2, 0);
+        McSave_DrawAccessIcon(0x230, 0xB2, 0);
         if (D_001F6BBC[0] == ring_menu_work.equip_slots[6] + 1) {
             item_w29_c_init_stage_model(&D_00204360, D_0035B864, player_render_work.unk_172);
             ring_format_accessory_name();

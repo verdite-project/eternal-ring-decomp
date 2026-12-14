@@ -29,7 +29,7 @@ s32 McSave_RunUnformatLoop(void) {
         PAD_BUTTONS_HELD_LOW = PAD_REPORT_HELD(pad_report);
         PAD_DEBUG_BUTTONS_HELD_LOW = PAD_REPORT_HELD(pad_debug_report);
         FlushCache(0);
-        func_0016AFB8(0x21C, 0xB2, 1);
+        McSave_DrawAccessIcon(0x21C, 0xB2, 1);
         if (McSave_UpdateUnformat() == -1) {
             break;
         }

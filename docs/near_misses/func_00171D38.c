@@ -107,7 +107,7 @@ void func_00171D38(void) {
     }
     if (ring_menu_work.equip_slots[0] == 2) {
         func_0016B6F0(sel + 2, -1);
-        func_0016AFB8(0x18, 0xB8, 0);
+        McSave_DrawAccessIcon(0x18, 0xB8, 0);
         if (D_001F6BB4[0] == 0) {
             CdArchive_ReadEntry(ring_menu_work.equip_slots[6], stage_asset_buf_a, 1, 0);
             ring_menu_work.equip_slots[0] = 3;
@@ -115,7 +115,7 @@ void func_00171D38(void) {
     } else if (ring_menu_work.equip_slots[0] == 3) {
         func_0016B6F0(sel + 2, -1);
         item_w28_i_draw_item_preview(1, ring_menu_work.equip_slots[7], sel != 0 ? 0x130 : 0x18, 0x38);
-        func_0016AFB8(0x18, 0xB8, 0);
+        McSave_DrawAccessIcon(0x18, 0xB8, 0);
         if (D_001F6BBC[0] == ring_menu_work.equip_slots[6] + 1) {
             func_001122E8(stage_asset_buf_a, ring_menu_work.equip_slots[1] + sel * 5);
             game_work_state.equipped_ring_count = 0;

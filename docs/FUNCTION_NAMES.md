@@ -12,9 +12,9 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 399 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 400 |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 167 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 399 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 400 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -729,6 +729,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0016A808` | `func_0016A808` - -> `StatusPanel_DrawElementPowers` 2 | Prints each of the seven element names with its game_work_state.elem_power value and, when asked to preview, the ring_menu_buffer value with an arrow in colour 5 (higher) or 6 (lower). |
 | 2026-12-14 | `001746C0` | `func_001746C0` - -> `ControllerMenu_Update` 3 | Draws the Controller Configuration screen: shows the button_config option name with left/right arrows, steps game_work_state.button_config with the pad and returns to the ring menu on cancel. |
 | 2026-12-14 | `001686A8` | `func_001686A8` - -> `MenuBar_DrawStyled` 2 | Draws a bar from three sprites (left cap, a middle stretched to width, right cap) with texture 4, 0x27 or 0x28 by style; the menu screens draw their option and title boxes with it. |
+| 2026-12-14 | `0016AFB8` | `func_0016AFB8` - -> `McSave_DrawAccessIcon` 2 | callers: drawn every frame of the memory card unformat loop of the title sequence and on the save data screen; body: a turning four-corner diamond (sinf/cosf of four quarter angles) above a pulsing bar |
 
 ## Functions
 
@@ -2174,6 +2175,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00169E80` | UiBorder_DrawVLine | 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
 | `0016A808` | StatusPanel_DrawElementPowers | 2 | Prints each of the seven element names with its game_work_state.elem_power value and, when asked to preview, the ring_menu_buffer value with an arrow in colour 5 (higher) or 6 (lower). |
 | `0016AE58` | UiOption_DrawChoice | 2 | draws the upper or lower half of UI image 0x34 (two stacked option words); func_00173A20 calls it in pairs at x 0x198/0x1F8 per option row, alpha 0x80 for the half matching the game_work_state option byte and 0x30 for the other |
+| `0016AFB8` | McSave_DrawAccessIcon | 2 | callers: drawn every frame of the memory card unformat loop of the title sequence and on the save data screen; body: a turning four-corner diamond (sinf/cosf of four quarter angles) above a pulsing bar |
 | `0016B438` | effect_emit_a_draw_element_icon | 0 | inherited from the handover, not reviewed |
 | `0016B5D8` | effect_emit_a_noop | 0 | inherited from the handover, not reviewed |
 | `0016B5E8` | ListMenu_Open | 2 | Sets the list menu state to 1 with the given selection, resets every entry to the start position and sends the cursor to the selected entry; effect_emit_a_close_menu beside it sets the state back to 0 |

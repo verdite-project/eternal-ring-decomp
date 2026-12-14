@@ -238,6 +238,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `step_state++`, the spin speed, `step_timer = 0` and the byte hit flag matches (6 others
   are 2 off); `Leaper_HopAside` (`leaper_jump.c`) stores the phase back before the timer.
   When the diff is a handful of swapped stores, generate the orders and build them all.
+  A run of stores of one value (a constant, or one computed shade) before a call comes out
+  with the last source store first and the rest in source order: retail's `[3], [2], [1], [0]`
+  is written `[2], [1], [0], [3]` (`McSave_DrawAccessIcon`, `status_panel.c`, where the
+  colour, depth and texture coordinate runs all follow this; the coordinate arrays matched
+  only with the texture coordinates written before them).
+- **A float literal one bit off shows only in the literal pool.** The code of
+  `McSave_DrawAccessIcon` was OK while the build failed with `.lit4 ... bytes NO`: retail's
+  pi multiples (2 pi, 5/4 pi, pi/4) are one bit below the nearest float of the usual
+  decimals. Write the shortest decimal that gives retail's bits (`6.283185f`, `3.9269905f`,
+  `0.7853981f`), checked by packing it back to a float.
 - **An unwrapped angle needs its own local.** `Leaper_HopAside` wraps the target yaw with
   `yaw - (f32)(s32)(yaw / TWO_PI) * TWO_PI - PI`; reusing one variable for the raw and the
   wrapped value moves the temporaries into `$f20` (14 differ), a separate `angle` local

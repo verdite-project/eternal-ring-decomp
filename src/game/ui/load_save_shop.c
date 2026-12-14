@@ -146,7 +146,7 @@ void SaveMenu_PickCard(void) {
         func_00166CD0();
         MenuBar_DrawStyled(0xB0, 8, 0x80, 0xC0, 2);
         CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Save Data");
-        func_0016AFB8(0x18, 0xB8, 0);
+        McSave_DrawAccessIcon(0x18, 0xB8, 0);
         if (D_001F6BBC[0] == game_work_state.dialog_id + 0x4B0 + 1) {
             ring_clear_menu_selection();
             ring_menu_work.state = 0x17;

@@ -113,6 +113,8 @@ extern u8 *ui_image_data;
 extern s32 mc_menu_port;
 /* the names of the four button layouts of the controller configuration screen */
 extern char button_config_names[4][0x40];
+/* frame counter of the memory card access icon: turns its diamond and pulses its bar */
+extern s32 mc_access_icon_frame;
 
 void ui_menu_effect_noop_a(void);
 void ui_menu_effect_noop_b(void);
@@ -135,7 +137,7 @@ void func_0016C2D8(s32 kind, s32 id, s32 pos_x, s32 pos_y, s32 mode);
 void func_00168E28(s32 pos_x, s32 pos_y, s32 stereo_alpha, s32 mono_alpha);
 void func_0016D7A8(s32 row, s32 pos_x, s32 pos_y, s32 level);
 void func_0016DFF8(s32 pos_x, s32 pos_y, s16 *elem_power);
-void func_0016AFB8(s32 pos_x, s32 pos_y, s32 mode);
+void McSave_DrawAccessIcon(s32 pos_x, s32 pos_y, s32 mode);
 void RingMenu_UpdateMainList(void);
 void StatusMenu_ShowDetail(void);
 void MagGemMenu_Update(void);
@@ -200,6 +202,7 @@ s32 func_0016B6F0(s32 mode, s32 param1);
 void func_00177858(s32 pos_x, s32 pos_y, const char *text);
 void func_00178028(s32 pos_x, s32 pos_y, const char *text);
 void func_0017ADC0(s32 x, s32 y, s32 width, s32 height, s32 color, s32 alpha);
+void func_0017B000(s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi);
 void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 void ListMenu_Open(s32 menu_id, s32 selected);
 void func_0016AB80(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha);

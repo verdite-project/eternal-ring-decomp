@@ -13,6 +13,7 @@
 #include "game/input.h"
 #include "game_work.h"
 #include "sdk/string.h"
+#include "sdk/math.h"
 
 /* retail calls it without a prototype, with three arguments */
 extern void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, const char *text, ...);
@@ -349,7 +350,100 @@ void UiOption_DrawChoice(s32 lower_half, s32 pos_x, s32 pos_y, s32 alpha) {
     GS_WAIT_TRANSFER_IDLE();
 }
 
-INCLUDE_ASM(func_0016AFB8);
+void McSave_DrawAccessIcon(s32 pos_x, s32 pos_y, s32 mode) {
+    s32 bar[2][4];
+    s32 quad[4][4];
+    s32 rgba[4];
+    f32 tex_uv[4];
+    s32 off_x[4];
+    s32 off_y[4];
+    f32 base;
+    s32 blink;
+    s32 shade;
+    s32 icon_x;
+    s32 icon_y;
+
+    /* the diamond corners sit at 7/4, 5/4, 1/4 and 3/4 pi, turned an eighth of a turn per frame */
+    base = (f32)(mc_access_icon_frame % 8) * 6.283185f * 0.125f;
+    off_x[0] = sinf(5.497787f - base) * 22.627417f;
+    off_y[0] = cosf(5.497787f - base) * 11.313708f;
+    off_x[1] = sinf(3.9269905f - base) * 22.627417f;
+    off_y[1] = cosf(3.9269905f - base) * 11.313708f;
+    off_x[2] = sinf(0.7853981f - base) * 22.627417f;
+    off_y[2] = cosf(0.7853981f - base) * 11.313708f;
+    off_x[3] = sinf(2.3561945f - base) * 22.627417f;
+    off_y[3] = cosf(2.3561945f - base) * 11.313708f;
+    mc_access_icon_frame++;
+    bar[0][3] = 0;
+    bar[0][2] = 0;
+    bar[1][3] = 0;
+    bar[1][2] = 0;
+    quad[1][3] = 0;
+    quad[1][2] = 0;
+    quad[0][3] = 0;
+    quad[0][2] = 0;
+    quad[3][3] = 0;
+    quad[3][2] = 0;
+    quad[2][3] = 0;
+    quad[2][2] = 0;
+    if (mode == 1) {
+        quad[3][2] = 0x124F800;
+        quad[2][2] = 0x124F800;
+        quad[1][2] = 0x124F800;
+        quad[0][2] = 0x124F800;
+        bar[1][2] = 0x124F800;
+        bar[0][2] = 0x124F800;
+    }
+
+    CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(0, 1, 0, 1, 0, 1);
+    icon_x = pos_x + GS_SCREEN_ORIGIN_X + 24;
+    rgba[2] = 0x80;
+    rgba[1] = 0x80;
+    rgba[0] = 0x80;
+    icon_y = pos_y + GS_SCREEN_ORIGIN_Y + 20;
+    rgba[3] = 0x80;
+    func_00166410(0x31, 0, 0);
+    tex_uv[0] = 0.001f;
+    tex_uv[2] = 0.999f;
+    tex_uv[1] = 0.001f;
+    tex_uv[3] = 0.999f;
+    quad[0][0] = (icon_x + off_x[0]) * 16;
+    quad[0][1] = (icon_y + off_y[0]) * 16;
+    quad[1][0] = (icon_x + off_x[1]) * 16;
+    quad[1][1] = (icon_y + off_y[1]) * 16;
+    quad[2][0] = (icon_x + off_x[2]) * 16;
+    quad[2][1] = (icon_y + off_y[2]) * 16;
+    quad[3][0] = (icon_x + off_x[3]) * 16;
+    quad[3][1] = (icon_y + off_y[3]) * 16;
+    func_0017B000(rgba, quad, 0x4007880555306640ULL, tex_uv, 0x200000);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+
+    if (mc_access_icon_frame % 32 < 16) {
+        blink = mc_access_icon_frame % 32;
+    } else {
+        blink = 32 - mc_access_icon_frame % 32;
+    }
+
+    blink = blink * 4 + 0x40;
+    rgba[3] = blink;
+    shade = ring_menu_work.frame_count % 2 * 0x30 + 0x70;
+    rgba[2] = shade;
+    rgba[1] = shade;
+    rgba[0] = shade;
+    func_00166410(0x33, 0, 0);
+    tex_uv[0] = 0.001f;
+    tex_uv[1] = 0.001f;
+    tex_uv[2] = 0.999f;
+    tex_uv[3] = 0.5f;
+    bar[0][0] = (pos_x + GS_SCREEN_ORIGIN_X - 16) * 16;
+    bar[0][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 28) * 16;
+    bar[1][0] = (pos_x + GS_SCREEN_ORIGIN_X + 60) * 16;
+    bar[1][1] = (pos_y + GS_SCREEN_ORIGIN_Y + 44) * 16;
+    func_00178700(rgba, bar, 0x4007880599306640ULL, tex_uv, 0x306B4000, 1);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+}
 
 void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha) {
     s32 coords[2][4];
