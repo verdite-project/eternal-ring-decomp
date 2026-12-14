@@ -73,7 +73,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   prototype** (implicit `int`). `Memory_ZeroWords` (`memory.c`) returns nothing, but
   `core_w28_a_bind_anim_pack_static` and `core_w32_d_reset_stage_and_spells` differ when it is
   declared `void`; `Boot_InitSubsystems` and `Boot_LoadCommonArchive` (`boot_data.c`) likewise
-  for `item_w29_c_load_se_voice_bank` and `item_act_h_init_font_data`. Those callers keep a
+  for `item_w29_c_load_se_voice_bank` and `item_act_h_init_font_data`; `ShopMenu_Run`
+  (`load_save_shop.c`) for `func_0017ADC0` (4 of 786 off through its `void` prototype, exact
+  through `CALL_UNPROTOTYPED(s32, ...)`, found by trying each `void` callee in turn). Those callers keep a
   file-local `s32` declaration with that reason (AGENTS.md rule 15); where the callee's header
   must be in scope too, the call goes through `CALL_UNPROTOTYPED` (below).
 - **Some retail callers call a function with fewer arguments than it takes,** which only works
@@ -1543,7 +1545,7 @@ effect, a cast that hides the type), keep that form in the draft, say in its not
 construct carries it, and leave the row to the maintainers (`exact, blocked by rule` when it
 reaches 0). `func_00142788`, `func_00144718`, `func_00115408`, `Particle_InitRingBurst`,
 `func_00132A08`, `func_00110C00`, `func_0019B270`, `func_00159600`, `func_00144520`,
-`func_00164198`, `func_001608F0`, `func_001765B0` and `ListMenu_Update` were found this way; the facts above say
+`func_00164198`, `func_001608F0`, `func_001765B0`, `ListMenu_Update` and `ShopMenu_Run` were found this way; the facts above say
 what carried each.
 
 ## Carried over from another project: verify before relying on

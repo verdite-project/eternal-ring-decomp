@@ -29,7 +29,7 @@ void func_00119FE0(void);
 void func_0011E488(void);
 void func_0011F818(void);
 void func_001245A8(void);
-s32 func_001750F0(void);
+s32 ShopMenu_Run(void);
 void func_00178C60(GameWork *work);
 void func_0017DA70(void);
 void func_001BA038(void);
@@ -247,7 +247,7 @@ int main(void) {
                 ShopMenu_Init(current_stage_id != 0x46, memory_arena->tail_base);
                 game_work_state.menu_request = 0x14;
             }
-            if (game_work_state.menu_request == 0x14 && func_001750F0() == -1) {
+            if (game_work_state.menu_request == 0x14 && ShopMenu_Run() == -1) {
                 game_work_state.menu_request = 0;
                 Sound_PlayStreamedChunk(current_stage_id);
             }

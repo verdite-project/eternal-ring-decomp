@@ -2169,6 +2169,7 @@ LoadMenu_Run = 0x00174AD0; // type:func
 SaveMenu_PickCard = 0x00174C30; // type:func
 SaveMenu_Run = 0x00174DC0; // type:func
 ShopMenu_Init = 0x00174F08; // type:func
+ShopMenu_Run = 0x001750F0; // type:func
 item_w44_h_poll_menu_choice = 0x00175D38; // type:func
 item_w44_h_set_label_text = 0x00175D90; // type:func
 item_w44_h_format_label_text = 0x00175DA8; // type:func

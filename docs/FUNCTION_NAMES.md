@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 174 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 417 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 418 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -753,6 +753,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0011BB90` | `func_0011BB90` - -> `Player_StepFreeFlyCamera` 2 | Dead code (no caller or pointer): moves and turns the camera from the held pad buttons with eased step counters, can follow the scripted camera path, then builds the camera matrices like Player_StepDeathCamera. |
 | 2026-12-14 | `00164CA0` | `func_00164CA0` - -> `Sound_StartSeVoice` 2 | Every sound effect play call fills se_voice_scratch_ptr and returns its result; maps the id through StageControl.se_map, takes a free se_voice_slots entry and keys the note with SoundDriver_NoteOn (returns the slot or an error code 0x50-0x54). |
 | 2026-12-14 | `0016B6F0` | `func_0016B6F0` - -> `ListMenu_Update` 3 | Animates the open and close of one effect_config_menus list menu, draws its rows, and returns its event (8 on cancel, 0x100 + item on confirm, 0x200 + item on a cursor move). |
+| 2026-12-14 | `001750F0` | `func_001750F0` - -> `ShopMenu_Run` 2 | Runs the gem shop screen state by state (lists the shop items, the gems owned, needed and selected, confirms the purchase); the load and save screens of the same unit are LoadMenu_Run and SaveMenu_Run. |
 
 ## Functions
 
@@ -2250,6 +2251,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00174C30` | SaveMenu_PickCard | 2 | draws the Save Data title, opens list menu 6 and stores the chosen memory card port before switching to the save screen |
 | `00174DC0` | SaveMenu_Run | 2 | draws Save Data - MEMORY CARD Slot N and runs McSave_InitWork(port, 0) / McSave_UpdateScreen |
 | `00174F08` | ShopMenu_Init | 2 | clears the ring menu buffer, records the shop index, builds the list with ring_build_shop_list and sets up the five-row name list |
+| `001750F0` | ShopMenu_Run | 2 | Runs the gem shop screen state by state (lists the shop items, the gems owned, needed and selected, confirms the purchase); the load and save screens of the same unit are LoadMenu_Run and SaveMenu_Run. |
 | `00175D38` | item_w44_h_poll_menu_choice | 0 | inherited from the handover, not reviewed |
 | `00175D90` | item_w44_h_set_label_text | 0 | inherited from the handover, not reviewed |
 | `00175DA8` | item_w44_h_format_label_text | 0 | inherited from the handover, not reviewed |
