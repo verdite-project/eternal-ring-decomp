@@ -1,5 +1,5 @@
 /*
- * func_0010AAA0 (0x10AAA0): near 30 of 442.
+ * func_0010AAA0 (0x10AAA0): near 17 of 442.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  */
@@ -59,7 +59,6 @@ typedef struct {
 
 extern const SkyColorF D_00354140;
 extern const SkyColorI D_00354170;
-extern StageSkyParams D_001F5910[];
 extern s32 D_0035B898;
 extern Uint128 *D_0035B920[2];
 
@@ -102,6 +101,7 @@ void func_0010AAA0(ModelInstance *model, s32 billboard) {
     u32 prim;
     s32 left;
     s32 next;
+    s32 tri;
 
     fcol = D_00354140;
     icol = D_00354170;
@@ -110,10 +110,10 @@ void func_0010AAA0(ModelInstance *model, s32 billboard) {
     Texture_SendTexFlush();
     Vector_Scale(fcol.v, entity_color_matrix.m[3], 255.0f);
     Vector_ToInt(icol.v, fcol.v);
-    if (stage_control->pad_DC[5] == 0) {
+    if (stage_control->fog.pad_5C[5] == 0) {
         fog_bit = 0;
     }
-    depth = -(D_001F5910[current_stage_id].depth << 4);
+    depth = -(D_001F5910[current_stage_id].unk_0C << 4);
     if (billboard) {
         ModelXform_BuildSkyBillboardMatrix(model, model->rot, model->scale);
     }
@@ -195,8 +195,8 @@ void func_0010AAA0(ModelInstance *model, s32 billboard) {
         do {
             next = left - 1;
             pkt.qw = D_0035B920[D_0035B898];
-            k = strip.head->tri_count;
-            vert_tag.w[0] = k | 0x8000;
+            tri = strip.head->tri_count;
+            vert_tag.w[0] = tri | 0x8000;
             *pkt.tag = tex_tag;
             pkt.tag++;
             pkt.pair[1].data = *(u64 *)&strip.head->tex0;
@@ -228,7 +228,7 @@ void func_0010AAA0(ModelInstance *model, s32 billboard) {
                 pkt.vert->rgba[3] = 0x80;
                 ref.ref++;
                 pkt.vert++;
-            } while (--k != 0);
+            } while (--tri != 0);
             strip = ref;
             if (sync) {
                 sync = 0;

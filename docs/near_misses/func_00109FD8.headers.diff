@@ -1,8 +1,8 @@
 diff --git a/include/game/gfx.h b/include/game/gfx.h
-index d7e9a31e..3cc822de 100644
+index ccee8ae3..05dd2847 100644
 --- a/include/game/gfx.h
 +++ b/include/game/gfx.h
-@@ -86,11 +86,28 @@ typedef struct {
+@@ -97,11 +97,28 @@ typedef struct {
  /* One strip of a model part as the OMD file stores it. */
  typedef struct {
      u16 tri_count;
@@ -33,11 +33,10 @@ index d7e9a31e..3cc822de 100644
  /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
     strips, and its vertices and normals as quadwords. */
  typedef struct ModelPartDef {
-@@ -251,11 +268,21 @@ typedef struct {
+@@ -289,6 +306,14 @@ typedef struct {
      u32 xyz[4];
  } GifTexVertex;
  
-+/* One vertex of a model strip as the strip draws write it: ST, Q, RGBAQ and XYZ2 data. */
 +typedef struct {
 +    u64 st;
 +    f32 q;
@@ -46,16 +45,18 @@ index d7e9a31e..3cc822de 100644
 +    u32 xyz[4];
 +} GifStripVertex;
 +
- /* The write position in a GIF packet, as a pointer to what is written next and as a DMA address. */
- typedef union {
+ /* One corner of a screen sprite: GS primitive coordinates (12.4 fixed point) and depth. */
+ typedef struct {
+     s32 pos_x;
+@@ -308,6 +333,7 @@ typedef union {
      GifQword *qw;
      GsAdPair *pair;
      GifTexVertex *tex_vert;
 +    GifStripVertex *strip_vert;
+     GifPointVertex *point_vert;
  } GifCursor;
  
- /* The immediate-mode draw area of the scratchpad: the GIF tag of the primitive being built, the
-@@ -283,6 +310,10 @@ void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
+@@ -328,6 +354,10 @@ void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
  void func_00109398(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
  
  #define SPR_GIF_AREA ((SprGifArea *)0x70000000)
@@ -66,7 +67,7 @@ index d7e9a31e..3cc822de 100644
  
  /* A write position in a VIF1 DMA chain: DMA tags and VIF codes as words, data rows inline. */
  typedef union {
-@@ -304,6 +335,7 @@ extern s32 gif_packet_index;
+@@ -352,6 +382,7 @@ extern SpriteVertex gfx_work_buffer[];
  void Backdrop_DrawSkyQuad(void);
  void Backdrop_DrawHorizonBand(void);
  void Backdrop_DrawDepthFogLayers(void);
@@ -75,7 +76,7 @@ index d7e9a31e..3cc822de 100644
  void gfx_enable_stage_model_groups(void);
  void gfx_enable_stage_model_range(void);
 diff --git a/include/game/math.h b/include/game/math.h
-index 2d82bd56..e7bc8cb3 100644
+index 3bfd9f05..e88e690f 100644
 --- a/include/game/math.h
 +++ b/include/game/math.h
 @@ -61,6 +61,55 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);

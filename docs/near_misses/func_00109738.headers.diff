@@ -1,5 +1,5 @@
 diff --git a/include/actor.h b/include/actor.h
-index b3bd9132..a4d2d1e7 100644
+index eac139c0..9ed224e8 100644
 --- a/include/actor.h
 +++ b/include/actor.h
 @@ -51,7 +51,8 @@ typedef struct ModelOmdSlot {
@@ -13,10 +13,10 @@ index b3bd9132..a4d2d1e7 100644
      s32 resolved;
  } ModelOp2Link;
 diff --git a/include/game/gfx.h b/include/game/gfx.h
-index d7e9a31e..a7d69f00 100644
+index ccee8ae3..c99c3ef0 100644
 --- a/include/game/gfx.h
 +++ b/include/game/gfx.h
-@@ -86,10 +86,21 @@ typedef struct {
+@@ -97,10 +97,21 @@ typedef struct {
  /* One strip of a model part as the OMD file stores it. */
  typedef struct {
      u16 tri_count;
@@ -40,11 +40,10 @@ index d7e9a31e..a7d69f00 100644
  
  /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
     strips, and its vertices and normals as quadwords. */
-@@ -251,11 +262,21 @@ typedef struct {
+@@ -289,6 +300,14 @@ typedef struct {
      u32 xyz[4];
  } GifTexVertex;
  
-+/* One vertex of a model strip as the strip draws write it: ST, Q, RGBAQ and XYZ2 data. */
 +typedef struct {
 +    u64 st;
 +    f32 q;
@@ -53,16 +52,18 @@ index d7e9a31e..a7d69f00 100644
 +    u32 xyz[4];
 +} GifStripVertex;
 +
- /* The write position in a GIF packet, as a pointer to what is written next and as a DMA address. */
- typedef union {
+ /* One corner of a screen sprite: GS primitive coordinates (12.4 fixed point) and depth. */
+ typedef struct {
+     s32 pos_x;
+@@ -308,6 +327,7 @@ typedef union {
      GifQword *qw;
      GsAdPair *pair;
      GifTexVertex *tex_vert;
 +    GifStripVertex *strip_vert;
+     GifPointVertex *point_vert;
  } GifCursor;
  
- /* The immediate-mode draw area of the scratchpad: the GIF tag of the primitive being built, the
-@@ -283,6 +304,8 @@ void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
+@@ -328,6 +348,8 @@ void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
  void func_00109398(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
  
  #define SPR_GIF_AREA ((SprGifArea *)0x70000000)
@@ -72,7 +73,7 @@ index d7e9a31e..a7d69f00 100644
  /* A write position in a VIF1 DMA chain: DMA tags and VIF codes as words, data rows inline. */
  typedef union {
 diff --git a/include/game/math.h b/include/game/math.h
-index 2d82bd56..3ac1373b 100644
+index 3bfd9f05..b71ffba8 100644
 --- a/include/game/math.h
 +++ b/include/game/math.h
 @@ -61,6 +61,17 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
@@ -94,10 +95,10 @@ index 2d82bd56..3ac1373b 100644
      __asm__ volatile("lqc2 $vf5, 0x0(%0)\n"  \
                       "lqc2 $vf6, 0x10(%0)\n" \
 diff --git a/include/game_work.h b/include/game_work.h
-index 622147d2..2e7289ed 100644
+index 2baadc0b..2180c219 100644
 --- a/include/game_work.h
 +++ b/include/game_work.h
-@@ -186,7 +186,8 @@ typedef struct StageFog {
+@@ -187,7 +187,8 @@ typedef struct StageFog {
      u32 red;
      u32 green;
      u32 blue;

@@ -1,5 +1,5 @@
 /*
- * func_0010A530 (0x10A530): near 72 of 348 (aligned).
+ * func_0010A530 (0x10A530): near 67 of 348 (aligned).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * Needs func_00109FD8.headers.diff applied (strip records, screen-vertex buffers, VU0 macros).
@@ -37,6 +37,7 @@ void func_0010A530(ModelInstance *model, f32 *color) {
     s32 n;
     s32 adc;
     sceVu0IVECTOR *v;
+    GifQword **bufs;
 
     Vector_ToInt(color_int, color);
     tag.words[2] = 0x412;
@@ -116,17 +117,18 @@ void func_0010A530(ModelInstance *model, f32 *color) {
 
         strip = part->strips;
         strip_count = part->strip_count;
+        bufs = gif_packet_bufs;
         do {
-            dst.qw = gif_packet_bufs[gif_packet_index];
+            dst.qw = bufs[gif_packet_index];
             adc = 0;
             if (D_0035B940 != *(u64 *)&strip->tex0) {
                 *dst.qw++ = tex_tag;
-                dst.pair[1].reg = GS_REG_TEX0_2;
                 dst.pair[1].data = *(u64 *)&strip->tex0;
-                dst.pair[0].reg = GS_REG_TEX1_2;
+                dst.pair[1].reg = GS_REG_TEX0_2;
                 dst.pair[0].data = strip->tex1;
-                dst.pair[2].reg = GS_REG_CLAMP_2;
+                dst.pair[0].reg = GS_REG_TEX1_2;
                 dst.pair[2].data = 0;
+                dst.pair[2].reg = GS_REG_CLAMP_2;
                 dst.pair += 3;
                 D_0035B940 = *(u64 *)&strip->tex0;
             }

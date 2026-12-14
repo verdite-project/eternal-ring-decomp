@@ -1,5 +1,5 @@
 /*
- * func_00106230 (0x106230): near 45 of 513 (aligned).
+ * func_00106230 (0x106230): near 43 of 513 (aligned).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * Needs func_00106230.headers.diff applied; the macro below belongs in game/math.h.
@@ -80,10 +80,11 @@ void func_00106230(ModelInstance *model, s32 arg) {
         }
 
         if (model->render_flags & 1) {
-            part_index = model->anim_bank->tracks[model->anim_bank->active_slot][i].part_index;
-            if (part_index == 0xFFFF) {
+            if (model->anim_bank->tracks[model->anim_bank->active_slot][i].part_index == 0xFFFF) {
                 continue;
             }
+
+            part_index = model->anim_bank->tracks[model->anim_bank->active_slot][i].part_index;
         } else {
             part_index = i;
         }

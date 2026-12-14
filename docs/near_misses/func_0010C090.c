@@ -1,5 +1,5 @@
 /*
- * func_0010C090 (0x10C090): near 169 of 268 (aligned).
+ * func_0010C090 (0x10C090): near 161 of 268 (aligned).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * Needs func_00109FD8.headers.diff applied; STRIP_SCREEN_VERTS there is a temporary asm-label extern.
@@ -63,8 +63,8 @@ void func_0010C090(ModelInstance *model) {
             index = i;
         }
 
-        Matrix_Multiply(mat, model->view_mat, &bones[i]);
         part = &model->part_defs[index];
+        Matrix_Multiply(mat, model->view_mat, &bones[i]);
         Vu0_LoadMatrix(mat);
         count = part->vert_count;
         if (count >= 0x200) {
