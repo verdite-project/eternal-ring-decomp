@@ -1,8 +1,7 @@
 /*
- * func_00181838 (0x181838): near 20.
+ * func_00181838 (0x181838): near 17, store order.
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
- * Needs the header changes in func_00181838.headers.diff.
  */
 #include "common.h"
 #include "actor.h"
@@ -36,15 +35,15 @@ void func_00181838(Spell *spell) {
         dist = Vec_Distance3D(start, end);
         effect_particle_params.ctrl = 0;
         effect_particle_extra.unk_00 = dist;
-        effect_particle_extra.unk_04 = end[0];
-        effect_particle_extra.unk_08 = end[1];
-        effect_particle_extra.unk_0C = end[2];
-        effect_particle_params.unk_08 = 3;
-        effect_particle_params.life = 1;
-        effect_particle_params.unk_10 = 1;
-        effect_particle_params.unk_14 = 0x64;
         effect_particle_params.fade = 0;
         effect_particle_params.unk_18 = 0;
+        effect_particle_params.life = 1;
+        effect_particle_params.unk_14 = 0x64;
+        effect_particle_params.unk_08 = 3;
+        effect_particle_extra.unk_04 = end[0];
+        effect_particle_extra.unk_08 = end[1];
+        effect_particle_params.unk_10 = 1;
+        effect_particle_extra.unk_0C = end[2];
         size = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.2f + 0.8f;
         scale.vec[0] = scale.vec[1] = scale.vec[2] = size;
         menu_spell_get_palette_color(color.vec, 4, 2.0f);
