@@ -1,7 +1,7 @@
 /*
- * func_0011CF80 (0x11CF80): near 600 of 663 (about 150 after aligning: register choice and spills).
+ * func_0011CF80 (0x11CF80): near 168 of 666 (137 after aligning).
  * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it). Needs func_0011CF80.headers.diff.
+ * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
  */
 #include "common.h"
 #include "actor.h"
@@ -21,10 +21,12 @@ void func_0011CF80(void) {
     sceVu0FVECTOR push;
     sceVu0FVECTOR up = {0.0f, 1.0f, 0.0f, 1.0f};
     ModelInstance *model;
+    s32 landed;
     ModelInstance *floor_model;
     ModelHmdHeader *hmd;
     ModelHmdCursor p;
     ModelHmdEntry *entry;
+    ActorData *data;
     sceVu0FVECTOR *src;
     sceVu0FVECTOR *dst;
     f32 radius;
@@ -33,7 +35,7 @@ void func_0011CF80(void) {
     f32 floor;
     f32 actor_top;
     f32 diff;
-    s32 landed;
+    f32 range;
     s32 actor_count;
     s32 slot_count;
     s32 prop_count;
@@ -69,6 +71,7 @@ void func_0011CF80(void) {
     radius = player_render_work.radius;
     height = player_render_work.height;
     for (i = 0; i < actor_count; i++, model++) {
+        data = model->data;
         if (model->flags & 4) {
             continue;
         }
@@ -78,13 +81,13 @@ void func_0011CF80(void) {
         if (model->flags & 0x20) {
             continue;
         }
-        if (!(model->data->unk_08 & 4)) {
+        if (!(data->unk_08 & 4)) {
             continue;
         }
         pos[1] = eye;
         COLLISION_RESULT->hit = 0;
         core_w45_d_cylinder_cylinder(pos, model->pos, radius, height, model->radius, model->height);
-        if (COLLISION_RESULT->hit == 0) {
+        if (COLLISION_HIT == 0) {
             continue;
         }
         if (model->pos[1] < eye - height * 0.8f) {
@@ -102,7 +105,7 @@ void func_0011CF80(void) {
         sceVu0Normalize(push, push);
         Vector_Scale(push, push, radius + 0.1f);
         pos[0] = COLLISION_RESULT->point[0] + push[0];
-        pos[2] = COLLISION_RESULT->point[2] + push[2];
+        pos[2] = COLLISION_POINT(2) + push[2];
     }
 
     model = stage_model_slots;
@@ -114,10 +117,11 @@ void func_0011CF80(void) {
             continue;
         }
         hmd = model->hmd_data;
+        range = hmd->radius + radius;
         if (hmd->vert_count < 4) {
             continue;
         }
-        if (Model_IsBeyondRangeXZ(model, pos, hmd->radius + radius) != 0) {
+        if (Model_IsBeyondRangeXZ(model, pos, range) != 0) {
             continue;
         }
         Vu0_LoadMatrix(model->world_mat);
@@ -142,6 +146,7 @@ void func_0011CF80(void) {
             dst++;
             n--;
         }
+        n = groups;
         do {
             entry = p.group->entries;
             count = p.group->entry_count - 2;
@@ -176,11 +181,11 @@ void func_0011CF80(void) {
                     entry++;
                 } while (count != 0);
             } else {
-                entry += count;
+                entry += n;
             }
             p.entry = entry + 2;
-            groups--;
-        } while (groups != 0);
+            n--;
+        } while (n != 0);
     }
 
     model = stage_prop_model_slots;
@@ -189,10 +194,11 @@ void func_0011CF80(void) {
             continue;
         }
         hmd = model->hmd_data;
+        range = hmd->radius + radius;
         if (hmd->vert_count < 4) {
             continue;
         }
-        if (Model_IsBeyondRangeXZ(model, pos, hmd->radius + radius) != 0) {
+        if (Model_IsBeyondRangeXZ(model, pos, range) != 0) {
             continue;
         }
         Vu0_LoadMatrix(model->world_mat);
@@ -217,6 +223,7 @@ void func_0011CF80(void) {
             dst++;
             n--;
         }
+        n = groups;
         do {
             entry = p.group->entries;
             count = p.group->entry_count - 2;
@@ -250,11 +257,11 @@ void func_0011CF80(void) {
                     entry++;
                 } while (count != 0);
             } else {
-                entry += count;
+                entry += n;
             }
             p.entry = entry + 2;
-            groups--;
-        } while (groups != 0);
+            n--;
+        } while (n != 0);
     }
 
     if (landed) {

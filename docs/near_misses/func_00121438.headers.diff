@@ -1,5 +1,102 @@
+diff --git a/include/actor.h b/include/actor.h
+index 0830e461..c393c72b 100644
+--- a/include/actor.h
++++ b/include/actor.h
+@@ -106,7 +106,7 @@ typedef struct ModelInstance {
+     s16 flash_timer;
+     u8 *sub_packet_end;
+     u16 model_index;
+-    u8 pad_15A;
++    u8 unk_15A;
+     u8 tex_bank_shifted;
+     f32 tune_scale;
+     u8 pad_160[0x20];
+@@ -118,7 +118,7 @@ struct ActorInfo {
+     u8 pad_10[0x10];
+     f32 base_scale[4];
+     s32 item_id; /* an item model's id: items below 200, rings to 300, spell rings to 500, then magic */
+-    u8 pad_34[2];
++    u16 unk_34;
+     u8 spawn_mode;
+     u8 pad_37;
+     u16 default_flags2;
+@@ -695,7 +695,8 @@ typedef struct ActorAttack {
+ struct ActorData {
+     f32 radius;
+     f32 height;
+-    u8 pad_08[2];
++    u8 unk_08;
++    u8 pad_09;
+     u8 entity_id;
+     u8 pad_0B[5];
+     ActorAttack attacks[8];
+@@ -704,7 +705,8 @@ struct ActorData {
+     s16 init_hp;
+     s16 sfx_ids[32];
+     u16 unk_1E4;
+-    u8 pad_1E6[6];
++    s16 unk_1E6;
++    u8 pad_1E8[4];
+     s16 mp_reward;
+ };
+ 
+diff --git a/include/game/collision.h b/include/game/collision.h
+index 1c2421a5..8afe6234 100644
+--- a/include/game/collision.h
++++ b/include/game/collision.h
+@@ -13,6 +13,8 @@ typedef struct CollisionResult {
+ } CollisionResult;
+ 
+ #define COLLISION_RESULT ((CollisionResult *)0x70000000)
++/* where the collision tests put a model hit mesh vertices, moved into the world */
++#define COLLISION_VERTS ((sceVu0FVECTOR *)0x70000100)
+ 
+ /* The same fields, each reached at its own constant address. Through COLLISION_RESULT-> a run of
+    stores in one block shares a base register; retail addresses every field on its own there. */
+@@ -39,7 +41,7 @@ void colossus_set_core_visible(ModelInstance *actor, s32 hidden);
+ void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
+ void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate);
+ void func_00121720(void);
+-s32 func_001220A0(void);
++void func_001220A0(void);
+ s32 Model_IsBeyondRangeXZ(ModelInstance *model, f32 *point, f32 range);
+ s32 func_00121438(f32 *pos, f32 *out_y);
+ void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
+diff --git a/include/game/gfx.h b/include/game/gfx.h
+index 1652d2c5..b1462d36 100644
+--- a/include/game/gfx.h
++++ b/include/game/gfx.h
+@@ -185,7 +185,7 @@ typedef struct {
+ /* A model's HMD data (ModelInstance.hmd_data): group_count ModelHmdGroup records, each followed
+    by its entries. An entry's target is a scratchpad quadword index until the loader relocates it. */
+ typedef struct {
+-    u32 target;
++    f32 *target;
+     s32 color[3];
+ } ModelHmdEntry;
+ 
+@@ -198,14 +198,16 @@ typedef struct {
+ typedef union {
+     ModelHmdGroup *group;
+     ModelHmdEntry *entry;
++    sceVu0FVECTOR *vert;
+ } ModelHmdCursor;
+ 
+ typedef struct {
+     u32 group_count;
+     ModelHmdGroup *groups;
+-    u8 *tail;
+-    u32 tail_count;
+-    u8 pad_10[0x10];
++    sceVu0FVECTOR *verts;
++    u32 vert_count;
++    f32 radius;
++    u8 pad_14[0xC];
+ } ModelHmdHeader;
+ 
+ /* A position in a model's draw packet, read as whatever record starts there. */
 diff --git a/include/game/math.h b/include/game/math.h
-index 2d82bd56..af6d0632 100644
+index 3bfd9f05..24ce73b0 100644
 --- a/include/game/math.h
 +++ b/include/game/math.h
 @@ -61,6 +61,86 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
@@ -89,57 +186,24 @@ index 2d82bd56..af6d0632 100644
  #define VU0_LOAD_LIGHT_DIRECTIONS(rows)      \
      __asm__ volatile("lqc2 $vf5, 0x0(%0)\n"  \
                       "lqc2 $vf6, 0x10(%0)\n" \
-diff --git a/include/actor.h b/include/actor.h
-index 3e21ec2a..6ca83fe9 100644
---- a/include/actor.h
-+++ b/include/actor.h
-@@ -116,7 +116,8 @@ typedef struct ModelInstance {
- struct ActorInfo {
-     u8 pad_00[0x20];
-     f32 base_scale[4];
--    u8 pad_30[6];
-+    u8 pad_30[4];
-+    u16 unk_34;
-     u8 spawn_mode;
-     u8 pad_37;
-     u16 default_flags2;
-diff --git a/include/game/collision.h b/include/game/collision.h
-index 118bd896..74bc906e 100644
---- a/include/game/collision.h
-+++ b/include/game/collision.h
-@@ -13,6 +13,8 @@ typedef struct CollisionResult {
- } CollisionResult;
- 
- #define COLLISION_RESULT ((CollisionResult *)0x70000000)
-+/* where the collision tests put a model hit mesh vertices, moved into the world */
-+#define COLLISION_VERTS ((sceVu0FVECTOR *)0x70000100)
- 
- extern f32 D_0035BAF0;
- extern f32 D_0035BAF4;
-diff --git a/include/game/gfx.h b/include/game/gfx.h
-index ac9f813c..427644ce 100644
---- a/include/game/gfx.h
-+++ b/include/game/gfx.h
-@@ -178,7 +178,7 @@ typedef struct {
- /* A model's HMD data (ModelInstance.hmd_data): group_count ModelHmdGroup records, each followed
-    by its entries. An entry's target is a scratchpad quadword index until the loader relocates it. */
- typedef struct {
--    u32 target;
-+    f32 *target;
-     s32 color[3];
- } ModelHmdEntry;
- 
-@@ -196,9 +196,10 @@ typedef union {
- typedef struct {
-     u32 group_count;
-     ModelHmdGroup *groups;
--    u8 *tail;
--    u32 tail_count;
--    u8 pad_10[0x10];
-+    sceVu0FVECTOR *verts;
-+    u32 vert_count;
-+    f32 radius;
-+    u8 pad_14[0xC];
- } ModelHmdHeader;
- 
- /* A position in a model's draw packet, read as whatever record starts there. */
+diff --git a/include/game_work.h b/include/game_work.h
+index 2baadc0b..31403916 100644
+--- a/include/game_work.h
++++ b/include/game_work.h
+@@ -137,12 +137,13 @@ typedef struct PlayerRenderWork {
+     ModelInstance *unk_F8;
+     u8 *model_data;
+     CameraPath cam_path;
+-    u8 pad_140[0x20];
++    u8 swing_hit_bits[0x20]; /* one bit per actor: already hit by the current weapon swing */
+     u8 unk_160;
+     u8 unk_161;
+     u8 unk_162;
+-    u8 pad_163[3];
+-    s16 unk_166;
++    u8 unk_163;
++    s16 unk_164;
++    u16 unk_166;
+     u8 pad_168[8];
+     s16 unk_170;
+     u8 accessory_id; /* the equipped accessory, 0 for none */

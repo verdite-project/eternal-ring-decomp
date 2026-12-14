@@ -1,5 +1,5 @@
 /*
- * func_00121438 (0x121438): near 90 of 184.
+ * func_00121438 (0x121438): near 14 of 186 (15 after aligning).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
  */
@@ -16,9 +16,8 @@ s32 func_00121438(f32 *pos, f32 *out_y) {
     ModelInstance *model;
     ModelHmdHeader *hmd;
     ModelHmdCursor p;
-    ModelHmdEntry *entry;
+    ModelHmdCursor q;
     sceVu0FVECTOR *src;
-    sceVu0FVECTOR *dst;
     f32 floor;
     s32 kind;
     s32 side;
@@ -26,6 +25,7 @@ s32 func_00121438(f32 *pos, f32 *out_y) {
     s32 i;
     s32 n;
     s32 groups;
+    s32 tri;
     /* never read; retail reserves its stack space */
     f32 unused[4];
 
@@ -53,46 +53,51 @@ s32 func_00121438(f32 *pos, f32 *out_y) {
             continue;
         }
         Vu0_LoadMatrix(model->world_mat);
-        dst = COLLISION_VERTS;
+        q.vert = COLLISION_VERTS;
         src = hmd->verts;
         n = hmd->vert_count / 3;
         do {
             EE_PREFETCH(0, src + 3);
-            VU0_APPLY_LOADED_MATRIX3(dst, dst + 1, dst + 2, src, src + 1, src + 2);
+            VU0_APPLY_LOADED_MATRIX3(q.vert, q.vert + 1, q.vert + 2, src, src + 1, src + 2);
             src += 3;
             n--;
-            dst += 3;
+            q.vert += 3;
         } while (n != 0);
         n = hmd->vert_count % 3;
         groups = hmd->group_count;
         p.group = hmd->groups;
         n--;
         while (n != -1) {
-            VU0_APPLY_LOADED_MATRIX(dst, src);
+            VU0_APPLY_LOADED_MATRIX(q.vert, src);
             src++;
-            dst++;
+            q.vert++;
             n--;
         }
+        n = groups;
         do {
-            entry = p.group->entries;
-            n = p.group->entry_count - 2;
-            if (entry->color[1] == 0xFF && entry->color[2] != 1) {
-                do {
-                    core_w45_d_drop_onto_triangle(
-                            entry[0].target, entry[1].target, entry[2].target, pos);
-                    if (COLLISION_RESULT->hit != 0 && COLLISION_RESULT->point[1] < floor) {
-                        floor = COLLISION_RESULT->point[1];
-                        kind = entry->color[2];
-                    }
-                    n--;
-                    entry++;
-                } while (n != 0);
+            q.entry = p.group->entries;
+            tri = p.group->entry_count - 2;
+            if (q.entry->color[1] == 0xFF) {
+                if (q.entry->color[2] != 1) {
+                    do {
+                        core_w45_d_drop_onto_triangle(
+                                q.entry[0].target, q.entry[1].target, q.entry[2].target, pos);
+                        if (COLLISION_HIT != 0 && COLLISION_POINT(1) < floor) {
+                            floor = COLLISION_POINT(1);
+                            kind = q.entry->color[2];
+                        }
+                        tri--;
+                        q.entry++;
+                    } while (tri != 0);
+                } else {
+                    q.entry += tri;
+                }
             } else {
-                entry += n;
+                q.entry += tri;
             }
-            p.entry = entry + 2;
-            groups--;
-        } while (groups != 0);
+            p.entry = q.entry + 2;
+            n--;
+        } while (n != 0);
     }
     *out_y = floor;
 
