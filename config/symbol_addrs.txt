@@ -3284,6 +3284,7 @@ effect_config_menus = 0x00342E80; // type:label (effect debug config menu state 
 shop_inventory_slots = 0x00347140; // type:label (shop inventory slot table)
 ring_menu_state_handlers = 0x00348340; // type:label (ring menu step handler per ring_menu_work.state)
 stage_names = 0x00348640; // type:label size:0xC00 (name of each stage as the status screens print it, 0x18 bytes per entry)
+area_names = 0x00349240; // type:label (save slot list area names, 32 chars each)
 ring_select_bar = 0x003496C0; // type:label size:0x20 (game screen ring select bar)
 hud_messages = 0x003496E0; // type:label size:0x2000 (game screen message list, 32 lines)
 message_window = 0x0034B6E0; // type:label size:0x440 (script message window state and command list)

@@ -25,7 +25,7 @@ void item_w44_h_set_label_text(s32 slot_idx, const s8 *text) {
     strcpy((void *)D_00345DD8[slot_idx], (const void *)text);
 }
 
-void item_w44_h_format_label_text(s32 slot_idx, const s8 *text) {
+void item_w44_h_format_label_text(s32 slot_idx, const char *text) {
     sprintf((void *)D_00345DD8[slot_idx], (const void *)D_0035C1E8, text);
 }
 

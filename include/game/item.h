@@ -184,7 +184,7 @@ void item_w44_c_copy_block64(void *src, void *dst);
 s32 item_w44_c_find_active_part(ModelInstance *model);
 s32 item_w44_h_poll_menu_choice(s32 mode);
 void item_w44_h_set_label_text(s32 slot_idx, const s8 *text);
-void item_w44_h_format_label_text(s32 slot_idx, const s8 *text);
+void item_w44_h_format_label_text(s32 slot_idx, const char *text);
 void item_w44_h_draw_panel_default(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
 void item_w44_h_clear_icon_flag(void);
 void item_w44_h_set_icon_flag(void);

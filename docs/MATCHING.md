@@ -440,9 +440,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `Particle_UpdateArcBolt` (`particle_arc_bolt.c`) draws one more segment chain when a random
   roll passes; as `do { ... } while (...)` gcc hoists the loop's float constants into saved
   registers (a bigger frame, every use off), as a label at the top and `goto again;` it matches.
-- **A counted loop written with a label and `if (++i < n) goto top;` gets no loop-alignment
-  `nop`.** The memory card slot-list reader func_001C2448 (`mc_save_load.c`) has no aligned
-  loop head in retail; as `for` or `do` gcc pads the head. One poll block that retail reaches
+- **A loop over the slots that retail runs as a plain `for` can look like a hand-built label
+  loop.** The memory card slot-list reader func_001C2448 (`mc_save_load.c`) matches as
+  `for (slot = 0; slot < 8; slot++)` with `continue` for the skipped slots; written as a label
+  and `if (++slot < 8) goto top;` gcc hands the title and the offset of the read block the
+  other two saved registers (13 instructions off). The permuter found it by wrapping the loop in
+  a block; the `for` gives the same code. One poll block that retail reaches
   from three step cases is three identical source copies merged by cross-jumping; written once
   and jumped to, cse loses the base address and the -1 constant along each path.
 - **A RGBAQ built from `u32` colour words through `cvt.s.w` reads them as `s32`.** The fog
@@ -1545,8 +1548,9 @@ effect, a cast that hides the type), keep that form in the draft, say in its not
 construct carries it, and leave the row to the maintainers (`exact, blocked by rule` when it
 reaches 0). `func_00142788`, `func_00144718`, `func_00115408`, `Particle_InitRingBurst`,
 `func_00132A08`, `func_00110C00`, `func_0019B270`, `func_00159600`, `func_00144520`,
-`func_00164198`, `func_001608F0`, `func_001765B0`, `ListMenu_Update`, `ShopMenu_Run` and `func_001B19F0` (the four 1.0f scale stores as one chain
-`scale.vec[0] = scale.vec[1] = scale.vec[2] = scale.vec[3] = 1.0f;`) were found this way; the facts above say
+`func_00164198`, `func_001608F0`, `func_001765B0`, `ListMenu_Update`, `ShopMenu_Run`, `func_001B19F0` (the four 1.0f scale stores as one chain
+`scale.vec[0] = scale.vec[1] = scale.vec[2] = scale.vec[3] = 1.0f;`) and `func_001C2448` were
+found this way; the facts above say
 what carried each.
 
 ## Carried over from another project: verify before relying on

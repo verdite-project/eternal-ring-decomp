@@ -35,6 +35,25 @@ typedef struct sceMcTblGetDir {
     unsigned char EntryName[32]; /* 0x20 */
 } sceMcTblGetDir;
 
+/* icon.sys, the save's description file the system browser reads: the colours and lights of the
+   icon, the title (Shift-JIS) and the icon file names */
+typedef struct sceMcIconSys {
+    unsigned char Head[4];
+    unsigned short Reserv1;
+    unsigned short OffsLF;
+    unsigned int Reserv2;
+    unsigned int TransRate;
+    int BgColor[4][4];
+    float LightDir[3][4];
+    float LightColor[3][4];
+    float Ambient[4];
+    unsigned char TitleName[68];
+    unsigned char FnameView[64];
+    unsigned char FnameCopy[64];
+    unsigned char FnameDel[64];
+    unsigned char Reserve3[512];
+} sceMcIconSys;
+
 int sceMcChdir(int port, int slot, char *name, char *pwd); /* definition in sce/ */
 int sceMcClose(int arg); /* definition in sce/ */
 int sceMcDelete(int port, int slot, char *name); /* definition in sce/ */

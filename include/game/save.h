@@ -25,7 +25,7 @@ typedef struct {
     s32 active_slot;
     s32 sub_step;
     sceMcTblGetDir dir[8];
-    u8 slot_headers[8][0x44];
+    char slot_titles[8][68];
     s32 slot_to_dir[8];
     s32 dir_to_slot[8];
     s32 mc_fd;
@@ -63,6 +63,8 @@ typedef struct {
 } SavePackBuffer;
 
 extern McSaveWork mc_save_work;
+/* the area names shown in the save slot list, indexed by the area number of a save's title */
+extern char area_names[][32];
 
 void save_card_b_cd_init(void);
 void save_card_b_cd_seek_entry(s32 entry_index);

@@ -88,8 +88,9 @@ string that data also points at but that lies between two pieces of the
 function taking its address is that function's literal (`func_001C3118`'s
 `"ETERNAL.ICO"`, which `func_001C4B40`'s initialiser also points at), and
 zero bytes beyond the alignment between two pieces of one function are
-written out as `.space` (a dead literal: the 16 bytes before
-`func_001C2448`'s jump table).
+written out as `.space` (a dead literal; `func_001C2448`'s C keeps
+the 16 bytes before its jump table as an unread `static const` declared after its last
+string).
 
 The function is a global symbol. objdiff must not count it as matched:
 for a unit with INCLUDE_ASM lines, `gen_ninja.py` builds the objdiff base
