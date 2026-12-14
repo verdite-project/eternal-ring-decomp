@@ -1,7 +1,8 @@
 /*
- * func_0011D9E0 (0x11D9E0): near 599 of 682 (132 after aligning).
+ * func_0011D9E0 (0x11D9E0): near 599 of 682 (119 after aligning).
  * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
+ * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff and
+ * func_00121720.headers.diff.
  */
 #include "common.h"
 #include "actor.h"
@@ -14,7 +15,7 @@
 #include "game/player.h"
 #include "sdk/libvu0.h"
 
-void func_00122FD8(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 radius, f32 height, f32 *pos);
+void func_00122FD8(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *pos, f32 radius, f32 height);
 
 void func_0011D9E0(void) {
     sceVu0FVECTOR pos;
@@ -90,7 +91,7 @@ void func_0011D9E0(void) {
         }
         pos[1] = eye;
         COLLISION_RESULT->hit = 0;
-        core_w45_d_cylinder_cylinder(pos, model->pos, radius, height, model->radius, model->height);
+        core_w45_d_cylinder_cylinder(pos, radius, height, model->pos, model->radius, model->height);
         if (COLLISION_HIT == 0) {
             continue;
         }
@@ -160,7 +161,7 @@ void func_0011D9E0(void) {
             if (entry->color[0] == 0xFF) {
                 pos[1] = eye;
                 do {
-                    func_00122FD8(entry[0].target, entry[1].target, entry[2].target, radius, height, pos);
+                    func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
                     if (COLLISION_RESULT->hit != 0) {
                         push[0] = pos[0] - COLLISION_RESULT->point[0];
                         push[1] = 0.0f;
@@ -240,7 +241,7 @@ void func_0011D9E0(void) {
             if (entry->color[0] == 0xFF) {
                 pos[1] = eye;
                 do {
-                    func_00122FD8(entry[0].target, entry[1].target, entry[2].target, radius, height, pos);
+                    func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
                     if (COLLISION_RESULT->hit != 0) {
                         push[0] = pos[0] - COLLISION_RESULT->point[0];
                         push[1] = 0.0f;

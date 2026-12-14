@@ -1,5 +1,5 @@
 /*
- * func_00122580 (0x122580): near 243 of 258 (131 after aligning).
+ * func_00122580 (0x122580): near 129 of 258 (103 after aligning; the draft is 251 long).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
  */
@@ -26,15 +26,15 @@ void func_00122580(void) {
     f32 radius;
     f32 lowest;
     s32 prop_count;
+    s32 i;
     s32 slot_count;
     s32 far;
-    s32 i;
     s32 j;
     s32 n;
     s32 tri;
 
-    prop_count = stage_control->prop_count;
     slot_count = stage_control->slot_count;
+    prop_count = stage_control->prop_count;
     Memory_ZeroWords(landed, 0x80);
     out = floor;
     for (j = prop_count; j != 0; j--) {
@@ -90,10 +90,12 @@ void func_00122580(void) {
             dst++;
             n--;
         }
-        for (j = 0; j < prop_count; j++, prop++) {
-            if (skip[j] != 0) {
-                continue;
-            }
+        j = 0;
+        if (j >= prop_count) {
+            continue;
+        }
+    next_prop:
+        if (skip[j] == 0) {
             lowest = floor[j];
             pos[0] = prop->pos[0];
             pos[1] = prop->pos[1] - 80.0f;
@@ -124,6 +126,10 @@ void func_00122580(void) {
                 n--;
             } while (n != 0);
             floor[j] = lowest;
+        }
+        prop++;
+        if (++j < prop_count) {
+            goto next_prop;
         }
     }
 }

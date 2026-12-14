@@ -1220,6 +1220,36 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   source computed every value into locals before the first store (func_00106A38 draft, 386 to
   379).
 
+- **The order of a prototype's pointer and float parameters changes only the callers.** With
+  the EABI, float arguments and pointer arguments take separate register sequences, so
+  `f(f32 *a, f32 *b, f32 r, f32 h, ...)` and `f(f32 *a, f32 r, f32 h, f32 *b, ...)` give the
+  callee the same registers and the same code; the caller evaluates its arguments in the new
+  order, which moves its loads. `core_w45_d_cylinder_cylinder` declared as `(base, radius,
+  height, other_base, other_radius, other_height)` builds the same callee and the same
+  `core_w33_i.c`, and makes the call sites of the func_00121720, func_0011CF80 and
+  func_0011D9E0 drafts schedule as in retail (func_0011CF80: 137 to 124 aligned); the same holds for the still-asm func_00122FD8 declared `(a, b, c, pos,
+  radius, height)`. When a call site's argument loads are the only difference, try the
+  parameter orders that keep every type in place.
+- **A `goto` loop keeps its float constant inside but spills its call-crossing values.** In
+  the func_001220A0 and func_00122580 drafts the per-actor drop loop as a `for` makes gcc hoist
+  80.0 into a saved float register, which retail does not; as a `goto` loop the constant stays
+  inside (as in `Particle_UpdateArcBolt`), but the loop's counters and pointers, live across the
+  drop call, are then spilled to word slots, where retail keeps them in caller-saved registers
+  saved as 128-bit slots around the call (inferred: without the loop's depth weighting their
+  uses no longer outnumber four times the calls they cross, gcc's test for caller-saving). Retail's loop is a real loop (it has the
+  `blez` guard and a hoisted list base) that does not hoist the constant; that combination is
+  not found yet.
+- **A pointer local set inside a loop carries a second copy of a global's address.** In the
+  func_00120EF0 draft (`PlayerRenderWork *prw = &player_render_work;` right before the per-actor
+  bit test, then `&prw->swing_hit_bits[i / 8]` and every `prw->model_data` read in the loop),
+  retail's `lui`/`addiu` inside the loop and its own register come out (112 to 72 aligned),
+  while the prologue keeps its reads through the global. Using the local for only some of the
+  reads is worse: the address then merges with the global's.
+- **An inline helper that returns `bool` materialises the result.** In the func_00162D80
+  drafts a `static inline` test returning the comparison is computed into a register with
+  `movz` before the caller branches on it; retail branches directly, so the test is written in
+  place.
+
 ### Inline asm
 
 Game code holds asm only as header macros (AGENTS.md rule 23): the VU0 macros of

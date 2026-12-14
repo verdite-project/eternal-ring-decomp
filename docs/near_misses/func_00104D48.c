@@ -1,5 +1,5 @@
 /*
- * func_00104D48 (0x104D48): near 189 of 1337 (aligned).
+ * func_00104D48 (0x104D48): near 117 of 1337 (aligned; the draft is 1333 long).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it).
  * Needs func_00106230.headers.diff applied; the macros below belong in game/math.h.
@@ -199,6 +199,8 @@ void func_00104D48(ModelInstance *model) {
     GifCursor dst;
     GifQword *start;
     s32 strip_count;
+    ModelStripHeader *strips;
+    s32 strips_left;
     s32 tri_count;
     s32 adc;
     u32 prim;
@@ -299,13 +301,15 @@ void func_00104D48(ModelInstance *model) {
                 point += 3;
             }
 
-            strip = part->strips;
-            strip_count = part->strip_count;
+            strips_left = part->strip_count;
+            strips = part->strips;
             for (n = norm_count % 3 - 1; n != -1; n--) {
-                VU0_LIGHT_COLOR_N(lit, point, color);
-                lit++;
+                VU0_LIGHT_COLOR_N(screen, point, color);
+                screen++;
                 point++;
             }
+            strip_count = strips_left;
+            strip = strips;
 
             prim = prim_bits | 0x30004000;
             do {
@@ -413,13 +417,15 @@ void func_00104D48(ModelInstance *model) {
                 point += 3;
             }
 
-            strip = part->strips;
-            strip_count = part->strip_count;
+            strips_left = part->strip_count;
+            strips = part->strips;
             for (n = norm_count % 3 - 1; n != -1; n--) {
                 VU0_LIGHT_COLOR_N(screen, point, color);
                 screen++;
                 point++;
             }
+            strip_count = strips_left;
+            strip = strips;
 
             prim = prim_bits | 0x30004000;
             dst.qw = gif_packet_bufs[gif_packet_index];

@@ -1,5 +1,5 @@
 /*
- * func_001220A0 (0x1220A0): near 293 of 315 (182 after aligning).
+ * func_001220A0 (0x1220A0): near 220 of 312 (166 after aligning; the draft is 304 long).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
  */
@@ -10,6 +10,7 @@ extern ActorCtrl *D_01ADDE60[];
 
 void func_001220A0(void) {
     sceVu0FVECTOR pos;
+    sceVu0FVECTOR unused;
     sceVu0FVECTOR down = {0.0f, -1.0f, 0.0f, 1.0f};
     sceVu0FVECTOR up = {0.0f, 1.0f, 0.0f, 1.0f};
     u8 landed[0x100];
@@ -28,8 +29,8 @@ void func_001220A0(void) {
     u8 *flag;
     f32 radius;
     f32 lowest;
-    s32 actor_count;
     s32 slot_count;
+    s32 actor_count;
     s32 count;
     s32 far;
     s32 i;
@@ -40,8 +41,8 @@ void func_001220A0(void) {
     (void)down;
     (void)up;
     count = 0;
-    actor_count = stage_control->active_slots;
     slot_count = stage_control->slot_count;
+    actor_count = stage_control->active_slots;
     Memory_ZeroWords(landed, 0x40);
     ctrl = active_actor_slots;
     if (actor_count != 0) {
@@ -108,10 +109,9 @@ void func_001220A0(void) {
             dst++;
             n--;
         }
-        for (j = 0; j < count; j++) {
-            if (skip[j] != 0) {
-                continue;
-            }
+        j = 0;
+    next_actor:
+        if (skip[j] == 0) {
             actor = D_01ADDE60[j]->actor;
             lowest = floor[j];
             pos[0] = actor->pos[0];
@@ -143,6 +143,9 @@ void func_001220A0(void) {
                 n--;
             } while (n != 0);
             floor[j] = lowest;
+        }
+        if (++j < count) {
+            goto next_actor;
         }
     }
     ctrl = active_actor_slots;

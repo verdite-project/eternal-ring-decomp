@@ -1,3 +1,6 @@
+#include "common.h"
+#include "actor.h"
+
 void func_00162D80(ModelInstance *model) {
     s32 zeros;
     s32 i;
@@ -12,13 +15,14 @@ void func_00162D80(ModelInstance *model) {
         bone = model->bones;
         do {
             value = bone->hidden;
-            if (value != 0 && value >= model->part_count) {
+            if (bone->hidden != 0 && bone->hidden >= model->part_count) {
                 return;
             }
-            if (value == 0 || value >= model->part_count) {
-                if (zeros++ >= 2) {
+            if (value == 0 || bone->hidden >= model->part_count) {
+                if (zeros >= 2) {
                     break;
                 }
+                zeros++;
             }
             i++;
             bone++;

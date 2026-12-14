@@ -1,5 +1,5 @@
 diff --git a/include/actor.h b/include/actor.h
-index 0830e461..c393c72b 100644
+index d9d04346..0b771700 100644
 --- a/include/actor.h
 +++ b/include/actor.h
 @@ -106,7 +106,7 @@ typedef struct ModelInstance {
@@ -12,7 +12,7 @@ index 0830e461..c393c72b 100644
      f32 tune_scale;
      u8 pad_160[0x20];
 @@ -118,7 +118,7 @@ struct ActorInfo {
-     u8 pad_10[0x10];
+     f32 rot[4];
      f32 base_scale[4];
      s32 item_id; /* an item model's id: items below 200, rings to 300, spell rings to 500, then magic */
 -    u8 pad_34[2];
@@ -20,17 +20,7 @@ index 0830e461..c393c72b 100644
      u8 spawn_mode;
      u8 pad_37;
      u16 default_flags2;
-@@ -695,7 +695,8 @@ typedef struct ActorAttack {
- struct ActorData {
-     f32 radius;
-     f32 height;
--    u8 pad_08[2];
-+    u8 unk_08;
-+    u8 pad_09;
-     u8 entity_id;
-     u8 pad_0B[5];
-     ActorAttack attacks[8];
-@@ -704,7 +705,8 @@ struct ActorData {
+@@ -754,7 +754,8 @@ struct ActorData {
      s16 init_hp;
      s16 sfx_ids[32];
      u16 unk_1E4;
@@ -63,10 +53,10 @@ index 1c2421a5..8afe6234 100644
  s32 func_00121438(f32 *pos, f32 *out_y);
  void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
 diff --git a/include/game/gfx.h b/include/game/gfx.h
-index 1652d2c5..b1462d36 100644
+index 339b72b2..5812d0f7 100644
 --- a/include/game/gfx.h
 +++ b/include/game/gfx.h
-@@ -185,7 +185,7 @@ typedef struct {
+@@ -216,7 +216,7 @@ typedef struct {
  /* A model's HMD data (ModelInstance.hmd_data): group_count ModelHmdGroup records, each followed
     by its entries. An entry's target is a scratchpad quadword index until the loader relocates it. */
  typedef struct {
@@ -75,7 +65,7 @@ index 1652d2c5..b1462d36 100644
      s32 color[3];
  } ModelHmdEntry;
  
-@@ -198,14 +198,16 @@ typedef struct {
+@@ -229,14 +229,16 @@ typedef struct {
  typedef union {
      ModelHmdGroup *group;
      ModelHmdEntry *entry;
@@ -187,10 +177,10 @@ index 3bfd9f05..24ce73b0 100644
      __asm__ volatile("lqc2 $vf5, 0x0(%0)\n"  \
                       "lqc2 $vf6, 0x10(%0)\n" \
 diff --git a/include/game_work.h b/include/game_work.h
-index 2baadc0b..31403916 100644
+index 923cbafb..77a1362d 100644
 --- a/include/game_work.h
 +++ b/include/game_work.h
-@@ -137,12 +137,13 @@ typedef struct PlayerRenderWork {
+@@ -139,12 +139,13 @@ typedef struct PlayerRenderWork {
      ModelInstance *unk_F8;
      u8 *model_data;
      CameraPath cam_path;
@@ -207,3 +197,16 @@ index 2baadc0b..31403916 100644
      u8 pad_168[8];
      s16 unk_170;
      u8 accessory_id; /* the equipped accessory, 0 for none */
+diff --git a/src/game/core/core_w32_d.c b/src/game/core/core_w32_d.c
+index eb2f1c70..79d00bf8 100644
+--- a/src/game/core/core_w32_d.c
++++ b/src/game/core/core_w32_d.c
+@@ -26,7 +26,7 @@ void core_w32_d_reset_stage_and_spells(void) {
+     Script_StartVm(0x7FFF, 0);
+     func_0012A320(current_stage_id);
+     func_00121720();
+-    func_001220A0();
++    CALL_UNPROTOTYPED(s32, func_001220A0, (void))();
+     if (player_render_work.aura_timer_a != 0) {
+         saved_timer = player_render_work.aura_timer_a;
+         effect_w29_b_spawn_spell(SPELL_DEF(spell_entry_table[0x55].spell_idx)->spell_id,

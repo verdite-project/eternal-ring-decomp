@@ -1,14 +1,15 @@
 /*
- * func_00121720 (0x121720): near 84 of 607 (76 after aligning).
+ * func_00121720 (0x121720): near 49 of 607 (40 after aligning).
  * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
+ * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff and
+ * func_00121720.headers.diff.
  */
 #include "ee_cache.h"
 #include "game/math.h"
 #include "game/player.h"
 #include "sdk/libvu0.h"
 
-void func_00122FD8(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 radius, f32 height, f32 *pos);
+void func_00122FD8(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *pos, f32 radius, f32 height);
 
 void func_00121720(void) {
     sceVu0FVECTOR pos;
@@ -41,9 +42,9 @@ void func_00121720(void) {
     kind = 0;
     landed = 0;
     floor = 65536.0f;
-    actor_count = stage_control->active_slots;
     slot_count = stage_control->slot_count;
     prop_count = stage_control->prop_count;
+    actor_count = stage_control->active_slots;
     side = game_work_state.alt_tex_table_active;
     model = stage_actor_model_slots;
     radius = player_render_work.radius;
@@ -68,7 +69,7 @@ void func_00121720(void) {
         pos[1] = eye;
         COLLISION_RESULT->hit = 0;
         core_w45_d_cylinder_cylinder(
-                pos, model->pos, radius, player_render_work.height, model->radius, model->height);
+                pos, radius, player_render_work.height, model->pos, model->radius, model->height);
         if (COLLISION_HIT == 0) {
             continue;
         }
@@ -124,8 +125,7 @@ void func_00121720(void) {
             if (entry->color[0] == 0xFF) {
                 do {
                     pos[1] = eye;
-                    func_00122FD8(entry[0].target, entry[1].target, entry[2].target, radius,
-                            player_render_work.height, pos);
+                    func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, player_render_work.height);
                     if (COLLISION_RESULT->hit != 0) {
                         push[0] = pos[0] - COLLISION_RESULT->point[0];
                         push[1] = 0.0f;
@@ -209,8 +209,7 @@ void func_00121720(void) {
                 do {
                     EE_PREFETCH(0, entry + 1);
                     pos[1] = eye;
-                    func_00122FD8(entry[0].target, entry[1].target, entry[2].target, radius,
-                            player_render_work.height, pos);
+                    func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, player_render_work.height);
                     if (COLLISION_RESULT->hit != 0) {
                         push[0] = pos[0] - COLLISION_RESULT->point[0];
                         push[1] = 0.0f;
@@ -253,26 +252,26 @@ void func_00121720(void) {
             Player_FallToFloor();
             if (kind == 1
                     && -50.0f < player_render_work.eye_height_offset - player_render_work.floor_height) {
-                player_render_work.unk_164 = 0x7FFF;
                 game_work_state.unk_282 = game_work_state.max_hp;
                 player_render_work.unk_163 = kind;
+                player_render_work.unk_164 = 0x7FFF;
             }
         } else if (floor < player_render_work.eye_height_offset) {
             player_render_work.floor_height = floor;
-            player_render_work.falling = 0;
             player_render_work.fall_frames = 0;
+            player_render_work.falling = 0;
             Player_ClimbToFloor();
         } else {
-            player_render_work.fall_frames = 0;
             player_render_work.climbing = 0;
             player_render_work.falling = 0;
             player_render_work.climb_frames = 0;
+            player_render_work.fall_frames = 0;
         }
     }
     game_camera.pos[0] = pos[0];
     game_camera.pos[2] = pos[2];
-    game_work_state.unk_270 = 0xFF;
     game_work_state.cur_area = stage_model_slots[player_render_work.unk_166].info->area;
+    game_work_state.unk_270 = 0xFF;
     /* retail passes the stage id to a function that takes nothing */
     CALL_UNPROTOTYPED(void, Stage_CullModelsByArea, (s32))(current_stage_id);
 }

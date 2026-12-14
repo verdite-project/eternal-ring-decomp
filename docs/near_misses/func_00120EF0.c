@@ -1,5 +1,5 @@
 /*
- * func_00120EF0 (0x120EF0): near 261 of 337 (112 after aligning).
+ * func_00120EF0 (0x120EF0): near 268 of 337 (72 after aligning; the draft is 334 long).
  * Best attempt so far, kept for reference; not part of the build
  * (docs/NEAR_MISSES.md says how to try it). Needs func_00121438.headers.diff.
  */
@@ -34,6 +34,7 @@ void func_00120EF0(ModelInstance *weapon, s32 mode) {
     s32 shift;
     s32 result;
     s32 prev_row;
+    PlayerRenderWork *prw;
 
     row = weapon->anim_bank->frame_timer * 32;
     Vector_Copy(tip, D_0035B8CC + row + player_render_work.model_data[2] * 16);
@@ -71,7 +72,8 @@ void func_00120EF0(ModelInstance *weapon, s32 mode) {
         if ((actor->info->unk_34 & 1) != game_work_state.alt_tex_table_active) {
             continue;
         }
-        bits = &player_render_work.swing_hit_bits[i / 8];
+        prw = &player_render_work;
+        bits = &prw->swing_hit_bits[i / 8];
         shift = i % 8;
         if ((*bits >> shift) & 1) {
             continue;
@@ -84,10 +86,10 @@ void func_00120EF0(ModelInstance *weapon, s32 mode) {
         *bits |= 1 << shift;
         length = COLLISION_DISTANCE;
         if (ctrl->on_default_mode != NULL) {
-            Vector_Copy(SWING_GUARD_HIT->point, D_0035B8CC + row + (1 - player_render_work.model_data[2]) * 16);
+            Vector_Copy(SWING_GUARD_HIT->point, D_0035B8CC + row + (1 - prw->model_data[2]) * 16);
             Vector_Copy(SWING_GUARD_HIT->prev_point,
-                    D_0035B8CC + prev_row + (1 - player_render_work.model_data[2]) * 16);
-            SWING_GUARD_HIT->kind = player_render_work.model_data[0];
+                    D_0035B8CC + prev_row + (1 - prw->model_data[2]) * 16);
+            SWING_GUARD_HIT->kind = prw->model_data[0];
             result = ((s32(*)(ActorCtrl *, SwingGuardHit *))ctrl->on_default_mode)(ctrl, SWING_GUARD_HIT);
             if (result == 0) {
                 continue;
@@ -95,15 +97,15 @@ void func_00120EF0(ModelInstance *weapon, s32 mode) {
         }
         if (result != 2) {
             if (game_work_state.mode_flags & 4) {
-                attack = *(ActorAttack *)(player_render_work.model_data + 0xC);
+                attack = *(ActorAttack *)(prw->model_data + 0xC);
                 attack.power[0] += attack.power[6] / 2;
             } else {
-                attack = *(ActorAttack *)(player_render_work.model_data + 0xC);
+                attack = *(ActorAttack *)(prw->model_data + 0xC);
             }
             ctrl->unk_60 |= 1;
             spell_damage_attacker_buf.attack = &attack;
             spell_damage_attacker_buf.status_timers = game_work_state.status_timers;
-            ctrl->unk_62 |= player_render_work.model_data[0];
+            ctrl->unk_62 |= prw->model_data[0];
             spell_damage_target_buf.status_timers = ctrl->part_vals;
             spell_damage_attacker_buf.resist_table = game_work_state.elem_power;
             spell_damage_target_buf.attack = ctrl->actor->data->attacks;

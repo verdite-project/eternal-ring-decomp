@@ -1,0 +1,48 @@
+diff --git a/include/game/core.h b/include/game/core.h
+index e41b206e..dd204c38 100644
+--- a/include/game/core.h
++++ b/include/game/core.h
+@@ -137,7 +137,7 @@ void core_w44_b_draw_menu_overlay(void);
+ void core_w44_d_sync_slot_transforms(void);
+ void core_w45_d_drop_onto_triangle(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *point);
+ void core_w45_d_cylinder_cylinder(
+-        f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height);
++        f32 *base, f32 radius, f32 height, f32 *other_base, f32 other_radius, f32 other_height);
+ void core_w45_d_point_cylinder(f32 *point, f32 *origin, f32 radius_squared, f32 height);
+ void core_w45_h_test_point_capsule(f32 *point, f32 reach_squared, f32 *base, f32 *axis, f32 length);
+ void Debug_ClearPadFlag(void);
+diff --git a/src/game/core/core_w33_i.c b/src/game/core/core_w33_i.c
+index 124215e7..f7d13720 100644
+--- a/src/game/core/core_w33_i.c
++++ b/src/game/core/core_w33_i.c
+@@ -33,7 +33,7 @@ s32 core_w33_i_check_spell_actor_hit(CoreW33IActorSlot *slot, Spell *spell, s32
+         reach = meta->radius_a;
+         if (meta->shape_a != 0) {
+             core_w45_d_cylinder_cylinder(
+-                    actor->pos, spell->pos, actor->radius, actor->height, reach, meta->height_a);
++                    actor->pos, actor->radius, actor->height, spell->pos, reach, meta->height_a);
+         } else {
+             goto sphere_check;
+         }
+@@ -45,7 +45,7 @@ sphere_check:
+                     actor->pos, spell->pos, actor->radius, actor->height, reach);
+         } else {
+             core_w45_d_cylinder_cylinder(
+-                    actor->pos, spell->pos, actor->radius, actor->height, reach, meta->height_b);
++                    actor->pos, actor->radius, actor->height, spell->pos, reach, meta->height_b);
+         }
+     }
+ 
+diff --git a/src/game/core/core_w45_d2.c b/src/game/core/core_w45_d2.c
+index a072943e..c8ad6e02 100644
+--- a/src/game/core/core_w45_d2.c
++++ b/src/game/core/core_w45_d2.c
+@@ -6,7 +6,7 @@
+ #include "game/math.h"
+ 
+ void core_w45_d_cylinder_cylinder(
+-        f32 *base, f32 *other_base, f32 radius, f32 height, f32 other_radius, f32 other_height) {
++        f32 *base, f32 radius, f32 height, f32 *other_base, f32 other_radius, f32 other_height) {
+     f32 unused[4];
+     f32 delta[4];
+     f32 reach;
