@@ -64,7 +64,7 @@ s32 func_001C1E38(void) {
         }
     } else if (mc_save_work.current_op == 1) {
         if (mc_save_work.card_type == 2 && mc_save_work.slot_has_data[mc_save_work.port] != 0) {
-            s32 status = func_001C1CA8();
+            s32 status = McSave_CheckDirectory();
 
             if (status != 1) {
                 if (status == 2) {

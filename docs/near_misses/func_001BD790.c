@@ -1,7 +1,6 @@
 /*
- * func_001BD790 (0x1BD790): near 144.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
+ * func_001BD790 (0x1BD790): near ~10 (50 of 204 counted, the rest is the shift).
+ * Best attempt so far, kept for reference; not part of the build.
  */
 u32 *func_001BD790(ScriptVm *script, u32 *code) {
     ScriptArg dest;
@@ -13,7 +12,12 @@ u32 *func_001BD790(ScriptVm *script, u32 *code) {
     s32 is_float;
     s32 ivalue;
     f32 fvalue;
+    ScriptValue result;
     u32 word;
+    s32 packed;
+    s32 param;
+    s32 kind;
+    u32 shift;
 
     odd = 0;
     code++;
@@ -30,6 +34,9 @@ u32 *func_001BD790(ScriptVm *script, u32 *code) {
             code += 2;
             if (!is_float) {
                 switch (op) {
+                case 0xFF:
+                    ivalue = operand.value.as_s32;
+                    break;
                 case 0:
                     ivalue += operand.value.as_s32;
                     break;
@@ -57,12 +64,12 @@ u32 *func_001BD790(ScriptVm *script, u32 *code) {
                 case 8:
                     ivalue |= operand.value.as_s32;
                     break;
-                case 0xFF:
-                    ivalue = operand.value.as_s32;
-                    break;
                 }
             } else {
                 switch (op) {
+                case 0xFF:
+                    fvalue = operand.value.as_f32;
+                    break;
                 case 0:
                     fvalue += operand.value.as_f32;
                     break;
@@ -75,41 +82,39 @@ u32 *func_001BD790(ScriptVm *script, u32 *code) {
                 case 3:
                     fvalue /= operand.value.as_f32;
                     break;
-                case 0xFF:
-                    fvalue = operand.value.as_f32;
-                    break;
                 }
             }
             op = 0xFF;
         } else {
             word = *code;
             switch (word & 0xFF) {
-            case 4:
-                op = word >> 8;
-                code++;
-                break;
             case 0xFF:
                 code++;
                 running = 0;
+                break;
+            case 4:
+                op = word >> 8;
+                code++;
                 break;
             }
         }
         odd ^= 1;
     } while (running);
-    if (is_float) {
-        target.value.as_f32 = fvalue;
-    } else {
-        target.value.as_s32 = ivalue;
-    }
-    switch (dest.type & 0xFF) {
+    result.as_f32 = fvalue;
+    target.value.as_s32 = is_float ? result.as_s32 : ivalue;
+    packed = dest.type;
+    param = dest.value.as_s32;
+    kind = packed & 0xFF;
+    shift = (u32)packed >> 8;
+    switch (kind) {
     case 1:
-        save_w41_a_write_table_var(&target, (u32)dest.type >> 8, dest.value.as_s32);
+        save_w41_a_write_table_var(&target, shift, param);
         break;
     case 2:
-        save_w41_a_write_local_var(&target, script, (u32)dest.type >> 8, dest.value.as_s32);
+        save_w41_a_write_local_var(&target, script, shift, param);
         break;
     case 3:
-        save_w41_a_write_global_var(&target, (u32)dest.type >> 8, dest.value.as_s32);
+        save_w41_a_write_global_var(&target, shift, param);
         break;
     }
     return code;

@@ -1,8 +1,6 @@
 /*
- * func_001B5C68 (0x1B5C68): near 25 of 126.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- * The file holds more than this function (a whole unit or its neighbours).
+ * func_001B5C68 (0x1B5C68): near 17 of 127 (src/game/ring/crawl_spell.c).
+ * Best attempt so far, kept for reference; not part of the build.
  */
 #include "common.h"
 #include "actor.h"
@@ -51,11 +49,13 @@ s32 func_001B5C68(Spell *spell) {
         }
         if (hit != 0) {
             drop = floor_y - spell->pos[1];
-            if (drop >= 0.0f) {
-                if (drop <= 50.0f) {
-                    return 1;
-                }
+            if (!(drop >= 0.0f)) {
+                return 0;
             }
+            if (!(drop <= 50.0f)) {
+                return 0;
+            }
+            return 1;
         }
     }
     return 0;

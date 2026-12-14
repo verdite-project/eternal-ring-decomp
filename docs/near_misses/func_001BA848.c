@@ -1,8 +1,6 @@
 /*
- * func_001BA848 (0x1BA848): near ~45 of ~50.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- * The file holds more than this function (a whole unit or its neighbours).
+ * func_001BA848 (0x1BA848): near 12 of 54 (src/game/player/player_frame.c).
+ * Best attempt so far, kept for reference; not part of the build.
  */
 #include "common.h"
 #include "game_work.h"
@@ -15,15 +13,16 @@
 INCLUDE_ASM(func_001BA038);
 
 void func_001BA848(void) {
-    if (game_work_state.unk_20C > 0x10) {
-        Sprite_DrawFullscreenQuad(0xFF, 0, 0, (4 - (game_work_state.unk_20C & 3)) * 0x18);
+    GameWork *work = &game_work_state;
+
+    if (work->damage_flash > 0x10) {
+        Sprite_DrawFullscreenQuad(0xFF, 0, 0, (4 - (work->damage_flash & 3)) * 0x18);
     } else {
-        Sprite_DrawFullscreenQuad(0xFF, 0, 0, game_work_state.unk_20C * 4);
+        Sprite_DrawFullscreenQuad(0xFF, 0, 0, work->damage_flash * 4);
     }
 
-    game_camera.rot[0] +=
-            (f32)game_work_state.unk_20C * sin_cos_table[(game_work_state.unk_20C & 3) << 10] * 0.001f;
-    game_work_state.unk_20C--;
+    game_camera.rot[0] += (f32)work->damage_flash * sin_cos_table[(work->damage_flash & 3) << 10] * 0.001f;
+    game_work_state.damage_flash--;
 }
 
 void func_001BA920(s32 draw) {
@@ -34,7 +33,7 @@ void func_001BA920(s32 draw) {
         return;
     }
 
-    phase = (s16)(game_work_state.unk_272[0] % 0x80);
+    phase = (s16)(game_work_state.status_timers[0] % 0x80);
     level = phase;
     if (phase >= 0x41) {
         level = 0x80 - phase;

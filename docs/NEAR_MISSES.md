@@ -369,31 +369,31 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | 0x1AE7A0 | `func_001AE7A0` | 1,204 | `ring/rank_spell.c` | near 12 | Particle store block order and the 0x1E constant / ctrl-byte address registers. Retail clears ctrl (`sw $0`) after the `\|= 1` on its top byte. | [func_001AE7A0.c](near_misses/func_001AE7A0.c) |
 | 0x1AFBE0 | `func_001AFBE0` | 1,680 | not in a unit yet | near 276 | Structure right; FP register assignment (64.0f in `$f20` retail, `$f22` the draft; -4.0/PI/8 swapped). Not in a unit yet. | [func_001AFBE0.c](near_misses/func_001AFBE0.c) |
 | 0x1B19F0 | `func_001B19F0` | 464 | `ring/wheel_spell.c` | near 4 | Retail stores the 0.0f chain tails before the 1.0f tails. All 720 orders of the five 1.0 stores + the 0.0 chain tried; next: the 1.0 group as two chains. | [func_001B19F0.c](near_misses/func_001B19F0.c) |
-| 0x1B55E8 | `func_001B55E8` | 1,664 | not in a unit yet | near 272 of 414 | Kind update with func_001B5C68 as its move step; same retail file 0x1B55E8-0x1B5E68. Matches to 0x1B5774; then register pairs swap (table pointer, 64.0f/TWO_PI, PI/12/-8.0f). | [func_001B55E8.c](near_misses/func_001B55E8.c) |
-| 0x1B5C68 | `func_001B5C68` | 508 | not in a unit yet | near 25 of 126 | Ground move step. Retail keeps copies of `pos[1]` and `floor_y` and jumps to a shared `return 1` block. Next: two variables per value. | [func_001B5C68.c](near_misses/func_001B5C68.c) |
+| 0x1B55E8 | `func_001B55E8` | 1,664 | `ring/crawl_spell.c` | near 272 of 414 | Kind update with func_001B5C68 as its move step. Matches to 0x1B5774; then register pairs swap (table pointer, 64.0f/TWO_PI, PI/12/-8.0f). Pass 2 only re-measured it in its unit. | [func_001B55E8.c](near_misses/func_001B55E8.c) |
+| 0x1B5C68 | `func_001B5C68` | 508 | `ring/crawl_spell.c` | near 17 of 127 | Ground move step. Writing the last tests as separate `if (!(...)) return 0;` fixed the tail order. Still different: retail's first `return 1` jumps to the shared final `return 1`, and the second `hit != 0` test is a branch-likely. Tried: a shared return through `else` or `goto` (worse). | [func_001B5C68.c](near_misses/func_001B5C68.c) |
 
 ## 0x1B9C28-0x1BCD68: Player and actor state, stats, damage, ring forging
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x1BA038 | `func_001BA038` | 2,060 | not in a unit yet | needs records | Per-frame stage actor and player update, called from `main`. Needs an `ActorCtrl` 64-bit bit-field word at 0x58 (`ld 0x58` & 0xC00000), `ActorInfo` 0x34/0x72-0x77, `GameWork` 0x219/0x282, `PlayerRenderWork` 0x163. | - |
-| 0x1BA848 | `func_001BA848` | 216 | not in a unit yet | near ~45 of ~50 | Red damage flash. Retail reloads the counter after every use (also after the camera store) and keeps `&game_work_state` and its `%hi` in two registers. Next: the counter through a `u16 *` local. | [func_001BA848.c](near_misses/func_001BA848.c) |
-| 0x1BA920 | `func_001BA920` | 388 | not in a unit yet | near ~16 | Poison wobble: phase/level in `$7/$8` vs `$6/$7`, and retail reloads the -1 of the signed `% 4`. | [func_001BA920.c](near_misses/func_001BA920.c) |
-| 0x1BC318 | `func_001BC318` | 1,272 | not in a unit yet | analysed | Ring forging result roll, 1.3 KB: the same roll code as func_001BC810 twice; attempt after func_001BC810. | - |
-| 0x1BC810 | `func_001BC810` | 992 | not in a unit yet | near 225 | Ring forging result roll. Logic follows retail; registers differ from the first instruction and the pick loop is rotated differently. Ends in a jump table. The orb slot record must be unified with the legacy item view first. | [func_001BC810.c](near_misses/func_001BC810.c) |
+| 0x1BA038 | `func_001BA038` | 2,060 | `player/player_frame.c` | needs records | Per-frame stage actor and player update, called from `main`. Needs an `ActorCtrl` 64-bit bit-field word at 0x58 (`ld 0x58` & 0xC00000), `ActorInfo` 0x34/0x72-0x77, `GameWork` 0x219/0x282, `PlayerRenderWork` 0x163. Not attempted in pass 2. | - |
+| 0x1BA848 | `func_001BA848` | 216 | `player/player_frame.c` | near 12 of 54 | Red damage flash (`GameWork.damage_flash`). A `GameWork *` local for the reads plus `game_work_state.damage_flash--` gives retail's `$16`/`$17` split. Still different: retail reloads the counter in the fall-through arm, and loads it for the decrement only after the camera store. Making the pointer or the field `volatile` is worse. | [func_001BA848.c](near_misses/func_001BA848.c) |
+| 0x1BA920 | `func_001BA920` | 388 | `player/player_frame.c` | near ~16 | Poison wobble: phase and level are in `$7/$8` where retail has `$6/$7`. In the first HP block retail rebuilds both the `&game_work_state` address and the -1. Tried in pass 2: a `GameWork *` local for the reads (no change), an early return (worse: it adds a stack frame), `s16` locals (worse). | [func_001BA920.c](near_misses/func_001BA920.c) |
+| 0x1BC318 | `func_001BC318` | 1,272 | `ring/forge_roll.c` | analysed | Ring forging result roll, 1.3 KB: the roll code of func_001BC810, twice. Attempt it after func_001BC810. | - |
+| 0x1BC810 | `func_001BC810` | 992 | `ring/forge_roll.c` | near 206 of 245 | Ring forging result roll. A typed `MagicInfo *` fixes the record index. Each pick loop is `while (roll < lo \|\| roll >= hi)` with a `goto` past `first = i` when i reaches 6; this gives retail's rotated loop with the first test peeled. Still different: the first loop copies `magic_id`, and after the picks the rank code (movz against branches, then the jump table). | [func_001BC810.c](near_misses/func_001BC810.c) |
 
 ## 0x1BCD68-0x1BE2C8: Script VM (script/script_vm.c, one retail file)
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x1BCF68 | `func_001BCF68` | 72 | `script/script_vm.c` | exact, blocked by rule | First free command slot: falls off the end after `if (i == 16)` (retail returns `$2 = 16`, the compare constant). Rule 28 (clang `-Wreturn-type`). | [func_001BCF68.c](near_misses/func_001BCF68.c) |
-| 0x1BD790 | `func_001BD790` | 812 | `script/script_vm.c` | near 144 | Script assignment expression. Retail if-converts the int `= operand` leaf (`xori` + `movz`) and the final int/float select; the draft branches. | [func_001BD790.c](near_misses/func_001BD790.c) |
+| 0x1BD790 | `func_001BD790` | 812 | `script/script_vm.c` | near ~10 (50 of 204 counted) | Script assignment expression. Putting `case 0xFF` first in the int and float switches, plus the union select, gives retail's if-conversion. Still different: an extra `daddu` before the final `movz`, and the constant 2 of the kind compare is in the other register. Tried: ternary, if forms, selecting through the kind local, no `packed` local. | [func_001BD790.c](near_misses/func_001BD790.c) |
 
 ## 0x1BE2C8-0x1C20E8: Script commands, CD archive reader, memory card screen
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x1C1E38 | `McSave_WatchPorts` | 632 | `save/mc_save_update.c` | near 8 of 158 | `McSave_WatchPorts`: only the status-path tail: retail reloads `&mc_save_work` for `op_seq++`, so the load is not hoisted above the port store. | [McSave_WatchPorts.c](near_misses/McSave_WatchPorts.c) |
+| 0x1C1E38 | `McSave_WatchPorts` | 632 | `save/mc_save_update.c` | near 8 of 158 | `McSave_WatchPorts`: only the status-path tail: retail reloads `&mc_save_work` for `op_seq++`, so the load is not hoisted above the port store. Pass 2: a `McSaveWork *` local for the status path (two spellings) changed nothing. | [McSave_WatchPorts.c](near_misses/McSave_WatchPorts.c) |
 
 ## 0x1C20E8-0x1C4DEC: Memory card (save/mc_save_load.c, one retail file)
 

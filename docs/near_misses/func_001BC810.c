@@ -1,7 +1,6 @@
 /*
- * func_001BC810 (0x1BC810): near 225.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
+ * func_001BC810 (0x1BC810): near 206 of 245 (src/game/ring/forge_roll.c).
+ * Best attempt so far, kept for reference; not part of the build.
  */
 s32 func_001BC810(EffectOrbSlot **orbs) {
     s32 weight[6];
@@ -13,7 +12,7 @@ s32 func_001BC810(EffectOrbSlot **orbs) {
     s32 roll;
     s32 lo;
     s32 hi;
-    u8 *info;
+    MagicInfo *info;
 
     first = 0;
     second = 0;
@@ -24,42 +23,40 @@ s32 func_001BC810(EffectOrbSlot **orbs) {
     }
     for (i = 0; i < 6; i++) {
         if (orbs[i]->magic_id != 0) {
-            info = &magic_info_table[orbs[i]->magic_id << 7];
-            weight[(s8)info[0]] += (s8)info[1];
-            total += (s8)info[1];
+            info = &magic_info_table[orbs[i]->magic_id];
+            weight[(s8)info->unk_00] += info->unk_01;
+            total += info->unk_01;
         }
     }
 
     roll = rand() % (total << 7);
+    i = 0;
     lo = 0;
     hi = weight[0] << 7;
-    for (i = 0; i < 6;) {
-        if (roll >= lo && roll < hi) {
-            first = i;
-            break;
-        }
+    while (roll < lo || roll >= hi) {
         lo += weight[i] << 7;
         i++;
         if (i >= 6) {
-            break;
+            goto first_done;
         }
         hi += weight[i] << 7;
     }
+    first = i;
+first_done:
     roll = rand() % (total << 7);
+    i = 0;
     lo = 0;
     hi = weight[0] << 7;
-    for (i = 0; i < 6;) {
-        if (roll >= lo && roll < hi) {
-            second = i;
-            break;
-        }
+    while (roll < lo || roll >= hi) {
         lo += weight[i] << 7;
         i++;
         if (i >= 6) {
-            break;
+            goto second_done;
         }
         hi += weight[i] << 7;
     }
+    second = i;
+second_done:
 
     if (first == 1) {
         first = 3;

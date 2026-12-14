@@ -1075,6 +1075,17 @@ statement it counts as one instruction for the short-loop padding above.
   a `u8` helper) folds them. The ring loop of the same function needs `s16 ring = rings[i];` in
   the loop body to load the id straight into the argument register.
 
+- **Independent stores keep their source order in a set pattern.** The scheduler does not sort
+  plain stores to one record by offset: when retail's byte or float stores come out in another
+  order, reorder the source statements and test all orders of the run. Moving one statement
+  can also swap the load order of a neighbouring copy. Example: `ScriptOp_TurnViewToPoint`.
+- **A loop whose exit test comes first in retail, with the first test peeled, is a `while`.**
+  Retail tests the first pass with constants folded (`bltz roll` with `lo = 0`) and then runs the
+  body with the test at the bottom. That is the loop rotation of `while (!found) { ... }`. A
+  `for (;;) { if (found) { ...; break; } ... }` is not rotated. If one exit must skip the store
+  after the loop, use a `goto` past that store. Example: the pick loops of `func_001BC810`
+  (near miss).
+
 ## Carried over from another project: verify before relying on
 
 These held for the ee-gcc units of the Shadow Tower Abyss decomp (ee-gcc 2.96 and 2.9-991111).
