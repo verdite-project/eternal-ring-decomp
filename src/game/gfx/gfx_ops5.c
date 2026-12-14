@@ -42,7 +42,7 @@ void gfx_update_pendulum_stage(void) {
 
     slot = &stage_model_slots[1];
     func_001152D8(slot, slot->omd_packet_end, 0x80, 0.03f);
-    func_00115408(slot, slot->omd_packet_end, 0x50, 0.3f);
+    func_00115408(slot, slot->omd_packet_end, 0.3f, 0x50);
     if ((game_frame_counter & 0xFFF) < 0x801U) {
         slot = &stage_prop_model_slots[5];
         angle = slot->rot[2] + sin_cos_table[game_frame_counter & 0x7FF] * 0.02f;

@@ -114,7 +114,8 @@ typedef struct ModelInstance {
 
 /* The spawn record of a stage actor (ModelInstance.info). */
 struct ActorInfo {
-    u8 pad_00[0x20];
+    f32 pos[4];
+    u8 pad_10[0x10];
     f32 base_scale[4];
     u8 pad_30[6];
     u8 spawn_mode;

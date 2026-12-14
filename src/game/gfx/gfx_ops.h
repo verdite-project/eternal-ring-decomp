@@ -19,7 +19,6 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern s32 D_001FF52C[];
-extern s8 D_001FFAA9[];
 extern s16 D_001FFB02[];
 extern s32 D_0024889C[];
 extern ModelInstance *stage_model_slots;

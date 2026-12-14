@@ -65,7 +65,7 @@ void Stage_BobFloatingModels(void) {
 
     slot = &stage_model_slots[0x236];
     func_001152D8(slot, slot->omd_packet_end, 0x80, 0.03f);
-    func_00115408(slot, slot->omd_packet_end, 0x50, 0.8f);
+    func_00115408(slot, slot->omd_packet_end, 0.8f, 0x50);
     bob = sin_cos_table[(u8)game_frame_counter << 4] * 0.02f;
     for (i = 0; i < 61; i++) {
         slot->pos[1] += bob;
@@ -74,7 +74,7 @@ void Stage_BobFloatingModels(void) {
 
     slot = &stage_model_slots[0x2C9];
     func_001152D8(slot, slot->omd_packet_end, 0x80, 0.03f);
-    func_00115408(slot, slot->omd_packet_end, 0x50, 0.8f);
+    func_00115408(slot, slot->omd_packet_end, 0.8f, 0x50);
     if (stage_world_flags[0xAE] == 1) {
         gs_vram_shift_down(0x3240, 0x80, 0x80, 0x13, 1);
     }

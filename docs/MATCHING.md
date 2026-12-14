@@ -311,6 +311,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   copies of the parameters: `Actor_AdvanceAnim` (`anim_play.c`) spills its `frame_step` to the
   stack after the anim bank only with `f32 blend` declared before `s32 frame_step` (4 of 191
   differ otherwise); its two callers in `entity_act_c.c` compile the same either way.
+  `func_00115408` takes its `f32 amplitude` before the `s32 period` (unlike `func_001152D8`): `func_00126CA0`
+  (`stage_motion_hooks.c`) loads `$f12` ahead of the packet and leaves the limit for the delay
+  slot only in that order (2 of 104 differ otherwise, in one of its two identical calls); the
+  four other calls in three units match either way.
 - **A float argument of a call made without a prototype goes over as a double, and
   `CALL_UNPROTOTYPED` with an `f64` parameter gives the same code.** `Actor_AdvanceAnim` passes
   the blend factor to `tex_ops_a_hermite_blend` through the float-to-double conversion;

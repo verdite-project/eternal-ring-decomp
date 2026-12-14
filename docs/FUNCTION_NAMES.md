@@ -12,7 +12,7 @@ How sure the name is accurate and representative:
 | certainty | meaning | functions |
 | ---: | --- | ---: |
 | 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 163 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 394 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 395 |
 | 1 | subsystem clear, exact role guessed | 122 |
 | 0 | best guess | 1815 |
 
@@ -718,6 +718,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00120BE0` | `func_00120BE0` - -> `Actor_ClimbToFloor` 2 | Twin of Actor_FallToFloor that moves the actor up to ActorCtrl.floor_height (speed n*n/8+1, at most 8) and sets the climbing flag, like Player_ClimbToFloor |
 | 2026-12-14 | `00120DA0` | `func_00120DA0` - -> `Actor_TestTaggedBonesHitPlayer` 2 | Walks the 32 bone tags of the actor data and, for each tag of the given kind, tests every marker point of that bone against the player cylinder (core_w45_d_point_cylinder); returns 1 on the first hit, 0 at the 0xFF end tag |
 | 2026-12-14 | `00127840` | `func_00127840` - -> `Texture_LoadAltTableTm2` 3 | Loads the TM2 image at the 1-based index of the alternate stage texture table (memory_arena->alt_tex_table) through Texture_LoadTm2. |
+| 2026-12-14 | `00126A78` | `func_00126A78` - -> `Stage_SlideAndWrapModels` 2 | Moves 16 stage models 8 units along -z each frame, wrapping them from -1700 back to 3000 and tilting them past -1400; with the flag at 0x20006B set it holds them at their spawn z instead. |
 
 ## Functions
 
@@ -938,6 +939,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00126968` | gfx_rotate_stage_gears | 0 | inherited from the handover, not reviewed |
 | `001269A0` | gfx_stage_nop_c | 0 | inherited from the handover, not reviewed |
 | `001269A8` | gfx_update_pendulum_stage | 0 | inherited from the handover, not reviewed |
+| `00126A78` | Stage_SlideAndWrapModels | 2 | Moves 16 stage models 8 units along -z each frame, wrapping them from -1700 back to 3000 and tilting them past -1400; with the flag at 0x20006B set it holds them at their spawn z instead. |
 | `00126E40` | Stage_SpinProps | 3 | adds 0.005 to the yaw of stage props 0x35-0x44 each frame, wrapped to [-PI, PI]; a stage update table hook |
 | `00126EB0` | gfx_scroll_stage_slot_14700 | 0 | inherited from the handover, not reviewed |
 | `00126F00` | Stage_SpawnViewParticle | 2 | spawns particle 0x5D/0x3B at a random distance up to 800 along the camera view direction, jittered 1200 in x and z; a stage update table hook |

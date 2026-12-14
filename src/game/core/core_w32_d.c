@@ -2,6 +2,7 @@
 #include "common.h"
 #include "core/core_w32_d.h"
 #include "game/core.h"
+#include "game/map.h"
 #include "game/ring.h"
 #include "game/collision.h"
 #include "game/entity.h"

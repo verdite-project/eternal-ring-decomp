@@ -501,7 +501,7 @@ u8 *ModelAnim_CopyPartVerts(u8 *arena, ModelInstance *model);
 void func_00113AC8(ModelInstance *model, s32 part);
 void func_00103F68(ModelInstance *slot);
 void func_001152D8(ModelInstance *model, u8 *packet, s32 period, f32 amplitude);
-void func_00115408(ModelInstance *model, u8 *packet, s32 period, f32 amplitude);
+void func_00115408(ModelInstance *model, u8 *packet, f32 amplitude, s32 period);
 void core_w29_a_set_packet_prim_bits(ModelInstance *model, u8 *packet_data, s32 prim_bits);
 void ModelPacket_SetColor(ModelInstance *model, u8 *packet, Vec4 *color);
 void ModelPacket_SetMeshColor(ModelInstance *model, u8 *packet, s32 mesh, Vec4 *color);

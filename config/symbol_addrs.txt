@@ -892,6 +892,7 @@ gfx_update_ambient_lightning = 0x001268F0; // type:func
 gfx_rotate_stage_gears = 0x00126968; // type:func
 gfx_stage_nop_c = 0x001269A0; // type:func
 gfx_update_pendulum_stage = 0x001269A8; // type:func
+Stage_SlideAndWrapModels = 0x00126A78; // type:func
 Stage_SpinProps = 0x00126E40; // type:func
 gfx_scroll_stage_slot_14700 = 0x00126EB0; // type:func
 Stage_SpawnViewParticle = 0x00126F00; // type:func
