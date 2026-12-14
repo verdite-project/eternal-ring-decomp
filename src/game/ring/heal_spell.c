@@ -40,7 +40,7 @@ void HealSpell_Update(Spell *spell) {
     }
 
     if (spell->timer == 0x3C) {
-        player_add_hp(func_001BBC00(game_work_state.elem_power,
+        player_add_hp(Spell_CalcHealPower(game_work_state.elem_power,
                               SPELL_AS(spell, SpellElemPower)->elem_power) *
                       32 / 10);
     }

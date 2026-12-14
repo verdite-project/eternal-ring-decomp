@@ -2784,6 +2784,7 @@ Ring_GetElemBonus = 0x001BB1D8; // type:func
 Accessory_GetElemBonus = 0x001BB250; // type:func
 Damage_CalcAgainstActor = 0x001BB2C8; // type:func
 Damage_CalcAgainstPlayer = 0x001BB750; // type:func
+Spell_CalcHealPower = 0x001BBC00; // type:func
 craft_clear_preview = 0x001BBD40; // type:func
 Stage_PushOverlayQueue = 0x001BBD78; // type:func
 player_award_enemy_exp = 0x001BBEB8; // type:func

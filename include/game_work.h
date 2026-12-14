@@ -45,7 +45,7 @@ typedef struct {
     u8 bgm_free_failed; /* freeing the stage BGM banks failed */
     u8 pad_168[0xA0];
     u8 boot_flags[4];
-    u8 pad_20C[2];
+    u16 damage_flash; /* frames left of the red damage flash */
     u16 unk_20E;
     s16 cur_area; /* the stage area the player is in */
     u8 pad_212;

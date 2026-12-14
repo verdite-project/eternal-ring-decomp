@@ -32,7 +32,7 @@ void libdev_noop(void);
 void craft_clear_preview(void);
 s32 craft_roll_variant(s32 mode, s32 tier);
 void player_add_hp(s32 amount);
-s32 func_001BBC00(s16 *stats, s16 *elem_power);
+s32 Spell_CalcHealPower(s16 *stats, s16 *elem_power);
 void player_add_mp(s32 amount);
 void Player_InitStats(void);
 void Player_UpdateElemPower(void);

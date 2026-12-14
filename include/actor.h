@@ -903,7 +903,7 @@ typedef struct SpellEffectState {
 } SpellEffectState;
 
 /* Kinds spawned with a pointer to the eight element values they act with, where the others keep
-   `kind` (the heal spells pass it to func_001BBC00). */
+   `kind` (the heal spells pass it to Spell_CalcHealPower). */
 typedef struct SpellElemPower {
     u8 pad_00[0x70];
     s16 *elem_power;

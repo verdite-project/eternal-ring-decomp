@@ -386,3 +386,56 @@ void Damage_CalcAgainstPlayer(void) {
         }
     }
 }
+
+s32 Spell_CalcHealPower(s16 *stats, s16 *elem_power) {
+    s32 power[16];
+    s32 i;
+    s32 level; /* also the sum: one register in retail */
+    s32 value;
+    s32 scale;
+    s32 negative;
+
+    craft_clear_preview();
+    for (i = 0; i < 8; i++) {
+        value = elem_power[i];
+        negative = 0;
+        scale = 0x1000;
+        if (value == 0) {
+            power[i] = 0;
+            continue;
+        }
+
+        if (value < 0) {
+            negative = 1;
+            value = abs(value);
+        }
+
+        level = stats[i];
+        if (level < 0) {
+            scale = level * 8 + 0x1000;
+            level = abs(level);
+        }
+
+        level = level * scale * 9 / 500 + scale;
+        power[i] = value * level;
+        if (negative) {
+            power[i] = -power[i] / 4;
+        }
+    }
+
+    level = 0;
+    for (i = 0; i < 7; i++) {
+        value = power[i];
+        if (value < 0) {
+            value /= 2;
+        }
+
+        if (value > 0 && power[i] != 0) {
+            level += value;
+        }
+    }
+
+    level /= 0x1000;
+
+    return (level > -1) ? level : 0;
+}
