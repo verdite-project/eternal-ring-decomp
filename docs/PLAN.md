@@ -195,9 +195,9 @@ The remaining structural work is tracked separately from function coverage.
 1. **Merge the legacy fragment files into retail files**, by the evidence above (`tools/unit.py
    merge`), renaming each merged file for what it holds and moving it to the right directory.
    The counts below are held to the floors in `config/lint_floors.txt`.
-   - `legacy_include` 759: `#include`s of a per-file header under `src/game` (a merged unit
+   - `legacy_include` 758: `#include`s of a per-file header under `src/game` (a merged unit
      includes only `include/` headers);
-   - `label_files` 642: game `.c` file names with a work-batch label, fragment letter or number;
+   - `label_files` 641: game `.c` file names with a work-batch label, fragment letter or number;
    - `label_funcs` 916: game function names in `config/symbol_addrs.txt` with a work-batch or
      file label (each needs a real name with evidence, or `func_<ADDR>`);
    - `d_refs` 1,074: references to `D_<ADDR>` data placeholders.

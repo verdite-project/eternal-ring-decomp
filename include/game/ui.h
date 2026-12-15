@@ -173,7 +173,6 @@ void SaveMenu_PickCard(void);
 void SaveMenu_Run(void);
 void *ShopMenu_Init(s32 shop_idx, void *buffer);
 s32 ShopMenu_Run(void);
-s32 McSave_RequestCardInfo(void);
 void ui_w28_j_draw_pulse_yellow(s32 enabled);
 void ui_w28_j_draw_pulse_magenta(s32 enabled);
 void ui_w34_j_noop_a(void);

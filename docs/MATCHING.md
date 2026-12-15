@@ -1098,6 +1098,14 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (11 of 192 differ); one store after the join from a value set in the arms delays the store and
   shifts every register after it.
 
+- **Assembling with a listing can change short-loop padding.** In an
+  [alternate title exit](near_misses/func_00101F20.md#assembler-listing-comparison),
+  `ee-as` inserted four nops immediately before the branch back to the intro.
+  With the same assembly and `-al` it omitted them, giving the retail ROM
+  in a scratch link. Reassembling all 1,164 game C units of the normal
+  2026-12-15 build with that option left every object byte-identical.
+  Check the object produced by the normal command when using a listing to
+  investigate padding.
 - **The R5900 short-loop padding counts each `asm` statement as one instruction.** ee-gcc
   pads a loop it thinks too short with `nop`s (the R5900 short-loop erratum), and an inline
   `asm` statement counts as one instruction however many it holds. `Bone_TransformChildren`

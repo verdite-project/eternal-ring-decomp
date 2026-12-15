@@ -151,6 +151,23 @@ a hidden bar, a slot change, the always-visible option and a menu request.
 Drawing and transfers were replaced by calls that recorded the sprite
 counts and alpha, and the tests used declared host function signatures.
 
+## Title card checks
+
+[McSave_WatchPorts](../src/game/save/mc_save_update.c) alternates
+between two ports. A card info result of 0 or −2 with card type 2 sets
+`ps2_card_present` before the directory lookup. The [title draft](near_misses/func_00101F20.md#card-and-fade-checks)
+lets the player choose Continue even when the directory count is zero.
+[The main loop](../src/game/core/main.c) then opens the load menu.
+
+The boot and New Game prompts use a second test. After five completed
+port checks, either port can supply the required 100 KB. On a successful
+directory scan `save_space_kb` includes the free block count plus 100
+per directory returned. With one such directory and no free blocks the
+prompt was skipped. With zero directories, 99 blocks showed the prompt
+and 100 skipped it. A type 2 card with a −2 result on both requests
+took the 8,000 fallback. A new slot still has a separate check against
+the raw free block count before directory creation.
+
 ## Save directory creation
 
 [McSave_CreateSlotDirectory](../src/game/save/mc_save_load.c) checks
@@ -175,7 +192,7 @@ port and card slot and supplied five different return codes.
 
 | Path | Evidence and implication |
 | --- | --- |
-| [Title fade](near_misses/func_00101F20.md) | The four untextured triangles still copy texture arguments from unwritten stack storage into their packets. A host renderer should supply defined inputs for unused fields. |
+| [Title fade](near_misses/func_00101F20.md) | The four untextured triangles still copy texture arguments from unwritten stack storage into their packets. Supply defined inputs on a host and account for both TEX0 and TEX2 writes. |
 | [Side-filtered actor movement](near_misses/func_0011E488.md) | A constructed stage 11 step passed actor culling and landed on prop 2 without a floor kind. The port must define a fallback for prop-only landings while preserving the previous kind when the stage already supplied one. |
 | [Player movement](near_misses/func_0011CF80.md) and [alternate movement](near_misses/func_0011D9E0.md) | An actor can set the landing flag without setting the floor model. The [platform check](#platform-contact) and the next camera adjustment both need a valid model. |
 | [Ring selection](near_misses/func_00171D38.md) | Two paths can index equipped rings without first setting the list index. The caller's saved value is an address. |

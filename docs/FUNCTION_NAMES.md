@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 333 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 462 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 335 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 461 |
 | 1 | subsystem clear, exact role guessed | 120 |
-| 0 | best guess | 1751 |
+| 0 | best guess | 1750 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -968,6 +968,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0019DD48` | `func_0019DD48` - -> `HoverOrbSpell_EmitSpirals` 3 | HoverOrbSpell_Land calls it during landing and it spawns type 0x29 and occasionally 0x2A at the orb position, both dispatched to spiral rise callbacks. |
 | 2026-12-15 | `0011C518` | `core_w33_h_apply_platform_delta` 0 -> `Player_ApplyPlatformDelta` 3 | Player_UpdateControls calls it when the platform flag is set to add the model displacement to the camera and eye height and refresh the position anchor. |
 | 2026-12-15 | `0011C598` | `core_w33_h_decay_camera_recoil` 0 -> `Player_DecayCameraRecoil` 3 | The recoil branch in Player_UpdateControls calls it to damp camera pitch and clear both recoil flags at the threshold or after 30 frames. |
+| 2026-12-15 | `001C1E38` | `McSave_WatchPorts` 2 -> `McSave_WatchPorts` 3 | It polls each port, marks a type 2 card before the directory request, records space including 100 KB per matching entry and alternates ports after each scan. |
+| 2026-12-15 | `001C20B0` | `McSave_RequestCardInfo` 0 -> `McSave_RequestCardInfo` 3 | It passes the current port and slot to sceMcGetInfo with the card type, free block and format fields as outputs. |
 
 ## Functions
 
@@ -3378,8 +3380,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C18C8` | McSave_InitWork | 0 | inherited from the handover, not reviewed |
 | `001C1928` | McSave_UpdateScreen | 2 | called each frame by the save and load menus; clears the busy icon, runs the handler for mc_save_work.current_op, draws the Load/Save Data failed prompt, pumps sceMcSync and returns -1 on cancel, 1 when finished |
 | `001C1CA8` | McSave_CheckDirectory | 2 | returns 10000 for no card, 20000 for a card of the wrong type, else requests the card directory with McSave_RequestDir and maps the libmc result to the next screen state, storing the file count |
-| `001C1E38` | McSave_WatchPorts | 2 | called from main and the main loop; alternates between the two card ports, requests card info, records whether a formatted card is present and its free space, bumps op_seq after each port |
-| `001C20B0` | McSave_RequestCardInfo | 0 | inherited from the handover, not reviewed |
+| `001C1E38` | McSave_WatchPorts | 3 | It polls each port, marks a type 2 card before the directory request, records space including 100 KB per matching entry and alternates ports after each scan. |
+| `001C20B0` | McSave_RequestCardInfo | 3 | It passes the current port and slot to sceMcGetInfo with the card type, free block and format fields as outputs. |
 | `001C20E8` | McSave_CheckCard | 3 | first state of McSave_UpdateScreen: shows the Checking MEMORY CARD(PS2) prompt and maps the sceMcGetInfo result to the next screen state |
 | `001C2258` | McSave_PollCardInfo | 2 | issues sceMcGetInfo through McSave_RequestCardInfo, returns -1 while it is pending, then the error screen state for a removed or changed card; called by the later card states |
 | `001C2400` | McSave_RequestDir | 0 | inherited from the handover, not reviewed |

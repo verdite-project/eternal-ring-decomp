@@ -45,8 +45,7 @@ card_check:
         McSave_WatchPorts();
     }
 
-    if (!((mc_save_work.slot_has_data[0] != 0 || mc_save_work.slot_has_data[1] != 0) &&
-                (mc_save_work.card_free_kb[0] >= 100 || mc_save_work.card_free_kb[1] >= 100))) {
+    if (!(MC_HAS_PS2_CARD && MC_HAS_SAVE_SPACE)) {
         while (1) {
             Display_SwapBuffers();
             Pad_Update();
@@ -58,7 +57,7 @@ card_check:
             sceGsSyncPath(0, 0);
             Sprite_DrawFullscreenOverlayBoth(0, 0, 0, 0x80);
             sceGsSyncPath(0, 0);
-            if (mc_save_work.slot_has_data[0] == 0 && mc_save_work.slot_has_data[1] == 0) {
+            if (!MC_HAS_PS2_CARD) {
                 if (choice == 0) {
                     McSave_DrawColoredPromptBox("Can't save without MEMORY CARD(PS2).", 100, 0x18);
                     item_act_g_draw_element_icon(1, 0xDC, 0x8C, 0xFFFFFC, 0x80, 0x80);

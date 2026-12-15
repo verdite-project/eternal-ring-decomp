@@ -61,7 +61,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x101F20 | `func_00101F20` | 4,668 | `core/title_sequence.c` | near 4 of 1,167 | Four positions differ at the fade exit. The untextured triangles still consume unwritten arguments. | [func_00101F20.c](near_misses/func_00101F20.c) [notes](near_misses/func_00101F20.md) |
+| 0x101F20 | `func_00101F20` | 4,668 | `core/title_sequence.c` | near 4 of 1,167 | Four positions differ at the fade exit. An isolated link with the restart test first and an assembler listing matched retail. The triangle inputs are still unwritten. | [func_00101F20.c](near_misses/func_00101F20.c) [notes](near_misses/func_00101F20.md) |
 
 ## 0x1045E8-0x109FD8: Graphics: VU0 model draws that build GIF packets, VIF1 model packet senders, immediate-mode GIF primitives, per-bone textured strip draws
 

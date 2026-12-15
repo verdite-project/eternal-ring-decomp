@@ -17,8 +17,12 @@
 /* The title unit calls this without a prototype in scope. */
 extern s32 TextLog_Flush(void);
 
-#define TITLE_CARD_HAS_DATA \
-    (mc_save_work.slot_has_data[0] != 0 || mc_save_work.slot_has_data[1] != 0)
+enum {
+    TITLE_IDLE = 0,
+    TITLE_FADE_TRIANGLES = 4,
+    TITLE_FADE_IN = 5,
+    TITLE_FADE_OUT = 6
+};
 
 s32 func_00101F20(s32 skip_intro) {
     sceGsLoadImage load;
@@ -35,15 +39,15 @@ s32 func_00101F20(s32 skip_intro) {
     s32 cursor;
     s32 decided;
     s32 choice;
-    s32 card;
-    s32 prev_card;
+    s32 has_card;
+    s32 had_card;
     s32 shown_cursor;
     s32 fade_out;
     s32 phase;
     s32 black;
     s32 new_alpha;
     s32 cont_alpha;
-    s32 outer;
+    s32 corner_pair;
     s32 i;
     s32 demo_toggle;
     s32 next_toggle;
@@ -117,7 +121,8 @@ intro:
         }
 
         sceGsSyncPath(0, 0);
-        if ((pad_buttons_held & 0x4008) && (pad_buttons_pressed & 0x4008) == 0x4008) {
+        if ((pad_buttons_held & (PAD_CROSS | PAD_START)) &&
+                (pad_buttons_pressed & (PAD_CROSS | PAD_START)) == (PAD_CROSS | PAD_START)) {
             break;
         }
 
@@ -139,7 +144,7 @@ intro:
     demo_toggle = next_toggle;
     Sound_ResetSpuAndReinit();
 title:
-    state = 5;
+    state = TITLE_FADE_IN;
     black = GsState_FogChannelInline(0.0f);
     GsState_SetFogColor(black, black, black);
     fade = 0;
@@ -151,7 +156,7 @@ title:
     GsState_SetAlpha(0, 1, 0, 1, 0, 1);
     decided = 0;
     Memory_ZeroWords(&mc_save_work, sizeof(mc_save_work) / sizeof(u32));
-    prev_card = 0;
+    had_card = 0;
     while (1) {
         Display_SwapBuffers();
         Pad_Update();
@@ -162,47 +167,47 @@ title:
         PAD_DEBUG_BUTTONS_HELD_LOW = PAD_REPORT_HELD(pad_debug_report);
         FlushCache(0);
         McSave_WatchPorts();
-        if (TITLE_CARD_HAS_DATA) {
-            card = 1;
-            if (prev_card != 1) {
+        if (MC_HAS_PS2_CARD) {
+            has_card = 1;
+            if (had_card != 1) {
                 cursor = 1;
             }
         } else {
-            card = 0;
+            has_card = 0;
         }
 
         if (!decided) {
-            if (card) {
-                if ((pad_buttons_held & 0x10) && (pad_buttons_pressed & 0x10)) {
+            if (has_card) {
+                if ((pad_buttons_held & PAD_UP) && (pad_buttons_pressed & PAD_UP)) {
                     cursor = 0;
                 }
 
-                if ((pad_buttons_held & 0x40) && (pad_buttons_pressed & 0x40) && cursor == 0) {
+                if ((pad_buttons_held & PAD_DOWN) && (pad_buttons_pressed & PAD_DOWN) && cursor == 0) {
                     cursor = 1;
                 }
             }
 
-            if ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000)) {
-                state = 4;
+            if ((pad_buttons_held & PAD_CROSS) && (pad_buttons_pressed & PAD_CROSS)) {
+                state = TITLE_FADE_TRIANGLES;
                 fade = 0;
                 decided = 1;
                 choice = cursor;
             }
 
-            if ((pad_buttons_held & 8) && (pad_buttons_pressed & 8)) {
-                state = 4;
+            if ((pad_buttons_held & PAD_START) && (pad_buttons_pressed & PAD_START)) {
+                state = TITLE_FADE_TRIANGLES;
                 fade = 0;
                 decided = 1;
                 choice = cursor;
             }
         }
 
-        if (state == 0) {
+        if (state == TITLE_IDLE) {
             fade = 0;
         }
 
-        shown_cursor = card ? cursor : 0;
-        if (state != 6) {
+        shown_cursor = has_card ? cursor : 0;
+        if (state != TITLE_FADE_OUT) {
             for (i = 0; i < 8; i++) {
                 sceGsSetDefLoadImage(&load, 0x1A40, 16, 0, 0, 0, 0x400, 0x40);
                 FlushCache(0);
@@ -241,7 +246,7 @@ title:
             cont_alpha = 0x80;
         }
 
-        if (state != 6) {
+        if (state != TITLE_FADE_OUT) {
             if (decided) {
                 if (choice == 0) {
                     new_alpha = 0x80;
@@ -254,7 +259,7 @@ title:
 
             GsState_SetAlpha(2, 0, 0, 1, 0, 1);
             sceGsSetDefLoadImage(&load, 0x1A40, 4, 19, 0, 0, 0x100, 0x40);
-            if (!card) {
+            if (!has_card) {
                 cont_alpha = 0;
             }
 
@@ -315,7 +320,7 @@ title:
             sceGsSyncPath(0, 0);
         }
 
-        if (state == 4) {
+        if (state == TITLE_FADE_TRIANGLES) {
             s32 edge;
             s32 centre;
             u64 box_tex0;
@@ -339,15 +344,15 @@ title:
 
             if (edge >= 255) {
                 fade = 0;
-                state = 6;
+                state = TITLE_FADE_OUT;
                 edge = 255;
             }
 
             GsState_SetAlpha(0, 2, 0, 1, 0, 1);
             sceGsSyncPath(0, 0);
-            for (outer = 0; outer < 2; outer++) {
+            for (corner_pair = 0; corner_pair < 2; corner_pair++) {
                 for (i = 0; i < 2; i++) {
-                    if (outer == 0) {
+                    if (corner_pair == 0) {
                         box[0].pos_x = 0x6C00;
                         box[0].pos_y = 0x7900;
                     } else {
@@ -391,17 +396,17 @@ title:
             }
 
             sceGsSyncPath(0, 0);
-        } else if (state == 5) {
+        } else if (state == TITLE_FADE_IN) {
             GsState_SetAlpha(0, 2, 0, 1, 0x80, 2);
             fade += 4;
             if (fade >= 255) {
-                state = 0;
+                state = TITLE_IDLE;
                 fade = 255;
             }
 
             Sprite_DrawFullscreenQuad(255 - fade, 255 - fade, 255 - fade, 0x80);
             sceGsSyncPath(0, 0);
-        } else if (state == 6) {
+        } else if (state == TITLE_FADE_OUT) {
             GsState_SetAlpha(0, 2, 0, 1, 0x80, 2);
             fade += 4;
             if (fade >= 255) {
@@ -424,10 +429,10 @@ title:
         sceGsSyncPath(0, 0);
         frames++;
         TextLog_Flush();
-        prev_card = card;
+        had_card = has_card;
         if (frames == 1200) {
             fade = 0;
-            state = 4;
+            state = TITLE_FADE_TRIANGLES;
         }
     }
 
@@ -445,8 +450,7 @@ card_check:
         McSave_WatchPorts();
     }
 
-    if (TITLE_CARD_HAS_DATA &&
-            (mc_save_work.card_free_kb[0] >= 100 || mc_save_work.card_free_kb[1] >= 100)) {
+    if (MC_HAS_PS2_CARD && MC_HAS_SAVE_SPACE) {
         goto prompt_done;
     }
 
@@ -461,7 +465,7 @@ card_check:
         sceGsSyncPath(0, 0);
         Sprite_DrawFullscreenOverlayBoth(0, 0, 0, 0x80);
         sceGsSyncPath(0, 0);
-        if (!TITLE_CARD_HAS_DATA) {
+        if (!MC_HAS_PS2_CARD) {
             if (frames == 0) {
                 McSave_DrawColoredPromptBox("Can't save without MEMORY CARD(PS2).", 100, 24);
                 item_act_g_draw_element_icon(1, 0xDC, 0x8C, 0xFFFFFC, 0x80, 0x80);
@@ -479,11 +483,11 @@ card_check:
             Hud_DrawText(0x14A, 0xA0, "Re-check");
         }
 
-        if ((pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000)) {
+        if ((pad_buttons_held & PAD_CROSS) && (pad_buttons_pressed & PAD_CROSS)) {
             frames++;
         }
 
-        if ((pad_buttons_held & 0x2000) && (pad_buttons_pressed & 0x2000)) {
+        if ((pad_buttons_held & PAD_CIRCLE) && (pad_buttons_pressed & PAD_CIRCLE)) {
             frames--;
         }
 

@@ -4,9 +4,17 @@
 #include "common.h"
 #include "sdk/libmc.h"
 
+#define MC_SAVE_SLOT_KB 100
+#define MC_CARD_TYPE_PS2 2
+#define MC_HAS_PS2_CARD \
+    (mc_save_work.ps2_card_present[0] != 0 || mc_save_work.ps2_card_present[1] != 0)
+#define MC_HAS_SAVE_SPACE                                \
+    (mc_save_work.save_space_kb[0] >= MC_SAVE_SLOT_KB || \
+            mc_save_work.save_space_kb[1] >= MC_SAVE_SLOT_KB)
+
 /* The memory card session: the frame count, the pending libmc request and its result, the
    current state, the card type and free space, the port, the directory listing and the save
-   slot table, and per port whether a game save is present and its free space. */
+   slot table, and per port the PS2 card and space checks used on the title screen. */
 typedef struct {
     s32 frame_counter;
     s32 mc_state;
@@ -33,12 +41,12 @@ typedef struct {
     s32 mode;
     s32 loaded_count;
     s32 total_to_load;
-    s8 slot_has_data[2];
+    s8 ps2_card_present[2];
     u16 op_seq;
-    s32 card_free_kb[2];
+    s32 save_space_kb[2]; /* includes 100 KB for each directory returned by the scan */
     s32 card_format;
     u8 pad_4C4[0x3C];
-    /* 8-aligned in retail: tests of both slot_has_data bytes load them as one doubleword */
+    /* 8-aligned in retail: tests of both ps2_card_present bytes load them as one doubleword */
 } __attribute__((aligned(8))) McSaveWork;
 
 /* The directory lookup also returns its intermediate address when a save exists. */
@@ -105,6 +113,7 @@ s32 save_card_b_cd_read_header(s32 start_sector, void *header_buf);
 s32 McSave_UpdateScreen(void);
 s32 McSave_CheckDirectory(void);
 s32 McSave_WatchPorts(void);
+s32 McSave_RequestCardInfo(void);
 s32 McSave_CheckCard(void);
 s32 McSave_PollCardInfo(void);
 s32 McSave_RequestDir(void);

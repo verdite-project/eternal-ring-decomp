@@ -5,10 +5,10 @@ extern_in_c                47   # `extern` declarations in a .c file (a kept one
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
 game_headers_in_src       250   # header files under src/game (they belong in include/game/<subsystem>.h)
-legacy_include            759   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
+legacy_include            758   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
 label_types                56   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
 label_funcs               916   # game function names in symbol_addrs.txt with a work-batch or file label
-label_files               642   # game .c file names with a work-batch label, fragment letter or fragment number
+label_files               641   # game .c file names with a work-batch label, fragment letter or fragment number
 d_refs                   1074   # references to D_XXXXXXXX placeholders
 raw_offset                 41   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
 ptr_casts                 177   # pointer casts (rough)

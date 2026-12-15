@@ -671,7 +671,7 @@ s32 func_001C3118(void) {
 
     if (work->mc_state == 0 && work->info_checked == 0) {
         if (work->slot_to_dir[work->active_slot] == -1) {
-            if (work->free_blocks < 100) {
+            if (work->free_blocks < MC_SAVE_SLOT_KB) {
                 return 30000;
             }
 
