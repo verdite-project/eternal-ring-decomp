@@ -78,20 +78,18 @@ void CureWaveSpell_SpawnCastSprites(void) {
     scale = effect_scale_one_vec4;
     color = D_00355D10;
     for (i = 0; i < 8; i++) {
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_08 = 0x2D;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_0C = 0xF;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_08 = 0x2D;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_0C = 0xF;
         scale.vec[0] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) + 0.25;
         scale.vec[1] = scale.vec[0] * 0.75;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_18 = 1;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_14 = 0;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_10 =
-                scale.vec[0] * 16.0f;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_18 = 1;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_14 = 0;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_10 = scale.vec[0] * 16.0f;
         pos[0] = (rand() % 640 + 1728) * 16;
         pos[1] = (rand() % 112 + 2272) * 16;
         pos[2] = 16777200.0f;
         pos[3] = 0.0f;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->tex0 =
-                0x6007E1859930B5C0ULL;
+        PARTICLE_SPAWN_PARAMS(sprite).tex0 = 0x6007E1859930B5C0ULL;
         effect_particle_extra.unk_00 = 0.001f;
         effect_particle_extra.unk_04 = 0.001f;
         effect_particle_extra.unk_08 = 0.999f;
@@ -102,19 +100,17 @@ void CureWaveSpell_SpawnCastSprites(void) {
     }
 
     for (i = 0; i < 32; i++) {
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_08 = 0x3C;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_0C = 0x14;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_08 = 0x3C;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_0C = 0x14;
         scale.vec[0] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.25 + 0.05;
         scale.vec[1] = scale.vec[0] * 0.75;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_18 = 1;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_14 = 0;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_10 =
-                scale.vec[0] * 64.0f;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_18 = 1;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_14 = 0;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_10 = scale.vec[0] * 64.0f;
         pos[0] = (rand() % 640 + 1728) * 16;
         pos[1] = (rand() % 64 + 2272) * 16;
         pos[2] = 16777200.0f;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->tex0 =
-                0x6007C8059D30B140ULL;
+        PARTICLE_SPAWN_PARAMS(sprite).tex0 = 0x6007C8059D30B140ULL;
         effect_particle_extra.unk_08 = 0.749999f;
         effect_particle_extra.unk_0C = 0.999999f;
         pos[3] = 0.0f;
@@ -138,18 +134,18 @@ void CureWaveSpell_SpawnSprites(void) {
     rot[3] = 1.0f;
     scale = effect_scale_one_vec4;
     color = D_00355D10;
-    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_08 = 0x3C;
-    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_0C = 0x1E;
+    PARTICLE_SPAWN_PARAMS(sprite).unk_08 = 0x3C;
+    PARTICLE_SPAWN_PARAMS(sprite).unk_0C = 0x1E;
     scale.vec[0] = 0.0f;
     scale.vec[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 3.0f + 1.0f;
-    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_10 = 0;
-    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_14 = 0;
+    PARTICLE_SPAWN_PARAMS(sprite).unk_10 = 0;
+    PARTICLE_SPAWN_PARAMS(sprite).unk_14 = 0;
     effect_particle_extra.unk_00 = 1e-06f;
-    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_18 = 0;
+    PARTICLE_SPAWN_PARAMS(sprite).unk_18 = 0;
     pos[2] = 16777200.0f;
     effect_particle_extra.unk_04 = 1e-06f;
     pos[3] = 0.0f;
-    PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->tex0 = 0x6007E105DD40B5A0ULL;
+    PARTICLE_SPAWN_PARAMS(sprite).tex0 = 0x6007E105DD40B5A0ULL;
     effect_particle_extra.unk_08 = 0.999999f;
     effect_particle_extra.unk_0C = 0.999999f;
     menu_spell_get_palette_color(color.vec, 3, 0.5f);

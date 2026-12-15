@@ -174,6 +174,6 @@ void HoverOrbSpell_Land(Spell *spell) {
     }
 
     func_0019D808(spell);
-    func_0019DD48(spell);
+    HoverOrbSpell_EmitSpirals(spell);
     func_0019E038(spell);
 }

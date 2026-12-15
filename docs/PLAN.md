@@ -10,12 +10,12 @@ The clean build and `make progress` give the following counts.
 
 | | functions | code bytes | |
 | --- | ---: | ---: | ---: |
-| game (`src/game/`) | 2,816 / 2,830 | 803,520 / 838,368 | 95.84% |
+| game (`src/game/`) | 2,817 / 2,830 | 804,272 / 838,368 | 95.93% |
 | Sony SDK, libc, libm, libgcc (`src/sce/`) | 775 / 779 | 136,572 / 138,716 | 98.45% |
-| overall | 3,591 / 3,609 | 940,092 / 977,084 | 96.21% |
+| overall | 3,592 / 3,609 | 940,844 / 977,084 | 96.29% |
 
 When the repository was taken over, 1,915 of the 2,830 game functions were matched, 274,296
-bytes or 32.7% of the game code. 14 game functions are left, 34,848 bytes; each has a row
+bytes or 32.7% of the game code. 13 game functions are left, 34,096 bytes; each has a row
 in [NEAR_MISSES.md](NEAR_MISSES.md). The [SDK list](SDK_NEAR_MISSES.md) covers
 4 functions and 2,144 bytes. There are 3 library drafts and a separate
 analysis of the cache write-back routine. Three of those SDK functions
@@ -91,7 +91,7 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 | 0x17BBB8-0x17C3D8 | talk/message window state (called from `main`) | `ui/hud_messages.c`, a legacy fragment | 0 |
 | 0x17C3D8-0x17DC30 | spell system core: steering, aimed-actor search, hit test, slot allocator, view-cone check, update loop | `item/spell_*.c`, `effect/spell_slot_alloc.c` | 0 |
 | 0x17DC30-0x181EF8 | spell kinds 0-9 and the first state of 0xA (init table at 0x34BB30, update table at 0x34BD68) | `ring/*_spell.c` | 0 |
-| 0x181EF8-0x1A8F58 | spell kinds 0xA onwards: per-kind states and the sprite/particle spawners | `ring/*.c`, `effect/trail_emitter.c`, `effect/burst_emitter.c`. 0x18C780-0x1962F4 is probably one retail file (a double literal sits inside the block of initialiser vectors that its spell functions copy), not merged | 2 |
+| 0x181EF8-0x1A8F58 | spell kinds 0xA onwards: per-kind states and the sprite/particle spawners | `ring/*.c`, `effect/trail_emitter.c`, `effect/burst_emitter.c`. 0x18C780-0x1962F4 is probably one retail file (a double literal sits inside the block of initialiser vectors that its spell functions copy), not merged | 1 |
 | 0x1A8F58-0x1B9C28 | spell kinds (seek, faction, bound, lasting, rank, burst, wheel, prism bolt, pillar, ...) and shared spell colour/spark helpers | one retail file, proven by one `.rodata` run of `Vec4` initialisers and doubles used across the whole range; today ~89 units (`ring/*.c`) that read those initialisers through `extern const` until they are joined | 0 |
 | 0x1B9C28-0x1BBC00 | player and actor state: screen status effects (pulse, poison wobble, damage flash), actor culling and range callbacks, the per-frame actor/player update called from `main`, player stat init, ring element bonuses, the two damage calculations | `libdev/actor_culling.c`, `libdev/player_stats.c`, ... (the `libdev` directory is a legacy label, not a subsystem) | 1 |
 | 0x1BBC00-0x1BCD68 | element power, overlay queue, level up, ring forging result rolls | `libdev/overlay_queue.c`, `libdev/level_up.c`, `ring/forge_roll.c` | 0 |
@@ -104,12 +104,12 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 
 ## What is left
 
-Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (14 functions, 34,848 bytes). Every one of
+Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (13 functions, 34,096 bytes). Every one of
 them has a draft and notes in the linked table.
 
 | state | functions | bytes |
 | --- | ---: | ---: |
-| near, within 12 instructions | 10 | 23,328 |
+| near, within 12 instructions | 9 | 22,576 |
 | near, further (including full drafts measured as "N off") | 2 | 4,888 |
 | exact, blocked by a rule | 2 | 6,632 |
 | exact, waiting on another function | 0 | 0 |
@@ -120,7 +120,7 @@ them has a draft and notes in the linked table.
   `Collision_MoveActors` and both stage rendering passes are in C.
   The [porting notes](PORTING.md) describe how they share data and which
   landing paths need further investigation.
-- **A few instructions off.** 10 drafts have a measured difference of 12 instructions
+- **A few instructions off.** 9 drafts have a measured difference of 12 instructions
   or fewer. Two instructions differ in func_001BA038.
   The rows describe the remaining differences in register allocation, store order and
   delay-slot scheduling. Check the compiler notes against the current headers before

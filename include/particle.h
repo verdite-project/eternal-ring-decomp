@@ -36,7 +36,7 @@ typedef struct {
 #define PARTICLE_CTRL_BITS(params) ((ParticleCtrlBits *)&(params)->ctrl)
 
 /* The spawn parameters as the screen sprite kind (0x35) reads them: the GS TEX0 register of the
-   sprite where the others keep life and fade (reached with PARTICLE_PARAMS_AS). */
+   sprite where the others keep life and fade. */
 typedef struct {
     u64 tex0;
     s32 unk_08;
@@ -47,7 +47,30 @@ typedef struct {
     u32 ctrl;
 } ParticleParamsSprite;
 
-#define PARTICLE_PARAMS_AS(params, type) ((type *)(params))
+/* The spiral particle copies the spawn flags and reads its mode from the top byte. */
+typedef struct {
+    u16 low;
+    u16 spawn_flags : 8;
+    u16 mode : 8;
+} ParticleSpiralControl;
+
+/* The second spiral kind turns the target scale into a per-frame step at spawn. */
+typedef struct {
+    s32 life;
+    s32 fade;
+    s32 radius_delay;
+    s32 scale_delay;
+    s32 scale_milli;
+    s32 target_scale_milli;
+    s32 unk_18;
+    ParticleSpiralControl control;
+} ParticleParamsSpiral;
+
+typedef union {
+    ParticleParams params;
+    ParticleParamsSprite sprite;
+    ParticleParamsSpiral spiral;
+} ParticleSpawnParams;
 
 /* The float spawn parameters that go with ParticleParams. */
 typedef struct {
@@ -546,7 +569,12 @@ typedef struct {
 /* The parameters the next particle effect spawns with. */
 extern const Vec4 particle_default_color;
 extern const Vec4 particle_default_scale;
-extern ParticleParams effect_particle_params;
+extern ParticleSpawnParams effect_particle_spawn;
+
+/* Access through the member's address to preserve the store order of the individual records. */
+#define PARTICLE_SPAWN_PARAMS(kind) (*(&effect_particle_spawn.kind))
+#define effect_particle_params PARTICLE_SPAWN_PARAMS(params)
+
 extern ParticleExtra effect_particle_extra;
 /* The particle pool. */
 extern Particle memory_work_buf_primary[0x200];

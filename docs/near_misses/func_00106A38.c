@@ -34,6 +34,8 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
     ModelOmdCursor source;
     sceVu0FVECTOR *uv;
     sceVu0FVECTOR *environment;
+    u16 norm_index;
+    u16 vert_index;
     s32 n;
     s32 w;
     s32 alpha;
@@ -296,8 +298,9 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             *dst.qw++ = area->prim_tag;
             do {
                 EE_PREFETCH(0, src.vert + 1);
+                norm_index = src.vert->norm_index;
                 screen = gfx_work_buffer + src.vert->vert_index;
-                VU0_COPY_SKY_VERTEX(dst.strip_vert, screen, &model_lit_colors[src.vert->norm_index]);
+                VU0_COPY_SKY_VERTEX(dst.strip_vert, screen, &model_lit_colors[norm_index]);
                 adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
                 if (adc != 0) {
                     dst.strip_vert->xyz[3] |= 0x8000;
@@ -340,8 +343,9 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
                 area->prim_tag.words[1] = ((strip->prim & 0x7FF) << 15) | 0x31204000;
                 *dst.qw++ = area->prim_tag;
                 do {
+                    vert_index = src.vert->vert_index;
                     EE_PREFETCH(0, src.vert + 1);
-                    screen = gfx_work_buffer + src.vert->vert_index;
+                    screen = gfx_work_buffer + vert_index;
                     VU0_COPY_ENV_VERTEX(dst.strip_vert, screen, &model_lit_colors[src.vert->norm_index],
                             environment + src.vert->norm_index);
                     dst.strip_vert->xyz[2] += 2000;

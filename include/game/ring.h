@@ -246,7 +246,7 @@ Spell *OrbSpell_FindNearestSpell(Spell *self, s32 team);
 void OrbSpell_EmitBeam(f32 *from, f32 *to);
 void Spell_EmitGyroRings(Spell *spell);
 void func_0019D808(Spell *spell);
-void func_0019DD48(Spell *spell);
+void HoverOrbSpell_EmitSpirals(Spell *spell);
 void func_0019E038(Spell *spell);
 void ChargeOrbSpell_Init(Spell *spell);
 void ChargeOrbSpell_Update(Spell *spell);

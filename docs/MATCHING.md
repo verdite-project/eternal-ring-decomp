@@ -639,12 +639,24 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   same load and mask (fold merges the two field comparisons into one masked load in the widest
   mode the record's alignment allows). A masked `ld`/`lw` test over several fields is the first
   sign of this.
-- **A byte self-store survives only through a bit-field.** `func_0019DD48` re-stores the top
+- **A bit-field can keep a byte self-store.** `HoverOrbSpell_EmitSpirals` re-stores the top
   byte of a particle's `ctrl` (`lbu` + `sb` of the same value); `p[3] = p[3]`, `|= 0` and
   `&= 0xFF` on a `u8` are all folded away. Through `PARTICLE_CTRL_BITS(params)->top` (an 8-bit
   bit-field over `ctrl`, `include/particle.h`) the load and store stay. Clearing that byte
   through the bit-field also schedules differently from a plain byte store; the bit-field form
   matched `Spell_EmitScaledBeam` (`beam_hit.c`).
+- **Reusing the timing locals across two spawns changes allocation.** In
+  `HoverOrbSpell_EmitSpirals` the second spawn clears the control word, reads its
+  mode byte, writes the lifetime and then writes the mode. With the accesses in
+  that order and literal timing arguments, the lifetime and mode occupy opposite
+  registers in four instructions. Sharing `lifetime` and `scale_delay` between
+  the two spawns reproduces all 188 instructions. The type 0x2A initializer
+  converts the target scale into a step over the remaining frames.
+- **A union member can change how other stores are scheduled.** The general,
+  sprite and spiral particle parameters occupy the same 32 bytes. Using the
+  sprite member directly changed all eight sprite units that used the old
+  parameter cast. Access through the member's address in `PARTICLE_SPAWN_PARAMS`
+  preserved their code and allowed the casts to be removed.
 - **A unit's local-initialiser rodata can break the link order.** `TrackSpell_EmitOrbitSparks` builds an
   `s32[4]` local from a table in `.rodata` that retail places before an earlier unit's strings;
   as an initialiser in `target_hit.c` the carve fails with "units are in different orders in

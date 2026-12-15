@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
 #include "sdk/math.h"
@@ -107,7 +106,81 @@ void func_0019D808(Spell *spell) {
     Particle_Spawn(1, 0x10, pos, rot, size.vec, color.vec);
 }
 
-INCLUDE_ASM(func_0019DD48);
+static inline void Particle_SetSpiralBurstInline(s32 life, u8 mask, s32 delay) {
+    /* Keep the control clear and lifetime store in order. */
+    volatile ParticleParams *params = &effect_particle_params;
+    ParticleSpiralControl *control = &effect_particle_spawn.spiral.control;
+    /* The mode write must follow the lifetime store even with a zero mask. */
+    volatile ParticleSpiralControl *dest = control;
+    u8 mode;
+
+    params->ctrl = 0;
+    mode = control->mode | mask;
+    params->life = life;
+    dest->mode = mode;
+    PARTICLE_SPAWN_PARAMS(spiral).scale_delay = delay;
+    PARTICLE_SPAWN_PARAMS(spiral).radius_delay = 0;
+}
+
+void HoverOrbSpell_EmitSpirals(Spell *spell) {
+    f32 unused[4]; /* The identity vector is initialized but never read. */
+    f32 rot[4];
+    Vec4 size;
+    Vec4 color;
+    f32 *pos;
+    s32 lifetime;
+    s32 scale_delay;
+    s32 scale_index;
+
+    memset(unused, 0, sizeof(unused));
+    unused[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    size = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    if (spell->timer < 46) {
+        effect_particle_extra.unk_00 = 128.0f;
+        lifetime = 60;
+        scale_delay = 40;
+        PARTICLE_SPAWN_PARAMS(spiral).life = lifetime;
+        PARTICLE_SPAWN_PARAMS(spiral).radius_delay = 40;
+        PARTICLE_SPAWN_PARAMS(spiral).scale_delay = scale_delay;
+        Particle_SetSpawnControlInline(0);
+        pos = spell->pos;
+        effect_particle_extra.unk_04 = spell->pos[0];
+        effect_particle_extra.unk_08 = spell->pos[2];
+        effect_particle_extra.unk_0C = PI / 32.0f;
+        effect_particle_extra.unk_10 = -10.0f;
+        effect_particle_extra.color[0] = -0.2f;
+        effect_particle_extra.color[1] = -10.0f;
+        effect_particle_extra.color[2] = 0.0f;
+        size.vec[0] = size.vec[1] = size.vec[2] = 2.0f;
+        rot[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+        Particle_Spawn(0x22, 0x29, pos, rot, &size, &color);
+        if ((f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) > 0.3f) {
+            return;
+        }
+
+        lifetime = 45;
+        scale_delay = 30;
+        Particle_SetSpiralBurstInline(lifetime, 0, scale_delay);
+        scale_index = rand() % 3;
+        effect_particle_extra.unk_00 = size.vec[0] * 0.5f * 20.0f;
+        effect_particle_extra.unk_04 = spell->pos[0];
+        effect_particle_extra.unk_08 = spell->pos[2];
+        effect_particle_extra.unk_10 = -5.0f;
+        effect_particle_extra.unk_0C = PI / 8.0f;
+        effect_particle_extra.color[1] = 0.0f;
+        effect_particle_extra.color[0] = -0.1f;
+        effect_particle_extra.color[2] = 0.0f;
+        PARTICLE_SPAWN_PARAMS(spiral).scale_milli = (scale_index + 5) * 1000;
+        PARTICLE_SPAWN_PARAMS(spiral).target_scale_milli =
+                PARTICLE_SPAWN_PARAMS(spiral).scale_milli >> 2;
+        rot[0] = HALF_PI - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 8.0f);
+        rot[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+        Particle_Spawn(0x1F, 0x2A, pos, rot, &size, &color);
+    }
+}
 
 void func_0019E038(Spell *spell) {
     f32 pos[4];

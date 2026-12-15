@@ -60,21 +60,19 @@ void MinorHealSpell_SpawnSprites(void) {
     scale = effect_scale_one_vec4;
     color = D_00355D10;
     for (i = 0; i < 16; i++) {
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_08 = 0x3C;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_0C = 0x14;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_08 = 0x3C;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_0C = 0x14;
         scale.vec[0] = (f32)((rand() & 0xFFFF) * (1.0f / 65536.0f)) * 0.25 + 0.05;
         scale.vec[1] = scale.vec[0] * 0.75;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_18 = 1;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_14 = 0;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_10 =
-                scale.vec[0] * 64.0f;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_18 = 1;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_14 = 0;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_10 = scale.vec[0] * 64.0f;
         /* A random point on screen, in GS coordinates (12.4 fixed point). */
         pos[0] = (rand() % 640 + 1728) * 16;
         pos[1] = (rand() % 64 + 2272) * 16;
         pos[2] = 16777200.0f;
         pos[3] = 0.0f;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->tex0 =
-                0x6007C8059D30B140ULL;
+        PARTICLE_SPAWN_PARAMS(sprite).tex0 = 0x6007C8059D30B140ULL;
         effect_particle_extra.unk_08 = 0.749999f;
         effect_particle_extra.unk_0C = 0.999999f;
         effect_particle_extra.unk_00 = 0.5f;

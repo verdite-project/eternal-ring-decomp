@@ -13,7 +13,7 @@ Rule 22 of [AGENTS.md](../AGENTS.md) keeps unfinished code in this directory.
 
 ## Reading the table
 
-All 14 game drafts were compiled again with the current shared headers on
+All 13 game drafts were compiled again with the current shared headers on
 2026-12-14. The separate [SDK report](SDK_NEAR_MISSES.md) accounts for
 the remaining 4 library functions. No previous match was lost in the
 clean build.
@@ -35,7 +35,7 @@ clean build.
 
 The initial pass started with 158 unmatched game functions and matched nine.
 The subsequent pass started at 2,681 game functions and 762 SDK functions in
-C. It added 135 game functions and 13 SDK functions. The table below
+C. It added 136 game functions and 13 SDK functions. The table below
 reflects the combined result.
 
 ## Trying a draft
@@ -69,7 +69,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x104D48 | `func_00104D48` | 5,348 | `gfx/model_gif_draw.c` | near 8 of 1,337 (9 aligned) | The C texture copy and clip load still differ. An isolated exact link used two EE transfer instructions outside the permitted VU0 helper list. | [func_00104D48.c](near_misses/func_00104D48.c) [notes](near_misses/func_00104D48.md) [headers](near_misses/func_00109FD8.headers.diff) |
 | 0x106230 | `func_00106230` | 2,052 | `gfx/model_gif_draw.c` | near 3 of 513 (2 aligned) | Only the screen clip load and the two instructions updating the clip history are out of order. | [func_00106230.c](near_misses/func_00106230.c) [notes](near_misses/func_00106230.md) [headers](near_misses/func_00109FD8.headers.diff) |
-| 0x106A38 | `func_00106A38` | 4,136 | `gfx/model_gif_draw.c` | near 198 of 1,034 (2 short, 34 aligned) | The part and link table loads agree. Retail forms an unused environment address in the first pass and computes its base again in the second. | [func_00106A38.c](near_misses/func_00106A38.c) [notes](near_misses/func_00106A38.md) [headers](near_misses/func_00109FD8.headers.diff) |
+| 0x106A38 | `func_00106A38` | 4,136 | `gfx/model_gif_draw.c` | near 195 of 1,034 (2 short, 30 aligned) | The index loads agree. The buffer bases are in a different order. Retail computes an unused environment address in the first pass and forms the base again in the second. | [func_00106A38.c](near_misses/func_00106A38.c) [notes](near_misses/func_00106A38.md) [headers](near_misses/func_00109FD8.headers.diff) |
 
 ## 0x109FD8-0x110CB0: Graphics: fogged strip and sky draws, screen overlays, particle draw, VU0 projection, GS state setters
 
@@ -108,7 +108,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x19B6D0 | `func_0019B6D0` | 308 | `ring/aura_spell.c` | near 8 of 77 | Orbiter now uses its timer slot in the four-ring array. The compiler adds the slot displacement to the pointer early and exchanges the two saved registers. | [func_0019B6D0.c](near_misses/func_0019B6D0.c) [notes](near_misses/func_0019B6D0.md) |
-| 0x19DD48 | `func_0019DD48` | 752 | `ring/spell_bank.c` | near 5 of 188 | Ordering the top byte read and particle lifetime leaves five positions different. | [func_0019DD48.c](near_misses/func_0019DD48.c) [notes](near_misses/func_0019DD48.md) |
 
 ## 0x1B9C28-0x1BCD68: Player and actor state, stats, damage, ring forging
 

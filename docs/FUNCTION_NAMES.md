@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 330 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 331 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 462 |
 | 1 | subsystem clear, exact role guessed | 120 |
 | 0 | best guess | 1753 |
@@ -965,6 +965,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00198368` | `func_00198368` - -> `ProtectSpell_SpawnSprite` 3 | ProtectSpell_Update calls this on the offset 32-frame cycle to spawn a screen sprite with palette colour one. |
 | 2026-12-14 | `001BFF20` | `script_op_clear_camera_offset` 0 -> `ScriptOp_ClearAuraTimers` 3 | Script opcode 0x8F clears the four player aura timers and then clears the command opcode. |
 | 2026-12-14 | `001BE9C0` | `script_op_set_camera_params` 0 -> `ScriptOp_SetStageLayerAndCamera` 3 | Opcode 0x6C selects the texture table and active stage layer from its first argument, then sets camera position and two rotation components. |
+| 2026-12-14 | `0019DD48` | `func_0019DD48` - -> `HoverOrbSpell_EmitSpirals` 3 | HoverOrbSpell_Land calls it during landing and it spawns type 0x29 and occasionally 0x2A at the orb position, both dispatched to spiral rise callbacks. |
 
 ## Functions
 
@@ -2982,6 +2983,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019D5C0` | ring_cast_f_probe_max_height | 0 | inherited from the handover, not reviewed |
 | `0019D620` | player_w50_d_emit_dual_burst | 0 | inherited from the handover, not reviewed |
 | `0019D7A8` | Spell_BankWithTurn | 3 | Sets rot[2] to 0.9 of itself plus twice the wrapped yaw change since the last frame, and keeps the yaw for the next. |
+| `0019DD48` | HoverOrbSpell_EmitSpirals | 3 | HoverOrbSpell_Land calls it during landing and it spawns type 0x29 and occasionally 0x2A at the orb position, both dispatched to spiral rise callbacks. |
 | `0019E1D0` | ring_cast_f_place_target_a | 0 | inherited from the handover, not reviewed |
 | `0019E3B0` | ring_cast_f_snap_to_ground_a | 0 | inherited from the handover, not reviewed |
 | `0019E438` | ring_cast_f_calc_rear_offset | 0 | inherited from the handover, not reviewed |
