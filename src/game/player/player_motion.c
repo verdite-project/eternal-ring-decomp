@@ -46,7 +46,7 @@ void Player_FallToFloor(void) {
                                                              : 40.0f);
                 over = player_render_work.fall_frames - 16;
                 if (over > 0) {
-                    game_work_state.unk_282 += over * over / 16;
+                    game_work_state.fall_damage += over * over / 16;
                 }
             } else {
                 player_render_work.eye_height_offset = player_render_work.floor_height;

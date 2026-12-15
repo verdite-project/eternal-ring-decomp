@@ -4,7 +4,7 @@ Where the matching decompilation of Eternal Ring (`SLUS_200.15`) stands, what is
 decisions the maintainers still have to make. The per-function detail is in
 [NEAR_MISSES.md](NEAR_MISSES.md); the rules for new code are in [AGENTS.md](../AGENTS.md).
 
-## State (2026-12-14)
+## State (2026-12-15)
 
 The clean build and `make progress` give the following counts.
 
@@ -73,7 +73,7 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 | 0x109FD8-0x110CB0 | fogged strip draws and sky draw, model packet bone binders, light matrix, afterimage and letterbox overlays, particle draw, frame backup, VU0 projection and model cull tests, GS state setters | `gfx/model_strip_draw.c`, `gfx/model_packet_bones.c`, `gfx/light_matrix.c`, `gfx/screen_overlay.c`, `effect/particle_draw.c`, `gfx/frame_backup.c`, `gfx/model_cull.c`, `gfx/model_vmd_cull.c`, `gfx/gs_state.c` (one retail file with its neighbour: consecutive `.bss` packet buffers) | 2 |
 | 0x110CB0-0x115CE8 | time-of-day light, TM2 and texture table upload, animation pack/clip binding, model animation steps, part marker search, model shadow pass, model packet colour and mirror edits | `core/time_of_day_light.c`, `gfx/texture_upload.c`, `gfx/anim_clip_bind.c`, `gfx/anim_pack_bind.c`, `gfx/model_anim.c`, `gfx/model_shadow.c`, `gfx/model_packet_edit.c`, legacy `gfx/tex_ops_*.c` | 0 |
 | 0x115CE8-0x119FE0 | GS VRAM rectangle copies, stage load, stage model setup and shadow lists, frame draw with fades, stage colours and matrices, model slot arrays, stage model init, shadow receiver pass | `gfx/vram_copy.c`, `core/stage_main.c`, `core/stage_scene.c`, `core/stage_models.c`, `core/stage_shadows.c` (boundaries unproven) | 0 |
-| 0x119FE0-0x11E488 | the player's first-person controller: the per-frame update called from `main` (input, turning, walking, ring select bar, casting, camera), angle-step helpers, an unreferenced free-fly camera, walk cycle, fall and climb to the floor, platform and camera recoil, weapon model step, death camera; then the two player collision movers chosen per stage | `player/player_control.c` (0x119FE0-0x11C518), legacy `core/core_w33_h.c`, `player/player_motion.c` (0x11C620-0x11CE58), `core/actor_targets.c`, then the player movers in `collision/movement.c` from 0x11CF80 | 2 |
+| 0x119FE0-0x11E488 | the player's first-person controller: the per-frame update called from `main` (input, turning, walking, ring select bar, casting, camera), angle-step helpers, an unreferenced free-fly camera, walk cycle, fall and climb to the floor, platform and camera recoil, weapon model step, death camera; then the two player collision movers chosen per stage | `player/player_control.c` (0x119FE0-0x11C518), `player/platform_camera.c`, `player/player_motion.c` (0x11C620-0x11CE58), `core/actor_targets.c`, then the player movers in `collision/movement.c` from 0x11CF80 | 2 |
 | 0x11E488-0x122FD8 | the two per-frame actor collision movers, the player's weapon swing against the actors, floor height and player passes over the stage hit meshes, the stage actor and prop drops, sphere-triangle test | the rest of `collision/movement.c` (0x11E488-0x120C78), legacy `core/core_w33_i.c`, `collision/collision_queries.c` (0x120DA0-0x122988), legacy `core/core_w45_h.c`, `collision/sphere_triangle.c` (boundaries unproven) | 1 |
 | 0x122FD8-0x12532C | collision geometry tests (result record in the scratchpad at 0x70000000, VU0 macros), the look-at target picker and item pickup; two are called from `main` | `collision/triangle_tests.c`, `collision/range_xz.c`, `collision/segment_cylinder.c`, `player/item_pickup.c`, legacy fragments | 0 |
 | 0x125330-0x128A04 | per-stage hooks: init table at 0x32F080, update table at 0x32F210, draw hooks at 0x32F3A0; the orb ceremony timeline steps | `map/stage_*.c`; the legacy neighbours named `core_w32_d`, `gfx_*`, `entity_act_a*` are stage hooks too | 0 |
@@ -195,14 +195,14 @@ The remaining structural work is tracked separately from function coverage.
 1. **Merge the legacy fragment files into retail files**, by the evidence above (`tools/unit.py
    merge`), renaming each merged file for what it holds and moving it to the right directory.
    The counts below are held to the floors in `config/lint_floors.txt`.
-   - `legacy_include` 760: `#include`s of a per-file header under `src/game` (a merged unit
+   - `legacy_include` 759: `#include`s of a per-file header under `src/game` (a merged unit
      includes only `include/` headers);
-   - `label_files` 643: game `.c` file names with a work-batch label, fragment letter or number;
-   - `label_funcs` 918: game function names in `config/symbol_addrs.txt` with a work-batch or
+   - `label_files` 642: game `.c` file names with a work-batch label, fragment letter or number;
+   - `label_funcs` 916: game function names in `config/symbol_addrs.txt` with a work-batch or
      file label (each needs a real name with evidence, or `func_<ADDR>`);
    - `d_refs` 1,074: references to `D_<ADDR>` data placeholders.
 2. **Name the data**: 451 of 1,439 game globals have names (`make progress`, readability).
-3. **Remove the per-file headers** under `src/game` (251 left, `game_headers_in_src`) by moving
+3. **Remove the per-file headers** under `src/game` (250 left, `game_headers_in_src`) by moving
    each record and prototype to its subsystem header.
 4. **Data ownership**: define every data object in the C file that owns it, in retail order
    (rule 10), and the four VU1 microprograms in the ELF's `.DVP.overlay` sections, so that the

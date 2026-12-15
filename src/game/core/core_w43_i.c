@@ -12,10 +12,10 @@ void core_w43_i_init_player_render(void) {
     player_render_work.height = 150.0f;
     player_render_work.eye_height_offset = zero_val;
     player_render_work.floor_height = zero_val;
-    player_render_work.unk_170 = 0;
-    player_render_work.unk_C3 = 0;
+    player_render_work.death_frames = 0;
+    player_render_work.platform_active = 0;
     player_render_work.platform_actor = NULL;
-    player_render_work.unk_166 = 0;
+    player_render_work.stage_floor_index = 0;
     Memory_ZeroWords(&player_render_work.cam_path, 0x10);
     core_w43_i_reset_camera_vectors();
     sceVu0CopyMatrix(player_render_work.camera_matrix, identity_matrix);

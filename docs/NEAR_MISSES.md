@@ -14,7 +14,7 @@ Rule 22 of [AGENTS.md](../AGENTS.md) keeps unfinished code in this directory.
 ## Reading the table
 
 All 13 game drafts were compiled again with the current shared headers on
-2026-12-14. The separate [SDK report](SDK_NEAR_MISSES.md) accounts for
+2026-12-15. The separate [SDK report](SDK_NEAR_MISSES.md) accounts for
 the remaining 4 library functions. No previous match was lost in the
 clean build.
 
@@ -82,8 +82,8 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x11CF80 | `func_0011CF80` | 2,652 | `collision/movement.c` | near 7 of 663 | The health update now agrees. Register choices still differ in the floor-kind tests. An actor-only landing can leave the floor model unset. | [func_0011CF80.c](near_misses/func_0011CF80.c) [notes](near_misses/func_0011CF80.md) |
-| 0x11D9E0 | `func_0011D9E0` | 2,728 | `collision/movement.c` | near 7 of 682 | The health update now agrees. Register choices still differ in the floor-kind tests. An actor-only landing can leave the floor model unset. | [func_0011D9E0.c](near_misses/func_0011D9E0.c) [notes](near_misses/func_0011D9E0.md) |
+| 0x11CF80 | `func_0011CF80` | 2,652 | `collision/movement.c` | near 7 of 663 | The health update now agrees. Register choices still differ in the floor-kind tests. A stage 90 test reached the platform check with no floor model. | [func_0011CF80.c](near_misses/func_0011CF80.c) [notes](near_misses/func_0011CF80.md) |
+| 0x11D9E0 | `func_0011D9E0` | 2,728 | `collision/movement.c` | near 7 of 682 | The health update now agrees. Register choices still differ in the floor-kind tests. A stage 11 test reached the platform check with no floor model. | [func_0011D9E0.c](near_misses/func_0011D9E0.c) [notes](near_misses/func_0011D9E0.md) |
 
 ## 0x11E488-0x122FD8: Actor collision movers, actor and player hit tests, floor queries over the stage hit meshes
 

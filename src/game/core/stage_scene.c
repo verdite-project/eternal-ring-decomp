@@ -289,7 +289,7 @@ void Stage_DrawTranslucentModelsAndOverlays(s32 stage_id) {
     /* Retail assumes an integer return before the death camera check. */
     CALL_UNPROTOTYPED(s32, GsState_SetTest, (s32, s32, s32, s32, s32, s32, s32, s32, s32))(
             1, 2, 0xFF, 1, 0, 0, 1, 1, 1);
-    if (player_render_work.unk_170 != 0) {
+    if (player_render_work.death_frames != 0) {
         game_work_state.clock_pause_b = 1;
         game_work_state.fade_mode = 3;
     }

@@ -462,7 +462,7 @@ void func_00121720(void) {
                     if (COLLISION_RESULT->hit != 0 && COLLISION_RESULT->point[1] < floor) {
                         floor = COLLISION_RESULT->point[1];
                         kind = entry->color[2];
-                        player_render_work.unk_166 = i;
+                        player_render_work.stage_floor_index = i;
                         landed = 1;
                     }
 
@@ -583,8 +583,8 @@ void func_00121720(void) {
             CALL_UNPROTOTYPED(s32, Player_FallToFloor, (void))();
             if (kind == 1 && -50.0f < player_render_work.eye_height_offset -
                                               player_render_work.floor_height) {
-                game_work_state.unk_282 = game_work_state.max_hp;
-                player_render_work.unk_163 = kind;
+                game_work_state.fall_damage = game_work_state.max_hp;
+                player_render_work.floor_kind = kind;
                 player_render_work.unk_164 = 0x7FFF;
             }
         } else if (floor < player_render_work.eye_height_offset) {
@@ -603,8 +603,8 @@ void func_00121720(void) {
     game_camera.pos[0] = pos[0];
     game_camera.pos[2] = pos[2];
     game_work_state.cur_area =
-            stage_model_slots[player_render_work.unk_166].info->flags.fields.area;
-    game_work_state.unk_270 = 0xFF;
+            stage_model_slots[player_render_work.stage_floor_index].info->flags.fields.area;
+    game_work_state.previous_area = 0xFF;
     Stage_CullModelsByArea(current_stage_id);
 }
 

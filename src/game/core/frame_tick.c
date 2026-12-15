@@ -13,8 +13,8 @@ void GameLoop_BeginFrame(void) {
     game_work_state.pending_damage = 0;
     player_render_work.interaction_target = NULL;
     player_render_work.pickup_source = 0;
-    game_work_state.unk_282 = game_work_state.unk_28C;
-    game_work_state.unk_28C = 0;
+    game_work_state.fall_damage = game_work_state.carried_damage;
+    game_work_state.carried_damage = 0;
     n = stage_control->active_slots;
     actor = active_actor_slots;
     for (i = 0; i < n; i++) {

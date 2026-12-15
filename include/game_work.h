@@ -88,14 +88,14 @@ typedef struct {
     s8 unk_26C;
     s8 menu_request; /* a menu screen the main loop runs until it closes (1 menu, 0xA shop) */
     s16 active_item; /* the selected item id; cleared when its count drops to zero */
-    s16 unk_270;
+    s16 previous_area;
     s16 status_timers[8]; /* per status effect (0 = poison); nonzero while it lasts */
-    u16 unk_282; /* takes unk_28C each frame */
+    u16 fall_damage; /* landing and floor damage added to pending_damage */
     s8 dialog_trigger;
     s8 walk_exp_countdown; /* walk cycles left until the next experience point (mode flag 0x800) */
     u8 pad_286[2];
     u32 accessory_flags;
-    u16 unk_28C;
+    u16 carried_damage; /* copied into fall_damage and cleared at frame start */
     s16 dialog_id;
     s32 unk_290;
     s8 overlay_queue[4];
@@ -136,7 +136,7 @@ typedef enum {
 typedef struct PlayerRenderWork {
     sceVu0FMATRIX camera_matrix;
     f32 anchor_pos[4];
-    u8 pad_50[0x10];
+    f32 anchor_rot[4];
     f32 fly_velocity[4];
     f32 fog_scroll_delta[3];
     u8 pad_7C[4];
@@ -148,7 +148,7 @@ typedef struct PlayerRenderWork {
     u8 pad_C0;
     u8 swings_left;
     u8 pad_C2;
-    u8 unk_C3;
+    u8 platform_active; /* apply the platform displacement after moving the player */
     u8 unk_C4;
     u8 falling; /* set while the feet drop towards floor_height */
     u8 climbing; /* set while the feet rise to floor_height */
@@ -175,12 +175,12 @@ typedef struct PlayerRenderWork {
     u8 pickup_index;
     u8 pickup_source;
     u8 pickup_frame;
-    u8 unk_163;
+    u8 floor_kind; /* selects the death sound and can suppress the Sacrifice ring */
     s16 unk_164;
-    u16 unk_166;
+    u16 stage_floor_index; /* stage model supplying cur_area even when a prop is closer */
     u8 pad_168[4];
     s32 input_lock_frames;
-    u16 unk_170;
+    u16 death_frames; /* selects the death camera while nonzero */
     u8 accessory_id; /* the equipped accessory, 0 for none */
     u8 pad_173;
     s32 mask_174;

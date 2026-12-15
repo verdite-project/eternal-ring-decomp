@@ -191,7 +191,7 @@ load_stage:
 
         /* Retail assumes an integer return before checking for a stage change. */
         CALL_UNPROTOTYPED(s32, Display_SwapBuffers, (void))();
-        if (game_work_state.cam_anchor_flag_b == 1 && player_render_work.unk_170 == 0) {
+        if (game_work_state.cam_anchor_flag_b == 1 && player_render_work.death_frames == 0) {
             break;
         }
 

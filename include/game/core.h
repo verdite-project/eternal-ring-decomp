@@ -144,8 +144,6 @@ void core_w32_d_noop_a(void);
 void core_w32_d_noop_b(void);
 void core_w32_d_load_stage_model_pair(void);
 void core_w32_d_load_stage_model_slot_12(void);
-void core_w33_h_apply_platform_delta(void);
-void core_w33_h_decay_camera_recoil(void);
 void core_w33_i_noop(void);
 s32 core_w33_i_check_bone_player_hit(
         ModelInstance *actor, s32 bone_id, s32 mode, f32 radius, f32 height);

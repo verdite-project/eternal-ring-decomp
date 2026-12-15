@@ -4,11 +4,11 @@
 extern_in_c                47   # `extern` declarations in a .c file (a kept one, with its reason above, is info)
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
-game_headers_in_src       251   # header files under src/game (they belong in include/game/<subsystem>.h)
-legacy_include            760   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
+game_headers_in_src       250   # header files under src/game (they belong in include/game/<subsystem>.h)
+legacy_include            759   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
 label_types                56   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
-label_funcs               918   # game function names in symbol_addrs.txt with a work-batch or file label
-label_files               643   # game .c file names with a work-batch label, fragment letter or fragment number
+label_funcs               916   # game function names in symbol_addrs.txt with a work-batch or file label
+label_files               642   # game .c file names with a work-batch label, fragment letter or fragment number
 d_refs                   1074   # references to D_XXXXXXXX placeholders
 raw_offset                 41   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
 ptr_casts                 177   # pointer casts (rough)
@@ -21,7 +21,7 @@ asm_in_c                    4   # game .c files with inline asm (asm belongs in 
 asm_in_h                    0   # header asm outside the policy (a #define'd asm("..." : ...) with a VU0 instruction, or the named EE_PREFETCH pref macro)
 preproc_if                  3   # #if/#ifdef/#ifndef/#elif in game code (include guards excepted)
 nonmatching                 0   # NONMATCHING anywhere
-comment_addr              502   # comments with an address (0x00XXXXXX)
+comment_addr              501   # comments with an address (0x00XXXXXX)
 comment_m2c                 0   # comments mentioning m2c
 comment_match_word          3   # comments saying match/matches/matching/matched (other than `// match:`)
 comment_match_colon        23   # old-style `// match:` comments

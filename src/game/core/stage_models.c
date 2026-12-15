@@ -45,7 +45,7 @@ void Stage_CullModelsByArea(s32 stage_id) {
     u16 slot_count;
 
     (void)stage_id;
-    if (game_work_state.cur_area == game_work_state.unk_270) {
+    if (game_work_state.cur_area == game_work_state.previous_area) {
         return;
     }
 

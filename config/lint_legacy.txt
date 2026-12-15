@@ -73,8 +73,6 @@ src/game/core/core_w29_a.h
 src/game/core/core_w32_d.c
 src/game/core/core_w32_d.h
 src/game/core/core_w32_d2.c
-src/game/core/core_w33_h.c
-src/game/core/core_w33_h.h
 src/game/core/core_w33_i.c
 src/game/core/core_w33_i.h
 src/game/core/core_w43_i.c

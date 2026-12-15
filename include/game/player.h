@@ -119,6 +119,8 @@ void Player_PoisonWobble(s32 draw);
 void Player_StepWeaponModel(void);
 void func_0011CF80(void);
 void func_0011D9E0(void);
+void Player_ApplyPlatformDelta(void);
+void Player_DecayCameraRecoil(void);
 void Player_FallToFloor(void);
 void Player_ClimbToFloor(void);
 #endif

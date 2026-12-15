@@ -208,7 +208,7 @@ next:
         slot++;
     }
 
-    game_work_state.pending_damage += game_work_state.unk_282;
+    game_work_state.pending_damage += game_work_state.fall_damage;
     if (game_work_state.clock_pause_b == 0) {
         if (game_work_state.damage_flash == 0) {
             strength = (s16)game_work_state.pending_damage;
@@ -235,7 +235,7 @@ next:
     }
 
     if (game_work_state.cur_hp <= 0) {
-        if ((game_work_state.accessory_flags & ACCESSORY_SACRIFICE) && player_render_work.unk_163 == 0) {
+        if ((game_work_state.accessory_flags & ACCESSORY_SACRIFICE) && player_render_work.floor_kind == 0) {
             sound_ops_a_play_se_simple(0x21, 0x3C007F);
             game_work_state.cur_hp = game_work_state.max_hp;
             game_work_state.cur_mp = game_work_state.max_mp;
@@ -253,18 +253,18 @@ next:
             Ring_UpdateAccessoryFlags();
         } else {
             game_work_state.cur_hp = 0;
-            player_render_work.unk_170++;
+            player_render_work.death_frames++;
         }
     }
 
-    if (player_render_work.unk_170 != 0) {
+    if (player_render_work.death_frames != 0) {
         game_work_state.fade_mode = 3;
-        if (player_render_work.unk_170 == 1) {
-            if (player_render_work.unk_163 == 0) {
+        if (player_render_work.death_frames == 1) {
+            if (player_render_work.floor_kind == 0) {
                 sound_ops_a_play_se_simple(0x1E, 0x3C007F);
-            } else if (player_render_work.unk_163 == 1) {
+            } else if (player_render_work.floor_kind == 1) {
                 sound_ops_a_play_se_simple(0x20, 0x3C007F);
-            } else if (player_render_work.unk_163 == 2) {
+            } else if (player_render_work.floor_kind == 2) {
                 sound_ops_a_play_se_simple(0x1F, 0x3C007F);
             }
 

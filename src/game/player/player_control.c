@@ -68,7 +68,7 @@ void Player_UpdateControls(void) {
         player_render_work.input_lock_frames--;
     }
 
-    if (player_render_work.unk_170 != 0) {
+    if (player_render_work.death_frames != 0) {
         Player_StepDeathCamera();
 
         return;
@@ -580,7 +580,7 @@ moved:
                 }
             }
         } else {
-            core_w33_h_decay_camera_recoil();
+            Player_DecayCameraRecoil();
         }
     }
 
@@ -674,8 +674,8 @@ moved:
         }
     }
 
-    if (player_render_work.unk_C3 != 0) {
-        core_w33_h_apply_platform_delta();
+    if (player_render_work.platform_active != 0) {
+        Player_ApplyPlatformDelta();
     }
 
     if (game_work_state.clock_pause_b == 0) {

@@ -177,7 +177,7 @@ port and card slot and supplied five different return codes.
 | --- | --- |
 | [Title fade](near_misses/func_00101F20.md) | The four untextured triangles still copy texture arguments from unwritten stack storage into their packets. A host renderer should supply defined inputs for unused fields. |
 | [Side-filtered actor movement](near_misses/func_0011E488.md) | A constructed stage 11 step passed actor culling and landed on prop 2 without a floor kind. The port must define a fallback for prop-only landings while preserving the previous kind when the stage already supplied one. |
-| [Player movement](near_misses/func_0011CF80.md) and [alternate movement](near_misses/func_0011D9E0.md) | An actor can set the landing flag without setting the floor model. The platform check can then read an unwritten stack slot. |
+| [Player movement](near_misses/func_0011CF80.md) and [alternate movement](near_misses/func_0011D9E0.md) | An actor can set the landing flag without setting the floor model. The [platform check](#platform-contact) and the next camera adjustment both need a valid model. |
 | [Ring selection](near_misses/func_00171D38.md) | Two paths can index equipped rings without first setting the list index. The caller's saved value is an address. |
 | [Drop position](near_misses/func_001BA038.md) | The secondary drop calculation can read an uninitialised height. A successful spawn overwrites the position. |
 
@@ -192,6 +192,31 @@ The entire ROM still compared equal. A second link that also included
 the title draft differed only at the four words from 0x102D50 through
 0x102D5C. Neither test executed those drafts. All four functions remain
 in assembly in the verified build.
+
+## Platform contact
+
+`Player_UpdateControls` checks `platform_active` immediately after moving
+the player. When it is set, [Player_ApplyPlatformDelta](../src/game/player/platform_camera.c)
+reads `platform_actor->pos` without a null check. It adds the difference
+from `anchor_pos` to the camera, adds the vertical part to the eye height
+and refreshes the anchor. The movers also save `anchor_rot` on a change
+of model. This helper uses only the position.
+
+The player movers can accept an actor top without a stage or prop mesh.
+Both then set `platform_active` when the remaining vertical gap is under
+80 units. Simply initialising the local model pointer to null still
+leaves a possible null dereference in the camera update. A port needs
+to decide whether to follow the actor or skip platform tracking on that
+path. Keep the stage floor index separate. It selects the area even when
+a closer prop supplies the platform.
+
+In the [stage 90](near_misses/func_0011CF80.md#movement-test) and
+[stage 11](near_misses/func_0011D9E0.md#movement-test) checks, the player
+reached that flag assignment before the test intercepted the missing
+pointer. With a mesh instead, moving the model by (3, 2, −1) moved the
+camera by the same amount and raised the eye coordinate by two. A second
+call without further motion left both unchanged. The [damage check](near_misses/func_001BA038.md#floor-damage-and-sacrifice)
+covers the separate 50-unit threshold and the Sacrifice ring.
 
 ## Stage collision selection
 

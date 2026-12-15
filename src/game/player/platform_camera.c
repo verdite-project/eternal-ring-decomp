@@ -1,10 +1,9 @@
-/* Player platform delta application and camera recoil decay helpers (0x0011C518 - 0x0011C61B). */
 #include "common.h"
-#include "core/core_w33_h.h"
-#include "game/core.h"
+#include "game_work.h"
 #include "game/math.h"
+#include "game/player.h"
 
-void core_w33_h_apply_platform_delta(void) {
+void Player_ApplyPlatformDelta(void) {
     f32 delta[8];
     f32 *actor_pos;
 
@@ -15,7 +14,7 @@ void core_w33_h_apply_platform_delta(void) {
     Vector_Copy(player_render_work.anchor_pos, actor_pos);
 }
 
-void core_w33_h_decay_camera_recoil(void) {
+void Player_DecayCameraRecoil(void) {
     f32 abs_recoil;
 
     player_render_work.fog_scroll_delta[0] = 0.0f;

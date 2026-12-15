@@ -6,7 +6,7 @@ compiler comparison. The numbers count differing instruction positions
 after masking relocations, including missing or extra words. Only a full
 build and a matching function report can move an entry off this list.
 
-The 3 C drafts were recompiled on 2026-12-14. Two omit hardware operations
+The 3 C drafts were recompiled on 2026-12-15. Two omit hardware operations
 and the third reads arguments its callers omit and can return an
 uninitialised value. The cache write-back routine has
 a separate assembly analysis.

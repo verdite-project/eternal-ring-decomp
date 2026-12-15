@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 331 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 333 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 462 |
 | 1 | subsystem clear, exact role guessed | 120 |
-| 0 | best guess | 1753 |
+| 0 | best guess | 1751 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -966,6 +966,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `001BFF20` | `script_op_clear_camera_offset` 0 -> `ScriptOp_ClearAuraTimers` 3 | Script opcode 0x8F clears the four player aura timers and then clears the command opcode. |
 | 2026-12-14 | `001BE9C0` | `script_op_set_camera_params` 0 -> `ScriptOp_SetStageLayerAndCamera` 3 | Opcode 0x6C selects the texture table and active stage layer from its first argument, then sets camera position and two rotation components. |
 | 2026-12-14 | `0019DD48` | `func_0019DD48` - -> `HoverOrbSpell_EmitSpirals` 3 | HoverOrbSpell_Land calls it during landing and it spawns type 0x29 and occasionally 0x2A at the orb position, both dispatched to spiral rise callbacks. |
+| 2026-12-15 | `0011C518` | `core_w33_h_apply_platform_delta` 0 -> `Player_ApplyPlatformDelta` 3 | Player_UpdateControls calls it when the platform flag is set to add the model displacement to the camera and eye height and refresh the position anchor. |
+| 2026-12-15 | `0011C598` | `core_w33_h_decay_camera_recoil` 0 -> `Player_DecayCameraRecoil` 3 | The recoil branch in Player_UpdateControls calls it to damp camera pitch and clear both recoil flags at the threshold or after 30 frames. |
 
 ## Functions
 
@@ -1191,8 +1193,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0011BAB0` | Player_PitchStepToward | 3 | Returns the turn from angle towards the pitch from one point to another (Vec_AnglePitch), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | `0011BB90` | Player_StepFreeFlyCamera | 2 | Dead code (no caller or pointer): moves and turns the camera from the held pad buttons with eased step counters, can follow the scripted camera path, then builds the camera matrices like Player_StepDeathCamera. |
 | `0011C3A8` | Player_StepWalkCycle | 2 | advances player_render_work.walk_phase modulo 40 while moving, sets the Walk option bob height from it, and every fourth cycle with mode flag 0x800 calls Player_GainExp(1, 1) |
-| `0011C518` | core_w33_h_apply_platform_delta | 0 | inherited from the handover, not reviewed |
-| `0011C598` | core_w33_h_decay_camera_recoil | 0 | inherited from the handover, not reviewed |
+| `0011C518` | Player_ApplyPlatformDelta | 3 | Player_UpdateControls calls it when the platform flag is set to add the model displacement to the camera and eye height and refresh the position anchor. |
+| `0011C598` | Player_DecayCameraRecoil | 3 | The recoil branch in Player_UpdateControls calls it to damp camera pitch and clear both recoil flags at the threshold or after 30 frames. |
 | `0011C620` | Player_FallToFloor | 2 | moves player_render_work.eye_height_offset down to floor_height with a fall_frames-squared speed, plays the landing sounds and adds fall damage after more than 16 frames |
 | `0011C7A0` | Player_ClimbToFloor | 2 | the mirror of Player_FallToFloor: raises eye_height_offset up to floor_height with a climb_frames-squared speed, no sound or damage |
 | `0011C858` | Player_StepWeaponModel | 3 | Animates and lights the equipped model, saves its two trail markers and tests the swing against actors during the active frames. |

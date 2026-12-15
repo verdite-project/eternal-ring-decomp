@@ -182,7 +182,7 @@ void func_0011D9E0(void) {
                     if (COLLISION_RESULT->hit != 0 && COLLISION_RESULT->point[1] < floor) {
                         floor = COLLISION_RESULT->point[1];
                         kind = entry->color[2] & 0xFF;
-                        player_render_work.unk_166 = i;
+                        player_render_work.stage_floor_index = i;
                         floor_model = model;
                         landed = 1;
                     }
@@ -297,7 +297,7 @@ void func_0011D9E0(void) {
         check_floor:
             if (kind != first_damage_kind) {
                 if (second_damage_kind != kind) {
-                    player->unk_163 = kind;
+                    player->floor_kind = kind;
                     goto platform;
                 }
             }
@@ -306,8 +306,8 @@ void func_0011D9E0(void) {
                 u16 max_hp = game_work_state.max_hp;
 
                 player->unk_164 = 0x7FFF;
-                game_work_state.unk_282 = max_hp;
-                player->unk_163 = kind;
+                game_work_state.fall_damage = max_hp;
+                player->floor_kind = kind;
             }
         } else {
             player_render_work.climbing = 0;
@@ -322,17 +322,17 @@ void func_0011D9E0(void) {
             diff = -diff;
         }
         if (diff < 80.0f) {
-            player_render_work.unk_C3 = 1;
+            player_render_work.platform_active = 1;
             if (player_render_work.platform_actor != floor_model) {
                 Vector_Copy(player_render_work.anchor_pos, floor_model->pos);
-                Vector_Copy(player_render_work.pad_50, floor_model->rot);
+                Vector_Copy(player_render_work.anchor_rot, floor_model->rot);
             }
             player_render_work.platform_actor = floor_model;
         } else {
-            player_render_work.unk_C3 = 0;
+            player_render_work.platform_active = 0;
         }
     }
     game_camera.pos[0] = pos[0];
     game_camera.pos[2] = pos[2];
-    game_work_state.cur_area = stage_model_slots[player_render_work.unk_166].info->flags.fields.area;
+    game_work_state.cur_area = stage_model_slots[player_render_work.stage_floor_index].info->flags.fields.area;
 }
