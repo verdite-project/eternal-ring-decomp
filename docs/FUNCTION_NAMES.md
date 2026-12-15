@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 335 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 340 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 461 |
-| 1 | subsystem clear, exact role guessed | 120 |
-| 0 | best guess | 1750 |
+| 1 | subsystem clear, exact role guessed | 119 |
+| 0 | best guess | 1746 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -970,6 +970,11 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-15 | `0011C598` | `core_w33_h_decay_camera_recoil` 0 -> `Player_DecayCameraRecoil` 3 | The recoil branch in Player_UpdateControls calls it to damp camera pitch and clear both recoil flags at the threshold or after 30 frames. |
 | 2026-12-15 | `001C1E38` | `McSave_WatchPorts` 2 -> `McSave_WatchPorts` 3 | It polls each port, marks a type 2 card before the directory request, records space including 100 KB per matching entry and alternates ports after each scan. |
 | 2026-12-15 | `001C20B0` | `McSave_RequestCardInfo` 0 -> `McSave_RequestCardInfo` 3 | It passes the current port and slot to sceMcGetInfo with the card type, free block and format fields as outputs. |
+| 2026-12-15 | `0013CB60` | `collision_w29_d_update` 0 -> `PatrolBoss_UpdateMovement` 3 | It advances the movement timer, dispatches modes zero through two, updates head aim and steps the two masked animation channels. |
+| 2026-12-15 | `0013C9A8` | `collision_w29_d_boss_patrol` 0 -> `PatrolBoss_Patrol` 3 | It requests the charge mode, selects strike or alert by distance band and queues idle after 600 frames without a transition. |
+| 2026-12-15 | `0013D480` | `collision_w31_f_set_track_flag` 0 -> `PatrolBoss_RequestMode` 3 | It writes the requested movement mode that the three patrol boss mode steps compare with their own mode before switching. |
+| 2026-12-15 | `0013D488` | `collision_w31_f_set_sub_mode` 0 -> `PatrolBoss_SetMode` 3 | It installs the active movement mode selected by PatrolBoss_UpdateMovement and resets the movement phase and timer. |
+| 2026-12-15 | `0013CF78` | `PatrolBoss_Advance` 1 -> `PatrolBoss_Advance` 3 | PatrolBoss_UpdateMovement selects this for mode zero and it advances for up to 46 frames, waits for the channel animation to end and installs a requested mode. |
 
 ## Functions
 
@@ -1673,22 +1678,22 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013C658` | script_behav_boss_idle | 0 | inherited from the handover, not reviewed |
 | `0013C6D8` | script_behav_boss_alert | 0 | inherited from the handover, not reviewed |
 | `0013C750` | collision_w42_i_boss_strike | 0 | inherited from the handover, not reviewed |
-| `0013C9A8` | collision_w29_d_boss_patrol | 0 | inherited from the handover, not reviewed |
+| `0013C9A8` | PatrolBoss_Patrol | 3 | It requests the charge mode, selects strike or alert by distance band and queues idle after 600 frames without a transition. |
 | `0013CA60` | collision_w29_d_boss_attack | 0 | inherited from the handover, not reviewed |
 | `0013CAE8` | collision_w29_d_boss_attack_recover | 0 | inherited from the handover, not reviewed |
-| `0013CB60` | collision_w29_d_update | 0 | inherited from the handover, not reviewed |
+| `0013CB60` | PatrolBoss_UpdateMovement | 3 | It advances the movement timer, dispatches modes zero through two, updates head aim and steps the two masked animation channels. |
 | `0013CC20` | Boss_PatrolOnWeaponHit | 3 | The installed weapon hit callback queues the boss patrol when the current step is idle. |
 | `0013CC68` | collision_w29_d_on_alert | 0 | inherited from the handover, not reviewed |
 | `0013CCE8` | collision_w29_d_check_guard | 0 | inherited from the handover, not reviewed |
 | `0013CD68` | collision_w29_d_on_hit | 0 | inherited from the handover, not reviewed |
 | `0013CDD0` | collision_w29_d_on_damage | 0 | inherited from the handover, not reviewed |
 | `0013CE28` | PatrolBoss_Die | 2 | on_damage step of the collision_w47_i boss: waits for its active flag to clear, plays the death animation and sound, deactivates 60 frames after the animation ends |
-| `0013CF78` | PatrolBoss_Advance | 1 | mode-0 sub-step of collision_w29_d_update: plays channel animation b and moves forward (sound at frame 46) until the animation ends, then switches to the tracked sub mode |
+| `0013CF78` | PatrolBoss_Advance | 3 | PatrolBoss_UpdateMovement selects this for mode zero and it advances for up to 46 frames, waits for the channel animation to end and installs a requested mode. |
 | `0013D068` | PatrolBoss_WaitForModeChange | 3 | The patrol update selects this handler in mode one. It installs the requested mode and resets both timers only when the request changes. |
 | `0013D378` | collision_w41_g_ease_bone_aim | 0 | inherited from the handover, not reviewed |
 | `0013D440` | collision_w31_f_init_parts | 0 | inherited from the handover, not reviewed |
-| `0013D480` | collision_w31_f_set_track_flag | 0 | inherited from the handover, not reviewed |
-| `0013D488` | collision_w31_f_set_sub_mode | 0 | inherited from the handover, not reviewed |
+| `0013D480` | PatrolBoss_RequestMode | 3 | It writes the requested movement mode that the three patrol boss mode steps compare with their own mode before switching. |
+| `0013D488` | PatrolBoss_SetMode | 3 | It installs the active movement mode selected by PatrolBoss_UpdateMovement and resets the movement phase and timer. |
 | `0013D498` | collision_w31_f_get_anim_channel | 0 | inherited from the handover, not reviewed |
 | `0013D4A8` | collision_w31_f_is_channel_anim_finished | 0 | inherited from the handover, not reviewed |
 | `0013D4D0` | collision_w42_d_play_channel_anim_a | 0 | inherited from the handover, not reviewed |

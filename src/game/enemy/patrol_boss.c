@@ -17,8 +17,8 @@ f32 patrol_boss_tracking_rate = 20.0f;
 void PatrolBoss_Die(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
-        collision_w31_f_set_track_flag(ctrl, 0);
-        if (ACTOR_WORK(ctrl, ActorWorkAim)->active_flag == 0) {
+        PatrolBoss_RequestMode(ctrl, PATROL_BOSS_ADVANCE);
+        if (ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_mode == PATROL_BOSS_ADVANCE) {
             ctrl->wait_timer = 0;
             ctrl->step_state++;
         }
@@ -50,33 +50,33 @@ void PatrolBoss_Die(ActorCtrl *ctrl, ModelInstance *actor) {
 }
 
 void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor) {
-    /* unused: collision_w29_d_update passes the model instance to every mode step */
+    /* unused: PatrolBoss_UpdateMovement passes the model instance to every mode step */
     (void)actor;
-    switch (ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer) {
+    switch (ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_phase) {
     case 0:
         collision_w42_d_play_channel_anim_b(ctrl);
         entity_w44_e_set_forward_velocity(ctrl, patrol_boss_advance_start_speed);
-        ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
-        ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
+        ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_timer = 0;
+        ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_phase++;
         break;
     case 1:
-        if (ACTOR_WORK(ctrl, ActorWorkAim)->move_timer == 46) {
+        if (ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_timer == 46) {
             Actor_PlaySfx(ctrl, 2);
         }
 
-        if (ACTOR_WORK(ctrl, ActorWorkAim)->move_timer < 47) {
+        if (ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_timer < 47) {
             entity_w31_d_move_forward_xz_velocity(
                     ctrl, patrol_boss_advance_accel, patrol_boss_advance_max_speed);
         }
 
         if (collision_w31_f_is_channel_anim_finished(ctrl) != 0) {
-            ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
+            ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_phase++;
         }
 
         break;
     case 2:
-        if (ACTOR_WORK(ctrl, ActorWorkAim)->track_target != 0) {
-            collision_w31_f_set_sub_mode(ctrl, ACTOR_WORK(ctrl, ActorWorkAim)->track_target);
+        if (ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->requested_mode != PATROL_BOSS_ADVANCE) {
+            PatrolBoss_SetMode(ctrl, ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->requested_mode);
         }
 
         break;
@@ -84,12 +84,12 @@ void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor) {
 }
 
 void PatrolBoss_WaitForModeChange(ActorCtrl *ctrl, ModelInstance *actor) {
-    s8 track;
+    s8 requested_mode;
 
     (void)actor;
-    track = ACTOR_WORK(ctrl, ActorWorkAim)->track_target;
-    if (track != 1) {
-        collision_w31_f_set_sub_mode(ctrl, track);
+    requested_mode = ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->requested_mode;
+    if (requested_mode != PATROL_BOSS_WAIT) {
+        PatrolBoss_SetMode(ctrl, requested_mode);
     }
 }
 

@@ -10,13 +10,14 @@ void collision_w31_f_init_parts(ActorCtrl *ctrl) {
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x25, 0x2A, 2);
 }
 
-void collision_w31_f_set_track_flag(ActorCtrl *ctrl, s32 track_flag) {
-    ACTOR_WORK(ctrl, ActorWorkAim)->track_target = track_flag;
+void PatrolBoss_RequestMode(ActorCtrl *ctrl, s32 mode) {
+    ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->requested_mode = mode;
 }
 
-void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s32 sub_mode) {
-    ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = sub_mode;
-    ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = 0;
+void PatrolBoss_SetMode(ActorCtrl *ctrl, s32 mode) {
+    ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_mode = mode;
+    ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_timer =
+            ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->move_phase = 0;
 }
 
 u8 collision_w31_f_get_anim_channel(ActorCtrl *ctrl) {

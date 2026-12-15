@@ -95,7 +95,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x13D088 | `func_0013D088` | 752 | `enemy/patrol_boss.c` | near 151 of 188 (1 short, 3 aligned) | The only direct caller ignores the result. With the void signature the compiler loads four in the zero-band branch delay slot and loses one instruction. | [func_0013D088.c](near_misses/func_0013D088.c) [notes](near_misses/func_0013D088.md) |
+| 0x13D088 | `func_0013D088` | 752 | `enemy/patrol_boss.c` | near 151 of 188 (1 short, 3 aligned) | The void callback loads four in the zero-band delay slot. Six jump table entries shift by one word. All phase destinations were checked in a scratch link. | [func_0013D088.c](near_misses/func_0013D088.c) [notes](near_misses/func_0013D088.md) |
 
 ## 0x168CD8-0x175D38: Menu screens: ui/status_panel.c (one retail file, 0x168CD8-0x1748E0) and ui/load_save_shop.c
 

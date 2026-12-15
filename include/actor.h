@@ -5,6 +5,12 @@
 #include "particle.h"
 #include "sdk/libvu0.h"
 
+enum {
+    PATROL_BOSS_ADVANCE = 0,
+    PATROL_BOSS_WAIT = 1,
+    PATROL_BOSS_CHARGE = 2
+};
+
 /* One colour or light matrix row as Light_SetBrightnessMode and the stage load copy it: only
    4-byte aligned, so a row copy moves it with unaligned double-word loads and stores. */
 typedef struct {
@@ -252,6 +258,28 @@ typedef struct ActorWorkCombat {
     f32 vel_z;
     u8 pad_50[0x8];
 } ActorWorkCombat;
+
+/* The patrol boss switches movement mode independently of the current AI step. */
+typedef struct ActorWorkPatrolBoss {
+    u8 pad_00[0x8];
+    s8 strike_hit;
+    u8 pad_09[3];
+    s8 attack_active;
+    s8 move_mode;
+    u8 pad_0E;
+    s8 requested_mode;
+    s32 action_timer;
+    s32 out_of_range_frames;
+    u8 pad_18[8];
+    s32 turn_frames;
+    u8 pad_24[4];
+    s32 move_phase;
+    s32 move_timer;
+    u8 pad_30[0x18];
+    f32 start_yaw;
+    f32 turn_delta;
+    u8 pad_50[4];
+} ActorWorkPatrolBoss;
 
 typedef struct ActorWorkAim {
     u8 pad_00[0x8];

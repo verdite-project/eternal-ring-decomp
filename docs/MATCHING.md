@@ -484,7 +484,9 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   the code but fell off the end. Its caller ignores the result. With the
   [void signature](near_misses/func_0013D088.c) the compiler fills the
   zero-band branch delay slot with a constant four and emits 187 words
-  against retail's 188. The version with the missing return was discarded.
+  against retail's 188. A [compiler trace](near_misses/func_0013D088.md#linked-comparison)
+  showed that the discarded version kept the integer return register live
+  at the exit. That prevented the immediate load from moving into the slot.
 - **A clamp written as one nested conditional gives `bc1tl` into a shared store; the
   `if`/`else if` form gives `bc1f` and a `b`.** `Flyer_Circle` (`flyer_circle.c`)
   matches with a file-local `CLAMP(x, lo, hi)` (`x < lo ? lo : hi < x ? hi : x`) and with

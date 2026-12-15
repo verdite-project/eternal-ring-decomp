@@ -15,15 +15,15 @@ void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor) {
     case 1:
         if (entity_act_c_blend_or_play(ctrl, 0, 0xD, ctrl->step_timer, 0x5A, 0.1f, 0) != 0) {
             actor->anim_flags &= 0xFE;
-            ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0;
-            ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer = 0;
+            ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->action_timer = 0;
+            ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->out_of_range_frames = 0;
             ctrl->step_state += 1;
         }
 
-        collision_w31_f_set_track_flag(ctrl, 2);
+        PatrolBoss_RequestMode(ctrl, PATROL_BOSS_CHARGE);
         break;
     case 2:
-        ACTOR_WORK(ctrl, ActorWorkAim)->action_timer += 1;
+        ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->action_timer += 1;
         switch (entity_ctrl_get_target_band(ctrl)) {
         case 0:
         case 1:
@@ -31,15 +31,15 @@ void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor) {
             ctrl->step_state += 1;
             break;
         case 3:
-            if (ACTOR_WORK(ctrl, ActorWorkAim)->action_timer >= 0x79) {
+            if (ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->action_timer >= 0x79) {
                 entity_w31_d_queue_step_handler(ctrl, script_behav_boss_alert);
             }
 
             break;
         case 4:
-            ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer += 1;
-            if (ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer >= 2) {
-                entity_w31_d_queue_step_handler(ctrl, collision_w29_d_boss_patrol);
+            ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->out_of_range_frames += 1;
+            if (ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->out_of_range_frames >= 2) {
+                entity_w31_d_queue_step_handler(ctrl, PatrolBoss_Patrol);
             }
 
             break;
@@ -48,8 +48,8 @@ void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 3:
         actor->anim_flags |= 1;
-        ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 0;
-        collision_w31_f_set_track_flag(ctrl, 1);
+        ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->strike_hit = 0;
+        PatrolBoss_RequestMode(ctrl, PATROL_BOSS_WAIT);
         ctrl->wait_timer = 0;
         ctrl->step_state += 1;
     /* fallthrough */
@@ -60,9 +60,9 @@ void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor) {
                 entity_w31_d_queue_step_handler(ctrl, script_behav_boss_alert);
             }
         } else {
-            if ((ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) &&
+            if ((ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->strike_hit == 0) &&
                     (func_0012FC38(ctrl, 0, 1, 0x11) != 0)) {
-                ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 1;
+                ACTOR_WORK(ctrl, ActorWorkPatrolBoss)->strike_hit = 1;
             }
 
             if (actor->bones[3].frame_timer == 0x14) {

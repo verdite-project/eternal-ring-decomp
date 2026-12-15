@@ -319,6 +319,21 @@ Preserve both samples even if the host renders at a different frame rate.
 The shared hit record overlaps temporary collision results on the EE. A host
 implementation can pass a separate record after saving the hit distance.
 
+## Patrol boss movement
+
+The [charge draft](near_misses/func_0013D088.md#charge-phases) uses
+`ActorWorkPatrolBoss` for the boss's work area. Mode requests can arrive
+while a 46-frame turn is in progress. The charge step checks for a new
+mode only in phase zero. Preserve the order of the timer increment and
+the movement dispatch, and the same-frame transition from sound playback
+to the animation check.
+
+The starting yaw and turn delta are angles in radians. The turn cap and
+the threshold for choosing the turn path are stored or written in degrees.
+The tests used the work record's EE offsets on both host widths. When
+adapting the controller for native pointers, keep its work area separate
+from the leading model pointer and entity fields.
+
 ## Timed rings
 
 The four consecutive signed words in `PlayerRenderWork.aura_timers`

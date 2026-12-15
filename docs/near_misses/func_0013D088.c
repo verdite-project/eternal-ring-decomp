@@ -1,41 +1,36 @@
 /* The void form emits 187 of 188 words. See func_0013D088.md for the delay slot. */
 #include "common.h"
 #include "actor.h"
+#include "sdk/math.h"
 #include "game/collision.h"
 #include "game/enemy.h"
 #include "game/entity.h"
 
 void func_0013D088(ActorCtrl *ctrl, ModelInstance *actor) {
-    s8 mode;
+    ActorWorkPatrolBoss *work = ACTOR_WORK(ctrl, ActorWorkPatrolBoss);
+    s8 requested_mode;
     s32 band;
-    s32 next;
+    s32 next_phase;
     f32 angle;
     f32 delta;
     f32 limit;
     f32 abs_delta;
-    f64 abs_wide;
 
-    switch (ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer) {
+    switch (work->move_phase) {
     case 0:
-        mode = ACTOR_WORK(ctrl, ActorWorkAim)->track_target;
-        if (mode != 2) {
-            collision_w31_f_set_sub_mode(ctrl, mode);
+        requested_mode = work->requested_mode;
+        if (requested_mode != PATROL_BOSS_CHARGE) {
+            PatrolBoss_SetMode(ctrl, requested_mode);
             break;
         }
 
         band = entity_ctrl_get_target_band(ctrl);
-        if (band != 0 &&
-                (band != 4 || entity_w31_d_get_step_handler(ctrl) == collision_w29_d_boss_patrol)) {
+        if (band != 0 && (band != 4 || entity_w31_d_get_step_handler(ctrl) == PatrolBoss_Patrol)) {
             angle = entity_calc_xz_yaw(actor->pos, ctrl->target_pos) + TWO_PI;
             angle = angle - (s32)(angle / TWO_PI) * TWO_PI;
             delta = entity_act_h_wrap_angle_diff(angle - PI, actor->rot[1]);
-            abs_wide = (f64)delta;
-            if (abs_wide < 0.0) {
-                abs_wide = -abs_wide;
-            }
-
-            abs_delta = (f32)abs_wide;
-            next = 3;
+            abs_delta = (f32)fabs(delta);
+            next_phase = 3;
             if (!(abs_delta <= DEG_TO_RAD(30.0f))) {
                 limit = patrol_boss_max_turn_deg * PI / 180.0f;
                 if (limit <= abs_delta) {
@@ -46,54 +41,51 @@ void func_0013D088(ActorCtrl *ctrl, ModelInstance *actor) {
                     delta = limit;
                 }
 
-                ACTOR_WORK(ctrl, ActorWorkAim)->wing_angle_a = 0x2E;
-                ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = actor->rot[1];
-                ACTOR_WORK(ctrl, ActorWorkAim)->move_speed = delta;
+                work->turn_frames = 46;
+                work->start_yaw = actor->rot[1];
+                work->turn_delta = delta;
                 collision_w42_d_play_channel_anim_a(ctrl);
                 entity_w44_e_set_forward_velocity(ctrl, patrol_boss_charge_start_speed);
-                next = ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer + 1;
+                next_phase = work->move_phase + 1;
             }
 
-            ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = next;
-            ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
+            work->move_phase = next_phase;
+            work->move_timer = 0;
         }
 
         break;
     case 1:
-        actor->rot[1] = ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2];
-        actor->rot[1] += ACTOR_WORK(ctrl, ActorWorkAim)->move_speed *
-                         entity_act_d_sin_quarter_turn(ACTOR_WORK(ctrl, ActorWorkAim)->move_timer,
-                                 ACTOR_WORK(ctrl, ActorWorkAim)->wing_angle_a);
+        actor->rot[1] = work->start_yaw;
+        actor->rot[1] += work->turn_delta * entity_act_d_sin_quarter_turn(
+                work->move_timer, work->turn_frames);
         entity_w31_d_move_forward_xz_velocity(ctrl, patrol_boss_charge_accel, patrol_boss_charge_max_speed);
-        if (ACTOR_WORK(ctrl, ActorWorkAim)->move_timer >=
-                ACTOR_WORK(ctrl, ActorWorkAim)->wing_angle_a) {
-            actor->rot[1] = ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] +
-                            ACTOR_WORK(ctrl, ActorWorkAim)->move_speed;
-            ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = 5;
+        if (work->move_timer >= work->turn_frames) {
+            actor->rot[1] = work->start_yaw + work->turn_delta;
+            work->move_phase = 5;
         }
 
         break;
     case 3:
         entity_w44_e_set_forward_velocity(ctrl, patrol_boss_charge_start_speed);
         collision_w42_d_play_channel_anim_a(ctrl);
-        ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
-        ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
+        work->move_timer = 0;
+        work->move_phase++;
         break;
     case 4:
         entity_w31_d_turn_toward_target(ctrl, patrol_boss_tracking_rate);
         entity_w31_d_move_forward_xz_velocity(ctrl, patrol_boss_charge_accel, patrol_boss_charge_max_speed);
-        if (ACTOR_WORK(ctrl, ActorWorkAim)->move_timer >= 0x2E) {
-            ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
+        if (work->move_timer >= 46) {
+            work->move_phase++;
         }
 
         break;
     case 5:
         Actor_PlaySfx(ctrl, 2);
-        ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
+        work->move_phase++;
     /* fall through */
     case 6:
         if (collision_w31_f_is_channel_anim_finished(ctrl) != 0) {
-            ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = 0;
+            work->move_phase = 0;
         }
 
         break;
