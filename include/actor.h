@@ -1063,7 +1063,7 @@ typedef struct Spell {
     s8 se_slot;
     u8 pad_7C[4];
     u8 extra[0x20];
-    /* 8-aligned: whole-record copies are ld/sd pairs (player_w31_e_screen_flash_init) */
+    /* 8-aligned: whole-record copies are ld/sd pairs (InvisibleSpell_Init) */
 } __attribute__((aligned(8))) Spell;
 
 /* A spell kind's init, update or state function; its tables are called as

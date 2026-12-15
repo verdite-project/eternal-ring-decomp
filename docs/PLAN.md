@@ -109,8 +109,8 @@ them has a draft and notes in the linked table.
 
 | state | functions | bytes |
 | --- | ---: | ---: |
-| near, within 12 instructions | 9 | 23,020 |
-| near, further (including full drafts measured as "N off") | 3 | 5,196 |
+| near, within 12 instructions | 10 | 23,328 |
+| near, further (including full drafts measured as "N off") | 2 | 4,888 |
 | exact, blocked by a rule | 2 | 6,632 |
 | exact, waiting on another function | 0 | 0 |
 | blocked behind another function | 0 | 0 |
@@ -120,7 +120,7 @@ them has a draft and notes in the linked table.
   `Collision_MoveActors` and both stage rendering passes are in C.
   The [porting notes](PORTING.md) describe how they share data and which
   landing paths need further investigation.
-- **A few instructions off.** 9 drafts have a measured difference of 12 instructions
+- **A few instructions off.** 10 drafts have a measured difference of 12 instructions
   or fewer. Two instructions differ in func_001BA038.
   The rows describe the remaining differences in register allocation, store order and
   delay-slot scheduling. Check the compiler notes against the current headers before
@@ -195,12 +195,12 @@ The remaining structural work is tracked separately from function coverage.
 1. **Merge the legacy fragment files into retail files**, by the evidence above (`tools/unit.py
    merge`), renaming each merged file for what it holds and moving it to the right directory.
    The counts below are held to the floors in `config/lint_floors.txt`.
-   - `legacy_include` 763: `#include`s of a per-file header under `src/game` (a merged unit
+   - `legacy_include` 760: `#include`s of a per-file header under `src/game` (a merged unit
      includes only `include/` headers);
-   - `label_files` 645: game `.c` file names with a work-batch label, fragment letter or number;
-   - `label_funcs` 919: game function names in `config/symbol_addrs.txt` with a work-batch or
+   - `label_files` 643: game `.c` file names with a work-batch label, fragment letter or number;
+   - `label_funcs` 918: game function names in `config/symbol_addrs.txt` with a work-batch or
      file label (each needs a real name with evidence, or `func_<ADDR>`);
-   - `d_refs` 1,078: references to `D_<ADDR>` data placeholders.
+   - `d_refs` 1,074: references to `D_<ADDR>` data placeholders.
 2. **Name the data**: 451 of 1,439 game globals have names (`make progress`, readability).
 3. **Remove the per-file headers** under `src/game` (251 left, `game_headers_in_src`) by moving
    each record and prototype to its subsystem header.

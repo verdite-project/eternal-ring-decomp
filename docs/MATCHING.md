@@ -336,7 +336,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   argument compiles the same with and without `(ActorCtrl *)` (`enemy_act_c3.c`).
 
 - **Record alignment decides how a whole record is copied.** `*spell = *preset` on the 0xA0-byte
-  `Spell` is a run of `ld`/`sd` pairs in retail (`player_w31_e_screen_flash_init`,
+  `Spell` is a run of `ld`/`sd` pairs in retail (`InvisibleSpell_Init`,
   `player_w31_e.c`): the record is 8-byte aligned. With 4-byte alignment ee-gcc tests the
   addresses and copies with `ldl`/`ldr`.
 - **Take the spell table into a local before indexing it.** Direct
@@ -2143,3 +2143,16 @@ The forward loop over six payload words gives the retail placement of
 the client address and the loop count. The reverse spelling exchanges
 those two instructions. The draft still has unsafe inputs as described
 in the [SDK comparison](near_misses/sceSdRemote.md).
+
+### Access to the four aura timers
+
+The timer at 0x1FF52C is the Protect slot in
+`player_render_work.aura_timers`. The same array subscript works for
+the initial cast, the repeat cast and the ambient lightning test.
+The initial cast and lightning test previously used a second global
+symbol for that field. Both references now resolve through the player
+record, with the same retail instructions and linked bytes.
+
+In the [Orbiter comparison](near_misses/func_0019B6D0.md), adding the
+slot to a pointer within the loop and using the named slot in the final
+timer check reduces the difference from 14 to eight positions.

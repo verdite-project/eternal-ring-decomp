@@ -1,31 +1,53 @@
-/* The barrier spell's update while the barrier lasts, and its sparkle. */
 #include "common.h"
 #include "actor.h"
 #include "game_work.h"
 #include "game/core.h"
 #include "game/effect.h"
 #include "game/ring.h"
+#include "game/sound.h"
 #include "particle.h"
 #include "sdk/string.h"
 #include "game/enemy.h"
 #include "game/item.h"
 
-void func_00198218(Spell *spell) {
+void ProtectSpell_Init(Spell *spell) {
+    Spell *preset;
+    PlayerRenderWork *render_work;
+
+    effect_w29_b_set_spell_faction(spell, 0);
+    sound_ops_a_play_se_simple(0x214, 0x370050);
+    preset = menu_spell_find_matching_slot(spell);
+    if (preset != NULL) {
+        *spell = *preset;
+        render_work = &player_render_work;
+        render_work->aura_timers[AURA_PROTECT] = 1740;
+        spell->timer = 2;
+        preset->active = 0;
+
+        return;
+    }
+
+    player_render_work.aura_timers[AURA_PROTECT] = 1800;
+    spell->timer = 2;
+    spell->active_flag = 0;
+}
+
+void ProtectSpell_Update(Spell *spell) {
     Vec4 color;
     PlayerRenderWork *render_work;
     f32 alpha;
 
     render_work = &player_render_work;
     color = D_00355D10;
-    if (render_work->aura_timer_c >= 0x6CC) {
+    if (render_work->aura_timers[AURA_PROTECT] >= 1740) {
         color.vec[0] = 8.0f;
         color.vec[1] = 8.0f;
         color.vec[2] = 4.0f;
         effect_w33_c_spawn_camera_flash(
-                color.vec, (f32)(0x708 - render_work->aura_timer_c) / 60.0f);
+                color.vec, (f32)(1800 - render_work->aura_timers[AURA_PROTECT]) / 60.0f);
     }
 
-    if (render_work->aura_timer_c < 0x3C) {
+    if (render_work->aura_timers[AURA_PROTECT] < 60) {
         alpha = (f32)spell->timer / 60.0f;
         color.vec[0] = 8.0f;
         color.vec[1] = 8.0f;
@@ -34,15 +56,15 @@ void func_00198218(Spell *spell) {
     }
 
     if (((game_frame_counter + 16) & 0x1F) == 0) {
-        func_00198368();
+        ProtectSpell_SpawnSprite();
     }
 
-    if (player_render_work.aura_timer_c > 0) {
+    if (player_render_work.aura_timers[AURA_PROTECT] > 0) {
         spell->timer = 2;
     }
 }
 
-void func_00198368(void) {
+void ProtectSpell_SpawnSprite(void) {
     f32 pos[4];
     f32 vel[4];
     Vec4 scale;

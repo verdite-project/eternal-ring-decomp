@@ -104,6 +104,15 @@ typedef struct CameraPath {
     u8 pad_3C[4];
 } CameraPath;
 
+/* The order is fixed by the player record in the save image. */
+typedef enum {
+    AURA_BLESS,
+    AURA_INVISIBLE,
+    AURA_PROTECT,
+    AURA_ORBITER,
+    AURA_TIMER_COUNT
+} AuraTimerSlot;
+
 /* The player's view and body state (player_render_work, zeroed and saved as 0x80 words): the
    camera matrix and vectors, the platform the player stands on, body radius and height, the
    eye height, button masks, the four aura timers and the hit recoil and rumble state. */
@@ -165,10 +174,7 @@ typedef struct PlayerRenderWork {
     s32 mask_188;
     s32 mask_18C;
     s32 mask_190;
-    s32 aura_timer_a;
-    s32 aura_timer_b;
-    s32 aura_timer_c;
-    s32 aura_timer_d;
+    s32 aura_timers[AURA_TIMER_COUNT];
     s32 items_bought; /* the item and weapon quantities bought in the gem shop, summed */
     s32 pad_mode; /* the controller mode read by the per-frame pad poll (PAD_MODE_*) */
     f32 pressure_scale;

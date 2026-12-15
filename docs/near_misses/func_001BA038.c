@@ -30,7 +30,7 @@ void func_001BA038(void) {
 
     count = stage_control->active_slots;
     slot = active_actor_slots;
-    aura_active = player_render_work.aura_timer_b != 0;
+    aura_active = player_render_work.aura_timers[AURA_INVISIBLE] != 0;
     for (i = 0; i < count; i++) {
         if (!(slot->motion.fields.flags & 0x80) &&
                 (slot->actor->info->unk_34 & 1) == game_work_state.alt_tex_table_active &&

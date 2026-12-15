@@ -82,7 +82,6 @@ void player_spell_fade_color_a(Spell *spell);
 void player_spell_barrage_update(Spell *spell);
 void player_spell_fade_color_b(Spell *spell);
 void player_spell_homing_update(Spell *spell);
-void player_w31_e_screen_flash_init(Spell *spell);
 void player_w31_e_homing_spell_init(Spell *spell);
 f32 player_w33_d_calc_cam_dist_atten(Spell *spell, f32 max_dist);
 f32 player_w33_d_get_target_hp_ratio(Spell *spell);

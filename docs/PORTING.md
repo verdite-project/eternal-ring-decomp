@@ -217,7 +217,7 @@ The position comes from a fixed vector with components 100,000,000,
 set keep their original targets. Affected actors point at the distant
 position while their rotation target still points at the camera. The
 setter also copies the current values into the controller. When
-`aura_timer_b` runs out, `Actor_RestoreCameraTargets` restores the camera
+the Invisible timer runs out, `Actor_RestoreCameraTargets` restores the camera
 pointers and updates the copies for every slot in the active range.
 
 The spawn table uses one bit per controller in a 32-byte row for each
@@ -235,7 +235,6 @@ in spawn modes one and two, with a different pattern in the adjacent
 row. They verified which actor became inactive and which callbacks
 were dispatched. Separate tests exercised the target setters with zero
 through 64 actors and both alternating patterns of immunity flags.
-Stage reset uses spell entry `0x2F` when restoring `aura_timer_b`.
 
 ## Actor hit callbacks
 
@@ -254,6 +253,34 @@ The push reaction uses the horizontal difference between the two samples.
 Preserve both samples even if the host renders at a different frame rate.
 The shared hit record overlaps temporary collision results on the EE. A host
 implementation can pass a separate record after saving the hit distance.
+
+## Timed rings
+
+The four consecutive signed words in `PlayerRenderWork.aura_timers`
+occupy bytes 0x194 through 0x1A3 of the saved player record. Stage
+reset reads the following ring IDs and preserves each remaining duration
+when it restarts that spell. The common archive's names and parameter
+indices lead to the initialiser and update tables in the executable.
+
+| Timer | Ring ID | Parameter index | Spell ID | First cast | Repeat cast |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bless | 0x55 | 35 | 0x45 | 600 | 570 |
+| Invisible | 0x2F | 31 | 0x3F | 480 | 420 |
+| Protect | 0x42 | 39 | 0x4F | 1,800 | 1,740 |
+| Orbiter | 0x44 | 46 | 0x57 | 600 | 570 |
+
+Durations are in frames. When the clock is running, the frame update
+decrements nonzero timers and clamps negative results to zero. Invisible
+restores camera targeting as its timer expires. Script opcode `0x8F`
+clears all four directly. In the spell damage calculation, Bless skips
+the calculation, Protect skips status rolls and Orbiter zeroes damage
+component six. The ambient lightning handler also reads Protect's slot.
+
+Both host widths passed 4,802 combinations of the four timers and the
+clock pause flag, eight initial and repeat casts, and the script reset.
+The test substituted calls for sound, spell lookup, movement and the
+camera targeting callback. The 32-bit build also checked the saved
+record's size and timer locations.
 
 ## Sound RPC arguments
 

@@ -19,14 +19,14 @@ void AuraSpell_Init(Spell *spell) {
     preset = menu_spell_find_matching_slot(spell);
     if (preset != NULL) {
         *spell = *preset;
-        player_render_work.aura_timer_d = 570;
+        player_render_work.aura_timers[AURA_ORBITER] = 570;
         spell->timer = 2;
         preset->active = 0;
 
         return;
     }
 
-    player_render_work.aura_timer_d = 600;
+    player_render_work.aura_timers[AURA_ORBITER] = 600;
     spell->timer = 2;
     spell->state = 0;
 }

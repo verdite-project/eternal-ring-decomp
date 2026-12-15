@@ -753,7 +753,6 @@ src/game/player/player_ops8.c
 src/game/player/player_ops9.c
 src/game/player/player_w30_g.c
 src/game/player/player_w30_g.h
-src/game/player/player_w31_e.c
 src/game/player/player_w31_e.h
 src/game/player/player_w31_e2.c
 src/game/player/player_w33_d.c
@@ -860,7 +859,6 @@ src/game/ring/ring_spell.c
 src/game/ring/ring_spell.h
 src/game/ring/ring_spell2.c
 src/game/ring/ring_spell3.c
-src/game/ring/ring_spell4.c
 src/game/ring/ring_spell5.c
 src/game/ring/ring_spell6.c
 src/game/ring/ring_spell7.c

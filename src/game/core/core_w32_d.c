@@ -28,32 +28,32 @@ void core_w32_d_reset_stage_and_spells(void) {
     ItemDrop_ResetStage(current_stage_id);
     func_00121720();
     CALL_UNPROTOTYPED(s32, Collision_SetActorFloorHeights, (void))();
-    if (player_render_work.aura_timer_a != 0) {
-        saved_timer = player_render_work.aura_timer_a;
+    if (player_render_work.aura_timers[AURA_BLESS] != 0) {
+        saved_timer = player_render_work.aura_timers[AURA_BLESS];
         effect_w29_b_spawn_spell(Spell_GetParamsInline(spell_entry_table[0x55].spell_idx)->spell_id,
                 game_camera.pos, game_camera.rot, &spell_entry_table[0x55].attack, 0x100);
-        player_render_work.aura_timer_a = saved_timer;
+        player_render_work.aura_timers[AURA_BLESS] = saved_timer;
     }
 
-    if (player_render_work.aura_timer_b != 0) {
-        saved_timer = player_render_work.aura_timer_b;
+    if (player_render_work.aura_timers[AURA_INVISIBLE] != 0) {
+        saved_timer = player_render_work.aura_timers[AURA_INVISIBLE];
         effect_w29_b_spawn_spell(Spell_GetParamsInline(spell_entry_table[0x2F].spell_idx)->spell_id,
                 game_camera.pos, game_camera.rot, &spell_entry_table[0x2F].attack, 0x100);
-        player_render_work.aura_timer_b = saved_timer;
+        player_render_work.aura_timers[AURA_INVISIBLE] = saved_timer;
     }
 
-    if (player_render_work.aura_timer_c != 0) {
-        saved_timer = player_render_work.aura_timer_c;
+    if (player_render_work.aura_timers[AURA_PROTECT] != 0) {
+        saved_timer = player_render_work.aura_timers[AURA_PROTECT];
         effect_w29_b_spawn_spell(Spell_GetParamsInline(spell_entry_table[0x42].spell_idx)->spell_id,
                 game_camera.pos, game_camera.rot, &spell_entry_table[0x42].attack, 0x100);
-        player_render_work.aura_timer_c = saved_timer;
+        player_render_work.aura_timers[AURA_PROTECT] = saved_timer;
     }
 
-    if (player_render_work.aura_timer_d != 0) {
-        saved_timer = player_render_work.aura_timer_d;
+    if (player_render_work.aura_timers[AURA_ORBITER] != 0) {
+        saved_timer = player_render_work.aura_timers[AURA_ORBITER];
         effect_w29_b_spawn_spell(Spell_GetParamsInline(spell_entry_table[0x44].spell_idx)->spell_id,
                 game_camera.pos, game_camera.rot, &spell_entry_table[0x44].attack, 0x100);
-        player_render_work.aura_timer_d = saved_timer;
+        player_render_work.aura_timers[AURA_ORBITER] = saved_timer;
     }
 }
 

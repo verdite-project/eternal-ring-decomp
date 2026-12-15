@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 322 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 463 |
-| 1 | subsystem clear, exact role guessed | 121 |
-| 0 | best guess | 1757 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 329 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 462 |
+| 1 | subsystem clear, exact role guessed | 120 |
+| 0 | best guess | 1754 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -957,6 +957,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `0010E028` | `Vu0_ApplyMatrixNoTranslate` 0 -> `Vu0_ApplyMatrixNoTranslate` 3 | Copies the matrix to the scratchpad, zeroes the three translation components and applies the result to the input vector. |
 | 2026-12-14 | `001316A8` | `entity_w49_c_init_controllers` 0 -> `Actor_InitStageControllers` 3 | Stage reset passes the controller and model arrays here to apply saved spawn flags, link parents and children, and dispatch the initial step of each enabled slot. |
 | 2026-12-14 | `0013D068` | `collision_w29_d_sub_step_1` 0 -> `PatrolBoss_WaitForModeChange` 3 | The patrol update selects this handler in mode one. It installs the requested mode and resets both timers only when the request changes. |
+| 2026-12-14 | `001929F0` | `player_w31_e_screen_flash_init` 0 -> `InvisibleSpell_Init` 3 | The Invisible ring selects spell 0x3F, whose initialiser sets its timer to 480 frames or 420 on a repeat cast. |
+| 2026-12-14 | `00192AB0` | `ScreenFlashSpell_Update` 2 -> `InvisibleSpell_Update` 3 | The update entry for Invisible fades a camera flash according to the timer and spawns a screen sprite every 32 frames. |
+| 2026-12-14 | `00192BB0` | `ScreenFlashSpell_SpawnSprite` 1 -> `InvisibleSpell_SpawnSprite` 3 | InvisibleSpell_Update calls this every 32 frames to spawn a screen sprite using palette colour four. |
+| 2026-12-14 | `00198158` | `ring_spell_barrier_init` 0 -> `ProtectSpell_Init` 3 | The Protect ring selects spell 0x4F, whose initialiser sets its timer to 1800 frames or 1740 on a repeat cast. |
+| 2026-12-14 | `00198218` | `func_00198218` - -> `ProtectSpell_Update` 3 | The update entry for Protect fades the camera flash and keeps the spell active until its timer runs out. |
+| 2026-12-14 | `00198368` | `func_00198368` - -> `ProtectSpell_SpawnSprite` 3 | ProtectSpell_Update calls this on the offset 32-frame cycle to spawn a screen sprite with palette colour one. |
+| 2026-12-14 | `001BFF20` | `script_op_clear_camera_offset` 0 -> `ScriptOp_ClearAuraTimers` 3 | Script opcode 0x8F clears the four player aura timers and then clears the command opcode. |
 
 ## Functions
 
@@ -2828,9 +2835,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001923D0` | map_zone_a_heal_init_b | 0 | inherited from the handover, not reviewed |
 | `00192438` | HealSpell_Update | 2 | update of spell kind 0x3E (init map_zone_a_heal_init_b): camera flash rising then falling, and at frame 60 player_add_hp with the element power of the spell (func_001BBC00) times 3.2 |
 | `001925D8` | HealSpell_SpawnSprites | 1 | called once by map_zone_a_heal_init_b (init of spell kind 0x3E): spawns 8 then 32 screen sprites (kinds 0x69 and 0x59, GS TEX0 in the spawn parameters) at random points on screen, in palette colour 4 |
-| `001929F0` | player_w31_e_screen_flash_init | 0 | inherited from the handover, not reviewed |
-| `00192AB0` | ScreenFlashSpell_Update | 2 | update of spell kind 0x3F (init player_w31_e_screen_flash_init): camera flash faded over player_render_work.aura_timer_b, a sprite every 32 frames (ScreenFlashSpell_SpawnSprite), ends with the timer |
-| `00192BB0` | ScreenFlashSpell_SpawnSprite | 1 | called every 32 frames by ScreenFlashSpell_Update: spawns one screen sprite (kind 0x69/0x35) at the screen centre in palette colour 4 |
+| `001929F0` | InvisibleSpell_Init | 3 | The Invisible ring selects spell 0x3F, whose initialiser sets its timer to 480 frames or 420 on a repeat cast. |
+| `00192AB0` | InvisibleSpell_Update | 3 | The update entry for Invisible fades a camera flash according to the timer and spawns a screen sprite every 32 frames. |
+| `00192BB0` | InvisibleSpell_SpawnSprite | 3 | InvisibleSpell_Update calls this every 32 frames to spawn a screen sprite using palette colour four. |
 | `00192D30` | player_w31_e_homing_spell_init | 0 | inherited from the handover, not reviewed |
 | `00192E18` | player_spell_track_update | 0 | inherited from the handover, not reviewed |
 | `00192EE8` | player_spell_rotate_dir_a | 0 | inherited from the handover, not reviewed |
@@ -2908,7 +2915,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001977E8` | ring_spell_cure_init | 0 | inherited from the handover, not reviewed |
 | `00197B28` | CureWaveSpell_SpawnCastSprites | 1 | screen sprite bursts (kind 0x35, two loops of 8 and 32) spawned once by ring_spell_cure_init when the cure spell is cast |
 | `00197F40` | CureWaveSpell_SpawnSprites | 1 | spawns kind-0x35 screen sprites at random screen points; called only by the cure wave update while its timer is 0x59-0x68 |
-| `00198158` | ring_spell_barrier_init | 0 | inherited from the handover, not reviewed |
+| `00198158` | ProtectSpell_Init | 3 | The Protect ring selects spell 0x4F, whose initialiser sets its timer to 1800 frames or 1740 on a repeat cast. |
+| `00198218` | ProtectSpell_Update | 3 | The update entry for Protect fades the camera flash and keeps the spell active until its timer runs out. |
+| `00198368` | ProtectSpell_SpawnSprite | 3 | ProtectSpell_Update calls this on the offset 32-frame cycle to spawn a screen sprite with palette colour one. |
 | `001984E8` | MissileSpell_Init | 1 | Init of the spell kind whose update is ring_spell_missile_update: offsets the spell 96 ahead of its caster and binds it to its target, then its states fly it at the target (func_00198618). |
 | `00198538` | ring_spell_missile_update | 0 | inherited from the handover, not reviewed |
 | `00198580` | MissileSpell_Launch | 1 | State 0 of the spell kind whose update is ring_spell_missile_update (state table D_0034C2A0): at timer 10 spawns spell 0xE at the spell, then plays a sound and enters the flight state. |
@@ -3325,7 +3334,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BFA90` | script_op_set_rumble | 0 | inherited from the handover, not reviewed |
 | `001BFAC8` | ScriptOp_TurnViewToPoint | 3 | script command handler: copies the operand point into the scripted camera path look_at target with a turn acceleration, ends when the view faces the point, stalls, or after 2400 frames |
 | `001BFEB8` | script_op_stop_actor_se | 0 | inherited from the handover, not reviewed |
-| `001BFF20` | script_op_clear_camera_offset | 0 | inherited from the handover, not reviewed |
+| `001BFF20` | ScriptOp_ClearAuraTimers | 3 | Script opcode 0x8F clears the four player aura timers and then clears the command opcode. |
 | `001BFF40` | script_op_noop_stub | 0 | inherited from the handover, not reviewed |
 | `001BFF48` | ScriptOp_SpinPropX | 3 | Adds its angle operand (degrees, converted once) to rot[0] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |
 | `001BFFF8` | ScriptOp_SpinPropY | 3 | Adds its angle operand (degrees, converted once) to rot[1] of a stage prop every frame, wrapping to -PI..PI, for the given number of frames. |

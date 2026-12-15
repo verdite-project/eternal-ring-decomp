@@ -19,7 +19,6 @@ void script_op_trigger_event_121720(ScriptCmd *cmd);
 void script_op_start_dialog(ScriptCmd *cmd);
 void script_op_set_rumble(ScriptCmd *cmd);
 void script_op_stop_actor_se(ScriptCmd *cmd);
-void script_op_clear_camera_offset(ScriptCmd *cmd);
 void script_op_noop_stub(ScriptCmd *cmd);
 void script_op_spawn_effect(ScriptCmd *cmd);
 #endif

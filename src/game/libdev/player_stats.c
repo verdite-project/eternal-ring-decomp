@@ -258,7 +258,7 @@ void Damage_CalcAgainstPlayer(void) {
     u8 hour;
 
     craft_clear_preview();
-    if (player_render_work.aura_timer_a > 0) {
+    if (player_render_work.aura_timers[AURA_BLESS] > 0) {
         return;
     }
 
@@ -310,7 +310,7 @@ void Damage_CalcAgainstPlayer(void) {
 
     /* eight passes over the seven powers: the last one reads hit_se, as retail does */
     for (i = 0; i < 8; i++) {
-        if (player_render_work.aura_timer_d > 0 && i == 6) {
+        if (player_render_work.aura_timers[AURA_ORBITER] > 0 && i == 6) {
             damage[i] = 0;
             continue;
         }
@@ -372,7 +372,8 @@ void Damage_CalcAgainstPlayer(void) {
 
     stat /= 0x1000;
     craft_preview_result.damage = (stat < 1) ? 1 : stat;
-    if (player_render_work.aura_timer_c > 0 || player_render_work.aura_timer_a > 0) {
+    if (player_render_work.aura_timers[AURA_PROTECT] > 0 ||
+            player_render_work.aura_timers[AURA_BLESS] > 0) {
         return;
     }
 

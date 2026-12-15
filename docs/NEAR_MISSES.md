@@ -107,7 +107,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x19B6D0 | `func_0019B6D0` | 308 | `ring/aura_spell.c` | near 14 of 77 | The two saved registers for the player work address and its high half are exchanged. The six glow calls and the final timer check use the typed player record. | [func_0019B6D0.c](near_misses/func_0019B6D0.c) [notes](near_misses/func_0019B6D0.md) |
+| 0x19B6D0 | `func_0019B6D0` | 308 | `ring/aura_spell.c` | near 8 of 77 | Orbiter now uses its timer slot in the four-ring array. The compiler adds the slot displacement to the pointer early and exchanges the two saved registers. | [func_0019B6D0.c](near_misses/func_0019B6D0.c) [notes](near_misses/func_0019B6D0.md) |
 | 0x19DD48 | `func_0019DD48` | 752 | `ring/spell_bank.c` | near 5 of 188 | Ordering the top byte read and particle lifetime leaves five positions different. | [func_0019DD48.c](near_misses/func_0019DD48.c) [notes](near_misses/func_0019DD48.md) |
 
 ## 0x1B9C28-0x1BCD68: Player and actor state, stats, damage, ring forging

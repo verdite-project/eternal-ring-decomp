@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "game_work.h"
 #include "game/core.h"
@@ -8,29 +7,51 @@
 #include "game/enemy.h"
 #include "game/item.h"
 #include "game/ring.h"
+#include "game/sound.h"
 
-void ScreenFlashSpell_Update(Spell *spell) {
+void InvisibleSpell_Init(Spell *spell) {
+    Spell *preset;
+
+    effect_w29_b_set_spell_faction(spell, 0);
+    sound_ops_a_play_se_simple(0x214, 0x440050);
+    preset = menu_spell_find_matching_slot(spell);
+    if (preset != NULL) {
+        *spell = *preset;
+        player_render_work.aura_timers[AURA_INVISIBLE] = 420;
+        spell->timer = 2;
+        preset->active = 0;
+
+        return;
+    }
+
+    player_render_work.aura_timers[AURA_INVISIBLE] = 480;
+    spell->timer = 2;
+    spell->active_flag = 0;
+}
+
+void InvisibleSpell_Update(Spell *spell) {
     Vec4 color = D_00355D30;
 
-    if (player_render_work.aura_timer_b >= 0x1A4) {
+    if (player_render_work.aura_timers[AURA_INVISIBLE] >= 420) {
         effect_w33_c_spawn_camera_flash(
-                color.vec, (f32)(0x1E0 - player_render_work.aura_timer_b) / 60.0f);
-    } else if (player_render_work.aura_timer_b < 0x3C) {
-        effect_w33_c_spawn_camera_flash(color.vec, (f32)player_render_work.aura_timer_b / 60.0f);
+                color.vec, (f32)(480 - player_render_work.aura_timers[AURA_INVISIBLE]) / 60.0f);
+    } else if (player_render_work.aura_timers[AURA_INVISIBLE] < 60) {
+        effect_w33_c_spawn_camera_flash(
+                color.vec, (f32)player_render_work.aura_timers[AURA_INVISIBLE] / 60.0f);
     } else {
         effect_w33_c_spawn_camera_flash(color.vec, 1.0f);
     }
 
     if ((game_frame_counter & 0x1F) == 0) {
-        ScreenFlashSpell_SpawnSprite();
+        InvisibleSpell_SpawnSprite();
     }
 
-    if (player_render_work.aura_timer_b != 0) {
+    if (player_render_work.aura_timers[AURA_INVISIBLE] != 0) {
         spell->timer = 2;
     }
 }
 
-void ScreenFlashSpell_SpawnSprite(void) {
+void InvisibleSpell_SpawnSprite(void) {
     f32 pos[4];
     f32 rot[4];
     Vec4 scale;

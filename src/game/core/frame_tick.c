@@ -37,35 +37,35 @@ void GameLoop_BeginFrame(void) {
             timer++;
         }
 
-        if (player_render_work.aura_timer_a != 0) {
-            player_render_work.aura_timer_a--;
-            if (player_render_work.aura_timer_a < 0) {
-                player_render_work.aura_timer_a = 0;
+        if (player_render_work.aura_timers[AURA_BLESS] != 0) {
+            player_render_work.aura_timers[AURA_BLESS]--;
+            if (player_render_work.aura_timers[AURA_BLESS] < 0) {
+                player_render_work.aura_timers[AURA_BLESS] = 0;
             }
         }
 
-        if (player_render_work.aura_timer_b != 0) {
-            player_render_work.aura_timer_b--;
-            if (player_render_work.aura_timer_b < 0) {
-                player_render_work.aura_timer_b = 0;
+        if (player_render_work.aura_timers[AURA_INVISIBLE] != 0) {
+            player_render_work.aura_timers[AURA_INVISIBLE]--;
+            if (player_render_work.aura_timers[AURA_INVISIBLE] < 0) {
+                player_render_work.aura_timers[AURA_INVISIBLE] = 0;
             }
 
-            if (player_render_work.aura_timer_b == 0) {
+            if (player_render_work.aura_timers[AURA_INVISIBLE] == 0) {
                 Actor_RestoreCameraTargets();
             }
         }
 
-        if (player_render_work.aura_timer_c != 0) {
-            player_render_work.aura_timer_c--;
-            if (player_render_work.aura_timer_c < 0) {
-                player_render_work.aura_timer_c = 0;
+        if (player_render_work.aura_timers[AURA_PROTECT] != 0) {
+            player_render_work.aura_timers[AURA_PROTECT]--;
+            if (player_render_work.aura_timers[AURA_PROTECT] < 0) {
+                player_render_work.aura_timers[AURA_PROTECT] = 0;
             }
         }
 
-        if (player_render_work.aura_timer_d != 0) {
-            player_render_work.aura_timer_d--;
-            if (player_render_work.aura_timer_d < 0) {
-                player_render_work.aura_timer_d = 0;
+        if (player_render_work.aura_timers[AURA_ORBITER] != 0) {
+            player_render_work.aura_timers[AURA_ORBITER]--;
+            if (player_render_work.aura_timers[AURA_ORBITER] < 0) {
+                player_render_work.aura_timers[AURA_ORBITER] = 0;
             }
         }
     }
