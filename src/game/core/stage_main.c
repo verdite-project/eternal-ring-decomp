@@ -670,7 +670,7 @@ void Stage_DrawOpaqueModels(s32 stage_id) {
                 if (model->flags2 & 0x20) {
                     func_00106A38(model, 1, 0x80076A85E1322400);
                 } else {
-                    func_00104D48(model, 1);
+                    Model_DrawLitTexturedStrips(model, 1);
                 }
             } else {
                 LightMatrix_Build(model, light_mat, color_mat);

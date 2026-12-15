@@ -289,7 +289,7 @@ void func_00128EB8(void) {
         GsState_SetAlpha(1, 0, 2, 0, 0x40, 1);
         GsState_SetTest(1, 0, 0xFF, 1, 0, 0, 1, 3, 1);
         /* Retail assumes an integer return before reloading the part count. */
-        CALL_UNPROTOTYPED(s32, func_00104D48, (ModelInstance *, s32))(model, 1);
+        CALL_UNPROTOTYPED(s32, Model_DrawLitTexturedStrips, (ModelInstance *, s32))(model, 1);
         for (j = 0; j < model->part_count; j++) {
             if (j != 0x15) {
                 model->bones[j].hidden = 0;

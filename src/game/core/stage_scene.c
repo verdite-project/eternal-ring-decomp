@@ -189,7 +189,7 @@ void Stage_DrawTranslucentModelsAndOverlays(s32 stage_id) {
                     GsState_SetTest(1, 0, 0xFF, 1, 0, 0, 1, 3, 1);
                 }
 
-                func_00104D48(model, 1);
+                Model_DrawLitTexturedStrips(model, 1);
             }
         } else {
             LightMatrix_Build(model, light_mat, color_mat);

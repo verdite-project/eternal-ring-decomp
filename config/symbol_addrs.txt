@@ -733,6 +733,7 @@ GifDma_SendSprChain = 0x00104478; // type:func (submits SPR source-chain DMA tra
 GifDma_SendNormal = 0x001044D8; // type:func (submits normal SPR DMA transfer on GIF channel 2)
 GifDma_SendChainWithTag = 0x00104548; // type:func (flushes cache and triggers tagged GIF DMA chain via D_0032EAE0)
 Model_DrawLitStrips = 0x001045E8; // type:func
+Model_DrawLitTexturedStrips = 0x00104D48; // type:func
 Model_DrawProjectedStrips = 0x00106230; // type:func
 Bone_TransformChildren = 0x00107A60; // type:func
 game_loop_a_set_spr_gif_tag = 0x00107BE0; // type:func

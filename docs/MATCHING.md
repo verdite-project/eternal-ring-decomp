@@ -1119,10 +1119,19 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **Identical local initialisers share one `.rodata` constant within a unit.**
   `sceVu0FVECTOR color = {128.0f, 128.0f, 128.0f, 128.0f};` is copied from an anonymous
   read-only constant with `ld` and `sd`. In `gfx/model_gif_draw.c`,
-  `Model_DrawProjectedStrips` emits the float and integer templates at
-  0x354150 and 0x354160. The two other lit draws can still use
-  `INCLUDE_ASM`. Substituting both C drafts in that unit left the read-only
-  data unchanged, including the shared float template.
+  `Model_DrawLitTexturedStrips` and `Model_DrawProjectedStrips` share the
+  template at 0x354150. The latter adds the integer template at 0x354160.
+  When only the projected draw was in C it emitted both templates.
+  Substituting the environment draft leaves the read-only data unchanged.
+- **Share the vertex index and colour pointer between the two lit paths.**
+  In `Model_DrawLitTexturedStrips`, sharing only the colour pointer changed
+  both index loads in the main memory loop. Sharing the vertex index as
+  well preserves the order of both loops and keeps the ST load and store
+  on the same temporary as retail. All 1,337 instructions match.
+  The call to `LightMatrix_Build` discards its result. The plain void
+  call produced 1,335 words. Using the implicit integer convention at
+  this site with `CALL_UNPROTOTYPED` retains the shared void prototype
+  for the other callers.
 - **Keep the ST copy in C between the VU0 stores and the clip read.** In
   `Model_DrawFoggedStrips`, a single block ending after the ST store
   swaps the two masks. Ending it immediately before the store gives
@@ -1214,10 +1223,10 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **Test a table entry before reading it into a local.** `if (tracks[slot][i].part_index ==
   0xFFFF) continue; index = tracks[slot][i].part_index;` (the entry read twice in the source)
   gives retail's register for the test and the copy after it; reading into `index` first and
-  testing the local moves both. Example: early drafts of func_00104D48 and Model_DrawProjectedStrips (300 from
+  testing the local moves both. Example: early drafts of Model_DrawLitTexturedStrips and Model_DrawProjectedStrips (300 from
   340, 43 from 45).
 - **Long VU0 blocks in a loop: the number of asm statements changes the schedule.** The light
-  loop of func_00104D48 came closest written as four or
+  loop of Model_DrawLitTexturedStrips came closest written as four or
   more asm statements (353 as one block, 343 as two, 340 as four). Join them with `;` in the
   macro: a `do { } while (0)` around the statements changes the code.
 - **A counter that crosses calls takes a saved register for every use.** Model_DrawSkyStrips reused

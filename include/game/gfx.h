@@ -636,7 +636,7 @@ extern const Vec4 model_strip_default_color;
 
 /* Model draw calls pass a mode and, for the textured variant, TEX0.
    Both routines overwrite those extra arguments before reading them. */
-void func_00104D48(ModelInstance *model, s32 unused_mode);
+void Model_DrawLitTexturedStrips(ModelInstance *model, s32 unused_mode);
 void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0);
 void ModelShadow_DrawSilhouette(ModelInstance *model);
 void Model_DrawSkyStrips(ModelInstance *model, s32 billboard);

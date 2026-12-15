@@ -444,6 +444,28 @@ Scalar substitutes for the VU and DMA operations let the tests check
 packet contents and counts. They do not cover hardware timing or
 rasterisation.
 
+### Lit textured strips
+
+[Model_DrawLitTexturedStrips](../src/game/gfx/model_gif_draw.c) chooses
+its buffers using the sum of the part's vertex and normal counts.
+Below 512, the scratchpad holds projected positions followed immediately
+by lit colours. At 512 and above, positions and colours use separate
+work buffers. In either case, look up positions by vertex index and
+colours by normal index. Copy ST directly from each strip entry.
+
+The two paths also differ in clipping and batching. Both accept linked
+vertices through Z = 0xFFFFFF. For the remaining vertices the scratchpad
+path lowers that limit to 0xFFFFF0. It combines strips while the next
+strip fits, using the same five-quadword allowance as the projected draw.
+The main memory path sends one packet per strip.
+
+Each host width ran 27,648 synthetic calls and checked 410,112 packet
+vertices. Cases included combined counts of 511, 512 and 513, an exact
+packet fit and a one-vertex overflow, both GIF buffers, linked vertices
+and normals, hidden bones and missing animation parts. The checks used
+substitute projection and lighting operations and inspected the resulting
+packets before DMA.
+
 ### Environment-mapped parts
 
 The [stage draw](../src/game/core/stage_main.c) and the

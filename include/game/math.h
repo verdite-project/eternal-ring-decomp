@@ -325,6 +325,124 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
                      "sqc2 $vf16, %1\n" \
             : "=m"((vertex)->rgbaq), "=m"((vertex)->xyz))
 
+#define VU0_COPY_LIT_VERTEX(vertex, screen, color) \
+    __asm__ volatile("lqc2 $vf16, 0x0(%1)\n"       \
+                     "lqc2 $vf17, 0x0(%2)\n"       \
+                     "vnop\n"                      \
+                     "vnop\n"                      \
+                     "sqc2 $vf16, 0x20(%0)\n"      \
+                     "sqc2 $vf17, 0x10(%0)\n"      \
+            :                                      \
+            : "r"(vertex), "r"(screen), "r"(color) \
+            : "memory")
+
+#define VU0_LOAD_LIT_VERTEX(screen, color)   \
+    __asm__ volatile("lqc2 $vf16, 0x0(%0)\n" \
+                     "lqc2 $vf17, 0x0(%1)\n" \
+            :                                \
+            : "r"(screen), "r"(color)        \
+            : "memory")
+#define VU0_STORE_LIT_VERTEX(vertex)    \
+    __asm__ volatile("vnop\n"           \
+                     "sqc2 $vf16, %0\n" \
+                     "sqc2 $vf17, %1\n" \
+            : "=m"((vertex)->xyz), "=m"((vertex)->rgbaq))
+
+#define VU0_LIGHT_COLORS3(normal0, normal1, normal2, color0, color1, color2) \
+    __asm__ volatile("lqc2 $vf16, 0x0(%0)\n"                                 \
+                     "lqc2 $vf17, 0x0(%1)\n"                                 \
+                     "lqc2 $vf18, 0x0(%2)\n"                                 \
+            :                                                                \
+            : "r"(normal0), "r"(normal1), "r"(normal2));                     \
+    __asm__ volatile("lqc2 $vf19, 0x0(%0)\n"                                 \
+                     "lqc2 $vf20, 0x0(%1)\n"                                 \
+                     "lqc2 $vf21, 0x0(%2)\n"                                 \
+                     "vmulax.xyzw ACC, $vf5, $vf16x\n"                       \
+                     "vmadday.xyzw ACC, $vf6, $vf16y\n"                      \
+                     "vmaddz.xyzw $vf16, $vf7, $vf16z\n"                     \
+                     "vmulax.xyzw ACC, $vf5, $vf17x\n"                       \
+                     "vmadday.xyzw ACC, $vf6, $vf17y\n"                      \
+                     "vmaddz.xyzw $vf17, $vf7, $vf17z\n"                     \
+                     "vmaxx.xyzw $vf16, $vf16, $vf0x\n"                      \
+                     "vmulax.xyzw ACC, $vf5, $vf18x\n"                       \
+                     "vmadday.xyzw ACC, $vf6, $vf18y\n"                      \
+                     "vmaddz.xyzw $vf18, $vf7, $vf18z\n"                     \
+                     "vmaxx.xyzw $vf17, $vf17, $vf0x\n"                      \
+                     "vmulax.xyzw ACC, $vf8, $vf16x\n"                       \
+                     "vmadday.xyzw ACC, $vf9, $vf16y\n"                      \
+                     "vmaxx.xyzw $vf18, $vf18, $vf0x\n"                      \
+                     "vmaddaz.xyzw ACC, $vf10, $vf16z\n"                     \
+                     "vmaddw.xyzw $vf16, $vf11, $vf0w\n"                     \
+                     "vmulax.xyzw ACC, $vf8, $vf17x\n"                       \
+                     "vmadday.xyzw ACC, $vf9, $vf17y\n"                      \
+                     "vmaddaz.xyzw ACC, $vf10, $vf17z\n"                     \
+                     "vmaddw.xyzw $vf17, $vf11, $vf0w\n"                     \
+                     "vmul.xyzw $vf16, $vf16, $vf19\n"                       \
+                     "vmulax.xyzw ACC, $vf8, $vf18x\n"                       \
+                     "vmadday.xyzw ACC, $vf9, $vf18y\n"                      \
+                     "vmaddaz.xyzw ACC, $vf10, $vf18z\n"                     \
+                     "vmaddw.xyzw $vf18, $vf11, $vf0w\n"                     \
+                     "vmul.xyzw $vf17, $vf17, $vf20\n"                       \
+                     "vftoi0.xyzw $vf16, $vf16\n"                            \
+                     "vnop\n"                                                \
+                     "vmul.xyzw $vf18, $vf18, $vf21\n"                       \
+                     "vftoi0.xyzw $vf17, $vf17\n"                            \
+                     "vnop\n"                                                \
+                     "vnop\n"                                                \
+                     "vftoi0.xyzw $vf18, $vf18\n"                            \
+            :                                                                \
+            : "r"(color0), "r"(color1), "r"(color2))
+
+#define VU0_STORE_COLORS3(color_out0, color_out1, color_out2)   \
+    __asm__ volatile("vnop\n"                                   \
+                     "vnop\n"                                   \
+                     "vnop\n"                                   \
+                     "sqc2 $vf16, 0x0(%0)\n"                    \
+                     "sqc2 $vf17, 0x0(%1)\n"                    \
+                     "sqc2 $vf18, 0x0(%2)\n"                    \
+            :                                                   \
+            : "r"(color_out0), "r"(color_out1), "r"(color_out2) \
+            : "memory")
+
+#define VU0_LIGHT_COLOR_N(color_out, normal, color)      \
+    __asm__ volatile("lqc2 $vf16, 0(%0)\n"               \
+                     "lqc2 $vf19, 0(%1)\n"               \
+            :                                            \
+            : "r"(normal), "r"(color));                  \
+    __asm__ volatile("vmulax.xyzw ACC, $vf5, $vf16x\n"   \
+                     "vmadday.xyzw ACC, $vf6, $vf16y\n"  \
+                     "vmaddz.xyzw $vf16, $vf7, $vf16z\n" \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+                     "vmaxx.xyzw $vf16, $vf16, $vf0x\n"  \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+            :                                            \
+            :);                                          \
+    __asm__ volatile("vmulax.xyzw ACC, $vf8, $vf16x\n"   \
+                     "vmadday.xyzw ACC, $vf9, $vf16y\n"  \
+                     "vmaddaz.xyzw ACC, $vf10, $vf16z\n" \
+                     "vmaddw.xyzw $vf16, $vf11, $vf0w\n" \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+                     "vmul.xyzw $vf16, $vf16, $vf19\n"   \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+                     "vftoi0.xyzw $vf16, $vf16\n"        \
+            :                                            \
+            :);                                          \
+    __asm__ volatile("vnop\n"                            \
+                     "vnop\n"                            \
+                     "vnop\n"                            \
+                     "sqc2 $vf16, 0(%0)\n"               \
+            :                                            \
+            : "r"(color_out)                             \
+            : "memory")
+
 #define VU0_LOAD_LIGHT_DIRECTIONS(rows)      \
     __asm__ volatile("lqc2 $vf5, 0x0(%0)\n"  \
                      "lqc2 $vf6, 0x10(%0)\n" \
