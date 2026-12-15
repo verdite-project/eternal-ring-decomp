@@ -8,15 +8,6 @@
  } ModelStripCursor;
 
  /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
-@@ -543,7 +544,7 @@
- void ModelAnim_BlendHermite(
-         f32 *dst, f32 *start, f32 *end, f32 *out_tangent, f32 *in_tangent, f32 blend_t);
- void ModelAnim_SelectClip(ModelInstance *model, s32 slot);
--void Model_GetPartFacingAngles(ModelInstance *model, s32 part_id, f32 *out_angles);
-+void tex_ops_c_calc_part_angles(ModelInstance *model, s32 part_id, f32 *out_angles);
- void tex_ops_c_nop(void);
- void tex_ops_c_run_active_callbacks(void);
- u8 *Texture_UploadChunkGuarded(const char *filename, u8 *chunk, s32 upload);
 --- a/include/game/math.h
 +++ b/include/game/math.h
 @@ -314,6 +314,195 @@
