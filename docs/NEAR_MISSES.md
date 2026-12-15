@@ -67,8 +67,8 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x11CF80 | `func_0011CF80` | 2,652 | `collision/movement.c` | near 7 of 663 | The health update now agrees. Register choices still differ in the floor-kind tests. A stage 90 test reached the platform check with no floor model. | [func_0011CF80.c](near_misses/func_0011CF80.c) [notes](near_misses/func_0011CF80.md) |
-| 0x11D9E0 | `func_0011D9E0` | 2,728 | `collision/movement.c` | near 7 of 682 | The health update now agrees. Register choices still differ in the floor-kind tests. A stage 11 test reached the platform check with no floor model. | [func_0011D9E0.c](near_misses/func_0011D9E0.c) [notes](near_misses/func_0011D9E0.md) |
+| 0x11CF80 | `func_0011CF80` | 2,652 | `collision/movement.c` | exact, blocked by rule | All 663 words agree. A constructed stage 90 landing on an actor without a mesh enables platform tracking before the local model pointer has been set. | [func_0011CF80.c](near_misses/func_0011CF80.c) [notes](near_misses/func_0011CF80.md) |
+| 0x11D9E0 | `func_0011D9E0` | 2,728 | `collision/movement.c` | exact, blocked by rule | All 682 words agree. A constructed stage 11 landing on an actor without a mesh enables platform tracking before the local model pointer has been set. | [func_0011D9E0.c](near_misses/func_0011D9E0.c) [notes](near_misses/func_0011D9E0.md) |
 
 ## 0x11E488-0x122FD8: Actor collision movers, actor and player hit tests, floor queries over the stage hit meshes
 

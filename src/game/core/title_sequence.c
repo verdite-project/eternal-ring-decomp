@@ -3,6 +3,7 @@
 #include "sdk/eeregs.h"
 #include "sdk/libgraph.h"
 #include "game/core.h"
+#include "game/debug.h"
 #include "game/gfx.h"
 #include "game/input.h"
 #include "game/item.h"
@@ -53,11 +54,10 @@ s32 CdArchive_RunLoadingScreen(void) {
     return 1;
 }
 
-/* retail calls it with no prototype in scope (implicit int) */
-extern s32 TextLog_Flush(void);
-
 s32 McSave_RunUnformatLoop(void) {
-    u8 unused[0xA0]; /* never used; retail's frame has room for it */
+    u8 unused[0xA0]; /* The card loop reserves this space in its frame. */
+    /* Sharing the button word across the poll and flush keeps both pad reads in order. */
+    u32 buttons;
     s32 frames;
 
     (void)unused;
@@ -67,7 +67,8 @@ s32 McSave_RunUnformatLoop(void) {
         Display_SwapBuffers();
         Pad_Update();
         GamePad_Update();
-        PAD_BUTTONS_HELD_LOW = PAD_REPORT_HELD(pad_report);
+        buttons = PAD_REPORT_HELD(pad_report);
+        PAD_BUTTONS_HELD_LOW = buttons;
         PAD_DEBUG_BUTTONS_HELD_LOW = PAD_REPORT_HELD(pad_debug_report);
         FlushCache(0);
         McSave_DrawAccessIcon(0x21C, 0xB2, 1);
@@ -84,7 +85,8 @@ s32 McSave_RunUnformatLoop(void) {
         frames++;
         TextLog_Flush();
         mc_save_work.frame_counter = frames;
-        pad_buttons_pressed = ~pad_buttons_held;
+        buttons = pad_buttons_held;
+        pad_buttons_pressed = ~buttons;
         pad_debug_buttons_pressed = ~pad_debug_buttons_held;
     }
 

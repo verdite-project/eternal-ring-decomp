@@ -190,6 +190,13 @@ and 100 skipped it. A type 2 card with a −2 result on both requests
 took the 8,000 fallback. A new slot still has a separate check against
 the raw free block count before directory creation.
 
+A host test ran [the unformat loop](../src/game/core/title_sequence.c)
+with a simulated card update that ended the loop on each frame from
+1 through 257. On each host width it checked 33,153 frames. Both pad
+reports changed every frame. The final poll updated the held words
+but left the pressed words and the frame counter at their previous
+values. Sound and text updates ran only on the preceding frames.
+
 ## Save directory creation
 
 [McSave_CreateSlotDirectory](../src/game/save/mc_save_load.c) checks
@@ -225,12 +232,17 @@ convention. Audit the arguments against the actual callee and use its
 declared type on the host. [Compiler notes](MATCHING.md) record which
 calls required this treatment in the retail build.
 
-A separate test link substituted the C drafts for the side-filtered
-actor mover, the ring selection handler and `sceSdRemote` together.
-The entire ROM still compared equal. A second link that also included
-the title draft differed only at the four words from 0x102D50 through
-0x102D5C. Neither test executed those drafts. All four functions remain
-in assembly in the verified build.
+A separate clean build substituted the two player movers, the
+side-filtered actor mover, the ring selection handler and
+`sceSdRemote`. The image matched retail, lint passed and the report
+showed 3,602 of 3,609 functions. Comparing all addresses and sizes
+confirmed that only those five entries changed status. They account
+for 12,540 code bytes. This is a compiler comparison. The normal build
+retains the five assembly bodies and excludes them from the match count.
+
+Adding the title draft in another scratch link left just the four
+differing words from 0x102D50 through 0x102D5C. The tests never
+executed the unsafe variants.
 
 ## Platform contact
 
@@ -256,6 +268,15 @@ pointer. With a mesh instead, moving the model by (3, 2, −1) moved the
 camera by the same amount and raised the eye coordinate by two. A second
 call without further motion left both unchanged. The [damage check](near_misses/func_001BA038.md#floor-damage-and-sacrifice)
 covers the separate 50-unit threshold and the Sacrifice ring.
+
+Two host variants exercised the actor-only case with a known pointer.
+In one, a mesh was required to enable platform tracking. In the other,
+an actor top supplied a fallback model until a mesh wrote one. Moving
+the actor by (7, −2, 3) left the camera in place with the mesh check
+and moved it by that vector with the actor fallback. Repeating the
+camera adjustment without another actor movement had no further effect.
+Both variants passed the 84 synthetic floor and revival checks per mover
+and host width. Neither establishes the intended behaviour on a console.
 
 ## Stage collision selection
 

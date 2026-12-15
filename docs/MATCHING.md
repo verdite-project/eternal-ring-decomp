@@ -1065,6 +1065,19 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   in scope.** The float is promoted to double. `Stage_DrawActorShadows` calls
   `Model_IsBeyondRangeXZ` and `ModelShadow_ProjectOntoSurface` this way, and
   `CALL_UNPROTOTYPED(s32, Model_IsBeyondRangeXZ, ())(...)` produces the `fptodp` call.
+- **Reusing a pad word can preserve the real return type.** In
+  `McSave_RunUnformatLoop`, directly switching `TextLog_Flush` to its
+  shared void declaration changes six instructions after the call.
+  Reusing the local that held the pad report for the subsequent read
+  of `pad_buttons_held` restores all 69 instructions. Both title draft
+  calls also accept the shared declaration.
+- **Repeat the floor comparisons after each movement call.** Both
+  [player movement drafts](near_misses/func_0011CF80.md#landing-register-comparison)
+  reproduce their landing blocks when the fall and climb calls use
+  `CALL_UNPROTOTYPED` with the implicit integer convention. The
+  movement functions remain declared void. The generated code shares
+  the checks after register allocation. Merging them earlier in C
+  changed seven words in each function.
 - **A struct member read in a loop through its address keeps the offset in the symbol.**
   The frame loops of `title_sequence.c` read `pad_report.held` every pass; retail hoists only
   `lui %hi(pad_report+2)` and loads `lhu %lo(pad_report+2)`. Written `pad_report.held`, loop.c

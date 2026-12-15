@@ -111,18 +111,18 @@ them has a draft and notes in the linked table.
 
 | state | functions | bytes |
 | --- | ---: | ---: |
-| near, within 12 instructions | 6 | 13,168 |
+| near, within 12 instructions | 4 | 7,788 |
 | near, further (including full drafts measured as "N off") | 0 | 0 |
-| exact, blocked by a rule | 2 | 6,632 |
+| exact, blocked by a rule | 4 | 12,012 |
 | exact, waiting on another function | 0 | 0 |
 | blocked behind another function | 0 | 0 |
 
-- **Large functions with full drafts.** The title sequence, both player
-  collision movers and the actor update still differ. The model draws, stage
-  loader, `Collision_MoveActors` and both stage rendering passes are in C.
+- **Large functions with full drafts.** The title sequence and the actor
+  update still differ. Both player collision drafts now match all words.
+  The model draws, stage loader, `Collision_MoveActors` and both stage rendering passes are in C.
   The [porting notes](PORTING.md) describe how they share data and which
   landing paths need further investigation.
-- **A few instructions off.** 6 drafts have a measured difference of 12 instructions
+- **A few instructions off.** 4 drafts have a measured difference of 12 instructions
   or fewer. The two-instruction cases are func_0013D088, func_001BA038.
   The rows describe the remaining differences in register allocation, store order and
   delay-slot scheduling. Check the compiler notes against the current headers before
@@ -139,12 +139,14 @@ them has a draft and notes in the linked table.
 
 The following questions remain open for maintainers. The current build follows the existing rules.
 
-1. **Undefined values.** Two game drafts reproduce the complete instruction
-   sequence but leave a value undefined in C. The side-filtered collision
-   pass (func_0011E488) can read an uninitialised floor kind after a prop-only
-   landing. The ring equip handler (func_00171D38) uses an uninitialised
-   list index. See [the porting notes](PORTING.md) for these and other
-   unresolved paths.
+1. **Undefined values.** Four game drafts and one SDK draft reproduce
+   their full instruction sequences. The two player movers can use an
+   unset platform pointer. Side-filtered actor movement can lack a
+   floor kind. The ring equip handler can read an unset index, and
+   `sceSdRemote` can read omitted arguments and return an unset result.
+   A [separate build](PORTING.md#paths-to-resolve-before-replacing-the-remaining-assembly)
+   passed the retail hash and lint with all five substitutions. These
+   routines remain in assembly pending a decision about the unsafe paths.
 2. **`pref` instructions.** The `EE_PREFETCH(hint, addr)` macro in `include/ee_cache.h` is the
    one non-VU0 asm macro, accepted by the lint check by name; it is provisional under rule 23
    and awaits confirmation. `ModelShadow_DrawSilhouette`, `Model_ProjectVertices`,

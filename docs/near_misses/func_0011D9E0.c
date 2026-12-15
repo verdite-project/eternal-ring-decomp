@@ -1,4 +1,4 @@
-/* Comparison only. An actor-only landing can leave the platform pointer unset. */
+/* Exact instruction comparison only. An actor-only landing can leave floor_model unset. */
 #include "common.h"
 #include "actor.h"
 #include "ee_cache.h"
@@ -13,8 +13,8 @@
 void func_0011D9E0(void) {
     sceVu0FVECTOR pos;
     sceVu0FVECTOR push;
+    /* The stack frame keeps the upward direction even though it is never read. */
     Vec4 up = collision_up;
-    ModelInstance *model;
     s32 landed;
     ModelInstance *floor_model;
     ModelHmdHeader *hmd;
@@ -39,10 +39,8 @@ void func_0011D9E0(void) {
     s32 count;
     s32 groups;
     s32 end;
+    ModelInstance *model;
     s32 kind = 0;
-    /* Keeping both kinds in locals preserves the order of the HP load and stores. */
-    s32 first_damage_kind = 1;
-    s32 second_damage_kind = 2;
     PlayerRenderWork *player;
 
     (void)up;
@@ -50,12 +48,15 @@ void func_0011D9E0(void) {
     if (player_render_work.unk_C7 & 1) {
         return;
     }
+
     if (!player_render_work.falling) {
         player_render_work.fall_frames = 0;
     }
+
     if (!player_render_work.climbing) {
         player_render_work.climb_frames = 0;
     }
+
     landed = 0;
     floor = 65536.0f;
     actor_top = floor;
@@ -75,33 +76,41 @@ void func_0011D9E0(void) {
         if (model->flags & 4) {
             continue;
         }
+
         if (model->flags & 2) {
             continue;
         }
+
         if (model->flags & 0x20) {
             continue;
         }
+
         if (!(data->unk_08 & 4)) {
             continue;
         }
+
         if ((model->info->stage_layer & 1) != side) {
             continue;
         }
+
         pos[1] = eye;
         COLLISION_RESULT->hit = 0;
         core_w45_d_cylinder_cylinder(pos, radius, height, model->pos, model->radius, model->height);
         if (COLLISION_HIT == 0) {
             continue;
         }
+
         if (model->pos[1] < eye - height * 0.8f) {
             model->pos[1] = pos[1] - height;
             continue;
         }
+
         if (!(model->ctrl->motion.fields.flags & 8) && eye < model->pos[1] - model->height * 0.8f) {
             actor_top = model->pos[1] - model->height;
             landed = 1;
             continue;
         }
+
         push[0] = pos[0] - model->pos[0];
         push[1] = 0.0f;
         push[2] = pos[2] - model->pos[2];
@@ -116,20 +125,25 @@ void func_0011D9E0(void) {
         if (model->flags & 2) {
             continue;
         }
+
         if (model->flags & 0x20) {
             continue;
         }
+
         if ((model->info->stage_layer & 1) != side) {
             continue;
         }
+
         hmd = model->hmd_data;
         range = hmd->radius + radius;
         if (hmd->vert_count < 4) {
             continue;
         }
+
         if (Model_IsBeyondRangeXZ(model, pos, range) != 0) {
             continue;
         }
+
         Vu0_LoadMatrix(model->world_mat);
         dst = COLLISION_VERTS;
         src = hmd->verts;
@@ -141,6 +155,7 @@ void func_0011D9E0(void) {
             n--;
             dst += 3;
         } while (n != 0);
+
         groups = hmd->group_count;
         p.group = hmd->groups;
         n = hmd->vert_count % 3;
@@ -155,6 +170,7 @@ void func_0011D9E0(void) {
                 n--;
             } while (n != -1);
         }
+
         n = groups;
         do {
             entry = p.group->entries;
@@ -162,7 +178,8 @@ void func_0011D9E0(void) {
             if (entry->color[0] == 0xFF) {
                 pos[1] = eye;
                 do {
-                    Collision_TestCylinderTriangle(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
+                    Collision_TestCylinderTriangle(
+                            entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
                     if (COLLISION_RESULT->hit != 0) {
                         push[0] = pos[0] - COLLISION_RESULT->point[0];
                         push[1] = 0.0f;
@@ -172,13 +189,15 @@ void func_0011D9E0(void) {
                         pos[0] = COLLISION_RESULT->point[0] + push[0];
                         pos[2] = COLLISION_RESULT->point[2] + push[2];
                     }
+
                     count--;
                     entry++;
                 } while (count != 0);
             } else if (entry->color[1] == 0xFF) {
                 pos[1] = eye - 80.0f;
                 do {
-                    core_w45_d_drop_onto_triangle(entry[0].target, entry[1].target, entry[2].target, pos);
+                    core_w45_d_drop_onto_triangle(
+                            entry[0].target, entry[1].target, entry[2].target, pos);
                     if (COLLISION_RESULT->hit != 0 && COLLISION_RESULT->point[1] < floor) {
                         floor = COLLISION_RESULT->point[1];
                         kind = entry->color[2] & 0xFF;
@@ -186,12 +205,14 @@ void func_0011D9E0(void) {
                         floor_model = model;
                         landed = 1;
                     }
+
                     count--;
                     entry++;
                 } while (count != 0);
             } else {
                 entry += n;
             }
+
             p.entry = entry + 2;
             n--;
         } while (n != 0);
@@ -202,17 +223,21 @@ void func_0011D9E0(void) {
         if (model->flags & 2) {
             continue;
         }
+
         if ((model->info->stage_layer & 1) != side) {
             continue;
         }
+
         hmd = model->hmd_data;
         range = hmd->radius + radius;
         if (hmd->vert_count < 4) {
             continue;
         }
+
         if (Model_IsBeyondRangeXZ(model, pos, range) != 0) {
             continue;
         }
+
         Vu0_LoadMatrix(model->world_mat);
         dst = COLLISION_VERTS;
         src = hmd->verts;
@@ -226,6 +251,7 @@ void func_0011D9E0(void) {
             n--;
             dst += 3;
         }
+
         n = hmd->vert_count % 3;
         p.group = hmd->groups;
         groups = hmd->group_count;
@@ -236,6 +262,7 @@ void func_0011D9E0(void) {
             dst++;
             n--;
         }
+
         n = groups;
         do {
             entry = p.group->entries;
@@ -243,7 +270,8 @@ void func_0011D9E0(void) {
             if (entry->color[0] == 0xFF) {
                 pos[1] = eye;
                 do {
-                    Collision_TestCylinderTriangle(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
+                    Collision_TestCylinderTriangle(
+                            entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
                     if (COLLISION_RESULT->hit != 0) {
                         push[0] = pos[0] - COLLISION_RESULT->point[0];
                         push[1] = 0.0f;
@@ -253,25 +281,29 @@ void func_0011D9E0(void) {
                         pos[0] = COLLISION_RESULT->point[0] + push[0];
                         pos[2] = COLLISION_RESULT->point[2] + push[2];
                     }
+
                     count--;
                     entry++;
                 } while (count != 0);
             } else if (entry->color[1] == 0xFF) {
                 pos[1] = eye - 80.0f;
                 do {
-                    core_w45_d_drop_onto_triangle(entry[0].target, entry[1].target, entry[2].target, pos);
+                    core_w45_d_drop_onto_triangle(
+                            entry[0].target, entry[1].target, entry[2].target, pos);
                     if (COLLISION_RESULT->hit != 0 && COLLISION_RESULT->point[1] < floor) {
                         floor = COLLISION_RESULT->point[1];
                         kind = entry->color[2] & 0xFF;
                         floor_model = model;
                         landed = 1;
                     }
+
                     count--;
                     entry++;
                 } while (count != 0);
             } else {
                 entry += n;
             }
+
             p.entry = entry + 2;
             n--;
         } while (n != 0);
@@ -281,27 +313,42 @@ void func_0011D9E0(void) {
         if (actor_top < floor) {
             floor = actor_top;
         }
+
         if (eye < floor) {
             player = &player_render_work;
             player->climbing = 0;
             player->climb_frames = 0;
             player->floor_height = floor;
-            Player_FallToFloor();
-            goto check_floor;
+            /* Retail assumes an integer result at the fall call before testing the floor. */
+            CALL_UNPROTOTYPED(s32, Player_FallToFloor, (void))();
+            if (kind == 1) {
+                goto check_damage;
+            }
+
+            if (kind == 2) {
+                goto check_damage;
+            }
+
+            player->floor_kind = kind;
+            goto platform;
         } else if (floor < eye) {
             player = &player_render_work;
             player->falling = 0;
             player->fall_frames = 0;
             player->floor_height = floor;
-            Player_ClimbToFloor();
-        check_floor:
-            if (kind != first_damage_kind) {
-                if (second_damage_kind != kind) {
-                    player->floor_kind = kind;
-                    goto platform;
-                }
+            /* The climb call uses the same implicit integer convention. */
+            CALL_UNPROTOTYPED(s32, Player_ClimbToFloor, (void))();
+            if (kind == 1) {
+                goto check_damage;
             }
 
+            if (kind == 2) {
+                goto check_damage;
+            }
+
+            player->floor_kind = kind;
+            goto platform;
+check_damage:
             if (-50.0f < eye - player->floor_height) {
                 u16 max_hp = game_work_state.max_hp;
 
@@ -316,23 +363,27 @@ void func_0011D9E0(void) {
             player_render_work.fall_frames = 0;
         }
 
-    platform:
+platform:
         diff = floor - player_render_work.eye_height_offset;
         if (diff < 0.0f) {
             diff = -diff;
         }
+
         if (diff < 80.0f) {
             player_render_work.platform_active = 1;
             if (player_render_work.platform_actor != floor_model) {
                 Vector_Copy(player_render_work.anchor_pos, floor_model->pos);
                 Vector_Copy(player_render_work.anchor_rot, floor_model->rot);
             }
+
             player_render_work.platform_actor = floor_model;
         } else {
             player_render_work.platform_active = 0;
         }
     }
+
     game_camera.pos[0] = pos[0];
     game_camera.pos[2] = pos[2];
-    game_work_state.cur_area = stage_model_slots[player_render_work.stage_floor_index].info->flags.fields.area;
+    game_work_state.cur_area =
+            stage_model_slots[player_render_work.stage_floor_index].info->flags.fields.area;
 }

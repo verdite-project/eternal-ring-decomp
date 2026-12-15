@@ -4,18 +4,15 @@
 #include "sdk/eeregs.h"
 #include "sdk/libgraph.h"
 #include "game/core.h"
+#include "game/debug.h"
 #include "game/gfx.h"
 #include "game/input.h"
 #include "game/item.h"
 #include "game/save.h"
 #include "game/ui.h"
-
 #include "game_work.h"
 #include "game/sound.h"
 #include "sdk/libmc.h"
-
-/* The title unit calls this without a prototype in scope. */
-extern s32 TextLog_Flush(void);
 
 enum {
     TITLE_IDLE = 0,
