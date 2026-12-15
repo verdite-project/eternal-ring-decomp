@@ -12,12 +12,7 @@ typedef struct {
     char buf2[64];
 } CdReadEnd;
 
-extern int D_003513E0;
-extern int D_003513E8;
-extern int D_003513EC;
 extern int sceCdCbThreadId;
-
-extern void cd_callback(void *data);
 
 void cd_read_intr(void *pkt) {
     CdReadEnd *r = (CdReadEnd *)((unsigned int)pkt | 0x20000000);
@@ -48,18 +43,18 @@ void cmd_sem_init(void) {
         buf.option = 0;
         buf.initCount = 1;
         buf.maxCount = 1;
-        *(volatile int *)&D_003513E0 = CreateSema(&buf);
+        D_003513E0 = CreateSema(&buf);
         _sceCd_scmd_semid = CreateSema(&buf);
         buf.initCount = 0;
-        *(volatile int *)&D_003513E8 = CreateSema(&buf);
-        *(volatile int *)&D_003513EC = 0;
+        D_003513E8 = CreateSema(&buf);
+        D_003513EC = 0;
     }
 }
 
 void cdvd_exit(void) {
     if (sceCdCbThreadId != 0) {
         sceCdCbfunc_num = -1;
-        SignalSema(*(volatile int *)&D_003513E8);
+        SignalSema(D_003513E8);
     }
 
     DeleteSema(D_003513E0);

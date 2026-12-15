@@ -36,9 +36,9 @@ void gfx_reset_all_model_colors(void) {
         slot += 1;
     } while (count >= 0);
 
-    alloc_ptr = func_001139C8(memory_arena->primary_base, &stage_model_slots[0x182]);
+    alloc_ptr = Model_CopyDrawPacket(memory_arena->primary_base, &stage_model_slots[0x182]);
     memory_arena->primary_base = alloc_ptr;
-    memory_arena->primary_base = func_001139C8(alloc_ptr, &stage_model_slots[0x184]);
+    memory_arena->primary_base = Model_CopyDrawPacket(alloc_ptr, &stage_model_slots[0x184]);
 }
 
 void gfx_set_primary_subflag(void) {
@@ -47,7 +47,7 @@ void gfx_set_primary_subflag(void) {
 
 void gfx_alloc_stage_slot_14700(void) {
     memory_arena->primary_base =
-            func_001139C8(memory_arena->primary_base, &stage_model_slots[0xDA]);
+            Model_CopyDrawPacket(memory_arena->primary_base, &stage_model_slots[0xDA]);
 }
 
 void gfx_mark_special_prop_models(void) {

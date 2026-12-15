@@ -7,5 +7,4 @@
 #include "game/gfx.h"
 
 u8 *tex_ops_b_select_lod_packet(ModelInstance *inst);
-s32 tex_ops_b_check_depth_cull(ModelInstance *inst);
 #endif

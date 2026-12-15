@@ -16,13 +16,8 @@ typedef struct {
     unsigned char pad;
 } CdStreamCmd;
 
-extern int ncmd_prechk(int cmd);
-
-extern int D_003513E0;
 extern int D_01B77080[];
-extern sceSifRpcClientData D_01B77300;
 extern CdStreamCmd D_01B78590;
-extern const char D_00357598[];
 
 int sceCdStream(int lsn, int sectors, void *buf, int cmd, sceCdRMode *mode) {
     CdStreamCmd *sd;

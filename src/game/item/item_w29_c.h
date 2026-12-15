@@ -15,9 +15,5 @@ typedef struct {
     s32 sample_size; /* 0x2C */
 } ItemW29CVoicePack;
 
-extern u32 memory_main_pool_addr;
-extern u8 *D_0035B8CC;
-
 extern u8 *core_w28_a_bind_anim_pack_static(u8 *data, void *model);
-void item_w29_c_load_se_voice_bank(void);
 #endif

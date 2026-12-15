@@ -7,7 +7,8 @@
 #include "game/enemy.h"
 #include "game/math.h"
 
-const Vec4 D_00354D70 = { { 128.0f, 128.0f, 128.0f, 128.0f } };
+const Vec4 particle_default_color = { { 128.0f, 128.0f, 128.0f, 128.0f } };
+const Vec4 particle_default_scale = { { 1.0f, 1.0f, 1.0f, 1.0f } };
 
 void particle_dispatch_init(Particle *particle) {
     D_00330738[particle->type](particle);
@@ -31,7 +32,7 @@ void particle_update_all(void) {
 }
 
 void particle_init_flash(Particle *particle) {
-    Vec4 default_color = D_00354D70;
+    Vec4 default_color = particle_default_color;
 
     particle->timer = 2;
     particle->sub_state = 0;
@@ -53,7 +54,7 @@ void particle_init_orbit(Particle *particle) {
 }
 
 void particle_update_reset_color(Particle *particle) {
-    Vec4 default_color = D_00354D70;
+    Vec4 default_color = particle_default_color;
 
     Vector_Copy(particle->color, default_color.vec);
 }

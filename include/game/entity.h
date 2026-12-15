@@ -21,10 +21,45 @@ typedef struct ActorDebugMenuEntry {
     ActorStepFn step;
 } ActorDebugMenuEntry;
 
+typedef struct {
+    u32 bit_index : 8;
+    u32 flags : 24;
+} ActorSpellControl;
+
+typedef union {
+    u32 word;
+    ActorSpellControl control;
+} ActorSpellFlags;
+
+typedef enum OrbChildOffsetSlot {
+    ORB_CHILD_OFFSET_UNSET = -1,
+    ORB_CHILD_OFFSET_NEG_X_NEG_Y,
+    ORB_CHILD_OFFSET_NEG_X,
+    ORB_CHILD_OFFSET_POS_X_NEG_Y,
+    ORB_CHILD_OFFSET_POS_X
+} OrbChildOffsetSlot;
+
+typedef struct {
+    f32 x;
+    f32 y;
+} OrbChildOffset;
+
 extern sceVu0FVECTOR D_0032F530;
 extern ActorDebugMenuEntry actor_debug_menu[5];
+extern f32 orb_child_speed;
+extern f32 orb_child_max_speed;
+extern f32 orb_child_turn_min_frames;
+extern f32 orb_child_turn_max_frames;
+extern f32 orb_child_offset_min_frames;
+extern f32 orb_child_offset_max_frames;
+extern f32 orb_child_pursuit_turn_rate;
+extern f32 orb_child_aim_turn_rate;
+extern f32 orb_child_pursuit_min_frames;
+extern f32 orb_child_pursuit_max_frames;
+extern f32 orb_child_cast_delay;
+extern f32 orb_child_brake_factor;
 
-/* How a controller runs its step each frame, by ActorCtrl.step_mode: run the step handler
+/* How a controller runs its step each frame, by ActorCtrl.motion.fields.step_mode: run the step handler
    (entity_w43_j_run_step_and_check_changed) or count down the wait timer
    (entity_w43_j_tick_wait_timer). Called with the controller and its model instance. */
 extern s32 (*actor_step_modes[])(ActorCtrl *ctrl, ModelInstance *actor);
@@ -33,6 +68,7 @@ extern s32 (*actor_step_modes[])(ActorCtrl *ctrl, ModelInstance *actor);
    with when it is set up. */
 extern ActorTargetRange entity_target_ranges[];
 extern ActorStepFn entity_start_steps[];
+extern s32 D_0035BF1C;
 
 void entity_act_a_set_boss_flag(void);
 void entity_act_a_scroll_tex_and_shift_vram(void);
@@ -59,7 +95,6 @@ void entity_act_h_ease_f32_clamped(f32 *value_ptr, f32 target, f32 factor, f32 m
 s32 entity_act_h_add_clamped_s32(s32 *value_ptr, s32 delta, s32 limit);
 s32 entity_act_h_add_clamped_f32(f32 *value_ptr, f32 delta, f32 limit);
 void entity_clamp_arena_pos(ModelInstance *actor);
-void entity_sentinel_nop(void);
 void entity_spawn_effect_type_7e(f32 *pos, s32 param_a);
 void entity_actor_calc_forward_delta(f32 *out_delta, ModelInstance *actor, f32 speed);
 void entity_actor_calc_strafe_delta(
@@ -117,7 +152,6 @@ s32 entity_w47_d_project_check_bounds(f32 *world_pos, s32 half_w, s32 half_h);
 s32 entity_w48_a_calc_jump_frames(f32 start_y, f32 target_y, f32 vel_y, f32 gravity);
 void Actor_AimBoneAtTarget(
         ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 height, f32 *rates);
-void func_0012A320(s32 stage_id);
 void Bone_AimAtPoint(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
         AimLimits *limits, f32 rate);
 void Bone_AimAtPointDeg(ModelInstance *actor, s32 bone_idx, s32 parent_idx, f32 *target_pos,
@@ -128,7 +162,7 @@ s32 Aim_ClampDirection(
 void Actor_ResetAnimPose(ModelInstance *actor);
 f32 Actor_CalcBoneTargetAngles(
         f32 *out_angles, ModelInstance *actor, s32 bone_idx, f32 *target_pos);
-Spell *func_0012C360(ActorCtrl *ctrl, s32 effect_id, s32 flag, f32 *pos, f32 *rot);
+Spell *Actor_SpawnSpell(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *rot);
 void Actor_WorldToLocalPos(f32 *out, ModelInstance *actor, f32 *pos);
 void entity_act_c_set_bone_channel_mask_range(
         ModelInstance *actor, s32 start_bone, s32 end_bone, s32 mask);
@@ -165,7 +199,8 @@ void entity_act_e_init_health(ActorCtrl *ctrl);
 void entity_act_e_debug_motion_stub(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_e_debug_sound_test(ActorCtrl *ctrl);
 void entity_act_e_debug_transform_tuner(ActorCtrl *ctrl, ModelInstance *actor);
-s32 entity_act_e_debug_enter_cam(ActorCtrl *ctrl);
+s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info);
+s32 ActorDebug_OnWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage);
 void entity_act_e_sync_entity_id(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_setup_callbacks(ActorCtrl *ctrl);
 void WingFlyer_FlyStep(ActorCtrl *ctrl, ModelInstance *actor);
@@ -178,14 +213,7 @@ void entity_act_f_on_hit_a(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_on_hit_bc(ActorCtrl *ctrl);
 void entity_act_f_retreat(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_act_f_init_wings(ActorCtrl *ctrl);
-void entity_sentinel_spawn_wait(ActorCtrl *ctrl, ModelInstance *target);
-void entity_sentinel_idle_or_attack(ActorCtrl *ctrl, ModelInstance *target);
-void entity_sentinel_pursue_action(ActorCtrl *ctrl, ModelInstance *target);
-void entity_sentinel_stop_move(ActorCtrl *ctrl);
-void entity_sentinel_update(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_sentinel_on_hit(ActorCtrl *ctrl);
-void entity_sentinel_on_die(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_sentinel_advance_offset(ActorCtrl *ctrl);
+void OrbChild_Init(ActorCtrl *ctrl);
 void entity_ai_aim_at_target(ActorCtrl *ctrl, ModelInstance *actor, f32 turn_rate);
 void entity_caster_init(ActorCtrl *ctrl);
 void entity_caster_idle(ActorCtrl *ctrl);
@@ -194,8 +222,8 @@ void entity_caster_on_hit(ActorCtrl *ctrl);
 void entity_caster_on_die(ActorCtrl *ctrl, void *target);
 void entity_caster_update(ActorCtrl *ctrl, ModelInstance *actor);
 void entity_caster_aim_bones(ActorCtrl *ctrl, ModelInstance *actor);
-void entity_caster_ensure_summon(ActorCtrl *ctrl);
-void entity_ai_reset_sub_timers(ActorCtrl *ctrl);
+void Caster_EnsureSummon(ActorCtrl *ctrl);
+void Actor_ClearLinkedCounters(ActorCtrl *ctrl);
 void entity_patrol_init(ActorCtrl *ctrl);
 void *entity_ctrl_spawn_effect_at_actor(ActorCtrl *ctrl, u16 effect_id, s32 flag);
 void *entity_ctrl_spawn_bone_back_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx);
@@ -236,10 +264,11 @@ f32 entity_ctrl_add_strafe_xz_vel(
         ActorCtrl *ctrl, f32 strafe_speed, f32 forward_speed, f32 max_speed);
 s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y);
 ActorCtrl *entity_find_nearest_peer_node(ActorCtrl *ctrl, ActorCtrl *node, f32 *best_dist);
-s32 entity_w30_e_is_point_in_front(ModelInstance *actor, f32 *point);
-s32 entity_w30_e_is_target_visible(ActorCtrl *ctrl);
-s32 entity_w30_e_has_bone_state_in_range(
-        ModelInstance *actor, u32 tag_kind, s32 min_state, s32 max_state);
+s32 Actor_IsPointBehindXZ(ModelInstance *actor, f32 *point);
+s32 Actor_CanPursueTarget(ActorCtrl *ctrl);
+s32 Actor_AttackPlayer(ActorCtrl *ctrl, s32 attack_index);
+s32 Actor_HasTaggedBoneInFrameRange(
+        ModelInstance *actor, u32 tag_kind, s32 min_frame, s32 max_frame);
 f32 entity_w31_a_calc_target_yaw_diff(ActorCtrl *ctrl, f32 *from_pos);
 f32 entity_w31_d_move_local_velocity(ActorCtrl *ctrl, f32 *local_delta, f32 max_speed);
 f32 entity_w31_d_move_forward_xz_velocity(ActorCtrl *ctrl, f32 speed, f32 max_speed);
@@ -282,16 +311,16 @@ void entity_w48_i_player_alert_push(ActorCtrl *ctrl, ModelInstance *target);
 ActorCtrl *entity_w49_c_find_nearest_peer(ActorCtrl *ctrl, f32 max_dist);
 void Actor_AttachChild(ActorCtrl *parent, ActorCtrl *child);
 Spell *entity_w46_h_spawn_spell_params(f32 *pos, s32 max_timer, s32 sub_timer, f32 move_speed);
-void *entity_w30_e_spawn_aimed_spell_at_offset(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx,
-        f32 *spawn_pos, f32 offset_y, f32 offset_xz);
-void *entity_w30_e_spawn_spell_dir(
+void *Actor_SpawnSpellAtTargetOffset(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *spawn_pos,
+        f32 offset_y, f32 offset_xz);
+void *Actor_SpawnSpellInDirection(
         ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir);
 void entity_w31_a_spawn_bone_spell_simple(
         s8 effect_id, ModelInstance *actor, s32 bone_idx, f32 *local_offset);
 void entity_w43_j_dispatch_event(ActorCtrl *ctrl, u16 event_flags);
 void *entity_w44_e_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx);
-void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors);
+void Actor_InitStageControllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors);
 s32 Actor_PlaySfx(ActorCtrl *ctrl, s32 index);
 s32 Actor_PlaySfxRange(ActorCtrl *ctrl, s32 index, f32 range);
 s32 func_0012FC38(ActorCtrl *ctrl, s32 slot, s32 start_frame, s32 end_frame);

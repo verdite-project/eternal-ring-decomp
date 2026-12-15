@@ -1,15 +1,15 @@
 /* Single TM2 texture chunk traversal and guarded upload entry. */
 #include "gfx/texture.h"
-#include "core/guard_stubs.h"
+#include "game/core.h"
 #include "game/gfx.h"
 #include "game/ui.h"
 
 static void Texture_UnusedStub(void);
 
-u8 *Texture_UploadChunkGuarded(int guard_flag, u8 *chunk, int upload) {
+u8 *Texture_UploadChunkGuarded(const char *filename, u8 *chunk, s32 upload) {
     u8 *next;
 
-    System_GuardCheckStubA(guard_flag, chunk);
+    System_GuardCheckStubA(filename, chunk);
     next = Texture_UploadChunk(chunk, upload);
 
     return next;

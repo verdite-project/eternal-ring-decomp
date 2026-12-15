@@ -2,11 +2,6 @@
 #include "sdk/sifrpc.h"
 #include "sdk/libpad.h"
 
-extern int scePadSetReqState(int port, int slot, int state);
-
-extern sceSifRpcClientData scePadClient[2];
-extern int scePadRpcBuf[32];
-
 int scePadSetButtonInfo(int port, int slot, int mask) {
     scePadRpcBuf[0] = 0xA;
     scePadRpcBuf[1] = port;

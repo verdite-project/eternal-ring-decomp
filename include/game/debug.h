@@ -77,9 +77,13 @@ typedef struct {
 
 /* The cursor mask of the debug tune pages (the light matrix page and the fog page): nonzero
    marks a selected element of the 4x4 grid the page edits. */
+extern s32 D_001F666C[];
+extern s32 debug_tuning_page;
 extern s8 debug_tune_mask[4][4];
 
+void DebugPage_RunMode(s32 mode);
 void DebugPage_TuneLightMatrix(void);
+void DebugPage_TuneFog(void);
 void Debug_ViewFramePages(void);
 void DebugTune_EditS16(DebugTuneS16 *entries, s32 count, char *format, s32 wrap);
 void DebugTune_EditS32(DebugTuneS32 *entries, s32 count, char *format, s32 wrap);

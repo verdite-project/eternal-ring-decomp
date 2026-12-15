@@ -4,11 +4,14 @@
 #include "game/player.h"
 
 void func_00133FC0(ActorCtrl *ctrl) {
-    ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action = NULL;
+    /* The pointer preserves the order of the reset and callback stores. */
+    f32 **target_pos = &ACTOR_WORK(ctrl, ActorWorkLinked)->link.target_pos;
+
+    *target_pos = NULL;
     ctrl->on_hit_a = player_check_reset;
     ctrl->on_hit_b = player_check_reset;
     ctrl->unk_F8 = player_check_idle_state;
-    ctrl->flags |= 2;
+    ctrl->motion.fields.flags |= 2;
     ctrl->on_update = player_idle_reset;
     ctrl->actor->bones[1].skip_anim = 1;
     entity_set_part_flag(ctrl->actor, 0, 2);

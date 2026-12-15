@@ -90,11 +90,12 @@ typedef struct Particle {
 /* A kind's init or update callback. */
 typedef void (*ParticleFn)(Particle *particle);
 
-/* Sprite kinds (flag 0x20): duration and fade_start read as one double word, passed to the sprite
-   draw func_00108798 where func_00109398 takes a GS TEX0 value. */
+/* Sprite kinds use duration and fade_start for TEX0 and the work area for texture coordinates. */
 typedef struct {
     u8 pad_00[0x50];
     u64 tex0;
+    u8 pad_58[0x18];
+    f32 tex_uv[4];
 } ParticleWorkSprite;
 
 /* Kinds that fly along an angle: speed and its change per frame, the spin added to rot[2] per
@@ -204,7 +205,7 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkRingBurst;
 
-/* The orb-slot kind (48): the orb (index into D_00210BB0) the particle drives. */
+/* The orb-slot kind (48): the orb (index into forge_orb_storage) the particle drives. */
 typedef struct {
     u8 pad_00[0x54];
     s32 slot;
@@ -529,9 +530,22 @@ typedef struct {
     u8 pad_80[0x10];
 } ParticleWorkCircleSpot;
 
+/* Floating ember angle into sin_cos_table, horizontal sway and vertical speed. */
+typedef struct {
+    u8 pad_00[0x54];
+    s32 phase;
+    u8 pad_58[0x18];
+    f32 sway_x;
+    f32 sway_z;
+    f32 rise;
+    u8 pad_7C[0x14];
+} ParticleWorkEmber;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
+extern const Vec4 particle_default_color;
+extern const Vec4 particle_default_scale;
 extern ParticleParams effect_particle_params;
 extern ParticleExtra effect_particle_extra;
 /* The particle pool. */
@@ -540,6 +554,7 @@ extern Particle memory_work_buf_primary[0x200];
 extern Particle *D_01ADCD30[0x200];
 extern s32 D_0035C48C;
 
+void func_0010E690(void);
 void Particle_DrawAll(void);
 
 /* Where the next spawn starts looking for a free particle. */

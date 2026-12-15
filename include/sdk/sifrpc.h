@@ -94,6 +94,21 @@ typedef struct sceSifQueueData {
     struct sceSifQueueData *next; /* 0x14 */
 } sceSifQueueData; /* derived name */
 
+/* RPC packet pools and server queue shared by the command handlers. */
+typedef struct {
+    int pid;
+    void *pkt_table;
+    int pkt_table_len;
+    int unused1;
+    int unused2;
+    unsigned char *rdata_table;
+    int rdata_table_len;
+    unsigned char *client_table;
+    int client_table_len;
+    int rdata_table_idx;
+    sceSifQueueData *active_queue;
+} SifRpcData;
+
 extern char __ps2_klibinfo__[]; /* klib.s's library stamp; bytes 12..15 are the version */
 
 int _sceSifLoadElfPart(void *name, int sec, int out, int rpcno);
@@ -107,8 +122,15 @@ int sceSifBindRpc(struct sceSifRpcClientData *cd, unsigned int sid, int mode);
 int sceSifCallRpc(struct sceSifRpcClientData *cd, unsigned int rpc_number, unsigned int mode,
         void *sendbuf, int ssize, void *recvbuf, int rsize, void (*end_func)(void *),
         void *end_param);
+void sceSifRegisterRpc(sceSifServeData *sd, unsigned int sid, sceSifRpcFunc func, void *buff,
+        sceSifRpcFunc cfunc, void *cbuff, sceSifQueueData *qd);
+void sceSifSetRpcQueue(sceSifQueueData *qd, int key);
+void sceSifRpcLoop(sceSifQueueData *qd);
 int sceSifCheckStatRpc(struct sceSifRpcClientData *cd); /* definition in sce/ */
 int sceSifDmaStat(int h);
+void *_sceRpcGetFPacket(SifRpcData *rd);
+void *_sceRpcGetFPacket2(SifRpcData *rd, int rid);
+sceSifServeData *sceSifGetNextRequest(sceSifQueueData *qd);
 void sceSifExecRequest(struct sceSifServeData *sd);
 void sceSifExitCmd(void); /* definition in sce/ */
 int sceSifFreeIopHeap(int addr); /* definition in sce/ */

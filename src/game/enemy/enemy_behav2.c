@@ -14,7 +14,7 @@ void enemy_behav_step_sub(ActorCtrl *ctrl, ModelInstance *target) {
 }
 
 void enemy_behav_recover_push(ActorCtrl *ctrl) {
-    ctrl->flags &= ~8;
+    ctrl->motion.fields.flags &= ~8;
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, ACTOR_VALUE_STEP(map_w39_g_idle_step));
     }
@@ -22,7 +22,7 @@ void enemy_behav_recover_push(ActorCtrl *ctrl) {
 
 void enemy_behav_hit_react(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
-        ctrl->flags &= ~8;
+        ctrl->motion.fields.flags &= ~8;
         entity_play_sfx(ctrl, 0xBD2, 0x7F, 0, 2500.0f);
         ctrl->step_state += 1;
     }

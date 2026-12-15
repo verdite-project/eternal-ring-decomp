@@ -76,8 +76,8 @@ void func_00127E28(EffectOrbSlot *orb, s32 index) {
 
         effect_particle_params.fade = orb->magic_id;
         effect_particle_params.ctrl = 0;
-        scale[0] = scale[1] = scale[2] = (f32)(s8)magic_info_table[orb->magic_id].unk_01 * 0.5;
-        for (i = 0; i < 16 - (s8)magic_info_table[orb->magic_id].unk_01 * 2; i++) {
+        scale[0] = scale[1] = scale[2] = (f32)(s8)magic_info_table[orb->magic_id].level * 0.5;
+        for (i = 0; i < 16 - (s8)magic_info_table[orb->magic_id].level * 2; i++) {
             Particle_Spawn(0x21, 0x2F, orb->pos, orb->unk_10, scale, color);
         }
 
@@ -162,28 +162,28 @@ void func_00128478(EffectOrbSlot *orb, s32 index) {
         orb->pos[1] -= 0.1f;
     } else if (timer >= 300 && timer < 600) {
         if (index < 3) {
-            if (index != 0 && D_00210BB0[0].magic_id != 0) {
-                func_0012A1A0(timer, D_00210BB0[index].pos, D_00210BB0[0].pos);
+            if (index != 0 && forge_orb_storage[0].magic_id != 0) {
+                func_0012A1A0(timer, forge_orb_storage[index].pos, forge_orb_storage[0].pos);
             }
 
-            if (index != 1 && D_00210BB0[1].magic_id != 0) {
-                func_0012A1A0(orb->unk_30, D_00210BB0[index].pos, D_00210BB0[1].pos);
+            if (index != 1 && forge_orb_storage[1].magic_id != 0) {
+                func_0012A1A0(orb->unk_30, forge_orb_storage[index].pos, forge_orb_storage[1].pos);
             }
 
-            if (index != 2 && D_00210BB0[2].magic_id != 0) {
-                func_0012A1A0(orb->unk_30, D_00210BB0[index].pos, D_00210BB0[2].pos);
+            if (index != 2 && forge_orb_storage[2].magic_id != 0) {
+                func_0012A1A0(orb->unk_30, forge_orb_storage[index].pos, forge_orb_storage[2].pos);
             }
         } else {
-            if (index != 3 && D_00210BB0[3].magic_id != 0) {
-                func_0012A1A0(timer, D_00210BB0[index].pos, D_00210BB0[3].pos);
+            if (index != 3 && forge_orb_storage[3].magic_id != 0) {
+                func_0012A1A0(timer, forge_orb_storage[index].pos, forge_orb_storage[3].pos);
             }
 
-            if (index != 4 && D_00210BB0[4].magic_id != 0) {
-                func_0012A1A0(orb->unk_30, D_00210BB0[index].pos, D_00210BB0[4].pos);
+            if (index != 4 && forge_orb_storage[4].magic_id != 0) {
+                func_0012A1A0(orb->unk_30, forge_orb_storage[index].pos, forge_orb_storage[4].pos);
             }
 
-            if (index != 5 && D_00210BB0[5].magic_id != 0) {
-                func_0012A1A0(orb->unk_30, D_00210BB0[index].pos, D_00210BB0[5].pos);
+            if (index != 5 && forge_orb_storage[5].magic_id != 0) {
+                func_0012A1A0(orb->unk_30, forge_orb_storage[index].pos, forge_orb_storage[5].pos);
             }
         }
 
@@ -199,7 +199,7 @@ void func_00128478(EffectOrbSlot *orb, s32 index) {
             scale[2] = 2.0f;
             scale[1] = 2.0f;
             scale[0] = 2.0f;
-            Particle_Spawn(0x21, 0x30, D_00210BB0[index].pos, vel, scale, color);
+            Particle_Spawn(0x21, 0x30, forge_orb_storage[index].pos, vel, scale, color);
         } else if (timer == 772) {
             D_01ADE480[index] = sound_ops_a_play_se_loop(0xBF0, 0x3C0028);
         } else if (timer == 1000) {

@@ -9,8 +9,6 @@
 #include "game/entity.h"
 #include "game/script.h"
 
-extern s32 collision_w29_d_check_guard(ActorCtrl *ctrl, ModelInstance *actor, void *hit_span);
-
 void collision_w47_i_boss_init(ActorCtrl *ctrl) {
     ModelInstance *actor;
 
@@ -22,13 +20,13 @@ void collision_w47_i_boss_init(ActorCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x16) != 0) {
         ctrl->actor->info->spawn_mode = ctrl->parent->actor->info->spawn_mode;
         ctrl->target_range.max_angle = PI;
-        ctrl->on_default_mode = mapobj_behav_get_default_mode;
+        ctrl->on_weapon_hit = MapObject_BlockWeaponDamage;
         ctrl->on_check_guard = effect_get_burst_count;
         ctrl->unk_6A = ctrl->parent->unk_6A;
         ctrl->on_alert = NULL;
         ctrl->sight_range = 0.0f;
     } else {
-        ctrl->on_default_mode = collision_w29_d_on_sight;
+        ctrl->on_weapon_hit = Boss_PatrolOnWeaponHit;
         ctrl->on_alert = collision_w29_d_on_alert;
         ctrl->sight_range = 1000000.0f;
         ctrl->on_check_guard = collision_w29_d_check_guard;

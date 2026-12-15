@@ -19,8 +19,7 @@ void ModelCombat_CastAimedSpell(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 1:
         if (ctrl->step_timer == 0x1A) {
-            entity_w30_e_spawn_aimed_spell_at_offset(
-                    ctrl, 0x83, 2, actor->bones[10].mat[3], 0.0f, 0.0f);
+            Actor_SpawnSpellAtTargetOffset(ctrl, 0x83, 2, actor->bones[10].mat[3], 0.0f, 0.0f);
             ctrl->step_state++;
         }
 

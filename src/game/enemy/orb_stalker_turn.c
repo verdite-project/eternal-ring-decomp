@@ -10,8 +10,8 @@ void OrbStalker_TurnToTarget(ActorCtrl *ctrl) {
     f64 abs_diff;
     s32 anim;
 
-    if (entity_w41_b_set_band_step_handler(ctrl, func_001418B8, func_001418B8, NULL, NULL, NULL) !=
-            NULL) {
+    if (entity_w41_b_set_band_step_handler(ctrl, OrbStalker_StepTowardGoal,
+                OrbStalker_StepTowardGoal, NULL, NULL, NULL) != NULL) {
         return;
     }
 
@@ -42,7 +42,8 @@ void OrbStalker_TurnToTarget(ActorCtrl *ctrl) {
                 0xF, 0, 0.3f) != 0) {
         ctrl->wait_timer--;
         if (ctrl->wait_timer < 0) {
-            entity_w41_b_set_band_step_handler(ctrl, func_001418B8, func_001418B8, func_001418B8,
+            entity_w41_b_set_band_step_handler(ctrl, OrbStalker_StepTowardGoal,
+                    OrbStalker_StepTowardGoal, OrbStalker_StepTowardGoal,
                     map_w48_b_stalker_spit_attack, player_stalker_idle);
         }
     }

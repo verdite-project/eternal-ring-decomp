@@ -2,6 +2,7 @@
 #define ER_GAME_UI_H
 
 #include "common.h"
+#include "sdk/eeregs.h"
 #include "actor.h"
 
 /* One image of the UI image block (common archive entry 1): its size and where its texels and
@@ -13,6 +14,14 @@ typedef struct {
     s32 clut_offset;
     u8 pad_0C[4];
 } UiImageHeader;
+
+/* A menu font colour: the RGB that the text draw scales by its brightness. */
+typedef struct {
+    s32 r;
+    s32 g;
+    s32 b;
+    u8 pad_0C[4];
+} UiTextColor;
 
 /* The UI image block: 128 headers, then the image data. */
 typedef struct {
@@ -103,13 +112,20 @@ extern char elem_names[8][16];
 extern RingSelectBar ring_select_bar;
 extern HudMessage hud_messages[32];
 extern MessageWindow message_window;
+extern s32 hud_text_color[4];
 extern s32 hud_hp_flash_timer;
+extern s32 hud_previous_hp;
+extern s32 hud_hp_change_from;
+extern s32 hud_hp_change_frame;
 extern char D_0035C340[];
 extern s32 menu_key_repeat_frames;
 extern s32 D_0035B844;
 extern s32 D_003468DC[];
 extern UiImageHeader *ui_image_headers[128];
 extern u8 *ui_image_data;
+/* the menu font colours, and the characters of the menu font in glyph order */
+extern UiTextColor ui_text_colors[16];
+extern u8 ui_glyph_chars[64];
 /* the memory card port the load/save menu works on (0 slot 1, 1 slot 2) */
 extern s32 mc_menu_port;
 /* the names of the four button layouts of the controller configuration screen */
@@ -133,16 +149,18 @@ s32 CdArchive_UpdateRead(void);
 void CdArchive_WaitAll(void);
 /* Puts text in a free slot of the 32 on-screen message slots. */
 void McSave_InitWork(s32 port, s32 mode);
-void func_001694A0(s32 pos_x, s32 mode);
-void func_0016C2D8(s32 kind, s32 id, s32 pos_x, s32 pos_y, s32 mode);
-void func_00168E28(s32 pos_x, s32 pos_y, s32 stereo_alpha, s32 mono_alpha);
-void func_0016D7A8(s32 row, s32 pos_x, s32 pos_y, s32 level);
-void func_0016DFF8(s32 pos_x, s32 pos_y, s16 *elem_power);
+void StatusPanel_DrawAttributes(s32 pos_x, s32 pos_y);
+void StatusPanel_DrawEntryDetails(s32 kind, s32 id, s32 pos_x, s32 pos_y, s32 mode);
+void SoundMenu_DrawOutputChoices(s32 pos_x, s32 pos_y, s32 stereo_alpha, s32 mono_alpha);
+void SoundMenu_DrawVolumeBar(s32 frame, s32 pos_x, s32 pos_y, s32 value);
+void RingMenu_DrawRingDetails(s32 ring_id, s32 pos_x, s32 pos_y);
+void StatusPanel_DrawElementRow(s32 pos_x, s32 pos_y, s16 *elem_power);
 void McSave_DrawAccessIcon(s32 pos_x, s32 pos_y, s32 mode);
 void RingMenu_UpdateMainList(void);
 void StatusMenu_ShowDetail(void);
 void MagGemMenu_Update(void);
 void RingMenu_UpdateEquipList(void);
+void RingMenu_UpdateAccessoryEquip(void);
 void ItemsMenu_Update(void);
 void RingsMenu_Update(void);
 void WeaponsMenu_Update(void);
@@ -185,7 +203,6 @@ void ui_w35_e_noop_l(void);
 void ui_w35_e_noop_m(void);
 void ui_w35_e_noop_n(void);
 void Ui_InitImageTable(UiImageBlock *block);
-void func_00166CD0(void);
 void StatusPanel_DrawClock(s32 x, s32 y);
 void StatusPanel_DrawElementPowers(s32 pos_x, s32 pos_y, s32 width, s32 preview);
 void func_0016C760(s32 pos_x, s32 pos_y, s32 lit);
@@ -195,27 +212,28 @@ void *func_0016E638(u8 *icon_tex_buf, void *buffer);
 void func_0016E180(s32 page);
 s32 func_0016E7C8(void);
 void func_0016E910(void);
-void func_0016EBF8(void);
+void RingMenu_UpdateTrioForge(void);
 void func_0016FB60(void);
-void func_0016FD70(void);
+void RingMenu_UpdatePoolForge(void);
 void func_00170AC0(void);
-void func_00170D18(void);
+void RingMenu_UpdateCollection(void);
 s32 ListMenu_Update(s32 mode, s32 param1);
-void func_00177858(s32 pos_x, s32 pos_y, const char *text);
-void func_00178028(s32 pos_x, s32 pos_y, const char *text);
-void func_0017ADC0(s32 x, s32 y, s32 width, s32 height, s32 color, s32 alpha);
-void func_0017B000(s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi);
-void func_0017B380(s32 *rgba0, s32 *rgba1, s32 *rgba2, s32 *rgba3, s32 (*coords)[4], u64 prim,
-        f32 *tex_uv, u32 tex0_hi);
-void func_00167B20(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth);
+void Hud_DrawText(s32 pos_x, s32 pos_y, const char *text);
+void Hud_DrawMessageText(s32 pos_x, s32 pos_y, const char *text);
+void Hud_DrawShadedTriangle(s32 colors[][4], s32 coords[][4], u32 prim);
+void Hud_DrawGrayRectangle(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 alpha);
+void Hud_DrawSolidRectangle(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 color, s32 alpha);
+void Hud_DrawTexturedQuad(s32 *color, s32 verts[][4], u64 tex0, f32 *tex_uv, u32 prim);
+void Hud_DrawShadedTexturedQuad(s32 *color0, s32 *color1, s32 *color2, s32 *color3, s32 verts[][4],
+        u64 tex0, f32 *tex_uv, u32 prim);
+void UiPanel_DrawFrame(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 alpha);
 void ListMenu_Open(s32 menu_id, s32 selected);
 void func_0016AB80(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha);
 void func_0016ACF0(s32 pos_x, s32 pos_y, s32 image, s32 frame, s32 alpha);
-void func_00167410(s32 level, s32 pos_x, s32 pos_y, s32 alpha);
 void UiOption_DrawChoice(s32 lower_half, s32 pos_x, s32 pos_y, s32 alpha);
 void UiPanel_DrawBackground(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 alpha);
-s32 func_00166A60(s32 ring_id);
-void func_00175DD8(s32 x, s32 y, s32 color, s32 width, s32 style, s32 alpha);
+s32 RingMenu_GetCategory(s32 ring_id);
+void UiPanel_DrawFrameAtDepth(s32 pos_x, s32 pos_y, s32 pos_z, s32 width, s32 height, s32 alpha);
 s32 ui_w29_g_sync_actor_model_flag(ActorCtrl *slot);
 void ui_w29_g_reset_actor_and_update_range(ActorCtrl *slot, ModelInstance *actor);
 void ui_menu_effect_clear_active_flag(Spell *spell);
@@ -268,8 +286,11 @@ void StatusPanel_DrawStats(s32 pos_x, s32 pos_y);
 s32 StatusPanel_PickStatColor(s32 value);
 void UiBorder_DrawHLine(s32 pos_x, s32 pos_y, s32 width, s32 alpha);
 void UiBorder_DrawVLine(s32 pos_x, s32 pos_y, s32 height);
+void Hud_DrawStatusGauges(void);
 void func_00179AE8(s32 small);
+s32 RingSelectBar_Draw(void);
 void RingSelectBar_Show(void);
+void RingSelectBar_Hide(void);
 void HudMessage_Add(const char *text, s32 color);
 void HudMessage_AddPrefixed(const char *text, s32 color);
 void HudMessage_Update(void);
@@ -279,7 +300,33 @@ void RingCharge_Update(void);
 void MenuParticle_StepDrift(MenuParticle *particle);
 void MenuParticle_DrawAll(void);
 s32 func_001765B0(s32 delay);
-void func_001789C8(s32 pos_x, s32 pos_y, s32 frame);
-void func_00179B30(s32 style);
+void Hud_DrawTexturedSprite(s32 *color, s32 verts[][4], u64 tex0, f32 *tex_uv, u32 prim, s32 setup);
+void MessageWindow_DrawFrame(s32 pos_x, s32 pos_y, s32 height);
+void MessageWindow_DrawText(s32 style);
 s32 MessageWindow_Update(void);
+
+static inline s32 UiPanel_GetBackgroundShadeInline(s32 alpha) {
+    s32 shade;
+
+    if (alpha >= 1000) {
+        shade = alpha % 1000 * 3;
+    } else {
+        shade = alpha;
+    }
+
+    return shade;
+}
+
+static inline void UiPanel_ScaleCornerInline(s32 pos[2][4]) {
+    pos[0][0] *= 16;
+    pos[0][1] *= 16;
+    pos[1][0] *= 16;
+    pos[1][1] *= 16;
+}
+
+/* The do-while wrapper in GS_WAIT_TRANSFER_IDLE shifts the sprite setup. */
+static inline void Menu_WaitForTransferInline(void) {
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+}
 #endif

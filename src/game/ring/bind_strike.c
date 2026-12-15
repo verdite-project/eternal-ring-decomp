@@ -17,7 +17,7 @@ void RingBind_Strike(Spell *spell) {
     if (spell->timer == 0x38 || spell->timer == 0x62 || spell->timer == 0x94) {
         RingBind_EmitStarBurst(spell);
         Vector_Copy(effect_last_spawn_pos, spell->pos);
-        result = func_0017C738(spell, 2, 0.2f);
+        result = Spell_CheckHits(spell, 2, 0.2f);
         if (result != 0) {
             switch (result) {
             case 0x100:
@@ -35,7 +35,7 @@ void RingBind_Strike(Spell *spell) {
     if (spell->timer == 0xC) {
         RingBind_EmitFinalStarBurst(spell);
         Vector_Copy(effect_last_spawn_pos, spell->pos);
-        result = func_0017C738(spell, 4, 0.4f);
+        result = Spell_CheckHits(spell, 4, 0.4f);
         if (result != 0) {
             switch (result) {
             case 0x100:

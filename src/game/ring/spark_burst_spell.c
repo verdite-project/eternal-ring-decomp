@@ -31,9 +31,9 @@ void func_001B3E80(Spell *spell) {
     rot[3] = 1.0f;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     if (spell->timer >= 0x2E) {
-        func_0017C738(spell, 4, 1.0f);
+        Spell_CheckHits(spell, 4, 1.0f);
     } else {
-        func_0017C738(spell, 4, 0.0f);
+        Spell_CheckHits(spell, 4, 0.0f);
     }
 
     if (spell->timer == 0x5A) {

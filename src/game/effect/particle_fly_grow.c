@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "particle.h"
 #include "game/effect.h"
 #include "game/math.h"
@@ -93,7 +92,113 @@ void Particle_InitFlyGrow(Particle *particle) {
     particle->yaw_idx = yaw_idx;
 }
 
-INCLUDE_ASM(func_0015AE00);
+void Particle_UpdateFlyGrow(Particle *particle) {
+    ParticleWorkFlyGrow *fly;
+    f32 cos_pitch;
+    f32 cos_yaw;
+    f32 sin_yaw;
+    f32 sin_pitch;
+    f32 step_x;
+    f32 step_z;
+    f32 step_y;
+    f32 red;
+    f32 green;
+    f32 blue;
+    f32 inv;
+    f32 sum_r;
+    f32 sum_g;
+    f32 sum_b;
+    f32 dif_r;
+    f32 dif_g;
+    f32 dif_b;
+    f32 clamped;
+    f32 floored;
+    f32 value;
+
+    fly = PARTICLE_WORK(particle, ParticleWorkFlyGrow);
+    cos_pitch = sin_cos_table[particle->pitch_idx + 0x400];
+    cos_yaw = sin_cos_table[particle->yaw_idx + 0x400];
+    sin_yaw = sin_cos_table[particle->yaw_idx];
+    sin_pitch = sin_cos_table[particle->pitch_idx];
+    /* Carry the horizontal speed in step_x until the z step is ready. */
+    step_x = fly->speed * cos_pitch;
+    step_z = step_x * cos_yaw;
+    step_x *= sin_yaw;
+    step_y = fly->speed * sin_pitch;
+    particle->pos[0] -= step_x;
+    particle->pos[1] -= step_y;
+    particle->pos[2] -= step_z;
+    fly->speed += fly->accel;
+    particle->rot[2] += fly->roll;
+    particle->rot[2] -=
+            (particle->rot[2] > PI) ? TWO_PI : ((particle->rot[2] < -PI) ? -TWO_PI : 0.0f);
+    particle->scale[0] += (fly->axis_flags & 2) ? 0.0f : fly->grow;
+    particle->scale[1] += (fly->axis_flags & 4) ? 0.0f : fly->grow;
+    particle->scale[2] += (fly->axis_flags & 8) ? 0.0f : fly->grow;
+    if (particle->timer > (u32)particle->fade_start) {
+        sum_r = particle->color[0] + fly->color_step[0];
+        if (!(sum_r < 255.0f)) {
+            clamped = 255.0f;
+        } else {
+            clamped = sum_r;
+        }
+
+        particle->color[0] = clamped;
+        sum_g = particle->color[1] + fly->color_step[1];
+        if (!(sum_g < 255.0f)) {
+            clamped = 255.0f;
+        } else {
+            clamped = sum_g;
+        }
+
+        particle->color[1] = clamped;
+        sum_b = particle->color[2] + fly->color_step[2];
+        if (!(sum_b < 255.0f)) {
+            value = 255.0f;
+        } else {
+            value = sum_b;
+        }
+
+        particle->color[2] = value;
+    } else {
+        red = particle->color[0];
+        green = particle->color[1];
+        blue = particle->color[2];
+        if (particle->timer == (u32)particle->fade_start) {
+            inv = 1.0f / (f32)particle->fade_start;
+            fly->color_step[0] = red * inv;
+            fly->color_step[1] = green * inv;
+            fly->color_step[2] = blue * inv;
+            if ((particle->flags & 0x10) && !(particle->model->render_flags & 1)) {
+                particle->flags &= ~0x10;
+            }
+        }
+
+        dif_r = red - fly->color_step[0];
+        if (!(dif_r > 0.0f)) {
+            floored = 0.0f;
+        } else {
+            floored = dif_r;
+        }
+
+        particle->color[0] = floored;
+        dif_g = green - fly->color_step[1];
+        if (!(dif_g > 0.0f)) {
+            floored = 0.0f;
+        } else {
+            floored = dif_g;
+        }
+
+        particle->color[1] = floored;
+        dif_b = blue - fly->color_step[2];
+        value = dif_b;
+        if (!(dif_b > 0.0f)) {
+            value = 0.0f;
+        }
+
+        particle->color[2] = value;
+    }
+}
 
 /* Kind 21: as kind 20, with the drawn pitch mirrored. */
 void Particle_InitFlyGrowFlipPitch(Particle *particle) {

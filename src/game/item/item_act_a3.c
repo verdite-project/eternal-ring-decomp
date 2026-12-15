@@ -34,13 +34,13 @@ void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y) {
     x_right = (pos_x + 0x700) * 16;
     y_next = pos_y + 0x10;
     for (i = 0; i < 7; i++) {
-        func_00166410(i + 0x2A, 0, 0);
+        Texture_UploadUiPage(i + 0x2A, 0, 0);
         y_base = i * 16 + 0x790;
         pos[0][0] = x_left;
         pos[0][1] = (pos_y + y_base) * 16;
         pos[1][0] = x_right;
         pos[1][1] = (y_next + y_base) * 16;
-        func_00178700(rgba, pos, 0x400788055930A640ULL, tex_uv, 0x302B4000, 1);
+        Hud_DrawTexturedSprite(rgba, pos, 0x400788055930A640ULL, tex_uv, 0x302B4000, 1);
         while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
         }
     }
@@ -64,12 +64,12 @@ void item_act_a_draw_category_icon(s32 tex_offset, s32 pos_x, s32 pos_y) {
     rgba[1] = 0x70;
     rgba[0] = 0x70;
     rgba[3] = 0x70;
-    func_00166410(tex_offset + 0x2A, 0, 0);
+    Texture_UploadUiPage(tex_offset + 0x2A, 0, 0);
     pos[0][0] = (pos_x + 0x6C0) * 16;
     pos[0][1] = (pos_y + 0x790) * 16;
     pos[1][0] = (pos_x + 0x700) * 16;
     pos[1][1] = (pos_y + 0x7A0) * 16;
-    func_00178700(rgba, pos, 0x400788055930A640ULL, tex_uv, 0x302B4000, 1);
+    Hud_DrawTexturedSprite(rgba, pos, 0x400788055930A640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 }
@@ -98,12 +98,12 @@ void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y) {
     rgba[1] = 0x60;
     rgba[0] = 0x60;
     rgba[3] = 0x68;
-    func_00166410(0x35, 0, 0);
+    Texture_UploadUiPage(0x35, 0, 0);
     pos[0][0] = (pos_x + 0x6DC) * 16;
     pos[0][1] = (pos_y + 0x792) * 16;
     pos[1][0] = (pos_x + 0x75C) * 16;
     pos[1][1] = (pos_y + 0x79A) * 16;
-    func_00178700(rgba, pos, 0x400788061D30A640ULL, tex_uv, 0x302B4000, 1);
+    Hud_DrawTexturedSprite(rgba, pos, 0x400788061D30A640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 }

@@ -20,7 +20,7 @@ void ui_w32_h_spell_fly(Spell *spell) {
     color = D_00356030;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    if (func_0017C738(spell, 2, 1.0f) != 0) {
+    if (Spell_CheckHits(spell, 2, 1.0f) != 0) {
         spell->timer = 2;
         spell->state = 2;
         sound_ops_a_play_se_3d(0x209, 0x430050, spell->pos, 2560.0f);

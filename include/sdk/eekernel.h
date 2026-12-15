@@ -45,6 +45,9 @@ struct ThreadParam {
     int wakeupCount; /* 0x2C */
 };
 
+/* The linker supplies this address. An unsized array changes the movie thread setup. */
+extern unsigned char _gp;
+
 /* Interrupt control (public signatures, ps2sdk kernel.h). */
 int AddIntcHandler(int cause, int (*handler)(int cause), int next);
 int RemoveIntcHandler(int cause, int id);

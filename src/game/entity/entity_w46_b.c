@@ -21,7 +21,7 @@ void entity_w46_b_idle_effect_step(ActorCtrl *ctrl, ModelInstance *actor) {
                 rot[1] = model[1].rot[1];
                 rot[2] = 0.0f;
                 rot[3] = 0.0f;
-                func_0012C360(ctrl, 0x80, 0, model[11].mat[3], rot);
+                Actor_SpawnSpell(ctrl, 0x80, 0, model[11].mat[3], rot);
                 ctrl->step_state++;
             }
         }

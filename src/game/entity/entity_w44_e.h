@@ -6,5 +6,4 @@
 #include "actor.h"
 #include "game/entity.h"
 
-extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 #endif

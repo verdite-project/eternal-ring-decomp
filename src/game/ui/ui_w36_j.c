@@ -12,8 +12,9 @@ s32 ui_w36_j_spell_spawn_impact(Spell *spell) {
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    if (func_0017C738(spell, 2, 1.0f) != 0) {
-        spawned = effect_w29_b_spawn_spell(0x10, spell->pos, spell->rot, spell->kind, spell->flags);
+    if (Spell_CheckHits(spell, 2, 1.0f) != 0) {
+        spawned =
+                effect_w29_b_spawn_spell(0x10, spell->pos, spell->rot, spell->attack, spell->flags);
         spell->timer = 1;
         SPELL_DAMAGE(spawned) = SPELL_DAMAGE(spell);
 
@@ -34,7 +35,7 @@ s32 ui_w36_j_spell_align_to_target(Spell *spell) {
         return 1;
     }
 
-    if (target->flags & 0x80) {
+    if (target->motion.fields.flags & 0x80) {
         return 1;
     }
 

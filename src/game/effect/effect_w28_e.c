@@ -56,7 +56,7 @@ void effect_w28_e_draw_item_icon(
         coords[1][0] = (pos_x + right_off) * 16;
         coords[1][1] = (pos_y + bottom_off) * 16;
     }
-    func_00178700(rgba, coords, 0x4007FE8555307B00ULL, tex_uv, 0x306B4000, 1);
+    Hud_DrawTexturedSprite(rgba, coords, 0x4007FE8555307B00ULL, tex_uv, 0x306B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 }

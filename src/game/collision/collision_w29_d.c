@@ -1,6 +1,5 @@
 /* Boss entity collision and AI behavior helpers (0x0013C9A8 - 0x0013CE27). */
 #include "common.h"
-#include "collision/collision_w29_d.h"
 #include "actor.h"
 #include "game/math.h"
 #include "game/collision.h"
@@ -75,7 +74,7 @@ void collision_w29_d_update(ActorCtrl *ctrl, ModelInstance *actor) {
         PatrolBoss_Advance(ctrl, actor);
         break;
     case 1:
-        collision_w29_d_sub_step_1(ctrl, actor);
+        PatrolBoss_WaitForModeChange(ctrl, actor);
         break;
     case 2:
         func_0013D088(ctrl, actor);
@@ -87,17 +86,20 @@ void collision_w29_d_update(ActorCtrl *ctrl, ModelInstance *actor) {
     entity_act_c_step_ctrl_masked(ctrl, 2);
 }
 
-s32 collision_w29_d_on_sight(ActorCtrl *ctrl) {
+s32 Boss_PatrolOnWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage) {
+    (void)damage;
     if (entity_w31_d_get_step_handler(ctrl) == script_behav_boss_idle) {
         entity_w31_d_queue_step_handler(ctrl, collision_w29_d_boss_patrol);
     }
 
-    return 1;
+    return WEAPON_HIT_DAMAGE;
 }
 
-void collision_w29_d_on_alert(ActorCtrl *ctrl) {
+void collision_w29_d_on_alert(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info) {
     CollisionW29DStateFn state_fn;
 
+    (void)spell;
+    (void)hit_info;
     state_fn = entity_w31_d_get_step_handler(ctrl);
     if (state_fn == collision_w29_d_boss_attack_recover) {
         entity_w31_d_queue_step_handler(ctrl, state_fn);
@@ -106,16 +108,16 @@ void collision_w29_d_on_alert(ActorCtrl *ctrl) {
     }
 }
 
-s32 collision_w29_d_check_guard(
-        ActorCtrl *ctrl, ModelInstance *actor, CollisionW29DHitSpan *hit_span) {
+s32 collision_w29_d_check_guard(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info) {
     f32 delta[4];
     ModelInstance *owner;
 
+    (void)spell;
     if (ACTOR_WORK(ctrl, ActorWorkAim)->attack_active == 0) {
         return 1;
     }
 
-    Vector_Subtract(delta, hit_span->target_pos, hit_span->origin_pos);
+    Vector_Subtract(delta, hit_info->spell_pos, hit_info->pos);
     owner = ctrl->actor;
     if (((owner->world_mat[2][0] * delta[0]) + (owner->world_mat[2][1] * delta[1]) +
                 (owner->world_mat[2][2] * delta[2])) < 0.0f) {

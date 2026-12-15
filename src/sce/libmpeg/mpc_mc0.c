@@ -11,7 +11,104 @@ extern int D_003514F8;
 extern void (*D_00351E08[8])();
 extern void (*D_00351E28[8])();
 INCLUDE_ASM(_motionComp0);
-INCLUDE_ASM(_getAllRefs);
+
+void _getAllRefs(int x, int y, int mbflags, int motion_type, int PMV[2][2][2],
+        int mv_field_sel[2][2], int *dmvector) {
+    int field = 1;
+    int average = 0;
+    int delta[4];
+    int *images[2][2];
+    int bottom;
+    int current;
+
+    _mbcont.rec[_mbcont.cur].count = 0;
+    if ((mbflags & 8) || _picture_coding_type == 2) {
+        if (_picture_structure == 3) {
+            if (motion_type == 2 || !(mbflags & 8)) {
+                _getRef0(_forwFrame, 0, 0, 0, 16, x, y, PMV[0][0][0], PMV[0][0][1], 0, 0);
+            } else if (motion_type == 1) {
+                _getRef0(_forwFrame, mv_field_sel[0][0], 0, 0, 8, x, y, PMV[0][0][0],
+                        PMV[0][0][1] >> 1, field, 0);
+                _getRef0(_forwFrame, mv_field_sel[1][0], 1, 0, 8, x, y, PMV[1][0][0],
+                        PMV[1][0][1] >> 1, field, 0);
+            } else if (motion_type == 3) {
+                _dualPrimeVector(delta, dmvector, PMV[0][0][0], PMV[0][0][1] >> 1);
+                _getRef0(_forwFrame, 0, 0, 0, 8, x, y, PMV[0][0][0], PMV[0][0][1] >> 1, field, 0);
+                _getRef0(_forwFrame, 1, 0, 0, 8, x, y, delta[0], delta[1], field, 1);
+                _getRef0(_forwFrame, 1, 1, 0, 8, x, y, PMV[0][0][0], PMV[0][0][1] >> 1, field, 0);
+                _getRef0(_forwFrame, 0, 1, 0, 8, x, y, delta[2], delta[3], field, 1);
+            } else {
+                _Error1("(a) invalid motion_type(%d)-0", motion_type);
+            }
+        } else {
+            int predictive_type;
+
+            field = 0;
+            images[0][0] = _forwTop;
+            images[0][1] = _forwBot;
+            images[1][0] = _backTop;
+            images[1][1] = _backBot;
+            bottom = _picture_structure == 2;
+            /* A separate type value keeps the comparison ahead of clearing the index. */
+            predictive_type = 2;
+            current = _picture_coding_type == predictive_type && _isSecondField &&
+                      bottom != mv_field_sel[0][0];
+            if (motion_type == 1 || !(mbflags & 8)) {
+                _getRef0(images[current][mv_field_sel[0][0]], 0, 0, 0, 16, x, y, PMV[0][0][0],
+                        PMV[0][0][1], field, 0);
+            } else if (motion_type == 2) {
+                _getRef0(images[current][mv_field_sel[0][0]], 0, 0, 0, 8, x, y, PMV[0][0][0],
+                        PMV[0][0][1], field, 0);
+                current =
+                        _picture_coding_type == 2 && _isSecondField && bottom != mv_field_sel[1][0];
+                _getRef0(images[current][mv_field_sel[1][0]], 0, 0, 8, 8, x, y, PMV[1][0][0],
+                        PMV[1][0][1], field, 0);
+            } else if (motion_type == 3) {
+                if (_isSecondField) {
+                    current = 1;
+                } else {
+                    current = 0;
+                }
+
+                _dualPrimeVector(delta, dmvector, PMV[0][0][0], PMV[0][0][1]);
+                _getRef0(
+                        images[0][bottom], 0, 0, 0, 16, x, y, PMV[0][0][0], PMV[0][0][1], field, 0);
+                _getRef0(images[current][!bottom], 0, 0, 0, 16, x, y, delta[0], delta[1], field, 1);
+            } else {
+                _Error1("(b) invalid motion_type(%d)-1", motion_type);
+            }
+        }
+
+        average = 1;
+    }
+
+    if (mbflags & 4) {
+        if (_picture_structure == 3) {
+            field = 1;
+            if (motion_type == 2) {
+                _getRef0(_backFrame, 0, 0, 0, 16, x, y, PMV[0][1][0], PMV[0][1][1], 0, average);
+            } else {
+                _getRef0(_backFrame, mv_field_sel[0][1], 0, 0, 8, x, y, PMV[0][1][0],
+                        PMV[0][1][1] >> 1, field, average);
+                _getRef0(_backFrame, mv_field_sel[1][1], 1, 0, 8, x, y, PMV[1][1][0],
+                        PMV[1][1][1] >> 1, field, average);
+            }
+        } else {
+            field = 0;
+            if (motion_type == 1) {
+                _getRef0(mv_field_sel[0][1] ? _backBot : _backTop, 0, 0, 0, 16, x, y, PMV[0][1][0],
+                        PMV[0][1][1], field, average);
+            } else if (motion_type == 2) {
+                _getRef0(mv_field_sel[0][1] ? _backBot : _backTop, 0, 0, 0, 8, x, y, PMV[0][1][0],
+                        PMV[0][1][1], field, average);
+                _getRef0(mv_field_sel[1][1] ? _backBot : _backTop, 0, 0, 8, 8, x, y, PMV[1][1][0],
+                        PMV[1][1][1], field, average);
+            } else {
+                _Error1("(c) invalid motion_type(%d)-2", motion_type);
+            }
+        }
+    }
+}
 
 /* Appends one reference block to the current macroblock record: its luma and
  * chroma copy descriptors, the two source addresses and the two copy routines.

@@ -2,8 +2,8 @@
 #include "common.h"
 #include "core/game.h"
 #include "game/core.h"
+#include "game/item.h"
 #include "core/memory.h"
-#include "include_asm.h"
 
 void Memory_InitArenas(void) {
     u8 *pool;
@@ -43,4 +43,21 @@ void Memory_CopyWords(void *dst, const void *src, s32 word_count) {
     }
 }
 
-INCLUDE_ASM(Memory_ResetArenas);
+void Memory_ResetArenas(void) {
+    MemoryArena *arena = &memory_arena_work;
+    u8 *pool = memory_pool_storage;
+    u8 *cursor;
+
+    cursor = memory_arena_main_offset + pool;
+    arena->primary_base = cursor;
+    arena->primary_cursor = cursor;
+    cursor += memory_arena_primary_size;
+    arena->mid_base = cursor;
+    memory_sub_cursor = memory_arena_sub_offset + pool;
+    cursor += memory_arena_mid_size;
+    memory_pool_base = pool;
+    equipped_model_buf = pool;
+    memory_arena = arena;
+    arena->tail_base = cursor;
+    arena->tail_cursor = cursor;
+}

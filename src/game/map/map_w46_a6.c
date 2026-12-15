@@ -58,9 +58,9 @@ void map_w46_a_beholder_die_step(ActorCtrl *ctrl, ModelInstance *actor) {
             actor->scale[1] = info->base_scale[1] * pulse;
             actor->scale[2] = info->base_scale[2] * pulse;
         } else {
-            ctrl->flags |= 4;
+            ctrl->motion.fields.flags |= 4;
             entity_free_voice(ctrl, 1);
-            func_0012C360(ctrl, 0x95, 2, actor->pos, actor->rot);
+            Actor_SpawnSpell(ctrl, 0x95, 2, actor->pos, actor->rot);
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }

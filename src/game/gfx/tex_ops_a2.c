@@ -1,13 +1,14 @@
 /* GS VRAM slot buffer restore and guarded animation binding wrapper. */
 #include "common.h"
 #include "gfx/tex_ops_a.h"
+#include "sdk/stdio.h"
 #include "game/gfx.h"
 #include "sdk/eekernel.h"
 
 void tex_ops_a_load_slot_buffers(s32 slot) {
     sceGsLoadImage load_img;
 
-    if (D_0035B8E4 != 0) {
+    if (tex_slot_upper_bank != 0) {
         sceGsSetDefLoadImage(&load_img, 0x3C20, 1, 0, 0, 0, 0x40, 0x20);
         FlushCache(0);
         sceGsExecLoadImage(&load_img, tex_slot_clut_bufs + (slot << 13));
@@ -23,12 +24,12 @@ void tex_ops_a_load_slot_buffers(s32 slot) {
         sceGsExecLoadImage(&load_img, tex_slot_page_bufs + (slot << 16));
     }
 
-    D_0035B8E4 = (D_0035B8E4 == 0);
+    tex_slot_upper_bank = (tex_slot_upper_bank == 0);
 }
 
-u8 *tex_ops_a_bind_anim_guarded(s32 guard_flag, u8 *data, ModelInstance *model, s32 relocate) {
-    if (System_GuardCheckStubA(guard_flag, data) != 0) {
-        printf(D_003541B0);
+u8 *ModelAnim_LoadMi2File(const char *filename, u8 *data, ModelInstance *model, s32 relocate) {
+    if (System_GuardCheckStubA(filename, data) != 0) {
+        printf("Cannot Read MI2 File\n");
 
         return data;
     }

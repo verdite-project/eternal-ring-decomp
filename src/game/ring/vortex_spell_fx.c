@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
 #include "sdk/libvu0.h"
@@ -13,7 +12,47 @@
 #include "game/math.h"
 #include "game/ring.h"
 
-INCLUDE_ASM(func_001A47B0);
+void VortexSpell_EmitSpinningPair(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    f32 grow;
+    u32 timer;
+    f32 spin;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = D_00355E20;
+    color = effect_color_128_vec4;
+    timer = spell->timer;
+    if (timer >= 150) {
+        grow = sinf((f32)(180 - timer) * HALF_PI / 30.0f);
+    } else if (timer < 61) {
+        grow = sinf((f32)timer * HALF_PI / 60.0f);
+    } else {
+        grow = 1.0f;
+    }
+
+    effect_particle_params.life = 1;
+    effect_particle_params.fade = 0;
+    effect_particle_params.ctrl = 0;
+    rot[0] = 0.0f;
+    spin = (f32)(game_frame_counter & 0x1FF) * TWO_PI * (1.0f / 512.0f);
+    rot[1] = PI - spin;
+    scale.vec[1] *= grow;
+    rot[2] = 0.0f;
+    menu_spell_get_palette_color(color.vec, 4, 1.0f);
+    Particle_Spawn(0x91, 0xA, spell->pos, rot, &scale, &color);
+    rot[0] = 0.0f;
+    rot[1] = (f32)(game_frame_counter & 0x1FF) * TWO_PI * (1.0f / 512.0f) - PI;
+    scale.vec[1] *= grow;
+    rot[2] = 0.0f;
+    menu_spell_get_palette_color(color.vec, 4, 1.0f);
+    Particle_Spawn(0x92, 0xA, spell->pos, rot, &scale, &color);
+}
 
 void func_001A4A68(Spell *spell, f32 size_a, f32 size_b, f32 alpha) {
     sceVu0FVECTOR pos = { spell->pos[0], size_a, spell->pos[2], 1.0f };

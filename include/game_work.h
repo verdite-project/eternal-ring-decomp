@@ -43,21 +43,23 @@ typedef struct {
     u8 bgm_voice_load_failed; /* the stage BGM voice failed to load */
     u8 sound_free_failed; /* freeing the stage sound banks failed */
     u8 bgm_free_failed; /* freeing the stage BGM banks failed */
-    u8 pad_168[0xA0];
+    u8 pad_168[0x98];
+    s32 message_result;
+    s32 previous_message_result;
     u8 boot_flags[4];
     u16 damage_flash; /* frames left of the red damage flash */
-    u16 unk_20E;
+    u16 pending_damage;
     s16 cur_area; /* the stage area the player is in */
     u8 pad_212;
     s8 clock_pause_a;
     s8 clock_pause_b;
-    s8 fade_mode; /* 0 none; 1, 2, 3: the full-screen fade func_00117FC0 draws */
+    s8 fade_mode; /* 0 none; 1, 2, 3: the full-screen fade Stage_DrawTranslucentModelsAndOverlays draws */
     s16 fade_level; /* 0 to 0xFF, the fade quad colour (2: 0xFF minus it) */
     s8 fade_speed; /* added to fade_level each frame */
     s8 alt_tex_table_active; /* nonzero while alt_tex_table is the uploaded one */
-    u8 cam_anchor_flag_a;
+    s8 cam_anchor_flag_a;
     u8 cam_anchor_flag_b;
-    u8 unk_21C;
+    s8 unk_21C;
     u8 unk_21D;
     u8 unk_21E;
     u8 pad_21F;
@@ -78,7 +80,7 @@ typedef struct {
     u32 mode_flags;
     u16 unk_28C;
     s16 dialog_id;
-    u8 pad_290[4];
+    s32 unk_290;
     s8 overlay_queue[4];
     u8 pad_298[0x268];
 } GameWork;
@@ -117,7 +119,9 @@ typedef struct PlayerRenderWork {
     /* step counters of the free-fly camera (signed, clamped, eased back to 0) */
     sceVu0IVECTOR cam_vec_c;
     sceVu0IVECTOR cam_vec_d;
-    u8 pad_C0[3];
+    u8 pad_C0;
+    u8 swings_left;
+    u8 pad_C2;
     u8 unk_C3;
     u8 unk_C4;
     u8 falling; /* set while the feet drop towards floor_height */
@@ -134,20 +138,23 @@ typedef struct PlayerRenderWork {
     f32 eye_height_offset;
     f32 walk_bob_height; /* the up and down offset of the Walk effect option */
     f32 floor_height; /* the height eye_height_offset falls or climbs to */
-    u8 pad_F0[4];
+    u8 pad_F0;
+    u8 spell_hit_flags;
+    u8 pad_F2[2];
     f32 cam_dist;
-    ModelInstance *unk_F8;
-    u8 *model_data;
+    ModelInstance *interaction_target;
+    struct WeaponModelData *model_data;
     CameraPath cam_path;
     u8 swing_hit_bits[0x20]; /* one bit per actor: already hit by the current weapon swing */
-    u8 unk_160;
-    u8 unk_161;
-    u8 unk_162;
+    u8 pickup_index;
+    u8 pickup_source;
+    u8 pickup_frame;
     u8 unk_163;
     s16 unk_164;
     u16 unk_166;
-    u8 pad_168[8];
-    s16 unk_170;
+    u8 pad_168[4];
+    s32 input_lock_frames;
+    u16 unk_170;
     u8 accessory_id; /* the equipped accessory, 0 for none */
     u8 pad_173;
     s32 mask_174;
@@ -164,9 +171,9 @@ typedef struct PlayerRenderWork {
     s32 aura_timer_d;
     s32 items_bought; /* the item and weapon quantities bought in the gem shop, summed */
     s32 pad_mode; /* the controller mode read by the per-frame pad poll (PAD_MODE_*) */
-    u8 pad_1AC[4];
-    u8 recoil_flag_a;
-    u8 recoil_flag_b;
+    f32 pressure_scale;
+    s8 recoil_flag_a;
+    s8 recoil_flag_b;
     s16 recoil_timer;
     u8 pad_1B4[4];
     s16 rumble_power;
@@ -178,24 +185,34 @@ typedef struct PlayerRenderWork {
 
 extern PlayerRenderWork player_render_work;
 
-/* The colour, light and fog block of StageControl (script_op_set_fog_range keeps a pointer to
+/* The lighting, fog, sound and shadow settings of StageControl (script_op_set_fog_range keeps a pointer to
    it): the GS clear colour, the light colour and light matrices, the fog vector the VU code
    reads, with the near and far distances in its last two words, and the fog colour. */
-typedef struct StageFog {
+typedef struct StageSettings {
     f32 clear_color[4]; /* r, g, b of the GS clear colour */
     ColorRow light_color[3]; /* rows 0-2 of entity_color_matrix */
     f32 fog_vec[2];
     f32 fog_near;
     f32 fog_far;
-    u32 red;
-    u32 green;
-    u32 blue;
-    u8 pad_5C[6];
+    u32 fog_red;
+    u32 fog_green;
+    u32 fog_blue;
+    u8 pad_5C[4];
+    u8 cull_enabled;
+    u8 unk_61;
     u8 profile_display;
     u8 has_ambient; /* zero: entity_color_matrix row 3 (the ambient colour) is black */
     f32 ambient[3];
     ColorRow light_matrix[3]; /* rows 0-2 of D_001F5880 */
-} StageFog;
+    u8 time_of_day_light; /* nonzero: the sky, lights and fog follow the game clock */
+    u8 unk_A1;
+    u8 cull_distance_steps;
+    u8 pad_A3;
+    u8 bgm_mode; /* 1: four sequences (day and night), else one */
+    u8 bgm_kind;
+    s8 shadows_enabled;
+    u8 pad_A7;
+} StageSettings;
 
 /* The loaded stage file's header, the stage's control record (stage_control and
    memory_arena->stage_header): how many model, prop, active actor and item slots it uses, its fog
@@ -207,22 +224,35 @@ typedef struct StageControl {
     u16 active_slots;
     u16 item_count;
     u8 pad_08[0x78];
-    StageFog fog;
-    u8 time_of_day_light; /* nonzero: the sky, lights and fog follow the game clock */
-    u8 unk_121;
-    u8 pad_122[2];
-    u8 bgm_mode; /* 1: four sequences (day and night), else one */
-    u8 bgm_kind;
-    s8 unk_126;
-    u8 pad_127;
+    StageSettings settings;
     /* the sound banks: 0, 1 sound effect voice header and samples; 2, 3 BGM voice; 4-7
        sequences */
     s32 sound_data[8];
     s32 sound_sizes[8];
-    u8 pad_168[0x74118];
+    u8 pad_168[0x118];
+    ActorInfo model_spawns[1024];
+    ActorInfo prop_spawns[1024];
+    ActorInfo actor_spawns[256];
+    ActorInfo item_spawns[128];
+    u8 pad_4C280[0x28000];
     u8 area_visible[256][32]; /* per area: the other areas whose models stay drawn, 0xFF ends */
-    s16 se_map[1]; /* per sound effect id: its sound (bank * 10000 + sound), -1 none */
+    s16 se_map[8192]; /* per sound effect id: its sound (bank * 10000 + sound), -1 none */
+    u8 pad_7A280[0x6000];
 } StageControl;
+
+typedef struct {
+    s32 arena_offset;
+    s32 tex_table_offset;
+    u8 pad_08[8];
+    StageControl control;
+} StageFile;
+
+typedef union {
+    StageFile *file;
+    u8 *bytes;
+    u32 *script;
+    StageControl *control;
+} StageFileCursor;
 
 extern StageControl *stage_control;
 /* The stage file's clear colour (r, g, b as floats), fog vector and fog colour (r, g, b as

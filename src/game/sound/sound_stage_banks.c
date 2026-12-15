@@ -33,7 +33,7 @@ void Sound_LoadStageSeVoice(void) {
 void Sound_LoadStageBgm(void) {
     BgmTag unused_tag = D_0035C1C0[0];
     StageControl *header = memory_arena->stage_header;
-    u8 kind = header->bgm_kind;
+    u8 kind = header->settings.bgm_kind;
     s32 i;
 
     (void)unused_tag;
@@ -51,7 +51,7 @@ void Sound_LoadStageBgm(void) {
     }
 
     SoundDriver_FreeSampleBuffer(bgm_driver_state->voice_ids[0]);
-    bgm_driver_state->mode = memory_arena->stage_header->bgm_mode;
+    bgm_driver_state->mode = memory_arena->stage_header->settings.bgm_mode;
     for (i = 3; i >= 0; i--) {
         bgm_driver_state->seq_ids[i] = -1;
     }

@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "game_work.h"
 #include "game/core.h"
@@ -9,16 +8,106 @@
 #include "game/math.h"
 #include "sdk/libgraph.h"
 
-INCLUDE_ASM(func_00128A18);
+void Stage_DrawRippleOverlay(void) {
+    sceVu0FMATRIX light_mat;
+    sceVu0FMATRIX color_mat;
+    s32 colors[4][4];
+    SpriteVertex coords[4];
+    f32 uv[4];
+    ModelInstance *model;
+    u64 tex0;
+    s32 wobble;
+    s32 i;
+    s32 j;
+
+    /* Taking the address keeps the branch that selects the back buffer texture. */
+    (void)&tex0;
+    sceGsSyncPath(0, 0);
+    if (stage_world_flags[0x46] != 0) {
+        GsState_SetAlpha(0, 2, 0, 1, 0, 1);
+        GsState_SetTest(1, 0, 0xFF, 1, 0, 0, 1, 3, 1);
+        for (i = 22; i < 26; i++) {
+            model = &stage_model_slots[i];
+            /* Retail called the transform and packet sender without prototypes. */
+            CALL_UNPROTOTYPED(
+                    s32, ModelXform_BuildWorldMatrixScaled, (ModelInstance *, f32 *, f32 *, f32 *))(
+                    model, model->pos, model->rot, model->scale);
+            for (j = 0; j < model->part_count; j++) {
+                ModelXform_BuildPartMatrix(model, &model->bones[j], model->bones[j].mat);
+                Matrix_Multiply(model->bones[j].mat, model->world_mat, model->bones[j].mat);
+            }
+
+            LightMatrix_BuildScaled(model, light_mat, color_mat);
+            sceGsSyncPath(0, 0);
+            ModelPacket_BindBoneMatrices(model);
+            CALL_UNPROTOTYPED(s32, game_loop_a_send_vif1_light_packet,
+                    (void *, sceVu0FMATRIX *, sceVu0FMATRIX, sceVu0FMATRIX))(
+                    model->omd_packet_end, &world_view_matrix, light_mat, color_mat);
+        }
+
+        sceGsSyncPath(0, 0);
+    }
+
+    if (stage_world_flags[0x49] == 1) {
+        wobble = sin_cos_table[(game_frame_counter & 0x7F) * 32] * 8.0f;
+        GsState_SetAlpha(1, 0, 2, 0, 0x40, 1);
+        GsState_SetTest(1, 0, 0xFF, 1, 0, 0, 1, 3, 1);
+        sceGsSyncPath(0, 0);
+        colors[0][0] = colors[0][1] = colors[0][2] = 0x80;
+        colors[0][3] = 0x80;
+        colors[1][0] = colors[1][1] = colors[1][2] = 0x80;
+        colors[1][3] = 0x80;
+        colors[2][0] = colors[2][1] = colors[2][2] = 0x80;
+        colors[2][3] = 0x80;
+        colors[3][0] = colors[3][1] = colors[3][2] = 0x80;
+        colors[3][3] = 0x80;
+        uv[0] = 0.0f;
+        uv[1] = uv[0];
+        uv[2] = 0.625f;
+        uv[3] = 0.875f;
+        if (context1_buffer_half != 0) {
+            tex0 = 0x8007F406280288C0ULL;
+        } else {
+            tex0 = 0x8007F40628028000ULL;
+        }
+
+        coords[0].pos_x = (wobble + 1720) << 4;
+        coords[0].pos_y = 0x7900;
+        coords[0].pos_z = 0xFFFFFF;
+        coords[1].pos_x = (wobble + 2376) << 4;
+        coords[1].pos_y = 0x7900;
+        coords[1].pos_z = 0xFFFFFF;
+        coords[2].pos_x = (1720 - wobble) << 4;
+        coords[2].pos_y = 0x8700;
+        coords[2].pos_z = 0xFFFFFF;
+        coords[3].pos_x = (2376 - wobble) << 4;
+        coords[3].pos_y = 0x8700;
+        coords[3].pos_z = 0xFFFFFF;
+        coords[0].pad = coords[1].pad = coords[2].pad = coords[3].pad = 0;
+        GifPrim_DrawTexturedQuad(colors, coords, tex0, uv, 0x302A4000);
+        sceGsSyncPath(0, 0);
+        wobble = sin_cos_table[(game_frame_counter & 0x3F) * 64] * 4.0f;
+        coords[0].pos_x = (wobble + 1724) << 4;
+        coords[1].pos_x = (wobble + 2372) << 4;
+        coords[2].pos_x = (1724 - wobble) << 4;
+        coords[3].pos_x = (2372 - wobble) << 4;
+        GifPrim_DrawTexturedQuad(colors, coords, tex0, uv, 0x302A4000);
+        sceGsSyncPath(0, 0);
+        wobble = sin_cos_table[(game_frame_counter & 0x3F) * 64] * -6.0f;
+        coords[0].pos_x = (wobble + 1722) << 4;
+        coords[1].pos_x = (wobble + 2374) << 4;
+        coords[2].pos_x = (1722 - wobble) << 4;
+        coords[3].pos_x = (2374 - wobble) << 4;
+        GifPrim_DrawTexturedQuad(colors, coords, tex0, uv, 0x302A4000);
+        sceGsSyncPath(0, 0);
+    }
+}
 
 void entity_act_b_nop_a(void) {}
 
 /* The clear RGBAQ word of whole-number channels, each converted through float. */
 #define CLEAR_RGBAQ_INT(c) \
     ((u64)(f32)(c)[0] | (u64)(f32)(c)[1] << 8 | (u64)(f32)(c)[2] << 16 | 0x80000000 | 0x100000000)
-
-/* retail calls it with no prototype in scope (implicit int) */
-extern s32 func_00104D48(ModelInstance *model, s32 mode);
 
 /* Retail calls ModelXform_BuildWorldMatrixScaled and the second GsState_SetAlpha here with no
    prototype in scope (implicit int). Each model reads stage_model_slots into its own variable. */
@@ -45,7 +134,7 @@ void func_00128EB8(void) {
         sceGsSyncPath(0, 0);
         GsState_SetAlpha(0, 2, 2, 1, 0x50, 1);
         GsState_SetTest(1, 0, 0xFF, 1, 0, 0, 1, 3, 1);
-        gs_vram_shift_down(0x1F40, 0x100, 0x100, 0x13, 8);
+        GsVram_ShiftDown(0x1F40, 0x100, 0x100, 0x13, 8);
         if (stage_world_flags[0x5CB] == 1) {
             slots1 = stage_model_slots;
             model = &slots1[4];
@@ -180,7 +269,7 @@ void func_00128EB8(void) {
         rgb[0] = (u32)(sin_cos_table[(game_frame_counter & 0x1FF) * 8] * 16.0f + 16.0f);
         rgb[1] = (u32)(sin_cos_table[(game_frame_counter & 0xFF) * 16] * 16.0f + 16.0f);
         rgb[2] = (u32)(sin_cos_table[(game_frame_counter & 0x7F) * 32] * 16.0f + 16.0f);
-        Vector_CopyQuadword(&stage_control->fog.red, rgb);
+        Vector_CopyQuadword(&stage_control->settings.fog_red, rgb);
         game_dbuff_clear_rgbaq[0] = CLEAR_RGBAQ_INT(rgb);
         game_dbuff_clear_rgbaq[DBUFF_CLEAR1_RGBAQ] = CLEAR_RGBAQ_INT(rgb);
         game_dbuff_context2_clear_rgbaq[0] = CLEAR_RGBAQ_INT(rgb);
@@ -199,7 +288,8 @@ void func_00128EB8(void) {
 
         GsState_SetAlpha(1, 0, 2, 0, 0x40, 1);
         GsState_SetTest(1, 0, 0xFF, 1, 0, 0, 1, 3, 1);
-        func_00104D48(model, 1);
+        /* Retail assumes an integer return before reloading the part count. */
+        CALL_UNPROTOTYPED(s32, func_00104D48, (ModelInstance *, s32))(model, 1);
         for (j = 0; j < model->part_count; j++) {
             if (j != 0x15) {
                 model->bones[j].hidden = 0;
@@ -358,12 +448,12 @@ void func_00129C70(void) {
         }
 
         if (stage_hook_vars[1] >= 0x522 && stage_hook_vars[1] < 0x542) {
-            stage_control->fog.fog_near += 8.8f;
-            stage_control->fog.fog_far -= 2400.0f;
+            stage_control->settings.fog_near += 8.8f;
+            stage_control->settings.fog_far -= 2400.0f;
         }
 
         if (stage_hook_vars[1] == 0x542) {
-            Vector_Copy(stage_control->fog.fog_vec, stage_loaded_fog_vec);
+            Vector_Copy(stage_control->settings.fog_vec, stage_loaded_fog_vec);
         }
     }
 

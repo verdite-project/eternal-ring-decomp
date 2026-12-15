@@ -13,7 +13,7 @@ void PatrolFlyer_Init(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 1;
     ACTOR_WORK(ctrl, ActorWorkAim)->active_flag = 0;
     ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
-    ctrl->flags = (ctrl->flags | 8) & 0xFC;
+    ctrl->motion.fields.flags = (ctrl->motion.fields.flags | 8) & 0xFC;
     ctrl->on_damage = collision_w47_h_fall_and_deactivate;
     ctrl->on_update = collision_act_a_wing_flap_update;
     ctrl->unk_E0 = collision_act_a_free_voice;
@@ -24,8 +24,8 @@ void PatrolFlyer_Init(ActorCtrl *ctrl) {
     ctrl->actor->bones[4].skip_anim = 1;
     ctrl->actor->bones[14].skip_anim = 1;
     ctrl->actor->bones[14].rot[0] = 0.0f;
-    if (ctrl->actor->clip_dist == 0.0f) {
-        ctrl->actor->clip_dist = 2000.0f;
+    if (ctrl->actor->limits.clip_dist == 0.0f) {
+        ctrl->actor->limits.clip_dist = 2000.0f;
     }
 
     if (ctrl->actor->engage_range == 0.0f) {

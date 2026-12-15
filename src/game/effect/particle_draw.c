@@ -9,9 +9,10 @@
 #include "include_asm.h"
 
 void func_0010E690(void) {
-    sceVu0IVECTOR verts[2];
+    SpriteVertex verts[2];
     sceVu0IVECTOR color;
     Particle *particle;
+    ParticleWorkSprite *sprite;
     ModelInstance *model;
     s32 i;
     s32 j;
@@ -30,7 +31,7 @@ void func_0010E690(void) {
     }
 
     GsState_SetTest(1, 2, 0xFF, 0, 0, 0, 1, 3, 2);
-    D_0035B940 = 0;
+    model_strip_tex0 = 0;
     for (i = 0; i < D_0035C48C; i++) {
         particle = D_01ADCD30[i];
         if (particle->flags & 0x20) {
@@ -71,7 +72,7 @@ void func_0010E690(void) {
 
             func_00106230(model, 0);
         } else {
-            func_00109B88(model, particle->color);
+            Model_DrawOpaqueTexturedStrips(model, particle->color);
         }
 
         if (particle->timer == 0) {
@@ -112,7 +113,9 @@ void func_0010E690(void) {
                     model, &model->bones[j], model->bones[j].mat);
         }
 
-        func_00109738(model, particle->color);
+        /* Retail assumes an integer return before testing the particle timer. */
+        CALL_UNPROTOTYPED(s32, Model_DrawTexturedStrips, (ModelInstance *, f32 *))(
+                model, particle->color);
         if (particle->timer == 0) {
             particle->active = 0;
         }
@@ -122,11 +125,13 @@ void func_0010E690(void) {
         particle = D_01ADCD30[i];
         if (particle->flags & 0x20) {
             Vector_ToInt(color, particle->color);
-            Vector_ToInt(verts[0], particle->pos);
-            Vector_ToInt(verts[1], particle->rot);
+            Vector_ToInt(&verts[0], particle->pos);
+            Vector_ToInt(&verts[1], particle->rot);
             Vector_ToInt(color, particle->color);
-            func_00108798(color, verts, PARTICLE_WORK(particle, ParticleWorkSprite)->tex0,
-                    particle->work, 0x312B4000);
+            sprite = PARTICLE_WORK(particle, ParticleWorkSprite);
+            CALL_UNPROTOTYPED(s32, GifPrim_DrawTexturedSpriteContext2,
+                    (s32 *, SpriteVertex *, u64, f32 *, u32))(
+                    color, verts, sprite->tex0, sprite->tex_uv, 0x312B4000);
             if (particle->timer == 0) {
                 particle->active = 0;
             }
@@ -165,7 +170,9 @@ void func_0010E690(void) {
                     model, &model->bones[j], model->bones[j].mat);
         }
 
-        func_00109738(model, particle->color);
+        /* Retail assumes an integer return before testing the particle timer. */
+        CALL_UNPROTOTYPED(s32, Model_DrawTexturedStrips, (ModelInstance *, f32 *))(
+                model, particle->color);
         if (particle->timer == 0) {
             particle->active = 0;
         }
@@ -173,9 +180,10 @@ void func_0010E690(void) {
 }
 
 void Particle_DrawAll(void) {
-    sceVu0IVECTOR verts[2];
+    SpriteVertex verts[2];
     sceVu0IVECTOR color;
     Particle *particle;
+    ParticleWorkSprite *sprite;
     ModelInstance *model;
     s32 i;
     s32 j;
@@ -192,7 +200,7 @@ void Particle_DrawAll(void) {
     }
 
     GsState_SetTest(1, 2, 0xFF, 0, 0, 0, 1, 3, 2);
-    D_0035B940 = 0;
+    model_strip_tex0 = 0;
     for (i = 0; i < D_0035C48C; i++) {
         particle = D_01ADCD30[i];
         if (particle->flags & 0x20) {
@@ -275,7 +283,8 @@ void Particle_DrawAll(void) {
                     model, &model->bones[j], model->bones[j].mat);
         }
 
-        func_00109FD8(model, particle->color);
+        /* Retail assumes an integer return before testing the particle timer. */
+        CALL_UNPROTOTYPED(s32, func_00109FD8, (ModelInstance *, f32 *))(model, particle->color);
         if (particle->timer == 0) {
             particle->active = 0;
         }
@@ -285,10 +294,12 @@ void Particle_DrawAll(void) {
         particle = D_01ADCD30[i];
         if (particle->flags & 0x20) {
             Vector_ToInt(color, particle->color);
-            Vector_ToInt(verts[0], particle->pos);
-            Vector_ToInt(verts[1], particle->rot);
-            func_00108798(color, verts, PARTICLE_WORK(particle, ParticleWorkSprite)->tex0,
-                    particle->work, 0x312B4000);
+            Vector_ToInt(&verts[0], particle->pos);
+            Vector_ToInt(&verts[1], particle->rot);
+            sprite = PARTICLE_WORK(particle, ParticleWorkSprite);
+            CALL_UNPROTOTYPED(s32, GifPrim_DrawTexturedSpriteContext2,
+                    (s32 *, SpriteVertex *, u64, f32 *, u32))(
+                    color, verts, sprite->tex0, sprite->tex_uv, 0x312B4000);
             if (particle->timer == 0) {
                 particle->active = 0;
             }
@@ -327,7 +338,8 @@ void Particle_DrawAll(void) {
                     model, &model->bones[j], model->bones[j].mat);
         }
 
-        func_00109FD8(model, particle->color);
+        /* Retail assumes an integer return before testing the particle timer. */
+        CALL_UNPROTOTYPED(s32, func_00109FD8, (ModelInstance *, f32 *))(model, particle->color);
         if (particle->timer == 0) {
             particle->active = 0;
         }

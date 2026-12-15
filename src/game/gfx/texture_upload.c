@@ -1,7 +1,6 @@
 /* Texture table upload helpers and GS TEXFLUSH GIF packet submission. */
 #include "gfx/texture.h"
 #include "gfx/gs.h"
-#include "core/guard_stubs.h"
 #include "sdk/eeregs.h"
 #include "sdk/eekernel.h"
 #include "game/core.h"
@@ -37,7 +36,7 @@ void Texture_SendTexFlush(void) {
     *D2_CHCR = D_CHCR_STR | D_CHCR_DIR_FROM_MEMORY | D_CHCR_MOD_CHAIN;
 }
 
-u8 *Texture_UploadTableGuarded(int guard_flag, u8 *base, int upload) {
+u8 *Texture_UploadTableGuarded(const char *filename, u8 *base, s32 upload) {
     u8 *cursor;
     TextureTableHeader *header;
     TextureTableEntry *entry;
@@ -45,7 +44,7 @@ u8 *Texture_UploadTableGuarded(int guard_flag, u8 *base, int upload) {
 
     cursor = base;
     header = (TextureTableHeader *)cursor;
-    System_GuardCheckStubA(guard_flag, cursor);
+    System_GuardCheckStubA(filename, cursor);
     cursor += sizeof(TextureTableHeader);
     entry = (TextureTableEntry *)cursor;
     cursor += header->entry_count * sizeof(TextureTableEntry);

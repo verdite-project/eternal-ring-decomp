@@ -23,7 +23,5 @@ typedef struct {
     u8 pad_7C[0x14]; /* 0x7C */
 } EnemyW48JParticle; /* 0x90 */
 
-extern const Vec4 D_00354D70;
-
 void enemy_w48_j_scatter_init(EnemyW48JParticle *particle);
 #endif

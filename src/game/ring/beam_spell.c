@@ -28,7 +28,7 @@ void func_0018B010(Spell *spell) {
         break;
     case 2:
         owner = spell->owner;
-        if (owner == NULL || (owner->flags & 0x80)) {
+        if (owner == NULL || (owner->motion.fields.flags & 0x80)) {
             return;
         }
 

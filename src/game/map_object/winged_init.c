@@ -19,14 +19,14 @@ void WingedFlyer_Init(ActorCtrl *ctrl) {
     ctrl->sight_range = 1000000.0f;
     ctrl->unk_E0 = map_w30_c_cleanup_voice;
     ctrl->on_damage = map_w30_c_fall_and_deactivate;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     entity_w44_e_set_forward_velocity(ctrl, 0.0f);
-    if (ctrl->actor->height_limit == 0.0f) {
-        ctrl->actor->height_limit = 100.0f;
+    if (ctrl->actor->limits.height_limit == 0.0f) {
+        ctrl->actor->limits.height_limit = 100.0f;
     }
 
-    if (ctrl->actor->clip_dist == 0.0f) {
-        ctrl->actor->clip_dist = 1500.0f;
+    if (ctrl->actor->limits.clip_dist == 0.0f) {
+        ctrl->actor->limits.clip_dist = 1500.0f;
     }
 
     entity_w31_d_queue_step_handler(ctrl, map_w31_b_nop_init);

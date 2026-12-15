@@ -26,7 +26,7 @@ void map_zone_c_beam_init(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
     ACTOR_WORK(ctrl, ActorWorkAim)->move_speed = 0.0f;
     ctrl->on_update = map_w47_a_guardian_aim_update;
-    ctrl->on_default_mode = effect_beam_on_trigger_a;
+    ctrl->on_weapon_hit = Beam_StartAttackOnWeaponHit;
     ctrl->on_check_guard = effect_beam_on_trigger_b;
     ctrl->unk_E0 = effect_free_voice_cb;
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 4, 9, 2);

@@ -11,7 +11,48 @@
 #include "include_asm.h"
 
 INCLUDE_ASM(func_00101F20);
-INCLUDE_ASM(func_00103160);
+
+s32 CdArchive_RunLoadingScreen(void) {
+    u8 unused[0xA0]; /* Retail leaves this part of the loading screen frame unused. */
+    s32 black;
+
+    (void)unused;
+    black = GsState_FogChannelInline(0.0f);
+    GsState_SetFogColor(black, black, black);
+    game_dbuff_clear_rgbaq[0] = game_dbuff_context2_clear_rgbaq[0] =
+            game_dbuff_clear_rgbaq[DBUFF_CLEAR1_RGBAQ] =
+                    game_dbuff_context2_clear_rgbaq[DBUFF_CLEAR1_RGBAQ] = 0x180000000ULL;
+    sceGsSyncPath(0, 0);
+    Sprite_DrawFullscreenOverlayBoth(0, 0, 0, 0x80);
+    sceGsSyncPath(0, 0);
+    while (1) {
+        Display_SwapBuffers();
+        Pad_Update();
+        GamePad_Update();
+        pad_buttons_pressed = ~pad_buttons_held;
+        pad_debug_buttons_pressed = ~pad_debug_buttons_held;
+        PAD_BUTTONS_HELD_LOW = PAD_REPORT_HELD(pad_report);
+        PAD_DEBUG_BUTTONS_HELD_LOW = PAD_REPORT_HELD(pad_debug_report);
+        FlushCache(0);
+        Sprite_DrawFullscreenOverlayBoth(0, 0, 0, 0x80);
+        sceGsSyncPath(0, 0);
+        McSave_DrawAccessIcon(532, 170, 1);
+        CdArchive_UpdateRead();
+        if (cd_archive_state.last_completed != 0) {
+            break;
+        }
+
+        Sound_StepAndPollBgm();
+        FlushCache(0);
+        while (*D2_CHCR & D_CHCR_STR) {
+        }
+
+        sceGsSyncPath(0, 0);
+    }
+
+    return 1;
+}
+
 /* retail calls it with no prototype in scope (implicit int) */
 extern s32 TextLog_Flush(void);
 

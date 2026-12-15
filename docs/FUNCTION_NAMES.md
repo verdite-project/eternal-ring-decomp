@@ -11,16 +11,16 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 174 |
-| 2 | supported by its callers and callees, or by the game data its body reads | 418 |
-| 1 | subsystem clear, exact role guessed | 122 |
-| 0 | best guess | 1815 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 322 |
+| 2 | supported by its callers and callees, or by the game data its body reads | 463 |
+| 1 | subsystem clear, exact role guessed | 121 |
+| 0 | best guess | 1757 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
 `func_<ADDR>` placeholder and has no row here.
 
-Every name below came with the handover and has not been reviewed yet: all start at certainty 0.
+Names carried over from the handover start at certainty 0 until their evidence is reviewed.
 Many still carry a work-batch or file label (`core_w44_b_...`); `tools/lint.py` counts those.
 
 ## Renaming a function
@@ -753,12 +753,216 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00164CA0` | `func_00164CA0` - -> `Sound_StartSeVoice` 2 | Every sound effect play call fills se_voice_scratch_ptr and returns its result; maps the id through StageControl.se_map, takes a free se_voice_slots entry and keys the note with SoundDriver_NoteOn (returns the slot or an error code 0x50-0x54). |
 | 2026-12-14 | `0016B6F0` | `func_0016B6F0` - -> `ListMenu_Update` 3 | Animates the open and close of one effect_config_menus list menu, draws its rows, and returns its event (8 on cancel, 0x100 + item on confirm, 0x200 + item on a cursor move). |
 | 2026-12-14 | `001750F0` | `func_001750F0` - -> `ShopMenu_Run` 2 | Runs the gem shop screen state by state (lists the shop items, the gems owned, needed and selected, confirms the purchase); the load and save screens of the same unit are LoadMenu_Run and SaveMenu_Run. |
+| 2026-12-14 | `001C9680` | `func_001C9680` - -> `DebugPage_TuneFog` 3 | The pad moves the debug cursor mask and adjusts the selected fog distances, colours and culling range before updating both clear buffers. |
+| 2026-12-14 | `001BCF68` | `func_001BCF68` - -> `Script_FindFreeCommandSlot` 3 | Scans the VM command array for the first zero opcode and sets the overflow flag and returns slot zero when all sixteen are occupied. |
+| 2026-12-14 | `001789C8` | `func_001789C8` - -> `MessageWindow_DrawFrame` 3 | MessageWindow_Update passes the opening height and style to this function, which draws three adjacent textured strips across the message window. |
+| 2026-12-14 | `0017C738` | `func_0017C738` - -> `Spell_CheckHits` 3 | Runs the selected hit test against actors and the player, checks guards, applies damage and returns the combined hit flags. |
+| 2026-12-14 | `00111660` | `Actor_SelectBestSlot` 1 -> `Spell_FindStrongestElement` 2 | Both guard callbacks pass the incoming spell and select the largest of its first seven attack powers, the seven elements used by the damage calculation. |
+| 2026-12-14 | `00166A60` | `func_00166A60` - -> `RingMenu_GetCategory` 2 | RingMenu_BuildCategoryList assigns the result for each owned ring ID to the category field of its menu entry. |
+| 2026-12-14 | `001A2BE0` | `func_001A2BE0` - -> `PillarSpell_SpawnBeam` 2 | PillarSpell_Burst calls this twice with opposing angles to aim a beam from below the spell to a point on its perimeter and spawn two glows there. |
+| 2026-12-14 | `001689C0` | `func_001689C0` - -> `MenuText_DrawString` 3 | Scans the string for glyphs in the menu font table, handles spaces and the narrow spacing marker, and draws one textured rectangle per glyph. |
+| 2026-12-14 | `00108518` | `func_00108518` - -> `GifPrim_DrawTexturedSprite` 3 | Builds a texture and palette packet for GS context 1, then emits two vertices with a common colour and a texture coordinate pair per vertex. |
+| 2026-12-14 | `00108798` | `func_00108798` - -> `GifPrim_DrawTexturedSpriteContext2` 3 | Programs the context 2 texture and clamp registers before drawing the same two-vertex sprite as GifPrim_DrawTexturedSprite. |
+| 2026-12-14 | `00108A18` | `func_00108A18` - -> `GifPrim_DrawSolidSprite` 2 | Sends two positions with one colour and no texture coordinates for the solid screen overlays in Sprite_DrawFullscreenOverlayBoth. |
+| 2026-12-14 | `00108B40` | `func_00108B40` - -> `GifPrim_DrawTexturedQuad` 3 | Sends four coloured vertices and selects the horizontal and vertical texture coordinates by column and row. |
+| 2026-12-14 | `00108E00` | `func_00108E00` - -> `GifPrim_DrawShadedTriangle` 3 | The packet contains three positions, each with its own colour and texture coordinates. |
+| 2026-12-14 | `00109398` | `func_00109398` - -> `GifPrim_DrawNearestSprite` 2 | Writes zero to TEX1 so both filter fields select nearest sampling, then sends a two-vertex textured sprite. |
+| 2026-12-14 | `00155CA8` | `func_00155CA8` - -> `Wyvern_Init` 2 | The wyvern entry handler queues this function to initialise the body chain, install callbacks and start the sweep step. |
+| 2026-12-14 | `00156890` | `func_00156890` - -> `Wyvern_Update` 2 | Wyvern_Init installs it as on_update to aim the body chain, run the current action and update the tail and timers. |
+| 2026-12-14 | `00157E40` | `func_00157E40` - -> `EnemyDebugMenu_EditBody` 3 | Edits HP, damage HP, radius and height through the debug menu and writes them back to the actor data and model. |
+| 2026-12-14 | `00178700` | `func_00178700` - -> `Hud_DrawTexturedSprite` 2 | MessageWindow_DrawFrame and menu callers use this two-vertex textured draw with an optional texture setup packet. |
+| 2026-12-14 | `0017F580` | `func_0017F580` - -> `SparkRingBurst_Update` 2 | The update table for spell kind 2 selects this one-frame effect, which emits two groups of rotating sparks followed by five ring sprites. |
+| 2026-12-14 | `0017FE48` | `func_0017FE48` - -> `FanBolt_Update` 2 | FanSpell_Update emits kind 5 bolts and the kind 5 update moves each bolt, checks hits and spawns kind 6 at a struck actor. |
+| 2026-12-14 | `001808E8` | `func_001808E8` - -> `OrbStormSpell_Update` 2 | The kind 7 update charges and emits 32 kind 8 orbs when its timer reaches 64. |
+| 2026-12-14 | `00187BD8` | `func_00187BD8` - -> `ArcBurstSpell_Burst` 2 | ArcBurstSpell_Fly enters this state on expiry or impact to test hits, play the burst sound and emit sparks and rings. |
+| 2026-12-14 | `001883E8` | `func_001883E8` - -> `MarkSpell_Fly` 2 | The state between MarkSpell_Charge and MarkSpell_Hold moves the spell, checks hits and marks the struck actor for 120 frames. |
+| 2026-12-14 | `0018EF08` | `func_0018EF08` - -> `GroundTrailSpell_Move` 2 | The ground movement state checks hits and emits two trail particles with different palettes every five frames. |
+| 2026-12-14 | `001893E0` | `func_001893E0` - -> `LobSpell_Impact` 2 | The lob spell enters this state on a floor hit, emitting twelve radial particles and sixteen more positioned from floor checks. |
+| 2026-12-14 | `0018DA18` | `func_0018DA18` - -> `GroundBurstSpell_Update` 2 | The update table for kind 0x30 selects this ground-tracking spell, which tests hits and emits periodic bursts in groups of four and eight. |
+| 2026-12-14 | `00179B30` | `func_00179B30` - -> `MessageWindow_DrawText` 2 | The message window calls this routine to interpret text, upload glyphs, choose colours and draw the cursor. |
+| 2026-12-14 | `0018FC78` | `func_0018FC78` - -> `CameraFieldSpell_Update` 2 | The state table for kind 0x37 selects this camera-centred effect, which follows the eye position, checks hits and emits particles on a timer. |
+| 2026-12-14 | `0019A4C0` | `func_0019A4C0` - -> `WaveSpell_Fly` 2 | This state of the wave spell moves its projectiles and tests the target before calling WaveSpell_OrbitPointPair. |
+| 2026-12-14 | `0019A7E8` | `func_0019A7E8` - -> `WaveSpell_Gather` 2 | The wave spell's third state draws the orbiting pair closer to the target and emits bolts before advancing to state 3. |
+| 2026-12-14 | `00178C60` | `func_00178C60` - -> `Hud_DrawStatusGauges` 3 | Draws the threat indicator and HP, MP and ring charge gauges, including the animated drop from the previous HP value. |
+| 2026-12-14 | `00111780` | `Texture_LoadTm2` 0 -> `Texture_LoadTm2` 3 | Reads the image dimensions and pixel format from the TM2 header and uploads the image plus the matching 16 or 256 colour palette to GS memory. |
+| 2026-12-14 | `0019F440` | `func_0019F440` - -> `TrackSpell_EmitOrbitSparks` 2 | The tracking spell update calls this routine to emit four rotating sparks whose orbit radius depends on the target distance. |
+| 2026-12-14 | `001A47B0` | `func_001A47B0` - -> `VortexSpell_EmitSpinningPair` 2 | The vortex charge handler emits particles 0x91 and 0x92 with opposite rotations and a sine-scaled height. |
+| 2026-12-14 | `00122580` | `func_00122580` - -> `Collision_FindPropFloors` 3 | Checks the prop positions against stage triangle groups and records the supporting model index for each landed prop. |
+| 2026-12-14 | `00122FD8` | `func_00122FD8` - -> `Collision_TestCylinderTriangle` 3 | Tests an upright cylinder against a triangle plane and its three edges and writes the contact and unit normal to the collision result. |
+| 2026-12-14 | `001AE7A0` | `func_001AE7A0` - -> `RankSpell_EncircleTarget` 2 | RankSpell_Fly enters this state on impact and the effect follows the target centre while spacing rings along its height. |
+| 2026-12-14 | `0017AA60` | `func_0017AA60` - -> `Hud_DrawShadedTriangle` 3 | Emits a three-vertex GIF packet with a separate colour and position for each vertex. |
+| 2026-12-14 | `0017AB90` | `func_0017AB90` - -> `Hud_DrawGrayRectangle` 3 | Converts position and dimensions to two screen vertices and sends a grey sprite at the requested alpha. |
+| 2026-12-14 | `001220A0` | `func_001220A0` - -> `Collision_SetActorFloorHeights` 3 | The stage reset calls this after placing the player to set each active controller's floor height from the highest supporting floor or the actor's current height. |
+| 2026-12-14 | `001139C8` | `func_001139C8` - -> `Model_CopyDrawPacket` 3 | Walks the model's mesh and strip packets, copies the resulting byte range into the alternate packet buffer and returns the next arena address. |
+| 2026-12-14 | `001150C8` | `func_001150C8` - -> `Model_ApplyPointLight` 3 | Transforms the light into each mesh's coordinates, adds colour scaled by the squared distance inside the radius and restores the original vertex colour outside it. |
+| 2026-12-14 | `001ACA68` | `func_001ACA68` - -> `BoundSpell_Fly` 2 | The bound spell checks hits in this movement state, enters the hold state on a damaging hit and takes state 3 on a blocked hit. |
+| 2026-12-14 | `001B5C68` | `func_001B5C68` - -> `CrawlSpell_Move` 2 | The crawl spell calls this step to move along its rotation, probe the floor and distinguish ground contact from leaving the height range. |
+| 2026-12-14 | `00166410` | `func_00166410` - -> `Texture_UploadUiPage` 3 | Reads a UI image header and uploads both its indexed pixels and its 16 by 16 palette, substituting default VRAM addresses for zero arguments. |
+| 2026-12-14 | `00126250` | `func_00126250` - -> `Stage_InitOrbActorFlags` 2 | Sets the actor slot flags for the stage whose update hook controls the orb display, with a separate setting for slot 9. |
+| 2026-12-14 | `00127868` | `func_00127868` - -> `Stage_UpdateOrbDisplay` 2 | The paired stage update hook finds the item model for each active orb, updates its transform and submits its draw packet. |
+| 2026-12-14 | `00187150` | `func_00187150` - -> `ArcBurstSpell_Gather` 2 | The spell's orbiting glows converge on the target as it emits three arcs before entering the strike state. |
+| 2026-12-14 | `0017E6A8` | `func_0017E6A8` - -> `HoldBoltSpell_Fly` 2 | The bolt's movement state marks the target after a hit and switches to the hold state. |
+| 2026-12-14 | `00128A18` | `func_00128A18` - -> `Stage_DrawRippleOverlay` 2 | The stage draw table selects this hook to submit three overlapping quads with a sine-driven offset when the stage flag is set. |
+| 2026-12-14 | `0012A320` | `func_0012A320` - -> `ItemDrop_ResetStage` 2 | The stage reset calls it to initialise dropped items and set model flags according to each item's kind and taken bit. |
+| 2026-12-14 | `0017DA70` | `func_0017DA70` - -> `Spell_UpdateAll` 3 | Builds the active actor list used by Spell_CheckHits, dispatches each active spell by ID and deactivates slots when their timers expire. |
+| 2026-12-14 | `001BA848` | `func_001BA848` - -> `Player_DrawDamageFlash` 3 | Draws a red fullscreen overlay with alpha derived from the damage timer, applies the camera kick and decrements the timer. |
+| 2026-12-14 | `00166CD0` | `func_00166CD0` - -> `Menu_DrawScreenBorder` 3 | Draws four mirrored corner sprites and four connecting strips around the full 640 by 224 menu screen. |
+| 2026-12-14 | `00167410` | `func_00167410` - -> `Menu_DrawPressureGauge` 2 | The options screen passes the saved pressure level to this function to draw a backing strip and one more segment than the zero-based level. |
+| 2026-12-14 | `00119318` | `func_00119318` - -> `Stage_AllocateModelSlots` 3 | Carves model, prop, actor, item and linked model arrays from the supplied base and returns the address after the last array. |
+| 2026-12-14 | `001BC318` | `func_001BC318` - -> `RingForge_RollFromTrios` 3 | The forge screen passes six orb slots and this routine rolls one magic kind from each group of three before choosing the ring ID. |
+| 2026-12-14 | `001BC810` | `func_001BC810` - -> `RingForge_RollFromPool` 3 | The combine screen passes six orb slots and this routine draws twice from their combined weights and returns the resulting ring ID. |
+| 2026-12-14 | `001198E8` | `func_001198E8` - -> `Stage_DrawActorShadows` 3 | Selects actor casters for each stage receiver, scales the shadow by floor height and sends the linked surface and caster to the model draw routine. |
+| 2026-12-14 | `0011C858` | `func_0011C858` - -> `Player_StepWeaponModel` 3 | Animates and lights the equipped model, saves its two trail markers and tests the swing against actors during the active frames. |
+| 2026-12-14 | `00168E28` | `func_00168E28` - -> `SoundMenu_DrawOutputChoices` 2 | The sound screen supplies the stereo and mono alpha levels to this pair of texture page 5 labels. |
+| 2026-12-14 | `001694A0` | `func_001694A0` - -> `StatusPanel_DrawAttributes` 3 | Renders the health, magic, experience, equipped rings and element values on the player status screen. |
+| 2026-12-14 | `0016DFF8` | `func_0016DFF8` - -> `StatusPanel_DrawElementRow` 3 | Draws seven stat badges and formats each supplied elemental power with its colour and signed value. |
+| 2026-12-14 | `0013EBA8` | `func_0013EBA8` - -> `HoverFlyer_TrackTarget` 2 | HoverFlyer_Init schedules this handler to track the target height, sidestep according to yaw and attack when in range. |
+| 2026-12-14 | `001427F0` | `func_001427F0` - -> `Stalker_ScaleTurnSpeed` 3 | Stalker_ChaseTarget uses it to scale the signed turn speed with a minimum magnitude converted from degrees. |
+| 2026-12-14 | `00110588` | `func_00110588` - -> `GsState_SetStageDefaults` 2 | The stage setup routine calls it to set alpha and pixel tests for both contexts and to send the stage fog colour. |
+| 2026-12-14 | `00110678` | `func_00110678` - -> `GsState_SetBlackFogDefaults` 3 | Sends alpha and test settings to both GS contexts and clears the FOGCOL register in the same packet. |
+| 2026-12-14 | `0016C2D8` | `func_0016C2D8` - -> `StatusPanel_DrawEntryDetails` 3 | The four menu kinds select an icon, name and description, with a spell cost or magic level when applicable. |
+| 2026-12-14 | `0016DA60` | `func_0016DA60` - -> `RingMenu_DrawRingDetails` 3 | Draws the ring name, indexed type label, MP cost and elemental values on the ring collection screen. |
+| 2026-12-14 | `00115E48` | `gs_vram_shift_down` 0 -> `GsVram_ShiftDown` 3 | Saves the bottom rows in scratchpad memory, shifts the rectangle down and restores the rows at the top. |
+| 2026-12-14 | `00115FE0` | `gs_vram_shift_right` 0 -> `GsVram_ShiftLeft` 3 | Saves the left columns, copies from source X equal to the shift to destination X zero and restores the saved columns at the right. |
+| 2026-12-14 | `0016D7A8` | `func_0016D7A8` - -> `SoundMenu_DrawVolumeBar` 3 | The sound menu passes one of the two volume levels to scale the fill and select a frame for each slider. |
+| 2026-12-14 | `00170D18` | `func_00170D18` - -> `RingMenu_UpdateCollection` 3 | The collection screen handles grid navigation and switches between ring entries and RingMenu_DrawRingDetails. |
+| 2026-12-14 | `00119FE0` | `func_00119FE0` - -> `Player_UpdateControls` 3 | The main loop calls this once per active frame to interpret the pad, move the player and camera, select rings, cast spells and initiate swings. |
+| 2026-12-14 | `0010E468` | `func_0010E468` - -> `Screen_DrawAfterimage` 2 | Alternates the two frame buffer texture bases by frame parity and draws a screen-sized sprite with half alpha. |
+| 2026-12-14 | `0015F958` | `func_0015F958` - -> `Particle_GatherOrbGroups` 2 | The first orb phase moves the two groups of three slots toward separate points at a common descending height before changing phase. |
+| 2026-12-14 | `0015FD28` | `func_0015FD28` - -> `Particle_MergeOrbGroups` 2 | The next orb phase gathers both groups at the centre and creates the coloured glow particles as they converge. |
+| 2026-12-14 | `001418B8` | `func_001418B8` - -> `OrbStalker_StepTowardGoal` 3 | Steers toward a point offset along the target heading, avoids nearby peers inside the goal radius and selects the next handler by band. |
+| 2026-12-14 | `001C4B40` | `func_001C4B40` - -> `McSave_BuildIconSys` 3 | Prepares the icon.sys header, title with save slot and level, lighting, colours and three filenames in the buffer passed to McSave_WriteFile. |
+| 2026-12-14 | `00117630` | `func_00117630` - -> `Stage_DrawOpaqueModels` 2 | Draws the first pass of stage models, props, dropped items and actors, excluding the second pass flag and collecting the shadow receivers and casters. |
+| 2026-12-14 | `00162D40` | `item_w44_c_find_active_part` 0 -> `Model_FindActivePart` 3 | The part cycle and tracking initialisers use this search for the first bone marked one, with 9999 indicating no active part. |
+| 2026-12-14 | `00162D80` | `func_00162D80` - -> `Model_NumberParts` 3 | Tests the existing bone markers for a valid sequence and assigns the part indices when at least two markers are zero. |
+| 2026-12-14 | `0015A6E0` | `func_0015A6E0` - -> `Particle_InitPartCycleFlipPitch` 2 | The kind 17 initialiser sets the part cycle timer, deactivates the particle if there is no active part and otherwise negates its pitch. |
+| 2026-12-14 | `00159F58` | `func_00159F58` - -> `Particle_UpdateFlyFade` 3 | The kind 13 update advances the particle along its yaw and pitch and fades the colour toward the end of its lifetime. |
+| 2026-12-14 | `0015AE00` | `func_0015AE00` - -> `Particle_UpdateFlyGrow` 3 | The kinds 20 and 21 update advances the particle along its heading, increases its scale, rolls it and fades the colour. |
+| 2026-12-14 | `0016CAC0` | `func_0016CAC0` - -> `RingMenu_UpdateItemList` 3 | The ring and shop screens pass their item lists here for scrolling, drawing, changing quantities and handling confirmation or cancellation. |
+| 2026-12-14 | `00117FC0` | `func_00117FC0` - -> `Stage_DrawTranslucentModelsAndOverlays` 3 | Draws the second model pass for flag 0x40, actor fades, particles, status effects, screen transitions and letterbox bars. |
+| 2026-12-14 | `001627A0` | `func_001627A0` - -> `Particle_UpdateFloatEmber` 3 | The particle update table pairs this with the floating ember initialiser. It applies sinusoidal drift, accelerates the rise and fades the colour at both ends of the lifetime. |
+| 2026-12-14 | `00112E18` | `func_00112E18` - -> `ModelAnim_BindStaticClip` 3 | The static animation pack loader calls this to relocate a clip and its child and sibling links into a fixed bone array and resolve the OP2 part links. |
+| 2026-12-14 | `001BD790` | `func_001BD790` - -> `Script_EvalAssignment` 3 | Opcode 0x196 evaluates the terms of an integer or float expression and writes the result into one of three variable destinations. |
+| 2026-12-14 | `001C8EE0` | `func_001C8EE0` - -> `DebugPage_RunMode` 3 | Dispatches the stage model walk and light or fog tuning pages by mode, switching the active tuning page on controller input. |
+| 2026-12-14 | `0010FB18` | `func_0010FB18` - -> `ModelCull_AllVmdPointsOutside` 3 | Projects every point of the model VMD stream through the view matrix and returns true if each point falls outside a screen or depth limit. |
+| 2026-12-14 | `001145F8` | `func_001145F8` - -> `ModelShadow_Draw` 3 | Builds the shadow view and part matrices and sends black strips with a fixed depth bias through the GIF packet buffers. |
+| 2026-12-14 | `0010B188` | `func_0010B188` - -> `ModelShadow_ProjectOntoSurface` 3 | The stage shadow pass supplies a surface, a caster and a scale to project shadow texture coordinates onto nearby model strips and send their GIF packets. |
+| 2026-12-14 | `001C1610` | `save_card_b_cd_seek_last` 0 -> `CdArchive_SeekSector` 3 | Sound_PlayStreamedChunk passes an absolute sector obtained from the voice file and the stream offset table, and this routine forwards it to sceCdSeek. |
+| 2026-12-14 | `001C15D0` | `save_card_b_cd_seek_entry` 0 -> `CdArchive_SeekEntry` 3 | Adds the archive base and directory length to the indexed entry sector before calling sceCdSeek. |
+| 2026-12-14 | `001636A0` | `item_w29_c_load_se_voice_bank` 0 -> `Sound_LoadEffectVoiceBank` 3 | The boot and audio reset paths read archive entry 2, upload its voice bank and retain the driver handle for sound effects. |
+| 2026-12-14 | `001000C0` | `main` 0 -> `main` 3 | The SDK startup code calls this entry point, which boots the subsystems and runs the title, stage and menu loops. |
+| 2026-12-14 | `001C8460` | `MovieStream_GetStamp` 0 -> `MovieStream_GetStamp` 3 | The MPEG timestamp callback asks this routine for the presentation and decode times of the queued region containing the current IPU read position. |
+| 2026-12-14 | `00112638` | `tex_ops_a_bind_anim_guarded` 0 -> `ModelAnim_LoadMi2File` 3 | Reports an MI2 read failure and otherwise calls ModelAnim_BindClip with the supplied model and relocation flag. |
+| 2026-12-14 | `00112CC8` | `tex_ops_a_bind_anim_pack_guarded` 0 -> `ModelAnim_LoadMixFile` 3 | Reports a MIX read failure and otherwise calls ModelAnim_BindPack with the supplied model and relocation flag. |
+| 2026-12-14 | `001163F8` | `stage_debug_guard_log` 0 -> `Stage_CheckArrayFile` 2 | The file check is followed by the filename and ARRAY read error strings on failure, and the buffer is returned. |
+| 2026-12-14 | `00103F68` | `func_00103F68` - -> `Model_SyncTextureBank` 3 | Compares the model bank flag against the slot upload selector, then adjusts every mapped strip's texture page and palette bases by the difference between the two VRAM banks. |
+| 2026-12-14 | `00119670` | `func_00119670` - -> `Stage_InitModelFromSpawn` 3 | Copies a spawn record's transform, render flags, optional colour and packet vector into the model, builds its world transform and resets the fade and animation state. |
+| 2026-12-14 | `00103EC8` | `func_00103EC8` - -> `Model_ParseHmd` 3 | Walks the HMD groups, relocates each vertex index into the collision scratchpad, records the vertex array and returns the next byte of the model file. |
+| 2026-12-14 | `001245A8` | `func_001245A8` - -> `Player_FindInteractionTarget` 3 | Casts the view ray against actors and props and checks nearby stage items and drops, storing the interaction target and pickup index. |
+| 2026-12-14 | `0016EBF8` | `func_0016EBF8` - -> `RingMenu_UpdateTrioForge` 3 | The first crafting screen chooses a ring, requires a gem in each group of three and passes the six slots to RingForge_RollFromTrios. |
+| 2026-12-14 | `0016FD70` | `func_0016FD70` - -> `RingMenu_UpdatePoolForge` 3 | The second crafting screen accepts a gem in any slot and rolls the result with RingForge_RollFromPool. |
+| 2026-12-14 | `0012C128` | `entity_w30_e_is_point_in_front` 0 -> `Actor_IsPointBehindXZ` 3 | Tests whether the XZ vector from the point to the actor has a positive dot product with the actor model Z axis. |
+| 2026-12-14 | `0012C190` | `entity_w30_e_is_target_visible` 0 -> `Actor_CanPursueTarget` 2 | HomeReturn_WalkHome resumes strafing if the target lies within roaming bounds or the actor passes the anchor direction test. |
+| 2026-12-14 | `0012C2E8` | `entity_w30_e_has_bone_state_in_range` 0 -> `Actor_HasTaggedBoneInFrameRange` 3 | Scans tagged sound entries for a valid bone with a frame timer in the inclusive range. |
+| 2026-12-14 | `0012C3E8` | `entity_w30_e_spawn_aimed_spell_at_offset` 0 -> `Actor_SpawnSpellAtTargetOffset` 3 | Offsets the aim point using target yaw and height and converts the resulting direction to a spell rotation. |
+| 2026-12-14 | `0012C500` | `entity_w30_e_spawn_spell_dir` 0 -> `Actor_SpawnSpellInDirection` 3 | Converts a supplied direction to wrapped angles and passes them to the same spell spawn as Actor_SpawnSpellAtTargetOffset. |
+| 2026-12-14 | `0012C208` | `func_0012C208` - -> `Actor_AttackPlayer` 3 | Selects an actor attack, computes damage against the player, accumulates pending damage and plays the hit sound on a nonzero result. |
+| 2026-12-14 | `00172390` | `func_00172390` - -> `RingMenu_UpdateAccessoryEquip` 3 | The ring menu calls this handler in state 15 to select an accessory, load the equipped model and update elemental power. |
+| 2026-12-14 | `00154840` | `entity_caster_ensure_summon` 0 -> `Caster_EnsureSummon` 3 | Checks the linked spell and spawns a replacement from bone 11 if the active summon check fails. |
+| 2026-12-14 | `00154898` | `entity_ai_reset_sub_timers` 0 -> `Actor_ClearLinkedCounters` 3 | Clears the two counters at indices five and six in the linked actor work record. |
+| 2026-12-14 | `00154800` | `func_00154800` - -> `Caster_IsSummonActive` 3 | The caster checks the active flag, owner and spell definition 0xAE before deciding whether to spawn a replacement. |
+| 2026-12-14 | `00116450` | `func_00116450` - -> `Stage_LoadFile` 3 | Reads the stage archive entry, binds model and animation data to spawn slots, installs script and texture tables, relocates the sound banks and returns the arena cursor. |
+| 2026-12-14 | `00103160` | `func_00103160` - -> `CdArchive_RunLoadingScreen` 3 | Draws a black screen with the access icon and polls pads, sound and the archive read until last_completed becomes nonzero. |
+| 2026-12-14 | `00167B20` | `func_00167B20` - -> `UiPanel_DrawFrame` 3 | Draws a shaded panel background followed by four mirrored corners and four edges using UI texture pages 0x14 to 0x16. |
+| 2026-12-14 | `001683B0` | `func_001683B0` - -> `MenuBar_DrawShaded` 3 | Uses the requested shade on all three colour channels for two caps and a stretched centre, choosing the texture page by highlight state. |
+| 2026-12-14 | `00175DD8` | `func_00175DD8` - -> `UiPanel_DrawFrameAtDepth` 3 | The save screens pass a depth for the corners and edges of this frame, which omits the background fill. |
+| 2026-12-14 | `00113C30` | `func_00113C30` - -> `Model_FindFirstMarkerPosition` 3 | Finds the first red marker vertex in a model part and transforms its position by the corresponding bone matrix for effect and spell placement. |
+| 2026-12-14 | `00113ED8` | `func_00113ED8` - -> `Model_FindMarkerPosition` 3 | The collision and player code supply a part and a skip count to select a marked strip and transform its vertex into world space. |
+| 2026-12-14 | `0017ADC0` | `func_0017ADC0` - -> `Hud_DrawSolidRectangle` 3 | Unpacks an RGB colour, applies alpha and sends two corners of a flat GS sprite for the status panel selection row. |
+| 2026-12-14 | `00113238` | `tex_ops_a_select_anim_slot` 0 -> `ModelAnim_SelectClip` 3 | Sets the active animation slot, clears its frame timer and resets every bone to the first keyframe. |
+| 2026-12-14 | `001131C0` | `tex_ops_a_hermite_blend` 0 -> `ModelAnim_BlendHermite` 3 | Computes the cubic Hermite weights and calls Vector_WeightedSum4 on two keyframe vectors and their tangents. |
+| 2026-12-14 | `00113288` | `tex_ops_c_is_anim_finished` 0 -> `ModelAnim_IsClipFinished` 3 | Compares the animation timer with the duration of the active clip. |
+| 2026-12-14 | `0011F818` | `func_0011F818` - -> `Collision_MoveActors` 3 | Pushes apart actor and player cylinders, tests stage and prop triangles, and applies the resulting floor heights to falling and climbing actors. |
+| 2026-12-14 | `00177858` | `func_00177858` - -> `Hud_DrawText` 3 | Draws ASCII or mapped double-byte glyphs with colour escapes and a small ASCII mode selected by control code 2. |
+| 2026-12-14 | `00178028` | `func_00178028` - -> `Hud_DrawMessageText` 2 | HudMessage_Update calls this renderer for centred fading messages with additive blending and normal-width ASCII glyphs. |
+| 2026-12-14 | `001768F0` | `func_001768F0` - -> `Sound_ComputeSpatialMix` 3 | Combines distance attenuation with camera-relative pan and a pitch bend beyond 80 degrees for the sound effect voice mixer. |
+| 2026-12-14 | `00135740` | `model_combat_on_damage` 0 -> `Actor_ResolveWeaponPush` 3 | Uses the difference between two successive weapon endpoints to push a tracking actor and suppresses damage during the response. |
+| 2026-12-14 | `00132890` | `entity_act_e_debug_enter_cam` 0 -> `ActorDebug_OnWeaponHit` 3 | After resynchronising peers the weapon hit handler queues ActorDebug_PlaceAtCamera. |
+| 2026-12-14 | `00156A10` | `enemy_wyvern_check_hit_range` 0 -> `Wyvern_CheckWeaponRecoil` 3 | Queues recoil when the weapon hit point lies near bone 23 or 24. |
+| 2026-12-14 | `00145EA8` | `map_w35_j_can_react_a` 0 -> `Guardian_CheckWeaponHit` 3 | The guardian weapon callback accepts a hit according to its idle animation test. |
+| 2026-12-14 | `0013CC20` | `collision_w29_d_on_sight` 0 -> `Boss_PatrolOnWeaponHit` 3 | The installed weapon hit callback queues the boss patrol when the current step is idle. |
+| 2026-12-14 | `0014FDF8` | `mapobj_behav_get_default_mode` 0 -> `MapObject_BlockWeaponDamage` 3 | The weapon callback returns two so Collision_CheckWeaponHits skips damage and still checks the hit effect. |
+| 2026-12-14 | `0014EDF8` | `mapobj_flyer_check_aggro` 0 -> `Flyer_ReactToWeaponHit` 3 | An idle flyer hit by the weapon begins death for variant six or queues takeoff for the others. |
+| 2026-12-14 | `001503C0` | `effect_beam_on_trigger_a` 0 -> `Beam_StartAttackOnWeaponHit` 3 | The weapon hit callback starts a beam attack and allows the damage calculation. |
+| 2026-12-14 | `00120EF0` | `func_00120EF0` - -> `Collision_CheckWeaponHits` 3 | Player_StepWeaponModel calls this during a swing to test the weapon trail against actor cylinders, apply each target's hit response and calculate damage once per swing. |
+| 2026-12-14 | `00121438` | `func_00121438` - -> `Collision_FindStageFloor` 3 | Tests a vertical drop against the selected stage side's hit meshes, writes the floor height and returns the strip kind plus one or zero for no hit. |
+| 2026-12-14 | `001045E8` | `func_001045E8` - -> `Model_DrawLitStrips` 3 | Projects the model vertices, lights the normals, pairs each screen position with its indexed colour and sends the resulting untextured strips to the GS. |
+| 2026-12-14 | `00109738` | `func_00109738` - -> `Model_DrawTexturedStrips` 3 | Projects visible model vertices and sends textured strips with a three-vertex clip history and a cached context-two TEX0 register. |
+| 2026-12-14 | `00109B88` | `func_00109B88` - -> `Model_DrawOpaqueTexturedStrips` 3 | Sends the same textured strips as Model_DrawTexturedStrips with the alpha blending and fog bits cleared from the primitive. |
+| 2026-12-14 | `0010C6C8` | `gfx_w29_h_project_vertices` 0 -> `Model_ProjectVertices` 3 | Projects batches of three vertices and a remainder through the VU0 screen projection helpers into SpriteVertex records. |
+| 2026-12-14 | `0010C090` | `func_0010C090` - -> `ModelShadow_DrawSilhouette` 2 | Switches to the offscreen draw environment, projects the model using planar and bone transforms and emits dark untextured strips before restoring the screen. |
+| 2026-12-14 | `0010AAA0` | `func_0010AAA0` - -> `Model_DrawSkyStrips` 3 | The stage draw passes its sky model to the billboard transform, then sets a fixed depth, applies the stage offset and fade, and sends textured strips. |
+| 2026-12-14 | `0017A2E0` | `item_act_f_close_quick_item_bar` 0 -> `RingSelectBar_Hide` 3 | Clears the ring bar timer and copies the currently selected ring slot from game work. |
+| 2026-12-14 | `001777F0` | `item_act_h_draw_text_fmt_d` 0 -> `Hud_DrawSmallTextWithAlpha` 3 | The format prefixes the text with the alpha control digit and the small font selector before Hud_DrawText renders it. |
+| 2026-12-14 | `00177788` | `item_act_h_draw_text_fmt_c` 0 -> `Hud_DrawSmallTextWithColor` 3 | The format prefixes the text with a small font selector and a three-digit hexadecimal colour before Hud_DrawText renders it. |
+| 2026-12-14 | `0017A300` | `func_0017A300` - -> `RingSelectBar_Draw` 3 | Centres the equipped ring name, draws the panel and five ring icons, pulses the selected icon and decrements the visibility timer. |
+| 2026-12-14 | `00113460` | `func_00113460` - -> `ModelAnim_BlendToClip` 3 | Moves bone positions and rotations towards the first keyframe and selects the animation slot when the active tracks settle. |
+| 2026-12-14 | `0017B000` | `func_0017B000` - -> `Hud_DrawTexturedQuad` 3 | Emits a textured quad with four STQ, RGBAQ and XYZ vertices, repeating one supplied colour at every corner. |
+| 2026-12-14 | `0017B380` | `func_0017B380` - -> `Hud_DrawShadedTexturedQuad` 3 | Emits a textured quad using a distinct supplied colour at each corner in the same packet builder as Hud_DrawTexturedQuad. |
+| 2026-12-14 | `001C6160` | `MovieDisplay_BuildFieldPackets` 0 -> `MovieDisplay_BuildFieldPackets` 3 | Builds the two GS field packets for a decoded movie picture, uploading its 16-by-16 macroblocks on the first field and selecting the sprite texture rectangle for each field. |
+| 2026-12-14 | `00113688` | `func_00113688` - -> `ModelAnim_BlendToClipWithRotationLimits` 3 | Blends each active bone towards the first keyframe with lower and upper limits on each rotation step, selecting the clip once all six residuals meet their tolerances. |
+| 2026-12-14 | `001817F8` | `effect_emit_f_orb_b_init` 0 -> `BeamEffect_Init` 3 | The kind 9 initialisation slot clears the faction and copies both beam endpoints from the particle parameter block. |
+| 2026-12-14 | `0019B610` | `ring_act_aura_init` 0 -> `AuraSpell_Init` 3 | Starts a timed aura or takes over the previous active copy and refreshes the player aura timer. |
+| 2026-12-14 | `0019B998` | `ring_act_aura_hold` 0 -> `AuraSpell_Hold` 3 | Holds this aura active by resetting the spell timer to two. |
+| 2026-12-14 | `0019B9A8` | `ring_act_aura_noop` 0 -> `AuraSpell_DoNothing` 2 | The empty function at the end of the aura group returns immediately. |
+| 2026-12-14 | `0012C360` | `func_0012C360` - -> `Actor_SpawnSpell` 3 | Uses the caster index and actor attack, resolves a spell definition by ID and stores that definition on the newly allocated spell. |
+| 2026-12-14 | `00163368` | `func_00163368` - -> `ForgeOrb_SpawnLink` 3 | The forge orb gathering routines supply two positions and the function spawns a blue beam for a gap of at least 30 units. |
+| 2026-12-14 | `00181838` | `func_00181838` - -> `BeamEffect_Update` 3 | The kind 9 update turns towards the saved beam endpoint and spawns one of four particle variants between the two points. |
+| 2026-12-14 | `0019B808` | `func_0019B808` - -> `AuraSpell_SpawnGlow` 3 | The aura update passes an angle and opacity to place a glow around the player at a radius of 96 from the camera. |
+| 2026-12-14 | `001A7000` | `func_001A7000` - -> `TargetSnareSpell_SpawnBeam` 3 | The snare effect supplies a start, rotation and target point to spawn a beam from palette nine when their separation reaches 50 units. |
+| 2026-12-14 | `0018CA20` | `effect_w31_h_floor_spell_init` 0 -> `SpiralSpell_Init` 3 | The initialiser for the timed spiral places the spell at the floor below its probe and starts its 400-frame duration. |
+| 2026-12-14 | `001AFB30` | `ring_w33_a_init_floor_spell` 0 -> `GroundSpiral_Init` 3 | The initialiser paired with the ground spiral update binds the target, probes for a floor and sets the initial duration to 400 frames. |
+| 2026-12-14 | `0018CAD0` | `func_0018CAD0` - -> `SpiralSpell_Update` 3 | The spell update table pairs this routine with SpiralSpell_Init. It moves along the ground during the opening phase, tests hits and emits a pair of rising spirals every fourth frame. |
+| 2026-12-14 | `001AFBE0` | `func_001AFBE0` - -> `GroundSpiral_Update` 3 | The handler paired with GroundSpiral_Init moves along the ground, stops the looping sound when movement ends and spawns rising spirals at the current position. |
+| 2026-12-14 | `001B55E8` | `func_001B55E8` - -> `CrawlSpell_Update` 3 | Calls CrawlSpell_Move, tests for hits and emits timed particle groups according to the movement result and frame counter. |
+| 2026-12-14 | `00114450` | `func_00114450` - -> `Model_FindPartBone` 3 | Maps the requested model part to the first matching bone in the active animation tracks, returning the part directly for unanimated or empty models and zero after an unsuccessful nonempty search. |
+| 2026-12-14 | `001141D0` | `func_001141D0` - -> `Model_CountMarkerStrips` 3 | Counts strips with a red marker in raw model data or the draw packet. Actor_TestTaggedBonesHitPlayer uses the result as the bound for its marker queries. |
+| 2026-12-14 | `00153910` | `entity_sentinel_spawn_wait` 0 -> `Sentinel_WaitForParent` 3 | Waits for the parent to become active before enabling the voice and entering the attack cycle. |
+| 2026-12-14 | `001539A8` | `entity_sentinel_idle_or_attack` 0 -> `Sentinel_RunAttackCycle` 3 | Alternates a timed pursuit and braking phase before casting towards an offset from the target. |
+| 2026-12-14 | `00153B08` | `entity_sentinel_pursue_action` 0 -> `Sentinel_PursueTarget` 3 | Steers in the target direction and cycles through the offset table while moving forward. |
+| 2026-12-14 | `00153CC0` | `entity_sentinel_stop_move` 0 -> `Sentinel_Brake` 3 | Scales the velocity by the braking factor and applies it to the model. |
+| 2026-12-14 | `00153CC8` | `entity_sentinel_nop` 0 -> `Sentinel_Idle` 3 | The empty motion callback is installed at initialisation before the pursuit starts. |
+| 2026-12-14 | `00153CD0` | `entity_sentinel_update` 0 -> `Sentinel_Update` 3 | Increments the action timer, runs the active motion callback and clamps the model to the arena. |
+| 2026-12-14 | `00153D10` | `entity_sentinel_check_owner_hit` 0 -> `Sentinel_CheckSpellOwner` 3 | Tests the spell owner against the parent and the matching controllers in its child list. |
+| 2026-12-14 | `00153DA0` | `entity_sentinel_on_hit` 0 -> `Sentinel_RecoverFromHit` 3 | Adds vertical velocity while waiting to restart the attack cycle after a hit. |
+| 2026-12-14 | `00153DF8` | `entity_sentinel_on_die` 0 -> `Sentinel_ShrinkOnDeath` 3 | Frees the voice and shrinks all three model axes until deactivation. |
+| 2026-12-14 | `00153E88` | `entity_ai_set_sub_action` 0 -> `Sentinel_SetMotion` 3 | Sets the motion callback and resets its state and timer. |
+| 2026-12-14 | `00153E98` | `entity_sentinel_advance_offset` 0 -> `Sentinel_AdvanceOffset` 3 | Wraps the index modulo four and copies both coordinates of the next offset to the controller. |
+| 2026-12-14 | `00153910` | `Sentinel_WaitForParent` 3 -> `OrbChild_WaitForParent` 3 | Actor 0x30 checks for the orb parent 0x2E. Waits for the parent to become active before enabling the voice and entering the attack cycle. |
+| 2026-12-14 | `001539A8` | `Sentinel_RunAttackCycle` 3 -> `OrbChild_RunAttackCycle` 3 | Actor 0x30 checks for the orb parent 0x2E. Alternates a timed pursuit and braking phase before casting towards an offset from the target. |
+| 2026-12-14 | `00153B08` | `Sentinel_PursueTarget` 3 -> `OrbChild_PursueTarget` 3 | Actor 0x30 checks for the orb parent 0x2E. Steers in the target direction and cycles through the offset table while moving forward. |
+| 2026-12-14 | `00153CC0` | `Sentinel_Brake` 3 -> `OrbChild_Brake` 3 | Actor 0x30 checks for the orb parent 0x2E. Scales the velocity by the braking factor and applies it to the model. |
+| 2026-12-14 | `00153CC8` | `Sentinel_Idle` 3 -> `OrbChild_Idle` 3 | Actor 0x30 checks for the orb parent 0x2E. The empty motion callback is installed at initialisation before the pursuit starts. |
+| 2026-12-14 | `00153CD0` | `Sentinel_Update` 3 -> `OrbChild_Update` 3 | Actor 0x30 checks for the orb parent 0x2E. Increments the action timer, runs the active motion callback and clamps the model to the arena. |
+| 2026-12-14 | `00153D10` | `Sentinel_CheckSpellOwner` 3 -> `OrbChild_CheckSpellOwner` 3 | Actor 0x30 checks for the orb parent 0x2E. Tests the spell owner against the parent and the matching controllers in its child list. |
+| 2026-12-14 | `00153DA0` | `Sentinel_RecoverFromHit` 3 -> `OrbChild_RecoverFromHit` 3 | Actor 0x30 checks for the orb parent 0x2E. Adds vertical velocity while waiting to restart the attack cycle after a hit. |
+| 2026-12-14 | `00153DF8` | `Sentinel_ShrinkOnDeath` 3 -> `OrbChild_ShrinkOnDeath` 3 | Actor 0x30 checks for the orb parent 0x2E. Frees the voice and shrinks all three model axes until deactivation. |
+| 2026-12-14 | `00153E88` | `Sentinel_SetMotion` 3 -> `OrbChild_SetMotion` 3 | Actor 0x30 checks for the orb parent 0x2E. Sets the motion callback and resets its state and timer. |
+| 2026-12-14 | `00153E98` | `Sentinel_AdvanceOffset` 3 -> `OrbChild_AdvanceOffset` 3 | Actor 0x30 checks for the orb parent 0x2E. Wraps the index modulo four and copies both coordinates of the next offset to the controller. |
+| 2026-12-14 | `00153798` | `func_00153798` - -> `OrbChild_Init` 3 | The start table entry for actor 0x30 chooses a cyclic offset, optionally places the model relative to its parent and installs the orb child motion, hit, guard and death callbacks. |
+| 2026-12-14 | `001C2FC8` | `func_001C2FC8` - -> `McSave_CreateSlotDirectory` 3 | When the active slot has no directory it formats the numbered save path and returns the request status from sceMcMkdir. |
+| 2026-12-14 | `0011CE58` | `game_loop_d_sync_actor_saved_camera` 0 -> `Actor_SetDistantTargets` 3 | Ring 0x2F redirects actors without flag 8 to the fixed far position, copying the position and camera rotation into each controller. |
+| 2026-12-14 | `0011CEF8` | `game_loop_d_sync_actor_camera` 0 -> `Actor_RestoreCameraTargets` 3 | When the aura timer expires the frame tick calls this loop to point every active slot back at the camera position and rotation. |
+| 2026-12-14 | `001144B8` | `tex_ops_c_calc_part_angles` 0 -> `Model_GetPartFacingAngles` 3 | Resolves the part to a bone, transforms a forward vector without translation, and writes pitch and yaw from the result. |
+| 2026-12-14 | `0010E028` | `Vu0_ApplyMatrixNoTranslate` 0 -> `Vu0_ApplyMatrixNoTranslate` 3 | Copies the matrix to the scratchpad, zeroes the three translation components and applies the result to the input vector. |
+| 2026-12-14 | `001316A8` | `entity_w49_c_init_controllers` 0 -> `Actor_InitStageControllers` 3 | Stage reset passes the controller and model arrays here to apply saved spawn flags, link parents and children, and dispatch the initial step of each enabled slot. |
+| 2026-12-14 | `0013D068` | `collision_w29_d_sub_step_1` 0 -> `PatrolBoss_WaitForModeChange` 3 | The patrol update selects this handler in mode one. It installs the requested mode and resets both timers only when the request changes. |
 
 ## Functions
 
 | address | name | certainty | evidence |
 | --- | --- | ---: | --- |
-| `001000C0` | main | 0 | inherited from the handover, not reviewed |
+| `001000C0` | main | 3 | The SDK startup code calls this entry point, which boots the subsystems and runs the title, stage and menu loops. |
 | `00100C30` | GameLoop_BeginFrame | 1 | main calls it once per frame: it clears the per-frame hit and damage fields of every active actor, counts down the status and aura timers unless the clock is paused, and recomputes elem_power (70 percent while status 3 lasts) |
 | `00100E00` | core_w44_b_init_stage_resources | 0 | inherited from the handover, not reviewed |
 | `00100EC0` | System_GuardCheckStubA | 0 | inherited from the handover, not reviewed (handover note: returns 1 with 0x80-byte reserved stack pad) |
@@ -784,6 +988,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00101CC0` | Vram_SaveTexturePages | 0 | inherited from the handover, not reviewed (handover note: stores GS VRAM pages 0x2640 and 0x3C40 to EE RAM) |
 | `00101DC8` | Vram_RestoreTexturePages | 0 | inherited from the handover, not reviewed (handover note: restores GS VRAM pages 0x2640 and 0x3C40 from EE RAM) |
 | `00101ED0` | Texture_PreloadArea | 0 | inherited from the handover, not reviewed (handover note: runs mode-1 preload texture pass on preloaded area) |
+| `00103160` | CdArchive_RunLoadingScreen | 3 | Draws a black screen with the access icon and polls pads, sound and the archive read until last_completed becomes nonzero. |
 | `001032D8` | McSave_RunUnformatLoop | 2 | Shows the memory card screen and steps McSave_UpdateUnformat every frame (pad poll, sound, GS sync, frame counter in mc_save_work) until it returns -1 |
 | `001033F0` | Movie_PlayText0 | 0 | inherited from the handover, not reviewed (handover note: clears pad state, plays TEXT0.PSS, and uploads texture table) |
 | `00103470` | Movie_PlayEndingStaff | 0 | inherited from the handover, not reviewed (handover note: plays TEXT1.PSS and STAFF.PSS ending sequence movies) |
@@ -804,12 +1009,15 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00103DB8` | Model_LoadVmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and binds VMD animation buffer into model instance) |
 | `00103E30` | Model_ParseVmd | 0 | inherited from the handover, not reviewed (handover note: binds VMD entry count and pointer and returns end pointer) |
 | `00103E50` | Model_LoadHmdFile | 0 | inherited from the handover, not reviewed (handover note: guards and parses HMD scratchpad group hierarchy into model instance) |
+| `00103EC8` | Model_ParseHmd | 3 | Walks the HMD groups, relocates each vertex index into the collision scratchpad, records the vertex array and returns the next byte of the model file. |
+| `00103F68` | Model_SyncTextureBank | 3 | Compares the model bank flag against the slot upload selector, then adjusts every mapped strip's texture page and palette bases by the difference between the two VRAM banks. |
 | `001040C8` | Debug_ViewFramePages | 2 | Prints the page it shows (tbp:%d) while up and down step the frame buffer page of both display environments by 8; circle ends it and restores the 640-wide double buffer and the original pages. |
 | `00104300` | Display_SwapMainBuffer | 0 | inherited from the handover, not reviewed (handover note: syncs vblank, sets half-offset, swaps context1 DBuff) |
 | `00104378` | Display_SwapBuffers | 0 | inherited from the handover, not reviewed (handover note: swaps both GS display double buffers on vblank) |
 | `00104478` | GifDma_SendSprChain | 0 | inherited from the handover, not reviewed (handover note: submits SPR source-chain DMA transfer on GIF channel 2) |
 | `001044D8` | GifDma_SendNormal | 0 | inherited from the handover, not reviewed (handover note: submits normal SPR DMA transfer on GIF channel 2) |
 | `00104548` | GifDma_SendChainWithTag | 0 | inherited from the handover, not reviewed (handover note: flushes cache and triggers tagged GIF DMA chain via D_0032EAE0) |
+| `001045E8` | Model_DrawLitStrips | 3 | Projects the model vertices, lights the normals, pairs each screen position with its indexed colour and sends the resulting untextured strips to the GS. |
 | `00107A60` | Bone_TransformChildren | 3 | multiplies the matrix of each child of the bone (child, then the sibling chain) by the bone matrix on VU0; callers run it over every bone of a model |
 | `00107BE0` | game_loop_a_set_spr_gif_tag | 0 | inherited from the handover, not reviewed |
 | `00107BF8` | game_loop_a_send_vif1_light_packet | 0 | inherited from the handover, not reviewed |
@@ -818,11 +1026,22 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001082A0` | ModelPacket_SendToVu1 | 2 | builds a VIF1 DMA chain that unpacks world_view_matrix, a light and a colour matrix and the fog terms into VU1 memory and calls the given packet, binds the model bone matrices into its packet, then starts VIF1 DMA |
 | `00108508` | game_loop_a_noop_a | 0 | inherited from the handover, not reviewed |
 | `00108510` | game_loop_a_noop_b | 0 | inherited from the handover, not reviewed |
+| `00108518` | GifPrim_DrawTexturedSprite | 3 | Builds a texture and palette packet for GS context 1, then emits two vertices with a common colour and a texture coordinate pair per vertex. |
+| `00108798` | GifPrim_DrawTexturedSpriteContext2 | 3 | Programs the context 2 texture and clamp registers before drawing the same two-vertex sprite as GifPrim_DrawTexturedSprite. |
+| `00108A18` | GifPrim_DrawSolidSprite | 2 | Sends two positions with one colour and no texture coordinates for the solid screen overlays in Sprite_DrawFullscreenOverlayBoth. |
+| `00108B40` | GifPrim_DrawTexturedQuad | 3 | Sends four coloured vertices and selects the horizontal and vertical texture coordinates by column and row. |
+| `00108E00` | GifPrim_DrawShadedTriangle | 3 | The packet contains three positions, each with its own colour and texture coordinates. |
 | `001091B8` | GifPrim_DrawWorldLine | 3 | projects two world points through world_view_matrix and sends a GIF line primitive (PRIM 1) with a colour per end and a depth bias added to z |
+| `00109398` | GifPrim_DrawNearestSprite | 2 | Writes zero to TEX1 so both filter fields select nearest sampling, then sends a two-vertex textured sprite. |
 | `00109610` | gfx_w28_h_send_vif1_part | 0 | inherited from the handover, not reviewed |
+| `00109738` | Model_DrawTexturedStrips | 3 | Projects visible model vertices and sends textured strips with a three-vertex clip history and a cached context-two TEX0 register. |
+| `00109B88` | Model_DrawOpaqueTexturedStrips | 3 | Sends the same textured strips as Model_DrawTexturedStrips with the alpha blending and fog bits cleared from the primitive. |
+| `0010AAA0` | Model_DrawSkyStrips | 3 | The stage draw passes its sky model to the billboard transform, then sets a fixed depth, applies the stage offset and fade, and sends textured strips. |
+| `0010B188` | ModelShadow_ProjectOntoSurface | 3 | The stage shadow pass supplies a surface, a caster and a scale to project shadow texture coordinates onto nearby model strips and send their GIF packets. |
+| `0010C090` | ModelShadow_DrawSilhouette | 2 | Switches to the offscreen draw environment, projects the model using planar and bone transforms and emits dark untextured strips before restoring the screen. |
 | `0010C4C0` | DrawEnv_PutOffscreen | 0 | inherited from the handover, not reviewed (handover note: copies 128x128 offscreen source and sets 256x128 draw env) |
 | `0010C630` | DrawEnv_PutScreen | 0 | inherited from the handover, not reviewed (handover note: restores active context1 draw environment) |
-| `0010C6C8` | gfx_w29_h_project_vertices | 0 | inherited from the handover, not reviewed |
+| `0010C6C8` | Model_ProjectVertices | 3 | Projects batches of three vertices and a remainder through the VU0 screen projection helpers into SpriteVertex records. |
 | `0010C790` | ModelPacket_BindBoneMatrices | 2 | writes each part bone matrix (the zero matrix for hidden parts) into the matrix words of the model near-LOD draw packet; tex_ops_b_select_lod_packet calls it before returning omd_packet_end |
 | `0010C8C0` | ModelPacket_BindLinkedBoneMatrices | 2 | writes each own part bone matrix into the matrix words of the linked model draw packet |
 | `0010C970` | ModelPacket_BindSubBoneMatrices | 2 | writes each part bone matrix (the zero matrix for hidden parts) into the matrix words of the sub packet; tex_ops_b_select_lod_packet calls it before returning sub_packet_end |
@@ -840,25 +1059,29 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0010DC60` | ModelXform_BuildSkyBillboardMatrix | 0 | inherited from the handover, not reviewed (handover note: builds sky dome billboard world and view matrices) |
 | `0010DD88` | Matrix_BuildEulerZyx | 0 | inherited from the handover, not reviewed (handover note: constructs ZYX Euler rotation matrix from wrapped angles) |
 | `0010DFD0` | Matrix_Multiply3x3 | 0 | inherited from the handover, not reviewed (handover note: multiplies upper 3x3 basis columns via VU0 macro instructions) |
-| `0010E028` | Vu0_ApplyMatrixNoTranslate | 0 | inherited from the handover, not reviewed (handover note: copies matrix to scratchpad with zeroed translation row and transforms vector) |
+| `0010E028` | Vu0_ApplyMatrixNoTranslate | 3 | Copies the matrix to the scratchpad, zeroes the three translation components and applies the result to the input vector. |
 | `0010E078` | Backdrop_DrawSkyQuad | 0 | inherited from the handover, not reviewed (handover note: draws textured sky backdrop quad) |
 | `0010E128` | Backdrop_DrawHorizonBand | 0 | inherited from the handover, not reviewed (handover note: draws scrolling three-segment horizon backdrop band) |
 | `0010E248` | Backdrop_DrawDepthFogLayers | 0 | inherited from the handover, not reviewed (handover note: updates fog scroll state and draws 32 depth-layered fullscreen fog quads) |
 | `0010E350` | Sprite_DrawFullscreenQuad | 0 | inherited from the handover, not reviewed (handover note: submits untextured fullscreen colored sprite quad) |
 | `0010E3C0` | Sprite_DrawFullscreenOverlayBoth | 0 | inherited from the handover, not reviewed (handover note: submits fullscreen colored sprite overlay to both GS contexts) |
+| `0010E468` | Screen_DrawAfterimage | 2 | Alternates the two frame buffer texture bases by frame parity and draws a screen-sized sprite with half alpha. |
 | `0010E550` | Screen_DrawLetterbox | 3 | draws two black untextured sprites across the screen width, top lines from the screen top and bottom lines up from the screen bottom |
 | `0010E600` | gfx_w28_c_draw_center_flash_quad | 0 | inherited from the handover, not reviewed |
-| `0010EC20` | Particle_DrawAll | 2 | collects the active particles of memory_work_buf_primary into a list, then draws them in passes: model particles with flag 0x10, plain models, sprites (flag 0x20, func_00108798), additive models (flag 4) after GsState_SetAlpha; clears particles whose timer ran out |
+| `0010EC20` | Particle_DrawAll | 2 | collects the active particles of memory_work_buf_primary into a list, then draws them in passes: model particles with flag 0x10, plain models, sprites (flag 0x20, GifPrim_DrawTexturedSpriteContext2), additive models (flag 4) after GsState_SetAlpha; clears particles whose timer ran out |
 | `0010F1A0` | gfx_w32_g_copy_vram_1_to_0 | 0 | inherited from the handover, not reviewed |
 | `0010F488` | gfx_w32_g_copy_vram_0_to_1 | 0 | inherited from the handover, not reviewed |
 | `0010F768` | Vram_BackupFrame | 2 | copies the 640x224 frame the GS draws into (page 0x8C0 or 0 by context1_buffer_half) to the spare area at 0x1180 in 64x32 blocks through func_00115CE8 |
 | `0010F898` | Vram_RestoreFrame | 2 | copies the spare area at 0x1180 back to the frame the GS draws into (0x8C0 or 0 by context1_buffer_half), the reverse of Vram_BackupFrame |
 | `0010F9C8` | Vu1_UploadMicroprograms | 0 | inherited from the handover, not reviewed (handover note: uploads two VU1 microprogram VIF packets via DMA channel 1) |
+| `0010FB18` | ModelCull_AllVmdPointsOutside | 3 | Projects every point of the model VMD stream through the view matrix and returns true if each point falls outside a screen or depth limit. |
 | `0010FE20` | tex_ops_b_select_lod_packet | 0 | inherited from the handover, not reviewed |
 | `0010FEB0` | tex_ops_b_check_depth_cull | 0 | inherited from the handover, not reviewed |
 | `0010FF30` | ModelCull_Test | 2 | returns 1 when the model is beyond the per-axis cull distance (setting flag 2), too deep in view space, off screen for its distance band, or beyond the squared cull distance |
 | `00110198` | ModelCull_TestWide | 2 | the ModelCull_Test checks with a wider mid-distance band (2400 instead of 1800) and screen margins |
 | `00110418` | ModelCull_TestSmall | 2 | for models of radius under 200 only: returns 1 when off screen or too deep beyond 1200 units, and sets flag 0x80 beyond 3600 |
+| `00110588` | GsState_SetStageDefaults | 2 | The stage setup routine calls it to set alpha and pixel tests for both contexts and to send the stage fog colour. |
+| `00110678` | GsState_SetBlackFogDefaults | 3 | Sends alpha and test settings to both GS contexts and clears the FOGCOL register in the same packet. |
 | `00110748` | GsState_SetAlpha | 3 | sends an A+D packet that clears PABE and writes ALPHA_1 or ALPHA_2 (by the context argument) from the A, B, C, D and FIX fields |
 | `001107F8` | GsState_SetTest | 3 | sends an A+D packet writing TEST_1 or TEST_2 (by the context argument) from the eight TEST fields |
 | `001108B8` | GsState_SetZbuf | 3 | sends an A+D packet writing ZBUF_1 or ZBUF_2 (by the context argument) from zbp, psm and zmsk |
@@ -875,14 +1098,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00111578` | Vec_AnglePitch | 3 | atan2f(dy, horizontal distance) of the difference of its two vectors. |
 | `001115E0` | Math_StepToward | 3 | Adds 0.01 to *value when it is below the target and subtracts 0.01 otherwise: one step toward the target, not toward zero. |
 | `00111620` | Vu0_ProjectWorldToScreen | 3 | Loads world_view_matrix with Vu0_LoadMatrix and projects its point to a screen position with Vu0_ProjectToScreen; it sets no model matrix. |
-| `00111660` | Actor_SelectBestSlot | 1 | Returns the index of the largest of the seven s16 scores its record points at; what the scores and the chosen slot are is not shown. |
+| `00111660` | Spell_FindStrongestElement | 2 | Both guard callbacks pass the incoming spell and select the largest of its first seven attack powers, the seven elements used by the damage calculation. |
 | `001116A8` | Timer_CountOverflow | 0 | inherited from the handover, not reviewed (handover note: timer 0 overflow handler, increments timer_overflow_count) |
 | `001116D0` | Timer_Restart | 0 | inherited from the handover, not reviewed (handover note: clears timer_overflow_count and resets T0_COUNT) |
 | `001116E0` | Timer_GetTicks | 0 | inherited from the handover, not reviewed (handover note: returns elapsed timer 0 ticks at 60000 per overflow) |
 | `00111700` | Texture_UploadChunkGuarded | 0 | inherited from the handover, not reviewed (handover note: guards chunk upload and uploads single TM2 texture) |
 | `00111740` | Texture_UploadChunk | 0 | inherited from the handover, not reviewed (handover note: uploads TM2 texture chunk when requested and returns next chunk) |
 | `00111778` | Texture_UnusedStub | 0 | inherited from the handover, not reviewed (handover note: no-op texture stub) |
-| `00111780` | Texture_LoadTm2 | 0 | inherited from the handover, not reviewed (handover note: loads TM2 image and optional CLUT into GS VRAM) |
+| `00111780` | Texture_LoadTm2 | 3 | Reads the image dimensions and pixel format from the TM2 header and uploads the image plus the matching 16 or 256 colour palette to GS memory. |
 | `001119B8` | Texture_SendTexFlush | 0 | inherited from the handover, not reviewed (handover note: sends GS TEXFLUSH command packet over GIF DMA channel 2) |
 | `00111AB0` | Texture_UploadTableGuarded | 0 | inherited from the handover, not reviewed (handover note: guards table upload and uploads each TM2 chunk) |
 | `00111B58` | Texture_UploadTableMode1 | 0 | inherited from the handover, not reviewed (handover note: submits mode-1 texture table pre-pass and uploads chunks) |
@@ -893,51 +1116,68 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00112160` | tex_ops_a_load_vram_half | 0 | inherited from the handover, not reviewed |
 | `001122E8` | Texture_CaptureTableToSlot | 1 | Saves the GS area at 0x3C00/0x2240 to the scratchpad and stage_asset_buf_a+0x40000, uploads every chunk of the texture table, stores the result into the slot buffers D_002C48C0/D_002748C0 at slot, then loads the saved area back |
 | `001124E8` | tex_ops_a_load_slot_buffers | 0 | inherited from the handover, not reviewed |
-| `00112638` | tex_ops_a_bind_anim_guarded | 0 | inherited from the handover, not reviewed |
+| `00112638` | ModelAnim_LoadMi2File | 3 | Reports an MI2 read failure and otherwise calls ModelAnim_BindClip with the supplied model and relocation flag. |
 | `001126A0` | ModelAnim_BindClip | 3 | Stores an animation clip in the next slot of the model anim bank, relocates its track keyframe offsets and links the bones from the track child/sibling offsets |
 | `001129B0` | ModelAnim_BindClipToNewBank | 3 | Allocates and zeroes an AnimBank from the arena cursor, then binds the clip as ModelAnim_BindClip does (keyframes always relocated) |
-| `00112CC8` | tex_ops_a_bind_anim_pack_guarded | 0 | inherited from the handover, not reviewed |
+| `00112CC8` | ModelAnim_LoadMixFile | 3 | Reports a MIX read failure and otherwise calls ModelAnim_BindPack with the supplied model and relocation flag. |
 | `00112D30` | ModelAnim_BindPack | 2 | Takes a 0x110-byte AnimBank from the arena tail (16-aligned, zeroed), sets model->anim_bank, then binds each of the pack header's clip_count clips with ModelAnim_BindClip and returns the end |
+| `00112E18` | ModelAnim_BindStaticClip | 3 | The static animation pack loader calls this to relocate a clip and its child and sibling links into a fixed bone array and resolve the OP2 part links. |
 | `00113110` | core_w28_a_bind_anim_pack_static | 0 | inherited from the handover, not reviewed |
-| `001131C0` | tex_ops_a_hermite_blend | 0 | inherited from the handover, not reviewed |
-| `00113238` | tex_ops_a_select_anim_slot | 0 | inherited from the handover, not reviewed |
-| `00113288` | tex_ops_c_is_anim_finished | 0 | inherited from the handover, not reviewed |
+| `001131C0` | ModelAnim_BlendHermite | 3 | Computes the cubic Hermite weights and calls Vector_WeightedSum4 on two keyframe vectors and their tangents. |
+| `00113238` | ModelAnim_SelectClip | 3 | Sets the active animation slot, clears its frame timer and resets every bone to the first keyframe. |
+| `00113288` | ModelAnim_IsClipFinished | 3 | Compares the animation timer with the duration of the active clip. |
 | `001132B0` | ModelAnim_StepActiveClip | 2 | Finds each bone's key in the active slot's track by the bank frame timer, Hermite-blends the bone rotation and position between that key and the next, then advances the bank timer and wraps it past the clip duration |
+| `00113460` | ModelAnim_BlendToClip | 3 | Moves bone positions and rotations towards the first keyframe and selects the animation slot when the active tracks settle. |
+| `00113688` | ModelAnim_BlendToClipWithRotationLimits | 3 | Blends each active bone towards the first keyframe with lower and upper limits on each rotation step, selecting the clip once all six residuals meet their tolerances. |
 | `00113920` | ModelAnim_CopyPartVerts | 2 | Aligns the arena to 16, copies every part's vertex vectors (part_defs[i].verts, vert_count) into it and points bones[i].verts at the copy; returns the arena end |
-| `001144B8` | tex_ops_c_calc_part_angles | 0 | inherited from the handover, not reviewed |
+| `001139C8` | Model_CopyDrawPacket | 3 | Walks the model's mesh and strip packets, copies the resulting byte range into the alternate packet buffer and returns the next arena address. |
+| `00113C30` | Model_FindFirstMarkerPosition | 3 | Finds the first red marker vertex in a model part and transforms its position by the corresponding bone matrix for effect and spell placement. |
+| `00113ED8` | Model_FindMarkerPosition | 3 | The collision and player code supply a part and a skip count to select a marked strip and transform its vertex into world space. |
+| `001141D0` | Model_CountMarkerStrips | 3 | Counts strips with a red marker in raw model data or the draw packet. Actor_TestTaggedBonesHitPlayer uses the result as the bound for its marker queries. |
+| `00114450` | Model_FindPartBone | 3 | Maps the requested model part to the first matching bone in the active animation tracks, returning the part directly for unanimated or empty models and zero after an unsuccessful nonempty search. |
+| `001144B8` | Model_GetPartFacingAngles | 3 | Resolves the part to a bone, transforms a forward vector without translation, and writes pitch and yaw from the result. |
+| `001145F8` | ModelShadow_Draw | 3 | Builds the shadow view and part matrices and sends black strips with a fixed depth bias through the GIF packet buffers. |
 | `00114C90` | tex_ops_c_nop | 0 | inherited from the handover, not reviewed |
 | `00114C98` | tex_ops_c_run_active_callbacks | 0 | inherited from the handover, not reviewed |
 | `00114E30` | stage_model_step_scroll_phase | 0 | inherited from the handover, not reviewed |
 | `00115000` | stage_model_wave_scroll_phase | 0 | inherited from the handover, not reviewed |
 | `00115038` | stage_model_draw_alt_pass | 0 | inherited from the handover, not reviewed |
+| `001150C8` | Model_ApplyPointLight | 3 | Transforms the light into each mesh's coordinates, adds colour scaled by the squared distance inside the radius and restores the original vertex colour outside it. |
 | `001155C8` | core_w29_a_set_packet_tex0_context2 | 0 | inherited from the handover, not reviewed |
 | `00115670` | core_w29_a_set_packet_prim_bits | 0 | inherited from the handover, not reviewed |
 | `00115700` | ModelPacket_SetColor | 2 | copies the given vector into the colour quadword of every vertex of every strip of the model packet; gfx_reset_all_model_colors passes its colour |
 | `00115800` | ModelPacket_SetMeshColor | 2 | ModelPacket_SetColor restricted to one mesh index, the other meshes only skipped |
 | `00115968` | ModelPacket_MirrorAxes | 2 | adds to every vertex position its product with 2*((0,0,0,1) - axis), negating the components whose axis entry is 1 |
-| `00115CE8` | GsVram_CopyRectReverse | 3 | Same GS local-to-local copy packet as GsVram_CopyRect but with TRXPOS direction 3 (from the lower right), used by gs_vram_shift_down/right for overlapping copies |
-| `00115E48` | gs_vram_shift_down | 0 | inherited from the handover, not reviewed |
-| `00115FE0` | gs_vram_shift_right | 0 | inherited from the handover, not reviewed |
+| `00115CE8` | GsVram_CopyRectReverse | 3 | Same GS local-to-local copy packet as GsVram_CopyRect but with TRXPOS direction 3 (from the lower right), used by GsVram_ShiftDown and GsVram_ShiftLeft for overlapping copies |
+| `00115E48` | GsVram_ShiftDown | 3 | Saves the bottom rows in scratchpad memory, shifts the rectangle down and restores the rows at the top. |
+| `00115FE0` | GsVram_ShiftLeft | 3 | Saves the left columns, copies from source X equal to the shift to destination X zero and restores the saved columns at the right. |
 | `00116140` | GsVram_CopyRect | 3 | Builds a BITBLTBUF/TRXPOS/TRXREG/TRXDIR=2 A+D GIF packet from its source and destination rectangle arguments (transmission from the top left), sends it and waits for the GIF |
-| `00116298` | GsVram_ShiftUp | 3 | Stores the top shift_y rows of a VRAM area to the scratchpad, copies the rest up by shift_y with the GS local-to-local copy and loads the saved rows back at the bottom, as gs_vram_shift_down/right do for the other directions |
-| `001163F8` | stage_debug_guard_log | 0 | inherited from the handover, not reviewed |
+| `00116298` | GsVram_ShiftUp | 3 | Stores the top shift_y rows of a VRAM area to the scratchpad, copies the rest up by shift_y with the GS local-to-local copy and loads the saved rows back at the bottom, as GsVram_ShiftDown and GsVram_ShiftLeft do for the other directions |
+| `001163F8` | Stage_CheckArrayFile | 2 | The file check is followed by the filename and ARRAY read error strings on failure, and the buffer is returned. |
+| `00116450` | Stage_LoadFile | 3 | Reads the stage archive entry, binds model and animation data to spawn slots, installs script and texture tables, relocates the sound banks and returns the arena cursor. |
 | `00117418` | Stage_BeginPlay | 2 | Called by main after the stage load: points stage_control and the stage slot globals at the arrays memory_arena laid out, starts the script VMs on the stage script, places the camera at the saved camera anchor, links each model to its linked model and restores the saved prop and actor placements |
+| `00117630` | Stage_DrawOpaqueModels | 2 | Draws the first pass of stage models, props, dropped items and actors, excluding the second pass flag and collecting the shadow receivers and casters. |
 | `00117F88` | stage_shift_overlay_queue | 0 | inherited from the handover, not reviewed |
+| `00117FC0` | Stage_DrawTranslucentModelsAndOverlays | 3 | Draws the second model pass for flag 0x40, actor fades, particles, status effects, screen transitions and letterbox bars. |
 | `00118FF8` | Stage_LoadLightAndFog | 2 | Called by Stage_BeginPlay: builds the four GS clear RGBAQ words and the colour matrix rows from the stage header, keeps the base light and colour matrices for the time-of-day blend, loads the light matrix rows and saves the clear colour, fog vector and fog colour that ScriptOp_RestoreStageColors restores. |
+| `00119318` | Stage_AllocateModelSlots | 3 | Carves model, prop, actor, item and linked model arrays from the supplied base and returns the address after the last array. |
 | `00119458` | Stage_SelectTextureTable | 2 | Uploads memory_arena tex_table (argument 1) or alt_tex_table (otherwise) with Texture_UploadTableAll, stores the VRAM texture pages and records which one is active in game_work_state; called from the script camera opcode |
 | `001194B8` | stage_clear_effect_slots | 0 | inherited from the handover, not reviewed |
 | `00119510` | game_loop_c_clear_effect_slots | 0 | inherited from the handover, not reviewed |
 | `00119568` | core_w44_d_sync_slot_transforms | 0 | inherited from the handover, not reviewed |
+| `00119670` | Stage_InitModelFromSpawn | 3 | Copies a spawn record's transform, render flags, optional colour and packet vector into the model, builds its world transform and resets the fade and animation state. |
 | `001197B8` | Stage_CullModelsByArea | 2 | When game_work_state.cur_area changes, sets model flag 0x20 (the culled flag actor_culling.c tests) on every stage model whose spawn record area is neither the current area nor in the current area 0xFF-terminated visible list, and clears it on the others |
 | `001198B0` | game_loop_c_noop_a | 0 | inherited from the handover, not reviewed |
 | `001198B8` | game_loop_c_noop_b | 0 | inherited from the handover, not reviewed |
 | `001198C0` | game_loop_c_call_stage_hook | 0 | inherited from the handover, not reviewed |
 | `001198E0` | game_loop_c_noop_c | 0 | inherited from the handover, not reviewed |
+| `001198E8` | Stage_DrawActorShadows | 3 | Selects actor casters for each stage receiver, scales the shadow by floor height and sends the linked surface and caster to the model draw routine. |
 | `00119C00` | game_loop_c_noop_d | 0 | inherited from the handover, not reviewed |
 | `00119C08` | game_loop_c_set_render_masks | 0 | inherited from the handover, not reviewed |
 | `00119D10` | core_w43_i_init_player_render | 0 | inherited from the handover, not reviewed |
 | `00119DF0` | Ring_UpdateAccessoryFlags | 2 | Clears game_work_state.mode_flags and sets one bit per accessory ring id in equipped_rings[5..9]; the bits are read by the ring charge speed (0x100), the game clock (0x200) and the level-up code (0x400) |
 | `00119F30` | core_w43_i_reset_camera_vectors | 0 | inherited from the handover, not reviewed |
+| `00119FE0` | Player_UpdateControls | 3 | The main loop calls this once per active frame to interpret the pad, move the player and camera, select rings, cast spells and initiate swings. |
 | `0011B9D0` | Player_YawStepToward | 3 | Returns the turn from angle towards the ground-plane heading from one point to another (Vec_AngleXZ), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | `0011BAB0` | Player_PitchStepToward | 3 | Returns the turn from angle towards the pitch from one point to another (Vec_AnglePitch), wrapped into -PI..PI and clamped to plus or minus max_step. |
 | `0011BB90` | Player_StepFreeFlyCamera | 2 | Dead code (no caller or pointer): moves and turns the camera from the held pad buttons with eased step counters, can follow the scripted camera path, then builds the camera matrices like Player_StepDeathCamera. |
@@ -946,17 +1186,24 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0011C598` | core_w33_h_decay_camera_recoil | 0 | inherited from the handover, not reviewed |
 | `0011C620` | Player_FallToFloor | 2 | moves player_render_work.eye_height_offset down to floor_height with a fall_frames-squared speed, plays the landing sounds and adds fall damage after more than 16 frames |
 | `0011C7A0` | Player_ClimbToFloor | 2 | the mirror of Player_FallToFloor: raises eye_height_offset up to floor_height with a climb_frames-squared speed, no sound or damage |
+| `0011C858` | Player_StepWeaponModel | 3 | Animates and lights the equipped model, saves its two trail markers and tests the swing against actors during the active frames. |
 | `0011CB58` | Player_StepDeathCamera | 2 | Forces the hp to 0, lowers the eye height every frame, swings the camera pitch towards HALF_PI and rebuilds the view matrices; the per-frame player update runs it in place of the controls. |
-| `0011CE58` | game_loop_d_sync_actor_saved_camera | 0 | inherited from the handover, not reviewed |
-| `0011CEF8` | game_loop_d_sync_actor_camera | 0 | inherited from the handover, not reviewed |
+| `0011CE58` | Actor_SetDistantTargets | 3 | Ring 0x2F redirects actors without flag 8 to the fixed far position, copying the position and camera rotation into each controller. |
+| `0011CEF8` | Actor_RestoreCameraTargets | 3 | When the aura timer expires the frame tick calls this loop to point every active slot back at the camera position and rotation. |
+| `0011F818` | Collision_MoveActors | 3 | Pushes apart actor and player cylinders, tests stage and prop triangles, and applies the resulting floor heights to falling and climbing actors. |
 | `00120B30` | Actor_FallToFloor | 2 | Moves the actor model down toward ActorCtrl.floor_height with a speed growing with the square of the fall frame count (clamped to 4..32) and clears the falling flag on landing, like Player_FallToFloor does for the player |
 | `00120BE0` | Actor_ClimbToFloor | 2 | Twin of Actor_FallToFloor that moves the actor up to ActorCtrl.floor_height (speed n*n/8+1, at most 8) and sets the climbing flag, like Player_ClimbToFloor |
 | `00120C78` | core_w33_i_noop | 0 | inherited from the handover, not reviewed |
 | `00120C80` | core_w33_i_check_bone_player_hit | 0 | inherited from the handover, not reviewed |
 | `00120D08` | core_w33_i_check_spell_actor_hit | 0 | inherited from the handover, not reviewed |
 | `00120DA0` | Actor_TestTaggedBonesHitPlayer | 2 | Walks the 32 bone tags of the actor data and, for each tag of the given kind, tests every marker point of that bone against the player cylinder (core_w45_d_point_cylinder); returns 1 on the first hit, 0 at the 0xFF end tag |
+| `00120EF0` | Collision_CheckWeaponHits | 3 | Player_StepWeaponModel calls this during a swing to test the weapon trail against actor cylinders, apply each target's hit response and calculate damage once per swing. |
+| `00121438` | Collision_FindStageFloor | 3 | Tests a vertical drop against the selected stage side's hit meshes, writes the floor height and returns the strip kind plus one or zero for no hit. |
+| `001220A0` | Collision_SetActorFloorHeights | 3 | The stage reset calls this after placing the player to set each active controller's floor height from the highest supporting floor or the actor's current height. |
+| `00122580` | Collision_FindPropFloors | 3 | Checks the prop positions against stage triangle groups and records the supporting model index for each landed prop. |
 | `00122988` | core_w45_h_test_point_capsule | 0 | inherited from the handover, not reviewed |
 | `00122B68` | Collision_TestSphereTriangle | 3 | Clears the scratchpad hit flag, takes the plane distance of a centre point to a triangle and stops when it is not under the radius, then tests the foot point with barycentric weights and else the three edges as capsules (core_w45_h_test_point_capsule with the squared radius); writes hit, distance and contact point to the collision result |
+| `00122FD8` | Collision_TestCylinderTriangle | 3 | Tests an upright cylinder against a triangle plane and its three edges and writes the contact and unit normal to the collision result. |
 | `00123708` | Collision_TestRayTriangle | 3 | Clears the scratchpad hit flag, returns when the direction is parallel to the triangle plane, takes the distance along the direction to the plane and rejects it below zero or beyond the given maximum, then tests the hit point with barycentric weights on the dominant-axis plane; writes hit, distance and point to the collision result |
 | `001239B0` | core_w45_d_drop_onto_triangle | 0 | inherited from the handover, not reviewed |
 | `00123BA8` | Model_IsBeyondRangeXZ | 3 | returns 1 when the point lies outside the square or the circle of the given radius around the model position in x/z, else 0 |
@@ -964,6 +1211,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00123D70` | core_w45_d_point_cylinder | 0 | inherited from the handover, not reviewed |
 | `00123DF8` | Collision_TestSegmentCylinder | 3 | Tests the segment from an origin along a unit direction for a length against an upright cylinder (base point, radius, height): rejects it by height and reach, projects the cylinder axis onto the horizontal path, and writes hit, the distance along the segment to the cylinder wall and the contact point to the collision result; the dive attack of collision_w47_h tests its path against the player cylinder |
 | `00124370` | game_loop_b_sphere_cylinder | 0 | inherited from the handover, not reviewed |
+| `001245A8` | Player_FindInteractionTarget | 3 | Casts the view ray against actors and props and checks nearby stage items and drops, storing the interaction target and pickup index. |
 | `00124BE8` | Player_UpdateItemPickup | 2 | Called each frame from main while the pickup view runs (started by the action button on an item target without a script): holds the targeted item or drop in front of the camera turned towards it and shows its name; a second press pulls it in, and once it arrives it is added to the stock, removed from the stage and the function returns 1. |
 | `00125330` | core_w32_d_reset_stage_and_spells | 0 | inherited from the handover, not reviewed |
 | `001254E8` | core_w32_d_noop_a | 0 | inherited from the handover, not reviewed |
@@ -979,6 +1227,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00125C60` | gfx_mark_special_prop_models | 0 | inherited from the handover, not reviewed |
 | `00125CC0` | gfx_hide_stage_prop_parts | 0 | inherited from the handover, not reviewed |
 | `00126190` | gfx_spawn_stage_particles_c | 0 | inherited from the handover, not reviewed |
+| `00126250` | Stage_InitOrbActorFlags | 2 | Sets the actor slot flags for the stage whose update hook controls the orb display, with a separate setting for slot 9. |
 | `00126338` | Stage_Update | 2 | calls stage_update_table[current_stage_id] each frame, then the item-use and examine buttons (func_0012AA70, func_001BCE20) and the turn of a sky model when stage_control asks; called from main |
 | `00126510` | gfx_stage_nop_a | 0 | inherited from the handover, not reviewed |
 | `00126518` | gfx_stage_nop_b | 0 | inherited from the handover, not reviewed |
@@ -995,16 +1244,19 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00127180` | entity_act_a_set_boss_flag | 0 | inherited from the handover, not reviewed |
 | `00127658` | entity_act_a_scroll_tex_and_shift_vram | 0 | inherited from the handover, not reviewed |
 | `00127840` | Texture_LoadAltTableTm2 | 3 | Loads the TM2 image at the 1-based index of the alternate stage texture table (memory_arena->alt_tex_table) through Texture_LoadTm2. |
+| `00127868` | Stage_UpdateOrbDisplay | 2 | The paired stage update hook finds the item model for each active orb, updates its transform and submits its draw packet. |
 | `00128928` | entity_act_a_shift_vram_large | 0 | inherited from the handover, not reviewed |
 | `00128A08` | entity_act_a_noop_a | 0 | inherited from the handover, not reviewed |
 | `00128A10` | entity_act_a_noop_b | 0 | inherited from the handover, not reviewed |
+| `00128A18` | Stage_DrawRippleOverlay | 2 | The stage draw table selects this hook to submit three overlapping quads with a sine-driven offset when the stage flag is set. |
 | `00128EB0` | entity_act_b_nop_a | 0 | inherited from the handover, not reviewed |
 | `001298F8` | entity_act_b_nop_b | 0 | inherited from the handover, not reviewed |
 | `00129ED8` | entity_act_b_clear_owner_particles | 0 | inherited from the handover, not reviewed |
 | `00129F18` | entity_act_b_clear_particle_pool_b | 0 | inherited from the handover, not reviewed |
 | `00129F78` | Light_SetBrightnessMode | 2 | Sets the colour matrix diagonal to 1, 0.5, 0.48 or 0.35 and the GS clear colour by a mode switch. |
 | `0012A140` | entity_act_b_set_light_colors | 0 | inherited from the handover, not reviewed |
-| `0012A450` | ItemDrop_Spawn | 2 | Takes a free item_drops slot, copies the stage item model whose model_id matches into its model at pos/rot and builds its world matrix; kind 1 drops it to the floor height (func_00121438); ItemDrop_Update in the same unit updates these drops |
+| `0012A320` | ItemDrop_ResetStage | 2 | The stage reset calls it to initialise dropped items and set model flags according to each item's kind and taken bit. |
+| `0012A450` | ItemDrop_Spawn | 2 | Takes a free item_drops slot, copies the stage item model whose model_id matches into its model at pos/rot and builds its world matrix; kind 1 drops it to the floor height (Collision_FindStageFloor); ItemDrop_Update in the same unit updates these drops |
 | `0012A658` | ItemDrop_Update | 2 | Called every frame from main: moves the falling item drops (item_drops, spawned by func_0012A450 when an enemy dies) and bounces them on the floor, then shows or hides the stage item models from their taken bits. |
 | `0012A8C8` | Inventory_AddItem | 2 | script op passes item id and count; adds count to the item, ring, ring-stock or magic table by id range and clamps 0..99 |
 | `0012AA70` | Item_Use | 3 | the main loop calls it with item_use_request.item_id and the active item; it takes one of the item stock and applies the effect of the item use kind (HP, MP, ailment cures, element experience) |
@@ -1033,11 +1285,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0012BF08` | entity_w47_d_clamp_pos_radius | 0 | inherited from the handover, not reviewed |
 | `0012C020` | entity_w36_h_anchor_side_sign | 0 | inherited from the handover, not reviewed |
 | `0012C098` | entity_w47_d_project_check_bounds | 0 | inherited from the handover, not reviewed |
-| `0012C128` | entity_w30_e_is_point_in_front | 0 | inherited from the handover, not reviewed |
-| `0012C190` | entity_w30_e_is_target_visible | 0 | inherited from the handover, not reviewed |
-| `0012C2E8` | entity_w30_e_has_bone_state_in_range | 0 | inherited from the handover, not reviewed |
-| `0012C3E8` | entity_w30_e_spawn_aimed_spell_at_offset | 0 | inherited from the handover, not reviewed |
-| `0012C500` | entity_w30_e_spawn_spell_dir | 0 | inherited from the handover, not reviewed |
+| `0012C128` | Actor_IsPointBehindXZ | 3 | Tests whether the XZ vector from the point to the actor has a positive dot product with the actor model Z axis. |
+| `0012C190` | Actor_CanPursueTarget | 2 | HomeReturn_WalkHome resumes strafing if the target lies within roaming bounds or the actor passes the anchor direction test. |
+| `0012C208` | Actor_AttackPlayer | 3 | Selects an actor attack, computes damage against the player, accumulates pending damage and plays the hit sound on a nonzero result. |
+| `0012C2E8` | Actor_HasTaggedBoneInFrameRange | 3 | Scans tagged sound entries for a valid bone with a frame timer in the inclusive range. |
+| `0012C360` | Actor_SpawnSpell | 3 | Uses the caster index and actor attack, resolves a spell definition by ID and stores that definition on the newly allocated spell. |
+| `0012C3E8` | Actor_SpawnSpellAtTargetOffset | 3 | Offsets the aim point using target yaw and height and converts the resulting direction to a spell rotation. |
+| `0012C500` | Actor_SpawnSpellInDirection | 3 | Converts a supplied direction to wrapped angles and passes them to the same spell spawn as Actor_SpawnSpellAtTargetOffset. |
 | `0012C578` | entity_w44_e_spawn_aimed_bone_spell | 0 | inherited from the handover, not reviewed |
 | `0012C630` | entity_w31_a_spawn_aimed_bone_spell | 0 | inherited from the handover, not reviewed |
 | `0012C718` | entity_w31_a_spawn_bone_spell_simple | 0 | inherited from the handover, not reviewed |
@@ -1195,7 +1449,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00131608` | entity_act_d_wrap_angle_add | 0 | inherited from the handover, not reviewed |
 | `00131678` | entity_act_d_set_mode | 0 | inherited from the handover, not reviewed |
 | `00131688` | entity_act_d_is_past_anim_end | 0 | inherited from the handover, not reviewed |
-| `001316A8` | entity_w49_c_init_controllers | 0 | inherited from the handover, not reviewed |
+| `001316A8` | Actor_InitStageControllers | 3 | Stage reset passes the controller and model arrays here to apply saved spawn flags, link parents and children, and dispatch the initial step of each enabled slot. |
 | `001318A0` | entity_act_d_find_first_child | 0 | inherited from the handover, not reviewed |
 | `001318D8` | Actor_AttachChild | 2 | appends child to the end of the parent child/sibling chain unless it is already there (as a node or a node child); entity_w49_c_init_controllers links each controller to its parent with it |
 | `00131930` | Actor_InitCtrl | 3 | binds the controller to its model, resets the bone animation state, clears the handlers and queues the entity id start step |
@@ -1215,7 +1469,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00132348` | entity_act_e_debug_sound_test | 0 | inherited from the handover, not reviewed |
 | `00132480` | entity_act_e_debug_transform_tuner | 0 | inherited from the handover, not reviewed |
 | `001325E8` | ActorDebug_PlaceAtCamera | 2 | keeps the actor at a debug-pad adjustable offset (default 500 ahead) from the camera, rotated by the camera yaw, at eye height; returns to ActorDebug_RunMenu on confirm |
-| `00132890` | entity_act_e_debug_enter_cam | 0 | inherited from the handover, not reviewed |
+| `00132890` | ActorDebug_OnWeaponHit | 3 | After resynchronising peers the weapon hit handler queues ActorDebug_PlaceAtCamera. |
 | `001328D8` | entity_act_e_debug_enter_menu | 0 | inherited from the handover, not reviewed |
 | `00132938` | Actor_ResyncPeers | 2 | switches every other active actor slot with the same entity_id whose step handler is not entity_act_e_init_health to the entity_act_e_sync_entity_id step, then returns 1; the debug enter callbacks call it before changing mode |
 | `001329F0` | entity_act_e_sync_entity_id | 0 | inherited from the handover, not reviewed |
@@ -1267,7 +1521,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001355B8` | player_combat_on_event | 0 | inherited from the handover, not reviewed |
 | `00135610` | entity_w48_i_player_alert_blend | 0 | inherited from the handover, not reviewed |
 | `001356B0` | entity_w48_i_player_alert_push | 0 | inherited from the handover, not reviewed |
-| `00135740` | model_combat_on_damage | 0 | inherited from the handover, not reviewed |
+| `00135740` | Actor_ResolveWeaponPush | 3 | Uses the difference between two successive weapon endpoints to push a tracking actor and suppresses damage during the response. |
 | `00135810` | model_combat_can_attack | 0 | inherited from the handover, not reviewed |
 | `00135900` | model_combat_apply_push | 0 | inherited from the handover, not reviewed |
 | `00135958` | model_combat_step_push | 0 | inherited from the handover, not reviewed |
@@ -1410,14 +1664,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013CA60` | collision_w29_d_boss_attack | 0 | inherited from the handover, not reviewed |
 | `0013CAE8` | collision_w29_d_boss_attack_recover | 0 | inherited from the handover, not reviewed |
 | `0013CB60` | collision_w29_d_update | 0 | inherited from the handover, not reviewed |
-| `0013CC20` | collision_w29_d_on_sight | 0 | inherited from the handover, not reviewed |
+| `0013CC20` | Boss_PatrolOnWeaponHit | 3 | The installed weapon hit callback queues the boss patrol when the current step is idle. |
 | `0013CC68` | collision_w29_d_on_alert | 0 | inherited from the handover, not reviewed |
 | `0013CCE8` | collision_w29_d_check_guard | 0 | inherited from the handover, not reviewed |
 | `0013CD68` | collision_w29_d_on_hit | 0 | inherited from the handover, not reviewed |
 | `0013CDD0` | collision_w29_d_on_damage | 0 | inherited from the handover, not reviewed |
 | `0013CE28` | PatrolBoss_Die | 2 | on_damage step of the collision_w47_i boss: waits for its active flag to clear, plays the death animation and sound, deactivates 60 frames after the animation ends |
 | `0013CF78` | PatrolBoss_Advance | 1 | mode-0 sub-step of collision_w29_d_update: plays channel animation b and moves forward (sound at frame 46) until the animation ends, then switches to the tracked sub mode |
-| `0013D068` | collision_w29_d_sub_step_1 | 0 | inherited from the handover, not reviewed |
+| `0013D068` | PatrolBoss_WaitForModeChange | 3 | The patrol update selects this handler in mode one. It installs the requested mode and resets both timers only when the request changes. |
 | `0013D378` | collision_w41_g_ease_bone_aim | 0 | inherited from the handover, not reviewed |
 | `0013D440` | collision_w31_f_init_parts | 0 | inherited from the handover, not reviewed |
 | `0013D480` | collision_w31_f_set_track_flag | 0 | inherited from the handover, not reviewed |
@@ -1449,6 +1703,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013E928` | collision_act_a_has_active_track | 0 | inherited from the handover, not reviewed |
 | `0013E990` | collision_act_a_steer_approach | 0 | inherited from the handover, not reviewed |
 | `0013EB28` | HoverFlyer_Init | 1 | AI kind 16 init (kind init table): sets the wing-flap update, fall and push-recover callbacks and queues the hover step that holds the flyer near its target height |
+| `0013EBA8` | HoverFlyer_TrackTarget | 2 | HoverFlyer_Init schedules this handler to track the target height, sidestep according to yaw and attack when in range. |
 | `0013EE58` | collision_act_a_attack | 0 | inherited from the handover, not reviewed |
 | `0013EFF8` | collision_act_a_push_recover | 0 | inherited from the handover, not reviewed |
 | `0013F068` | collision_w37_a_fall_step | 0 | inherited from the handover, not reviewed |
@@ -1501,7 +1756,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001416B0` | player_flyer_noop_b | 0 | inherited from the handover, not reviewed |
 | `001416B8` | OrbStalker_Init | 2 | AI kind 21 init (kind init table): clears the orb handle, spawns the orb (map_w31_j_stalker_update_orb) and installs the player_stalker callbacks and idle step |
 | `00141748` | player_stalker_idle | 0 | inherited from the handover, not reviewed |
-| `001417E8` | OrbStalker_Alert | 1 | OrbStalker step: plays sound 3 and animation 15 once, then hands over to the chase step func_001418B8 or the idle step by target band |
+| `001417E8` | OrbStalker_Alert | 1 | OrbStalker step: plays sound 3 and animation 15 once, then hands over to the chase step OrbStalker_StepTowardGoal or the idle step by target band |
+| `001418B8` | OrbStalker_StepTowardGoal | 3 | Steers toward a point offset along the target heading, avoids nearby peers inside the goal radius and selects the next handler by band. |
 | `00141E20` | player_stalker_hover_pause | 0 | inherited from the handover, not reviewed |
 | `00141EE8` | OrbStalker_TurnToTarget | 2 | turns the orb stalker toward its target: picks turn anim 12/13/14 from entity_ctrl_yaw_diff_to_target (beyond 100 deg), then hands back to the spit attack/idle step band |
 | `00142058` | map_w48_b_stalker_spit_attack | 0 | inherited from the handover, not reviewed |
@@ -1515,6 +1771,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00142718` | map_w31_j_stalker_update | 0 | inherited from the handover, not reviewed |
 | `00142770` | map_w31_j_stalker_nop | 0 | inherited from the handover, not reviewed |
 | `00142778` | map_w31_j_stalker_get_chase_fn | 0 | inherited from the handover, not reviewed |
+| `001427F0` | Stalker_ScaleTurnSpeed | 3 | Stalker_ChaseTarget uses it to scale the signed turn speed with a minimum magnitude converted from degrees. |
 | `00142860` | map_w31_j_stalker_update_orb | 0 | inherited from the handover, not reviewed |
 | `00142900` | map_w31_j_stalker_clear_orb | 0 | inherited from the handover, not reviewed |
 | `00142920` | map_w31_j_sentry_init | 0 | inherited from the handover, not reviewed |
@@ -1588,7 +1845,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001459A8` | GuardianLeaper_SpinJump | 2 | entered from guardian_entity_enter_a; turns 27 degrees off the target, plays animation 9 and jumps, spins with accelerating yaw while entity_try_apply hits, lands, decays the spin, plays animation 14 and returns to map_w30_f_attack_step |
 | `00145D08` | GuardianLeaper_Update | 2 | on_update installed by map_w46_g_guardian_init; aims the head bones while active, steps anim channels 2 and 1, wraps bone 2 pitch to -PI..PI while map_w30_f_attack_step runs and clears track_target each frame |
 | `00145E08` | map_w35_j_check_target_in_sight | 0 | inherited from the handover, not reviewed |
-| `00145EA8` | map_w35_j_can_react_a | 0 | inherited from the handover, not reviewed |
+| `00145EA8` | Guardian_CheckWeaponHit | 3 | The guardian weapon callback accepts a hit according to its idle animation test. |
 | `00145EC8` | map_w35_j_can_react_b | 0 | inherited from the handover, not reviewed |
 | `00145EE8` | map_w35_j_is_idle_anim | 0 | inherited from the handover, not reviewed |
 | `00145EF8` | map_zone_b_on_hit | 0 | inherited from the handover, not reviewed |
@@ -1792,7 +2049,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014EA70` | mapobj_flyer_spawn_proj | 0 | inherited from the handover, not reviewed |
 | `0014EAD0` | mapobj_flyer_steer_to_goal | 0 | inherited from the handover, not reviewed |
 | `0014EC58` | Flyer_Update | 3 | installed as on_update by Flyer_Init; per frame clamps the vertical velocity, eases the body to the flyer goal_pos, steps the anim channels and tilts the wings |
-| `0014EDF8` | mapobj_flyer_check_aggro | 0 | inherited from the handover, not reviewed |
+| `0014EDF8` | Flyer_ReactToWeaponHit | 3 | An idle flyer hit by the weapon begins death for variant six or queues takeoff for the others. |
 | `0014EE68` | mapobj_flyer_check_slot_aggro | 0 | inherited from the handover, not reviewed |
 | `0014EEF0` | map_w48_e_flyer_evade_check | 0 | inherited from the handover, not reviewed |
 | `0014F160` | mapobj_flyer_on_hit | 0 | inherited from the handover, not reviewed |
@@ -1815,7 +2072,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0014FBA0` | mapobj_drake_set_aim_target | 0 | inherited from the handover, not reviewed |
 | `0014FBD0` | mapobj_drake_emit_breath | 0 | inherited from the handover, not reviewed |
 | `0014FC68` | mapobj_leap_move_step | 0 | inherited from the handover, not reviewed |
-| `0014FDF8` | mapobj_behav_get_default_mode | 0 | inherited from the handover, not reviewed |
+| `0014FDF8` | MapObject_BlockWeaponDamage | 3 | The weapon callback returns two so Collision_CheckWeaponHits skips damage and still checks the hit effect. |
 | `0014FE00` | effect_get_burst_count | 0 | inherited from the handover, not reviewed |
 | `0014FE08` | effect_burst_trigger | 0 | inherited from the handover, not reviewed |
 | `0014FE10` | effect_burst_run | 0 | inherited from the handover, not reviewed |
@@ -1832,7 +2089,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00150240` | map_zone_c_get_parent_track_target | 0 | inherited from the handover, not reviewed |
 | `00150280` | map_zone_c_is_parent_dead | 0 | inherited from the handover, not reviewed |
 | `001502C0` | map_zone_c_beam_init | 0 | inherited from the handover, not reviewed |
-| `001503C0` | effect_beam_on_trigger_a | 0 | inherited from the handover, not reviewed |
+| `001503C0` | Beam_StartAttackOnWeaponHit | 3 | The weapon hit callback starts a beam attack and allows the damage calculation. |
 | `001503E0` | effect_beam_on_trigger_b | 0 | inherited from the handover, not reviewed |
 | `00150400` | map_zone_c_beam_attack | 0 | inherited from the handover, not reviewed |
 | `001505F8` | effect_beam_recover | 0 | inherited from the handover, not reviewed |
@@ -1895,17 +2152,18 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00153538` | enemy_w44_i_deactivate_spawns | 0 | inherited from the handover, not reviewed |
 | `001535A8` | enemy_w44_i_hop_step | 0 | inherited from the handover, not reviewed |
 | `001536A0` | entity_clamp_arena_pos | 0 | inherited from the handover, not reviewed |
-| `00153910` | entity_sentinel_spawn_wait | 0 | inherited from the handover, not reviewed |
-| `001539A8` | entity_sentinel_idle_or_attack | 0 | inherited from the handover, not reviewed |
-| `00153B08` | entity_sentinel_pursue_action | 0 | inherited from the handover, not reviewed |
-| `00153CC0` | entity_sentinel_stop_move | 0 | inherited from the handover, not reviewed |
-| `00153CC8` | entity_sentinel_nop | 0 | inherited from the handover, not reviewed |
-| `00153CD0` | entity_sentinel_update | 0 | inherited from the handover, not reviewed |
-| `00153D10` | entity_sentinel_check_owner_hit | 0 | inherited from the handover, not reviewed |
-| `00153DA0` | entity_sentinel_on_hit | 0 | inherited from the handover, not reviewed |
-| `00153DF8` | entity_sentinel_on_die | 0 | inherited from the handover, not reviewed |
-| `00153E88` | entity_ai_set_sub_action | 0 | inherited from the handover, not reviewed |
-| `00153E98` | entity_sentinel_advance_offset | 0 | inherited from the handover, not reviewed |
+| `00153798` | OrbChild_Init | 3 | The start table entry for actor 0x30 chooses a cyclic offset, optionally places the model relative to its parent and installs the orb child motion, hit, guard and death callbacks. |
+| `00153910` | OrbChild_WaitForParent | 3 | Actor 0x30 checks for the orb parent 0x2E. Waits for the parent to become active before enabling the voice and entering the attack cycle. |
+| `001539A8` | OrbChild_RunAttackCycle | 3 | Actor 0x30 checks for the orb parent 0x2E. Alternates a timed pursuit and braking phase before casting towards an offset from the target. |
+| `00153B08` | OrbChild_PursueTarget | 3 | Actor 0x30 checks for the orb parent 0x2E. Steers in the target direction and cycles through the offset table while moving forward. |
+| `00153CC0` | OrbChild_Brake | 3 | Actor 0x30 checks for the orb parent 0x2E. Scales the velocity by the braking factor and applies it to the model. |
+| `00153CC8` | OrbChild_Idle | 3 | Actor 0x30 checks for the orb parent 0x2E. The empty motion callback is installed at initialisation before the pursuit starts. |
+| `00153CD0` | OrbChild_Update | 3 | Actor 0x30 checks for the orb parent 0x2E. Increments the action timer, runs the active motion callback and clamps the model to the arena. |
+| `00153D10` | OrbChild_CheckSpellOwner | 3 | Actor 0x30 checks for the orb parent 0x2E. Tests the spell owner against the parent and the matching controllers in its child list. |
+| `00153DA0` | OrbChild_RecoverFromHit | 3 | Actor 0x30 checks for the orb parent 0x2E. Adds vertical velocity while waiting to restart the attack cycle after a hit. |
+| `00153DF8` | OrbChild_ShrinkOnDeath | 3 | Actor 0x30 checks for the orb parent 0x2E. Frees the voice and shrinks all three model axes until deactivation. |
+| `00153E88` | OrbChild_SetMotion | 3 | Actor 0x30 checks for the orb parent 0x2E. Sets the motion callback and resets its state and timer. |
+| `00153E98` | OrbChild_AdvanceOffset | 3 | Actor 0x30 checks for the orb parent 0x2E. Wraps the index modulo four and copies both coordinates of the next offset to the controller. |
 | `00153ED0` | entity_ai_aim_at_target | 0 | inherited from the handover, not reviewed |
 | `00153FD0` | entity_caster_init | 0 | inherited from the handover, not reviewed |
 | `00154050` | entity_caster_idle | 0 | inherited from the handover, not reviewed |
@@ -1917,8 +2175,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001546F8` | entity_caster_on_die | 0 | inherited from the handover, not reviewed |
 | `00154710` | entity_caster_update | 0 | inherited from the handover, not reviewed |
 | `00154780` | entity_caster_aim_bones | 0 | inherited from the handover, not reviewed |
-| `00154840` | entity_caster_ensure_summon | 0 | inherited from the handover, not reviewed |
-| `00154898` | entity_ai_reset_sub_timers | 0 | inherited from the handover, not reviewed |
+| `00154800` | Caster_IsSummonActive | 3 | The caster checks the active flag, owner and spell definition 0xAE before deciding whether to spawn a replacement. |
+| `00154840` | Caster_EnsureSummon | 3 | Checks the linked spell and spawns a replacement from bone 11 if the active summon check fails. |
+| `00154898` | Actor_ClearLinkedCounters | 3 | Clears the two counters at indices five and six in the linked actor work record. |
 | `001548A8` | enemy_w48_f_caster_move | 0 | inherited from the handover, not reviewed |
 | `00154A70` | entity_patrol_init | 0 | inherited from the handover, not reviewed |
 | `00154B38` | enemy_act_c_init | 0 | inherited from the handover, not reviewed |
@@ -1941,12 +2200,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00155BE8` | enemy_w30_a_nop_b | 0 | inherited from the handover, not reviewed |
 | `00155BF0` | enemy_w30_a_dispatch_by_band | 0 | inherited from the handover, not reviewed |
 | `00155C98` | enemy_w30_a_enter_wyvern_init | 0 | inherited from the handover, not reviewed |
+| `00155CA8` | Wyvern_Init | 2 | The wyvern entry handler queues this function to initialise the body chain, install callbacks and start the sweep step. |
 | `00155ED8` | enemy_w30_a_wyvern_alert | 0 | inherited from the handover, not reviewed |
 | `00155F50` | enemy_w30_a_wyvern_chase | 0 | inherited from the handover, not reviewed |
 | `00156178` | Wyvern_FlyToGoalAndLand | 1 | step handler: turns toward the target or swims to the goal at 0x30/0x34/0x54, plays the land animation (anim 9) with a landing hit, folds the wings (anim 8), then queues enemy_w41_e_wyvern_combo_step |
 | `00156420` | enemy_w41_e_wyvern_combo_step | 0 | inherited from the handover, not reviewed |
 | `00156678` | enemy_w37_j_wyvern_sweep_step | 0 | inherited from the handover, not reviewed |
-| `00156A10` | enemy_wyvern_check_hit_range | 0 | inherited from the handover, not reviewed |
+| `00156890` | Wyvern_Update | 2 | Wyvern_Init installs it as on_update to aim the body chain, run the current action and update the tail and timers. |
+| `00156A10` | Wyvern_CheckWeaponRecoil | 3 | Queues recoil when the weapon hit point lies near bone 23 or 24. |
 | `00156AA0` | enemy_wyvern_on_hit | 0 | inherited from the handover, not reviewed |
 | `00156AF8` | enemy_wyvern_update_death | 0 | inherited from the handover, not reviewed |
 | `00156B60` | enemy_w46_d_wyvern_takeoff_step | 0 | inherited from the handover, not reviewed |
@@ -1957,7 +2218,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00156F28` | enemy_wyvern_action_descend | 0 | inherited from the handover, not reviewed |
 | `00156F80` | enemy_wyvern_action_recoil | 0 | inherited from the handover, not reviewed |
 | `00157018` | enemy_w40_g_update_wing_aim | 0 | inherited from the handover, not reviewed |
-| `001570F8` | Wyvern_AimBodyChain | 1 | the wyvern update (on_update set by func_00155CA8) fills seven points from bones 13-18 at ground height and passes them here; it aims bones 12-18 one after another, each from its parent bone, at the point mirrored through the bone, with per-bone limits and rates, rebuilding each bone matrix |
+| `001570F8` | Wyvern_AimBodyChain | 1 | the wyvern update (on_update set by Wyvern_Init) fills seven points from bones 13-18 at ground height and passes them here; it aims bones 12-18 one after another, each from its parent bone, at the point mirrored through the bone, with per-bone limits and rates, rebuilding each bone matrix |
 | `00157258` | enemy_w40_g_update_tail_aim | 0 | inherited from the handover, not reviewed |
 | `001573D0` | enemy_wyvern_aim_wing | 0 | inherited from the handover, not reviewed |
 | `00157440` | enemy_wyvern_reset_swim | 0 | inherited from the handover, not reviewed |
@@ -1977,6 +2238,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00157B60` | EnemyDebugMenu_RunMainPage | 2 | enemy_debug_menu_init opens it as the first page and the other pages return to it on button 0x4000; moves the cursor over the nine lines of enemy_debug_menu_pages and opens the selected page on button 0x2000 |
 | `00157C58` | enemy_debug_menu_edit_flags | 0 | inherited from the handover, not reviewed |
 | `00157CF0` | enemy_debug_menu_edit_params | 0 | inherited from the handover, not reviewed |
+| `00157E40` | EnemyDebugMenu_EditBody | 3 | Edits HP, damage HP, radius and height through the debug menu and writes them back to the actor data and model. |
 | `00157F38` | enemy_debug_menu_edit_scale | 0 | inherited from the handover, not reviewed |
 | `00157FD8` | enemy_debug_menu_edit_transform | 0 | inherited from the handover, not reviewed |
 | `00158130` | enemy_debug_menu_edit_hit_state | 0 | inherited from the handover, not reviewed |
@@ -2022,18 +2284,21 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00159B20` | enemy_w34_i_matrix_fade_init | 0 | inherited from the handover, not reviewed |
 | `00159C70` | Particle_UpdateFlyDir | 2 | Update callback of particle kind 12 (update table D_00330830): moves pos back along the direction its init (enemy_w34_i_matrix_fade_init) set, at a speed changed by accel each frame, or with flag 0x10 snaps behind the player and offsets by the distance flown; colour fade |
 | `00159E88` | Particle_InitFlyFade | 2 | kind 13 init: sets the sin_cos_table pitch and yaw indexes, flips rot[0], sets timer and the colour step over the fade span |
+| `00159F58` | Particle_UpdateFlyFade | 3 | The kind 13 update advances the particle along its yaw and pitch and fades the colour toward the end of its lifetime. |
 | `0015A0F8` | enemy_act_b_part_track_init | 0 | inherited from the handover, not reviewed |
 | `0015A148` | Particle_CycleModelParts | 2 | Update callback of particle kinds 14 and 17 (update table D_00330830; kind 14 init enemy_act_b_part_track_init): every interval frames finds the active model part (item_w44_c_find_active_part, state 1) and renumbers the part states so the next part becomes active; ends the particle when none is |
 | `0015A228` | enemy_act_b_spin_init | 0 | inherited from the handover, not reviewed |
 | `0015A2A8` | Particle_UpdateSwell | 2 | kind 15 update (D_00330830[15]); grows scale[1] below 64 by an accelerating step, rolls rot[2] with the wrap, and fades the colour |
 | `0015A440` | Particle_InitSpinGrow | 2 | kind 16 init: growth per frame from scale[0] to scale[1] over the duration, timer, colour step |
 | `0015A4F0` | Particle_UpdateGrowRoll | 2 | kind 16 update (D_00330830[16]); grows scale per axis_flags, snaps behind the player on bit 4, rolls rot[2] with the wrap and fades the colour |
+| `0015A6E0` | Particle_InitPartCycleFlipPitch | 2 | The kind 17 initialiser sets the part cycle timer, deactivates the particle if there is no active part and otherwise negates its pitch. |
 | `0015A7F8` | enemy_act_b_noop | 0 | inherited from the handover, not reviewed |
 | `0015A800` | Particle_InitGrowTumble | 2 | Init callback of particle kind 18 (init table D_00330738): grow per frame from scale[0] to scale[1] over the duration, pitch flipped, colour step over the fade span; its update spins all three angles |
 | `0015A8B8` | Particle_UpdateGrowTumble | 2 | Update callback of particle kind 18 (update table D_00330830): grows on the axes axis_flags leaves free, adds spin[0..2] to rot[0..2] with the angle wrap, colour fade |
 | `0015AB28` | enemy_act_b_ember_start | 0 | inherited from the handover, not reviewed |
 | `0015AB40` | Particle_UpdateJitterFall | 2 | kind 19 update: each frame puts the particle at a random point within radius of a centre on x and z, drops it by a growing fall speed, optionally rolls it at random, and ends it below the floor height or when a scale shrinks below zero |
 | `0015ACF8` | Particle_InitFlyGrow | 2 | kind 20 init: pitch and yaw indexes, growth per frame from scale[0] to scale[1], timer, colour step |
+| `0015AE00` | Particle_UpdateFlyGrow | 3 | The kinds 20 and 21 update advances the particle along its heading, increases its scale, rolls it and fades the colour. |
 | `0015B070` | Particle_InitFlyGrowFlipPitch | 2 | Init callback of particle kind 21 (init table D_00330738): Particle_InitFlyGrow with sub_state 0 and rot[0] negated after pitch_idx is taken from it |
 | `0015B178` | enemy_w44_i_noop | 0 | inherited from the handover, not reviewed |
 | `0015B180` | Particle_InitRingBurst | 2 | Sets up the ring-burst work that Particle_UpdateRingBurst reads each frame: the pitch from rot[0], the radius and its growth over the duration, and the colour step per frame. |
@@ -2100,6 +2365,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0015F408` | Particle_BurstVortex | 2 | vortex state 3 (D_00330928[3], kind 47, after Particle_LiftVortex sets it): spawns one or two flash particles in the palette of the vortex magic |
 | `0015F868` | item_w44_g_init_orb_slot | 0 | inherited from the handover, not reviewed |
 | `0015F880` | effect_emit_c_orb_slot_update | 0 | inherited from the handover, not reviewed |
+| `0015F958` | Particle_GatherOrbGroups | 2 | The first orb phase moves the two groups of three slots toward separate points at a common descending height before changing phase. |
+| `0015FD28` | Particle_MergeOrbGroups | 2 | The next orb phase gathers both groups at the centre and creates the coloured glow particles as they converge. |
 | `001602A0` | effect_emit_c_beam_init | 0 | inherited from the handover, not reviewed |
 | `00160348` | Particle_UpdateBeamDrift | 1 | Update callback of particle kind 49 (init effect_emit_c_beam_init): the same body as Particle_UpdateDriftFade in a unit of its own |
 | `001604C8` | Particle_InitBolt | 2 | Init callback of particle kind 50: keeps the starting pitch, negates rot[0], counts the segment, wraps the follow-up kind row to 0..2 and sets the timer to duration + 30 (the update spawns the next segment at timer - 30) |
@@ -2126,6 +2393,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001621E0` | effect_fx_arc_update | 0 | inherited from the handover, not reviewed |
 | `001624A0` | Particle_SteerArcBolt | 2 | Twin of mapobj_act_a_steer_toward: turns the arc bolt angles toward the target via func_00162A40 with a jitter scaled by distance over speed, returns 1 within 50 x scale[2] or past max_steps; effect_fx_arc_update calls it before spawning the next segment. |
 | `00162698` | effect_fx_float_ember_init | 0 | inherited from the handover, not reviewed |
+| `001627A0` | Particle_UpdateFloatEmber | 3 | The particle update table pairs this with the floating ember initialiser. It applies sinusoidal drift, accelerates the rise and fades the colour at both ends of the lifetime. |
 | `00162940` | effect_fx_noop_a | 0 | inherited from the handover, not reviewed |
 | `00162948` | effect_fx_noop_b | 0 | inherited from the handover, not reviewed |
 | `00162950` | effect_fx_noop_c | 0 | inherited from the handover, not reviewed |
@@ -2134,15 +2402,17 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00162A40` | Effect_TurnToward | 3 | Takes the pitch and yaw toward target from Effect_AimAngles and turns rot[0] and rot[1] toward them by at most max_angle per call, wrapping each into -PI..PI. |
 | `00162BF8` | Effect_AimAngles | 3 | Writes the pitch atan2f(-(dy), sqrtf(dx*dx + dz*dz)) and the yaw atan2f(-dx, -dz) of the direction from one point to another. |
 | `00162CB8` | item_w44_c_copy_block64 | 0 | inherited from the handover, not reviewed |
-| `00162D40` | item_w44_c_find_active_part | 0 | inherited from the handover, not reviewed |
+| `00162D40` | Model_FindActivePart | 3 | The part cycle and tracking initialisers use this search for the first bone marked one, with 9999 indicating no active part. |
+| `00162D80` | Model_NumberParts | 3 | Tests the existing bone markers for a valid sequence and assigns the part indices when at least two markers are zero. |
 | `00162E28` | Particle_ScatterBurst | 2 | End step of the scatter kind when its mode is set (enemy_w39_a_step_scatter): spawns four kind 0x12/0x21 particles along its pitch and yaw, shrinking with distance, then sets the timer to 1. |
 | `00163158` | Particle_ScatterFall | 2 | End step of the scatter kind when its mode is clear: moves by the velocity under gravity, bounces at start_y and fades the colour in toward 255 then out after fade_start. |
 | `00163300` | item_w44_c_aim_effect_xz | 0 | inherited from the handover, not reviewed |
+| `00163368` | ForgeOrb_SpawnLink | 3 | The forge orb gathering routines supply two positions and the function spawns a blue beam for a gap of at least 30 units. |
 | `001634A0` | Particle_FlyDropMove | 2 | Moves the particle by minus its velocity; the fly phase of Particle_UpdateFlyDrop. |
 | `001634D8` | Particle_FlyDropFall | 2 | Moves by the velocity, adds gravity to vel[1], damps the spin, bounces at floor_y (halves vel x/z, -1/4 vel y) and fades the colour to 0; the fall phase of Particle_UpdateFlyDrop. |
 | `001635E0` | item_w29_c_load_stage_data | 0 | inherited from the handover, not reviewed |
 | `001635F8` | item_w29_c_init_stage_model | 0 | inherited from the handover, not reviewed |
-| `001636A0` | item_w29_c_load_se_voice_bank | 0 | inherited from the handover, not reviewed |
+| `001636A0` | Sound_LoadEffectVoiceBank | 3 | The boot and audio reset paths read archive entry 2, upload its voice bank and retain the driver handle for sound effects. |
 | `00163790` | Sound_LoadStageSeVoice | 2 | loads voice 5 from the stage header sound banks 0/1 into bgm_driver_state, sets the GameWork load-failed flag on error, resends and frees the samples |
 | `00163840` | Sound_LoadStageBgm | 2 | loads the stage BGM voice (banks 2/3) and its one or four sequences into bgm_driver_state, mode 2 for four stage kinds |
 | `00163A58` | Sound_FreeStageBanks | 2 | Frees the BGM sequences, the BGM and stage sound effect voice banks that Sound_LoadStageBgm and Sound_LoadStageSeVoice of the same unit load, and resets the BGM state |
@@ -2166,7 +2436,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00164960` | Sound_StopStream | 0 | inherited from the handover, not reviewed |
 | `001649A0` | Sound_InitSePointers | 0 | inherited from the handover, not reviewed |
 | `001649C0` | Sound_ClearSeVoiceSlots | 0 | inherited from the handover, not reviewed |
-| `001649F8` | Sound_UpdateSeVoices | 2 | per frame over se_voice_slots: ends one-shots after 10 frames, keeps 3D voices volume/pan/bend from func_001768F0 (note on, controls, note off), fades state-100 voices by 4 |
+| `001649F8` | Sound_UpdateSeVoices | 2 | per frame over se_voice_slots: ends one-shots after 10 frames, keeps 3D voices volume/pan/bend from Sound_ComputeSpatialMix (note on, controls, note off), fades state-100 voices by 4 |
 | `00164C08` | Sound_ForceFadeAllSeVoices | 0 | inherited from the handover, not reviewed |
 | `00164C50` | Sound_StopAllSeVoices | 0 | inherited from the handover, not reviewed |
 | `00164CA0` | Sound_StartSeVoice | 2 | Every sound effect play call fills se_voice_scratch_ptr and returns its result; maps the id through StageControl.se_map, takes a free se_voice_slots entry and keys the note with SoundDriver_NoteOn (returns the slot or an error code 0x50-0x54). |
@@ -2181,7 +2451,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001652E8` | sound_ops_a_set_se_pos | 0 | inherited from the handover, not reviewed |
 | `00165340` | ring_update_prompt_param | 0 | inherited from the handover, not reviewed |
 | `00165388` | ring_format_item_code | 0 | inherited from the handover, not reviewed |
-| `001653E0` | Ui_InitImageTable | 2 | Points the 128 UI image header pointers at common archive entry 1 and the image data pointer past them; func_00166410 uploads image N and its CLUT from those offsets |
+| `001653E0` | Ui_InitImageTable | 2 | Points the 128 UI image header pointers at common archive entry 1 and the image data pointer past them; Texture_UploadUiPage uploads image N and its CLUT from those offsets |
 | `00165420` | RingMenu_Init | 2 | Sets ring_menu_work to the start state of the given mode, resets the menu cursor, sums the learned magic levels, clears the equip slots and the ring menu buffer it is given and points ring_menu_list_entries into it |
 | `00165580` | RingMenu_Update | 2 | Calls the ring_menu_state_handlers entry for ring_menu_work.state each frame, draws the menu prompts and counts frames while the result is not negative, returns ring_menu_work.result |
 | `00165670` | ring_draw_menu_prompts | 0 | inherited from the handover, not reviewed |
@@ -2195,6 +2465,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00166260` | RingMenu_FormatEquippedLabels | 3 | fills the labels of list menus 2 and 3 with the names of the ten equipped rings (game_work_state.equipped_rings, spell_entry_table names), empty when the slot is free |
 | `00166370` | ring_format_accessory_name | 0 | inherited from the handover, not reviewed |
 | `001663D0` | ring_clear_menu_selection | 0 | inherited from the handover, not reviewed |
+| `00166410` | Texture_UploadUiPage | 3 | Reads a UI image header and uploads both its indexed pixels and its 16 by 16 palette, substituting default VRAM addresses for zero arguments. |
 | `001665C0` | Texture_UploadStagePage | 2 | uploads 256x256 8-bit page number page of the stage asset buffer (0x10000 bytes each after 0x800) to VRAM 0x2640 and its 16x16 palette (0x400 bytes each at the start) to 0x3C40, waiting for each transfer |
 | `001666D8` | ring_upload_64x64_texture | 0 | inherited from the handover, not reviewed |
 | `00166788` | ring_upload_256x64_texture | 0 | inherited from the handover, not reviewed |
@@ -2202,21 +2473,29 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001668A8` | ring_load_ring_desc | 0 | inherited from the handover, not reviewed |
 | `001668E0` | ring_load_magic_desc | 0 | inherited from the handover, not reviewed |
 | `00166900` | UiPanel_DrawBackground | 1 | Draws UI image 3 stretched over the given rectangle with the given grey level; called by the menu screens before their contents |
+| `00166A60` | RingMenu_GetCategory | 2 | RingMenu_BuildCategoryList assigns the result for each owned ring ID to the category field of its menu entry. |
 | `00166AE8` | item_act_a_get_item_tier | 0 | inherited from the handover, not reviewed |
+| `00166CD0` | Menu_DrawScreenBorder | 3 | Draws four mirrored corner sprites and four connecting strips around the full 640 by 224 menu screen. |
 | `001671A0` | item_act_a_draw_window_title | 0 | inherited from the handover, not reviewed |
 | `001672D8` | item_act_a_draw_category_label | 0 | inherited from the handover, not reviewed |
+| `00167410` | Menu_DrawPressureGauge | 2 | The options screen passes the saved pressure level to this function to draw a backing strip and one more segment than the zero-based level. |
 | `001676C0` | item_act_a_draw_all_category_icons | 0 | inherited from the handover, not reviewed |
 | `00167858` | item_act_a_draw_category_icon | 0 | inherited from the handover, not reviewed |
 | `00167998` | item_act_a_draw_item_icon | 0 | inherited from the handover, not reviewed |
+| `00167B20` | UiPanel_DrawFrame | 3 | Draws a shaded panel background followed by four mirrored corners and four edges using UI texture pages 0x14 to 0x16. |
 | `001680F0` | MenuCursor_Draw | 2 | Steps item_cursor_interp into menu_cursor_x/y while it runs, draws the eight-by-eight frame animation of UI image 7 at the cursor and records the drawn position |
 | `00168328` | item_act_a_set_cursor_target | 0 | inherited from the handover, not reviewed |
 | `00168358` | item_act_a_move_cursor_to_slot | 0 | inherited from the handover, not reviewed |
+| `001683B0` | MenuBar_DrawShaded | 3 | Uses the requested shade on all three colour channels for two caps and a stretched centre, choosing the texture page by highlight state. |
 | `001686A8` | MenuBar_DrawStyled | 2 | Draws a bar from three sprites (left cap, a middle stretched to width, right cap) with texture 4, 0x27 or 0x28 by style; the menu screens draw their option and title boxes with it. |
-| `00168CD8` | StatusPanel_DrawStatBadge | 2 | Draws the 16x8 badge image 11 + stat index (indices 1 and 3 swapped) at (x, y); func_001694A0 calls it for the seven stat rows of the status panel |
+| `001689C0` | MenuText_DrawString | 3 | Scans the string for glyphs in the menu font table, handles spaces and the narrow spacing marker, and draws one textured rectangle per glyph. |
+| `00168CD8` | StatusPanel_DrawStatBadge | 2 | Draws the 16x8 badge image 11 + stat index (indices 1 and 3 swapped) at (x, y); StatusPanel_DrawAttributes calls it for the seven stat rows of the status panel |
+| `00168E28` | SoundMenu_DrawOutputChoices | 2 | The sound screen supplies the stereo and mono alpha levels to this pair of texture page 5 labels. |
 | `00169020` | StatusPanel_DrawStats | 3 | Draws the player name, ~LEVEL, H P, M P, EXP and NEXT labels with the values of game_work_state (level, cur/max hp and mp, exp, next_exp) in the status panel frame |
-| `00169480` | StatusPanel_PickStatColor | 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; func_001694A0 colours each stat value with it |
+| `00169480` | StatusPanel_PickStatColor | 2 | Returns text colour 0, 1 or 2 for a positive, zero or negative value; StatusPanel_DrawAttributes colours each stat value with it |
+| `001694A0` | StatusPanel_DrawAttributes | 3 | Renders the health, magic, experience, equipped rings and element values on the player status screen. |
 | `00169D28` | UiBorder_DrawHLine | 2 | Horizontal twin of UiBorder_DrawVLine: a strip of UI image 6 one pixel tall and width wide at (x, y); StatusPanel_DrawStats draws its separator lines with it |
-| `00169E80` | UiBorder_DrawVLine | 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through func_00178700 in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
+| `00169E80` | UiBorder_DrawVLine | 2 | draws texture 0x16 as a 3-unit wide vertical strip from (pos_x, pos_y) down by height through Hud_DrawTexturedSprite in screen coordinates (0x6C0/0x790 origin), the vertical twin of sound_w49_i_draw_hline before it |
 | `00169FC8` | StatusPanel_DrawClock | 2 | Prints the stage name, turns a sprite by the game hour, picks one of six time-of-day icons, pulses a bar and prints the day count with its ordinal suffix; the status screens call it at the top right. |
 | `0016A808` | StatusPanel_DrawElementPowers | 2 | Prints each of the seven element names with its game_work_state.elem_power value and, when asked to preview, the ring_menu_buffer value with an arrow in colour 5 (higher) or 6 (lower). |
 | `0016AE58` | UiOption_DrawChoice | 2 | draws the upper or lower half of UI image 0x34 (two stacked option words); func_00173A20 calls it in pairs at x 0x198/0x1F8 per option row, alpha 0x80 for the half matching the game_work_state option byte and 0x30 for the other |
@@ -2227,15 +2506,24 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0016B6C8` | effect_emit_a_close_menu | 0 | inherited from the handover, not reviewed |
 | `0016B6F0` | ListMenu_Update | 3 | Animates the open and close of one effect_config_menus list menu, draws its rows, and returns its event (8 on cancel, 0x100 + item on confirm, 0x200 + item on a cursor move). |
 | `0016BFB0` | item_w28_i_draw_item_preview | 0 | inherited from the handover, not reviewed |
+| `0016C2D8` | StatusPanel_DrawEntryDetails | 3 | The four menu kinds select an icon, name and description, with a spell cost or magic level when applicable. |
 | `0016CA38` | item_act_c_reset_list_menu | 0 | inherited from the handover, not reviewed |
+| `0016CAC0` | RingMenu_UpdateItemList | 3 | The ring and shop screens pass their item lists here for scrolling, drawing, changing quantities and handling confirmation or cancellation. |
+| `0016D7A8` | SoundMenu_DrawVolumeBar | 3 | The sound menu passes one of the two volume levels to scale the fill and select a frame for each slider. |
+| `0016DA60` | RingMenu_DrawRingDetails | 3 | Draws the ring name, indexed type label, MP cost and elemental values on the ring collection screen. |
+| `0016DFF8` | StatusPanel_DrawElementRow | 3 | Draws seven stat badges and formats each supplied elemental power with its colour and signed value. |
 | `0016E368` | item_act_c_upload_slot_icon | 0 | inherited from the handover, not reviewed |
 | `0016E390` | item_act_c_clear_ring_slots | 0 | inherited from the handover, not reviewed |
 | `0016E3C8` | item_act_d_reset_menu_slots | 0 | inherited from the handover, not reviewed |
 | `0016E408` | item_act_d_draw_page_tabs | 0 | inherited from the handover, not reviewed |
+| `0016EBF8` | RingMenu_UpdateTrioForge | 3 | The first crafting screen chooses a ring, requires a gem in each group of three and passes the six slots to RingForge_RollFromTrios. |
+| `0016FD70` | RingMenu_UpdatePoolForge | 3 | The second crafting screen accepts a gem in any slot and rolls the result with RingForge_RollFromPool. |
+| `00170D18` | RingMenu_UpdateCollection | 3 | The collection screen handles grid navigation and switches between ring entries and RingMenu_DrawRingDetails. |
 | `001717A8` | item_act_d_close_ring_menu | 0 | inherited from the handover, not reviewed |
 | `00171880` | RingMenu_UpdateMainList | 2 | opens list menu 0 and turns its five choices into the sub-menu states (lists 5, 1, 4), choice 9 closes |
 | `00171AA8` | RingMenu_UpdateEquipList | 2 | runs list menu 1 and leaves for the equipped-ring labels (RingMenu_FormatEquippedLabels) or the accessory name screen |
-| `001727D0` | StatusMenu_ShowDetail | 2 | draws the Status Detail title bar and slides the detail page (func_001694A0) in and out until cancel |
+| `00172390` | RingMenu_UpdateAccessoryEquip | 3 | The ring menu calls this handler in state 15 to select an accessory, load the equipped model and update elemental power. |
+| `001727D0` | StatusMenu_ShowDetail | 2 | draws the Status Detail title bar and slides the detail page (StatusPanel_DrawAttributes) in and out until cancel |
 | `001729E0` | item_act_e_menu_top | 0 | inherited from the handover, not reviewed |
 | `00172C20` | item_act_e_menu_sub | 0 | inherited from the handover, not reviewed |
 | `00172E30` | ItemsMenu_Update | 2 | draws the Items title, builds the list with sound_w47_e_build_item_list, sets the quick-use item and posts item_use_request |
@@ -2255,6 +2543,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00175D90` | item_w44_h_set_label_text | 0 | inherited from the handover, not reviewed |
 | `00175DA8` | item_w44_h_format_label_text | 0 | inherited from the handover, not reviewed |
 | `00175DD0` | item_w44_h_draw_panel_default | 0 | inherited from the handover, not reviewed |
+| `00175DD8` | UiPanel_DrawFrameAtDepth | 3 | The save screens pass a depth for the corners and edges of this frame, which omits the background fill. |
 | `00176370` | item_w44_h_clear_icon_flag | 0 | inherited from the handover, not reviewed |
 | `00176378` | item_w44_h_set_icon_flag | 0 | inherited from the handover, not reviewed |
 | `00176388` | item_w44_h_draw_footer_icons | 0 | inherited from the handover, not reviewed |
@@ -2266,6 +2555,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00176808` | item_act_g_noop_a | 0 | inherited from the handover, not reviewed |
 | `00176810` | item_act_g_noop_b | 0 | inherited from the handover, not reviewed |
 | `00176818` | item_act_g_interp_point | 0 | inherited from the handover, not reviewed |
+| `001768F0` | Sound_ComputeSpatialMix | 3 | Combines distance attenuation with camera-relative pan and a pitch bend beyond 80 degrees for the sound effect voice mixer. |
 | `00176A98` | RingCharge_Update | 3 | Counts the equipped ring charge up to its charge time (from the ring definition, scaled by mode flag 0x100) and keeps game_work ring_charge in percent; -1 while status 2 lasts |
 | `00176BA0` | item_act_g_spawn_particles | 0 | inherited from the handover, not reviewed |
 | `00176CE0` | item_act_g_init_particle_vel | 0 | inherited from the handover, not reviewed |
@@ -2283,12 +2573,24 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001775B0` | IconImage_Upload | 2 | uploads entry icon_id (0x7F means 0) of the icon image table as a 32x32 8-bit texture with its 16x16 palette and waits for each transfer; the quick-item icon drawer calls it with its icon id |
 | `001776D8` | item_act_h_draw_text_fmt_a | 0 | inherited from the handover, not reviewed |
 | `00177730` | item_act_h_draw_text_fmt_b | 0 | inherited from the handover, not reviewed |
-| `00177788` | item_act_h_draw_text_fmt_c | 0 | inherited from the handover, not reviewed |
-| `001777F0` | item_act_h_draw_text_fmt_d | 0 | inherited from the handover, not reviewed |
+| `00177788` | Hud_DrawSmallTextWithColor | 3 | The format prefixes the text with a small font selector and a three-digit hexadecimal colour before Hud_DrawText renders it. |
+| `001777F0` | Hud_DrawSmallTextWithAlpha | 3 | The format prefixes the text with the alpha control digit and the small font selector before Hud_DrawText renders it. |
+| `00177858` | Hud_DrawText | 3 | Draws ASCII or mapped double-byte glyphs with colour escapes and a small ASCII mode selected by control code 2. |
+| `00178028` | Hud_DrawMessageText | 2 | HudMessage_Update calls this renderer for centred fading messages with additive blending and normal-width ASCII glyphs. |
+| `00178700` | Hud_DrawTexturedSprite | 2 | MessageWindow_DrawFrame and menu callers use this two-vertex textured draw with an optional texture setup packet. |
+| `001789C8` | MessageWindow_DrawFrame | 3 | MessageWindow_Update passes the opening height and style to this function, which draws three adjacent textured strips across the message window. |
+| `00178C60` | Hud_DrawStatusGauges | 3 | Draws the threat indicator and HP, MP and ring charge gauges, including the animated drop from the previous HP value. |
 | `00179A78` | item_act_f_set_digit_uv | 0 | inherited from the handover, not reviewed |
+| `00179B30` | MessageWindow_DrawText | 2 | The message window calls this routine to interpret text, upload glyphs, choose colours and draw the cursor. |
 | `0017A298` | RingSelectBar_Show | 2 | Restarts ring_select_bar.timer (0xB4, or 0xA4 when already shown) and syncs its slot with the selected ring, clearing the charge on a change |
-| `0017A2E0` | item_act_f_close_quick_item_bar | 0 | inherited from the handover, not reviewed |
+| `0017A2E0` | RingSelectBar_Hide | 3 | Clears the ring bar timer and copies the currently selected ring slot from game work. |
+| `0017A300` | RingSelectBar_Draw | 3 | Centres the equipped ring name, draws the panel and five ring icons, pulses the selected icon and decrements the visibility timer. |
 | `0017A898` | effect_w28_e_draw_item_icon | 0 | inherited from the handover, not reviewed |
+| `0017AA60` | Hud_DrawShadedTriangle | 3 | Emits a three-vertex GIF packet with a separate colour and position for each vertex. |
+| `0017AB90` | Hud_DrawGrayRectangle | 3 | Converts position and dimensions to two screen vertices and sends a grey sprite at the requested alpha. |
+| `0017ADC0` | Hud_DrawSolidRectangle | 3 | Unpacks an RGB colour, applies alpha and sends two corners of a flat GS sprite for the status panel selection row. |
+| `0017B000` | Hud_DrawTexturedQuad | 3 | Emits a textured quad with four STQ, RGBAQ and XYZ vertices, repeating one supplied colour at every corner. |
+| `0017B380` | Hud_DrawShadedTexturedQuad | 3 | Emits a textured quad using a distinct supplied colour at each corner in the same packet builder as Hud_DrawTexturedQuad. |
 | `0017B708` | HudMessage_Add | 3 | Takes the first free line of hud_messages and fills it with the text and colour, 0xAA frames, no fade |
 | `0017B788` | HudMessage_AddPrefixed | 2 | Like HudMessage_Add but formats the text behind the font control byte 1 and shows it 0x80 frames |
 | `0017B810` | HudMessage_Update | 2 | Draws the first active hud_messages entry centred at y 0xC0 with its fade and colour, fades it in over 16 frames and out under 0x33 frames left, frees it when the timer runs out, then moves active entries to the front |
@@ -2301,6 +2603,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017C3D0` | menu_spell_noop_a | 0 | inherited from the handover, not reviewed |
 | `0017C3D8` | Spell_SteerToTarget | 2 | the homing step of menu_spell_move_3d: while timer < max_timer turns the spell toward its target actor (mid-height) or, for team 2, the camera, at most PI / meta->turn_rate a frame; returns 1 when a team-1 spell has lost its target |
 | `0017C500` | Spell_FindAimedActor | 2 | of the active actors (D_0034C320) within PI/8 pitch and PI/4 yaw of the camera view returns the nearest (distance less its radius, also written to out_dist); the casters take it as the target of a new spell |
+| `0017C738` | Spell_CheckHits | 3 | Runs the selected hit test against actors and the player, checks guards, applies damage and returns the combined hit flags. |
 | `0017CA10` | menu_spell_apply_actor_damage | 0 | inherited from the handover, not reviewed |
 | `0017CB10` | menu_spell_apply_player_damage | 0 | inherited from the handover, not reviewed |
 | `0017CBD0` | effect_w46_e_check_actor_hit_a | 0 | inherited from the handover, not reviewed |
@@ -2341,6 +2644,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017D930` | effect_w45_a_is_special_spell | 0 | inherited from the handover, not reviewed |
 | `0017D968` | effect_w29_b_spawn_spell | 0 | inherited from the handover, not reviewed |
 | `0017DA38` | effect_w29_b_dispatch_init | 0 | inherited from the handover, not reviewed |
+| `0017DA70` | Spell_UpdateAll | 3 | Builds the active actor list used by Spell_CheckHits, dispatches each active spell by ID and deactivates slots when their timers expire. |
 | `0017DB98` | effect_w29_b_spell_0_init | 0 | inherited from the handover, not reviewed |
 | `0017DBE8` | effect_w29_b_spell_0_update | 0 | inherited from the handover, not reviewed |
 | `0017DC30` | SpiralBoltSpell_Launch | 1 | state 0 of spell 0 (D_0034C0E0): spawns the cast effect 0xE at timer 0xA, then plays the launch sound and starts the flight |
@@ -2349,23 +2653,28 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0017E578` | effect_w34_d_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `0017E5C8` | effect_w34_d_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `0017E610` | HoldBoltSpell_Launch | 1 | state 0 of spell 1 (D_0034C0F0): spawns the cast effect 0xE at timer 0xA, then plays the launch sound and starts the flight (BoundSpell_Launch with another timer) |
+| `0017E6A8` | HoldBoltSpell_Fly | 2 | The bolt's movement state marks the target after a hit and switches to the hold state. |
 | `0017ED40` | HoldBoltSpell_Hold | 1 | state 2 of spell 1, entered when the flight hits and marks the target: glows at the spell, starts a sound loop and sparks at timer 0x3C, ends it with floor splashes at timer 1 (as BoundSpell_Hold) |
 | `0017F3C0` | effect_w34_e_ring_burst_emit | 0 | inherited from the handover, not reviewed |
 | `0017F570` | effect_w34_e_spell_end | 0 | inherited from the handover, not reviewed |
+| `0017F580` | SparkRingBurst_Update | 2 | The update table for spell kind 2 selects this one-frame effect, which emits two groups of rotating sparks followed by five ring sprites. |
 | `0017FAC8` | effect_w45_a_reset_spell_ground | 0 | inherited from the handover, not reviewed |
 | `0017FAF0` | TripleRingSpell_Update | 1 | update of spell 3 (D_0034BD68[3]), whose init leaves it one frame: spawns two ring sprites (0x17) and a flare (0x22) of three sizes at its position |
 | `0017FCA8` | effect_w33_b_spell_5_init | 0 | inherited from the handover, not reviewed |
 | `0017FCE8` | FanSpell_Update | 1 | update of spell 4 (D_0034BD68[4]): spawns the cast effect 0xD at timer 0x28, then from timer 24 down every eighth frame spawns a spell 5 at its position, its yaw stepped by a quarter pi each time and given its own parameters |
 | `0017FE28` | effect_w33_b_spell_6_init | 0 | inherited from the handover, not reviewed |
+| `0017FE48` | FanBolt_Update | 2 | FanSpell_Update emits kind 5 bolts and the kind 5 update moves each bolt, checks hits and spawns kind 6 at a struck actor. |
 | `00180200` | effect_w33_b_spell_7_init | 0 | inherited from the handover, not reviewed |
 | `00180228` | FanBoltStrike_Update | 2 | entry 6 of the spell update table D_0034BD68; the fan bolt (spell 5) starts spell 6 at the actor it strikes; flashes a ring while its timer runs, sparks at frame 100, smoke near its end, random motes |
 | `001808A0` | effect_w35_f_burst_spell_init | 0 | inherited from the handover, not reviewed |
+| `001808E8` | OrbStormSpell_Update | 2 | The kind 7 update charges and emits 32 kind 8 orbs when its timer reaches 64. |
 | `00181210` | OrbBoltSpell_Init | 2 | entry 8 of the spell init table D_0034BB30 (kind 8, whose update is effect_emit_f_orb_a_update); binds the target and starts 32 back along its direction like BoltSpell_Init |
 | `001812C8` | effect_emit_f_orb_a_update | 0 | inherited from the handover, not reviewed |
 | `00181310` | effect_emit_f_orb_a_fly | 0 | inherited from the handover, not reviewed |
 | `00181460` | effect_emit_f_orb_a_burst | 0 | inherited from the handover, not reviewed |
 | `00181578` | OrbBoltSpell_Impact | 1 | state 2 of spell 8 (D_0034C100), which effect_emit_f_orb_a_fly enters on a hit: clears its faction, spawns a flash and six sparks round the point (as BoltSpell_Burst) |
-| `001817F8` | effect_emit_f_orb_b_init | 0 | inherited from the handover, not reviewed |
+| `001817F8` | BeamEffect_Init | 3 | The kind 9 initialisation slot clears the faction and copies both beam endpoints from the particle parameter block. |
+| `00181838` | BeamEffect_Update | 3 | The kind 9 update turns towards the saved beam endpoint and spawns one of four particle variants between the two points. |
 | `00181A58` | effect_emit_f_orb_c_init | 0 | inherited from the handover, not reviewed |
 | `00181AA8` | effect_emit_f_orb_c_update | 0 | inherited from the handover, not reviewed |
 | `00181AF0` | GreenOrbSpell_Launch | 2 | state 0 of the green orb (D_0034C110[0], before GreenOrbSpell_Fly and _Linger): spawns a ring of 16 sprites at the spell and moves it to state 1 with timer 0x79 |
@@ -2414,7 +2723,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00186DD8` | effect_w33_e_update | 0 | inherited from the handover, not reviewed |
 | `00186E10` | effect_w33_e_state_0 | 0 | inherited from the handover, not reviewed |
 | `00186E28` | ArcBurstSpell_Fly | 1 | Kind 0x1A state 1 (D_0034C150[1]): moves by the state table with two points orbiting it joined by beams (Spell_OrbitPointPair, Spell_EmitBeam); on contact it expires (wrong faction, lost target or wall hit 0x100), sets timer 1 when ring_cast_f_probe_max_height finds room, else enters state 2 with timer 0xD3 and marks the target |
+| `00187150` | ArcBurstSpell_Gather | 2 | The spell's orbiting glows converge on the target as it emits three arcs before entering the strike state. |
 | `00187640` | ArcBurstSpell_Strike | 2 | kind 0x1A state 3 (D_0034C150[3]); same body as WaveSpell_Strike (target damage at timer 0x3C, flashes, spark burst at 0x2D, sparks pulled in from a sphere) with palettes 4/8 |
+| `00187BD8` | ArcBurstSpell_Burst | 2 | ArcBurstSpell_Fly enters this state on expiry or impact to test hits, play the burst sound and emit sparks and rings. |
 | `00187F78` | SpinSpell_Init | 2 | kind 0x1B init (D_0034BB30): places the spell 96 ahead, binds its target and starts state 0 with a 10-frame timer, as the other spell inits; the kind of SpinSpell_Charge/Fly |
 | `00187FD8` | effect_w31_g_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `00188020` | SpinSpell_Charge | 2 | kind 0x1B state 0 (D_0034C168): at timer 10 spawns the cast effect, below 2 plays the launch sound and enters state 1 for 45 frames, as the other spell charges |
@@ -2422,15 +2733,17 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001882B8` | effect_w38_i_spell_init | 0 | inherited from the handover, not reviewed |
 | `00188308` | effect_w31_g_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `00188350` | MarkSpell_Charge | 1 | kind 0x1C state 0 (D_0034C170): the shared spell charge shape, starting a looping flight sound; its fly state marks the actor it hits (effect_w29_b_max_actor_mark) |
+| `001883E8` | MarkSpell_Fly | 2 | The state between MarkSpell_Charge and MarkSpell_Hold moves the spell, checks hits and marks the struck actor for 120 frames. |
 | `00188AA8` | MarkSpell_Hold | 1 | kind 0x1C state 2 (D_0034C170[2]), entered from state 1 on a hit (timer 0x78, effect_w29_b_max_actor_mark): looping se 0x1F6 and effect_w29_b_set_spell_faction at timer 0x60, sparkle sprites, at timer 1 stops the loop and bursts six sparks |
 | `00189198` | effect_w34_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `001891C8` | effect_w34_a_spell_update | 0 | inherited from the handover, not reviewed |
 | `00189360` | effect_w34_a_spell_noop | 0 | inherited from the handover, not reviewed |
+| `001893E0` | LobSpell_Impact | 2 | The lob spell enters this state on a floor hit, emitting twelve radial particles and sixteen more positioned from floor checks. |
 | `00189810` | LobSpell_AimArc | 2 | solves the projectile launch angle asin(g*d/v^2)/2 (capped at 45 degrees) for the distance to effect_camera_spawn_pos and splits the speed into forward and vertical parts; called by kind 0x1D state 0 at launch |
 | `001898F0` | effect_w49_g_pillar_init | 0 | inherited from the handover, not reviewed |
 | `00189948` | effect_w36_c_spell_update | 0 | inherited from the handover, not reviewed |
 | `00189990` | HoverOrbSpell_Charge | 1 | kind 0x1E state 0 (D_0034C190): the shared charge shape with a 361-frame timer for the hovering orb state that follows |
-| `00189A00` | HoverOrbSpell_Hover | 1 | kind 0x1E state 1 (D_0034C190[1]): bobs pos[1] on a sine of the frame counter, turns two angles (0x48/0x4C) and draws a glow (0x22) and three ring sprites (0x1F); a hit (func_0017C738) starts state 2 (HoverOrbSpell_Land) with timer 0x3D |
+| `00189A00` | HoverOrbSpell_Hover | 1 | kind 0x1E state 1 (D_0034C190[1]): bobs pos[1] on a sine of the frame counter, turns two angles (0x48/0x4C) and draws a glow (0x22) and three ring sprites (0x1F); a hit (Spell_CheckHits) starts state 2 (HoverOrbSpell_Land) with timer 0x3D |
 | `0018A3B0` | HoverOrbSpell_Land | 1 | kind 0x1E state 2: at timer 45 snaps the spell to the floor with a sound, then hits round it while the timer is 31 or more and runs three emitters |
 | `0018A468` | effect_emit_e_orb_cleanup_a | 0 | inherited from the handover, not reviewed |
 | `0018A470` | effect_emit_e_orb_noop_a | 0 | inherited from the handover, not reviewed |
@@ -2444,7 +2757,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018AFD8` | effect_emit_e_beam_init | 0 | inherited from the handover, not reviewed |
 | `0018B198` | effect_emit_e_target_orb_init | 0 | inherited from the handover, not reviewed |
 | `0018B1B0` | effect_emit_e_target_orb_update | 0 | inherited from the handover, not reviewed |
-| `0018B3E8` | TargetOrbSpell_Burst | 1 | kind 0x24 state 1 (D_0034C1A0[1]): follows the target, ends on func_0017C738 == 0x100, otherwise plays se 0x1FD and bursts a cross of ring sprites (0x17), a flash (0x22) and 32 sparks (2) |
+| `0018B3E8` | TargetOrbSpell_Burst | 1 | kind 0x24 state 1 (D_0034C1A0[1]): follows the target, ends on Spell_CheckHits == 0x100, otherwise plays se 0x1FD and bursts a cross of ring sprites (0x17), a flash (0x22) and 32 sparks (2) |
 | `0018B8A8` | effect_w36_a_trail_init | 0 | inherited from the handover, not reviewed |
 | `0018B8E8` | TrailEmitter_Update | 1 | kind 0x25 update (D_0034BD68): in the first sub_timer frames of every max_timer frames (set by its init from the spawn parameters) spawns a flickering sprite at a random offset across the spell heading, spread over its work scale |
 | `0018BB80` | effect_w36_a_burst_init | 0 | inherited from the handover, not reviewed |
@@ -2463,7 +2776,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018C9E8` | effect_w31_h_beam_emitter_update | 0 | inherited from the handover, not reviewed |
 | `0018CA10` | effect_w31_h_clear_active_flag | 0 | inherited from the handover, not reviewed |
 | `0018CA18` | effect_w31_h_noop | 0 | inherited from the handover, not reviewed |
-| `0018CA20` | effect_w31_h_floor_spell_init | 0 | inherited from the handover, not reviewed |
+| `0018CA20` | SpiralSpell_Init | 3 | The initialiser for the timed spiral places the spell at the floor below its probe and starts its 400-frame duration. |
+| `0018CAD0` | SpiralSpell_Update | 3 | The spell update table pairs this routine with SpiralSpell_Init. It moves along the ground during the opening phase, tests hits and emits a pair of rising spirals every fourth frame. |
 | `0018D168` | effect_w32_c_bolt_spell_init | 0 | inherited from the handover, not reviewed |
 | `0018D1D8` | effect_w32_c_bolt_spell_update | 0 | inherited from the handover, not reviewed |
 | `0018D2B0` | effect_w32_c_lightning_clear | 0 | inherited from the handover, not reviewed |
@@ -2471,24 +2785,27 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0018D300` | LightningSpell_Aim | 1 | State 0 of spell kind 0x2F (D_0034C1B8): takes the nearest target (func_0017C500), places the strike point, spawns the bolt particle (kind 0x32) and enters state 1 when the target is within 1024. |
 | `0018D500` | LightningSpell_Strike | 2 | kind 0x2F state 1 (D_0034C1B8[1]); plays the strike se, spawns the bolt cross, the flash and 32 sparks |
 | `0018D9C8` | effect_w35_a_spell_init | 0 | inherited from the handover, not reviewed |
+| `0018DA18` | GroundBurstSpell_Update | 2 | The update table for kind 0x30 selects this ground-tracking spell, which tests hits and emits periodic bursts in groups of four and eight. |
 | `0018E180` | effect_emit_b_ring_init | 0 | inherited from the handover, not reviewed |
 | `0018E1C8` | effect_emit_b_ring_update | 0 | inherited from the handover, not reviewed |
 | `0018E200` | TrapSpell_Charge | 1 | State 0 of spell kind 0x34 (D_0034C1C0): spawns the cast effect 0xE at timer 10, then plays SE 0x1F4 and enters state 1, which waits up to 0x4B0 frames for a hit or the ground. |
-| `0018E290` | TrapSpell_AwaitTrigger | 2 | Trap spell state 1: glows until an actor touches it (func_0017C738 hit 1/0x100/0x200), then state 2 and marks the target; ends on a ground hit. |
+| `0018E290` | TrapSpell_AwaitTrigger | 2 | Trap spell state 1: glows until an actor touches it (Spell_CheckHits hit 1/0x100/0x200), then state 2 and marks the target; ends on a ground hit. |
 | `0018E7B0` | TrapSpell_Spring | 2 | Trap spell state 2, set by TrapSpell_AwaitTrigger when an actor touches the trap: its sparks and burst; at timer 1 stops the loop sound and plays SE 0x1F8. |
 | `0018EDF0` | effect_emit_b_trail_init | 0 | inherited from the handover, not reviewed |
 | `0018EE38` | effect_emit_b_trail_update | 0 | inherited from the handover, not reviewed |
 | `0018EE70` | GroundTrailSpell_Charge | 2 | State 0 of spell kind 0x35 (D_0034C1D0): spawns the cast effect 0xE at timer 10, then starts the loop SE 0x218 and enters state 1, which runs the ground move step. |
+| `0018EF08` | GroundTrailSpell_Move | 2 | The ground movement state checks hits and emits two trail particles with different palettes every five frames. |
 | `0018F170` | effect_emit_b_orb_init | 0 | inherited from the handover, not reviewed |
 | `0018F1C8` | effect_emit_b_orb_update | 0 | inherited from the handover, not reviewed |
 | `0018F200` | LatchSpell_Charge | 1 | State 0 of spell kind 0x36 (D_0034C1D8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 follows the struck target (effect_w33_c_follow_target_center). |
-| `0018F298` | LatchSpell_Fly | 2 | Latch spell state 1 (between LatchSpell_Charge and LatchSpell_Cling): runs the move step, bobs the spell and draws two turning sprites; a hit (func_0017C738) starts state 2 with timer 0x12D, marks the target and plays SE 0x209. |
+| `0018F298` | LatchSpell_Fly | 2 | Latch spell state 1 (between LatchSpell_Charge and LatchSpell_Cling): runs the move step, bobs the spell and draws two turning sprites; a hit (Spell_CheckHits) starts state 2 with timer 0x12D, marks the target and plays SE 0x209. |
 | `0018F6D0` | LatchSpell_Cling | 1 | State 2 of spell kind 0x36 (D_0034C1D8): eases onto the struck target centre, then follows it (effect_w33_c_follow_target_center) spawning two spinning particles each frame. |
 | `0018FC10` | effect_emit_b_ground_init | 0 | inherited from the handover, not reviewed |
+| `0018FC78` | CameraFieldSpell_Update | 2 | The state table for kind 0x37 selects this camera-centred effect, which follows the eye position, checks hits and emits particles on a timer. |
 | `001901A0` | player_w50_h_burst_spell_init | 0 | inherited from the handover, not reviewed |
 | `001901F0` | player_w30_g_spell_update | 0 | inherited from the handover, not reviewed |
 | `00190238` | WhirlSpell_Charge | 1 | State 0 of spell kind 0x38 (D_0034C1E8): spawns the cast effect 0xE at timer 10, then plays SE 0x1FB and enters state 1 (fly); state 2 spins the spell where it struck. |
-| `001902C8` | WhirlSpell_Fly | 1 | State 1 of spell kind 0x38 (D_0034C1E8): runs the move step and spawns its trail; on a func_0017C738 hit plays SE 0x1F5 and enters state 2. |
+| `001902C8` | WhirlSpell_Fly | 1 | State 1 of spell kind 0x38 (D_0034C1E8): runs the move step and spawns its trail; on a Spell_CheckHits hit plays SE 0x1F5 and enters state 2. |
 | `001904F8` | WhirlSpell_TurnBack | 1 | kind 0x38 state 2 (D_0034C1E8[2]): turns the spell round (yaw + PI, pitch negated) and spawns particle kind 0x5E at the floor |
 | `00190688` | player_w34_b_spell_init | 0 | inherited from the handover, not reviewed |
 | `001906D8` | player_w34_b_spell_update | 0 | inherited from the handover, not reviewed |
@@ -2501,8 +2818,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001918B8` | player_w40_a_spell_init | 0 | inherited from the handover, not reviewed |
 | `00191908` | map_zone_a_orb_update | 0 | inherited from the handover, not reviewed |
 | `00191950` | HealOrbSpell_Charge | 2 | State 0 of the heal orb spell (D_0034C208 before HealOrbSpell_Sparkle): spawns the cast effect 0xE at timer 10 and enters state 1 with timer 0x8D. |
-| `001919E8` | HealOrbSpell_Fly | 2 | State 1 of the heal orb spell: runs the move state, and on a func_0017C738 hit plays SE 0x200/0x201 and enters the sparkle state 2. |
-| `00191AF8` | HealOrbSpell_Sparkle | 1 | state 2 of spell kind 0x3A (D_0034C208[2], dispatched by map_zone_a_orb_update): plays sound 0x207 when func_0017C738 reports a hit, and every 4 frames spawns a kind 0x0C particle near the spell in a random palette colour (D_0034BFB0) |
+| `001919E8` | HealOrbSpell_Fly | 2 | State 1 of the heal orb spell: runs the move state, and on a Spell_CheckHits hit plays SE 0x200/0x201 and enters the sparkle state 2. |
+| `00191AF8` | HealOrbSpell_Sparkle | 1 | state 2 of spell kind 0x3A (D_0034C208[2], dispatched by map_zone_a_orb_update): plays sound 0x207 when Spell_CheckHits reports a hit, and every 4 frames spawns a kind 0x0C particle near the spell in a random palette colour (D_0034BFB0) |
 | `00191DC8` | map_zone_a_cure_init | 0 | inherited from the handover, not reviewed |
 | `00191E10` | CureSpell_Update | 2 | update of spell kind 0x3D (D_0034BD68) whose init is map_zone_a_cure_init: spawns its two bursts at frames 110 and 80, plays its sounds, runs the flash and clears game_work_state.unk_272[0] (a status gate) at frame 60 |
 | `00191F10` | CureSpell_SpawnGlow | 1 | called once by CureSpell_Update at frame 110: spawns one screen sprite (particle kind 0x69/0x35, GS TEX0 in the spawn parameters) at the screen centre in palette colour 4 |
@@ -2542,7 +2859,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00194928` | player_w49_h_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `00194978` | player_spell_homing_update | 0 | inherited from the handover, not reviewed |
 | `001949B0` | player_w37_f_burst_update | 0 | inherited from the handover, not reviewed |
-| `00194B38` | TargetBoltSpell_Fly | 1 | state 1 of spell kind 0x47 (D_0034C230[1]), the bolts TargetSpell_SpawnBolts spawns: runs effect_spell_state_funcs[0] and func_0017C738; on a hit (1, 0x200) two hit effects and sound 5, on 0x100 func_001A12C0 and timer 1, else a trail particle (kind 0x74) or the scatter spark at its last frame |
+| `00194B38` | TargetBoltSpell_Fly | 1 | state 1 of spell kind 0x47 (D_0034C230[1]), the bolts TargetSpell_SpawnBolts spawns: runs effect_spell_state_funcs[0] and Spell_CheckHits; on a hit (1, 0x200) two hit effects and sound 5, on 0x100 func_001A12C0 and timer 1, else a trail particle (kind 0x74) or the scatter spark at its last frame |
 | `00194D08` | player_w37_f_calc_target_dir | 0 | inherited from the handover, not reviewed |
 | `00194D38` | SkySpell_Init | 2 | init of spell kind 0x48 (D_0034BB30[0x48]): gives up (state 4, 64 frames) with no target within 2048 or no ground point, else keeps the target, pitches down, keeps its start height in origin_y, 60 frames of state 0 and marks the target (0x118) |
 | `00194DF8` | map_spell_sky_update | 0 | inherited from the handover, not reviewed |
@@ -2555,8 +2872,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00195760` | map_spell_pillar_update | 0 | inherited from the handover, not reviewed |
 | `00195798` | PillarSpell_Rise | 2 | state 0 of the pillar spell (D_0034C250[0]): sound at 180, func_001A3490 and aura pulses while the timer runs down from 180, then func_001A3608, hides and syncs the target and goes to state 1 |
 | `001959D8` | PillarSpell_Swirl | 2 | state 1 of the pillar spell (D_0034C250[1], dispatched by map_spell_pillar_update): pillar burst at its start, swirl particles widening over 65 frames, sound at frame 60, then state 2 |
-| `00195AD8` | PillarSpell_Burst | 2 | state 2 of the pillar spell (D_0034C250[2]): func_001A2BE0 pairs every 4 frames, func_001A2820 and two sounds at frame 4, then state 3 |
-| `00195BE0` | PillarSpell_Strike | 2 | state 3 of the pillar spell (D_0034C250[3]): syncs the target above 64, camera flash and aura pulses fading, hit check (func_0017C738) with sound 0x1F5 at frame 64 |
+| `00195AD8` | PillarSpell_Burst | 2 | state 2 of the pillar spell (D_0034C250[2]): PillarSpell_SpawnBeam pairs every 4 frames, func_001A2820 and two sounds at frame 4, then state 3 |
+| `00195BE0` | PillarSpell_Strike | 2 | state 3 of the pillar spell (D_0034C250[3]): syncs the target above 64, camera flash and aura pulses fading, hit check (Spell_CheckHits) with sound 0x1F5 at frame 64 |
 | `00195DA8` | map_spell_pillar_fade | 0 | inherited from the handover, not reviewed |
 | `00195E78` | map_spell_pillar_hide_target | 0 | inherited from the handover, not reviewed |
 | `00195E88` | map_spell_pillar_sync_target | 0 | inherited from the handover, not reviewed |
@@ -2572,7 +2889,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00196538` | map_spell_vortex_update | 0 | inherited from the handover, not reviewed |
 | `00196570` | map_spell_vortex_charge | 0 | inherited from the handover, not reviewed |
 | `00196690` | VortexSpell_Grow | 1 | State 1 of the kind updated by map_spell_vortex_update (state table D_0034C278): in its last 20 frames draws the ring (func_001A4A68) and grows its second size by 2.5 a frame. |
-| `00196818` | VortexSpell_Strike | 1 | State 2 of the same kind: draws the ring, at timer 145 spawns rings with a sound and tests the spell for hits (func_0017C738), then flashes the screen. |
+| `00196818` | VortexSpell_Strike | 1 | State 2 of the same kind: draws the ring, at timer 145 spawns rings with a sound and tests the spell for hits (Spell_CheckHits), then flashes the screen. |
 | `001969F8` | VortexSpell_Shrink | 1 | state 2 of the vortex spell (state table D_0034C278): its ring sizes shrink each frame (unk_3C -= 32, unk_40 *= 0.95) while the orb fades |
 | `00196C00` | map_spell_vortex_fade | 0 | inherited from the handover, not reviewed |
 | `00196CD0` | ring_spell_snare_hide_target | 0 | inherited from the handover, not reviewed |
@@ -2581,7 +2898,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00196E08` | ring_spell_snare_update | 0 | inherited from the handover, not reviewed |
 | `00196E40` | ring_spell_snare_charge | 0 | inherited from the handover, not reviewed |
 | `00196F40` | ring_spell_snare_lock | 0 | inherited from the handover, not reviewed |
-| `00197028` | SnareSpell_Strike | 1 | State 2 of the kind whose states are ring_spell_snare_charge/lock (state table D_0034C290): at timer 180 and 105 spawns the strike effects with sounds, flashes the screen and at 105 tests the spell for hits (func_0017C738). |
+| `00197028` | SnareSpell_Strike | 1 | State 2 of the kind whose states are ring_spell_snare_charge/lock (state table D_0034C290): at timer 180 and 105 spawns the strike effects with sounds, flashes the screen and at 105 tests the spell for hits (Spell_CheckHits). |
 | `00197288` | ring_spell_snare_fade | 0 | inherited from the handover, not reviewed |
 | `00197358` | ring_spell_snare_hide_actor | 0 | inherited from the handover, not reviewed |
 | `00197368` | ring_spell_snare_show_actor | 0 | inherited from the handover, not reviewed |
@@ -2595,7 +2912,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001984E8` | MissileSpell_Init | 1 | Init of the spell kind whose update is ring_spell_missile_update: offsets the spell 96 ahead of its caster and binds it to its target, then its states fly it at the target (func_00198618). |
 | `00198538` | ring_spell_missile_update | 0 | inherited from the handover, not reviewed |
 | `00198580` | MissileSpell_Launch | 1 | State 0 of the spell kind whose update is ring_spell_missile_update (state table D_0034C2A0): at timer 10 spawns spell 0xE at the spell, then plays a sound and enters the flight state. |
-| `00198618` | MissileSpell_Fly | 1 | State 1 of the same kind: moves the spell with the shared flight handler, tests it for hits (func_0017C738) and on a hit plays two sounds and ends; otherwise draws its trail. |
+| `00198618` | MissileSpell_Fly | 1 | State 1 of the same kind: moves the spell with the shared flight handler, tests it for hits (Spell_CheckHits) and on a hit plays two sounds and ends; otherwise draws its trail. |
 | `00198728` | player_w48_h_burst_trail_update | 0 | inherited from the handover, not reviewed |
 | `001989A8` | ring_spell_beam_init | 0 | inherited from the handover, not reviewed |
 | `00198A70` | ring_spell_beam_update | 0 | inherited from the handover, not reviewed |
@@ -2606,12 +2923,12 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00198F08` | BoltStormSpell_Update | 2 | update of spell kind 0x53 (update table D_0034BD68): charges until timer 0x40, then spawns 32 spells 0x54 (the bolt, BoltSpell_Init) with SPELL_DEF(0x2D) and plays 0x1FB three times |
 | `00199660` | BoltSpell_Init | 1 | Init of the kind whose update is ring_cast_k_update_bolt (init table D_0034BB30): binds the target and starts the spell 32 units back along its direction. |
 | `00199718` | ring_cast_k_update_bolt | 0 | inherited from the handover, not reviewed |
-| `00199760` | BoltSpell_Fly | 2 | State 0 of the bolt spell (D_0034C2C0[0]): runs the move step, draws two pulsing sprites (0x21, 0x22) that shrink over its last 16 frames; a hit (func_0017C738) starts state 1 with timer 2. |
+| `00199760` | BoltSpell_Fly | 2 | State 0 of the bolt spell (D_0034C2C0[0]): runs the move step, draws two pulsing sprites (0x21, 0x22) that shrink over its last 16 frames; a hit (Spell_CheckHits) starts state 1 with timer 2. |
 | `00199AE0` | BoltSpell_Burst | 2 | State 1 of the bolt spell (D_0034C2C0[1], entered from BoltSpell_Fly on a hit): a flash (0x22) and six sparks (0xC) spread round a full turn. |
 | `00199D48` | player_w39_c_spell_init | 0 | inherited from the handover, not reviewed |
 | `00199E08` | ring_cast_k_update_snare | 0 | inherited from the handover, not reviewed |
 | `00199E40` | TargetSnareSpell_Grow | 1 | State 0 of the kind updated by ring_cast_k_update_snare (state table D_0034C2C8): scales its effects up over 120 frames, then hides and releases the target. |
-| `00199FC8` | TargetSnareSpell_Strike | 1 | State 1 of the same kind: at timer 70 spawns the strike effects, tests the spell for hits (func_0017C738) and flashes the screen. |
+| `00199FC8` | TargetSnareSpell_Strike | 1 | State 1 of the same kind: at timer 70 spawns the strike effects, tests the spell for hits (Spell_CheckHits) and flashes the screen. |
 | `0019A288` | ring_cast_k_snare_flash | 0 | inherited from the handover, not reviewed |
 | `0019A300` | ring_cast_k_snare_fade | 0 | inherited from the handover, not reviewed |
 | `0019A3D0` | ring_cast_k_hide_target | 0 | inherited from the handover, not reviewed |
@@ -2619,10 +2936,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019A408` | WaveSpell_Init | 1 | init entry of spell kind 0x56 in the init table D_0034BB30; its state table D_0034C2D8 runs the wave states (spin emitters func_001A8888) |
 | `0019A470` | ring_cast_k_update_wave | 0 | inherited from the handover, not reviewed |
 | `0019A4A8` | ring_cast_k_wave_start | 0 | inherited from the handover, not reviewed |
+| `0019A4C0` | WaveSpell_Fly | 2 | This state of the wave spell moves its projectiles and tests the target before calling WaveSpell_OrbitPointPair. |
+| `0019A7E8` | WaveSpell_Gather | 2 | The wave spell's third state draws the orbiting pair closer to the target and emits bolts before advancing to state 3. |
 | `0019ACD8` | WaveSpell_Strike | 1 | state 3 of the wave spell (state table D_0034C2D8): at timer 0x3C it adds the target health as hit damage and bursts particles, at 0x2D a second burst |
-| `0019B610` | ring_act_aura_init | 0 | inherited from the handover, not reviewed |
-| `0019B998` | ring_act_aura_hold | 0 | inherited from the handover, not reviewed |
-| `0019B9A8` | ring_act_aura_noop | 0 | inherited from the handover, not reviewed |
+| `0019B610` | AuraSpell_Init | 3 | Starts a timed aura or takes over the previous active copy and refreshes the player aura timer. |
+| `0019B808` | AuraSpell_SpawnGlow | 3 | The aura update passes an angle and opacity to place a glow around the player at a radius of 96 from the camera. |
+| `0019B998` | AuraSpell_Hold | 3 | Holds this aura active by resetting the spell timer to two. |
+| `0019B9A8` | AuraSpell_DoNothing | 2 | The empty function at the end of the aura group returns immediately. |
 | `0019B9B0` | RingBind_Init | 2 | spell init table entry: on a free slot with a target within 2048 it snaps to the target centre, marks it (0x120) and starts state 0, else ends in state 3; ring_act_bind_update, the next function, runs its states, as ring_act_seal_init precedes ring_act_seal_update |
 | `0019BA58` | ring_act_bind_update | 0 | inherited from the handover, not reviewed |
 | `0019BB08` | RingBind_Strike | 2 | State 1 of the bind ring (D_0034C2F0[1]): hit tests at frames 0x38, 0x62, 0x94 (scale 0.2) and 0xC (0.4) with a sound on each hit, then state 2 (hold). |
@@ -2662,6 +2982,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0019EBC0` | Spell_EmitGyroRings | 2 | three ring particles (kind 0x17) at the spell on crossed axes (base, +90 degrees pitch, +90 degrees yaw) turning with the frame counter, each pulsing by its own sine and faded in over the first 60 frames |
 | `0019EFC0` | ring_cast_e_emit_core_glow | 0 | inherited from the handover, not reviewed |
 | `0019F158` | ring_cast_e_orbit_follow_a | 0 | inherited from the handover, not reviewed |
+| `0019F440` | TrackSpell_EmitOrbitSparks | 2 | The tracking spell update calls this routine to emit four rotating sparks whose orbit radius depends on the target distance. |
 | `0019F898` | TrackSpell_CheckTargetHit | 2 | Called by player_spell_track_update: 1 while the spell is outside frames 0x3D-0x2CF or its target spell is gone or unreachable, 2 when the two hit radii touch, else 0 (the body of player_w40_c_check_target_hit). |
 | `0019F958` | ring_cast_e_detonate_target | 0 | inherited from the handover, not reviewed |
 | `0019FA38` | ring_cast_e_orbit_follow_b | 0 | inherited from the handover, not reviewed |
@@ -2695,6 +3016,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A2528` | SkySpell_SpawnColumn | 1 | Called by the sky spell states; spawns one upright particle (kind 0x88) 600 below the given point, its height grown with the timer. |
 | `001A26E8` | player_w40_d_emit_beam_hit | 0 | inherited from the handover, not reviewed |
 | `001A2820` | PillarSpell_SpawnBurst | 1 | PillarSpell_Burst calls it once at timer 4 with the burst sounds; four expanding particles (kinds 0x8B, 0x1E) at the spell position and four random sparks (0x29) |
+| `001A2BE0` | PillarSpell_SpawnBeam | 2 | PillarSpell_Burst calls this twice with opposing angles to aim a beam from below the spell to a point on its perimeter and spawn two glows there. |
 | `001A2F58` | ring_cast_d_spawn_swirl_particle | 0 | inherited from the handover, not reviewed |
 | `001A3190` | ring_cast_d_spawn_pillar_burst | 0 | inherited from the handover, not reviewed |
 | `001A33B8` | ring_cast_d_spawn_aura_pulse | 0 | inherited from the handover, not reviewed |
@@ -2706,6 +3028,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A3F30` | ring_cast_h_snap_pos_to_ground_b | 0 | inherited from the handover, not reviewed |
 | `001A40A0` | ring_cast_h_spawn_rings_a | 0 | inherited from the handover, not reviewed |
 | `001A4710` | ring_cast_h_spawn_orb_a | 0 | inherited from the handover, not reviewed |
+| `001A47B0` | VortexSpell_EmitSpinningPair | 2 | The vortex charge handler emits particles 0x91 and 0x92 with opposite rotations and a sine-scaled height. |
 | `001A4BC8` | VortexSpell_SpawnSpark | 1 | Called by the vortex states; spawns one particle (kind 0x25) at a random point within 350 of the spell. |
 | `001A4DC0` | ring_cast_c_snap_target_to_ground | 0 | inherited from the handover, not reviewed |
 | `001A4E18` | ring_cast_c_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
@@ -2719,14 +3042,15 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001A6640` | ring_cast_c_snap_pos_floor | 0 | inherited from the handover, not reviewed |
 | `001A6AD8` | ring_cast_b_emit_charge_ring | 0 | inherited from the handover, not reviewed |
 | `001A6BA0` | ring_w50_g_update_orbit_pos | 0 | inherited from the handover, not reviewed |
+| `001A7000` | TargetSnareSpell_SpawnBeam | 3 | The snare effect supplies a start, rotation and target point to spawn a beam from palette nine when their separation reaches 50 units. |
 | `001A7418` | TargetSnareSpell_SpawnSpinRing | 1 | Called by TargetSnareSpell_Grow/Strike; spawns one particle (kind 0x8B) under the spell, turning with the frame counter, scaled by its arguments. |
 | `001A7CA8` | ring_cast_b_sync_target_pos | 0 | inherited from the handover, not reviewed |
 | `001A7CE0` | ring_cast_b_snap_pos_to_ground | 0 | inherited from the handover, not reviewed |
 | `001A7D78` | TargetSnareSpell_SpawnRings | 1 | Called by TargetSnareSpell_Strike; spawns four flat particles (kinds 0x94, 0x23) at the spell in palette colours 4 and 5. |
 | `001A8668` | TargetSnareSpell_SpawnSpark | 1 | Called by TargetSnareSpell_Strike; spawns one particle (kind 0x25) at a random point within 350 of the spell, 768 below it (as VortexSpell_SpawnSpark). |
-| `001A8888` | WaveSpell_OrbitPointPair | 2 | Same body as Spell_OrbitPointPair on the wave spell work (turns spin_a/spin_b, places two opposite points round the spell); called only by the wave spell states func_0019A4C0 and func_0019A7E8. |
+| `001A8888` | WaveSpell_OrbitPointPair | 2 | Same body as Spell_OrbitPointPair on the wave spell work (turns spin_a/spin_b, places two opposite points round the spell); called only by the wave spell states WaveSpell_Fly and WaveSpell_Gather. |
 | `001A8A00` | ring_cast_a_spawn_random_bolt | 0 | inherited from the handover, not reviewed |
-| `001A8B38` | WaveSpell_EmitBeam | 2 | Spell_EmitBeam with spell palette 9: a beam particle (0xB/0x2B) from one point to another when they are 50 or more apart; called by the wave spell state func_0019A4C0. |
+| `001A8B38` | WaveSpell_EmitBeam | 2 | Spell_EmitBeam with spell palette 9: a beam particle (0xB/0x2B) from one point to another when they are 50 or more apart; called by the wave spell state WaveSpell_Fly. |
 | `001A8C70` | Spell_EmitBoltBeam | 2 | Spell_EmitScaledBeam with palette 5: a beam particle scaled by a radius between two points 50 or more apart; called by ring_cast_a_spawn_random_bolt for its random bolts. |
 | `001A8DC8` | ring_w37_g_spawn_floor_ripple | 0 | inherited from the handover, not reviewed |
 | `001A91A8` | ring_cast_a_probe_max_height | 0 | inherited from the handover, not reviewed |
@@ -2749,7 +3073,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001ABB20` | FactionSpell_Init | 1 | Init table entry whose states are func_001ABBB8 (launch), func_001ABC48 (flight, blocked by target data flag 0x40) and func_001ABE20 (hit effect that calls effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
 | `001ABB70` | ring_cast_i_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `001ABBB8` | FactionSpell_Launch | 1 | State 0 of the faction spell: spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state with a 201-frame timer (as MissileSpell_Launch). |
-| `001ABC48` | FactionSpell_Fly | 2 | State 1 of the faction spell (state table D_0034C730): runs the move step and func_0017C738; flying it leaves a trail particle (0x1C) turning with the frame counter, on a hit unless the target data has flag 0x40 it plays sound 0x205 and starts state 2 for 121 frames, otherwise it ends. |
+| `001ABC48` | FactionSpell_Fly | 2 | State 1 of the faction spell (state table D_0034C730): runs the move step and Spell_CheckHits; flying it leaves a trail particle (0x1C) turning with the frame counter, on a hit unless the target data has flag 0x40 it plays sound 0x205 and starts state 2 for 121 frames, otherwise it ends. |
 | `001ABE20` | FactionSpell_RingTarget | 1 | State 2 of the faction spell: follows the target centre, draws a column of ring particles (0x17) over the target height that builds up and fades out over 120 frames, and calls effect_w29_b_set_spell_faction at frame 120. |
 | `001AC158` | FactionPillarSpell_Init | 1 | Init table entry whose states are func_001AC1F0 (launch), func_001AC280 (flight, blocked by target data flag 0x20) and func_001AC4C8 (pillar of particles on the target, effect_w29_b_set_spell_faction at frame 0x78): offsets and binds the spell, timer 10. |
 | `001AC1A8` | ring_cast_i_spell_c_update | 0 | inherited from the handover, not reviewed |
@@ -2759,6 +3083,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001AC938` | ring_w49_j_init_bound_spell | 0 | inherited from the handover, not reviewed |
 | `001AC988` | ring_w34_g_update_spell | 0 | inherited from the handover, not reviewed |
 | `001AC9D0` | BoundSpell_Launch | 1 | State 0 of the spell that ring_w49_j_init_bound_spell inits (state table D_0034C750): spawns cast effect 0xE at timer 10, then the 141-frame flight state with sound 0x1FB (as MissileSpell_Launch). |
+| `001ACA68` | BoundSpell_Fly | 2 | The bound spell checks hits in this movement state, enters the hold state on a damaging hit and takes state 3 on a blocked hit. |
 | `001AD0E8` | BoundSpell_Hold | 1 | state 2 of the bound spell (D_0034C750), entered from the flight state on a hit with timer 0x3D: starts a looping se at timer 0x3C with 16 sparks, holds 60 frames with a glow, at timer 1 stops the loop, plays se 0x1F8 and throws 6 floor sparks |
 | `001AD750` | ring_w49_j_emit_triple_ring | 0 | inherited from the handover, not reviewed |
 | `001AD8F0` | ring_cast_g_spell_a_init | 0 | inherited from the handover, not reviewed |
@@ -2771,13 +3096,14 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001AE440` | ring_cast_g_spell_b_init | 0 | inherited from the handover, not reviewed |
 | `001AE490` | ring_cast_g_spell_b_update | 0 | inherited from the handover, not reviewed |
 | `001AE4D8` | RankSpell_Launch | 1 | State 0 of the spell whose state table is D_0034C778 (init ring_cast_g_spell_b_init): spawns cast effect 0xE at timer 10, then plays sound 0x1F4 and starts the flight state for 101 frames (as FactionSpell_Launch) |
-| `001AE568` | RankSpell_Fly | 2 | State 1 of the spell of D_0034C778: runs the move step and func_0017C738, leaves a turning trail particle (0x1C) and two sparks (0x22); a 0x200 hit raises the target spell_rank to 600 through effect_w29_b_max_actor_rank, a hit then plays sound 0x205 and starts state 2 for 61 frames |
+| `001AE568` | RankSpell_Fly | 2 | State 1 of the spell of D_0034C778: runs the move step and Spell_CheckHits, leaves a turning trail particle (0x1C) and two sparks (0x22); a 0x200 hit raises the target spell_rank to 600 through effect_w29_b_max_actor_rank, a hit then plays sound 0x205 and starts state 2 for 61 frames |
+| `001AE7A0` | RankSpell_EncircleTarget | 2 | RankSpell_Fly enters this state on impact and the effect follows the target centre while spacing rings along its height. |
 | `001AEC58` | ring_cast_g_spell_c_init | 0 | inherited from the handover, not reviewed |
 | `001AED88` | LobSpell_Init | 1 | Init of a thrown spell: move speed 25, gravity 1, vertical speed 0, 300-frame timer; its update LobSpell_Fly sets the launch velocity at frame 300 and moves through the gravity step effect_spell_state_funcs[2] |
-| `001AEDB8` | LobSpell_Fly | 1 | Update of the thrown spell LobSpell_Init sets up: at frame 300 sets the launch velocity (ring_w33_a_set_launch_vel), moves through the gravity step effect_spell_state_funcs[2], ends with SE 0x1773 on landing or on a func_0017C738 hit, else spawns its trail particle (kind 0x8E) |
+| `001AEDB8` | LobSpell_Fly | 1 | Update of the thrown spell LobSpell_Init sets up: at frame 300 sets the launch velocity (ring_w33_a_set_launch_vel), moves through the gravity step effect_spell_state_funcs[2], ends with SE 0x1773 on landing or on a Spell_CheckHits hit, else spawns its trail particle (kind 0x8E) |
 | `001AEF18` | ring_w33_a_set_launch_vel | 0 | inherited from the handover, not reviewed |
 | `001AEF90` | BurstShotSpell_Init | 1 | Init of the spell updated by func_001AEFC0: gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer |
-| `001AEFC0` | BurstShotSpell_Update | 1 | Moves the spell through the gravity step effect_spell_state_funcs[2] and func_0017C738; at frame 120 spawns four sparks (kind 0xC) a quarter turn apart round it, sized by the burst scale set in BurstShotSpell_Init |
+| `001AEFC0` | BurstShotSpell_Update | 1 | Moves the spell through the gravity step effect_spell_state_funcs[2] and Spell_CheckHits; at frame 120 spawns four sparks (kind 0xC) a quarter turn apart round it, sized by the burst scale set in BurstShotSpell_Init |
 | `001AF2E8` | ring_w33_a_copy_particle_timer | 0 | inherited from the handover, not reviewed |
 | `001AF320` | ring_w49_b_burst_spell_update | 0 | inherited from the handover, not reviewed |
 | `001AF658` | ring_w33_a_init_beam_spell | 0 | inherited from the handover, not reviewed |
@@ -2785,9 +3111,10 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001AF6A0` | ring_w33_a_beam_charge_update | 0 | inherited from the handover, not reviewed |
 | `001AF730` | ring_w33_a_beam_fire_update | 0 | inherited from the handover, not reviewed |
 | `001AF870` | Spell_EmitChargeFlashes | 1 | Called by ring_w33_a_beam_charge_update with a point before an actor: at timer 0x46, 0x41 and 0x2D spawns the flash and ring particles (0x19, 0x17, 0x21) of the charge |
-| `001AFB30` | ring_w33_a_init_floor_spell | 0 | inherited from the handover, not reviewed |
+| `001AFB30` | GroundSpiral_Init | 3 | The initialiser paired with the ground spiral update binds the target, probes for a floor and sets the initial duration to 400 frames. |
+| `001AFBE0` | GroundSpiral_Update | 3 | The handler paired with GroundSpiral_Init moves along the ground, stops the looping sound when movement ends and spawns rising spirals at the current position. |
 | `001B0270` | ui_panel_c_init_wind_blade | 0 | inherited from the handover, not reviewed |
-| `001B0398` | WindBladeSpell_Update | 1 | Update between ui_panel_c_init_wind_blade and ui_panel_c_step_wind_blade (one retail unit): steps the blade with ui_panel_c_step_wind_blade, runs func_0017C738, grows the SpellWorkDrift scale by 0.1 and spawns a spinning particle (kind 4) |
+| `001B0398` | WindBladeSpell_Update | 1 | Update between ui_panel_c_init_wind_blade and ui_panel_c_step_wind_blade (one retail unit): steps the blade with ui_panel_c_step_wind_blade, runs Spell_CheckHits, grows the SpellWorkDrift scale by 0.1 and spawns a spinning particle (kind 4) |
 | `001B0510` | ui_panel_c_step_wind_blade | 0 | inherited from the handover, not reviewed |
 | `001B0600` | ui_panel_c_init_tornado | 0 | inherited from the handover, not reviewed |
 | `001B0650` | ui_panel_c_dispatch_tornado | 0 | inherited from the handover, not reviewed |
@@ -2805,7 +3132,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B3D80` | ui_panel_d_advance_pos | 0 | inherited from the handover, not reviewed |
 | `001B3E70` | ui_panel_d_init_spark_burst | 0 | inherited from the handover, not reviewed |
 | `001B42B0` | SparkShotSpell_Init | 1 | Init of the spell updated by func_001B42E0 (update table): gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer, as BurstShotSpell_Init |
-| `001B42E0` | SparkShotSpell_Update | 1 | Moves the spell through the gravity step and func_0017C738; at frame 120 spawns four sparks (kind 0xC) at random headings from its position, sized by the burst scale |
+| `001B42E0` | SparkShotSpell_Update | 1 | Moves the spell through the gravity step and Spell_CheckHits; at frame 120 spawns four sparks (kind 0xC) at random headings from its position, sized by the burst scale |
 | `001B4520` | ui_panel_d_init_pillar | 0 | inherited from the handover, not reviewed |
 | `001B4538` | ui_panel_d_update_pillar | 0 | inherited from the handover, not reviewed |
 | `001B4BE8` | ui_panel_d_init_core_orb | 0 | inherited from the handover, not reviewed |
@@ -2816,6 +3143,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B5298` | ui_w32_f_spell_a_init | 0 | inherited from the handover, not reviewed |
 | `001B52F0` | ui_w32_f_spell_a_update | 0 | inherited from the handover, not reviewed |
 | `001B5568` | ui_w32_f_spell_b_init | 0 | inherited from the handover, not reviewed |
+| `001B55E8` | CrawlSpell_Update | 3 | Calls CrawlSpell_Move, tests for hits and emits timed particle groups according to the movement result and frame counter. |
+| `001B5C68` | CrawlSpell_Move | 2 | The crawl spell calls this step to move along its rotation, probe the floor and distinguish ground contact from leaving the height range. |
 | `001B5E68` | ui_panel_a_release_effect | 0 | inherited from the handover, not reviewed |
 | `001B6288` | HeldOrbSpell_Init | 1 | Init of the spell updated by HeldOrbSpell_Update: offsets it forward, binds the target, 200-frame timer, sets flag 0x10000 |
 | `001B62E8` | HeldOrbSpell_Update | 1 | Holds the orb in front of its owner (ui_w36_j_spell_align_to_target) scaled by the charge at work 0x4C; at full charge it flies and spawns kind 0x10 on impact (ui_w36_j_spell_spawn_impact); at zero it ends |
@@ -2825,7 +3154,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B74F0` | ui_panel_a_step_flame_orb | 0 | inherited from the handover, not reviewed |
 | `001B75E0` | ui_panel_a_init_bolt | 0 | inherited from the handover, not reviewed |
 | `001B77B8` | StarShotSpell_Init | 1 | Init of the spell updated by func_001B77E8 (update table): gravity 0.16, burst scale 1, vertical speed 0, 120-frame timer |
-| `001B77E8` | StarShotSpell_Update | 1 | Moves the spell through the gravity step and func_0017C738; at frame 120 spawns eight sparks (kind 0xC) an eighth turn apart round it, sized by the burst scale |
+| `001B77E8` | StarShotSpell_Update | 1 | Moves the spell through the gravity step and Spell_CheckHits; at frame 120 spawns eight sparks (kind 0xC) an eighth turn apart round it, sized by the burst scale |
 | `001B7B10` | ui_w35_e_noop_a | 0 | inherited from the handover, not reviewed |
 | `001B7B18` | ui_w35_e_noop_b | 0 | inherited from the handover, not reviewed |
 | `001B7B20` | ui_w35_e_noop_c | 0 | inherited from the handover, not reviewed |
@@ -2887,6 +3216,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001B9DB0` | ui_menu_effect_calc_pulse_scale | 0 | inherited from the handover, not reviewed |
 | `001B9E88` | ui_w36_j_spell_spawn_impact | 0 | inherited from the handover, not reviewed |
 | `001B9F20` | ui_w36_j_spell_align_to_target | 0 | inherited from the handover, not reviewed |
+| `001BA848` | Player_DrawDamageFlash | 3 | Draws a red fullscreen overlay with alpha derived from the damage timer, applies the camera kick and decrements the timer. |
 | `001BA920` | Player_PoisonWobble | 2 | Its only caller runs it while status_timers[0] (poison) is nonzero; it rolls the camera on a 128-frame cycle of that timer, takes 2 HP at each peak and tints the screen |
 | `001BAAA8` | ui_w28_j_draw_pulse_yellow | 0 | inherited from the handover, not reviewed |
 | `001BAB00` | ui_w28_j_draw_pulse_magenta | 0 | inherited from the handover, not reviewed |
@@ -2909,6 +3239,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BBD78` | Stage_PushOverlayQueue | 2 | inserts kind + 1 at the front of GameWork.overlay_queue, moving it up if present, else shifting the others down; stage_shift_overlay_queue removes from the same queue |
 | `001BBEB8` | player_award_enemy_exp | 0 | inherited from the handover, not reviewed |
 | `001BBF40` | Player_GainExp | 3 | adds exp (x1.2 with mode flag 0x400), levels up while the gain reaches next_exp (level_exp_table): max HP/MP and element levels grow, Level up! message once |
+| `001BC318` | RingForge_RollFromTrios | 3 | The forge screen passes six orb slots and this routine rolls one magic kind from each group of three before choosing the ring ID. |
+| `001BC810` | RingForge_RollFromPool | 3 | The combine screen passes six orb slots and this routine draws twice from their combined weights and returns the resulting ring ID. |
 | `001BCBF0` | craft_roll_variant | 0 | inherited from the handover, not reviewed |
 | `001BCCF8` | player_add_hp | 0 | inherited from the handover, not reviewed |
 | `001BCD30` | player_add_mp | 0 | inherited from the handover, not reviewed |
@@ -2916,11 +3248,13 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BCDA0` | Script_InitVms | 3 | points every script VM at the given code, clears its script id and first command, resets the run counter and rebinds the variable tables |
 | `001BCE20` | Script_StartVm | 3 | Takes the first VM with no script, sets its target and script id, walks the code to the 0x190 label whose operand is the id and clears its 16 commands; returns the VM index (callers start stage and model scripts with it). |
 | `001BCF48` | script_vm_is_active | 0 | inherited from the handover, not reviewed |
+| `001BCF68` | Script_FindFreeCommandSlot | 3 | Scans the VM command array for the first zero opcode and sets the overflow flag and returns slot zero when all sixteen are occupied. |
 | `001BCFB0` | script_vm_skip_op | 0 | inherited from the handover, not reviewed |
 | `001BD158` | Script_RunVmCommands | 3 | Calls every non-paused command of a VM (opcode without bit 0x8000) through the three opcode handler tables and returns how many commands are active. |
 | `001BD258` | save_w41_a_update_slots | 0 | inherited from the handover, not reviewed |
 | `001BD370` | save_w41_a_step_vm | 0 | inherited from the handover, not reviewed |
 | `001BD4C0` | Script_EvalCondition | 3 | evaluates the count comparisons of a script condition (float when either operand has type 6), joins them with or (mode 0) or and, stores the code pointer and returns the jump offset when false |
+| `001BD790` | Script_EvalAssignment | 3 | Opcode 0x196 evaluates the terms of an integer or float expression and writes the result into one of three variable destinations. |
 | `001BDAC0` | Script_ReadOperand | 3 | decodes one operand word by its low byte: immediate, or a table/local/global variable read; sets the VM error flag otherwise |
 | `001BDB88` | save_w41_a_read_table_var | 0 | inherited from the handover, not reviewed |
 | `001BDC08` | save_w41_a_read_global_var | 0 | inherited from the handover, not reviewed |
@@ -2973,7 +3307,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BF238` | save_w32_i_set_clock_pause | 0 | inherited from the handover, not reviewed |
 | `001BF260` | save_w45_f_set_fov_scale | 0 | inherited from the handover, not reviewed |
 | `001BF418` | ScriptOp_RestoreStageColors | 2 | Copies stage_fog_color back into stage_control and rebuilds the four GS clear RGBAQ words from stage_clear_color, both filled at stage load by func_00118FF8. |
-| `001BF290` | Script_SetFogColor | 2 | writes args[0..2] as the RGB of the four GS clear RGBAQ registers and StageFog red/green/blue |
+| `001BF290` | Script_SetFogColor | 2 | writes args[0..2] as the RGB of the four GS clear RGBAQ registers and the three fog colour channels in StageSettings |
 | `001BF590` | script_op_set_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF5B0` | script_op_reset_fog_range | 0 | inherited from the handover, not reviewed |
 | `001BF688` | ScriptOp_GetCameraDistanceSq | 3 | Writes the squared XZ distance from game_camera to the point in its first and third arguments to its output argument. |
@@ -3020,8 +3354,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C14C0` | save_card_b_eval_cos | 0 | inherited from the handover, not reviewed |
 | `001C1560` | save_card_b_cd_init | 0 | inherited from the handover, not reviewed |
 | `001C1580` | save_card_b_cd_search_file | 0 | inherited from the handover, not reviewed |
-| `001C15D0` | save_card_b_cd_seek_entry | 0 | inherited from the handover, not reviewed |
-| `001C1610` | save_card_b_cd_seek_last | 0 | inherited from the handover, not reviewed |
+| `001C15D0` | CdArchive_SeekEntry | 3 | Adds the archive base and directory length to the indexed entry sector before calling sceCdSeek. |
+| `001C1610` | CdArchive_SeekSector | 3 | Sound_PlayStreamedChunk passes an absolute sector obtained from the voice file and the stream offset table, and this routine forwards it to sceCdSeek. |
 | `001C1630` | save_card_b_cd_read_header | 0 | inherited from the handover, not reviewed |
 | `001C16C0` | CdArchive_ReadEntry | 3 | sets the busy count and active entry, calls sceCdRead at the archive base LSN plus entry offset for the entry sector count into the buffer, optionally sceCdSync then clears the busy state |
 | `001C17D0` | CdArchive_PollSync | 0 | inherited from the handover, not reviewed |
@@ -3038,6 +3372,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C2440` | McSave_Noop | 0 | inherited from the handover, not reviewed |
 | `001C2B10` | McSave_PickSlot | 2 | State 2 of McSave_UpdateScreen: polls the slot menu, stores choice - 1 as active_slot and in load mode refuses a slot whose slot_to_dir is -1 (empty) |
 | `001C2BB8` | McSave_ConfirmSlot | 3 | Draws the Save?/Load?/Overwrite? box with a Yes/No cursor; Yes returns state 4 (the save or load), No or cancel return state 2 (the slot list) |
+| `001C2FC8` | McSave_CreateSlotDirectory | 3 | When the active slot has no directory it formats the numbered save path and returns the request status from sceMcMkdir. |
 | `001C3030` | McSave_OpenWriteFile | 0 | inherited from the handover, not reviewed |
 | `001C3060` | McSave_OpenReadFile | 0 | inherited from the handover, not reviewed |
 | `001C3090` | McSave_WriteFile | 0 | inherited from the handover, not reviewed |
@@ -3058,6 +3393,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C47C0` | McSave_DrawColoredPromptBox | 0 | inherited from the handover, not reviewed |
 | `001C4838` | SaveData_PackBuffer | 3 | zeroes stage_asset_buf_a and copies into it the same game state arrays SaveData_UnpackBuffer restores, then sets the valid byte; called by the save state before the file write |
 | `001C49D0` | SaveData_UnpackBuffer | 0 | inherited from the handover, not reviewed |
+| `001C4B40` | McSave_BuildIconSys | 3 | Prepares the icon.sys header, title with save slot and level, lighting, colours and three filenames in the buffer passed to McSave_WriteFile. |
 | `001C4DF0` | McSave_CallbackStubA | 0 | inherited from the handover, not reviewed |
 | `001C4DF8` | McSave_CallbackStubB | 0 | inherited from the handover, not reviewed |
 | `001C4E00` | McSave_UpdateUnformat | 2 | one frame of the unformat session: runs McSave_RunUnformat while current_op is 0, polls sceMcSync, returns -1 once the unformat finished |
@@ -3086,7 +3422,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C5EC8` | Movie_SendToIop | 0 | inherited from the handover, not reviewed (handover note: DMAs PCM block from EE to IOP memory via SIF) |
 | `001C5F40` | MovieDisplay_Init | 0 | inherited from the handover, not reviewed (handover note: configures GS dual-field movie display environment) |
 | `001C6158` | MovieDisplay_Delete | 0 | inherited from the handover, not reviewed (handover note: no-op movie display destructor) |
-| `001C6160` | MovieDisplay_BuildFieldPackets | 0 | inherited from the handover, not reviewed (handover note: builds GS GIF/DMA field packets for decoded movie frame) |
+| `001C6160` | MovieDisplay_BuildFieldPackets | 3 | Builds the two GS field packets for a decoded movie picture, uploading its 16-by-16 macroblocks on the first field and selecting the sprite texture rectangle for each field. |
 | `001C64F8` | MovieDisplay_ShowField | 0 | inherited from the handover, not reviewed (handover note: switches displayed movie field framebuffer) |
 | `001C6530` | MovieDisplay_Clear | 0 | inherited from the handover, not reviewed (handover note: clears both GS movie field framebuffers to solid color) |
 | `001C6660` | GsPacket_AddTexturedSprite | 0 | inherited from the handover, not reviewed (handover note: adds textured sprite PRIM/UV/XYZ2 commands) |
@@ -3146,7 +3482,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C8120` | MovieStream_IsStampAt | 0 | inherited from the handover, not reviewed (handover note: checks whether a queued timestamp spans stream offset) |
 | `001C81C0` | MovieStream_TrimStamps | 0 | inherited from the handover, not reviewed (handover note: evicts or shortens overwritten timestamps) |
 | `001C8388` | MovieStream_PutStamp | 0 | inherited from the handover, not reviewed (handover note: queues PTS/DTS timestamp for incoming video stream span) |
-| `001C8460` | MovieStream_GetStamp | 0 | inherited from the handover, not reviewed (handover note: pops active PTS/DTS timestamp matching IPU read position) |
+| `001C8460` | MovieStream_GetStamp | 3 | The MPEG timestamp callback asks this routine for the presentation and decode times of the queued region containing the current IPU read position. |
 | `001C8600` | MovieOut_Init | 0 | inherited from the handover, not reviewed (handover note: initializes decoded movie picture output ring) |
 | `001C8648` | MovieOut_Delete | 0 | inherited from the handover, not reviewed (handover note: no-op output ring destructor) |
 | `001C8650` | MovieOut_Reset | 0 | inherited from the handover, not reviewed (handover note: resets movie output ring counters) |
@@ -3181,7 +3517,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001C8D58` | Movie_OnMpegTimeStamp | 0 | inherited from the handover, not reviewed (handover note: libmpeg timestamp callback returning current PTS/DTS) |
 | `001C8DA0` | MovieVideo_CopyTwoAreas | 0 | inherited from the handover, not reviewed (handover note: copies split source buffers into split ring buffers) |
 | `001C8ED0` | Movie_PumpAudio | 0 | inherited from the handover, not reviewed (handover note: forwards waiting movie PCM samples to IOP audio) |
+| `001C8EE0` | DebugPage_RunMode | 3 | Dispatches the stage model walk and light or fog tuning pages by mode, switching the active tuning page on controller input. |
 | `001C92D0` | DebugPage_TuneLightMatrix | 3 | pad arrows rotate the 4x4 debug_tune_mask; held 0x1000/0x4000 add/subtract 0.001 to each selected element of D_001F5880, the matrix LightMatrix_BuildScaled copies |
+| `001C9680` | DebugPage_TuneFog | 3 | The pad moves the debug cursor mask and adjusts the selected fog distances, colours and culling range before updating both clear buffers. |
 | `001C9B18` | Vector_Copy | 3 | One lq/sq quadword copy from src to dst. |
 | `001C9B28` | Vector_CopyQuadword | 3 | One lq/sq quadword copy from src to dst, a second copy of Vector_Copy. |
 | `001C9B38` | Vu0_LoadMatrix | 3 | lqc2 of four rows into vf1-vf4, the matrix the projection functions of the unit multiply by. |

@@ -1,8 +1,8 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "game_work.h"
 #include "sdk/libvu0.h"
+#include "game/collision.h"
 #include "game/core.h"
 #include "game/gfx.h"
 #include "game/input.h"
@@ -12,7 +12,248 @@
 #include "game/ring.h"
 #include "game/ui.h"
 
-INCLUDE_ASM(func_001245A8);
+void Player_FindInteractionTarget(void) {
+    f32 eye[4];
+    Vec4 direction;
+    sceVu0FMATRIX rot;
+    ModelInstance *model;
+    ModelInstance *next_model;
+    ActorInfo *info;
+    ModelHmdHeader *hmd;
+    ModelHmdCursor strip;
+    ModelHmdEntry *entry;
+    ItemDrop *drop;
+    sceVu0FVECTOR *src;
+    sceVu0FVECTOR *dst;
+    f32 yaw;
+    f32 pitch;
+    f32 hit_distance;
+    f32 reach;
+    f32 angle;
+    f32 dy;
+    f32 height_limit;
+    s32 prop_count;
+    s32 item_count;
+    s32 active_side;
+    s32 actor_count;
+    s32 remaining;
+    s32 triangles;
+    s32 i;
+
+    direction = D_00354380;
+    yaw = PI - game_camera.rot[1];
+    pitch = game_camera.rot[0];
+    hit_distance = player_render_work.cam_dist;
+    reach = hit_distance;
+    active_side = game_work_state.alt_tex_table_active;
+    if (PI < yaw) {
+        yaw -= TWO_PI;
+    }
+
+    if (yaw < -PI) {
+        yaw += TWO_PI;
+    }
+
+    sceVu0RotMatrixX(rot, identity_matrix, pitch);
+    sceVu0RotMatrixY(rot, rot, -yaw);
+    Vector_Copy(eye, game_camera.pos);
+    Vector_ApplyMatrix(&direction, rot, &direction);
+    model = stage_actor_model_slots;
+    prop_count = stage_control->prop_count;
+    actor_count = stage_control->active_slots;
+    item_count = stage_control->item_count;
+    for (i = 0; i < actor_count; i++, model++) {
+        info = model->info;
+        if (info->interaction_script_id == 0) {
+            continue;
+        }
+
+        if (model->flags & 4) {
+            continue;
+        }
+
+        if (model->flags & 1) {
+            continue;
+        }
+
+        if (!(model->flags & 0x100)) {
+            if (model->flags & 2) {
+                continue;
+            }
+        }
+
+        if ((info->unk_34 & 1) != active_side) {
+            continue;
+        }
+
+        if (Model_IsBeyondRangeXZ(model, eye, reach + model->radius) != 0) {
+            continue;
+        }
+
+        COLLISION_HIT = 0;
+        Collision_TestSegmentCylinder(
+                model->pos, eye, direction.vec, model->radius, model->height, hit_distance);
+        if (COLLISION_RESULT->hit != 0) {
+            hit_distance = COLLISION_DISTANCE;
+            player_render_work.interaction_target = model;
+        }
+    }
+
+    model = stage_prop_model_slots;
+    for (i = 0; i < prop_count; model = next_model, i++) {
+        next_model = model + 1;
+        if (model->info->interaction_script_id == 0) {
+            continue;
+        }
+
+        if (model->flags & 1) {
+            continue;
+        }
+
+        if (model->flags & 2) {
+            continue;
+        }
+
+        hmd = model->hmd_data;
+        if (hmd == NULL) {
+            continue;
+        }
+
+        if ((model->info->unk_34 & 1) != active_side) {
+            continue;
+        }
+
+        if (Model_IsBeyondRangeXZ(model, eye, reach + hmd->radius) != 0) {
+            continue;
+        }
+
+        Vu0_LoadMatrix(model->world_mat);
+        dst = COLLISION_VERTS;
+        remaining = hmd->vert_count;
+        src = hmd->verts;
+        do {
+            VU0_APPLY_LOADED_MATRIX(dst, src);
+            src++;
+            dst++;
+            remaining--;
+        } while (remaining != 0);
+
+        remaining = hmd->group_count;
+        strip.group = hmd->groups;
+        remaining--;
+        while (remaining != -1) {
+            entry = strip.group->entries;
+            triangles = strip.group->entry_count - 2;
+            triangles--;
+            while (triangles != -1) {
+                COLLISION_HIT = 0;
+                Collision_TestRayTriangle(entry[0].target, entry[1].target, entry[2].target, eye,
+                        direction.vec, hit_distance);
+                if (COLLISION_RESULT->hit != 0) {
+                    hit_distance = COLLISION_DISTANCE;
+                    player_render_work.interaction_target = model;
+                }
+
+                triangles--;
+                entry++;
+            }
+
+            strip.entry = entry + 2;
+            remaining--;
+        }
+    }
+
+    height_limit = player_render_work.height + 50.0f;
+    model = stage_item_model_slots;
+    for (i = 0; i < item_count; i++, model++) {
+        if (model->flags & 1) {
+            continue;
+        }
+
+        if ((model->info->unk_34 & 1) != active_side) {
+            continue;
+        }
+
+        if (model->info->flags.fields.unk_05 != 0 && !(game_work_state.mode_flags & 0x1000)) {
+            continue;
+        }
+
+        if (!(Vec_DistanceXZ(eye, model->pos) < player_render_work.cam_dist)) {
+            continue;
+        }
+
+        dy = player_render_work.eye_height_offset - model->pos[1];
+        if (!(-50.0f < dy)) {
+            continue;
+        }
+
+        if (!(dy < height_limit)) {
+            continue;
+        }
+
+        angle = Vec_AngleXZ(eye, model->pos) - game_camera.rot[1];
+        if (PI < angle) {
+            angle -= TWO_PI;
+        }
+
+        if (angle < -PI) {
+            angle += TWO_PI;
+        }
+
+        if (!(0.0f < angle)) {
+            angle = -angle;
+        }
+
+        if (angle < 1.0f) {
+            player_render_work.pickup_index = i;
+            player_render_work.interaction_target = model;
+        }
+    }
+
+    if (player_render_work.pickup_source == 0xFF) {
+        return;
+    }
+
+    drop = item_drops;
+    for (i = 0; i < 128; i++, drop++) {
+        if (drop->active == 0) {
+            continue;
+        }
+
+        model = drop->model;
+        if (!(Vec_DistanceXZ(eye, model->pos) < player_render_work.cam_dist)) {
+            continue;
+        }
+
+        dy = player_render_work.eye_height_offset - model->pos[1];
+        if (!(-20.0f < dy)) {
+            continue;
+        }
+
+        if (!(dy < height_limit)) {
+            continue;
+        }
+
+        angle = Vec_AngleXZ(eye, model->pos) - game_camera.rot[1];
+        if (PI < angle) {
+            angle -= TWO_PI;
+        }
+
+        if (angle < -PI) {
+            angle += TWO_PI;
+        }
+
+        if (!(0.0f < angle)) {
+            angle = -angle;
+        }
+
+        if (angle < 1.0f) {
+            player_render_work.interaction_target = model;
+            player_render_work.pickup_source = 1;
+            player_render_work.pickup_index = i;
+        }
+    }
+}
 
 s32 Player_UpdateItemPickup(void) {
     f32 eye[4];
@@ -31,10 +272,10 @@ s32 Player_UpdateItemPickup(void) {
 
     (void)reserved;
     goal = D_00354380;
-    if (player_render_work.unk_161 != 0) {
-        model = item_drops[player_render_work.unk_160].model;
+    if (player_render_work.pickup_source != 0) {
+        model = item_drops[player_render_work.pickup_index].model;
     } else {
-        model = &stage_item_model_slots[player_render_work.unk_160];
+        model = &stage_item_model_slots[player_render_work.pickup_index];
     }
 
     id = model->info->item_id;
@@ -57,7 +298,7 @@ s32 Player_UpdateItemPickup(void) {
         hold_lift = 0.0f;
     }
 
-    if (player_render_work.unk_162 == 1) {
+    if (player_render_work.pickup_frame == 1) {
         id = model->info->item_id;
         if (id < 200) {
             HudMessage_AddPrefixed(item_info_table[id].name, 0x777);
@@ -70,9 +311,9 @@ s32 Player_UpdateItemPickup(void) {
         }
     }
 
-    if (player_render_work.unk_162 >= 5 && player_render_work.unk_162 != 50 &&
+    if (player_render_work.pickup_frame >= 5 && player_render_work.pickup_frame != 50 &&
             (pad_buttons_held & 0x4000) && (pad_buttons_pressed & 0x4000)) {
-        player_render_work.unk_162 = 50;
+        player_render_work.pickup_frame = 50;
     }
 
     yaw = PI - game_camera.rot[1];
@@ -89,7 +330,7 @@ s32 Player_UpdateItemPickup(void) {
     sceVu0RotMatrixY(view, view, -yaw);
     Vector_Copy(eye, game_camera.pos);
     Vector_ApplyMatrix(&goal, view, &goal);
-    if (player_render_work.unk_162 < 30) {
+    if (player_render_work.pickup_frame < 30) {
         Vector_Scale(&goal, &goal, hold_distance);
         Vector_Add(&goal, &goal, eye);
         goal.vec[1] += hold_lift;
@@ -111,8 +352,8 @@ s32 Player_UpdateItemPickup(void) {
         }
 
         model->rot[1] = model->rot[1] + turn * 0.0625f;
-        player_render_work.unk_162++;
-    } else if (player_render_work.unk_162 == 50) {
+        player_render_work.pickup_frame++;
+    } else if (player_render_work.pickup_frame == 50) {
         Vector_Scale(&goal, &goal, -120.0f);
         Vector_Add(&goal, &goal, eye);
         turn = game_camera.rot[1] + PI;
@@ -170,7 +411,7 @@ s32 Player_UpdateItemPickup(void) {
     sceVu0DivVectorXYZ(&goal, &goal, 16.0f);
     Vector_Copy(eye, item_pos);
     Vector_Add(item_pos, item_pos, &goal);
-    if (player_render_work.unk_162 < 50) {
+    if (player_render_work.pickup_frame < 50) {
         return 0;
     }
 
@@ -199,12 +440,12 @@ s32 Player_UpdateItemPickup(void) {
                 }
             }
 
-            if (player_render_work.unk_161 != 0) {
-                item_drops[player_render_work.unk_160].active = 0;
+            if (player_render_work.pickup_source != 0) {
+                item_drops[player_render_work.pickup_index].active = 0;
             } else {
                 model->flags |= 1;
-                stage_field_state_b[current_stage_id][player_render_work.unk_160 >> 3] |=
-                        1 << (player_render_work.unk_160 & 7);
+                stage_field_state_b[current_stage_id][player_render_work.pickup_index >> 3] |=
+                        1 << (player_render_work.pickup_index & 7);
             }
 
             return 1;

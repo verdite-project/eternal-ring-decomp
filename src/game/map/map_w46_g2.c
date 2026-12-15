@@ -6,7 +6,6 @@
 #include "game/entity.h"
 
 extern void guardian_entity_step(void *ctrl);
-extern void map_w35_j_check_target_in_sight(void *ctrl, void *hit);
 
 void map_w46_g_guardian_init(ActorCtrl *ctrl) {
     ModelInstance *actor;
@@ -20,11 +19,11 @@ void map_w46_g_guardian_init(ActorCtrl *ctrl) {
     ctrl->on_update = GuardianLeaper_Update;
     ctrl->on_hit_b = ctrl->on_hit_a = map_zone_b_on_hit;
     ctrl->on_damage = map_zone_b_on_die;
-    ctrl->on_default_mode = map_w35_j_can_react_a;
+    ctrl->on_weapon_hit = Guardian_CheckWeaponHit;
     ctrl->on_check_guard = map_w35_j_can_react_b;
     ctrl->on_alert = map_w35_j_check_target_in_sight;
-    if (actor->clip_dist == 0.0f) {
-        actor->clip_dist = 1500.0f;
+    if (actor->limits.clip_dist == 0.0f) {
+        actor->limits.clip_dist = 1500.0f;
     }
 
     ACTOR_AUX(ctrl, ActorAuxSfx)->sfx_params[0][1] = 0x3A;

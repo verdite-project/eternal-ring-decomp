@@ -21,6 +21,6 @@ void gfx_w28_c_draw_center_flash_quad(void) {
     verts[1].pad = 0;
     verts[0].pad = 0;
     sceGsSyncPath(0, 0);
-    func_00108A18(color, verts, 0x20034000U);
+    GifPrim_DrawSolidSprite(color, verts, 0x20034000U);
     sceGsSyncPath(0, 0);
 }

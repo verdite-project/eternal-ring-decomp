@@ -1,9 +1,4 @@
-/*
- * func_00109FD8 (0x109FD8): near 57 of 342 (aligned).
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- * Needs func_00109FD8.headers.diff applied (strip records, screen-vertex buffers, VU0 macros).
- */
+/* See func_00109FD8.md and func_00109FD8.headers.diff for the shared vertex loop. */
 #include "common.h"
 #include "actor.h"
 #include "ee_cache.h"
@@ -14,15 +9,15 @@
 #include "sdk/libgraph.h"
 #include "sdk/libvu0.h"
 
-s32 func_00109FD8(ModelInstance *model, f32 *color) {
+void func_00109FD8(ModelInstance *model, f32 *color) {
     sceVu0IVECTOR color_int;
     sceVu0FVECTOR fog_near;
     sceVu0FVECTOR fog_far;
     GifQword tex_tag;
+    /* Retail reserves a matrix between the GIF tags without reading it. */
     sceVu0FMATRIX unused;
     GifQword tag;
     s32 i;
-    Bone *bone;
     ModelPartDef *part;
     sceVu0IVECTOR *screen;
     sceVu0FVECTOR *point;
@@ -30,15 +25,18 @@ s32 func_00109FD8(ModelInstance *model, f32 *color) {
     s32 count;
     s32 near;
     s32 clipped;
-    ModelStripHeader *strip;
-    ModelStripVert *src;
+    ModelStripCursor strip;
+    ModelStripCursor src;
     GifCursor dst;
     s32 strip_count;
-    s32 n;
+    s32 remaining;
     s32 adc;
-    sceVu0IVECTOR *v;
+    GsST st;
+    const GsST *uv;
+    ModelStripVertex *current;
     GifQword **bufs;
 
+    (void)unused;
     Vector_ToInt(color_int, color);
     tag.words[2] = 0x412;
     tex_tag.words[0] = 0x8003;
@@ -74,6 +72,7 @@ s32 func_00109FD8(ModelInstance *model, f32 *color) {
             } else if (screen[0][3] > 0xFF0) {
                 screen[0][3] = 0xFF0;
             }
+
             if ((u32)screen[1][2] > 0xFFFFFF || ((screen[1][0] | screen[1][1]) & 0xFFFF0000)) {
                 screen[1][3] |= 0x8000;
                 clipped++;
@@ -83,6 +82,7 @@ s32 func_00109FD8(ModelInstance *model, f32 *color) {
             } else if (screen[1][3] > 0xFF0) {
                 screen[1][3] = 0xFF0;
             }
+
             if ((u32)screen[2][2] > 0xFFFFFF || ((screen[2][0] | screen[2][1]) & 0xFFFF0000)) {
                 screen[2][3] |= 0x8000;
                 clipped++;
@@ -92,6 +92,7 @@ s32 func_00109FD8(ModelInstance *model, f32 *color) {
             } else if (screen[2][3] > 0xFF0) {
                 screen[2][3] = 0xFF0;
             }
+
             screen += 3;
             point += 3;
         } while (--count != 0);
@@ -107,6 +108,7 @@ s32 func_00109FD8(ModelInstance *model, f32 *color) {
             } else if (screen[0][3] > 0xFF0) {
                 screen[0][3] = 0xFF0;
             }
+
             screen++;
             point++;
         }
@@ -115,48 +117,55 @@ s32 func_00109FD8(ModelInstance *model, f32 *color) {
             continue;
         }
 
-        strip = part->strips;
         strip_count = part->strip_count;
+        strip.head = part->strips;
         bufs = gif_packet_bufs;
         do {
             dst.qw = bufs[gif_packet_index];
             adc = 0;
-            if (D_0035B940 != *(u64 *)&strip->tex0) {
+            if (model_strip_tex0 != strip.head->tex0.word) {
                 *dst.qw++ = tex_tag;
-                dst.pair[1].data = *(u64 *)&strip->tex0;
+                dst.pair[1].data = strip.head->tex0.word;
                 dst.pair[1].reg = GS_REG_TEX0_2;
-                dst.pair[0].data = strip->tex1;
+                dst.pair[0].data = strip.head->tex1;
                 dst.pair[0].reg = GS_REG_TEX1_2;
                 dst.pair[2].data = 0;
                 dst.pair[2].reg = GS_REG_CLAMP_2;
                 dst.pair += 3;
-                D_0035B940 = *(u64 *)&strip->tex0;
+                model_strip_tex0 = strip.head->tex0.word;
             }
 
-            n = strip->tri_count;
-            tag.words[0] = n | 0x8000;
-            tag.words[1] = ((strip->prim & 0x7FF) << 15) | 0x30004000 | 0x1100000;
-            src = (ModelStripVert *)(strip + 1);
+            remaining = strip.head->tri_count;
+            tag.words[0] = remaining | 0x8000;
+            tag.words[1] = ((strip.head->prim & 0x7FF) << 15) | 0x30004000 | 0x1100000;
+            src.head = strip.head + 1;
             *dst.qw++ = tag;
             VU0_LOAD_STRIP_COLOR(color_int);
             do {
-                EE_PREFETCH(0, src + 1);
-                v = &SPR_SCREEN_VERTS[src->vert_index];
-                VU0_LOAD_STRIP_POS(v);
-                dst.strip_vert->st = src->st;
+                current = src.vert;
+                EE_PREFETCH(0, current + 1);
+                uv = &current->st;
+                screen = &SPR_SCREEN_VERTS[current->vert_index];
+                VU0_LOAD_STRIP_POS(screen);
+                /* Reading ST through the cursor keeps its address separate from the load. */
+                src.st = uv;
+                st = *src.st;
+                src.vert = current;
                 VU0_STORE_STRIP_VERTEX(dst.strip_vert);
-                adc = ((adc << 1) & 7) | (((*v)[3] & 0x8000) >> 15);
+                dst.strip_vert->st = st;
+                adc = ((adc << 1) & 7) | (((*screen)[3] & 0x8000) >> 15);
                 if (adc != 0) {
                     dst.strip_vert->xyz[3] |= 0x8000;
                 }
 
                 dst.strip_vert->q = 1.0f;
-                src++;
+                src.vert++;
                 dst.strip_vert++;
-            } while (--n != 0);
+            } while (--remaining != 0);
 
-            strip = (ModelStripHeader *)src;
-            GifDma_SendSprChain((u32)gif_packet_bufs[gif_packet_index], dst.qw - gif_packet_bufs[gif_packet_index]);
+            strip = src;
+            GifDma_SendSprChain((uptr)gif_packet_bufs[gif_packet_index],
+                    dst.qw - gif_packet_bufs[gif_packet_index]);
             gif_packet_index = gif_packet_index == 0;
         } while (--strip_count != 0);
     }

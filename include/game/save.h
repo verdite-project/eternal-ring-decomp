@@ -41,6 +41,12 @@ typedef struct {
     /* 8-aligned in retail: tests of both slot_has_data bytes load them as one doubleword */
 } __attribute__((aligned(8))) McSaveWork;
 
+/* The directory lookup also returns its intermediate address when a save exists. */
+typedef union {
+    uptr addr;
+    s32 *entry;
+} McSlotDirectoryAddress;
+
 /* The save data image in stage_asset_buf_a: copies of the game state arrays, written to and
    read from the memory card file, and a flag set once it was filled. */
 typedef struct {
@@ -50,7 +56,7 @@ typedef struct {
     u32 game_work[0x140];
     u32 field_state_a[0x640];
     u32 field_state_b[0x190];
-    u32 field_state_c[0x320];
+    StageEntitySpawnFlags entity_spawn_flags;
     u32 camera_anchor[0x10];
     u32 map_state_a[0x1400];
     u32 map_state_b[0x1400];
@@ -63,11 +69,13 @@ typedef struct {
 } SavePackBuffer;
 
 extern McSaveWork mc_save_work;
+extern char mc_icon_title[68];
 /* the area names shown in the save slot list, indexed by the area number of a save's title */
 extern char area_names[][32];
 
 void save_card_b_cd_init(void);
-void save_card_b_cd_seek_entry(s32 entry_index);
+void CdArchive_SeekEntry(s32 entry_index);
+void CdArchive_SeekSector(s32 sector);
 s32 McSave_ShowFormatFailed(void);
 s32 McSave_ShowLoadFailed(void);
 s32 McSave_ShowNoSavedData(void);
@@ -92,6 +100,7 @@ s32 save_ui_a_calc_accel_frames(f32 step, f32 target_dist);
 s32 save_ui_a_signf(f32 value);
 f32 save_ui_a_deg_to_rad(f32 deg);
 void Movie_InitPlayback(char *file_path);
+s32 save_card_b_cd_search_file(const char *archive_path);
 s32 save_card_b_cd_read_header(s32 start_sector, void *header_buf);
 s32 McSave_UpdateScreen(void);
 s32 McSave_CheckDirectory(void);
@@ -108,7 +117,7 @@ s32 McSave_OpenReadFile(char *path);
 s32 McSave_WriteFile(void *buf, s32 size);
 s32 McSave_ReadFile(void *buf, s32 size);
 s32 McSave_CloseFile(void);
-s32 func_001C2FC8(void);
+s32 McSave_CreateSlotDirectory(void);
 s32 func_001C3118(void);
 s32 func_001C3980(void);
 s32 McSave_AskFormat(void);
@@ -120,5 +129,5 @@ s32 McSave_ShowCardRemoved(void);
 s32 McSave_ShowNoSpace(void);
 s32 McSave_UpdateUnformat(void);
 s32 McSave_RunUnformat(void);
-void func_001C4B40(void);
+void McSave_BuildIconSys(void);
 #endif

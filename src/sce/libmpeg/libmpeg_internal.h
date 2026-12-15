@@ -144,6 +144,18 @@ extern unsigned char _defNIQM[64];
 extern int _display_horizontal_size;
 extern int _display_vertical_size;
 
+typedef struct {
+    volatile int count; /* Advanced by the DMA handler while the decoder waits. */
+    int addr;
+    int qwc;
+    int blocks;
+} CscTransfer;
+
+extern CscTransfer csc_transfer;
+extern int csc_handler_error;
+
+int _ch3dmaCSC(int channel);
+void _doCSC(int addr, int n);
 void _doCSC2(int addr, int n);
 void _doMC(int idx);
 

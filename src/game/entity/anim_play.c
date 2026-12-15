@@ -55,9 +55,9 @@ void Actor_AdvanceAnim(ModelInstance *actor, s32 channel_mask, f32 blend, s32 fr
         }
 
         /* retail called the blend without a prototype in scope: t goes over as a double */
-        CALL_UNPROTOTYPED(void, tex_ops_a_hermite_blend, (f32 *, f32 *, f32 *, f32 *, f32 *, f64))(
+        CALL_UNPROTOTYPED(void, ModelAnim_BlendHermite, (f32 *, f32 *, f32 *, f32 *, f32 *, f64))(
                 rot, keyframe->rot, next->rot, keyframe->rot_out_tan, next->rot_in_tan, t);
-        CALL_UNPROTOTYPED(void, tex_ops_a_hermite_blend, (f32 *, f32 *, f32 *, f32 *, f32 *, f64))(
+        CALL_UNPROTOTYPED(void, ModelAnim_BlendHermite, (f32 *, f32 *, f32 *, f32 *, f32 *, f64))(
                 pos, keyframe->pos, next->pos, keyframe->pos_out_tan, next->pos_in_tan, t);
         bone->frame_timer += frame_step;
         bone->rot[0] += (rot[0] - bone->rot[0]) * blend;

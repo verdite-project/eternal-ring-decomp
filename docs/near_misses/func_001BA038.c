@@ -1,10 +1,19 @@
-/*
- * func_001BA038 (0x1BA038): near 24 of 515 (src/game/player/player_frame.c).
- * Best attempt so far, kept for reference; not part of the build.
- * Needs the header changes in func_001BA038.headers.diff and, in the unit, the includes
- * actor.h, game_work.h, game/core.h, game/entity.h, game/item.h, game/libdev.h,
- * game/math.h, game/ring.h and game/sound.h.
- */
+/* Comparison only. The second drop can use an unset height before its roll. */
+#include "common.h"
+#include "actor.h"
+#include "game_work.h"
+#include "sdk/stdlib.h"
+#include "game/core.h"
+#include "game/entity.h"
+#include "game/gfx.h"
+#include "game/item.h"
+#include "game/libdev.h"
+#include "game/math.h"
+#include "game/player.h"
+#include "game/ring.h"
+#include "game/sound.h"
+#include "game/ui.h"
+
 void func_001BA038(void) {
     f32 delta[4];
     f32 pos[4];
@@ -15,40 +24,40 @@ void func_001BA038(void) {
     u16 count;
     s32 i;
     s32 reset;
-    s32 roll;
-    s16 hp_loss;
+    s32 value;
+    s32 strength;
     u16 tick;
 
     count = stage_control->active_slots;
-    aura_active = player_render_work.aura_timer_b != 0;
     slot = active_actor_slots;
-    if (count != 0) {
-    for (i = count; i != 0; i--) {
-        if (!(slot->flags & 0x80)
-            && (slot->actor->info->unk_34 & 1) == game_work_state.alt_tex_table_active
-            && slot->active && slot->entity_id && !Actor_UpdateCulling(slot)) {
+    aura_active = player_render_work.aura_timer_b != 0;
+    for (i = 0; i < count; i++) {
+        if (!(slot->motion.fields.flags & 0x80) &&
+                (slot->actor->info->unk_34 & 1) == game_work_state.alt_tex_table_active &&
+                slot->active && slot->entity_id && !Actor_UpdateCulling(slot)) {
             Actor_Update(slot);
         }
+
         slot++;
-    }
     }
 
     slot = active_actor_slots;
-    if (count != 0) {
-    for (i = count; i != 0; i--) {
+    for (i = 0; i < count; i++) {
         if (slot->active) {
             actor = slot->actor;
             if (slot->entity_id) {
                 if (slot->part_vals[0]) {
-                    tick = slot->part_vals[0] - 1;
-                    slot->part_vals[0] = tick;
+                    slot->part_vals[0]--;
+                    tick = slot->part_vals[0];
                     if (!(tick & 0x3F)) {
                         slot->hit_damage += 2;
                     }
                 }
+
                 if (slot->part_vals[2]) {
                     slot->part_vals[2]--;
                 }
+
                 if (slot->part_vals[4]) {
                     slot->part_vals[4]--;
                     if (slot->part_vals[4] == 0) {
@@ -59,9 +68,9 @@ void func_001BA038(void) {
                                 Vector_Copy(slot->target_a, game_camera.pos);
                                 Vector_Copy(slot->cam_rot, game_camera.rot);
                             } else {
-                                slot->target_pos = D_001F5900;
+                                slot->target_pos = actor_distant_target;
                                 slot->target_rot = game_camera.rot;
-                                Vector_Copy(slot->target_a, D_001F5900);
+                                Vector_Copy(slot->target_a, actor_distant_target);
                                 Vector_Copy(slot->cam_rot, game_camera.rot);
                             }
                         } else {
@@ -72,22 +81,28 @@ void func_001BA038(void) {
                         }
                     }
                 }
+
                 if (slot->part_vals[5]) {
                     slot->part_vals[5]--;
                 }
+
                 if (slot->part_vals[6]) {
                     slot->part_vals[6]--;
                 }
+
                 if (slot->part_vals[7]) {
                     slot->hit_damage = 0;
                     slot->part_vals[7]--;
                 }
+
                 if (slot->spell_rank) {
                     slot->spell_rank--;
                 }
+
                 if (Actor_UpdateCulling(slot)) {
                     goto next;
                 }
+
                 if (!(ACTOR_STATUS_BITS(slot) & 0xC00000)) {
                     actor->flags &= ~0x10;
                     if (slot->hit_damage) {
@@ -99,19 +114,22 @@ void func_001BA038(void) {
                         } else {
                             slot->health -= slot->hit_damage;
                         }
+
                         actor->flash_timer = 32;
                     }
                 }
             }
-            if (slot->flags & 0x80) {
+
+            if (slot->motion.fields.flags & 0x80) {
                 actor->flags |= 0x10;
                 actor->flags2 |= 0x40;
                 if (actor->death_frames == 0) {
-                    roll = rand() % 256;
+                    value = rand() % 256;
                     if (game_work_state.mode_flags & 8) {
-                        roll /= 2;
+                        value /= 2;
                     }
-                    if (roll < actor->info->drop_chance) {
+
+                    if (value < actor->info->drop_chance) {
                         Vector_Copy(pos, actor->pos);
                         rot[0] = rot[2] = 0.0f;
                         rot[1] = actor->rot[1];
@@ -119,12 +137,14 @@ void func_001BA038(void) {
                         ItemDrop_Spawn(actor->info->drop_model_id, 1, pos, rot);
                     }
                 } else if (actor->death_frames == 16) {
+                    /* Retail can read an unset height before rolling the second drop. */
                     pos[1] -= actor->height * 0.5f;
-                    roll = rand() % 256;
+                    value = rand() % 256;
                     if (game_work_state.mode_flags & 8) {
-                        roll /= 2;
+                        value /= 2;
                     }
-                    if (roll < actor->info->alt_drop_chance) {
+
+                    if (value < actor->info->alt_drop_chance) {
                         Vector_Copy(pos, actor->pos);
                         rot[0] = rot[2] = 0.0f;
                         rot[1] = actor->rot[1];
@@ -132,6 +152,7 @@ void func_001BA038(void) {
                         ItemDrop_Spawn(actor->info->alt_drop_model_id, 1, pos, rot);
                     }
                 }
+
                 actor->death_frames++;
                 if (actor->death_frames > 0x80) {
                     actor->death_frames = 0x80;
@@ -144,23 +165,27 @@ void func_001BA038(void) {
                 }
             }
         }
-    next:
+
+next:
         slot++;
-    }
     }
 
     slot = active_actor_slots;
     for (i = 0; i < count; i++) {
+        ModelInstance *respawn_actor;
+
         reset = 0;
         if (slot->active) {
-            if (slot->flags & 0x80) {
-                actor = slot->actor;
-                switch (actor->info->spawn_mode) {
+            respawn_actor = slot->actor;
+            if (slot->motion.fields.flags & 0x80) {
+                switch (respawn_actor->info->spawn_mode) {
                 case 0:
-                    Vector_Subtract(delta, actor->info->pos, game_camera.pos);
-                    if (actor->range_sq < (delta[0] * delta[0] + delta[2] * delta[2]) * 0.25f) {
+                    Vector_Subtract(delta, respawn_actor->info->pos, game_camera.pos);
+                    if (respawn_actor->range_sq <
+                            (delta[0] * delta[0] + delta[2] * delta[2]) * 0.25f) {
                         reset = 1;
                     }
+
                     break;
                 case 2:
                     stage_entity_spawn_flags[current_stage_id][i / 8] |= 1 << (i % 8);
@@ -170,29 +195,43 @@ void func_001BA038(void) {
                         slot->unk_6A--;
                         reset = 1;
                     }
+
                     break;
                 }
             }
+
             if (reset) {
-                ui_w29_g_reset_actor_and_update_range(slot, actor);
+                ui_w29_g_reset_actor_and_update_range(slot, respawn_actor);
             }
         }
+
         slot++;
     }
 
-    game_work_state.unk_20E += game_work_state.unk_282;
+    game_work_state.pending_damage += game_work_state.unk_282;
     if (game_work_state.clock_pause_b == 0) {
         if (game_work_state.damage_flash == 0) {
-            hp_loss = game_work_state.unk_20E;
-            if (hp_loss != 0) {
+            strength = (s16)game_work_state.pending_damage;
+            if (strength != 0) {
                 game_work_state.damage_flash = 32;
                 if (player_render_work.rumble_timer == 0) {
                     player_render_work.rumble_timer = 32;
-                    player_render_work.rumble_power = MIN((hp_loss * 4 + 16) * (hp_loss * 4 + 16) >> 4, 0x2000);
+                    strength = strength * 4 + 16;
+                    /* The square wraps to a word before the signed shift. */
+                    strength *= (u32)strength;
+                    strength >>= 4;
+                    /* The first value over the limit gives a comparison with an immediate. */
+                    value = 8192;
+                    if (strength >= value + 1) {
+                        strength = value;
+                    }
+
+                    player_render_work.rumble_power = strength;
                 }
             }
         }
-        game_work_state.cur_hp -= game_work_state.unk_20E;
+
+        game_work_state.cur_hp -= game_work_state.pending_damage;
     }
 
     if (game_work_state.cur_hp <= 0) {
@@ -207,6 +246,7 @@ void func_001BA038(void) {
                     break;
                 }
             }
+
             game_work_state.fade_mode = 6;
             game_work_state.fade_speed = 32;
             game_work_state.fade_level = 0;
@@ -227,6 +267,7 @@ void func_001BA038(void) {
             } else if (player_render_work.unk_163 == 2) {
                 sound_ops_a_play_se_simple(0x1F, 0x3C007F);
             }
+
             game_work_state.fade_level = 0;
             Sound_FadeOutAndStopAll();
         }

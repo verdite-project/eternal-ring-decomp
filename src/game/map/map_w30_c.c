@@ -5,7 +5,11 @@
 #include "actor.h"
 #include "game/entity.h"
 
-void map_w30_c_nop_init(void) {}
+void map_w30_c_nop_init(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info) {
+    (void)ctrl;
+    (void)spell;
+    (void)hit_info;
+}
 
 void map_w30_c_cleanup_voice(ActorCtrl *ctrl) {
     map_w30_c_clear_effect(ctrl);
@@ -26,7 +30,7 @@ void map_w30_c_fall_and_deactivate(ActorCtrl *ctrl) {
         map_w31_i_set_cb_c(ctrl, map_w31_b_nop_b);
         map_w30_c_clear_effect(ctrl);
         entity_free_voice(ctrl, 1);
-        ctrl->flags |= 8;
+        ctrl->motion.fields.flags |= 8;
         ctrl->gravity = 1.0f;
         ctrl->step_state++;
         ctrl->velocity[0] = 0.0f;

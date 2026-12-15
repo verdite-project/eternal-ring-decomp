@@ -27,5 +27,5 @@ void entity_act_e_dispatch_actor_action(ActorCtrl *ctrl) {
 
 void entity_act_e_deactivate(ActorCtrl *ctrl) {
     ctrl->health = 0;
-    ctrl->flags |= 0x80;
+    ctrl->motion.fields.flags |= 0x80;
 }

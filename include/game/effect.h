@@ -4,10 +4,11 @@
 #include "common.h"
 #include "actor.h"
 #include "particle.h"
+#include "game/libdev.h"
 
 /* One of the six orbs of the orb-slot effect (kind 48): its position and the magic it stands for
    (index into magic_info_table; 0: no orb). Orbs 0-2 gather on the left, 3-5 on the right. */
-typedef struct {
+typedef struct EffectOrbSlot {
     f32 pos[4];
     f32 unk_10[4];
     f32 scale[4];
@@ -16,20 +17,22 @@ typedef struct {
     u8 pad_35[0x4B];
 } EffectOrbSlot;
 
-extern EffectOrbSlot D_00210BB0[];
-/* the six orb slots in use, each pointing into D_00210BB0 */
-extern EffectOrbSlot *D_01ADE978[6];
+extern EffectOrbSlot forge_orb_storage[];
+/* the six orb slots in use, each pointing into forge_orb_storage */
+extern EffectOrbSlot *forge_orb_slots[6];
 extern s32 D_003306F8[4][4];
+extern SpellStateFunc spell_update_handlers[];
 extern f32 D_0034BFD0[4];
 extern f32 D_0034C310[4];
-extern ActorCtrl *D_0034C320[];
-extern s32 D_0035C370;
+extern ActorCtrl *spell_target_actors[];
+extern s32 spell_target_count;
 
 /* Four particle kinds or palette indices, copied whole into a local. */
 typedef struct {
     s32 v[4];
 } EffectIntQuad;
 
+extern const EffectIntQuad track_spark_kinds;
 extern const EffectIntQuad D_00355D60;
 extern const EffectIntQuad D_00355D70;
 extern const Vec4 D_00354DA0;
@@ -39,6 +42,7 @@ extern const Vec4 D_00355C30;
 extern const Vec4 D_00355C60;
 extern const Vec4 D_00355C70;
 extern const Vec4 D_00355C80;
+extern const Vec4 lob_impact_color;
 extern const Vec4 D_00355CC0;
 extern const Vec4 D_00355CF0;
 extern const Vec4 effect_color_128_vec4;
@@ -67,7 +71,6 @@ extern const Vec4 D_00355F40;
 extern const Vec4 D_00355F50;
 extern const Vec4 D_00355EC0;
 extern const Vec4 D_00355F00;
-extern const Vec4 D_00355F80;
 extern const Vec4 D_00355F90;
 extern const Vec4 D_00355FA0;
 extern const Vec4 D_00356020;
@@ -87,8 +90,6 @@ extern const Vec4 D_00356160;
 extern const Vec4 D_00356170;
 extern const Vec4 D_003561A0;
 extern const Vec4 D_003561B0;
-extern const Vec4 effect_color_128_vec4;
-extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 player_spell_scale_vec4;
 extern f32 effect_last_spawn_pos[];
 extern f32 effect_camera_spawn_pos[4];
@@ -96,10 +97,13 @@ extern f32 D_001F5380[];
 /* [0] is the step most travelling spells run each frame before their own (move, hit checks);
    the steps return how the move ended */
 extern SpellMoveFn effect_spell_state_funcs[];
+extern SpellHitTestFn spell_actor_hit_tests[];
 
 s32 effect_behav_rand_slot(void);
 s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y);
-void func_00163368(f32 *from, f32 *to);
+void Particle_GatherOrbGroups(Particle *particle);
+void Particle_MergeOrbGroups(Particle *particle);
+void ForgeOrb_SpawnLink(f32 *from, f32 *to);
 void effect_behav_set_neck_visible(ModelInstance *actor, s32 visible);
 void effect_behav_aim_wing_bones(ModelInstance *actor, f32 tilt);
 void effect_emit_a_draw_element_icon(s32 elem_idx, s32 pos_x, s32 pos_y, s32 shade, s32 alpha);
@@ -111,7 +115,7 @@ void effect_fx_noop_a(void);
 void effect_fx_noop_b(void);
 void effect_fx_noop_c(void);
 void effect_fx_noop_d(void);
-s32 effect_get_burst_count(void);
+s32 effect_get_burst_count(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
 s32 effect_is_within_arena(f32 *pos);
 void effect_w28_e_draw_item_icon(s32 icon_id, s32 pos_x, s32 pos_y, s32 shade, s32 alpha, s32 mode);
 void effect_w29_b_set_active_actor_marks(s32 value);
@@ -154,8 +158,8 @@ s32 effect_push_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 s32 effect_sfx_and_step_motion(ActorCtrl *ctrl, s32 anim_base, s32 part_mask);
 void effect_free_voice_cb(ActorCtrl *ctrl);
 void effect_set_origin(ActorCtrl *ctrl, f32 *vec);
-s32 effect_beam_on_trigger_a(ActorCtrl *ctrl);
-s32 effect_beam_on_trigger_b(ActorCtrl *ctrl);
+s32 Beam_StartAttackOnWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage);
+s32 effect_beam_on_trigger_b(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
 void effect_beam_recover(ActorCtrl *ctrl);
 void effect_beam_start_attack(ActorCtrl *ctrl);
 void effect_beam_set_mode(ActorCtrl *ctrl, s32 mode);
@@ -164,8 +168,10 @@ void effect_guardian_spawn(ActorCtrl *ctrl);
 void effect_w29_b_max_actor_mark(ActorCtrl *actor_slot, s32 value);
 void effect_w29_b_max_actor_rank(ActorCtrl *actor_slot, s32 value);
 f32 effect_w29_b_get_actor_resist(ActorCtrl *actor_slot, s32 index);
-/* Spawns spell spell_id at pos/rot in a free menu_spell_slots entry, keeping kind and flags. */
-Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags);
+void effect_w29_b_init_actor_target(
+        ActorAttack *attack, DamageTarget *target, ActorCtrl *actor_slot);
+void effect_w29_b_init_player_target(ActorAttack *attack, DamageTarget *target);
+Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, ActorAttack *attack, u32 flags);
 void effect_emit_b_ring_init(Spell *spell);
 void effect_emit_b_ring_update(Spell *spell);
 void effect_emit_b_trail_init(Spell *spell);
@@ -190,7 +196,8 @@ void effect_emit_e_target_orb_update(Spell *spell);
 void effect_emit_f_orb_a_update(Spell *spell);
 void effect_emit_f_orb_a_fly(Spell *spell);
 void effect_emit_f_orb_a_burst(Spell *spell);
-void effect_emit_f_orb_b_init(Spell *spell);
+void BeamEffect_Init(Spell *spell);
+void BeamEffect_Update(Spell *spell);
 void effect_emit_f_orb_c_init(Spell *spell);
 void effect_emit_f_orb_c_update(Spell *spell);
 void effect_emit_f_orb_d_init(Spell *spell);
@@ -202,6 +209,7 @@ s32 effect_w29_b_get_target_bounds(Spell *spell, f32 *out_radius, f32 *out_half_
 void effect_w29_b_set_spell_faction(Spell *spell, s32 faction);
 Spell *Spell_AllocSlot(s32 *out_slot_id);
 void effect_w29_b_dispatch_init(Spell *spell);
+void Spell_UpdateAll(void);
 void effect_w29_b_spell_0_init(Spell *spell);
 void effect_w29_b_spell_0_update(Spell *spell);
 void effect_w31_h_spark_emitter_init(Spell *spell);
@@ -209,7 +217,8 @@ void effect_w31_h_beam_emitter_init(Spell *spell);
 void effect_w31_h_beam_emitter_update(Spell *spell);
 void effect_w31_h_clear_active_flag(Spell *spell);
 void effect_w31_h_noop(Spell *spell);
-void effect_w31_h_floor_spell_init(Spell *spell);
+void SpiralSpell_Init(Spell *spell);
+void SpiralSpell_Update(Spell *spell);
 void effect_w32_c_bolt_spell_init(Spell *spell);
 void effect_w32_c_bolt_spell_update(Spell *spell);
 void effect_w32_c_lightning_clear(Spell *spell);
@@ -263,14 +272,17 @@ void Particle_InitDrop(Particle *particle);
 void Particle_UpdateDrop(Particle *particle);
 void Particle_UpdateFlyDir(Particle *particle);
 void Particle_InitFlyFade(Particle *particle);
+void Particle_UpdateFlyFade(Particle *particle);
 void Particle_CycleModelParts(Particle *particle);
 void Particle_UpdateSwell(Particle *particle);
 void effect_fx_snap_behind_player(Particle *particle);
 void Particle_InitSpinGrow(Particle *particle);
 void Particle_UpdateGrowRoll(Particle *particle);
+void Particle_InitPartCycleFlipPitch(Particle *particle);
 void Particle_InitGrowTumble(Particle *particle);
 void Particle_UpdateGrowTumble(Particle *particle);
 void Particle_InitFlyGrow(Particle *particle);
+void Particle_UpdateFlyGrow(Particle *particle);
 void Particle_InitFlyGrowFlipPitch(Particle *particle);
 void Particle_InitRingBurst(Particle *particle);
 void Particle_UpdateRingBurst(Particle *particle);
@@ -326,8 +338,54 @@ void Particle_FlyDropMove(Particle *particle);
 void Particle_FlyDropFall(Particle *particle);
 void effect_fx_arc_update(Particle *particle);
 void enemy_w39_a_step_scatter(Particle *particle);
+void Particle_UpdateFloatEmber(Particle *particle);
+void Model_NumberParts(ModelInstance *model);
 void Particle_ScatterBurst(Particle *particle);
 void Particle_ScatterFall(Particle *particle);
 s32 Particle_SteerArcBolt(Particle *particle, f32 *target_pos, f32 *rot);
-s32 effect_orb_check_child_hit(ActorCtrl *ctrl, Spell *hit);
+s32 effect_orb_check_child_hit(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info);
+
+/* The spiral emitter may clear the mode later while retaining the delay. */
+static inline void Particle_SetSpiralScaleInline(u8 mode, s32 scale_delay) {
+    PARTICLE_CTRL_BITS(&effect_particle_params)->top |= mode;
+    effect_particle_params.unk_0C = scale_delay;
+}
+
+static inline void Particle_SetSpawnControlInline(u8 top_flags) {
+    effect_particle_params.ctrl = 0;
+    /* Applying the flag mask by byte preserves the ordering of the spawn parameters. */
+    PARTICLE_CTRL_BITS(&effect_particle_params)->top |= top_flags;
+}
+
+static inline void Model_NumberPartsInline(ModelInstance *model) {
+    s32 zeros;
+    s32 i;
+
+    zeros = 0;
+    for (i = 0; i < model->part_count; i++) {
+        Bone *bone = &model->bones[i];
+        /* The first zero test uses the byte directly, before the range checks. */
+        const u8 *state = &bone->hidden;
+
+        if (*state != 0 && bone->hidden >= model->part_count) {
+            return;
+        }
+
+        if (bone->hidden == 0 || bone->hidden >= model->part_count) {
+            if (zeros >= 2) {
+                break;
+            }
+
+            zeros++;
+        }
+    }
+
+    if (zeros < 2) {
+        return;
+    }
+
+    for (i = 0; i < model->part_count; i++) {
+        model->bones[i].hidden = i;
+    }
+}
 #endif

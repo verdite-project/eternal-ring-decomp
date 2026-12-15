@@ -81,7 +81,7 @@ void collision_act_b_boss_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             entity_calc_pitch_yaw_angles(angles, actor->bones[24].mat[3], src_pos);
             angle = angles[1] + TWO_PI;
             angles[1] = (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI;
-            func_0012C360(ctrl, 0x88, 0, actor->bones[24].mat[3], angles);
+            Actor_SpawnSpell(ctrl, 0x88, 0, actor->bones[24].mat[3], angles);
             ctrl->step_timer = 0;
             ctrl->step_state += 1;
         }

@@ -18,7 +18,7 @@ void Sprite_DrawFullscreenQuad(s32 red, s32 green, s32 blue, s32 alpha) {
     verts[1].pos_y = 0x8A00;
     verts[1].pos_z = 0xFFFFFF;
     verts[1].pad = 0;
-    func_00108A18(color, verts, 0x21234000);
+    GifPrim_DrawSolidSprite(color, verts, 0x21234000);
 }
 
 void Sprite_DrawFullscreenOverlayBoth(s32 red, s32 green, s32 blue, s32 alpha) {
@@ -36,8 +36,8 @@ void Sprite_DrawFullscreenOverlayBoth(s32 red, s32 green, s32 blue, s32 alpha) {
     verts[1].pos_y = 0x8A00;
     verts[1].pos_z = 0xFFFF28;
     verts[1].pad = 0;
-    func_00108A18(color, verts, 0x20034000);
+    GifPrim_DrawSolidSprite(color, verts, 0x20034000);
     sceGsSyncPath(0, 0);
-    func_00108A18(color, verts, 0x21034000);
+    GifPrim_DrawSolidSprite(color, verts, 0x21034000);
     sceGsSyncPath(0, 0);
 }

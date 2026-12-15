@@ -24,7 +24,7 @@ void model_w46_i_sentinel_beam(ActorCtrl *ctrl, ModelInstance *target) {
             beam_rot[1] = target->rot[1];
             beam_rot[2] = 0.0f;
             ACTOR_WORK(ctrl, ActorWorkOrb)->orb_fx =
-                    func_0012C360(ctrl, 0x82, 1, beam_pos, beam_rot);
+                    Actor_SpawnSpell(ctrl, 0x82, 1, beam_pos, beam_rot);
             ctrl->step_state += 1;
         }
 

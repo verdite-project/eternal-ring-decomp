@@ -24,7 +24,7 @@ u8 *core_w28_a_bind_anim_pack_static(u8 *data, ModelInstance *model) {
     if (pack->anim_count != 0) {
         do {
             i++;
-            cursor = func_00112E18(cursor, model);
+            cursor = ModelAnim_BindStaticClip(cursor, model);
         } while (i < pack_loop->anim_count);
     }
 

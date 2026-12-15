@@ -9,7 +9,7 @@
 #include "game/map.h"
 
 void mapobj_flyer_start_death(ActorCtrl *ctrl) {
-    ctrl->flags |= 0x40;
+    ctrl->motion.fields.flags |= 0x40;
     entity_w31_d_queue_step_handler(ctrl, mapobj_flyer_on_die);
 }
 
@@ -45,7 +45,7 @@ void mapobj_drake_init(ActorCtrl *ctrl, void *init_arg) {
     ctrl->on_update = map_w38_j_drake_update;
     ctrl->unk_E0 = effect_free_voice_cb;
     ACTOR_ACTION_BITS(ctrl) |= ((u64)0x8000 << 34);
-    ctrl->flags |= 0xA;
+    ctrl->motion.fields.flags |= 0xA;
     entity_w31_d_queue_step_handler(ctrl, mapobj_drake_idle);
 }
 

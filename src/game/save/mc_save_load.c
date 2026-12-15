@@ -13,6 +13,7 @@
 #include "sdk/eekernel.h"
 #include "sdk/libmc.h"
 #include "sdk/stdio.h"
+#include "sdk/string.h"
 
 /* retail calls it with the text alone and no prototype in scope (implicit int) */
 extern s32 item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, const char *text);
@@ -517,7 +518,7 @@ s32 McSave_ConfirmSlot(void) {
             item_act_h_draw_text_fmt_a(150, 125, "Save?");
         }
 
-        CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
+        CALL_UNPROTOTYPED(s32, Hud_DrawSolidRectangle, (s32, s32, s32, s32, s32, s32))(
                 248, mc_save_work.choice * 16 + 144, 152, 12, 0x202080, alpha);
         if (mc_save_work.choice == 0) {
             item_act_h_draw_text_fmt_a(276, 144, " Yes ");
@@ -561,7 +562,7 @@ s32 McSave_ConfirmSlot(void) {
             item_act_h_draw_text_fmt_a(142, 125, "Overwrite?");
         }
 
-        CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
+        CALL_UNPROTOTYPED(s32, Hud_DrawSolidRectangle, (s32, s32, s32, s32, s32, s32))(
                 248, mc_save_work.choice * 16 + 144, 152, 12, 0x202080, alpha);
         if (mc_save_work.choice == 0) {
             item_act_h_draw_text_fmt_a(276, 144, " Yes ");
@@ -601,7 +602,27 @@ s32 McSave_ConfirmSlot(void) {
     return result;
 }
 
-INCLUDE_ASM(func_001C2FC8);
+s32 McSave_CreateSlotDirectory(void) {
+    char path[0x80];
+    McSaveWork *work = &mc_save_work;
+    s32 slot = work->active_slot;
+    s32 *dirs = work->slot_to_dir;
+    uptr table_offset = (uptr)dirs - (uptr)work;
+    /* The signed distance back to slot zero keeps one lookup base for the read and return. */
+    sptr to_first = (sptr)dirs - (sptr)&dirs[slot];
+    uptr slot_base = (uptr)work - to_first;
+    McSlotDirectoryAddress directory;
+
+    directory.addr = slot_base + table_offset;
+    if (*directory.entry == -1) {
+        sprintf(path, "%s%02d", "/BISLUS-20015", slot);
+
+        return sceMcMkdir(work->port, work->slot, path);
+    }
+
+    /* An existing directory leaves the slot base as the result, not a card status. */
+    return (s32)slot_base;
+}
 
 s32 McSave_OpenWriteFile(char *path) {
     return sceMcOpen(mc_save_work.port, mc_save_work.slot, path, 0x203);
@@ -654,7 +675,7 @@ s32 func_001C3118(void) {
                 return 30000;
             }
 
-            if (func_001C2FC8() == 0) {
+            if (McSave_CreateSlotDirectory() == 0) {
                 work->sync_done = 0;
                 work->mc_state = 11;
             }
@@ -921,8 +942,8 @@ s32 func_001C3118(void) {
         }
 
         if (work->mc_state == 0) {
-            func_001C4B40();
-            if (McSave_WriteFile(stage_asset_buf_a, 0x3D0) == 0) {
+            McSave_BuildIconSys();
+            if (McSave_WriteFile(stage_asset_buf_a, sizeof(sceMcIconSys)) == 0) {
                 work->sync_done = 0;
                 work->mc_state = 6;
             }
@@ -1361,7 +1382,7 @@ s32 McSave_AskFormat(void) {
     item_w44_h_draw_panel_default(50, 100, 480, 36, 255);
     item_act_h_draw_text_fmt_a(104, 105, "MEMORY CARD(PS2) is not formatted.");
     item_act_h_draw_text_fmt_a(172, 117, "Do you wish to format?");
-    CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
+    CALL_UNPROTOTYPED(s32, Hud_DrawSolidRectangle, (s32, s32, s32, s32, s32, s32))(
             240, mc_save_work.choice * 14 + 134, 152, 12, 0x202080, alpha);
     if (mc_save_work.choice == 0) {
         item_act_h_draw_text_fmt_a(272, 134, " Yes ");
@@ -1416,7 +1437,7 @@ s32 McSave_AskCheckAgain(void) {
     item_w44_h_draw_panel_default(24, 100, 520, 36, 255);
     item_act_h_draw_text_fmt_a(56, 105, "MEMORY CARD(PS2) must be formatted to save.");
     item_act_h_draw_text_fmt_a(120, 117, "Check MEMORY CARD(PS2) again?");
-    CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
+    CALL_UNPROTOTYPED(s32, Hud_DrawSolidRectangle, (s32, s32, s32, s32, s32, s32))(
             240, mc_save_work.choice * 14 + 134, 152, 12, 0x202080, alpha);
     if (mc_save_work.choice == 0) {
         item_act_h_draw_text_fmt_a(272, 134, " Yes ");
@@ -1653,8 +1674,8 @@ void McSave_DrawPromptBox(const char *text, s32 text_y, s32 char_count) {
 void McSave_DrawColoredPromptBox(const char *text, s32 text_y, s32 char_count) {
     s32 box_x = (30 - char_count) * 8;
 
-    func_00175DD8(box_x, text_y, 0xFFFFFA, (char_count + 1) * 20 + 10, 0, 255);
-    func_00177858(box_x + 14, text_y + 10, text);
+    UiPanel_DrawFrameAtDepth(box_x, text_y, 0xFFFFFA, (char_count + 1) * 20 + 10, 0, 255);
+    Hud_DrawText(box_x + 14, text_y + 10, text);
 }
 
 void SaveData_PackBuffer(void) {
@@ -1671,7 +1692,8 @@ void SaveData_PackBuffer(void) {
     COPY_WORDS(pack->game_work, &game_work_state, 0x140);
     COPY_WORDS(pack->field_state_a, stage_world_flags, 0x640);
     COPY_WORDS(pack->field_state_b, stage_field_state_b, 0x190);
-    COPY_WORDS(pack->field_state_c, stage_entity_spawn_flags, 0x320);
+    COPY_WORDS(pack->entity_spawn_flags, stage_entity_spawn_flags,
+            sizeof(StageEntitySpawnFlags) / sizeof(u32));
     COPY_WORDS(pack->camera_anchor, &save_camera_anchor, 0x10);
     COPY_WORDS(pack->map_state_a, stage_prop_placements, 0x1400);
     COPY_WORDS(pack->map_state_b, stage_actor_placements, 0x1400);
@@ -1696,7 +1718,8 @@ s32 SaveData_UnpackBuffer(void) {
     COPY_WORDS(&game_work_state, pack->game_work, 0x140);
     COPY_WORDS(stage_world_flags, pack->field_state_a, 0x640);
     COPY_WORDS(stage_field_state_b, pack->field_state_b, 0x190);
-    COPY_WORDS(stage_entity_spawn_flags, pack->field_state_c, 0x320);
+    COPY_WORDS(stage_entity_spawn_flags, pack->entity_spawn_flags,
+            sizeof(StageEntitySpawnFlags) / sizeof(u32));
     COPY_WORDS(&save_camera_anchor, pack->camera_anchor, 0x10);
     COPY_WORDS(stage_prop_placements, pack->map_state_a, 0x1400);
     COPY_WORDS(stage_actor_placements, pack->map_state_b, 0x1400);
@@ -1711,4 +1734,55 @@ s32 SaveData_UnpackBuffer(void) {
     return 0;
 }
 
-INCLUDE_ASM(func_001C4B40);
+void McSave_BuildIconSys(void) {
+    char *names[3] = { "ETERNAL.ICO", "ETERNAL.ICO", "ETERNAL.ICO" };
+    sceVu0IVECTOR bg_color[4] = { { 0x80, 0, 0, 0 }, { 0, 0x80, 0, 0 }, { 0, 0, 0x80, 0 },
+        { 0x80, 0x80, 0x80, 0 } };
+    sceVu0FVECTOR light_dir[3] = { { 0.5f, 0.5f, 0.5f, 0.0f }, { 0.0f, -0.4f, -0.1f, 0.0f },
+        { -0.5f, -0.5f, 0.5f, 0.0f } };
+    sceVu0FVECTOR light_color[3] = { { 0.48f, 0.48f, 0.03f, 0.0f }, { 0.5f, 0.33f, 0.2f, 0.0f },
+        { 0.14f, 0.14f, 0.38f, 0.0f } };
+    sceVu0FVECTOR ambient = { 0.5f, 0.5f, 0.5f, 0.0f };
+    void *buf = stage_asset_buf_a;
+    sceMcIconSys *icon = buf;
+    void *filename;
+    s32 i;
+
+    /* Retail calls the clear routine with an implicit integer result. */
+    CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))(icon, sizeof(*icon) / sizeof(u32));
+    {
+        const char *signature = "PS2D";
+        void *reserved = &icon->Reserv1;
+        u8 *terminator = reserved;
+
+        /* The literal keeps the four-byte copy aligned. The terminator occupies the first reserved byte. */
+        memcpy(icon->Head, "PS2D", sizeof(icon->Head));
+        *terminator = signature[sizeof(icon->Head)];
+    }
+    mc_icon_title[0x1F] = mc_save_work.slot_to_dir[mc_save_work.active_slot] + 0x50;
+    mc_icon_title[0x27] = game_work_state.level / 10 + 0x4F;
+    mc_icon_title[0x29] = game_work_state.level % 10 + 0x4F;
+    mc_icon_title[0x3F] = game_work_state.dialog_id;
+    COPY_WORDS(icon->TitleName, mc_icon_title, sizeof(icon->TitleName) / sizeof(u32));
+    icon->OffsLF = 0x20;
+    icon->TransRate = 0x60;
+    for (i = 0; i < 4; i++) {
+        Vector_CopyQuadword(icon->BgColor[i], bg_color[i]);
+    }
+
+    for (i = 0; i < 3; i++) {
+        Vector_Copy(icon->LightDir[i], light_dir[i]);
+    }
+
+    for (i = 0; i < 3; i++) {
+        Vector_Copy(icon->LightColor[i], light_color[i]);
+    }
+
+    Vector_Copy(icon->Ambient, ambient);
+    filename = icon->FnameView;
+    strcpy(filename, names[0]);
+    filename = icon->FnameCopy;
+    strcpy(filename, names[1]);
+    filename = icon->FnameDel;
+    strcpy(filename, names[2]);
+}

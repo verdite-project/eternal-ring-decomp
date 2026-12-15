@@ -1,17 +1,11 @@
-/*
- * func_0013D088 (0x13D088): exact, blocked by rule.
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- */
+/* The void form emits 187 of 188 words. See func_0013D088.md for the delay slot. */
 #include "common.h"
 #include "actor.h"
 #include "game/collision.h"
 #include "game/enemy.h"
 #include "game/entity.h"
 
-/* Returns s32 but no value: retail keeps the return value live on every exit (a void
-   function lets a branch delay slot clobber it). */
-s32 PatrolBoss_TurnAndCharge(ActorCtrl *ctrl, ModelInstance *actor) {
+void func_0013D088(ActorCtrl *ctrl, ModelInstance *actor) {
     s8 mode;
     s32 band;
     s32 next;
@@ -43,7 +37,7 @@ s32 PatrolBoss_TurnAndCharge(ActorCtrl *ctrl, ModelInstance *actor) {
             abs_delta = (f32)abs_wide;
             next = 3;
             if (!(abs_delta <= DEG_TO_RAD(30.0f))) {
-                limit = D_0035BAE0 * PI / 180.0f;
+                limit = patrol_boss_max_turn_deg * PI / 180.0f;
                 if (limit <= abs_delta) {
                     if (!(delta > 0.0f)) {
                         limit = -limit;
@@ -56,7 +50,7 @@ s32 PatrolBoss_TurnAndCharge(ActorCtrl *ctrl, ModelInstance *actor) {
                 ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = actor->rot[1];
                 ACTOR_WORK(ctrl, ActorWorkAim)->move_speed = delta;
                 collision_w42_d_play_channel_anim_a(ctrl);
-                entity_w44_e_set_forward_velocity(ctrl, D_0035BAC8);
+                entity_w44_e_set_forward_velocity(ctrl, patrol_boss_charge_start_speed);
                 next = ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer + 1;
             }
 
@@ -70,7 +64,7 @@ s32 PatrolBoss_TurnAndCharge(ActorCtrl *ctrl, ModelInstance *actor) {
         actor->rot[1] += ACTOR_WORK(ctrl, ActorWorkAim)->move_speed *
                          entity_act_d_sin_quarter_turn(ACTOR_WORK(ctrl, ActorWorkAim)->move_timer,
                                  ACTOR_WORK(ctrl, ActorWorkAim)->wing_angle_a);
-        entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BACC, D_0035BAD0);
+        entity_w31_d_move_forward_xz_velocity(ctrl, patrol_boss_charge_accel, patrol_boss_charge_max_speed);
         if (ACTOR_WORK(ctrl, ActorWorkAim)->move_timer >=
                 ACTOR_WORK(ctrl, ActorWorkAim)->wing_angle_a) {
             actor->rot[1] = ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] +
@@ -80,14 +74,14 @@ s32 PatrolBoss_TurnAndCharge(ActorCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 3:
-        entity_w44_e_set_forward_velocity(ctrl, D_0035BAC8);
+        entity_w44_e_set_forward_velocity(ctrl, patrol_boss_charge_start_speed);
         collision_w42_d_play_channel_anim_a(ctrl);
         ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
         ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
         break;
     case 4:
-        entity_w31_d_turn_toward_target(ctrl, D_0035BAE4);
-        entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BACC, D_0035BAD0);
+        entity_w31_d_turn_toward_target(ctrl, patrol_boss_tracking_rate);
+        entity_w31_d_move_forward_xz_velocity(ctrl, patrol_boss_charge_accel, patrol_boss_charge_max_speed);
         if (ACTOR_WORK(ctrl, ActorWorkAim)->move_timer >= 0x2E) {
             ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
         }

@@ -3,6 +3,16 @@
 #include "game/collision.h"
 #include "game/enemy.h"
 #include "game/entity.h"
+#include "include_asm.h"
+
+f32 patrol_boss_charge_start_speed = 4.8f;
+f32 patrol_boss_charge_accel = 0.12f;
+f32 patrol_boss_charge_max_speed = 5.0f;
+f32 patrol_boss_advance_start_speed = 1.0f;
+f32 patrol_boss_advance_accel = 0.02f;
+f32 patrol_boss_advance_max_speed = 3.5f;
+f32 patrol_boss_max_turn_deg = 60.0f;
+f32 patrol_boss_tracking_rate = 20.0f;
 
 void PatrolBoss_Die(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
@@ -45,7 +55,7 @@ void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer) {
     case 0:
         collision_w42_d_play_channel_anim_b(ctrl);
-        entity_w44_e_set_forward_velocity(ctrl, D_0035BAD4);
+        entity_w44_e_set_forward_velocity(ctrl, patrol_boss_advance_start_speed);
         ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
         ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer++;
         break;
@@ -55,7 +65,8 @@ void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor) {
         }
 
         if (ACTOR_WORK(ctrl, ActorWorkAim)->move_timer < 47) {
-            entity_w31_d_move_forward_xz_velocity(ctrl, D_0035BAD8, D_0035BADC);
+            entity_w31_d_move_forward_xz_velocity(
+                    ctrl, patrol_boss_advance_accel, patrol_boss_advance_max_speed);
         }
 
         if (collision_w31_f_is_channel_anim_finished(ctrl) != 0) {
@@ -71,3 +82,15 @@ void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     }
 }
+
+void PatrolBoss_WaitForModeChange(ActorCtrl *ctrl, ModelInstance *actor) {
+    s8 track;
+
+    (void)actor;
+    track = ACTOR_WORK(ctrl, ActorWorkAim)->track_target;
+    if (track != 1) {
+        collision_w31_f_set_sub_mode(ctrl, track);
+    }
+}
+
+INCLUDE_ASM(func_0013D088);

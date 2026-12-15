@@ -2,6 +2,7 @@
 #include "common.h"
 #include "entity/entity_w44_e.h"
 #include "actor.h"
+#include "game/gfx.h"
 #include "game/entity.h"
 
 void *entity_w44_e_spawn_aimed_bone_spell(
@@ -10,10 +11,10 @@ void *entity_w44_e_spawn_aimed_bone_spell(
     f32 aim_angles[4];
     f32 wrapped_yaw;
 
-    func_00113C30(ctrl->actor, bone_idx, spawn_pos);
+    Model_FindFirstMarkerPosition(ctrl->actor, bone_idx, spawn_pos);
     entity_ctrl_calc_aim_angles(ctrl, aim_angles, spawn_pos);
     wrapped_yaw = aim_angles[1] + TWO_PI;
     aim_angles[1] = (wrapped_yaw - (f32)(s32)(wrapped_yaw / TWO_PI) * TWO_PI) - PI;
 
-    return func_0012C360(ctrl, effect_id, attack_idx, spawn_pos, aim_angles);
+    return Actor_SpawnSpell(ctrl, effect_id, attack_idx, spawn_pos, aim_angles);
 }

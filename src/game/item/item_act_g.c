@@ -27,7 +27,7 @@ void item_act_g_draw_element_icon(
     color[2] = shade + 0x10;
     color[1] = color[2];
     color[0] = color[2];
-    func_00166410(0x29, 0, 0);
+    Texture_UploadUiPage(0x29, 0, 0);
     tex_uv[2] = u_base + 0.1874f;
     tex_uv[3] = v_base + 0.1874f;
     coords[0][0] = (pos_x + 0x6C0) * 16;
@@ -36,7 +36,7 @@ void item_act_g_draw_element_icon(
     coords[1][1] = (pos_y + 0x79C) * 16;
     tex_uv[0] = u_base;
     tex_uv[1] = v_base;
-    func_00178700(color, coords, 0x40078805DD312640ULL, tex_uv, 0x302B4000, 1);
+    Hud_DrawTexturedSprite(color, coords, 0x40078805DD312640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 }

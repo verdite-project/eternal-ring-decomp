@@ -39,15 +39,16 @@ s32 Spell_FallAndSpawnImpact(Spell *spell) {
 
         return 1;
     case 2:
-        spawned = effect_w29_b_spawn_spell(0x10, pos, spell->rot, spell->kind, spell->flags);
+        spawned = effect_w29_b_spawn_spell(0x10, pos, spell->rot, spell->attack, spell->flags);
         spell->timer = 1;
         spawned->meta = spell->meta;
 
         return 1;
     }
 
-    if (func_0017C738(spell, 2, 1.0f) != 0) {
-        spawned = effect_w29_b_spawn_spell(0x10, spell->pos, spell->rot, spell->kind, spell->flags);
+    if (Spell_CheckHits(spell, 2, 1.0f) != 0) {
+        spawned =
+                effect_w29_b_spawn_spell(0x10, spell->pos, spell->rot, spell->attack, spell->flags);
         spell->timer = 1;
         spawned->meta = spell->meta;
 
@@ -71,16 +72,16 @@ s32 Spell_CenterOnOwnerBones(Spell *spell) {
     memset(pos_b, 0, sizeof(pos_b));
     pos_b[3] = 1.0f;
     owner = spell->owner;
-    if (owner == NULL || (owner->flags & 0x80)) {
+    if (owner == NULL || (owner->motion.fields.flags & 0x80)) {
         return 1;
     }
 
     if (game_frame_counter & 1) {
-        func_00113C30(owner->actor, 0x1A, pos_a);
-        func_00113C30(spell->owner->actor, 0x1D, pos_b);
+        Model_FindFirstMarkerPosition(owner->actor, 0x1A, pos_a);
+        Model_FindFirstMarkerPosition(spell->owner->actor, 0x1D, pos_b);
     } else {
-        func_00113C30(owner->actor, 0x1D, pos_a);
-        func_00113C30(spell->owner->actor, 0x1A, pos_b);
+        Model_FindFirstMarkerPosition(owner->actor, 0x1D, pos_a);
+        Model_FindFirstMarkerPosition(spell->owner->actor, 0x1A, pos_b);
     }
 
     dist = Vec_Distance3D(pos_a, pos_b);
@@ -164,8 +165,9 @@ s32 Spell_WanderToTarget(Spell *spell) {
     wander = dist * HALF_PI / SPELL_WORK(spell, SpellWorkSeek)->move_speed;
     if (spell->phase_timer != 0) {
         Vector_Copy(effect_last_spawn_pos, pos);
-        if (func_0017C738(spell, 2, SPELL_WORK(spell, SpellWorkSeek)->hit_scale) != 0) {
-            effect_w29_b_spawn_spell(0x10, pos, rot, spell->kind, spell->flags)->meta = spell->meta;
+        if (Spell_CheckHits(spell, 2, SPELL_WORK(spell, SpellWorkSeek)->hit_scale) != 0) {
+            effect_w29_b_spawn_spell(0x10, pos, rot, spell->attack, spell->flags)->meta =
+                    spell->meta;
 
             return 1;
         }

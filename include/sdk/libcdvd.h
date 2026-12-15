@@ -19,10 +19,21 @@ typedef struct {
     unsigned char pad;
 } sceCdRMode;
 
-/* the records sceCdSearchFile and sceCdReadClock fill in.  Their bodies are
-   in the members that define those calls, and seki's FileManager.c carries
-   its own sceCdlFILE body. */
-struct sceCdlFILE;
+/* sceCdSearchFile copies 32 bytes. Its debug output reads the sector and byte count
+   from the first two words, followed by the filename. */
+typedef struct sceCdlFILE {
+    unsigned int lsn;
+    unsigned int size;
+    unsigned char pad_08[24];
+} sceCdlFILE;
+
+typedef struct {
+    unsigned char minute;
+    unsigned char second;
+    unsigned char sector;
+    unsigned char track;
+} sceCdlLOCCD;
+
 struct sceCdCLOCK;
 
 int sceCdBreak(void);
@@ -30,7 +41,9 @@ int sceCdDiskReady(int mode);
 int sceCdGetDiskType(void);
 int sceCdGetError(void);
 int sceCdInit(int mode);
+sceCdlLOCCD *sceCdIntToPos(int sector, sceCdlLOCCD *pos);
 int sceCdMmode(int media);
+int sceCdPosToInt(sceCdlLOCCD *p);
 int sceCdRead(int lsn, int sectors, void *buf, sceCdRMode *mode); /* definition in sce/ */
 int sceCdReadClock(struct sceCdCLOCK *clock); /* definition in sce/ */
 int sceCdReadIOPm(int lsn, int sectors, void *buf, sceCdRMode *mode); /* definition in sce/ */

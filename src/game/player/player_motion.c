@@ -1,11 +1,14 @@
 #include "common.h"
-#include "include_asm.h"
 #include "game_work.h"
+#include "game/collision.h"
 #include "game/core.h"
+#include "game/effect.h"
 #include "game/gfx.h"
+#include "game/item.h"
 #include "game/math.h"
 #include "game/player.h"
 #include "game/sound.h"
+#include "sdk/libgraph.h"
 #include "sdk/libvu0.h"
 #include "sdk/string.h"
 
@@ -83,7 +86,83 @@ void Player_ClimbToFloor(void) {
     player_render_work.climb_frames++;
 }
 
-INCLUDE_ASM(func_0011C858);
+void Player_StepWeaponModel(void) {
+    sceVu0FMATRIX light_mat;
+    sceVu0FMATRIX view_mat;
+    sceVu0FMATRIX color_mat;
+    ModelInstance *weapon;
+    ParticleExtra *extra;
+    u16 part_count;
+    s32 pass;
+    s32 i;
+    s32 byte;
+    s32 frame;
+    WeaponTrailFrame *trail;
+    WeaponTrailAddress cursor;
+
+    weapon = &equipped_weapon_model;
+    part_count = weapon->part_count;
+    pass = (game_work_state.mode_flags & 1) ? 3 : 0;
+    do {
+        ModelAnim_StepActiveClip(weapon);
+        ModelXform_BuildInstanceMatrix(weapon);
+        for (i = 0; i < part_count; i++) {
+            ModelXform_BuildPartMatrix(weapon, &weapon->bones[i], weapon->bones[i].mat);
+        }
+
+        for (i = 0; i < part_count; i++) {
+            Bone_TransformChildren(&weapon->bones[i]);
+        }
+
+        for (i = 0; i < part_count; i++) {
+            Matrix_Multiply(weapon->bones[i].mat, weapon->world_mat, weapon->bones[i].mat);
+        }
+
+        LightMatrix_BuildScaled(weapon, light_mat, color_mat);
+        /* Retail called the matrix binder without a prototype here. */
+        CALL_UNPROTOTYPED(s32, ModelPacket_BindBoneMatrices, (ModelInstance *))(weapon);
+        frame = weapon->anim_bank->frame_timer;
+        Model_FindMarkerPosition(weapon, player_render_work.model_data->bone_index,
+                weapon_trail_frames[frame].points[0], 0);
+        Model_FindMarkerPosition(weapon, player_render_work.model_data->bone_index,
+                weapon_trail_frames[frame].points[1], 1);
+        if (pass == 0) {
+            sceVu0CopyMatrix(view_mat, world_view_matrix);
+            view_mat[3][2] += 2000000.0f;
+            sceGsSyncPath(0, 0);
+            game_loop_a_send_vif1_light_packet(
+                    weapon->omd_packet_end, &view_mat, light_mat, color_mat);
+            if ((game_work_state.mode_flags & 4) &&
+                    player_render_work.model_data->hit_start < frame &&
+                    frame < player_render_work.model_data->hit_end) {
+                extra = &effect_particle_extra;
+                /* Direct indexing adds the trail base before the frame displacement. */
+                cursor.addr = frame * sizeof(WeaponTrailFrame) + (uptr)weapon_trail_frames;
+                trail = cursor.ptr;
+                extra->unk_00 = trail->points[0][0];
+                extra->unk_04 = trail->points[0][1];
+                extra->unk_08 = trail->points[0][2];
+                extra->unk_0C = trail->points[1][0];
+                extra->unk_10 = trail->points[1][1];
+                extra->color[0] = trail->points[1][2];
+                effect_w29_b_spawn_spell(
+                        9, game_camera.pos, game_camera.rot, &game_work_state.player_attack, 0x100);
+            }
+        }
+
+        if (ModelAnim_IsClipFinished(weapon)) {
+            player_render_work.swings_left--;
+            for (byte = 0; byte < 32; byte++) {
+                player_render_work.swing_hit_bits[byte] = 0;
+            }
+        }
+
+        if (player_render_work.model_data->hit_start < frame &&
+                frame < player_render_work.model_data->hit_end) {
+            Collision_CheckWeaponHits(weapon, 3);
+        }
+    } while (--pass != -1);
+}
 
 void Player_StepDeathCamera(void) {
     sceVu0FVECTOR eye_offset;
@@ -97,7 +176,7 @@ void Player_StepDeathCamera(void) {
     if (!(player_render_work.unk_C7 & 1)) {
         game_camera.pos[1] = player_render_work.eye_height_offset - player_render_work.height -
                              player_render_work.walk_bob_height;
-        if (D_001F5910[current_stage_id].unk_00 != 0) {
+        if (stage_params[current_stage_id].filter_collision_by_side != 0) {
             func_0011D9E0();
         } else {
             func_0011CF80();

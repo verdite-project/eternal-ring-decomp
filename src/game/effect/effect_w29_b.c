@@ -38,7 +38,7 @@ s32 effect_w29_b_check_floor(f32 *pos, f32 *out_y) {
     f32 floor_y;
     s32 hit;
 
-    hit = func_00121438(pos, &floor_y);
+    hit = Collision_FindStageFloor(pos, &floor_y);
     *out_y = floor_y;
     if (hit == 0 || hit == 2) {
         return 1;
@@ -73,10 +73,10 @@ void effect_w29_b_max_actor_mark(ActorCtrl *actor_slot, s32 value) {
 }
 
 void effect_w29_b_set_active_actor_marks(s32 value) {
-    s32 count = D_0035C370;
+    s32 count = spell_target_count;
 
     if (count > 0) {
-        ActorCtrl **slot = D_0034C320;
+        ActorCtrl **slot = spell_target_actors;
 
         do {
             count--;

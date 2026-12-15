@@ -27,20 +27,6 @@ typedef struct {
 } SifRpcPkt;
 
 typedef struct {
-    int pid;
-    void *pkt_table;
-    int pkt_table_len;
-    int unused1;
-    int unused2;
-    unsigned char *rdata_table;
-    int rdata_table_len;
-    unsigned char *client_table;
-    int client_table_len;
-    int rdata_table_idx;
-    sceSifQueueData *active_queue;
-} SifRpcData;
-
-typedef struct {
     SifCmdHeader header;
     int recId;
     void *pktAddr;
@@ -53,9 +39,6 @@ typedef struct {
 } SifRpcRendPkt;
 
 extern SifRpcData D_01B75B00;
-
-void *_sceRpcGetFPacket(SifRpcData *rd);
-void *_sceRpcGetFPacket2(SifRpcData *rd, int rid);
 
 void sceSifExecRequest(sceSifServeData *sd) {
     int size = 0;

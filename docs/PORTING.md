@@ -1,0 +1,396 @@
+# Notes for a PC port
+
+These observations come from the US retail build. The C functions linked
+below reproduce the retail instructions. The host checks use synthetic
+records and stand-ins for scratchpad memory and vector operations. They
+exercise selected paths without running the game.
+
+## Common archive
+
+[Boot_LoadCommonArchive](../src/game/core/boot_data.c) loads entry 4
+of the disc archive. A 16-byte header holds the total size and entry
+count. Each 16-byte directory record starts with the data size, then
+the byte offset from the start of the common archive. In the US image,
+the first data block follows the eight directory records at 0x90.
+Every size equals the distance to the next offset, or to the declared
+end for the final record.
+
+| Entry | Content | Record bytes | Capacity |
+| ---: | --- | ---: | ---: |
+| 0 | Font data | Variable | |
+| 1 | UI image block | Variable | |
+| 2 | Actor data | 512 | 128 |
+| 3 | Spell parameters | 64 | 256 |
+| 4 | Spell ring definitions | 256 | 128 |
+| 5 | Accessory rings | 256 | 16 |
+| 6 | Items | 128 | 128 |
+| 7 | Magic | 128 | 64 |
+
+Both host widths ran the loader against this archive with the disc read
+and font and image setup calls replaced by host callbacks. The tests
+checked all eight base pointers, six record strides and capacities and
+all 256 spell lookups. The counts describe allocated space. Individual
+slots may be unused.
+
+## Reading a stage
+
+[Stage_LoadFile](../src/game/core/stage_main.c) reads archive entry
+`0x76C + stage_id`. The first two words are offsets with **different bases**.
+Add `arena_offset` to the start of the file. Add `tex_table_offset` to
+the script cursor after walking the model and animation data.
+
+The table gives offsets relative to [StageControl](../include/game_work.h),
+which starts 16 bytes into the file. The capacities are layout inferences.
+The loader uses the counts in the first four halfwords. Use these counts
+when walking a stage, and check them against the available data.
+
+| Field | Offset | Record size | Slots |
+| --- | ---: | ---: | ---: |
+| Model spawns | 0x280 | 128 | 1,024 |
+| Prop spawns | 0x20280 | 128 | 1,024 |
+| Actor spawns | 0x40280 | 128 | 256 |
+| Item spawns | 0x48280 | 128 | 128 |
+| Area visibility | 0x74280 | 32 | 256 |
+| Sound map | 0x76280 | 2 | 8,192 |
+
+The first model follows the 0x80280-byte control record. The first three
+spawn capacities follow from the spacing of the arrays. The pickup bitset
+allows 128 items per stage. Among 55 populated stage headers examined on
+disc, sound IDs and `-1` entries occupied the range up to 0x7A280 relative
+to the control record. The remaining bytes are kept separate.
+
+The loader matches repeated item IDs within each spawn array. A later
+instance can reuse the HMD collision mesh or a copy of the draw packet.
+It still gets its own transform and animation state. In the actor pass,
+`ModelAnim_BindPack` receives a relocation flag of one for the first user
+and zero for the later users. A host loader should relocate the shared data
+once and bind each instance separately.
+
+## Model records and rendering
+
+- [Model_ParseHmd](../src/game/gfx/model_load.c) walks a 32-byte header
+  followed by groups. Each group has a 32-byte header and a variable number
+  of 16-byte entries. Each entry starts with a 32-bit vertex index. The
+  loader replaces that index with a pointer into the collision work buffer.
+  The vertex array starts after the last group. Each vertex takes 16 bytes.
+  For a 64-bit port, decode the little-endian indices before allocating
+  native pointers. A direct overlay with 64-bit pointers changes the stride.
+- `Model_SyncTextureBank` shifts the TEX0 texture base by 0x100 and the
+  palette base by 0x20 when switching to the upper bank. Switching back
+  reverses both changes. Calling it twice with the same selector leaves
+  the addresses unchanged. An animated track with `part_index == 0xFFFF`
+  contributes no strips.
+- [ModelAnim_SelectClip](../src/game/gfx/model_anim.c) resets the active
+  clip's timer and the keyframe index of every bone in the model. A frame
+  equal to the clip duration passes `ModelAnim_IsClipFinished`.
+- `Model_FindMarkerPosition` skips marked **strips**, even when a strip
+  has several qualifying vertices. Raw vertices require red above 254.9
+  and green and blue below 0.1. In draw packets the indexed search tests
+  red and green. `Model_FindFirstMarkerPosition` tests only red in packets.
+  On a packet search with no hit, that first-marker function still applies
+  the matrix to the caller's output vector. Check asset and caller
+  preconditions before using that path in a host renderer.
+
+The transition in [ModelAnim_BlendToClip](../src/game/gfx/model_anim.c)
+checks the residual **after** interpolation. The absolute rotation error
+must be below 0.001 on every axis and the absolute position error below
+one. A skipped bone or a track without keyframes counts as settled. Only
+when all parts settle does the function select the clip, which resets
+the frame timer and keyframe indices. The rotation-limited variant
+clamps the three angular steps independently before applying them. Its
+position interpolation remains unrestricted. A host test with different
+positive and negative step limits confirmed the later clip switch.
+
+The 32-bit and 64-bit host checks covered a zero-group HMD, an empty group
+between populated groups, relocation, repeated texture swaps, an unmapped
+track, clip selection, the Hermite midpoint with zero tangents, and the
+first and second marked strips in raw and packet data. The 64-bit checks
+used Clang's undefined behaviour sanitizer. These tests do not validate VU rounding
+or hardware timing.
+
+The two lookup functions have different fallback values. In
+[Model_FindPartBone](../src/game/gfx/model_anim.c) the unanimated and
+empty cases keep the requested part. A nonempty search returns the
+first matching index or zero. If the chosen track has no mapping,
+`Model_CountMarkerStrips` instead returns the offset of the active slot
+in the EE track-pointer table, four times the slot number. That value
+can be larger than the number of strips. Code using the result as a
+loop bound must account for this retail behaviour.
+
+An integer-instruction test stepped the retail lookup with synthetic
+models and compared 5,376 results to the C function on both host
+architectures. It also checked 96 missing-marker results across all
+32 animation slots. The host tests exercise both the raw and packet
+marker counts with valid mappings.
+
+## Input and menus
+
+[Player_FindInteractionTarget](../src/game/player/item_pickup.c) shortens
+the ray after an actor or prop hit. Stage items and drops use separate
+distance, height and angle tests. Subsequent eligible items overwrite
+earlier choices in array order. A pickup source of `0xFF` suppresses the
+drop scan. A port that sorts all candidates by distance changes selection.
+
+[The two forge screens](../src/game/ui/status_panel.c) use six slots. The
+trio screen requires a gem in each group of three. The pool screen accepts
+a gem in any slot. Their [result rolls](../src/game/ring/forge_roll.c)
+are separate. On the accessory screen row zero clears the accessory.
+The list pointer starts at row one of the backing array so that the
+selection minus one still refers to valid storage on row zero.
+
+[RingSelectBar_Show](../src/game/ui/ring_select_bar.c) gives a hidden bar
+180 frames and sets an already visible one to 164 frames. Changing slots
+also clears the current charge. The draw function checks the fade-in
+threshold before testing for zero. Alpha rises by eight per frame during
+the first 16 frames, stays at 128 and falls by eight per frame over the
+last 16. The selected icon also pulses over a 32-frame cycle. The forced
+display option sets the timer to 160 before the draw decrements it.
+
+The host tests exercised every countdown value from 180 through one, plus
+a hidden bar, a slot change, the always-visible option and a menu request.
+Drawing and transfers were replaced by calls that recorded the sprite
+counts and alpha, and the tests used declared host function signatures.
+
+## Save directory creation
+
+[McSave_CreateSlotDirectory](../src/game/save/mc_save_load.c) checks
+`slot_to_dir` for the active slot. If the slot is missing, it requests
+creation of the numbered directory and returns the request status.
+The only direct caller, the save state machine, tests for the missing
+slot before calling. Do not treat the other exit as a card status.
+
+For an existing directory, retail returns the address of `mc_save_work`
+plus the slot index times the size of one directory index. The load adds
+the distance from the start of the record to the table. The result omits
+that distance. Stepping the retail code for eight slots and four
+directory values per slot confirmed all 32 results. The C function
+uses host-width address arithmetic and returns the low 32 bits. A port
+with a different address space will get a different numeric address.
+
+The 32-bit and 64-bit host tests each exercised 64 existing directories
+and 40 creation requests. A substitute for `sceMcMkdir` checked the path,
+port and card slot and supplied five different return codes.
+
+## Paths to resolve before replacing the remaining assembly
+
+| Path | Evidence and implication |
+| --- | --- |
+| [Title fade](near_misses/func_00101F20.md) | The four untextured triangles still copy texture arguments from unwritten stack storage into their packets. A host renderer should supply defined inputs for unused fields. |
+| [Side-filtered actor movement](near_misses/func_0011E488.md) | The prop pass can set the landing flag without recording the floor kind. Stage visibility affects whether an earlier pass set it. Runtime reachability remains unverified. |
+| [Player movement](near_misses/func_0011CF80.md) and [alternate movement](near_misses/func_0011D9E0.md) | An actor can set the landing flag without setting the floor model. The platform check can then read an unwritten stack slot. |
+| [Ring selection](near_misses/func_00171D38.md) | Two paths can index equipped rings without first setting the list index. The caller's saved value is an address. |
+| [Drop position](near_misses/func_001BA038.md) | The secondary drop calculation can read an uninitialised height. A successful spawn overwrites the position. |
+
+The `CALL_UNPROTOTYPED` sites preserve the period compiler's calling
+convention. Audit the arguments against the actual callee and use its
+declared type on the host. [Compiler notes](MATCHING.md) record which
+calls required this treatment in the retail build.
+
+A separate test link substituted the C drafts for the side-filtered
+actor mover, the ring selection handler and `sceSdRemote` together.
+The entire ROM still compared equal. A second link that also included
+the title draft differed only at the four words from 0x102D50 through
+0x102D5C. Neither test executed those drafts. All four functions remain
+in assembly in the verified build.
+
+## Stage collision selection
+
+The 100 entries of `stage_params` occupy 32 bytes each. The first byte
+selects side filtering on stages 11, 12 and 73 in the US image. The
+player control loop, death camera and main actor update all test that
+same byte. The side-filtered movers compare bit zero of the model's
+information flags with the active side. The unfiltered movers skip
+that comparison. See the [movement unit](../src/game/collision/movement.c)
+and the [remaining drafts](NEAR_MISSES.md) for both pairs.
+
+Two floats in each entry set the vertical range and receiver offset
+for actor shadows. The sky draw subtracts the next integer from screen
+Y after converting it to sixteenths. These names come from the shadow
+and sky calculations. No game-wide meaning has been assigned to the
+remaining half of the record.
+
+## Actor targets and spawn flags
+
+Casting ring `0x2F` calls [Actor_SetDistantTargets](../src/game/core/actor_targets.c).
+The position comes from a fixed vector with components 100,000,000,
+−100,000,000, 100,000,000 and 1. Actors with bit 3 of `ActorData.unk_1E4`
+set keep their original targets. Affected actors point at the distant
+position while their rotation target still points at the camera. The
+setter also copies the current values into the controller. When
+`aura_timer_b` runs out, `Actor_RestoreCameraTargets` restores the camera
+pointers and updates the copies for every slot in the active range.
+
+The spawn table uses one bit per controller in a 32-byte row for each
+stage. At initialisation, a set bit disables an actor with spawn mode
+two. The [actor update draft](near_misses/func_001BA038.md) records a
+bit using the same indexing. The memory clear and both save transfers
+cover 3,200 bytes, enough for 100 rows. Both save transfers begin at
+0x2660 in the image. The next field starts at 0x32E0. The save header
+and the live table now use the same `StageEntitySpawnFlags` type.
+
+The host tests checked the file size and member locations on both
+architectures. For each stage and each of the 64 live actor slots, they
+ran [Actor_InitStageControllers](../src/game/entity/entity_w49_c2.c)
+in spawn modes one and two, with a different pattern in the adjacent
+row. They verified which actor became inactive and which callbacks
+were dispatched. Separate tests exercised the target setters with zero
+through 64 actors and both alternating patterns of immunity flags.
+Stage reset uses spell entry `0x2F` when restoring `aura_timer_b`.
+
+## Actor hit callbacks
+
+[Collision_CheckWeaponHits](../src/game/collision/collision_queries.c)
+samples the same endpoint from two consecutive frames of the weapon
+trail. The callback receives the current position, previous position and
+weapon flags. Its return value controls the rest of that actor's hit test.
+
+| Value | Constant | What happens next |
+| ---: | --- | --- |
+| 0 | `WEAPON_HIT_IGNORE` | Continue to the next actor. |
+| 1 | `WEAPON_HIT_DAMAGE` | Calculate damage and check whether to play the hit effect. This is the default when no callback is installed. |
+| 2 | `WEAPON_HIT_NO_DAMAGE` | Skip damage and still check whether to play the hit effect. |
+
+The push reaction uses the horizontal difference between the two samples.
+Preserve both samples even if the host renders at a different frame rate.
+The shared hit record overlaps temporary collision results on the EE. A host
+implementation can pass a separate record after saving the hit distance.
+
+## Sound RPC arguments
+
+[Movie audio](../src/game/gfx/movie_audio.c) passes two payload words
+to `sceSdRemote` for 0x8010 and 0x8100, and four for 0x80E0. The callback
+setup sends 0xE620 with no payload. The EE wrapper always copies six
+register slots, including slots the caller did not supply. A host
+implementation should marshal the known arguments per command and
+provide defined storage for the remaining packet bytes. The playback
+position uses the low 24 bits of the first reply word. See the
+[call-site counts and retail tests](near_misses/sceSdRemote.md).
+
+The [sound callback server](../src/sce/libsdr/libsdr_cb.c) receives
+events on service `0x80000704`. This differs from the outgoing client
+binding on `0x80000701`. Commands 1 through 3 take no arguments.
+Commands 11 and 12 supply channel zero or one and the saved parameter.
+Command 13 gets its channel from the second request word. The RPC
+completion callback has a third signature and receives a single pointer.
+
+A port should keep the native callbacks in its own table. The EE packet
+holds addresses in 32-bit words. Treating those words as host function
+pointers would truncate 64-bit addresses. The callback server tests
+exercised all 64 patterns of installed handlers and 17 request codes on
+both host widths. Thread creation and RPC registration were simulated.
+The tests called the server's typed handlers directly and did not run
+the unsafe client draft.
+
+## Interlaced movie playback
+
+[The field decoder](../src/sce/libmpeg/mpeg_skip.c) updates references for
+both fields even when the frame limit suppresses picture decoding. The
+second header must describe the complementary field. A missing header
+flushes the decoder, marks the stream ended and returns zero. An unexpected
+field order returns -1. Both exits occur before the normal frame counters
+advance. The return value on a complete pair reflects the second decode.
+
+With the MPEG callbacks and reference operations simulated, 2,880 cases
+on each of the 32-bit and 64-bit hosts covered both initial field orders,
+the output state, limits, reference availability, decode results and
+header failures. These checks exercise the control flow and counter
+updates. They do not test image reconstruction.
+
+The field packet builder uploads 16-by-16 pixel macroblocks in column
+order during the first field. The second field reuses that upload. The
+texture coordinates for the two fields start one vertical texel apart.
+Host tests with simulated GS packet writers verified the transfer addresses,
+number and order of macroblocks and the two sprite rectangles for four
+display sizes, including a 640-by-448 picture.
+
+## Screen-space model draws
+
+[The textured strip draws](../src/game/gfx/model_strip_draw.c) reuse the
+last context-two TEX0 value across strips. The particle passes reset the
+cache before drawing. The opaque variant clears the primitive's blending
+bit as well as its fog bit. Each new vertex shifts the clip history left
+one bit and adds its own clip bit. The low three bits decide whether the
+triangle may draw. Reset that history at the start of each strip.
+
+`ModelShadow_DrawSilhouette` uses the scratchpad for parts with fewer than
+512 vertices. Larger parts project into the work buffer and send one strip
+per packet. The small-part path combines strips only when the current byte
+count plus the next strip's vertex bytes stays below 0xFF0. A host renderer
+can maintain explicit byte counts instead of subtracting EE addresses.
+
+The textured strip tests use synthetic vertices on both host architectures.
+They check the two primitive masks, a hidden bone, one clipped coordinate,
+the three-vertex clip history, texture changes between packets, and buffer
+selection. The GS and VU operations are simulated, so these checks cover
+packet contents and counts without validating timing or rasterisation.
+
+## Spell and particle updates
+
+[Actor_SpawnSpell](../src/game/entity/actor_attacks.c) checks the
+controller status, selects an attack from the actor data and updates
+the low byte of the spawn control word with the owner index. The initial
+word is 0x200. Use explicit masks for this layout on a host whose
+bit-field order differs. The spell keeps a reference to its parameter
+record only when the allocator returns a slot.
+
+The [beam update](../src/game/effect/beam_spell.c) reads two saved
+endpoints. The [forge link](../src/game/effect/particle_fly_drop_step.c)
+and [snare beam](../src/game/ring/target_snare_spell_fx.c) suppress
+particles below distances of 30 and 50 respectively. A link exactly
+at either threshold is drawn. The three routines clear the spawn
+control word with no top-byte flags. The pillar spell uses the same
+initialiser with 0x81.
+
+The [timed spiral](../src/game/effect/spiral_spell.c),
+[ground spiral](../src/game/ring/ground_spiral.c) and
+[crawl spell](../src/game/ring/crawl_spell.c) emit two spiral particles
+every fourth frame. The eighth-frame group uses the height computed in
+that fourth-frame path. The game increments the frame counter in
+`main` outside these calls. A port should take one simulation tick for
+the entire update, including callbacks. The spiral mode occupies the
+high control byte and its delay is a separate parameter. Resetting the
+control word removes the mode while preserving the delay.
+
+The 32-bit and 64-bit host tests checked allocation failure, owner-index
+changes and the two beam thresholds. They also ran 28,800 combinations
+of update routine, frame and spell timer per architecture, with movement,
+hits, random numbers, audio and particle allocation simulated. They
+verified hit windows, spawn counts, scale delay, mode and height.
+
+## An existing allocation failure path
+
+[The spell allocator wrapper](../src/game/effect/effect_w29_b2.c) falls
+through on a failed slot allocation after calling an empty function. In
+the US executable the empty function leaves the allocator's zero in the
+return register. The C source has no defined pointer result on this path.
+A host implementation should return a null pointer explicitly and test
+the full-slot case. The existing match still needs a defined equivalent.
+
+## Orb child formation
+
+[OrbChild_Init](../src/game/entity/orb_child.c) is actor 0x30's entry in
+the start table. It checks for an orb parent of kind 0x2E. A shared
+four-slot counter starts at -1. The initialiser advances it once, copies
+the result into the actor's work area, then advances that actor's local
+slot before reading the coordinates. The first four children therefore
+use slots 1, 2, 3, 0. Later changes to an individual offset do not advance
+the shared counter.
+
+The linked work area holds a callback in these actors. Other actor kinds
+use the same space for a target position, a spell or an effect. Native
+64-bit pointers change both the size and alignment of that union.
+The PS2 `ACTOR_WORK` layouts assume a 32-bit actor pointer at the start
+of the controller. On a 64-bit port, keep native actor state separate
+from the fixed offsets used for PS2 storage.
+
+The host tests ran 16 initialisations with a parent, advancing each
+child's offset five more times to check that the shared sequence stayed
+independent. They also exercised the early return on stage 0x17 without
+a parent, the parent activity gate, owner and sibling spell checks, the
+pursuit and cast timers, hit recovery and the death scale threshold.
+The 32-bit test checked the work size and callback location and used the
+controller layout. The 64-bit test supplied a separate linked work record.
+Both used an identity transform, deterministic random values and stand-ins
+for movement, audio, spell creation, trigonometry and event dispatch.
+The checks cover local state and call arguments. Gameplay and timing
+on a console remain untested.

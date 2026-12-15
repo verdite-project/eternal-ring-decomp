@@ -29,6 +29,6 @@ void map_w47_a_guardian_init(ActorCtrl *ctrl) {
     ctrl->actor->bones[7].skip_anim = 1;
     ctrl->actor->bones[11].skip_anim = 1;
     ctrl->actor->bones[3].skip_anim = 1;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     entity_w31_d_queue_step_handler(ctrl, effect_guardian_spawn);
 }

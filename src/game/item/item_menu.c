@@ -33,7 +33,7 @@ s32 menu_spell_move_ground(Spell *spell) {
     spell->pos[0] -= spell->meta->speed * sin_cos_table[angle_idx];
     spell->pos[2] -= spell->meta->speed * sin_cos_table[angle_idx + 0x400];
     spell->pos[1] -= 50.0f;
-    if (func_00121438(spell->pos, &out_y) == 2) {
+    if (Collision_FindStageFloor(spell->pos, &out_y) == 2) {
         return 1;
     }
 

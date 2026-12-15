@@ -60,7 +60,7 @@ void GreenOrbSpell_Fly(Spell *spell) {
     color = effect_color_128_vec4;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    if (func_0017C738(spell, 2, 0.7f) != 0) {
+    if (Spell_CheckHits(spell, 2, 0.7f) != 0) {
         spell->timer = 0x3D;
         spell->state = 2;
         sound_ops_a_play_se_3d(0x200, 0x430050, spell->pos, 2560.0f);
@@ -104,7 +104,7 @@ void GreenOrbSpell_Linger(Spell *spell) {
     }
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
-    func_0017C738(spell, 4, 0.5f);
+    Spell_CheckHits(spell, 4, 0.5f);
     if (spell->timer == 60) {
         effect_particle_params.life = spell->timer;
         effect_particle_params.fade = 0x1E;

@@ -9,6 +9,6 @@ void map_w46_a_sentry_init(ActorCtrl *ctrl) {
     ctrl->on_update = map_sentry_cleanup;
     ctrl->on_hit_b = ctrl->on_hit_a = map_sentry_on_hit;
     ctrl->on_damage = map_sentry_on_die;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     entity_w31_d_queue_step_handler(ctrl, map_sentry_action_idle);
 }

@@ -24,7 +24,7 @@ void map_w44_a_flyer_pitch_step(ActorCtrl *ctrl, ModelInstance *actor) {
         abs_diff = -abs_diff;
     }
 
-    abs_limit = (f64)actor->height_limit;
+    abs_limit = (f64)actor->limits.height_limit;
     if (abs_limit < 0.0) {
         abs_limit = -abs_limit;
     }

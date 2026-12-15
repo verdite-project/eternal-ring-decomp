@@ -14,7 +14,7 @@ void collision_w31_f_init_ctrl(ActorCtrl *ctrl) {
     clip_dist = 350.0f;
     ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1] = 0.0f;
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
-    actor_clip_dist = ctrl->actor->clip_dist;
+    actor_clip_dist = ctrl->actor->limits.clip_dist;
     ACTOR_WORK(ctrl, ActorWorkAim)->phase_timer = 0;
     ACTOR_WORK(ctrl, ActorWorkAim)->move_timer = 0;
     if (actor_clip_dist != ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1]) {
@@ -23,7 +23,7 @@ void collision_w31_f_init_ctrl(ActorCtrl *ctrl) {
 
     ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = clip_dist;
     ACTOR_WORK(ctrl, ActorWorkAim)->move_speed = clip_dist * TWO_PI;
-    ctrl->on_default_mode = mapobj_behav_get_default_mode;
+    ctrl->on_weapon_hit = MapObject_BlockWeaponDamage;
     ctrl->on_hit_a = collision_w31_f_on_hit;
     ctrl->on_hit_b = collision_w31_f_on_hit;
     ctrl->unk_E0 = effect_free_voice_cb;

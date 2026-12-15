@@ -1,6 +1,7 @@
 #include "common.h"
 #include "actor.h"
 #include "game/core.h"
+#include "game/gfx.h"
 #include "game/map.h"
 
 /* retail calls it with no prototype in scope */
@@ -137,7 +138,7 @@ void func_00127198(void) {
 }
 
 void func_001275B0(void) {
-    gs_vram_shift_down(0x3240, 0x80, 0x80, 0x13, 1);
+    GsVram_ShiftDown(0x3240, 0x80, 0x80, 0x13, 1);
     stage_actor_model_slots[1].flags |= 0x100;
     stage_actor_model_slots[2].flags |= 0x100;
     if (stage_actor_model_slots[1].pos[0] < -510.0f) {

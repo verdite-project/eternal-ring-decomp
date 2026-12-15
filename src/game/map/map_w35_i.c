@@ -17,7 +17,7 @@ void map_w35_i_guardian_die(ActorCtrl *ctrl, ModelInstance *actor) {
 
     effect_burst_run(ctrl, actor);
     ctrl->velocity[1] += ctrl->gravity;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     if (entity_ctrl_apply_vertical_step(ctrl, ctrl->velocity[1]) != 0) {
         entity_act_e_deactivate(ctrl);
     }

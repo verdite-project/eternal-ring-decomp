@@ -7,20 +7,20 @@
 
 void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b) {
     sprintf(item_format_text_buf, D_0035C340, val_a, val_b);
-    func_00177858(pos_x, pos_y, item_format_text_buf);
+    Hud_DrawText(pos_x, pos_y, item_format_text_buf);
 }
 
 void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b) {
     sprintf(item_format_text_buf, D_0035C348, val_a, val_b);
-    func_00177858(pos_x, pos_y, item_format_text_buf);
+    Hud_DrawText(pos_x, pos_y, item_format_text_buf);
 }
 
-void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, const char *text, s32 color) {
-    sprintf(item_format_text_buf, D_003559D0, color, text);
-    func_00177858(pos_x, pos_y, item_format_text_buf);
+void Hud_DrawSmallTextWithColor(s32 pos_x, s32 pos_y, const char *text, s32 color) {
+    sprintf(item_format_text_buf, "\1\2_%3x%s", color, text);
+    Hud_DrawText(pos_x, pos_y, item_format_text_buf);
 }
 
-void item_act_h_draw_text_fmt_d(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b) {
-    sprintf(item_format_text_buf, D_003559E0, val_b, val_a);
-    func_00177858(pos_x, pos_y, item_format_text_buf);
+void Hud_DrawSmallTextWithAlpha(s32 pos_x, s32 pos_y, const char *text, s32 alpha) {
+    sprintf(item_format_text_buf, "@%1d\1\2%s", alpha, text);
+    Hud_DrawText(pos_x, pos_y, item_format_text_buf);
 }

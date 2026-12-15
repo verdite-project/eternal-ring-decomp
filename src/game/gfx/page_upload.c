@@ -1,12 +1,40 @@
 #include "common.h"
-#include "include_asm.h"
 #include "sdk/eeregs.h"
 #include "sdk/eekernel.h"
 #include "sdk/libgraph.h"
 #include "game/core.h"
 #include "game/gfx.h"
+#include "game/ui.h"
 
-INCLUDE_ASM(func_00166410);
+void Texture_UploadUiPage(s32 image, s32 tex_vram, s32 clut_vram) {
+    sceGsLoadImage transfer;
+    s32 width_blocks;
+    s32 tex_dbp;
+
+    Texture_SendTexFlush();
+    if (clut_vram == 0) {
+        clut_vram = 0x3C40;
+    }
+
+    tex_dbp = tex_vram != 0 ? tex_vram : 0x2640;
+    width_blocks = ui_image_headers[image]->width / 64;
+    if (ui_image_headers[image]->width & 0x3F) {
+        width_blocks++;
+    }
+
+    sceGsSetDefLoadImage(&transfer, tex_dbp, width_blocks, 0x13, 0, 0,
+            ui_image_headers[image]->width, ui_image_headers[image]->height);
+    FlushCache(0);
+    sceGsExecLoadImage(&transfer, ui_image_data + ui_image_headers[image]->image_offset);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+
+    sceGsSetDefLoadImage(&transfer, clut_vram, 1, 0, 0, 0, 16, 16);
+    FlushCache(0);
+    sceGsExecLoadImage(&transfer, ui_image_data + ui_image_headers[image]->clut_offset);
+    while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
+    }
+}
 
 void Texture_UploadStagePage(s32 unused, s32 page) {
     sceGsLoadImage transfer;

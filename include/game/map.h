@@ -4,6 +4,10 @@
 #include "common.h"
 #include "actor.h"
 
+typedef struct {
+    Vec4 pos[6];
+} OrbHomeTable;
+
 extern ModelInstance D_002059F0;
 extern s32 D_01ADE480[];
 extern s16 D_002103C0[];
@@ -13,7 +17,8 @@ extern s32 stage_hook_vars[];
 extern f32 stage_hook_floats[];
 
 extern void (*stage_update_table[])(void);
-extern void (*D_0032F3A0[])(void);
+extern void (*stage_frame_backup_hooks[100])(void);
+extern void (*stage_draw_table[100])(void);
 
 extern const Vec4 D_003543B0;
 extern const Vec4 D_003543C0;
@@ -57,7 +62,7 @@ extern f32 D_0035BBFC;
 extern f32 D_0035BC00;
 extern f32 D_0035BC08;
 
-void func_00126250(void);
+void Stage_InitOrbActorFlags(void);
 void Stage_Update(void);
 void func_00126520(void);
 void Stage_BobFloatingModels(void);
@@ -67,6 +72,7 @@ void Stage_SpawnViewParticle(void);
 void func_001270E0(void);
 void func_001275B0(void);
 void func_001276B0(void);
+void Stage_UpdateOrbDisplay(void);
 void Texture_LoadAltTableTm2(s32 index);
 void func_001254F8(void);
 void func_00125A38(void);
@@ -74,8 +80,9 @@ void func_00125D00(void);
 void func_00125EA0(void);
 void func_00125F18(void);
 void func_00128940(void);
+void Stage_DrawRippleOverlay(void);
 void map_w30_b_nop(void);
-void map_w30_c_nop_init(void);
+void map_w30_c_nop_init(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
 void map_w30_c_nop_hit(void);
 void map_w30_c_nop_die(void);
 void map_w30_f_idle_nop(void);
@@ -85,7 +92,7 @@ void map_w31_b_nop_a(void);
 void map_w31_b_nop_b(void);
 void map_w31_c_noop(void);
 void map_w31_i_update_wings(ModelInstance *actor);
-void map_w31_j_stalker_nop(void);
+void map_w31_j_stalker_nop(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
 void map_w44_a_wing_nop(void);
 void map_zone_c_guardian_aim_head(ModelInstance *actor, f32 pitch_rad);
 void GuardianLeaper_SpinJump(ActorCtrl *ctrl, ModelInstance *actor);
@@ -185,8 +192,9 @@ void map_w35_i_set_eye_visible(ActorCtrl *ctrl, s32 visible);
 s32 map_w35_i_is_eye_visible(ActorCtrl *ctrl);
 void map_w35_j_leap_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w35_j_calc_leap_vel(ActorCtrl *ctrl);
-s32 map_w35_j_can_react_a(ActorCtrl *ctrl);
-s32 map_w35_j_can_react_b(ActorCtrl *ctrl);
+void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info);
+s32 Guardian_CheckWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage);
+s32 map_w35_j_can_react_b(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
 s32 map_w35_j_is_idle_anim(ActorCtrl *ctrl);
 void map_w37_d_colossus_melee_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w37_d_colossus_beam_attack(ActorCtrl *ctrl, ModelInstance *actor);
@@ -236,7 +244,7 @@ void map_w48_b_stalker_spit_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w48_b_stalker_leap_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void Stalker_ChaseTarget(ActorCtrl *ctrl, ModelInstance *actor);
 f32 func_00142788(f32 *speed, f32 accel_deg, f32 max_deg);
-f32 func_001427F0(f32 *speed, f32 scale, f32 min_deg);
+f32 Stalker_ScaleTurnSpeed(f32 *speed, f32 scale, f32 min_deg);
 void map_w48_b_sentry_track(ActorCtrl *ctrl, ModelInstance *actor);
 void map_w48_b_sentry_on_hit(ActorCtrl *ctrl);
 s32 map_w48_b_sentry_fire_shot(

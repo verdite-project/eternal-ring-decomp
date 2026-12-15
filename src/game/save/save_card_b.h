@@ -13,6 +13,4 @@ void save_card_b_rotate_entity_yaw(ScriptCmd *cmd);
 void save_card_b_get_entity_bone_pos(ScriptCmd *cmd);
 void save_card_b_eval_sin(ScriptCmd *cmd);
 void save_card_b_eval_cos(ScriptCmd *cmd);
-s32 save_card_b_cd_search_file(const s8 *archive_path);
-void save_card_b_cd_seek_last(void);
 #endif

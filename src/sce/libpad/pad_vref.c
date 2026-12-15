@@ -2,14 +2,9 @@
 #include "sdk/sifrpc.h"
 #include "sdk/libpad.h"
 
-extern int scePadSetReqState(int port, int slot, int state);
-
 struct PadVrefParam12 {
     unsigned char data[12];
 };
-
-extern sceSifRpcClientData scePadClient[2];
-extern int scePadRpcBuf[32];
 
 int scePadSetVrefParam(int port, int slot, void *param) {
     scePadRpcBuf[0] = 0xB;

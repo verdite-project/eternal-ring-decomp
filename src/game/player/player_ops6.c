@@ -6,7 +6,7 @@
 
 void player_enter_debug_move(ActorCtrl *ctrl) {
     ACTOR_ACTION_BITS(ctrl) |= (u64)0x8000 << 34;
-    ctrl->flags |= 2;
+    ctrl->motion.fields.flags |= 2;
     entity_motion_op_b540(ctrl->actor, 0, 1);
     entity_w31_d_queue_step_handler(ctrl, Player_DebugMove);
 }

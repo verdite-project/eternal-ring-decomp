@@ -1,36 +1,8 @@
 #include "sdk/eekernel.h"
 #include "sdk/sifrpc.h"
-#include <sifcmd.h>
+#include "sdk/sifcmd.h"
 #include <libkernl_internal.h>
 
-typedef struct {
-    SifCmdHeader header;
-    int newaddr;
-} SifCmdChangeAddrData;
-
-typedef struct {
-    SifCmdHeader header;
-    int rno;
-    int value;
-} SifCmdSRegData;
-
-typedef struct {
-    void (*fn)();
-    void *data;
-} SifCmdEntry;
-
-typedef struct {
-    int sendbuf;
-    int ackbuf;
-    int iopbuf;
-    SifCmdEntry *systbl;
-    int nsys;
-    SifCmdEntry *usrtbl;
-    int nusr;
-    int *sreg;
-} SifCmdData;
-
-extern SifCmdData sceSifCmdData;
 extern int sceSifCmdDmacId;
 
 void sceSifExitCmd(void) {

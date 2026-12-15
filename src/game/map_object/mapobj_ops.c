@@ -58,6 +58,5 @@ void mapobj_trigger_death_fx(ActorCtrl *ctrl) {
 }
 
 void mapobj_spawn_bone17_fx(ActorCtrl *ctrl) {
-    entity_w30_e_spawn_aimed_spell_at_offset(
-            ctrl, 0xA5, 1, ctrl->actor->bones[17].mat[3], 0.0f, 10.0f);
+    Actor_SpawnSpellAtTargetOffset(ctrl, 0xA5, 1, ctrl->actor->bones[17].mat[3], 0.0f, 10.0f);
 }

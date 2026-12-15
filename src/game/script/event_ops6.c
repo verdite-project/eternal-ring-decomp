@@ -33,7 +33,7 @@ void script_op_wait_input_mask(ScriptCmd *cmd) {
 void script_op_set_entity_sub_flag(ScriptCmd *cmd) {
     ModelInstance *entity =
             script_get_target_entity(cmd->args[0].value.as_s32, cmd->args[1].value.as_s32);
-    s32 sub_idx = func_00114450((s32)entity, cmd->args[2].value.as_s32);
+    s32 sub_idx = Model_FindPartBone(entity, cmd->args[2].value.as_s32);
 
     if ((entity->render_flags & 0x8000) == 0) {
         entity->bones[sub_idx].hidden = cmd->args[3].value.as_u8;
@@ -48,7 +48,7 @@ void script_op_move_entity_to(ScriptCmd *cmd) {
     ModelInstance *entity =
             script_get_target_entity(cmd->args[0].value.as_s32, cmd->args[1].value.as_s32);
 
-    if (func_00113460((s32)entity, cmd->args[2].value.as_u8, cmd->args[3].value.as_f32) == 1) {
+    if (ModelAnim_BlendToClip(entity, cmd->args[2].value.as_u8, cmd->args[3].value.as_f32) == 1) {
         cmd->opcode = 0;
     }
 }

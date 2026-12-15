@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
 #include "sdk/stdlib.h"
@@ -8,7 +7,9 @@
 #include "game/enemy.h"
 #include "game/math.h"
 
-INCLUDE_ASM(func_00162D80);
+void Model_NumberParts(ModelInstance *model) {
+    Model_NumberPartsInline(model);
+}
 
 void Particle_ScatterBurst(Particle *particle) {
     f32 pos[4];
@@ -25,8 +26,8 @@ void Particle_ScatterBurst(Particle *particle) {
     pos[3] = 1.0f;
     memset(rot, 0, sizeof(rot));
     rot[3] = 1.0f;
-    scale = D_00354D80;
-    color = D_00354D70;
+    scale = particle_default_scale;
+    color = particle_default_color;
     particle->rot[0] = -particle->rot[0];
     for (i = 1; i < 5; i++) {
         step = (f32)i;

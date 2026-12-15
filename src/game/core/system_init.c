@@ -1,5 +1,8 @@
 /* Work-buffer clearing and entity slot texture-shift reset. */
-#include "core/system_init.h"
+#include "common.h"
+#include "actor.h"
+#include "particle.h"
+#include "game/item.h"
 #include "core/game.h"
 #include "game/core.h"
 #include "game/libdev.h"
@@ -17,7 +20,7 @@ void System_ClearWorkBuffers(void) {
     core_w43_i_init_player_render();
     Memory_ZeroWords(stage_world_flags, 0x640);
     Memory_ZeroWords(stage_field_state_b, 0x190);
-    Memory_ZeroWords(stage_entity_spawn_flags, 0x320);
+    Memory_ZeroWords(stage_entity_spawn_flags, sizeof(StageEntitySpawnFlags) / sizeof(u32));
     Memory_ZeroWords(stage_prop_placements, 0x1400);
     Memory_ZeroWords(stage_actor_placements, 0x1400);
     Memory_ZeroWords(item_drops, 0x600);
@@ -34,9 +37,9 @@ void System_ClearWorkBuffers(void) {
     Memory_ZeroWords(&game_clock_state, 6);
     Player_InitStats();
     Memory_ZeroWords(&item_use_request, 0x10);
-    D_0035B8E4 = 0;
+    tex_slot_upper_bank = 0;
     for (i = 0; i < 0x100; i++) {
-        func_00103F68(&entity_model_slots[i]);
+        Model_SyncTextureBank(&entity_model_slots[i]);
         entity_model_slots[i].tex_bank_shifted = 0;
     }
 }

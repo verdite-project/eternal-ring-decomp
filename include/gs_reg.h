@@ -9,7 +9,9 @@
 #define GS_REG_UV 0x03
 #define GS_REG_XYZ2 0x05
 #define GS_REG_TEX0_1 0x06
+#define GS_REG_TEX0_2 0x07
 #define GS_REG_CLAMP_1 0x08
+#define GS_REG_CLAMP_2 0x09
 #define GS_REG_TEX1_1 0x14
 #define GS_REG_TEX1_2 0x15
 #define GS_REG_TEX2_1 0x16

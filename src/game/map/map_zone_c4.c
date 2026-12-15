@@ -79,8 +79,8 @@ void map_zone_c_guardian_update(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 
     linked_actor = ctrl->actor;
-    if (linked_actor->clip_dist == 0.0f) {
-        linked_actor->clip_dist = 500.0f;
+    if (linked_actor->limits.clip_dist == 0.0f) {
+        linked_actor->limits.clip_dist = 500.0f;
     }
 
     if (ACTOR_WORK(ctrl, ActorWorkAim)->action_timer_24 != 0) {

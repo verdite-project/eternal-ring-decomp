@@ -36,7 +36,7 @@ void Particle_UpdateChain(Particle *particle) {
     pos[3] = 1.0f;
     memset(angles, 0, sizeof(angles));
     angles[3] = 1.0f;
-    scale = D_00354D80;
+    scale = particle_default_scale;
     color = D_00354D90;
     if (PARTICLE_WORK(particle, ParticleWorkChain)->segments_left > 0 && particle->timer == 1) {
         while (1) {

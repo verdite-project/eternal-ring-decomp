@@ -31,7 +31,7 @@ void player_w48_h_burst_trail_update(Spell *spell) {
     }
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
-    func_0017C738(spell, 4, 0.0f);
+    Spell_CheckHits(spell, 4, 0.0f);
     if ((spell->timer & 3) == 0) {
         effect_particle_params.life = 0x1E;
         effect_particle_params.fade = 0xA;

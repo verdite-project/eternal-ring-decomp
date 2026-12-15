@@ -97,7 +97,7 @@ void BurstOrbSpell_Update(Spell *spell) {
     }
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
-    func_0017C738(spell, 2, 0.6f);
+    Spell_CheckHits(spell, 2, 0.6f);
 }
 
 void BurstOrbSpell_Burst(Spell *spell, f32 *pos) {

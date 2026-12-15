@@ -17,8 +17,7 @@
 void SpiralBoltSpell_Launch(Spell *spell) {
     if (spell->timer == 0xA) {
         effect_particle_params.life = 0;
-        effect_w29_b_spawn_spell(
-                0xE, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
+        effect_w29_b_spawn_spell(0xE, spell->pos, spell->rot, spell->attack, 0);
     }
 
     if (spell->timer < 2) {
@@ -45,7 +44,7 @@ void SpiralBoltSpell_Fly(Spell *spell) {
     color = effect_color_128_vec4;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    hit = func_0017C738(spell, 2, 1.0f);
+    hit = Spell_CheckHits(spell, 2, 1.0f);
     if (hit != 0) {
         switch (hit) {
         case 1:

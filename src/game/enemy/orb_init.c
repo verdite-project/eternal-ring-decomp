@@ -12,7 +12,7 @@ void Orb_Init(ActorCtrl *ctrl, ModelInstance *actor) {
     ctrl->on_hit_b = ctrl->on_hit_a = effect_orb_on_hit;
     ctrl->on_damage = effect_orb_on_damage;
     ctrl->actor->bones[5].skip_anim = 1;
-    ctrl->flags |= 8;
-    ctrl->actor->clip_dist = 1100.0f;
+    ctrl->motion.fields.flags |= 8;
+    ctrl->actor->limits.clip_dist = 1100.0f;
     effect_orb_choose_mode(ctrl);
 }

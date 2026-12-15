@@ -91,7 +91,7 @@ void Ring_GetElemBonus(s32 ring_id, s16 *bonus) {
     }
 
     for (i = 0; i < 7; i++) {
-        bonus[i] = spell_entry_table[ring_id].elem_power[i] / 2;
+        bonus[i] = spell_entry_table[ring_id].attack.elements.power[i] / 2;
     }
 }
 
@@ -171,7 +171,7 @@ void Damage_CalcAgainstActor(void) {
 
     /* eight passes over the seven powers: the last one reads hit_se, as retail does */
     for (i = 0; i < 8; i++) {
-        power = spell_damage_attacker_buf.attack->power[i];
+        power = spell_damage_attacker_buf.attack->elements.power[i];
         negative = 0;
         scale = 0x1000;
         if (power == 0) {
@@ -315,7 +315,7 @@ void Damage_CalcAgainstPlayer(void) {
             continue;
         }
 
-        power = spell_damage_attacker_buf.attack->power[i];
+        power = spell_damage_attacker_buf.attack->elements.power[i];
         negative = 0;
         scale = 0x1000;
         if (power == 0) {

@@ -8,9 +8,9 @@
 
 void ui_w29_g_reset_actor_and_update_range(ActorCtrl *slot, ModelInstance *actor) {
     actor->flags &= 0xFFFB;
-    actor->flags2 = actor->info->default_flags2;
-    actor->unk_150 = 0;
-    slot->flags &= 0x7F;
+    actor->flags2 = actor->info->flags.fields.default_flags2;
+    actor->death_frames = 0;
+    slot->motion.fields.flags &= 0x7F;
     entity_act_e_dispatch_actor_action(slot);
     if (actor_update_range_flag(slot) != 0) {
         if (slot->unk_E0 != NULL) {

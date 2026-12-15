@@ -24,7 +24,7 @@ void collision_act_c_part_on_hit(ActorCtrl *ctrl) {
 
     entity_w31_d_queue_step_handler(ctrl, collision_act_c_part_idle);
     parent = ctrl->parent;
-    if (!(parent->flags & 0x40)) {
+    if (!(parent->motion.fields.flags & 0x40)) {
         if (entity_act_d_is_past_anim_end(parent, ctrl->hit_damage) != 0) {
             if (ctrl->unk_60 != 0) {
                 if (parent->on_hit_a != NULL) {

@@ -12,7 +12,7 @@ void Stage_SlideAndWrapModels(void) {
 
     slot = &stage_model_slots[0x145];
     if (D_0020006B[0] == 0) {
-        gs_vram_shift_down(0x3240, 0x80, 0x80, 0x13, 9);
+        GsVram_ShiftDown(0x3240, 0x80, 0x80, 0x13, 9);
         for (i = 0; i < 16; i++) {
             slot->flags |= 1;
             if (slot->pos[2] < -1400.0f) {

@@ -70,10 +70,12 @@ f32 entity_ctrl_add_strafe_xz_vel(
 
 s32 entity_ctrl_apply_vertical_step(ActorCtrl *ctrl, f32 delta_y) {
     ModelInstance *actor;
+    /* Taking the counter address keeps the clear after the flag write. */
+    s16 *reset = &ctrl->motion.fields.reset_flag;
 
     actor = ctrl->actor;
-    ctrl->flags &= 0xFD;
-    ctrl->reset_flag = 0;
+    ctrl->motion.fields.flags &= 0xFD;
+    *reset = 0;
     actor->pos[1] += delta_y;
     ACTOR_WORK(ctrl, ActorWorkAim)->height_offset += delta_y;
     if (delta_y >= 0.0f) {

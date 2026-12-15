@@ -4,14 +4,17 @@
 #include "common.h"
 #include "actor.h"
 
-/* The result of the collision tests, written to the scratchpad: the contact point and whether
-   anything was hit. */
+/* The triangle and cylinder tests share this scratchpad result. */
 typedef struct CollisionResult {
     f32 point[4];
     s32 hit;
     f32 distance;
+    u8 pad_18[0x18];
+    f32 normal[4];
 } CollisionResult;
 
+/* The weapon callback reuses the collision result area after the distance is saved. */
+#define SWING_GUARD_HIT ((ModelDamageInfo *)0x70000000)
 #define COLLISION_RESULT ((CollisionResult *)0x70000000)
 /* where the collision tests put a model hit mesh vertices, moved into the world */
 #define COLLISION_VERTS ((sceVu0FVECTOR *)0x70000100)
@@ -22,6 +25,9 @@ typedef struct CollisionResult {
 #define COLLISION_DISTANCE (*&COLLISION_RESULT->distance)
 #define COLLISION_POINT(i) (*&COLLISION_RESULT->point[i])
 
+extern const Vec4 collision_up;
+extern const Vec4 collision_down;
+extern ActorCtrl *collision_actor_list[];
 extern f32 D_0035BAF0;
 extern f32 D_0035BAF4;
 extern f32 D_0035BAF8;
@@ -40,10 +46,14 @@ void colossus_on_die_fx(void);
 void colossus_set_core_visible(ModelInstance *actor, s32 hidden);
 void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
 void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate);
+void func_0011E488(void);
+void Collision_MoveActors(void);
+void Collision_CheckWeaponHits(ModelInstance *weapon, s32 mode);
 void func_00121720(void);
-void func_001220A0(void);
+void Collision_SetActorFloorHeights(void);
+void Collision_FindPropFloors(void);
 s32 Model_IsBeyondRangeXZ(ModelInstance *model, f32 *point, f32 range);
-s32 func_00121438(f32 *pos, f32 *out_y);
+s32 Collision_FindStageFloor(f32 *pos, f32 *out_y);
 void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_act_a_free_voice(ActorCtrl *ctrl);
 void collision_act_a_alloc_voice(ActorCtrl *ctrl);
@@ -99,11 +109,11 @@ void collision_w29_d_boss_patrol(ActorCtrl *ctrl);
 void collision_w29_d_boss_attack(ActorCtrl *ctrl);
 void collision_w29_d_boss_attack_recover(ActorCtrl *ctrl);
 void collision_w29_d_update(ActorCtrl *ctrl, ModelInstance *actor);
-s32 collision_w29_d_on_sight(ActorCtrl *ctrl);
-void collision_w29_d_on_alert(ActorCtrl *ctrl);
+s32 Boss_PatrolOnWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage);
+void collision_w29_d_on_alert(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
+s32 collision_w29_d_check_guard(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
 void collision_w29_d_on_hit(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w29_d_on_damage(ActorCtrl *ctrl);
-void collision_w29_d_sub_step_1(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w31_f_init_parts(ActorCtrl *ctrl);
 void collision_w31_f_set_track_flag(ActorCtrl *ctrl, s32 track_flag);
 s32 collision_w31_f_is_channel_anim_finished(ActorCtrl *ctrl);
@@ -151,5 +161,6 @@ void Collision_TestRayTriangle(
 void Collision_TestSphereTriangle(
         f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *centre, f32 radius);
 void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s32 sub_mode);
-void func_00122FD8(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *pos, f32 radius, f32 height);
+void Collision_TestCylinderTriangle(
+        f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *base, f32 radius, f32 height);
 #endif

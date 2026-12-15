@@ -4,9 +4,6 @@
 #include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
-extern volatile int D_003513EC;
-extern sceSifRpcClientData D_01B77300;
-
 int sceCdSync(int mode) {
     if (mode == 0) {
         if (SCE_CD_debug > 0) {

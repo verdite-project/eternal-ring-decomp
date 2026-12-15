@@ -14,7 +14,7 @@ void PartBoss_Die(ActorCtrl *ctrl, ModelInstance *actor) {
     case 0:
         if (entity_w41_b_has_entity_id(ctrl->child, 0x20) != 0) {
             entity_play_sfx_1c6(ctrl);
-            ctrl->child->flags |= 0x80;
+            ctrl->child->motion.fields.flags |= 0x80;
         }
 
         ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[1] = actor->bones[23].mat[3][0];

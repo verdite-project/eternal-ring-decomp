@@ -21,7 +21,7 @@ void map_spell_pillar_fade(Spell *spell) {
 }
 
 void map_spell_pillar_hide_target(Spell *spell) {
-    tex_ops_a_select_anim_slot((s32)SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
+    ModelAnim_SelectClip(SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
 }
 
 void map_spell_pillar_sync_target(Spell *spell) {

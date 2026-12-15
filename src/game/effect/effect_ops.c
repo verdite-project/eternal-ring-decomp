@@ -5,7 +5,11 @@
 #include "game/effect.h"
 #include "game/entity.h"
 
-s32 effect_get_burst_count(void) {
+s32 effect_get_burst_count(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info) {
+    (void)ctrl;
+    (void)spell;
+    (void)hit_info;
+
     return 2;
 }
 
@@ -23,7 +27,7 @@ s32 effect_burst_step(ActorCtrl *ctrl, void *target, s32 anim_id) {
 
     ctrl->push_scale = 0.9f;
     state = ctrl->step_state;
-    ctrl->flags &= 0xF7;
+    ctrl->motion.fields.flags &= 0xF7;
     switch (state) {
     case 0:
         entity_free_voice(ctrl, 0);

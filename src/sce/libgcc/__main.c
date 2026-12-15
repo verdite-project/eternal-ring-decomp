@@ -1,5 +1,6 @@
 /* libgcc.a member __main.o */
 #include "libgcc2.h"
+#include "types.h"
 
 void __do_global_dtors(void) {
     static func_ptr *p = __DTOR_LIST__ + 1;
@@ -16,7 +17,7 @@ void __do_global_dtors(void) {
    the member's public source. */
 void __do_global_ctors(void) {
     do {
-        unsigned long nptrs = (unsigned long)__CTOR_LIST__[0];
+        unsigned long nptrs = (unsigned long)(sptr)__CTOR_LIST__[0];
         unsigned i;
 
         if (nptrs == (unsigned long)-1) {
