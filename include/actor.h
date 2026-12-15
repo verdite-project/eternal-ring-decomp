@@ -27,7 +27,7 @@ typedef struct Bone {
     struct Bone *child;
     struct Bone *sibling;
     u8 hidden;
-    u8 unk_79;
+    u8 environment_mapped; /* adds a reflection pass on models with the environment flag */
     u16 unk_7A;
     s32 keyframe_idx;
     u8 pad_80[4];

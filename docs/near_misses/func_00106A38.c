@@ -35,7 +35,6 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
     sceVu0FVECTOR *uv;
     sceVu0FVECTOR *environment;
     u16 norm_index;
-    u16 vert_index;
     s32 n;
     s32 w;
     s32 alpha;
@@ -44,10 +43,11 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
     f32 x0, y0, x1, y1, x2, y2;
     ModelStripHeader *strip;
     ModelStripCursor src;
+    ModelStripVertex *current;
     GifCursor dst;
     s32 strip_count;
     s32 tri_count;
-    s32 adc;
+    s32 clip_history;
     u32 prim;
 
     (void)unused_mode;
@@ -215,9 +215,9 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             source.vec++;
         }
 
-        if (model->bones[i].unk_79) {
+        if (model->bones[i].environment_mapped) {
             sceVu0InversMatrix(light, model->bones[i].mat);
-            uv = ring_menu_storage.shadow_uv;
+            uv = ring_menu_storage.projected_uv;
             Vector_ApplyMatrix(eye, light, &game_camera);
             Vu0_ApplyMatrixNoTranslate(eye, D_001FF180, eye);
             sceVu0Normalize(eye, eye);
@@ -281,11 +281,11 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
         strip = SPR_GIF_AREA->current_part->strips;
         do {
             tri_count = strip->tri_count;
-            environment = ring_menu_storage.shadow_uv;
+            environment = ring_menu_storage.projected_uv;
             dst.qw = gif_packet_bufs[gif_packet_index];
             area->prim_tag.words[0] = tri_count | 0x8000;
             *dst.qw++ = area->tex_tag;
-            adc = 0;
+            clip_history = 0;
             src.head = strip + 1;
             dst.pair[1].data = strip->tex0.word;
             dst.pair[1].reg = GS_REG_TEX0_1;
@@ -298,17 +298,20 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             *dst.qw++ = area->prim_tag;
             do {
                 EE_PREFETCH(0, src.vert + 1);
-                norm_index = src.vert->norm_index;
-                screen = gfx_work_buffer + src.vert->vert_index;
+                current = src.vert;
+                norm_index = current->norm_index;
+                screen = gfx_work_buffer + current->vert_index;
+                /* Keep the packed ST address in the cursor until the texture copy. */
+                src.st = &current->st;
                 VU0_COPY_SKY_VERTEX(dst.strip_vert, screen, &model_lit_colors[norm_index]);
-                adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
-                if (adc != 0) {
+                clip_history = ((clip_history << 1) & 7) | ((screen->pad & 0x8000) >> 15);
+                if (clip_history != 0) {
                     dst.strip_vert->xyz[3] |= 0x8000;
                 }
 
-                dst.strip_vert->st.word = src.vert->st.word;
+                dst.strip_vert->st.word = src.st->word;
                 dst.strip_vert->q = 1.0f;
-                src.vert++;
+                src.vert = current + 1;
                 dst.strip_vert++;
             } while (--tri_count != 0);
 
@@ -323,7 +326,7 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             gif_packet_index = gif_packet_index == 0;
         } while (--strip_count != 0);
 
-        if (model->bones[i].unk_79) {
+        if (model->bones[i].environment_mapped) {
             strip_count = SPR_GIF_AREA->current_part->strip_count;
             strip = SPR_GIF_AREA->current_part->strips;
             do {
@@ -336,23 +339,22 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
                 dst.pair[0].data = 0x60;
                 dst.pair[0].reg = GS_REG_TEX1_2;
                 dst.pair[2].reg = GS_REG_CLAMP_2;
-                adc = 0;
+                clip_history = 0;
                 dst.pair[2].data = 0;
                 src.head = strip + 1;
                 dst.pair += 3;
                 area->prim_tag.words[1] = ((strip->prim & 0x7FF) << 15) | 0x31204000;
                 *dst.qw++ = area->prim_tag;
                 do {
-                    vert_index = src.vert->vert_index;
                     EE_PREFETCH(0, src.vert + 1);
-                    screen = gfx_work_buffer + vert_index;
+                    screen = gfx_work_buffer + src.vert->vert_index;
                     VU0_COPY_ENV_VERTEX(dst.strip_vert, screen, &model_lit_colors[src.vert->norm_index],
                             environment + src.vert->norm_index);
                     dst.strip_vert->xyz[2] += 2000;
                     alpha = dst.strip_vert->xyz[3];
-                    adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
+                    clip_history = ((clip_history << 1) & 7) | ((screen->pad & 0x8000) >> 15);
                     dst.strip_vert->rgbaq[3] = alpha >> 5;
-                    if (adc != 0) {
+                    if (clip_history != 0) {
                         dst.strip_vert->xyz[3] = alpha | 0x8000;
                     }
 

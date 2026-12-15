@@ -556,7 +556,7 @@ void ModelShadow_ProjectOntoSurface(ModelInstance *surface, ModelInstance *caste
             screen = gfx_work_buffer;
             point = part->verts;
             Vu0_LoadMatrix(bone);
-            uv = ring_menu_storage.shadow_uv;
+            uv = ring_menu_storage.projected_uv;
             for (n = vert_count / 3 - 1; n != -1; n--) {
                 EE_PREFETCH(0, point + 3);
                 VU0_PROJECT_Q3(&screen[0], &screen[1], &screen[2], &point[0], &point[1], &point[2],
@@ -611,7 +611,7 @@ void ModelShadow_ProjectOntoSurface(ModelInstance *surface, ModelInstance *caste
             }
 
             Matrix_Multiply(shadow_bone, shadow, bones[i].mat);
-            uv = ring_menu_storage.shadow_uv;
+            uv = ring_menu_storage.projected_uv;
             screen = gfx_work_buffer;
             point = part->verts;
             Vu0_LoadMatrix(shadow_bone);
@@ -662,7 +662,7 @@ void ModelShadow_ProjectOntoSurface(ModelInstance *surface, ModelInstance *caste
                     VU0_LOAD_STRIP_COLOR(color);
                     do {
                         EE_PREFETCH(0, src.vert + 1);
-                        uv = ring_menu_storage.shadow_uv + src.vert->vert_index;
+                        uv = ring_menu_storage.projected_uv + src.vert->vert_index;
                         screen = gfx_work_buffer + src.vert->vert_index;
                         VU0_COPY_TEXTURED_SHADOW_VERTEX(dst.strip_vert, screen, uv);
                         adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
@@ -686,7 +686,7 @@ void ModelShadow_ProjectOntoSurface(ModelInstance *surface, ModelInstance *caste
             clipped = 2;
             point = part->verts;
             Vu0_LoadMatrix(bone);
-            uv = ring_menu_storage.shadow_uv;
+            uv = ring_menu_storage.projected_uv;
             for (n = vert_count / 3 - 1; n != -1; n--) {
                 EE_PREFETCH(0, point + 3);
                 VU0_PROJECT_Q3(&screen[0], &screen[1], &screen[2], &point[0], &point[1], &point[2],
@@ -742,7 +742,7 @@ void ModelShadow_ProjectOntoSurface(ModelInstance *surface, ModelInstance *caste
             }
 
             point = verts;
-            uv = ring_menu_storage.shadow_uv;
+            uv = ring_menu_storage.projected_uv;
             screen = SPR_SHADOW_VERTS;
             VU0_LOAD_MATRIX_PRODUCT(shadow, bones[i].mat);
             for (n = vert_count - 1; n != -1; n--) {
@@ -784,7 +784,7 @@ void ModelShadow_ProjectOntoSurface(ModelInstance *surface, ModelInstance *caste
                     *dst.qw++ = tag;
                     do {
                         EE_PREFETCH(0, src.vert + 1);
-                        uv = ring_menu_storage.shadow_uv + src.vert->vert_index;
+                        uv = ring_menu_storage.projected_uv + src.vert->vert_index;
                         screen = SPR_SHADOW_VERTS + src.vert->vert_index;
                         VU0_COPY_TEXTURED_SHADOW_VERTEX(dst.strip_vert, screen, uv);
                         adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);

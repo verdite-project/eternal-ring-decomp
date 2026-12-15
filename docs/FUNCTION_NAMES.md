@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 340 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 341 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 461 |
 | 1 | subsystem clear, exact role guessed | 119 |
-| 0 | best guess | 1746 |
+| 0 | best guess | 1745 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -975,6 +975,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-15 | `0013D480` | `collision_w31_f_set_track_flag` 0 -> `PatrolBoss_RequestMode` 3 | It writes the requested movement mode that the three patrol boss mode steps compare with their own mode before switching. |
 | 2026-12-15 | `0013D488` | `collision_w31_f_set_sub_mode` 0 -> `PatrolBoss_SetMode` 3 | It installs the active movement mode selected by PatrolBoss_UpdateMovement and resets the movement phase and timer. |
 | 2026-12-15 | `0013CF78` | `PatrolBoss_Advance` 1 -> `PatrolBoss_Advance` 3 | PatrolBoss_UpdateMovement selects this for mode zero and it advances for up to 46 frames, waits for the channel animation to end and installs a requested mode. |
+| 2026-12-15 | `00125CC0` | `gfx_hide_stage_prop_parts` 0 -> `Stage_EnableFirstActorEnvironmentMap` 3 | The stage 53 init hook sets the environment pass flag on every bone of actor slot zero, and the lit draw tests this flag before generating reflection coordinates and drawing a second pass. |
 
 ## Functions
 
@@ -1243,7 +1244,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00125C10` | gfx_set_primary_subflag | 0 | inherited from the handover, not reviewed |
 | `00125C28` | gfx_alloc_stage_slot_14700 | 0 | inherited from the handover, not reviewed |
 | `00125C60` | gfx_mark_special_prop_models | 0 | inherited from the handover, not reviewed |
-| `00125CC0` | gfx_hide_stage_prop_parts | 0 | inherited from the handover, not reviewed |
+| `00125CC0` | Stage_EnableFirstActorEnvironmentMap | 3 | The stage 53 init hook sets the environment pass flag on every bone of actor slot zero, and the lit draw tests this flag before generating reflection coordinates and drawing a second pass. |
 | `00126190` | gfx_spawn_stage_particles_c | 0 | inherited from the handover, not reviewed |
 | `00126250` | Stage_InitOrbActorFlags | 2 | Sets the actor slot flags for the stage whose update hook controls the orb display, with a separate setting for slot 9. |
 | `00126338` | Stage_Update | 2 | calls stage_update_table[current_stage_id] each frame, then the item-use and examine buttons (func_0012AA70, func_001BCE20) and the turn of a sky model when stage_control asks; called from main |

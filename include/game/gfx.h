@@ -436,7 +436,7 @@ void gfx_reset_all_model_colors(void);
 void gfx_set_primary_subflag(void);
 void gfx_alloc_stage_slot_14700(void);
 void gfx_mark_special_prop_models(void);
-void gfx_hide_stage_prop_parts(void);
+void Stage_EnableFirstActorEnvironmentMap(void);
 void gfx_spawn_stage_particles_c(void);
 void gfx_stage_nop_a(void);
 void gfx_stage_nop_b(void);

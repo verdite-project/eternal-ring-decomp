@@ -443,6 +443,38 @@ the three-vertex clip history, texture changes between packets, and buffer
 selection. The GS and VU operations are simulated, so these checks cover
 packet contents and counts without validating timing or rasterisation.
 
+### Environment-mapped parts
+
+The [stage draw](../src/game/core/stage_main.c) and the
+[scene draw](../src/game/core/stage_scene.c) test `flags2 & 0x20`
+on the OP2 path when the depth test selects the CPU strip draw.
+The [environment draw](near_misses/func_00106A38.md) skips hidden
+bones. A visible bone with `environment_mapped` set gets a second
+pass after its ordinary lit strips. Two hooks enable it on every
+bone of the actor indicated below. The stage IDs and slots are decimal.
+
+| Hook table | Stage | Actor slot | Spawn model | Default flags2 |
+| --- | ---: | ---: | ---: | ---: |
+| [Update](../src/game/map/stage_scenery_hooks.c) | 1 | 3 | `0x24` | `0x20` |
+| [Init](../src/game/gfx/gfx_ops2.c) | 53 | 0 | `0x9F` | `0x20` |
+
+The first pass copies ST from the strip. The second pass uses
+`norm_index` to look up a reflected ST pair in
+`ring_menu_storage.projected_uv`. Shadows use the same storage with
+a vertex index. For an eye direction `e` and normal `n`, the draw
+forms `r = 2 * dot(e, n) * n - e`, adds one to its Z component and
+maps each of X and Y to `0.5 + 0.5 * component / length(r)`.
+The overlay uses GS context 2, adds 2,000 to screen Z and takes
+alpha from the screen vertex's fourth word shifted right by five.
+
+Retain the colour and coordinate buffers across parts. In the US
+stage 1 model above, all four clips map bone 14 to part 13. Its
+second strip requests normal index 13 at the sixth vertex. The part
+writes only slots 0 through 12. With those bones visible, part 10
+writes 92 entries and parts 11 and 12 write 12 each, so slot 13
+still holds part 10's values. This follows from the records and draw
+order. Visibility in a running scene has yet to be checked.
+
 ## Spell and particle updates
 
 [Actor_SpawnSpell](../src/game/entity/actor_attacks.c) checks the

@@ -63,10 +63,10 @@ typedef struct {
     u8 desc_buf[0x8000];
 } RingMenuBuffer;
 
-/* The ring menu and projected shadows share this block of EE memory. */
+/* Shadows index the shared texture coordinates by vertex, environment maps by normal. */
 typedef union {
     RingMenuBuffer menu;
-    sceVu0FVECTOR shadow_uv[sizeof(RingMenuBuffer) / sizeof(sceVu0FVECTOR)];
+    sceVu0FVECTOR projected_uv[sizeof(RingMenuBuffer) / sizeof(sceVu0FVECTOR)];
 } RingMenuStorage;
 
 /* The ring menu explain window: its state (0 closed, 1 opening or open, 2 closing) and its

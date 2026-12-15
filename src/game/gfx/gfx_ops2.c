@@ -1,4 +1,4 @@
-/* Stage subflag updates, model color resets, and prop slot tagging. */
+/* Stage subflag updates, model color resets, and actor render flags. */
 #include "common.h"
 #include "gfx/gfx_ops.h"
 #include "core/memory.h"
@@ -72,12 +72,12 @@ void gfx_mark_special_prop_models(void) {
     }
 }
 
-void gfx_hide_stage_prop_parts(void) {
+void Stage_EnableFirstActorEnvironmentMap(void) {
     ModelInstance *slot;
     s32 idx;
 
     slot = stage_actor_model_slots;
     for (idx = 0; idx < (s32)slot->part_count; idx++) {
-        slot->bones[idx].unk_79 = 1;
+        slot->bones[idx].environment_mapped = 1;
     }
 }

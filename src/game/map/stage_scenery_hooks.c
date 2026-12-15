@@ -48,7 +48,7 @@ void func_00126520(void) {
     GsVram_ShiftDown(0x3240, 0x80, 0x80, 0x13, 1);
     actor = &stage_actor_model_slots[3];
     for (i = 0; i < actor->part_count; i++) {
-        actor->bones[i].unk_79 = 1;
+        actor->bones[i].environment_mapped = 1;
     }
 
     GsVram_ShiftDown(0x2040, 0x40, 0x40, 0, 1);
