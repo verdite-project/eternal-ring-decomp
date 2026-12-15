@@ -1,11 +1,11 @@
 /* Collision entity behavior initialization (0x0013D5D0 - 0x0013D687). */
 #include "common.h"
-#include "collision/collision_w31_f.h"
 #include "game/map_object.h"
 #include "actor.h"
 #include "game/collision.h"
 #include "game/effect.h"
 #include "game/entity.h"
+#include "game/enemy.h"
 
 void collision_w31_f_init_ctrl(ActorCtrl *ctrl) {
     f32 clip_dist;
@@ -29,6 +29,6 @@ void collision_w31_f_init_ctrl(ActorCtrl *ctrl) {
     ctrl->unk_E0 = effect_free_voice_cb;
     ctrl->on_damage = collision_w31_f_on_damage;
     ctrl->on_update = collision_w31_f_step_update;
-    collision_w31_f_init_parts(ctrl);
+    PatrolBoss_SetPartChannels(ctrl);
     entity_w31_d_queue_step_handler(ctrl, collision_w47_i_part_idle);
 }

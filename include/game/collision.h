@@ -105,20 +105,6 @@ void colossus_on_push(ActorCtrl *ctrl, ModelInstance *actor);
 void colossus_on_wake(ActorCtrl *ctrl);
 void colossus_on_death(ActorCtrl *ctrl, ModelInstance *actor);
 void colossus_update_bone_fx(ActorCtrl *ctrl, ModelInstance *actor);
-void PatrolBoss_Patrol(ActorCtrl *ctrl);
-void collision_w29_d_boss_attack(ActorCtrl *ctrl);
-void collision_w29_d_boss_attack_recover(ActorCtrl *ctrl);
-void PatrolBoss_UpdateMovement(ActorCtrl *ctrl, ModelInstance *actor);
-s32 Boss_PatrolOnWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage);
-void collision_w29_d_on_alert(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
-s32 collision_w29_d_check_guard(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
-void collision_w29_d_on_hit(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w29_d_on_damage(ActorCtrl *ctrl);
-void collision_w31_f_init_parts(ActorCtrl *ctrl);
-void PatrolBoss_RequestMode(ActorCtrl *ctrl, s32 mode);
-s32 collision_w31_f_is_channel_anim_finished(ActorCtrl *ctrl);
-s32 collision_w42_d_play_channel_anim_a(ActorCtrl *ctrl);
-s32 collision_w42_d_play_channel_anim_b(ActorCtrl *ctrl);
 void collision_w31_f_init_ctrl(ActorCtrl *ctrl);
 void collision_w31_f_step_update(ActorCtrl *ctrl);
 void collision_w31_f_on_hit(ActorCtrl *ctrl);
@@ -134,8 +120,6 @@ void collision_w37_a_set_wings_active(ActorCtrl *ctrl, s32 active);
 void collision_w37_a_init_serpent(ActorCtrl *ctrl);
 void collision_w39_h_wing_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w39_h_flyer_update(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w41_g_ease_bone_aim(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w46_c_init_boss_part(ActorCtrl *ctrl);
 void collision_w46_c_flyer_init(ActorCtrl *ctrl);
 void collision_w46_c_flyer_turn_back(ActorCtrl *ctrl, ModelInstance *actor);
@@ -147,7 +131,6 @@ s32 collision_w47_g_steer_from_front_peer(ActorCtrl *ctrl, ModelInstance *actor)
 void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_h_fall_and_deactivate(ActorCtrl *ctrl, ModelInstance *actor);
 s32 collision_w47_h_all_parts_clear(ActorCtrl *ctrl);
-void collision_w47_i_boss_init(ActorCtrl *ctrl);
 s32 PartSpin_Step(ActorCtrl *ctrl, ModelInstance *actor);
 void PartSpin_PlaceOnCircle(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_i_part_idle(ActorCtrl *ctrl, ModelInstance *actor);
@@ -160,7 +143,6 @@ void Collision_TestRayTriangle(
         f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *origin, f32 *dir, f32 max_distance);
 void Collision_TestSphereTriangle(
         f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *centre, f32 radius);
-void PatrolBoss_SetMode(ActorCtrl *ctrl, s32 mode);
 void Collision_TestCylinderTriangle(
         f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *base, f32 radius, f32 height);
 #endif

@@ -377,6 +377,32 @@ implementation can pass a separate record after saving the hit distance.
 
 ## Patrol boss movement
 
+The [initialiser and dispatcher](../src/game/enemy/patrol_boss.c)
+belong to entity `0x0E`. Its initial [target band](../src/game/entity/target_range.c)
+depends on the absolute difference between the player's eye height
+and the model's Y, the angle to the target and its XZ distance.
+
+| Test in order | Band |
+| --- | ---: |
+| Height difference above 300 | 4 |
+| Absolute yaw difference at least 60 degrees when angle checking is enabled | 4 |
+| Distance at most 350 | 0 |
+| Distance at most 550 | 1 |
+| Distance at most 1,100 | 2 |
+| Distance at most the far threshold | 3 |
+| Beyond the far threshold | 4 |
+
+The far threshold defaults to 1,800. Of the 16 model `0x23` records
+for this entity on stages 8, 10 and 88, two override it. Stage 8
+slot 30 uses 3,000 and slot 32 uses 4,200. On stage 10, slots 4 and
+6 have parents of entity type `0x16`. Their initialiser sets the
+maximum angle to pi, bypassing the facing test. The height and distance
+tests still apply. Stage numbers and slots here are decimal.
+
+The charge step holds at band zero. Band four allows a charge only
+when the current step is `PatrolBoss_Patrol`. The band test runs
+before the choice between a turn and direct tracking.
+
 The [charge draft](near_misses/func_0013D088.md#charge-phases) uses
 `ActorWorkPatrolBoss` for the boss's work area. Mode requests can arrive
 while a 46-frame turn is in progress. The charge step checks for a new

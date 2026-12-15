@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 349 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 365 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 461 |
 | 1 | subsystem clear, exact role guessed | 119 |
-| 0 | best guess | 1742 |
+| 0 | best guess | 1726 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -984,6 +984,22 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-15 | `0013FBB8` | `collision_act_b_sync_part_hp` 0 -> `BossPart_SyncStatusTimer` 3 | It copies the longer of two remaining durations into the shorter one at the same status index on both controllers. |
 | 2026-12-15 | `0013FAC8` | `collision_act_b_boss_sync_parts` 0 -> `BossPart_SyncStatusEffects` 3 | For the linked 0x13 and 0x20 actors it synchronises five status timers and the spell marks, and resets the other target on event bit 4. |
 | 2026-12-15 | `001320B8` | `entity_w43_j_dispatch_event` 0 -> `Actor_DispatchStatusEffects` 3 | The spell damage path passes the applied status bits here to reset the target on bit 4 and notify the registered controller callback. |
+| 2026-12-15 | `0013C510` | `collision_w47_i_boss_init` 0 -> `PatrolBoss_Init` 3 | The start table points entity 0x0E here to install its movement and combat callbacks, configure the model and queue the idle action. |
+| 2026-12-15 | `0013C658` | `script_behav_boss_idle` 0 -> `PatrolBoss_SelectIdleAction` 3 | It chooses the strike or alert action from the target band and requests advance when neither is selected. |
+| 2026-12-15 | `0013C6D8` | `script_behav_boss_alert` 0 -> `PatrolBoss_SelectAlertAction` 3 | It requests charge movement and selects a strike, a continued alert animation or patrol according to the target band. |
+| 2026-12-15 | `0013C750` | `collision_w42_i_boss_strike` 0 -> `PatrolBoss_Strike` 3 | It plays the close attack animation, checks target range and marks the first successful hit in the strike. |
+| 2026-12-15 | `0013CA60` | `collision_w29_d_boss_attack` 0 -> `PatrolBoss_StartAttack` 3 | It plays the attack sound and animation before setting the active flag and queuing attack recovery. |
+| 2026-12-15 | `0013CAE8` | `collision_w29_d_boss_attack_recover` 0 -> `PatrolBoss_RecoverFromAttack` 3 | It counts eleven recovery frames, clears the attack flag and queues the alert action. |
+| 2026-12-15 | `0013CC68` | `collision_w29_d_on_alert` 0 -> `PatrolBoss_HandleAlert` 3 | The alert callback can restart recovery or queue an attack when the current step is alert and the band is at least two. |
+| 2026-12-15 | `0013CCE8` | `collision_w29_d_check_guard` 0 -> `PatrolBoss_CheckGuard` 3 | The guard callback tests the attack flag and the direction of the incoming spell against the model forward vector. |
+| 2026-12-15 | `0013CD68` | `collision_w29_d_on_hit` 0 -> `PatrolBoss_ReactToHit` 3 | The hit callback clears the attack flag, tests the push response and restores the saved position. |
+| 2026-12-15 | `0013CDD0` | `collision_w29_d_on_damage` 0 -> `PatrolBoss_InterruptIdle` 3 | The damage callback cancels an active attack and switches the idle action to patrol with a sound. |
+| 2026-12-15 | `0013D378` | `collision_w41_g_ease_bone_aim` 0 -> `PatrolBoss_UpdateHeadAim` 3 | It eases bone four toward the clamped target yaw except during the idle action. |
+| 2026-12-15 | `0013D440` | `collision_w31_f_init_parts` 0 -> `PatrolBoss_SetPartChannels` 3 | It assigns the part flag and animation channel mask for the patrol model and its linked part. |
+| 2026-12-15 | `0013D498` | `collision_w31_f_get_anim_channel` 0 -> `PatrolBoss_GetMovementAnimation` 3 | It reads the animation ID on channel one used by both movement animation selectors. |
+| 2026-12-15 | `0013D4A8` | `collision_w31_f_is_channel_anim_finished` 0 -> `PatrolBoss_IsMovementAnimationFinished` 3 | It tests whether the model has finished the current channel one animation used by the movement and spin steps. |
+| 2026-12-15 | `0013D4D0` | `collision_w42_d_play_channel_anim_a` 0 -> `PatrolBoss_PlayChargeAnimation` 3 | The charge step calls it to select animation eight, nine or ten from the current channel one animation and play it. |
+| 2026-12-15 | `0013D550` | `collision_w42_d_play_channel_anim_b` 0 -> `PatrolBoss_PlayAdvanceAnimation` 3 | The advance step calls it to select animation zero, eleven or twelve from the current channel one animation and play it. |
 
 ## Functions
 
@@ -1688,30 +1704,30 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013C450` | script_behav_is_shield_up | 0 | inherited from the handover, not reviewed |
 | `0013C468` | script_behav_drop_shield | 0 | inherited from the handover, not reviewed |
 | `0013C4E0` | script_behav_drop_shield_zero | 0 | inherited from the handover, not reviewed |
-| `0013C510` | collision_w47_i_boss_init | 0 | inherited from the handover, not reviewed |
-| `0013C658` | script_behav_boss_idle | 0 | inherited from the handover, not reviewed |
-| `0013C6D8` | script_behav_boss_alert | 0 | inherited from the handover, not reviewed |
-| `0013C750` | collision_w42_i_boss_strike | 0 | inherited from the handover, not reviewed |
+| `0013C510` | PatrolBoss_Init | 3 | The start table points entity 0x0E here to install its movement and combat callbacks, configure the model and queue the idle action. |
+| `0013C658` | PatrolBoss_SelectIdleAction | 3 | It chooses the strike or alert action from the target band and requests advance when neither is selected. |
+| `0013C6D8` | PatrolBoss_SelectAlertAction | 3 | It requests charge movement and selects a strike, a continued alert animation or patrol according to the target band. |
+| `0013C750` | PatrolBoss_Strike | 3 | It plays the close attack animation, checks target range and marks the first successful hit in the strike. |
 | `0013C9A8` | PatrolBoss_Patrol | 3 | It requests the charge mode, selects strike or alert by distance band and queues idle after 600 frames without a transition. |
-| `0013CA60` | collision_w29_d_boss_attack | 0 | inherited from the handover, not reviewed |
-| `0013CAE8` | collision_w29_d_boss_attack_recover | 0 | inherited from the handover, not reviewed |
+| `0013CA60` | PatrolBoss_StartAttack | 3 | It plays the attack sound and animation before setting the active flag and queuing attack recovery. |
+| `0013CAE8` | PatrolBoss_RecoverFromAttack | 3 | It counts eleven recovery frames, clears the attack flag and queues the alert action. |
 | `0013CB60` | PatrolBoss_UpdateMovement | 3 | It advances the movement timer, dispatches modes zero through two, updates head aim and steps the two masked animation channels. |
 | `0013CC20` | Boss_PatrolOnWeaponHit | 3 | The installed weapon hit callback queues the boss patrol when the current step is idle. |
-| `0013CC68` | collision_w29_d_on_alert | 0 | inherited from the handover, not reviewed |
-| `0013CCE8` | collision_w29_d_check_guard | 0 | inherited from the handover, not reviewed |
-| `0013CD68` | collision_w29_d_on_hit | 0 | inherited from the handover, not reviewed |
-| `0013CDD0` | collision_w29_d_on_damage | 0 | inherited from the handover, not reviewed |
+| `0013CC68` | PatrolBoss_HandleAlert | 3 | The alert callback can restart recovery or queue an attack when the current step is alert and the band is at least two. |
+| `0013CCE8` | PatrolBoss_CheckGuard | 3 | The guard callback tests the attack flag and the direction of the incoming spell against the model forward vector. |
+| `0013CD68` | PatrolBoss_ReactToHit | 3 | The hit callback clears the attack flag, tests the push response and restores the saved position. |
+| `0013CDD0` | PatrolBoss_InterruptIdle | 3 | The damage callback cancels an active attack and switches the idle action to patrol with a sound. |
 | `0013CE28` | PatrolBoss_Die | 2 | on_damage step of the collision_w47_i boss: waits for its active flag to clear, plays the death animation and sound, deactivates 60 frames after the animation ends |
 | `0013CF78` | PatrolBoss_Advance | 3 | PatrolBoss_UpdateMovement selects this for mode zero and it advances for up to 46 frames, waits for the channel animation to end and installs a requested mode. |
 | `0013D068` | PatrolBoss_WaitForModeChange | 3 | The patrol update selects this handler in mode one. It installs the requested mode and resets both timers only when the request changes. |
-| `0013D378` | collision_w41_g_ease_bone_aim | 0 | inherited from the handover, not reviewed |
-| `0013D440` | collision_w31_f_init_parts | 0 | inherited from the handover, not reviewed |
+| `0013D378` | PatrolBoss_UpdateHeadAim | 3 | It eases bone four toward the clamped target yaw except during the idle action. |
+| `0013D440` | PatrolBoss_SetPartChannels | 3 | It assigns the part flag and animation channel mask for the patrol model and its linked part. |
 | `0013D480` | PatrolBoss_RequestMode | 3 | It writes the requested movement mode that the three patrol boss mode steps compare with their own mode before switching. |
 | `0013D488` | PatrolBoss_SetMode | 3 | It installs the active movement mode selected by PatrolBoss_UpdateMovement and resets the movement phase and timer. |
-| `0013D498` | collision_w31_f_get_anim_channel | 0 | inherited from the handover, not reviewed |
-| `0013D4A8` | collision_w31_f_is_channel_anim_finished | 0 | inherited from the handover, not reviewed |
-| `0013D4D0` | collision_w42_d_play_channel_anim_a | 0 | inherited from the handover, not reviewed |
-| `0013D550` | collision_w42_d_play_channel_anim_b | 0 | inherited from the handover, not reviewed |
+| `0013D498` | PatrolBoss_GetMovementAnimation | 3 | It reads the animation ID on channel one used by both movement animation selectors. |
+| `0013D4A8` | PatrolBoss_IsMovementAnimationFinished | 3 | It tests whether the model has finished the current channel one animation used by the movement and spin steps. |
+| `0013D4D0` | PatrolBoss_PlayChargeAnimation | 3 | The charge step calls it to select animation eight, nine or ten from the current channel one animation and play it. |
+| `0013D550` | PatrolBoss_PlayAdvanceAnimation | 3 | The advance step calls it to select animation zero, eleven or twelve from the current channel one animation and play it. |
 | `0013D5D0` | collision_w31_f_init_ctrl | 0 | inherited from the handover, not reviewed |
 | `0013D688` | collision_w47_i_part_idle | 0 | inherited from the handover, not reviewed |
 | `0013D7A8` | collision_w31_f_step_update | 0 | inherited from the handover, not reviewed |

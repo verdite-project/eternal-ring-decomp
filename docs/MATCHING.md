@@ -479,14 +479,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`gfx.h`, the same `while` inside `do { } while (0)`) three stores of the texture coordinates
   before the draw call move (3 of 84 instructions differ), written out as the bare `while` it
   matches. `UiBorder_DrawVLine` and the other sprite draws of the unit match with the macro.
-- **A missing return can hide a delay-slot difference.** The previous
-  value-returning version of the patrol boss step at 0x13D088 reproduced
-  the code but fell off the end. Its caller ignores the result. With the
-  [void signature](near_misses/func_0013D088.c) the compiler fills the
-  zero-band branch delay slot with a constant four and emits 187 words
-  against retail's 188. A [compiler trace](near_misses/func_0013D088.md#linked-comparison)
-  showed that the discarded version kept the integer return register live
-  at the exit. That prevented the immediate load from moving into the slot.
+- **A missing return can hide a delay-slot difference.** A historical
+  value-returning version of the patrol boss charge step reproduced the
+  code but fell off the end. Its caller ignores the result. The
+  [compiler trace](near_misses/func_0013D088.md#linked-comparison)
+  showed that the integer result register was live at the exit.
+  The simple void version puts the load of four into the branch
+  delay slot, leaving the function one word short. Sharing the restart
+  test between the band-zero and animation-complete paths restores the
+  full length and every jump table entry. Only the branch destination
+  and the instruction in its delay slot differ.
 - **A clamp written as one nested conditional gives `bc1tl` into a shared store; the
   `if`/`else if` form gives `bc1f` and a `b`.** `Flyer_Circle` (`flyer_circle.c`)
   matches with a file-local `CLAMP(x, lo, hi)` (`x < lo ? lo : hi < x ? hi : x`) and with
@@ -1104,7 +1106,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   [alternate title exit](near_misses/func_00101F20.md#assembler-listing-comparison),
   `ee-as` inserted four nops immediately before the branch back to the intro.
   With the same assembly and `-al` it omitted them, giving the retail ROM
-  in a scratch link. Reassembling all 1,164 game C units of the normal
+  in a scratch link. Reassembling all 1,157 game C units of the normal
   2026-12-15 build with that option left every object byte-identical.
   Check the object produced by the normal command when using a listing to
   investigate padding.

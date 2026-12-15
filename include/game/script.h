@@ -246,8 +246,6 @@ void script_behav_set_shield_flag(ActorCtrl *ctrl, s32 enabled);
 s32 script_behav_is_shield_up(ActorCtrl *ctrl);
 Spell *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset);
 void script_behav_drop_shield_zero(ActorCtrl *ctrl);
-void script_behav_boss_idle(ActorCtrl *ctrl);
-void script_behav_boss_alert(ActorCtrl *ctrl);
 void func_001BF5E8(ScriptCmd *cmd);
 void func_001BF638(ScriptCmd *cmd);
 void ScriptOp_SetStageLayerAndCamera(ScriptCmd *cmd);

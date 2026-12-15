@@ -24,7 +24,9 @@ The totals above still include all three. Each remaining game function
 now has a source unit. The movement unit combines the two player movers,
 the two actor movers and the actor fall and climb helpers. The matched
 code, literal order and dispatch tables support this grouping. The
-original file boundaries remain an inference.
+[patrol boss unit](near_misses/func_0013D088.md#unit-boundaries) brings
+the constructor, action selection, movement and animation routines
+together. The original file boundaries remain an inference.
 
 "Matched" means byte-identical: every C unit is compiled with the period toolchain, placed in
 the retail image and must equal it byte for byte, and the linked `build/er.rom` must have the
@@ -109,19 +111,19 @@ them has a draft and notes in the linked table.
 
 | state | functions | bytes |
 | --- | ---: | ---: |
-| near, within 12 instructions | 5 | 12,416 |
-| near, further (including full drafts measured as "N off") | 1 | 752 |
+| near, within 12 instructions | 6 | 13,168 |
+| near, further (including full drafts measured as "N off") | 0 | 0 |
 | exact, blocked by a rule | 2 | 6,632 |
 | exact, waiting on another function | 0 | 0 |
 | blocked behind another function | 0 | 0 |
 
 - **Large functions with full drafts.** The title sequence, both player
-  collision movers and the model draws still differ. The stage loader,
-  `Collision_MoveActors` and both stage rendering passes are in C.
+  collision movers and the actor update still differ. The model draws, stage
+  loader, `Collision_MoveActors` and both stage rendering passes are in C.
   The [porting notes](PORTING.md) describe how they share data and which
   landing paths need further investigation.
-- **A few instructions off.** 5 drafts have a measured difference of 12 instructions
-  or fewer. Two instructions differ in func_001BA038.
+- **A few instructions off.** 6 drafts have a measured difference of 12 instructions
+  or fewer. The two-instruction cases are func_0013D088, func_001BA038.
   The rows describe the remaining differences in register allocation, store order and
   delay-slot scheduling. Check the compiler notes against the current headers before
   using an earlier instruction count.
@@ -162,15 +164,14 @@ The following questions remain open for maintainers. The current build follows t
    per gap. The alternative, used elsewhere, is to merge link-order neighbours of one theme and
    accept a merge when the build stays byte-identical. Evidence-only is the current practice;
    confirm or change it before the legacy files are merged in bulk.
-5. **The permuter.** The table mentions the permuter in 10 rows. It has helped
-   match about twenty functions. A winner is
+5. **The permuter.** The permuter helped match about twenty functions in earlier passes. A winner is
    reduced to the smallest ordinary source change that keeps the match before it is committed
    (lint `match_artifacts` rejects its leftovers), and the build's SHA-1 check, not the
    permuter's score, decides. Forms that only work through a construct the rules forbid (an
    empty statement, a cast, a stand-in helper) are recorded in the row and not committed. How
    to set it up for this tree: "Using the permuter" in [MATCHING.md](MATCHING.md).
 6. **Committing functions that wait on a still-asm owner of shared data.** A function blocked
-   behind an owner (the chains under "What is left") could land earlier if its unit defined
+   behind an owner could land earlier if its unit defined
    the shared string or initialiser once as a named object that both use, as in the former layout of
    `map/stage_effect_hooks.c` before Stage_UpdateOrbDisplay moved to C. The cost
    is a stand-in named object where the original source had a literal. The choice remains open.
@@ -192,14 +193,14 @@ The remaining structural work is tracked separately from function coverage.
 1. **Merge the legacy fragment files into retail files**, by the evidence above (`tools/unit.py
    merge`), renaming each merged file for what it holds and moving it to the right directory.
    The counts below are held to the floors in `config/lint_floors.txt`.
-   - `legacy_include` 757: `#include`s of a per-file header under `src/game` (a merged unit
+   - `legacy_include` 748: `#include`s of a per-file header under `src/game` (a merged unit
      includes only `include/` headers);
-   - `label_files` 641: game `.c` file names with a work-batch label, fragment letter or number;
-   - `label_funcs` 909: game function names in `config/symbol_addrs.txt` with a work-batch or
+   - `label_files` 634: game `.c` file names with a work-batch label, fragment letter or number;
+   - `label_funcs` 895: game function names in `config/symbol_addrs.txt` with a work-batch or
      file label (each needs a real name with evidence, or `func_<ADDR>`);
    - `d_refs` 1,074: references to `D_<ADDR>` data placeholders.
 2. **Name the data**: 451 of 1,437 game globals have names (`make progress`, readability).
-3. **Remove the per-file headers** under `src/game` (249 left, `game_headers_in_src`) by moving
+3. **Remove the per-file headers** under `src/game` (245 left, `game_headers_in_src`) by moving
    each record and prototype to its subsystem header.
 4. **Data ownership**: define every data object in the C file that owns it, in retail order
    (rule 10), and the four VU1 microprograms in the ELF's `.DVP.overlay` sections, so that the
