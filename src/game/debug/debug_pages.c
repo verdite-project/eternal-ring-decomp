@@ -37,7 +37,7 @@ void DebugPage_RunMode(s32 mode) {
                 }
             }
 
-            if ((model->info->unk_34 & 1) != game_work_state.alt_tex_table_active) {
+            if ((model->info->stage_layer & 1) != game_work_state.active_stage_layer) {
                 continue;
             }
 
@@ -69,7 +69,7 @@ void DebugPage_RunMode(s32 mode) {
                 continue;
             }
 
-            if ((model->info->unk_34 & 1) != game_work_state.alt_tex_table_active) {
+            if ((model->info->stage_layer & 1) != game_work_state.active_stage_layer) {
                 continue;
             }
 
@@ -105,7 +105,7 @@ void DebugPage_RunMode(s32 mode) {
                 continue;
             }
 
-            if ((model->info->unk_34 & 1) != game_work_state.alt_tex_table_active) {
+            if ((model->info->stage_layer & 1) != game_work_state.active_stage_layer) {
                 continue;
             }
 

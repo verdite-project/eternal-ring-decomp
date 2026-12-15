@@ -62,7 +62,7 @@ void func_0011D9E0(void) {
     slot_count = stage_control->slot_count;
     prop_count = stage_control->prop_count;
     actor_count = stage_control->active_slots;
-    side = game_work_state.alt_tex_table_active;
+    side = game_work_state.active_stage_layer;
     model = stage_actor_model_slots;
     radius = player_render_work.radius;
     height = player_render_work.height;
@@ -84,7 +84,7 @@ void func_0011D9E0(void) {
         if (!(data->unk_08 & 4)) {
             continue;
         }
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
         pos[1] = eye;
@@ -119,7 +119,7 @@ void func_0011D9E0(void) {
         if (model->flags & 0x20) {
             continue;
         }
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
         hmd = model->hmd_data;
@@ -202,7 +202,7 @@ void func_0011D9E0(void) {
         if (model->flags & 2) {
             continue;
         }
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
         hmd = model->hmd_data;

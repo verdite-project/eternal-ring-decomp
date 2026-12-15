@@ -5,6 +5,23 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 
+typedef enum {
+    ACCESSORY_ANIMATED_SWORD = 0x1,
+    ACCESSORY_POWER_OF_BRANCH = 0x2,
+    ACCESSORY_BURN_EDGE = 0x4,
+    ACCESSORY_FORTUNE = 0x8,
+    ACCESSORY_ENLIGHTENMENT = 0x10,
+    ACCESSORY_SACRIFICE = 0x20,
+    ACCESSORY_POWER_OF_SEEK = 0x40,
+    ACCESSORY_CLARITY = 0x100,
+    ACCESSORY_POWER_OF_TIME = 0x200,
+    ACCESSORY_RING_OF_INSIGHT = 0x400,
+    ACCESSORY_POWER_OF_GROWTH = 0x800,
+    ACCESSORY_TRUE_SIGHT = 0x1000,
+    ACCESSORY_CREATE_LIFE = 0x2000,
+    ACCESSORY_DARK_PACT = 0x4000
+} AccessoryFlag;
+
 /* The game's persistent state block (game_work_state): the player's stats, options and
    story flags. */
 typedef struct {
@@ -56,7 +73,7 @@ typedef struct {
     s8 fade_mode; /* 0 none; 1, 2, 3: the full-screen fade Stage_DrawTranslucentModelsAndOverlays draws */
     s16 fade_level; /* 0 to 0xFF, the fade quad colour (2: 0xFF minus it) */
     s8 fade_speed; /* added to fade_level each frame */
-    s8 alt_tex_table_active; /* nonzero while alt_tex_table is the uploaded one */
+    s8 active_stage_layer;
     s8 cam_anchor_flag_a;
     u8 cam_anchor_flag_b;
     s8 unk_21C;
@@ -77,7 +94,7 @@ typedef struct {
     s8 dialog_trigger;
     s8 walk_exp_countdown; /* walk cycles left until the next experience point (mode flag 0x800) */
     u8 pad_286[2];
-    u32 mode_flags;
+    u32 accessory_flags;
     u16 unk_28C;
     s16 dialog_id;
     s32 unk_290;

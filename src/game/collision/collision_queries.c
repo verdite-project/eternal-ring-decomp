@@ -133,7 +133,7 @@ void Collision_CheckWeaponHits(ModelInstance *weapon, s32 mode) {
             continue;
         }
 
-        if ((actor->info->unk_34 & 1) != game_work_state.alt_tex_table_active) {
+        if ((actor->info->stage_layer & 1) != game_work_state.active_stage_layer) {
             continue;
         }
 
@@ -168,7 +168,7 @@ void Collision_CheckWeaponHits(ModelInstance *weapon, s32 mode) {
         }
 
         if (result != WEAPON_HIT_NO_DAMAGE) {
-            if (game_work_state.mode_flags & 4) {
+            if (game_work_state.accessory_flags & ACCESSORY_BURN_EDGE) {
                 attack = player_render_work.model_data->attack;
                 attack.elements.power[0] += attack.elements.power[6] / 2;
             } else {
@@ -188,7 +188,7 @@ void Collision_CheckWeaponHits(ModelInstance *weapon, s32 mode) {
             Damage_CalcAgainstActor();
             ctrl->hit_damage += craft_preview_result.damage;
             ctrl->player_damage += craft_preview_result.damage;
-            if (game_work_state.mode_flags & 4) {
+            if (game_work_state.accessory_flags & ACCESSORY_BURN_EDGE) {
                 if (ctrl->entity_id == 5) {
                     ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0]++;
                 }
@@ -223,7 +223,7 @@ s32 Collision_FindStageFloor(f32 *pos, f32 *out_y) {
 
     (void)unused;
     end = -1;
-    side = game_work_state.alt_tex_table_active;
+    side = game_work_state.active_stage_layer;
     kind = end;
     floor = 65536.0f;
     count = stage_control->slot_count;
@@ -237,7 +237,7 @@ s32 Collision_FindStageFloor(f32 *pos, f32 *out_y) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
 
@@ -348,7 +348,7 @@ void func_00121720(void) {
     prop_count = stage_control->prop_count;
     eye_offset = player_render_work.eye_height_offset;
     actor_count = stage_control->active_slots;
-    side = game_work_state.alt_tex_table_active;
+    side = game_work_state.active_stage_layer;
     model = stage_actor_model_slots;
     radius = player_render_work.radius;
     eye = game_camera.pos[1] + player_render_work.height;
@@ -369,7 +369,7 @@ void func_00121720(void) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
 
@@ -392,7 +392,7 @@ void func_00121720(void) {
 
     model = stage_model_slots;
     for (i = 0; i < slot_count; i++, model++) {
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
 
@@ -488,7 +488,7 @@ void func_00121720(void) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
 
@@ -673,7 +673,7 @@ void Collision_SetActorFloorHeights(void) {
             ctrl = collision_actor_list[j];
             actor = ctrl->actor;
             skip[j] = 0;
-            if ((model->info->unk_34 & 1) != (actor->info->unk_34 & 1)) {
+            if ((model->info->stage_layer & 1) != (actor->info->stage_layer & 1)) {
                 skip[j] = 1;
                 far++;
             } else if (Model_IsBeyondRangeXZ(model, actor->pos, actor->radius + radius) != 0) {
@@ -809,7 +809,7 @@ void Collision_FindPropFloors(void) {
         prop = stage_prop_model_slots;
         for (j = 0; j < prop_count; j++, prop++) {
             skip[j] = 0;
-            if ((model->info->unk_34 & 1) != (prop->info->unk_34 & 1)) {
+            if ((model->info->stage_layer & 1) != (prop->info->stage_layer & 1)) {
                 skip[j] = 1;
                 far++;
             } else {

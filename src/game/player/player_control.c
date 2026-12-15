@@ -709,11 +709,12 @@ moved:
                 def = Spell_GetParamsInline(ring->spell_idx);
                 if (ring->spell_idx != 0xFF) {
                     cost = ring->mp_cost;
-                    if ((game_work_state.mode_flags & 2) && (ring->cast_flags & 4)) {
+                    if ((game_work_state.accessory_flags & ACCESSORY_POWER_OF_BRANCH) &&
+                            (ring->cast_flags & 4)) {
                         cost *= 2;
                     }
 
-                    if (game_work_state.mode_flags & 0x10) {
+                    if (game_work_state.accessory_flags & ACCESSORY_ENLIGHTENMENT) {
                         cost = cost * 7 / 10;
                     }
 
@@ -736,7 +737,8 @@ moved:
                             tex_ops_a_load_slot_buffers(game_work_state.ring_slot);
                         }
 
-                        if ((game_work_state.mode_flags & 2) && (ring->cast_flags & 4)) {
+                        if ((game_work_state.accessory_flags & ACCESSORY_POWER_OF_BRANCH) &&
+                                (ring->cast_flags & 4)) {
                             /* Retail takes a snapshot but casts from the live position. */
                             Vector_Copy(cast_pos, game_camera.pos);
                             for (i = 0; i < 2; i++) {
@@ -840,7 +842,7 @@ moved:
                 player_render_work.swing_hit_bits[slot] = 0;
             }
 
-            if (game_work_state.mode_flags & 1) {
+            if (game_work_state.accessory_flags & ACCESSORY_ANIMATED_SWORD) {
                 player_render_work.swings_left = 4;
             } else {
                 player_render_work.swings_left = 1;
@@ -1171,7 +1173,7 @@ moved:
 
 void Player_StepWalkCycle(void) {
     if (player_render_work.walk_phase == 39) {
-        if (game_work_state.mode_flags & 0x800) {
+        if (game_work_state.accessory_flags & ACCESSORY_POWER_OF_GROWTH) {
             if (game_work_state.walk_exp_countdown == 0) {
                 game_work_state.walk_exp_countdown = 4;
             } else if (--game_work_state.walk_exp_countdown == 0 &&

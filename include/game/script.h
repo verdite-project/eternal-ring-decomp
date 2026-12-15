@@ -250,6 +250,7 @@ void script_behav_boss_idle(ActorCtrl *ctrl);
 void script_behav_boss_alert(ActorCtrl *ctrl);
 void func_001BF5E8(ScriptCmd *cmd);
 void func_001BF638(ScriptCmd *cmd);
+void ScriptOp_SetStageLayerAndCamera(ScriptCmd *cmd);
 void ScriptOp_ClearAuraTimers(ScriptCmd *cmd);
 void ScriptOp_GetCameraDistanceSq(ScriptCmd *cmd);
 void ScriptOp_OpenMenu(ScriptCmd *cmd);

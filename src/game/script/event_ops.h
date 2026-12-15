@@ -27,7 +27,6 @@ void script_op_wait_entity_done(ScriptCmd *cmd);
 void script_op_enable_flag(ScriptCmd *cmd);
 void script_op_disable_flag(ScriptCmd *cmd);
 void script_op_fade_color_lerp(ScriptCmd *cmd);
-void script_op_set_camera_params(ScriptCmd *cmd);
 void script_op_wait_input_mask(ScriptCmd *cmd);
 void script_op_set_entity_sub_flag(ScriptCmd *cmd);
 void script_op_move_entity_to(ScriptCmd *cmd);

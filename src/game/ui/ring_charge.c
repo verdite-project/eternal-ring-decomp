@@ -15,7 +15,7 @@ void RingCharge_Update(void) {
     }
 
     ring = game_work_state.equipped_rings[game_work_state.ring_slot];
-    scale = (game_work_state.mode_flags & 0x100) ? 8 : 10;
+    scale = (game_work_state.accessory_flags & ACCESSORY_CLARITY) ? 8 : 10;
     if (ring == 0 || ring == 0x7F) {
         game_work_state.ring_charge = 0;
         game_work_state.ring_charge_count = 0;

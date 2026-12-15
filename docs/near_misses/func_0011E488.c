@@ -60,7 +60,7 @@ void func_0011E488(void) {
     (void)down;
     (void)up;
     count = 0;
-    side = game_work_state.alt_tex_table_active;
+    side = game_work_state.active_stage_layer;
     slot_count = stage_control->slot_count;
     prop_count = stage_control->prop_count;
     actor_count = stage_control->active_slots;
@@ -96,7 +96,7 @@ void func_0011E488(void) {
                 continue;
             }
 
-            if ((actor->info->unk_34 & 1) != side) {
+            if ((actor->info->stage_layer & 1) != side) {
                 continue;
             }
 
@@ -129,7 +129,7 @@ void func_0011E488(void) {
             continue;
         }
 
-        if ((actor->info->unk_34 & 1) != side) {
+        if ((actor->info->stage_layer & 1) != side) {
             continue;
         }
 
@@ -181,7 +181,7 @@ void func_0011E488(void) {
                     continue;
                 }
 
-                if ((model->info->unk_34 & 1) != side) {
+                if ((model->info->stage_layer & 1) != side) {
                     continue;
                 }
 
@@ -222,7 +222,7 @@ void func_0011E488(void) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
 
@@ -411,7 +411,7 @@ void func_0011E488(void) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) != side) {
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
 

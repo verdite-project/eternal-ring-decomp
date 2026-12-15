@@ -102,7 +102,7 @@ void Player_StepWeaponModel(void) {
 
     weapon = &equipped_weapon_model;
     part_count = weapon->part_count;
-    pass = (game_work_state.mode_flags & 1) ? 3 : 0;
+    pass = (game_work_state.accessory_flags & ACCESSORY_ANIMATED_SWORD) ? 3 : 0;
     do {
         ModelAnim_StepActiveClip(weapon);
         ModelXform_BuildInstanceMatrix(weapon);
@@ -132,7 +132,7 @@ void Player_StepWeaponModel(void) {
             sceGsSyncPath(0, 0);
             game_loop_a_send_vif1_light_packet(
                     weapon->omd_packet_end, &view_mat, light_mat, color_mat);
-            if ((game_work_state.mode_flags & 4) &&
+            if ((game_work_state.accessory_flags & ACCESSORY_BURN_EDGE) &&
                     player_render_work.model_data->hit_start < frame &&
                     frame < player_render_work.model_data->hit_end) {
                 extra = &effect_particle_extra;

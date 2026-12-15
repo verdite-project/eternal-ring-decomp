@@ -33,7 +33,7 @@ void func_001BA038(void) {
     aura_active = player_render_work.aura_timers[AURA_INVISIBLE] != 0;
     for (i = 0; i < count; i++) {
         if (!(slot->motion.fields.flags & 0x80) &&
-                (slot->actor->info->unk_34 & 1) == game_work_state.alt_tex_table_active &&
+                (slot->actor->info->stage_layer & 1) == game_work_state.active_stage_layer &&
                 slot->active && slot->entity_id && !Actor_UpdateCulling(slot)) {
             Actor_Update(slot);
         }
@@ -125,7 +125,7 @@ void func_001BA038(void) {
                 actor->flags2 |= 0x40;
                 if (actor->death_frames == 0) {
                     value = rand() % 256;
-                    if (game_work_state.mode_flags & 8) {
+                    if (game_work_state.accessory_flags & ACCESSORY_FORTUNE) {
                         value /= 2;
                     }
 
@@ -140,7 +140,7 @@ void func_001BA038(void) {
                     /* Retail can read an unset height before rolling the second drop. */
                     pos[1] -= actor->height * 0.5f;
                     value = rand() % 256;
-                    if (game_work_state.mode_flags & 8) {
+                    if (game_work_state.accessory_flags & ACCESSORY_FORTUNE) {
                         value /= 2;
                     }
 
@@ -235,7 +235,7 @@ next:
     }
 
     if (game_work_state.cur_hp <= 0) {
-        if ((game_work_state.mode_flags & 0x20) && player_render_work.unk_163 == 0) {
+        if ((game_work_state.accessory_flags & ACCESSORY_SACRIFICE) && player_render_work.unk_163 == 0) {
             sound_ops_a_play_se_simple(0x21, 0x3C007F);
             game_work_state.cur_hp = game_work_state.max_hp;
             game_work_state.cur_mp = game_work_state.max_mp;

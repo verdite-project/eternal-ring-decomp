@@ -45,7 +45,7 @@ void Player_FindInteractionTarget(void) {
     pitch = game_camera.rot[0];
     hit_distance = player_render_work.cam_dist;
     reach = hit_distance;
-    active_side = game_work_state.alt_tex_table_active;
+    active_side = game_work_state.active_stage_layer;
     if (PI < yaw) {
         yaw -= TWO_PI;
     }
@@ -82,7 +82,7 @@ void Player_FindInteractionTarget(void) {
             }
         }
 
-        if ((info->unk_34 & 1) != active_side) {
+        if ((info->stage_layer & 1) != active_side) {
             continue;
         }
 
@@ -119,7 +119,7 @@ void Player_FindInteractionTarget(void) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) != active_side) {
+        if ((model->info->stage_layer & 1) != active_side) {
             continue;
         }
 
@@ -170,11 +170,12 @@ void Player_FindInteractionTarget(void) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) != active_side) {
+        if ((model->info->stage_layer & 1) != active_side) {
             continue;
         }
 
-        if (model->info->flags.fields.unk_05 != 0 && !(game_work_state.mode_flags & 0x1000)) {
+        if (model->info->flags.fields.unk_05 != 0 &&
+                !(game_work_state.accessory_flags & ACCESSORY_TRUE_SIGHT)) {
             continue;
         }
 

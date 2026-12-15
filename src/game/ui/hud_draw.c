@@ -1009,11 +1009,13 @@ void Hud_DrawStatusGauges(void) {
     }
 
     RingCharge_Update();
-    if ((game_work_state.mode_flags & 0x2000) && game_work_state.regen_frames % 480 == 479) {
+    if ((game_work_state.accessory_flags & ACCESSORY_CREATE_LIFE) &&
+            game_work_state.regen_frames % 480 == 479) {
         player_add_hp(1);
     }
 
-    if ((game_work_state.mode_flags & 0x4000) && game_work_state.regen_frames % 320 == 319) {
+    if ((game_work_state.accessory_flags & ACCESSORY_DARK_PACT) &&
+            game_work_state.regen_frames % 320 == 319) {
         player_add_mp(1);
     }
 

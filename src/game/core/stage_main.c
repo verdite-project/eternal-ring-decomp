@@ -481,13 +481,14 @@ void Stage_DrawOpaqueModels(s32 stage_id) {
     D_0035B83C = dist * dist;
     Vector_Copy(&D_001FF330, stage_control->settings.fog_vec);
     stage_shadow_receiver_count = 0;
-    layer = game_work_state.alt_tex_table_active;
+    layer = game_work_state.active_stage_layer;
     sceGsSyncPath(0, 0);
     model = stage_model_slots;
     for (k = 0; k < slot_count; k++, model++) {
         flags = model->flags;
         if (!(flags & 1)) {
-            if (!(flags & 0x20) && !(model->flags2 & 0x40) && (model->info->unk_34 & 1) == layer &&
+            if (!(flags & 0x20) && !(model->flags2 & 0x40) &&
+                    (model->info->stage_layer & 1) == layer &&
                     (cull == 0 || ModelCull_Test(model) == 0)) {
                 /* Post-increment changes the order of the two stores. */
                 stage_shadow_receiver_count++;
@@ -515,7 +516,8 @@ void Stage_DrawOpaqueModels(s32 stage_id) {
 
     model = stage_prop_model_slots;
     for (k = 0; k < prop_count; k++, model++) {
-        if (!(model->flags & 1) && !(model->flags2 & 0x40) && (model->info->unk_34 & 1) == layer &&
+        if (!(model->flags & 1) && !(model->flags2 & 0x40) &&
+                (model->info->stage_layer & 1) == layer &&
                 (cull == 0 || ModelCull_TestWide(model) == 0)) {
             ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
             parts = model->part_count;
@@ -538,8 +540,10 @@ void Stage_DrawOpaqueModels(s32 stage_id) {
 
     model = stage_item_model_slots;
     for (k = 0; k < item_count; k++, model++) {
-        if (!(model->flags & 1) && !(model->flags2 & 0x40) && (model->info->unk_34 & 1) == layer &&
-                (model->info->flags.fields.unk_05 == 0 || (game_work_state.mode_flags & 0x1000)) &&
+        if (!(model->flags & 1) && !(model->flags2 & 0x40) &&
+                (model->info->stage_layer & 1) == layer &&
+                (model->info->flags.fields.unk_05 == 0 ||
+                        (game_work_state.accessory_flags & ACCESSORY_TRUE_SIGHT)) &&
                 (cull == 0 || ModelCull_Test(model) == 0)) {
             ModelXform_BuildWorldMatrixScaled(model, model->pos, model->rot, model->scale);
             for (i = 0; i < model->part_count; i++) {
@@ -600,7 +604,7 @@ void Stage_DrawOpaqueModels(s32 stage_id) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) == layer && !(model->flags & 4)) {
+        if ((model->info->stage_layer & 1) == layer && !(model->flags & 4)) {
             actors[count++] = model;
         }
     }

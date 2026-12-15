@@ -13,7 +13,7 @@ void Player_GainExp(s32 exp_gain, s32 play_se) {
     s32 mp_gain;
     s32 i;
 
-    if (game_work_state.mode_flags & 0x400) {
+    if (game_work_state.accessory_flags & ACCESSORY_RING_OF_INSIGHT) {
         game_work_state.exp += exp_gain * 12 / 10;
     } else {
         game_work_state.exp += exp_gain;

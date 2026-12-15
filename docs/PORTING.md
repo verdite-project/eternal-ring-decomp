@@ -209,6 +209,29 @@ Y after converting it to sixteenths. These names come from the shadow
 and sky calculations. No game-wide meaning has been assigned to the
 remaining half of the record.
 
+Script opcode `0x6C` selects the texture table and then writes the
+camera position and two rotation components. Argument one selects the
+primary table and sets `active_stage_layer` to zero. Other values select
+the alternate table and set it to one. Rendering and pickup checks use
+the same field as the side-filtered movement code. Keep these in sync
+when replacing the texture upload. The 32-bit and 64-bit host checks
+used simulated uploads for selector values −1, 0, 1 and 2.
+
+## Accessory flags and item drops
+
+`Ring_UpdateAccessoryFlags` rebuilds the mask from equipped slots 5
+through 9. The [flag names](../include/game_work.h) follow the US ring
+records. Slot numbers and bit numbers are separate. In particular
+there is no case for bit 7. Both host widths checked all 128 ring IDs
+in all ten positions and a combination with duplicate rings.
+
+Fortune (ring `0x26`) halves the integer roll before comparing it with
+the drop chance. A threshold of 192 therefore accepts all 256 rolls.
+Sacrifice (ring `0x28`) enables the revive path when the floor permits it.
+The [stage 13 check](near_misses/func_001BA038.md#stage-13-drop-check)
+explains why a port can build the secondary drop position on success
+without reading a previous height.
+
 ## Actor targets and spawn flags
 
 Casting ring `0x2F` calls [Actor_SetDistantTargets](../src/game/core/actor_targets.c).

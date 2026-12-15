@@ -182,11 +182,11 @@ The following questions remain open for maintainers. The current build follows t
    sixteen zero bytes of `.rodata` that retail has between the strings and a jump table. A
    convention awaiting confirmation (or the bytes may be data some other function owns).
 
-Naming and layout conflicts recorded in the notes, each waiting for evidence or a choice:
-
-- `GameWork` byte 0x219 is named `alt_tex_table_active` (a texture-table flag), while
-  func_001BA038 and DebugPage_RunMode compare it with bit 0 of `ActorInfo` 0x34 like a world
-  phase (func_001BA038.md, "A naming conflict").
+The former texture-table and world-layer naming conflict is resolved.
+The same `GameWork.active_stage_layer` selects the models eligible
+for rendering, interaction and side-filtered collision after a texture
+table upload. The [actor update notes](near_misses/func_001BA038.md)
+record the evidence.
 
 ## Structural work beyond matching
 

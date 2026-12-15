@@ -125,7 +125,7 @@ struct ActorInfo {
     f32 rot[4];
     f32 base_scale[4];
     s32 item_id; /* an item model's id: items below 200, rings to 300, spell rings to 500, then magic */
-    u16 unk_34;
+    u16 stage_layer;
     u8 spawn_mode;
     u8 pad_37;
     union {

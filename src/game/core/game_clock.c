@@ -8,7 +8,7 @@ void TimeOfDay_Tick(void) {
         return;
     }
 
-    if ((game_work_state.mode_flags & 0x200) != 0) {
+    if ((game_work_state.accessory_flags & ACCESSORY_POWER_OF_TIME) != 0) {
         if (game_work_state.clock_pause_b != 0) {
             return;
         }

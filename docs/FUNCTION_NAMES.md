@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 329 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 330 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 462 |
 | 1 | subsystem clear, exact role guessed | 120 |
-| 0 | best guess | 1754 |
+| 0 | best guess | 1753 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -964,6 +964,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-14 | `00198218` | `func_00198218` - -> `ProtectSpell_Update` 3 | The update entry for Protect fades the camera flash and keeps the spell active until its timer runs out. |
 | 2026-12-14 | `00198368` | `func_00198368` - -> `ProtectSpell_SpawnSprite` 3 | ProtectSpell_Update calls this on the offset 32-frame cycle to spawn a screen sprite with palette colour one. |
 | 2026-12-14 | `001BFF20` | `script_op_clear_camera_offset` 0 -> `ScriptOp_ClearAuraTimers` 3 | Script opcode 0x8F clears the four player aura timers and then clears the command opcode. |
+| 2026-12-14 | `001BE9C0` | `script_op_set_camera_params` 0 -> `ScriptOp_SetStageLayerAndCamera` 3 | Opcode 0x6C selects the texture table and active stage layer from its first argument, then sets camera position and two rotation components. |
 
 ## Functions
 
@@ -3301,7 +3302,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001BE880` | script_op_enable_flag | 0 | inherited from the handover, not reviewed |
 | `001BE898` | script_op_disable_flag | 0 | inherited from the handover, not reviewed |
 | `001BE948` | script_op_fade_color_lerp | 0 | inherited from the handover, not reviewed |
-| `001BE9C0` | script_op_set_camera_params | 0 | inherited from the handover, not reviewed |
+| `001BE9C0` | ScriptOp_SetStageLayerAndCamera | 3 | Opcode 0x6C selects the texture table and active stage layer from its first argument, then sets camera position and two rotation components. |
 | `001BEA20` | script_op_wait_input_mask | 0 | inherited from the handover, not reviewed |
 | `001BEA40` | script_op_set_entity_sub_flag | 0 | inherited from the handover, not reviewed |
 | `001BEAD0` | script_op_move_entity_to | 0 | inherited from the handover, not reviewed |

@@ -52,7 +52,7 @@ void Stage_DrawTranslucentModelsAndOverlays(s32 stage_id) {
     prop_count = stage_control->prop_count;
     actor_count = stage_control->active_slots;
     cull = fog->cull_enabled;
-    layer = game_work_state.alt_tex_table_active;
+    layer = game_work_state.active_stage_layer;
     sceGsSyncPath(0, 0);
     /* Retail assumes an integer return before setting the test context. */
     CALL_UNPROTOTYPED(s32, GsState_SetAlpha, (s32, s32, s32, s32, s32, s32))(1, 0, 2, 0, 0x40, 1);
@@ -60,7 +60,7 @@ void Stage_DrawTranslucentModelsAndOverlays(s32 stage_id) {
     model = stage_model_slots;
     for (k = 0; k < slot_count; k++, model++) {
         if (!(model->flags & 1)) {
-            if (!(model->flags & 0x20) && (model->info->unk_34 & 1) == layer &&
+            if (!(model->flags & 0x20) && (model->info->stage_layer & 1) == layer &&
                     (model->flags2 & 0x40) && (cull == 0 || ModelCull_Test(model) == 0)) {
                 /* Post-increment changes the order of the two stores. */
                 stage_shadow_receiver_count++;
@@ -87,8 +87,8 @@ void Stage_DrawTranslucentModelsAndOverlays(s32 stage_id) {
 
     model = stage_prop_model_slots;
     for (k = 0; k < prop_count; k++, model++) {
-        if (!(model->flags & 1) && (model->info->unk_34 & 1) == layer && (model->flags2 & 0x40) &&
-                (cull == 0 || ModelCull_TestWide(model) == 0)) {
+        if (!(model->flags & 1) && (model->info->stage_layer & 1) == layer &&
+                (model->flags2 & 0x40) && (cull == 0 || ModelCull_TestWide(model) == 0)) {
             ModelXform_BuildInstanceMatrix(model);
             for (i = 0; i < model->part_count; i++) {
                 ModelXform_BuildPartMatrix(model, &model->bones[i], model->bones[i].mat);
@@ -118,7 +118,7 @@ void Stage_DrawTranslucentModelsAndOverlays(s32 stage_id) {
             continue;
         }
 
-        if ((model->info->unk_34 & 1) != layer) {
+        if ((model->info->stage_layer & 1) != layer) {
             continue;
         }
 
@@ -523,7 +523,7 @@ u8 *Stage_LoadLightAndFog(u8 *end) {
     Vector_Copy(stage_clear_color, fog->clear_color);
     Vector_Copy(stage_loaded_fog_vec, fog->fog_vec);
     Vector_CopyQuadword(stage_fog_color, &fog->fog_red);
-    game_work_state.alt_tex_table_active = 0;
+    game_work_state.active_stage_layer = 0;
 
     return end;
 }
@@ -579,10 +579,10 @@ void Stage_SelectTextureTable(s32 table) {
     if (table == 1) {
         Texture_UploadTableAll(memory_arena->tex_table);
         CALL_UNPROTOTYPED(s32, tex_ops_a_store_vram_pair, (s32))(0);
-        game_work_state.alt_tex_table_active = 0;
+        game_work_state.active_stage_layer = 0;
     } else {
         Texture_UploadTableAll(memory_arena->alt_tex_table);
         CALL_UNPROTOTYPED(s32, tex_ops_a_store_vram_pair, (s32))(0);
-        game_work_state.alt_tex_table_active = 1;
+        game_work_state.active_stage_layer = 1;
     }
 }
