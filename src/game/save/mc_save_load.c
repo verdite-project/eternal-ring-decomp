@@ -1728,7 +1728,7 @@ s32 SaveData_UnpackBuffer(void) {
     COPY_WORDS(ring_owned_counts, pack->ring_counts, 0x20);
     COPY_WORDS(magic_level_table, pack->magic_levels, 0x10);
     game_work_state.dialog_trigger = 0;
-    game_work_state.unk_26C = 0;
+    game_work_state.ring_menu_open_timer = 0;
     game_work_state.clock_pause_b = 0;
 
     return 0;

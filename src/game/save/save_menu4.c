@@ -17,9 +17,9 @@ void script_op_trigger_event_121720(ScriptCmd *cmd) {
 }
 
 void script_op_start_dialog(ScriptCmd *cmd) {
-    if (player_combat_flag[0] == 0 && game_work_state.unk_26C == 0) {
+    if (player_combat_flag[0] == 0 && game_work_state.ring_menu_open_timer == 0) {
         RingSelectBar_Hide();
-        game_work_state.unk_26C = 1;
+        game_work_state.ring_menu_open_timer = 1;
         game_work_state.dialog_trigger = 1;
         game_work_state.dialog_id = cmd->args[0].value.as_u16;
     }

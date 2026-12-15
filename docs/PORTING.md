@@ -147,9 +147,31 @@ last 16. The selected icon also pulses over a 32-frame cycle. The forced
 display option sets the timer to 160 before the draw decrements it.
 
 The host tests exercised every countdown value from 180 through one, plus
-a hidden bar, a slot change, the always-visible option and a menu request.
+a hidden bar, a slot change, the always-visible option, a menu request
+and opening timer values one through three.
 Drawing and transfers were replaced by calls that recorded the sprite
 counts and alpha, and the tests used declared host function signatures.
+
+### Ring menu entry and selection
+
+The [main loop](../src/game/core/main.c) starts `ring_menu_open_timer`
+at one on an eligible Start press. The
+[scripted dialog handler](../src/game/save/save_menu4.c) also sets
+it to one and records the dialog ID. The main loop increments the
+timer before testing for three. It waits for the clock to be unpaused
+and for the player's swing count to reach zero. It then runs the
+ring menu in normal or dialog mode, restores the frame and clears
+the timer. The adjacent `menu_request` handles a separate set of
+screens.
+
+[Player_UpdateControls](../src/game/player/player_control.c) blocks
+Circle cycling while this timer is active. After the menu closes,
+a Circle press can bring the selected slot back into the range zero
+through four when at least one castable ring is equipped. The charge
+update can run before any such press. A port should validate the
+selected slot at the menu boundary. The
+[retail instruction replay](near_misses/func_00171D38.md#what-slot-16-reads)
+shows how an invalid slot can turn the poison timer into a ring ID.
 
 ## Title card checks
 
@@ -195,7 +217,7 @@ port and card slot and supplied five different return codes.
 | [Title fade](near_misses/func_00101F20.md) | The four untextured triangles still copy texture arguments from unwritten stack storage into their packets. Supply defined inputs on a host and account for both TEX0 and TEX2 writes. |
 | [Side-filtered actor movement](near_misses/func_0011E488.md) | A constructed stage 11 step passed actor culling and landed on prop 2 without a floor kind. The port must define a fallback for prop-only landings while preserving the previous kind when the stage already supplied one. |
 | [Player movement](near_misses/func_0011CF80.md) and [alternate movement](near_misses/func_0011D9E0.md) | An actor can set the landing flag without setting the floor model. The [platform check](#platform-contact) and the next camera adjustment both need a valid model. |
-| [Ring selection](near_misses/func_00171D38.md) | Two paths can index equipped rings without first setting the list index. The caller's saved value is an address. |
+| [Ring selection](near_misses/func_00171D38.md) | The two equip paths can retain the caller's saved address as the list index. A nonzero byte there can set the slot to 16. See [the slot check](#ring-menu-entry-and-selection). |
 | [Drop position](near_misses/func_001BA038.md) | The secondary drop calculation can read an uninitialised height. A successful spawn overwrites the position. |
 
 The `CALL_UNPROTOTYPED` sites preserve the period compiler's calling

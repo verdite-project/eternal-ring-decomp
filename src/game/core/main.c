@@ -179,7 +179,7 @@ load_stage:
 
     Sound_PlayStreamedChunk(current_stage_id);
     core_w32_d_reset_stage_and_spells();
-    game_work_state.unk_26C = 0;
+    game_work_state.ring_menu_open_timer = 0;
     game_work_state.cam_anchor_flag_a = 0;
     /* Retail assumes an integer return here before the frame loop. */
     CALL_UNPROTOTYPED(s32, Sprite_DrawFullscreenOverlayBoth, (s32, s32, s32, s32))(0, 0, 0, 0x80);
@@ -207,16 +207,16 @@ load_stage:
         }
 
         if (game_work_state.menu_request == 0 && game_work_state.clock_pause_b == 0 &&
-                player_render_work.swings_left == 0 && game_work_state.unk_26C == 0 &&
+                player_render_work.swings_left == 0 && game_work_state.ring_menu_open_timer == 0 &&
                 (pad_buttons_held & PAD_START) && (pad_buttons_pressed & PAD_START)) {
             RingSelectBar_Hide();
-            game_work_state.unk_26C = 1;
+            game_work_state.ring_menu_open_timer = 1;
         }
 
         if (game_work_state.cam_anchor_flag_b == 0) {
             GameLoop_BeginFrame();
             if (D_0035B844 == 0) {
-                if (game_work_state.unk_26C == 0) {
+                if (game_work_state.ring_menu_open_timer == 0) {
                     TimeOfDay_Tick();
                 }
 
@@ -280,16 +280,16 @@ load_stage:
 
         if (game_work_state.cam_anchor_flag_b != 1 &&
                 (game_work_state.fade_mode != 3 || game_work_state.fade_level < 0xC8) &&
-                game_work_state.unk_26C == 0) {
+                game_work_state.ring_menu_open_timer == 0) {
             Hud_DrawStatusGauges();
         }
 
-        if (game_work_state.unk_26C != 0) {
-            game_work_state.unk_26C++;
+        if (game_work_state.ring_menu_open_timer != 0) {
+            game_work_state.ring_menu_open_timer++;
         }
 
         if (game_work_state.clock_pause_b == 0 && player_render_work.swings_left == 0 &&
-                game_work_state.unk_26C >= 3) {
+                game_work_state.ring_menu_open_timer >= 3) {
             sceGsSetDefDBuff(&game_dbuff, 0, 640, 224, 0, 0, 1);
             GsState_SetTest(1, 0, 0xFF, 1, 0, 0, 1, 0, 1);
             /* Retail assumes an integer return before checking the dialog trigger. */
@@ -306,7 +306,7 @@ load_stage:
             Vram_RestoreFrame();
             Ring_UpdateAccessoryFlags();
             game_work_state.dialog_trigger = 0;
-            game_work_state.unk_26C = 0;
+            game_work_state.ring_menu_open_timer = 0;
             game_work_state.clock_pause_b = 0;
             if (result == -2) {
                 /* Retail assumes an integer return before marking the reload. */

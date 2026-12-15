@@ -687,7 +687,7 @@ moved:
         }
 
         if (count != 0) {
-            if (game_work_state.unk_26C == 0 && (held & PAD_CIRCLE) &&
+            if (game_work_state.ring_menu_open_timer == 0 && (held & PAD_CIRCLE) &&
                     (pad_buttons_pressed & PAD_CIRCLE)) {
                 for (slot = 0; slot < 5; slot++) {
                     game_work_state.ring_slot = (game_work_state.ring_slot + 1) % 5;
@@ -827,7 +827,7 @@ moved:
     equipped_weapon_model.pos[2] = game_camera.pos[2];
     equipped_weapon_model.rot[0] = -game_camera.rot[0];
     equipped_weapon_model.rot[1] = game_camera.rot[1];
-    if (game_work_state.unk_26C != 0) {
+    if (game_work_state.ring_menu_open_timer != 0) {
         return;
     }
 

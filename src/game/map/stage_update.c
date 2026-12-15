@@ -45,7 +45,7 @@ void Stage_Update(void) {
 
     (void)unused;
     stage_update_table[current_stage_id]();
-    if (game_work_state.unk_26C == 0) {
+    if (game_work_state.ring_menu_open_timer == 0) {
         if (item_use_request.pending != 0) {
             Item_Use(item_use_request.item_id);
             item_use_request.pending = 0;

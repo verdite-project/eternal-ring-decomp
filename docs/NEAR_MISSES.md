@@ -86,7 +86,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x171D38 | `func_00171D38` | 1,624 | `ui/status_panel.c` | exact, blocked by rule | The selection test now reproduces every instruction. Two equip paths can read an uninitialised list index and access storage outside equipped_rings. | [func_00171D38.c](near_misses/func_00171D38.c) [notes](near_misses/func_00171D38.md) |
+| 0x171D38 | `func_00171D38` | 1,624 | `ui/status_panel.c` | exact, blocked by rule | Both equip paths can use an uninitialised list index. A nonzero byte at the resulting address selects slot 16, so the charge routine can read the poison timer as a ring ID. | [func_00171D38.c](near_misses/func_00171D38.c) [notes](near_misses/func_00171D38.md) |
 
 ## 0x181EF8-0x1B9C28: Spell kinds 0xA and up (0x1A8F58-0x1B9C28 is one retail file)
 

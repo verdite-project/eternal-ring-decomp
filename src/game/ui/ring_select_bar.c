@@ -49,7 +49,7 @@ s32 RingSelectBar_Draw(void) {
     /* The address of the reduction keeps the slot address calculation inside the loop. */
     (void)&reduction;
     (void)unused;
-    if (game_work_state.unk_26C == 0 && game_work_state.menu_request == 0 &&
+    if (game_work_state.ring_menu_open_timer == 0 && game_work_state.menu_request == 0 &&
             game_work_state.ring_window_always == 1) {
         ring_select_bar.timer = 160;
     }

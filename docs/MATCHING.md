@@ -637,7 +637,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **Two `== 0` tests of neighbouring record fields can become one wide load.** In
   `RingSelectBar_Draw` (`ui/ring_select_bar.c`) retail loads the 64-bit word at `game_work_state`
   +0x268 and masks it with `0xFFFF00000000` to test the bytes at +0x26C and +0x26D. That needs no
-  64-bit view: `game_work_state.unk_26C == 0 && game_work_state.menu_request == 0` gives the
+  64-bit view: `game_work_state.ring_menu_open_timer == 0 && game_work_state.menu_request == 0` gives the
   same load and mask (fold merges the two field comparisons into one masked load in the widest
   mode the record's alignment allows). A masked `ld`/`lw` test over several fields is the first
   sign of this.

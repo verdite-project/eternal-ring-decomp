@@ -82,10 +82,10 @@ typedef struct {
     u8 pad_21F;
     ActorAttack player_attack;
     u8 pad_250[0x10];
-    u8 equipped_ring_count; /* how many of the five spell ring slots hold a ring */
+    u8 equipped_ring_count; /* the equip handler can count the same byte five times */
     u8 ring_slot; /* the selected slot of equipped_rings */
     u8 equipped_rings[10];
-    s8 unk_26C;
+    s8 ring_menu_open_timer;
     s8 menu_request; /* a menu screen the main loop runs until it closes (1 menu, 0xA shop) */
     s16 active_item; /* the selected item id; cleared when its count drops to zero */
     s16 previous_area;
