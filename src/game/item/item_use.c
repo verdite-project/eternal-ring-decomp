@@ -37,10 +37,10 @@ void Item_Use(s32 item_id) {
         }
     }
 
-    model = player_render_work.unk_F8;
+    model = player_render_work.interaction_target;
     if (model != NULL) {
-        if (model->info->unk_3E != 0) {
-            Script_StartVm(model->info->unk_3E, model);
+        if (model->info->flags.fields.script_id != 0) {
+            Script_StartVm(model->info->flags.fields.script_id, model);
         } else {
             Script_StartVm(0x7FFE, model);
         }

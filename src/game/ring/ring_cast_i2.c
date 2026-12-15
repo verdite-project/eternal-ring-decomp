@@ -36,7 +36,7 @@ void ring_cast_i_spell_a_seek(Spell *spell) {
         break;
     case 2:
         owner = spell->owner;
-        if (owner == NULL || (owner->flags & 0x80)) {
+        if (owner == NULL || (owner->motion.fields.flags & 0x80)) {
             spell->active = 0;
 
             return;

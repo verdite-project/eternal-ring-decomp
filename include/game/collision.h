@@ -4,14 +4,17 @@
 #include "common.h"
 #include "actor.h"
 
-/* The result of the collision tests, written to the scratchpad: the contact point and whether
-   anything was hit. */
+/* The triangle and cylinder tests share this scratchpad result. */
 typedef struct CollisionResult {
     f32 point[4];
     s32 hit;
     f32 distance;
+    u8 pad_18[0x18];
+    f32 normal[4];
 } CollisionResult;
 
+/* The weapon callback reuses the collision result area after the distance is saved. */
+#define SWING_GUARD_HIT ((ModelDamageInfo *)0x70000000)
 #define COLLISION_RESULT ((CollisionResult *)0x70000000)
 /* where the collision tests put a model hit mesh vertices, moved into the world */
 #define COLLISION_VERTS ((sceVu0FVECTOR *)0x70000100)
@@ -22,6 +25,9 @@ typedef struct CollisionResult {
 #define COLLISION_DISTANCE (*&COLLISION_RESULT->distance)
 #define COLLISION_POINT(i) (*&COLLISION_RESULT->point[i])
 
+extern const Vec4 collision_up;
+extern const Vec4 collision_down;
+extern ActorCtrl *collision_actor_list[];
 extern f32 D_0035BAF0;
 extern f32 D_0035BAF4;
 extern f32 D_0035BAF8;
@@ -40,10 +46,14 @@ void colossus_on_die_fx(void);
 void colossus_set_core_visible(ModelInstance *actor, s32 hidden);
 void colossus_aim_core_bone(ModelInstance *actor, f32 yaw);
 void collision_w37_a_ease_wing_rot(ModelInstance *actor, s32 bone_idx, f32 rate);
+void func_0011E488(void);
+void Collision_MoveActors(void);
+void Collision_CheckWeaponHits(ModelInstance *weapon, s32 mode);
 void func_00121720(void);
-void func_001220A0(void);
+void Collision_SetActorFloorHeights(void);
+void Collision_FindPropFloors(void);
 s32 Model_IsBeyondRangeXZ(ModelInstance *model, f32 *point, f32 range);
-s32 func_00121438(f32 *pos, f32 *out_y);
+s32 Collision_FindStageFloor(f32 *pos, f32 *out_y);
 void collision_act_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_act_a_free_voice(ActorCtrl *ctrl);
 void collision_act_a_alloc_voice(ActorCtrl *ctrl);
@@ -59,8 +69,8 @@ void collision_act_b_sync_parent_flag(ActorCtrl *ctrl);
 void collision_act_b_boss_idle(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_act_b_boss_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_act_b_boss_release(ActorCtrl *ctrl);
-void collision_act_b_boss_sync_parts(ActorCtrl *ctrl, u16 flags);
-void collision_act_b_sync_part_hp(ActorCtrl *dst, ActorCtrl *src, s32 idx);
+void BossPart_SyncStatusEffects(ActorCtrl *ctrl, u16 flags);
+void BossPart_SyncStatusTimer(ActorCtrl *part, ActorCtrl *other, s32 status);
 void collision_act_b_boss_on_die(ActorCtrl *ctrl, ModelInstance *actor);
 s32 collision_act_c_ease_tail_pitch_zero(ActorCtrl *ctrl, ModelInstance *actor, f32 rate);
 void collision_act_c_calc_head_target(f32 *out_pos, ActorCtrl *ctrl, ModelInstance *actor);
@@ -95,20 +105,6 @@ void colossus_on_push(ActorCtrl *ctrl, ModelInstance *actor);
 void colossus_on_wake(ActorCtrl *ctrl);
 void colossus_on_death(ActorCtrl *ctrl, ModelInstance *actor);
 void colossus_update_bone_fx(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w29_d_boss_patrol(ActorCtrl *ctrl);
-void collision_w29_d_boss_attack(ActorCtrl *ctrl);
-void collision_w29_d_boss_attack_recover(ActorCtrl *ctrl);
-void collision_w29_d_update(ActorCtrl *ctrl, ModelInstance *actor);
-s32 collision_w29_d_on_sight(ActorCtrl *ctrl);
-void collision_w29_d_on_alert(ActorCtrl *ctrl);
-void collision_w29_d_on_hit(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w29_d_on_damage(ActorCtrl *ctrl);
-void collision_w29_d_sub_step_1(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w31_f_init_parts(ActorCtrl *ctrl);
-void collision_w31_f_set_track_flag(ActorCtrl *ctrl, s32 track_flag);
-s32 collision_w31_f_is_channel_anim_finished(ActorCtrl *ctrl);
-s32 collision_w42_d_play_channel_anim_a(ActorCtrl *ctrl);
-s32 collision_w42_d_play_channel_anim_b(ActorCtrl *ctrl);
 void collision_w31_f_init_ctrl(ActorCtrl *ctrl);
 void collision_w31_f_step_update(ActorCtrl *ctrl);
 void collision_w31_f_on_hit(ActorCtrl *ctrl);
@@ -124,8 +120,6 @@ void collision_w37_a_set_wings_active(ActorCtrl *ctrl, s32 active);
 void collision_w37_a_init_serpent(ActorCtrl *ctrl);
 void collision_w39_h_wing_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w39_h_flyer_update(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w41_g_ease_bone_aim(ActorCtrl *ctrl, ModelInstance *actor);
-void collision_w42_i_boss_strike(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w46_c_init_boss_part(ActorCtrl *ctrl);
 void collision_w46_c_flyer_init(ActorCtrl *ctrl);
 void collision_w46_c_flyer_turn_back(ActorCtrl *ctrl, ModelInstance *actor);
@@ -137,7 +131,6 @@ s32 collision_w47_g_steer_from_front_peer(ActorCtrl *ctrl, ModelInstance *actor)
 void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_h_fall_and_deactivate(ActorCtrl *ctrl, ModelInstance *actor);
 s32 collision_w47_h_all_parts_clear(ActorCtrl *ctrl);
-void collision_w47_i_boss_init(ActorCtrl *ctrl);
 s32 PartSpin_Step(ActorCtrl *ctrl, ModelInstance *actor);
 void PartSpin_PlaceOnCircle(ActorCtrl *ctrl, ModelInstance *actor);
 void collision_w47_i_part_idle(ActorCtrl *ctrl, ModelInstance *actor);
@@ -150,6 +143,6 @@ void Collision_TestRayTriangle(
         f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *origin, f32 *dir, f32 max_distance);
 void Collision_TestSphereTriangle(
         f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *centre, f32 radius);
-void collision_w31_f_set_sub_mode(ActorCtrl *ctrl, s32 sub_mode);
-void func_00122FD8(f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *pos, f32 radius, f32 height);
+void Collision_TestCylinderTriangle(
+        f32 *corner_a, f32 *corner_b, f32 *corner_c, f32 *base, f32 radius, f32 height);
 #endif

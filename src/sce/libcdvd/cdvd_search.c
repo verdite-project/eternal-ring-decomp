@@ -5,10 +5,6 @@
 #include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
-typedef struct sceCdlFILE {
-    unsigned char b[0x20];
-} sceCdlFILE;
-
 typedef struct {
     unsigned char file[0x20];
     char name[0x100];
@@ -16,9 +12,6 @@ typedef struct {
 } CdSearchReq;
 
 extern int D_003513D8;
-extern int D_003513E0;
-extern int D_003513F8;
-extern int sceCdAppThreadId;
 extern struct ThreadParam sceCdAppThreadStat;
 extern CdSearchReq D_01B77180;
 extern int D_01B772C0[];
@@ -31,14 +24,14 @@ int sceCdSearchFile(sceCdlFILE *fp, const char *name) {
     int v;
 
     cmd_sem_init();
-    if (D_003513E0 != PollSema(*(volatile int *)&D_003513E0)) {
+    if (D_003513E0 != PollSema(D_003513E0)) {
         return 0;
     }
 
     D_003513D8 = 1;
     ReferThreadStatus(sceCdAppThreadId, &sceCdAppThreadStat);
     if (sceCdSync(1) != 0) {
-        SignalSema(*(volatile int *)&D_003513E0);
+        SignalSema(D_003513E0);
 
         return 0;
     }
@@ -83,7 +76,7 @@ int sceCdSearchFile(sceCdlFILE *fp, const char *name) {
 
     sceSifWriteBackDCache(req, 0x124);
     if (sceSifCallRpc(&D_01B77328, 0, 0, req, 0x124, D_01B772C0, 4, 0, 0) < 0) {
-        SignalSema(*(volatile int *)&D_003513E0);
+        SignalSema(D_003513E0);
 
         return 0;
     }
@@ -102,7 +95,7 @@ int sceCdSearchFile(sceCdlFILE *fp, const char *name) {
     }
 
     v = *(int *)((unsigned int)D_01B772C0 | 0x20000000);
-    SignalSema(*(volatile int *)&D_003513E0);
+    SignalSema(D_003513E0);
 
     return v;
 }

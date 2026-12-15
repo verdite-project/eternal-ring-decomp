@@ -9,12 +9,12 @@ void GameLoop_BeginFrame(void) {
     s32 i;
     s16 *timer;
 
-    player_render_work.unk_160 = 0xFF;
-    game_work_state.unk_20E = 0;
-    player_render_work.unk_F8 = NULL;
-    player_render_work.unk_161 = 0;
-    game_work_state.unk_282 = game_work_state.unk_28C;
-    game_work_state.unk_28C = 0;
+    player_render_work.pickup_index = 0xFF;
+    game_work_state.pending_damage = 0;
+    player_render_work.interaction_target = NULL;
+    player_render_work.pickup_source = 0;
+    game_work_state.fall_damage = game_work_state.carried_damage;
+    game_work_state.carried_damage = 0;
     n = stage_control->active_slots;
     actor = active_actor_slots;
     for (i = 0; i < n; i++) {
@@ -37,35 +37,35 @@ void GameLoop_BeginFrame(void) {
             timer++;
         }
 
-        if (player_render_work.aura_timer_a != 0) {
-            player_render_work.aura_timer_a--;
-            if (player_render_work.aura_timer_a < 0) {
-                player_render_work.aura_timer_a = 0;
+        if (player_render_work.aura_timers[AURA_BLESS] != 0) {
+            player_render_work.aura_timers[AURA_BLESS]--;
+            if (player_render_work.aura_timers[AURA_BLESS] < 0) {
+                player_render_work.aura_timers[AURA_BLESS] = 0;
             }
         }
 
-        if (player_render_work.aura_timer_b != 0) {
-            player_render_work.aura_timer_b--;
-            if (player_render_work.aura_timer_b < 0) {
-                player_render_work.aura_timer_b = 0;
+        if (player_render_work.aura_timers[AURA_INVISIBLE] != 0) {
+            player_render_work.aura_timers[AURA_INVISIBLE]--;
+            if (player_render_work.aura_timers[AURA_INVISIBLE] < 0) {
+                player_render_work.aura_timers[AURA_INVISIBLE] = 0;
             }
 
-            if (player_render_work.aura_timer_b == 0) {
-                game_loop_d_sync_actor_camera();
-            }
-        }
-
-        if (player_render_work.aura_timer_c != 0) {
-            player_render_work.aura_timer_c--;
-            if (player_render_work.aura_timer_c < 0) {
-                player_render_work.aura_timer_c = 0;
+            if (player_render_work.aura_timers[AURA_INVISIBLE] == 0) {
+                Actor_RestoreCameraTargets();
             }
         }
 
-        if (player_render_work.aura_timer_d != 0) {
-            player_render_work.aura_timer_d--;
-            if (player_render_work.aura_timer_d < 0) {
-                player_render_work.aura_timer_d = 0;
+        if (player_render_work.aura_timers[AURA_PROTECT] != 0) {
+            player_render_work.aura_timers[AURA_PROTECT]--;
+            if (player_render_work.aura_timers[AURA_PROTECT] < 0) {
+                player_render_work.aura_timers[AURA_PROTECT] = 0;
+            }
+        }
+
+        if (player_render_work.aura_timers[AURA_ORBITER] != 0) {
+            player_render_work.aura_timers[AURA_ORBITER]--;
+            if (player_render_work.aura_timers[AURA_ORBITER] < 0) {
+                player_render_work.aura_timers[AURA_ORBITER] = 0;
             }
         }
     }

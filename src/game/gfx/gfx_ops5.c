@@ -15,7 +15,7 @@ void gfx_update_ambient_lightning(void) {
 
     slot = &stage_model_slots[0xC];
     func_001152D8(slot, slot->omd_packet_end, 0x80, 0.03f);
-    if (D_001FF52C[0] == 0) {
+    if (player_render_work.aura_timers[AURA_PROTECT] == 0) {
         roll = rand();
         if (roll == (roll / 0x800) * 0x800) {
             Stage_PushOverlayQueue(0);

@@ -88,7 +88,7 @@ s32 map_w48_e_winged_fire_spell(ActorCtrl *ctrl, s32 anim_id, s32 step_timer) {
         s32 bone_idx = (anim_id == 8) ? 0xE : 0x13;
         f32 offset_xz = entity_act_h_rand_signed_range_f32(10.0f, 150.0f);
 
-        entity_w30_e_spawn_aimed_spell_at_offset(
+        Actor_SpawnSpellAtTargetOffset(
                 ctrl, 0xAB, 0, ctrl->actor->bones[bone_idx].mat[3], 0.0f, offset_xz);
 
         return 1;

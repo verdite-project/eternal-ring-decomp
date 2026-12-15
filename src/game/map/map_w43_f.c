@@ -21,7 +21,7 @@ void map_w43_f_ambush_wait(ActorCtrl *ctrl) {
     case 1:
     case 2:
         if (ctrl->step_timer > ctrl->wait_timer) {
-            if (entity_w30_e_is_target_visible(ctrl) != 0) {
+            if (Actor_CanPursueTarget(ctrl) != 0) {
                 entity_w31_d_queue_step_handler(ctrl, map_w31_c_state_ambush);
             } else {
                 entity_w31_d_pick_step_handler(ctrl, 0x1E, map_w31_c_state_ambush, enemy_leap_slam);

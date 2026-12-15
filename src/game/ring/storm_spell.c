@@ -83,7 +83,7 @@ void StormSpell_Strike(Spell *spell) {
         player_w33_d_noop(pos);
         Spell_EmitFloorSplash(pos);
         Vector_Copy(effect_last_spawn_pos, spell_pos);
-        hit = func_0017C738(spell, 4, 1.0f / 7.0f);
+        hit = Spell_CheckHits(spell, 4, 1.0f / 7.0f);
         if (hit != 0 && (hit & 0x201)) {
             sound_ops_a_play_se_3d(0x1F5, 0x3C006C, spell_pos, 2560.0f);
         }

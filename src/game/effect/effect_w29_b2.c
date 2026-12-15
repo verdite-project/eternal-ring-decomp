@@ -7,7 +7,7 @@
 #include "actor.h"
 #include "game/effect.h"
 
-Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 flags) {
+Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, ActorAttack *attack, u32 flags) {
     s32 slot_id;
     Spell *spell;
 
@@ -21,7 +21,7 @@ Spell *effect_w29_b_spawn_spell(s16 spell_id, f32 *pos, f32 *rot, s32 kind, u32 
         active_id = slot_id;
         spell->spell_id = spell_id;
         spell->flags = flags;
-        spell->kind = kind;
+        spell->attack = attack;
         spell->active = active_id;
         spell->se_slot = -1;
         menu_spell_bind_owner(spell);

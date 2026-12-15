@@ -72,7 +72,7 @@ void LightningSpell_Strike(Spell *spell) {
     color = effect_color_128_vec4;
     effect_w29_b_copy_target_pos(spell);
     Vector_Copy(effect_last_spawn_pos, spell->pos);
-    hit = func_0017C738(spell, 2, 1.0f);
+    hit = Spell_CheckHits(spell, 2, 1.0f);
     if (hit != 0) {
         if (hit == 0x100) {
             spell->timer = 1;

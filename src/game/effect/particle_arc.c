@@ -126,7 +126,7 @@ void Particle_UpdateArc(Particle *particle) {
     pos[3] = 1.0f;
     memset(rot, 0, sizeof(rot));
     rot[3] = 1.0f;
-    scale = D_00354D80;
+    scale = particle_default_scale;
     color = D_00354D90;
     (void)scale;
     (void)color;

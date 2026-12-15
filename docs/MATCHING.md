@@ -55,6 +55,100 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 
 ## Code generation facts
 
+- **The model loaders share their error formats.** The six load wrappers from
+  `Model_LoadTp2File` to `Model_LoadHmdFile` all use the same format for the
+  filename. The two OMD paths also use one message at 0x3540E0. Compiling
+  the loaders together in `gfx/model_load.c` places the single format at
+  0x35B918 and 142 bytes of read-only data at 0x3540B0, including the colour
+  initialiser in `Model_AllocPartNodes`. Both animation wrappers and
+  `Stage_CheckArrayFile` have their own error strings.
+- **Use a byte cursor in the two header-only OMD paths.** In
+  `Model_BindSubOmd` and `Model_BindOmdHeaderOnly`, advancing a union cursor
+  changes the first slot pointer calculation. Keeping the byte cursor and
+  assigning its value to the typed pointers through a storage pointer
+  preserves the original code in both functions.
+
+- **Two destinations for the same GIF cursor change allocation.** In
+  `GifPrim_DrawTexturedSprite` and `GifPrim_DrawTexturedSpriteContext2`, give the texture and
+  palette packets separate `GsAdPair *` locals. That removes 40 of the original 45 differing
+  words. Reading the final XYZ word before storing the cursor and writing the unused ST
+  component as `0.0f` account for the rest. The triangle and nearest-filter draws use the
+  same layout. The quad needs the cursor read after T, which a plain pointer loses.
+- **Order the scratchpad read before the vertex read.** Both users of
+  `GifPrim_SendVertexPairInline` need the cursor and vertex loads to keep their order.
+  In the scheduler dump, the two unqualified reads have equal priority and the vertex
+  load wins. With the qualifiers on both pointers the cursor load comes first. To see the
+  scheduling decisions on this toolchain, use `-da -fsched-verbose-6` and read the
+  `.sched` and `.sched2` files.
+- **Graphics calls with an implicit integer result affect the next operation.**
+  In `func_0010E690` and `Particle_DrawAll`, the context 2 sprite call needs
+  `CALL_UNPROTOTYPED(s32, ...)`. Its void prototype changes two words in each caller.
+  `Hud_DrawTexturedSprite` needs the same treatment for `GifDma_SendSprChain` or three words
+  differ when toggling the packet index. In `MessageWindow_DrawText` only the final
+  `GsState_SetAlpha` call needs it. Using its ordinary prototype changes six words near the
+  blink counter.
+- **A command slot has a quadword-aligned command buffer.** `scePadPortOpen` clears the
+  first quadword and `func_001D6280` increments the first word before submitting a 20-byte
+  command. Copying that word to and from a local with `memcpy` lowers to one load and one
+  store. The same slot and DMA report records now give the two frame reads and request
+  byte in `scePadGetReqState`.
+- **The colour conversion interrupt advances one shared counter.** `_doCSC2` queues a final
+  1,023 blocks. Keeping that block count in a local sets the order of the address and
+  quadword count stores. Only the completion counter in the transfer record needs
+  `volatile`. Qualifying all four words changes 21 instructions. The interrupt handler
+  `_ch3dmaCSC` gives the same bytes with the typed record.
+- **Independent debug fields can matter to delay-slot filling.** Each of the four edit
+  entries used by `EnemyDebugMenu_EditBody` points to a separate halfword. With a single
+  aggregate the last store is above the call. With those four symbols the store fills
+  the call's delay slot.
+- **Check the literal pool even after the text agrees.** `Wyvern_Init` needs
+  `9.99998e11f` for the sight range and `Hud_DrawStatusGauges` needs `3.9269905f` for
+  the gauge angle. `CameraFieldSpell_Update` uses `PI / 18.0f` and a negative zero.
+  Using the degree conversion macro or a positive zero changes the linked bytes.
+- **Local lifetimes in particle setup affect register choice.** `FanBolt_Update` reads and
+  updates the ring flags through a pointer to the union's word member. In
+  `MarkSpell_Fly`, setting life, fade and control before the colour chain and reading the
+  zero back afterwards keeps the last colour store in place. In `WaveSpell_Gather` both
+  arms use the same local for the initial alpha of 32.
+
+- **Match the types of the two primary arena pointers.** In `Memory_ResetArenas`, declaring
+  both `primary_base` and `primary_cursor` as `void *` keeps the base store first with no
+  lvalue cast. The byte arithmetic belongs to the local `u8 *cursor`. The two pool stores
+  refer to distinct small-data symbols, so reversing them can pass an object diff but fail
+  the ROM comparison.
+- **A comparison constant can also supply a fallback result.** `Script_FindFreeCommandSlot`
+  sets the result to 16 before checking the loop index. On exhaustion it sets the error
+  flag and returns slot zero. In `func_00166BE8` an unrecognised ID returns the last comparison
+  value, 0x64. Assigning 13 to the same local on equality preserves the branch-likely
+  instruction. Returning 13 directly changes three words. Both functions have explicit
+  returns on every path.
+- **The final category test survives as a constant load.** `RingMenu_GetCategory` returns
+  category 6 both for 0x7F and for an unknown ID. Returning directly for 0x7F and assigning
+  the fallback to the result local retains the 0x7F load. Removing the test changes the
+  final sequence from a branch to a conditional move and costs two instructions.
+  `RingCharge_Update` and `ring_load_ring_desc` also distinguish that ID.
+- **Both spell callbacks take the incoming spell and the hit report.** `Spell_CheckHits`
+  passes the controller, spell and scratchpad report to both callbacks. Its guard calls
+  fill the report with the spell position, previous position and spell ID. The two guards
+  calling `Spell_FindStrongestElement` pass their second argument straight through. Its load
+  at 0x70 reaches the attack pointer set by `effect_w29_b_spawn_spell`. The comparisons
+  read the first seven powers. The damage helpers pass that same pointer to the target
+  initialisers, and the healing spells pass all eight powers to `Spell_CalcHealPower`.
+  The attack occupies exactly the space between the ring definition's header and its name.
+  All sixteen callback implementations compile with the full signatures. No function cast
+  or second declaration is needed.
+- **The timing of screen coordinate calculations affects the saved registers.** In
+  `MenuText_DrawString`, compute X before the texture coordinates and Y after
+  `Texture_SendTexFlush`. The space test can then read `*str` directly. The two GS calls
+  use `CALL_UNPROTOTYPED(s32, ...)`. With just `GsState_SetAlpha` prototyped five words
+  differ, with just `Texture_SendTexFlush` prototyped four differ, and with both prototyped
+  nine differ. The glyph frame table shares its initialiser with `MenuCursor_Draw`.
+- **Splitting coordinate calculations can fix the operand order.** In
+  `MessageWindow_DrawFrame`, adding the screen origin to the height before adding the
+  Y position fixes two instructions. In `PillarSpell_SpawnBeam`, loading the spell position
+  into Y, Z and X locals before copying the rotation, then computing X, Y and Z, fixes the
+  seven differing instructions in the previous draft.
+
 - **The callee's declared return type moves registers in the caller,** even where the caller
   ignores the result. `model_w46_i_sentinel_beam` (`model_w46_i.c`) matches only while
   `Actor_PlaySfx` is declared to return `s32`; declared `void`, 3 of its 116 instructions
@@ -73,8 +167,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   prototype** (implicit `int`). `Memory_ZeroWords` (`memory.c`) returns nothing, but
   `core_w28_a_bind_anim_pack_static` and `core_w32_d_reset_stage_and_spells` differ when it is
   declared `void`; `Boot_InitSubsystems` and `Boot_LoadCommonArchive` (`boot_data.c`) likewise
-  for `item_w29_c_load_se_voice_bank` and `item_act_h_init_font_data`; `ShopMenu_Run`
-  (`load_save_shop.c`) for `func_0017ADC0` (4 of 786 off through its `void` prototype, exact
+  for `Sound_LoadEffectVoiceBank` and `item_act_h_init_font_data`; `ShopMenu_Run`
+  (`load_save_shop.c`) for `Hud_DrawSolidRectangle` (4 of 786 off through its `void` prototype, exact
   through `CALL_UNPROTOTYPED(s32, ...)`, found by trying each `void` callee in turn). Those callers keep a
   file-local `s32` declaration with that reason (AGENTS.md rule 15); where the callee's header
   must be in scope too, the call goes through `CALL_UNPROTOTYPED` (below).
@@ -106,7 +200,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `ListMenu_Update` (`status_panel.c`) a case that ends with `return state;` had
   gcc load the case constant into the return register; `break` to one shared `return`
   keeps retail's reload of the variable (6 of 338 off from 40). The rest came from calling
-  `item_act_g_play_cancel_sfx` and `func_00177858` through `CALL_UNPROTOTYPED(s32, ...)`, as
+  `item_act_g_play_cancel_sfx` and `Hud_DrawText` through `CALL_UNPROTOTYPED(s32, ...)`, as
   every other caller in that unit does (the `int` return of the unprototyped call moved two
   saved registers, 6 to 4 off), and from storing `cur_x` before `cur_y` in the second arm (4
   to 0).
@@ -129,7 +223,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   two arms (gcc lays out the then-arm as the fall-through).
 - **`(state != k) ? hi : lo` gives `movn`, `(state == k) ? lo : hi` gives `movz`.** The sense
   of the written test decides which conditional move gcc emits for a two-constant select
-  (func_0016EBF8 colour picks; `(id != 0x7F) ? id : 0` likewise).
+  (RingMenu_UpdateTrioForge colour picks; `(id != 0x7F) ? id : 0` likewise).
 - **A float parameter takes no integer argument slot.** Under this EABI floats go in `$f12`
   upwards whatever their position among the integer parameters, so a wrapper forwards one
   without a single instruction. `entity_motion_op_b890` (`entity_ops3.c`) takes a trailing
@@ -242,21 +336,23 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   argument compiles the same with and without `(ActorCtrl *)` (`enemy_act_c3.c`).
 
 - **Record alignment decides how a whole record is copied.** `*spell = *preset` on the 0xA0-byte
-  `Spell` is a run of `ld`/`sd` pairs in retail (`player_w31_e_screen_flash_init`,
+  `Spell` is a run of `ld`/`sd` pairs in retail (`InvisibleSpell_Init`,
   `player_w31_e.c`): the record is 8-byte aligned. With 4-byte alignment ee-gcc tests the
   addresses and copies with `ldl`/`ldr`.
-- **A byte pointer plus `(i << 6)` and an index into 0x40-byte records differ.**
-  `spell_def_table + (idx << 6)` adds the table first (`addu $3,$3,$2`); `&table[idx]` with a
-  `SpellParams *` table swaps the operands (`core_w32_d_reset_stage_and_spells`,
-  `core_w32_d.c`). The table stays a `u8 *` and `SPELL_DEF(i)` spells the readers' form.
+- **Take the spell table into a local before indexing it.** Direct
+  `&spell_def_table[index]` with a typed pointer swaps the address operands
+  in `core_w32_d_reset_stage_and_spells`. The previous macro used a byte
+  pointer and shifted by six. `Spell_GetParamsInline` instead takes the
+  typed base into a local before returning `&table[index]`. The 110 words
+  of the reset routine and the other five caller units retain retail order.
 - **A pointer to an embedded record keeps its own base.** `script_op_set_fog_range`
-  (`save_menu.c`) takes `&stage_control->fog` (0x80) and stores at 0x48/0x4C from it; storing
-  through the outer record (0xC8/0xCC) drops retail's `addu ...,128`. So `StageFog` is a record
+  (`save_menu.c`) takes `&stage_control->settings` (0x80) and stores at 0x48/0x4C from it; storing
+  through the outer record (0xC8/0xCC) drops retail's `addu ...,128`. So `StageSettings` is a record
   of its own inside `StageControl`.
 - **A byte load means a byte member (or a byte view of a wider one).**
   `ui_menu_effect_check_target_flag80` (`ui_menu3.c`) loads 0x1E4 of the actor data with `lbu`
   where others read the halfword; reading the `u16` member gives `lhu`
-  (`ACTOR_DATA_FLAGS_LO` in `actor.h` reads the low byte).
+  (`ACTOR_STATUS_RESIST_LOW` in `actor.h` reads the low byte).
   The reverse does not hold: when only the low byte of a word member is used, gcc narrows the
   load itself. `func_001597D0` (`particle_flags.c`) does `flags &= fade_start | ~1` with a `u8`
   `flags` and an `s32` `fade_start`; it compiles to retail's `lbu` of the word, `or` with -2 and
@@ -367,8 +463,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   calls); the four other calls in three units match either way.
 - **A float argument of a call made without a prototype goes over as a double, and
   `CALL_UNPROTOTYPED` with an `f64` parameter gives the same code.** `Actor_AdvanceAnim` passes
-  the blend factor to `tex_ops_a_hermite_blend` through the float-to-double conversion;
-  `CALL_UNPROTOTYPED(void, tex_ops_a_hermite_blend, (f32 *, f32 *, f32 *, f32 *, f32 *, f64))`
+  the blend factor to `ModelAnim_BlendHermite` through the float-to-double conversion;
+  `CALL_UNPROTOTYPED(void, ModelAnim_BlendHermite, (f32 *, f32 *, f32 *, f32 *, f32 *, f64))`
   matches and is clang-clean, where an empty `()` parameter list gets two clang warnings.
 
 - **Identical stores at the end of both arms of an `if` are merged by cross-jumping, so retail
@@ -383,12 +479,16 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`gfx.h`, the same `while` inside `do { } while (0)`) three stores of the texture coordinates
   before the draw call move (3 of 84 instructions differ), written out as the bare `while` it
   matches. `UiBorder_DrawVLine` and the other sprite draws of the unit match with the macro.
-- **A function declared with a value type that returns no value keeps the return register
-  live on every exit.** `func_0013D088` (the patrol boss turn-and-charge step)
-  matches only as `s32` with no `return` value: as `void`, reorg fills the delay slot of
-  the `beqz` to the epilogue with `addiu $2, $0, 4` and the function is one instruction
-  short. Written as `s32` the build matches, but host clang reports `-Wreturn-type`, so it is
-  not committed (draft: [func_0013D088.c](near_misses/func_0013D088.c)).
+- **A missing return can hide a delay-slot difference.** A historical
+  value-returning version of the patrol boss charge step reproduced the
+  code but fell off the end. Its caller ignores the result. The
+  [compiler trace](near_misses/func_0013D088.md#linked-comparison)
+  showed that the integer result register was live at the exit.
+  The simple void version puts the load of four into the branch
+  delay slot, leaving the function one word short. Sharing the restart
+  test between the band-zero and animation-complete paths restores the
+  full length and every jump table entry. Only the branch destination
+  and the instruction in its delay slot differ.
 - **A clamp written as one nested conditional gives `bc1tl` into a shared store; the
   `if`/`else if` form gives `bc1f` and a `b`.** `Flyer_Circle` (`flyer_circle.c`)
   matches with a file-local `CLAMP(x, lo, hi)` (`x < lo ? lo : hi < x ? hi : x`) and with
@@ -448,11 +548,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   a block; the `for` gives the same code. One poll block that retail reaches
   from three step cases is three identical source copies merged by cross-jumping; written once
   and jumped to, cse loses the base address and the -1 constant along each path.
-- **A RGBAQ built from `u32` colour words through `cvt.s.w` reads them as `s32`.** The fog
-  debug page func_001C9680 (`debug_pages.c`) converts each word with `cvt.s.w` and
-  `__fixunssfdi`: `(u64)(f32)(s32)fog->red`; without the `(s32)` gcc adds the unsigned
-  fix-up branch. Retail reaches a byte past StageFog as fog + 0xA2, which only a type whose
-  members run past StageFog gives (the function stays INCLUDE_ASM).
+- **An RGBAQ built from `u32` colour words through `cvt.s.w` reads them as `s32`.** The fog
+  debug page DebugPage_TuneFog (`debug_pages.c`) converts each word with `cvt.s.w` and
+  `__fixunssfdi`: `(u64)(f32)(s32)fog->fog_red`; without the `(s32)` gcc adds the unsigned
+  fix-up branch. Retail reads the cull step count relative to the fog pointer. Moving the
+  last four bytes before `StageSettings.bgm_mode` into `StageSettings` gives that access as
+  `fog->cull_distance_steps`. The stage draw draft uses the same base for this byte and the
+  preceding flag. The time-of-day light read and stage update keep their original code.
 - **`match.py diff` cannot see the operand order of two `$gp` loads.** `EnemyDebugMenu_RunMainPage`
   (`debug_menu_main.c`) showed OK in the diff with `pad_debug_buttons_pressed & held`; the gate
   failed on the two `lw` offsets, `held & pressed` passes. Gate every function that reads two
@@ -525,8 +627,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   first saves one FP register less and shifts the whole frame.
 - **Loads above a store need different types (strict aliasing).** `effect_w29_b_spawn_spell`'s
   4th argument, read from `Spell` +0x70 while `effect_particle_params.life` is stored, loads
-  before the store only when read as the `SpellElemPower` pointer (as in
-  `MissileSpell_Launch`); as `spell->kind` (s32) it stays after.
+  before the store as `spell->attack` (an `ActorAttack *`, as in `MissileSpell_Launch`). The
+  former integer field left the load after the store.
 - **A store into a record member is not taken to alias a global scalar.** After
   `gif_packet_bufs[gif_packet_index]->words[0] = n;` gcc keeps the index and the buffer pointer
   it already loaded (alias.c treats a varying-address store into a struct as unable to hit a
@@ -535,19 +637,31 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (`tag_word = buf->words; *tag_word = n;`) reloads it, and with that the register allocation
   and loop hoisting of the whole function fall into place.
 - **Two `== 0` tests of neighbouring record fields can become one wide load.** In
-  `func_0017A300` (`ui/ring_select_bar.c`) retail loads the 64-bit word at `game_work_state`
+  `RingSelectBar_Draw` (`ui/ring_select_bar.c`) retail loads the 64-bit word at `game_work_state`
   +0x268 and masks it with `0xFFFF00000000` to test the bytes at +0x26C and +0x26D. That needs no
-  64-bit view: `game_work_state.unk_26C == 0 && game_work_state.menu_request == 0` gives the
+  64-bit view: `game_work_state.ring_menu_open_timer == 0 && game_work_state.menu_request == 0` gives the
   same load and mask (fold merges the two field comparisons into one masked load in the widest
   mode the record's alignment allows). A masked `ld`/`lw` test over several fields is the first
   sign of this.
-- **A byte self-store survives only through a bit-field.** `func_0019DD48` re-stores the top
+- **A bit-field can keep a byte self-store.** `HoverOrbSpell_EmitSpirals` re-stores the top
   byte of a particle's `ctrl` (`lbu` + `sb` of the same value); `p[3] = p[3]`, `|= 0` and
   `&= 0xFF` on a `u8` are all folded away. Through `PARTICLE_CTRL_BITS(params)->top` (an 8-bit
   bit-field over `ctrl`, `include/particle.h`) the load and store stay. Clearing that byte
   through the bit-field also schedules differently from a plain byte store; the bit-field form
   matched `Spell_EmitScaledBeam` (`beam_hit.c`).
-- **A unit's local-initialiser rodata can break the link order.** `func_0019F440` builds an
+- **Reusing the timing locals across two spawns changes allocation.** In
+  `HoverOrbSpell_EmitSpirals` the second spawn clears the control word, reads its
+  mode byte, writes the lifetime and then writes the mode. With the accesses in
+  that order and literal timing arguments, the lifetime and mode occupy opposite
+  registers in four instructions. Sharing `lifetime` and `scale_delay` between
+  the two spawns reproduces all 188 instructions. The type 0x2A initializer
+  converts the target scale into a step over the remaining frames.
+- **A union member can change how other stores are scheduled.** The general,
+  sprite and spiral particle parameters occupy the same 32 bytes. Using the
+  sprite member directly changed all eight sprite units that used the old
+  parameter cast. Access through the member's address in `PARTICLE_SPAWN_PARAMS`
+  preserved their code and allowed the casts to be removed.
+- **A unit's local-initialiser rodata can break the link order.** `TrackSpell_EmitOrbitSparks` builds an
   `s32[4]` local from a table in `.rodata` that retail places before an earlier unit's strings;
   as an initialiser in `target_hit.c` the carve fails with "units are in different orders in
   different sections". An `extern` of a 4-aligned record (`EffectIntQuad kinds = D_00355D60;`)
@@ -577,7 +691,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   Retail calls it in `Stage_PushOverlayQueue` (`overlay_queue.c`, `s8 old[8]`), so that call is
   written `CALL_UNPROTOTYPED`; a larger array or a short count still expands inline.
 - **`MemoryArena.primary_base` is a `void *`, which gcc keeps in a different alias set from `u8 *`.**
-  After `memory_arena->primary_base = func_001139C8(...)` retail loads the next call's
+  After `memory_arena->primary_base = Model_CopyDrawPacket(...)` retail loads the next call's
   `model->omd_packet_end` or `alt_packet_end` (`u8 *`) ahead of the store, which the scheduler
   may do only when the two lvalue types cannot alias. With the field as `u8 *`,
   `func_00125A38` (`stage_model_color.c`) and `func_00125EA0` (`stage_init_particles.c`) keep
@@ -628,12 +742,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `effect_particle_extra.unk_04 = effect_particle_extra.unk_08 = effect_particle_extra.unk_0C =
   0.0f;` stores 0xC, 0x8, 0x4 (`TargetOrbSpell_Burst` in `target_orb_spell.c`); a chain of a
   local and a global (`color.vec[1] = effect_particle_extra.color[1] = 53.0f;`) loads the
-  constant once and orders the two stores the same way (func_001893E0, 46 -> 18).
+  constant once and orders the two stores the same way (LobSpell_Impact, 46 -> 18).
 - **A test of the result before the switch is its own `if`.** Retail's `beqz` ahead of the
-  compare tree for the cases 1, 0x100 and 0x200 of func_0017C738's result comes from
+  compare tree for the cases 1, 0x100 and 0x200 of the result from `Spell_CheckHits` comes from
   `if (hit != 0) { switch (hit) { ... } }`; with one case it is `if (hit != 0) { if (hit ==
   0x100) {...} }` (`TargetOrbSpell_Burst`). Case bodies are laid out in source order, so the
-  body retail places right after the tree is the first case written (func_001883E8, 49 -> 28).
+  body retail places right after the tree is the first case written (MarkSpell_Fly, 49 -> 28).
 - **Where `rot[3] = 1.0f` sits among the record copies moves their `ld`/`sd` pairs.** The
   copies of `effect_scale_one_vec4` and `effect_color_128_vec4` were 16 off until
   `rot[3] = 1.0f;` came between the two copies (`BlastSpell_Update` in `blast_spell.c`) or
@@ -800,7 +914,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   ... break; case 0: ... return; default: if (result & 0x100) ... }` gives that layout,
   `if`/`else if` chains in any order do not (23 -> 11 differences; the function is still 4 off).
 - **A parameter that is dead in a switch arm can be the arm's scratch variable.** In
-  `func_0016C2D8` retail keeps the magic level and the MP remainder in the first parameter's
+  `StatusPanel_DrawEntryDetails` retail keeps the magic level and the MP remainder in the first parameter's
   saved register; reusing `kind` for them closes 4 instructions, separate locals do not (the
   function is still 28 off).
 
@@ -850,10 +964,13 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   bound after it lands in `$2`), and `Movie_PlayStream` (`save/save_ops6.c`) needs the
   per-frame pad poll `GamePad_Update` called the same way (3 off: the `pad_report.held` load swaps
   its address and value registers).
-- **`extern void *_gp;` with `&_gp`, not `extern char _gp[];`.** With the array, CSE keeps the
-  address in a saved register across both `CreateThread` parameter blocks and every register
-  after it shifts (`Movie_InitPlayback`, 67 off); the object form rematerialises `lui`/`addiu`
-  each time as retail does.
+- **Taking the address of the linker symbol `_gp`.** The game and SDK thread
+  setup calls share `extern unsigned char _gp;` in `sdk/eekernel.h` and
+  pass `&_gp`. Only the address is used. An incomplete array makes CSE
+  keep the address across both movie thread initialisations and changes
+  the instruction at 0x1C55B4. The object form preserves all 197 instructions
+  in `Movie_InitPlayback`, all 53 in `sceCdInitEeCB` and all 53 in
+  `sceSdRemoteCallbackInit`.
 - **Address sums: the operand order is retail's register order.** `MovieStream_RestartDma`
   (`gfx/movie_stream_stop.c`) needs `index * sizeof(MovieDmaTag) + (u32)stream->tags`
   (`(u32)(stream->tags + index)` 25 off) and `(u32)stream->data + x % size` (`x % size + data`
@@ -899,12 +1016,15 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `chunk.ptr` (`TextureChunkAddr`, `game/gfx.h`) matches without a pointer cast. The entry
   pointer is a local taken before the loop (`entry = table->entries;`, indexed `entry[i]`);
   a stepped `entry++` gives 33 differ.
-- **A reload across float stores means one store aliases everything.** `func_00113460` and
-  `func_00113688` (`model_anim.c`) blend bone vectors toward a keyframe with `f32` stores and
-  then reload `model->part_count` (and `model->bones` each pass); ours keeps them in registers.
-  With `-fno-strict-aliasing`, or with one of the `[3]` copies stored through a union member
-  (a cast, so not usable), the reloads appear (`func_00113460` 18 -> 9 differ, the rest a
-  register swap). Retail's lint-clean spelling of that store is not found yet.
+- **The entry and completion counts of a pose blend have different uses.**
+  In `ModelAnim_BlendToClip` compare the initial settled count to the unsigned
+  remaining count, then take the bone pointer inside that guard. Separate
+  skipped-bone and missing-track tests share the cursor increments.
+  The final comparison reads the model's halfword count through a pointer
+  to volatile data. An ordinary read retains the initial count, replaces
+  the alignment word before the loop with a copy and omits the final load.
+  An ordinary pointer has the same result. The script caller passes its
+  `ModelInstance *` directly and `ModelAnim_SelectClip` takes that same model.
 - **A conditional value stored once is a ternary; `if`/`else` stores in each arm.**
   `LightMatrix_Build` (`light_matrix.c`) squares each light offset keeping its sign:
   `dir[0] = dir[0] < D ? -dir[0] * dir[0] : dir[0] * dir[0];` gives retail's one `swc1` after
@@ -925,26 +1045,39 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **Bounds tested as separate `if (...) return 1;` statements stay separate compares;
   `a < lo || a > hi` in one condition becomes an unsigned range test (`addiu`, `sltiu`).**
   `ModelCull_Test` (`model_cull.c`); the reverse holds where retail has the `sltiu` form
-  (the screen tests of `func_0010FB18`, `func_0010AAA0`).
+  (the screen tests of `ModelCull_AllVmdPointsOutside`, `Model_DrawSkyStrips`).
 - **A flag ORed into a scratchpad word "only if" is stored either way when written as a
-  ternary.** In `func_0010AAA0` (near miss, `gfx/sky_draw.c` attempt) retail loads the word
+  ternary.** In `Model_DrawSkyStrips` (near miss, `gfx/sky_draw.c` attempt) retail loads the word
   before the clip test and stores it on both paths:
   `spr[0][3] = (cond) ? spr[0][3] | 0x8000 : spr[0][3];` (289 -> 172 differ with the other
   steps); its one-point remainder loop keeps `if (cond) spr[0][3] |= 0x8000;`.
 
 - **Fields read through a second base register belong to an embedded record.** Retail
   `Stage_LoadLightAndFog` (`core/stage_scene.c`) forms `addiu $30, $18, 0x80` once and reads
-  `0x63($30)`, `0x64($30)` and `0x70($30)` from it: those fields are members of `StageFog`, read
-  through `fog = &header->fog`. As `StageControl` members (`header->...`) the function was 76 of
-  199 off; moved into `StageFog` it was 3 off.
+  `0x63($30)`, `0x64($30)` and `0x70($30)` from it: those fields are members of `StageSettings`, read
+  through `fog = &header->settings`. As `StageControl` members (`header->...`) the function was 76 of
+  199 off; moved into `StageSettings` it was 3 off.
 - **With three stores in the branch-likely target, the last one in the source fills the
   delay slot.** In `Stage_LoadLightAndFog`, `m[3][0] = 0; m[3][1] = 0; m[3][2] = 0;` matches
   retail's `beql ..., sw $0, 0x38` followed by stores to 0x30 and 0x34. The order
   `[2], [0], [1]` puts the `[1]` store in the slot.
 - **A float argument converted by `fptodp` before a `jal` means the callee had no prototype
-  in scope.** The float is promoted to double. `func_001198E8` calls
-  `Model_IsBeyondRangeXZ` and `func_0010B188` this way, and
+  in scope.** The float is promoted to double. `Stage_DrawActorShadows` calls
+  `Model_IsBeyondRangeXZ` and `ModelShadow_ProjectOntoSurface` this way, and
   `CALL_UNPROTOTYPED(s32, Model_IsBeyondRangeXZ, ())(...)` produces the `fptodp` call.
+- **Reusing a pad word can preserve the real return type.** In
+  `McSave_RunUnformatLoop`, directly switching `TextLog_Flush` to its
+  shared void declaration changes six instructions after the call.
+  Reusing the local that held the pad report for the subsequent read
+  of `pad_buttons_held` restores all 69 instructions. Both title draft
+  calls also accept the shared declaration.
+- **Repeat the floor comparisons after each movement call.** Both
+  [player movement drafts](near_misses/func_0011CF80.md#landing-register-comparison)
+  reproduce their landing blocks when the fall and climb calls use
+  `CALL_UNPROTOTYPED` with the implicit integer convention. The
+  movement functions remain declared void. The generated code shares
+  the checks after register allocation. Merging them earlier in C
+  changed seven words in each function.
 - **A struct member read in a loop through its address keeps the offset in the symbol.**
   The frame loops of `title_sequence.c` read `pad_report.held` every pass; retail hoists only
   `lui %hi(pad_report+2)` and loads `lhu %lo(pad_report+2)`. Written `pad_report.held`, loop.c
@@ -982,6 +1115,14 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   (11 of 192 differ); one store after the join from a value set in the arms delays the store and
   shifts every register after it.
 
+- **Assembling with a listing can change short-loop padding.** In an
+  [alternate title exit](near_misses/func_00101F20.md#assembler-listing-comparison),
+  `ee-as` inserted four nops immediately before the branch back to the intro.
+  With the same assembly and `-al` it omitted them, giving the retail ROM
+  in a scratch link. Reassembling all 1,157 game C units of the normal
+  2026-12-15 build with that option left every object byte-identical.
+  Check the object produced by the normal command when using a listing to
+  investigate padding.
 - **The R5900 short-loop padding counts each `asm` statement as one instruction.** ee-gcc
   pads a loop it thinks too short with `nop`s (the R5900 short-loop erratum), and an inline
   `asm` statement counts as one instruction however many it holds. `Bone_TransformChildren`
@@ -992,28 +1133,61 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 
 - **Identical local initialisers share one `.rodata` constant within a unit.**
   `sceVu0FVECTOR color = {128.0f, 128.0f, 128.0f, 128.0f};` is copied from an anonymous
-  read-only constant with `ld`/`sd`; a second function of the same unit with the same
-  initialiser copies the same constant. So the functions that share one must land in that unit
-  in address order: the first user owns the constant. Example: func_00104D48, func_00106230 and
-  func_00106A38 (near misses, `gfx/model_gif_draw.c`).
+  read-only constant with `ld` and `sd`. In `gfx/model_gif_draw.c`,
+  `Model_DrawLitTexturedStrips` and `Model_DrawProjectedStrips` share the
+  template at 0x354150. The latter adds the integer template at 0x354160.
+  When only the projected draw was in C it emitted both templates.
+  `Model_DrawEnvironmentMappedStrips` also uses the float template.
+- **The environment draw prepares the same three addresses in both passes.**
+  In `Model_CopyEnvironmentVertexInline` the vertex index selects the
+  projected position and the normal index selects both the colour and UV.
+  At 0x107754 the first pass adds the scaled normal index to the UV
+  base. Only position and colour are loaded at 0x107760 and 0x107764.
+  The UV address is overwritten before use. The overlay repeats the
+  calculation at 0x10795C and loads the UV at 0x107970.
+
+  `VU0_COPY_ENV_BASE_VERTEX` lists the computed address as
+  `unused_uv` so the compiler preserves the calculation. The template
+  never dereferences it. The overlay macro uses that address for the
+  third quadword. Removing just the base pass address input in a
+  scratch compile of the unit gives 1,032 words instead of 1,034 and
+  changes the buffer setup. With the shared inputs all 1,034 words
+  and the complete image agree. The retail instructions show the
+  calculation and the loads. The original macro interface is inferred.
+- **Share the vertex index and colour pointer between the two lit paths.**
+  In `Model_DrawLitTexturedStrips`, sharing only the colour pointer changed
+  both index loads in the main memory loop. Sharing the vertex index as
+  well preserves the order of both loops and keeps the ST load and store
+  on the same temporary as retail. All 1,337 instructions match.
+  The call to `LightMatrix_Build` discards its result. The plain void
+  call produced 1,335 words. Using the implicit integer convention at
+  this site with `CALL_UNPROTOTYPED` retains the shared void prototype
+  for the other callers.
+- **Keep the ST copy in C between the VU0 stores and the clip read.** In
+  `Model_DrawFoggedStrips`, a single block ending after the ST store
+  swaps the two masks. Ending it immediately before the store gives
+  the order in the executable. A regular outer loop then adds a padding
+  word at 0x10A49C. The back edge to the start of the transfer inside
+  `MODEL_WRITE_FOG_STRIP` keeps the exit unpadded. The same macro works in
+  `Model_DrawOpaqueFoggedStrips` and `Model_DrawProjectedStrips`. All
+  1,203 words and the full image agree with the executable.
 - **A count-down loop has two spellings.** `for (n = count - 1; n != -1; n--)` decrements at
   the bottom and compares with -1; `for (n = count; --n != -1;)` decrements before the test at
-  the top. Retail uses both, in the same function. In func_00106230 (near miss) choosing the
+  the top. Retail uses both, in the same function. In Model_DrawProjectedStrips choosing the
   right one per loop took the draft from 234 to 130 differing instructions.
 - **A packet loop that sends only when full is `for (;;)` with `continue`.** Retail's strip
   loop jumps straight back after `strip_count--` on the "still fits" path and decrements again
   after the send with the test at the bottom. `for (;;) { ...; if (fits) { strip_count--;
   continue; } send; if (--strip_count == 0) break; }` gives it; a `do`/`while` sends the "fits"
-  path through the shared test and hoists the constant 1. Example: func_00106230 (near miss,
-  85 to 48).
+  path through the shared test and hoists the constant 1. The original Model_DrawProjectedStrips draft went from 85 to 48 differences.
 - **A pointer local that gets no register is put back as its constant.** A local set to a
   constant address (`SprGifArea *area = SPR_GIF_AREA;`) is a global pseudo with a known value.
   If global allocation gives it no register (priority floor(log2(refs)) x refs / live length,
   refs weighted by loop depth), reload replaces each use with the constant and the accesses
   become `lui $1` constant-address forms, so the local seems to have no effect. Loop
-  optimisation decides which constants are hoisted and compete with it. Example:
-  func_00109738 (near miss), where the hoisted address of another scratchpad word wins the
-  register retail gives the local.
+  optimisation decides which constants are hoisted and compete with it. In
+  `Model_DrawTexturedStrips` and `Model_DrawOpaqueTexturedStrips` the fixed-address part store and packet
+  table refresh below let the scratchpad base keep its register.
 - **The stack slots of hoisted values follow gcse's hash table, whose size follows the
   function's instruction count.** gcse (PRE) copies each loop-invariant expression it hoists into
   a new pseudo, walking its expression hash table bucket by bucket; the table has about
@@ -1056,33 +1230,47 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   offset, write the store `*&REC->field = x;` and the read `REC->field` (the record pointer
   macro without `*&`). With a plain constant-address macro for both, cse makes one register for
   the address and the loop optimiser hoists it out of the part loop; the mixed spelling gives
-  retail's two forms and drops the hoisted register (func_00109738 draft: retail's length, but
-  the freed register then goes to another invariant, so the count did not improve there).
+  retail's two forms and drops the hoisted register. Both model strip draws
+  use this for `SprGifArea.current_part`.
+- **Refresh the packet table after the send.** In `Model_DrawTexturedStrips` and
+  `Model_DrawOpaqueTexturedStrips`, set `buffers = gif_packet_bufs` before the part loop,
+  start a packet through the local and send using the global. Assign
+  `buffers = gif_packet_bufs` again after each DMA call. Without the
+  second assignment the send-side address reloads at the call instead of
+  before the strip loop, leaving both routines one word short. Compare
+  the cached TEX0 against the dereferenced address of `strip.head->tex0.word`.
+  A local holding the word itself exchanges the two loads' registers.
+  A shared inline body taking the PRIM mask displaces the scratchpad base.
+- **The particle timer test depends on the strip draw prototype.** Both
+  strip draws return void. The two calls to `Model_DrawTexturedStrips` in
+  `func_0010E690` use the implicit integer return form. The void prototype
+  changes two words of the timer test after each call. The single call to
+  `Model_DrawOpaqueTexturedStrips` uses its normal prototype.
 - **A second copy of a hoisted global base comes from a local set inside the loop.** Retail's
   `daddu` copy of the `gif_packet_bufs` address before a strip loop (one copy for the packet
   start, the other for the send) came from `bufs = gif_packet_bufs;` written after the strip
   count is read, with only the packet start reading `bufs[gif_packet_index]` and the send left
-  on the global. Example: the func_00109FD8 and func_0010A530 drafts (59 to 57, 69 to 67).
+  on the global. Example: early drafts of the two fog draws (59 to 57, 69 to 67).
 - **Test a table entry before reading it into a local.** `if (tracks[slot][i].part_index ==
   0xFFFF) continue; index = tracks[slot][i].part_index;` (the entry read twice in the source)
   gives retail's register for the test and the copy after it; reading into `index` first and
-  testing the local moves both. Example: the func_00104D48 and func_00106230 drafts (300 from
+  testing the local moves both. Example: early drafts of Model_DrawLitTexturedStrips and Model_DrawProjectedStrips (300 from
   340, 43 from 45).
 - **Long VU0 blocks in a loop: the number of asm statements changes the schedule.** The light
-  loop of func_00104D48 came closest written as four or
+  loop of Model_DrawLitTexturedStrips came closest written as four or
   more asm statements (353 as one block, 343 as two, 340 as four). Join them with `;` in the
   macro: a `do { } while (0)` around the statements changes the code.
-- **A counter that crosses calls takes a saved register for every use.** func_0010AAA0 reused
+- **A counter that crosses calls takes a saved register for every use.** Model_DrawSkyStrips reused
   its projection counter for the strip vertex count; the inner loop then ran on a saved register
   where retail uses a temporary. A separate variable for the inner count gave retail's
   registers (33 to 17).
 - **Stepping a union cursor keeps the load and the pointer step apart.** Walking a data block
   with a union of record pointers (`ModelOmdCursor`: `cursor.parts++` to skip a record, then
   `cursor.parts->part_count`) gives retail's separate load and `addiu`; a `u8 *` set to
-  `data + 8` folds the offset into the load. Example: `Model_ParseOp2` (`gfx/model_omd_bind.c`).
+  `data + 8` folds the offset into the load. Example: `Model_ParseOp2` (`gfx/model_load.c`).
 - **Copies of one pointer stay apart when the copy outlives the original.** cse names a class
   of equal registers after the member whose last use comes latest, and every read in the block
-  goes through that one. `Model_ParseOmd` (`gfx/model_alloc.c`) keeps the data pointer, the
+  goes through that one. `Model_ParseOmd` (`gfx/model_load.c`) keeps the data pointer, the
   union cursor and the header pointer in three saved registers, with the header read through the
   cursor and the cursor stepped in place: that comes from ending with `cursor.byte = data +
   header->total_size; return cursor.byte;`, which makes the cursor the last-used copy. With
@@ -1098,7 +1286,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   Writing the inner bound as `model->part_defs[i].strip_count` (not through the `part` local)
   gave retail's countdown and its second read of the count. Index into `model->bones[i]`
   directly for retail's address-sum order; a `Bone *` local swaps the `addu` operands. Example:
-  `Model_ParseOp2`, `Model_ParseTp2` (`gfx/model_tp2_load.c`).
+  `Model_ParseOp2`, `Model_ParseTp2` (`gfx/model_load.c`).
 - **A bit field of a member of an 8-aligned record is accessed as a doubleword.** Setting one
   bit of `sceGsClear.prim` (a bit-field record inside the 8-aligned clear packet) compiles to
   `ld`/`or`/`sd`; through a `sceGsPrim *` local it is `lw`/`ori`/`sw`, as retail. Example:
@@ -1112,7 +1300,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `fbp & 0x1FF`. Example: `Debug_ViewFramePages` (`debug/frame_page_view.c`).
 - **Two tests of one flags word fold into one mask unless they are split.** `!(flags & 1) &&
   !(flags & 0x20)` in one condition compiles to one `andi 0x21`; retail's two branches come from
-  reading the flags into a local and testing bit 0 in its own `if`. Example: func_00117630
+  reading the flags into a local and testing bit 0 in its own `if`. Example: Stage_DrawOpaqueModels
   (near miss).
 - **A loop guarded by an explicit `if (count > 0)` puts the index init after the guard.**
   `for (i = 0; i < count && !found; i++)` sets `i = 0` before the entry test, so the index
@@ -1217,8 +1405,8 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   gives retail's schedule is `held = pad_buttons_held;`, `unk_C4 = 0;`, then `cam_vec_a[0]`,
   `cam_vec_a[2]`, `cam_vec_b[0]`, `cam_vec_b[1]`. A short script that writes every order and
   builds each finds it in minutes.
-- **A flag or-ed after an `if` block can fill the branch delay slot.** The draft of
-  `func_0017C738` (`item/spell_hit_test.c`) writes `if (menu_spell_apply_actor_damage(...))
+- **A flag or-ed after an `if` block can fill the branch delay slot.**
+  `Spell_CheckHits` (`item/spell_hit_test.c`) writes `if (menu_spell_apply_actor_damage(...))
   { ... } result |= 0x200;`; retail's `ori` sits in the delay slot of the branch around the
   block.
 
@@ -1226,12 +1414,12 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   local array handed to an asm block (or to any call) may alias every `f32 *` store, so
   `uv[0][0] = refl[0][0] * r + 0.5f; uv[0][1] = refl[0][1] * r + 0.5f; ...` reloads and computes
   each value between the stores. Where retail loads all the inputs first and then stores, the
-  source computed every value into locals before the first store (func_00106A38 draft, 386 to
+  source computed every value into locals before the first store (early Model_DrawEnvironmentMappedStrips draft, 386 to
   379).
 - **A `static inline` function's pointer parameter becomes a register of its own; an array read
   straight off the stack pointer was written in the caller.** Inlining copies every argument into
   a new pseudo, so a caller's local array passed to an inline helper is read through
-  `daddu $n, $29, $0` and `0($n)`. The func_0017ADC0 draft (message window fill) had that copy
+  `daddu $n, $29, $0` and `0($n)`. The Hud_DrawSolidRectangle draft (message window fill) had that copy
   for its colour array while retail reads `0($29)`..`0xC($29)` in the vertex loop; with the packet
   code written in the function, an `area = SPR_GIF_AREA` local used for the tag stores and for
   the cursor read and store inside the loop (retail's in-loop `lui` load and `lui $1` store;
@@ -1246,35 +1434,251 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   order, which moves its loads. `core_w45_d_cylinder_cylinder` declared as `(base, radius,
   height, other_base, other_radius, other_height)` builds the same callee and the same
   `core_w33_i.c`, and makes the call sites of the func_00121720, func_0011CF80 and
-  func_0011D9E0 drafts schedule as in retail (func_0011CF80: 137 to 124 aligned); the same holds for the still-asm func_00122FD8 declared `(a, b, c, pos,
+  func_0011D9E0 drafts schedule as in retail (func_0011CF80: 137 to 124 aligned); the same holds for `Collision_TestCylinderTriangle` declared `(a, b, c, pos,
   radius, height)`. When a call site's argument loads are the only difference, try the
   parameter orders that keep every type in place.
-- **A `goto` loop keeps its float constant inside but spills its call-crossing values.** In
-  the func_001220A0 and func_00122580 drafts the per-actor drop loop as a `for` makes gcc hoist
-  80.0 into a saved float register, which retail does not; as a `goto` loop the constant stays
-  inside (as in `Particle_UpdateArcBolt`), but the loop's counters and pointers, live across the
-  drop call, are then spilled to word slots, where retail keeps them in caller-saved registers
-  saved as 128-bit slots around the call (inferred: without the loop's depth weighting their
-  uses no longer outnumber four times the calls they cross, gcc's test for caller-saving). Retail's loop is a real loop (it has the
-  `blez` guard and a hoisted list base) that does not hoist the constant; that combination is
-  not found yet.
+- **A plain transfer wait affects earlier instructions.** The first wait in
+  `Texture_LoadTm2` and `Texture_UploadUiPage` uses the condition from
+  `GS_WAIT_TRANSFER_IDLE` directly. The wrapper changes the order of the image argument
+  loads in the former and exchanges two instructions in the prologue of the latter.
+  `Texture_LoadTm2` also reads the two dimension shifts into locals before setting up the
+  transfer. Passing the shifts directly exchanges the TBW and PSM extracts.
+- **Cursor advances can belong in both arms.** `Model_ApplyPointLight` advances both the
+  source and destination vertices in the copy arm and in the light-addition arm. Sharing
+  both increments below the conditional puts the third argument move into the delay slot
+  of `Vector_Add`. The duplicated advances put the source increment there.
+- **A guarded post-tested loop can change just two instructions.**
+  `Model_CopyDrawPacket` clears the mesh index before saving the start pointer, tests the
+  mesh count and walks the packet with a `do` loop. A `for` loop instead puts the index
+  initialisation in the delay slot of the count test, exchanging it with the pointer copy.
+  The size in words uses signed division. Unsigned division loses four instructions.
+- **Indexing parallel arrays keeps the floor probe inside the loop.** In
+  `Collision_FindPropFloors`, access the floor, landed and skip arrays with the same
+  forward index. Set the prop cursor from the saved base after the transform loop.
+  `Collision_SetActorFloorHeights` also needs the indexed accesses in its last loop. The
+  usual prototype for `Memory_ZeroWords` changes three words in that function, and in
+  `core_w32_d_reset_stage_and_spells` the ordinary prototype of
+  `Collision_SetActorFloorHeights` changes two. Both use the implicit integer return form.
+- **The order of projection arithmetic matters.** `Collision_TestCylinderTriangle`
+  takes the horizontal component and its negative after the small-direction test. Computing
+  the projection as a running sum followed by a multiply keeps the same register through
+  all three steps. The vector macro stores the unit normal both locally and in the shared
+  collision result.
+- **Two HUD primitives share the scratchpad read constraint.** In `Hud_DrawShadedTriangle`
+  and `Hud_DrawGrayRectangle` the plain cursor and vertex loads change six instructions.
+  Using the void prototype for `GifDma_SendSprChain` changes three around the packet index
+  toggle. `Hud_DrawGrayRectangle` also needs the implicit integer return form for
+  `GsState_SetAlpha` before building the two corners.
+- **The stage draw calls have separate prototype requirements.** In
+  `Stage_DrawRippleOverlay`, the ordinary prototypes of the matrix builder and light
+  packet sender each change two words. In `Stage_UpdateOrbDisplay` the packet sender
+  changes three. The latter also needs fresh fog colour reads for each clear buffer.
 - **A pointer local set inside a loop carries a second copy of a global's address.** In the
-  func_00120EF0 draft (`PlayerRenderWork *prw = &player_render_work;` right before the per-actor
+  Collision_CheckWeaponHits draft (`PlayerRenderWork *prw = &player_render_work;` right before the per-actor
   bit test, then `&prw->swing_hit_bits[i / 8]` and every `prw->model_data` read in the loop),
   retail's `lui`/`addiu` inside the loop and its own register come out (112 to 72 aligned),
   while the prologue keeps its reads through the global. Using the local for only some of the
   reads is worse: the address then merges with the global's.
-- **An inline helper that returns `bool` materialises the result.** In the func_00162D80
+- **An inline helper that returns `bool` materialises the result.** In the Model_NumberParts
   drafts a `static inline` test returning the comparison is computed into a register with
   `movz` before the caller branches on it; retail branches directly, so the test is written in
   place.
 - **Constant addresses used inside a `static inline` are not hoisted out of the caller's
-  loop.** In the func_001045E8 draft the loop optimiser hoists a scratchpad address per loop
+  loop.** In the Model_DrawLitStrips draft the loop optimiser hoists a scratchpad address per loop
   into a register (a movable: threshold x savings x lifetime reaches the loop's size), where
   retail rebuilds it at each access. With the vertex copy and the GIF tag copy written as
   `static inline` helpers that use `*&SPR_LIT->...` inside, the addresses are built at each use
   as in retail (80 to 35 on the aligned diff, same length). It did not keep a float constant
-  inside the func_00122580 drop loop.
+  inside the Collision_FindPropFloors drop loop.
+
+- **The stage allocator has four calls to the same clear routine.** In
+  `Stage_AllocateModelSlots` the usual `Memory_ZeroWords` prototype changes four
+  instructions at each of the first three calls. The final call agrees with the
+  normal declaration. Keep the implicit integer result only at those first three.
+- **Shadow scales are passed as doubles at this call site.** In
+  `Stage_DrawActorShadows`, declaring either `Model_IsBeyondRangeXZ` or the
+  shadow draw with its float parameter changes the generated call sequence.
+  The calls here use default float promotion. The scale test uses negative zero
+  from small data. The two descending scans are post-tested.
+- **The weapon trail is indexed in two orders.** `Player_StepWeaponModel` stores
+  the two points through an indexed frame. When filling the particle parameters
+  it adds the byte displacement to the base address in the opposite order.
+  Indexing the frames directly in that block reverses one addition. The ordinary
+  prototype for `ModelPacket_BindBoneMatrices` changes four words.
+- **The two forge rolls have different selection loops.** `RingForge_RollFromTrios`
+  walks the second set as three entries indexed from the fourth slot. A pick in
+  each set has a positive total weight as a precondition, with all weights
+  nonnegative. Its six intervals then cover all possible rolls. Initialising
+  the two choices ahead of time changes the register spills. In
+  `RingForge_RollFromPool` both choices start at zero and share a weight array.
+
+- **Alternating the cursor and the pair pointer affects the GIF stores.**
+  In `GsState_SetStageDefaults` and `GsState_SetBlackFogDefaults`, use a pair pointer
+  for the first ALPHA block, write the second through the cursor and return to the
+  pair pointer for TEST and FOGCOL. Keeping a single pair pointer folds the advances
+  into offsets. For the stage colour, load the components into signed words and
+  widen them before shifting. Unsigned loads directly into 64-bit expressions give
+  `lwu` where retail has `lw`.
+- **Reuse the colour index for the ring slots in `StatusPanel_DrawAttributes`.**
+  Keeping the row offsets for the empty slot, element columns and icon separate
+  reproduces the stack layout. This function and `StatusPanel_DrawElementRow`
+  share the element label initialiser. The second function still copies the labels
+  when the badges are drawn without text.
+- **The entry card and the ring detail screen share their digit strings.**
+  In `StatusPanel_DrawEntryDetails` the formatted MP draw belongs inside both
+  branches. The compiler merges the calls. Giving the spell description call
+  the ordinary prototype of `Hud_DrawSmallTextWithColor` changes two words.
+  In `RingMenu_DrawRingDetails` the ordinary prototype of `Hud_DrawText`
+  changes four words around the ring type label. The alpha setup in both uses
+  the normal prototype.
+- **Two enemy updates depend on scalar reuse.** In `HoverFlyer_TrackTarget`
+  the forward speed local is reassigned from the random step call. This keeps
+  the two loads of 0.2 separate. In `Stalker_ScaleTurnSpeed`, assigning the
+  clamped value back to the initial speed local before storing and returning
+  it reproduces the final store.
+
+- **Both VRAM copies need explicit pointer addition.** In `GsVram_CopyRect`
+  and `GsVram_CopyRectReverse`, write the GIF tag and the register pairs
+  through the same `GsAdCursor`. Advance its pair member with explicit
+  addition after BITBLTBUF and TRXDIR. Replacing those additions with
+  a postincrement and a compound assignment shortens each function by four
+  instructions. The transfers and the three neighbouring scroll routines
+  reproduce 450 instructions together.
+
+- **The volume slider has two coordinate scales.** In `SoundMenu_DrawVolumeBar`,
+  compute all four pixel coordinates of each rectangle before multiplying each
+  by 16. This keeps the saved colour and texture pointers in the expected order
+  without taking the address of a parameter.
+- **The collection screen uses an implicit integer return at three sites.**
+  In `RingMenu_UpdateCollection` the ordinary prototype of `item_act_g_play_cancel_sfx`
+  changes six words leaving the detail view and five opening it. The normal
+  prototype of `item_act_h_draw_text_fmt_b` changes three at the Back label.
+
+- **A two-branch TEX0 selection retains the frame test.** In `Screen_DrawAfterimage`,
+  both branches start from the second frame buffer's TEX0 value. The even frame
+  clears the texture base field. Moving the common value before the test replaces
+  the branch with a conditional move and changes 50 of the 58 instructions. The
+  normal prototype of `GifPrim_DrawNearestSprite` works here.
+- **The spell ID read by the player is unsigned.** `Player_UpdateControls` reads
+  `SpellParams.spell_id` with a zero-extending halfword load. The two calls to
+  `effect_w29_b_spawn_spell` pass that promoted value without a signed conversion.
+  Changing the callee's signed parameter to unsigned changes its code and four
+  other callers. Only the two player calls need the promoted form. Calling
+  `ModelAnim_SelectClip` with its ordinary void prototype changes two words
+  around the bone index load.
+- **Pressure reads affect the controller switch.** In `Player_UpdateControls`
+  the source order is forward, back, turn right, turn left, left, look up, right,
+  look down. Each layout divides the readings by the same sensitivity value.
+  A separate loop index for model setup and the second cast keeps the slot
+  index available for the early ring scans.
+
+- **Use a fresh position pointer for each axis in the two orb phases.**
+  `Particle_GatherOrbGroups` and `Particle_MergeOrbGroups` update three
+  coordinates using separate scoped position pointers. A shared pointer
+  collapses the independent base reads. The first phase also needs its
+  slot array base inside each scope.
+- **The icon signature is four characters and a terminator.** In
+  `McSave_BuildIconSys` the aligned four-byte copy expands to a word
+  load and store when the source of `memcpy` is the literal. Read the
+  terminator through a local pointing at that same literal and write it
+  into the first byte of `Reserv1`. A five-byte copy uses a signed byte
+  load. The VU0 vector members give `sceMcIconSys` the quadword alignment
+  needed for both the 244-word clear and the 976-byte write.
+- **Reduce the yaw inside each steering case.** In `OrbStalker_StepTowardGoal`
+  the inline wrap keeps the raw angle local to that arm. A shared function
+  variable lengthens the reductions. Computing the two thresholds as
+  degrees times PI divided by 180.0f preserves the widened values. Multiplying
+  by a precomputed radians-per-degree constant rounds one float step lower.
+
+- **The port toggle stays inside each directory result arm.** In
+  `McSave_WatchPorts` put the operation reset and port change in each arm and
+  leave the sequence increment after the join. Hoisting the first two statements
+  into that common tail changes eight instructions, including the address used
+  to update the sequence.
+- **Both stage passes receive a stage ID from `main`.** They read the global stage
+  state internally. In `Stage_DrawOpaqueModels` one forward counter shared across
+  the outer scans and a second across the part loops let the compiler reverse only
+  the unobserved counters. The ordinary light matrix builder prototypes change
+  three words at each of four sites. The other two calls retain their prototypes.
+  The stage hook at 0x128EB8 needs the implicit integer result for the model draw
+  before reloading the part count. Both model draw routines receive a mode and
+  the textured variant a TEX0 value. The functions overwrite the extra arguments.
+- **The second stage pass reuses the same two loop indices in opposite roles.**
+  In `Stage_DrawTranslucentModelsAndOverlays` the outer model index becomes
+  the inner fade index. The part index becomes the outer fade index. Of the 31
+  candidate calls, 15 need the implicit integer result. For both untextured
+  fades the UV arrays and TEX0 words have no preceding write in the retail
+  frame. The packet builder still copies the two register values. Initialising
+  the two texture words changes 63 instructions.
+- **The model part search narrows the index in different places.** In
+  `Model_FindActivePart` return the matching index as a halfword from inside
+  the loop. The version inlined by `Particle_InitPartCycleFlipPitch` needs a
+  halfword result type. Sharing the narrower wrapper adds a branch in the
+  standalone function. `Model_NumberPartsInline` tests the marker through
+  its byte pointer before the direct range checks.
+- **The two flight updates use a partial horizontal step.** In
+  `Particle_UpdateFlyFade` and `Particle_UpdateFlyGrow`, form the horizontal
+  speed in the X step, derive the Z step, then multiply X by the yaw sine.
+  This orders the cosine address calculation ahead of the two shifts.
+- **The list renderer needs the row displacement just after the bounds check.**
+  `RingMenu_UpdateItemList` computes the number displacement as 14 times the row
+  plus two, then advances the row before the item index. The ordinary prototype
+  for `item_act_g_play_cancel_sfx` changes the confirmation and cancellation
+  paths, both vertical moves and the two quantity decrements. The increment
+  paths retain the prototype.
+- **Read the timestamp count before the write index.** `MovieStream_GetStamp`
+  reads both before the guard. Reversing them changes nine words and delaying
+  the write index until inside the guard changes six. The index expression
+  and final removal count still read the live queue count.
+
+- **The static clip loop reads the bank from the model.** In
+  `ModelAnim_BindStaticClip` using the saved bank pointer for the entire loop
+  loses the second track base after the keyframe block. Read both the tracks
+  and the active slot through the model. The prologue needs the volatile clip
+  count read before the volatile store of the fixed bone pointer. With ordinary
+  accesses the store moves ahead of the count load.
+- **Colour chains inside both branches keep the ember's fade arithmetic separate.**
+  In `Particle_UpdateFloatEmber` assign all three colour components in each
+  branch. A common assignment at the join changes the multiply and divide
+  placement. The rise increment is a double literal.
+- **Keep the float conversion in the selected branch.** In `Script_EvalAssignment`
+  converting only the floating result with `Script_FloatBitsInline` eliminates
+  a copy before the conditional move.
+- **The stage walk shares one forward index across its inner loops.**
+  In `DebugPage_RunMode` each block reads its own part count before entering
+  the loop. The table dispatch is also checked against the linked read-only
+  data. Comparing the function's text alone missed an incorrect case label.
+
+- **Frame-loop entry affects the two work structure addresses.** In `main`,
+  the card check, title, menu and load retry paths branch back to labels.
+  The frame loop starts at the delay decrement and the buffer swap. Entering
+  a post-tested loop by a jump gives it a second entry, and ee-gcc skips the
+  loop optimisation that hoists the address calculations. The stage passes
+  receive the current stage ID. The ordinary void prototype of
+  `Stage_BeginPlay` changes two instructions in the next voice stream check.
+- **Untextured shadow strips need the vertex cursor between the tag stores.**
+  In `ModelShadow_Draw`, write the count, advance to the strip vertex, then
+  write the primitive word and initialise the packet pointer. The two matrix
+  builders and the scratchpad DMA sender use the implicit integer result at
+  the marked calls. The default prototypes change the register used for
+  the count or the packet buffer index reload.
+- **The projection batch keeps the first X test above the loop.**
+  In `ModelCull_AllVmdPointsOutside`, both loops share the projected points
+  base. The three-point VU0 macro omits a global memory clobber, and the
+  compiler hoists the first X test as it does in the executable. The indexed
+  bounds helper keeps the other scratchpad accesses inside the loop.
+- **The shadow texture coordinates reuse menu storage.**
+  `ModelShadow_ProjectOntoSurface` uses the same base for projected texture
+  vectors that `RingMenu_Run` passes to the menu initialiser. Computing the
+  shadow and bone matrix product before setting up the screen and texture
+  pointers gives the retail stack size. The colour initializer emits the
+  sixteen bytes at 0x354180.
+- **Seek wrappers preserve the call and epilogue.** In `CdArchive_SeekSector`
+  and `CdArchive_SeekEntry`, calling `sceCdSeek` directly produces a tail
+  jump. The implicit form retains the call. `Sound_PlayStreamedChunk` supplies
+  the sector to the first wrapper using the file's first sector plus the
+  stream offset. The wrapper passes that argument through unchanged. The
+  direct call to `sceCdInit` in `save_card_b_cd_init` also becomes a tail jump.
 
 ### Inline asm
 
@@ -1289,7 +1693,7 @@ is an `"m"` operand, so gcc folds the offset into the instruction; retail always
         EE_PREFETCH(0, src + 3); /* pref 0, 0x30(src) */
         Vu0_ProjectToScreen3(dst, dst + 1, dst + 2, src, src + 1, src + 2);
 
-`gfx_w29_h_project_vertices` (`gfx/gfx_w29_h.c`) matches with it exactly as with its old
+`Model_ProjectVertices` (`gfx/model_strip_draw.c`) matches with it exactly as with its old
 `__asm__ volatile("pref 0x0, 0x30(%0)" : : "r"(src))` statement in the `.c`. The macro is not
 `volatile` and clobbers nothing, like the VU0 macros in a `static inline`; like any `asm`
 statement it counts as one instruction for the short-loop padding above.
@@ -1373,7 +1777,7 @@ statement it counts as one instruction for the short-loop padding above.
 - **An angle turned into a `sin_cos_table` index in place keeps it in its own register.**
   `pitch = -pitch * 4096.0f / TWO_PI; idx = (s32)pitch & 0xFFF;` makes gcc negate, scale and
   divide in pitch's register; `idx = (s32)(-pitch * 4096.0f / TWO_PI) & 0xFFF` uses a temporary
-  and changes the number of saved FP registers (func_001ACA68 in `bound_spell.c`: frame 0x120 vs
+  and changes the number of saved FP registers (BoundSpell_Fly in `bound_spell.c`: frame 0x120 vs
   retail's 0x130 until written in place).
 - **`addiu -lo; sltiu (hi - lo)` on a signed int is a closed range written out.**
   `RingSeal_EmitRestrikeGlows` (`seal_effects.c`) matched with `else if (timer >= 0x20 && timer
@@ -1385,7 +1789,7 @@ statement it counts as one instruction for the short-loop padding above.
   unk_0C, unk_08, ctrl, then the float extras) closed all three.
 - **A literal `-0.0f` is its own constant.** gcc does not fold it into `0.0f`/`$0`: it emits
   the word 0x80000000 as a data constant and loads it with `lui`/`lwc1 %lo` (the
-  `effect_particle_extra.color[0] = -0.0f;` stores of the func_001AE7A0 and func_001AFBE0 drafts
+  `effect_particle_extra.color[0] = -0.0f;` stores of the RankSpell_EncircleTarget and GroundSpiral_Update drafts
   give retail's `lwc1 %lo(D_0035C374)` / `%lo(D_0035C378)` form; both functions are still asm,
   so the constant's placement is not gate-proven yet). A `-0.0` word among a unit's constants
   is a `-0.0f` literal, not a named extern.
@@ -1402,19 +1806,25 @@ statement it counts as one instruction for the short-loop padding above.
 
 - **A union member store has alias set 0.** One store in a loop made through a union member
   (`u.f = x` with `u` of a union type) makes gcc reload a `u16` member it read before the loop
-  (`model->part_count` after the loop in `func_00113460`), exactly as `-fno-strict-aliasing`
-  does; plain `f32` stores keep the first load in a register (18 of 137 off -> 9).
+  as in the earlier `ModelAnim_BlendToClip` experiments with `model->part_count`.
+  The current implementation preserves the final count read without an
+  overlay on the bone vectors.
 - **Scratchpad words: one constant address per access, not a struct through a constant pointer.**
   `*(s32 *)0x70000098 = 0x41; *(s32 *)0x7000009C = 0;` (each in a header `#define`) gives
   retail's `lui $1, 0x7000; sw $2, 0x98($1); lui $1, 0x7000; sw $0, 0x9C($1)`;
   `((T *)0x70000000)->a = ...; ->b = ...` makes one `lui` base register that both stores use,
   and a global symbol at 0x70000000 is worse (`la` held in a register). Inside a `for` loop
   the per-address form is hoisted again (`lui`/`ori` of the full address before the loop),
-  so retail, which recomputes them, probably had no loop.c loop there (`func_001145F8`).
-- **Reusing a variable as a later loop counter can fix the allocation.** In `func_001141D0`,
-  `strip.head = defs[part].strips; part = defs[part].strip_count;` with `part` as the strip
-  counter (and a separate temp for a track's part index, then `part = n;`) took the function
-  from 31 to 12 off; a fresh `strips` local gave retail's registers to the wrong pseudos.
+  so retail, which recomputes them, probably had no loop.c loop there (`ModelShadow_Draw`).
+- **Separate the animation and identity results.** In
+  `Model_FindPartBone`, only the animated branch needs the local
+  initialised to the requested part. The unsuccessful search returns
+  the false result of the loop comparison. A distinct successful exit
+  returns the bone index. Moving the initialisation outside the animated
+  branch gives five differences. In `Model_CountMarkerStrips`, assigning
+  the slot's byte offset before the missing-part test and the actual
+  count after the scan keeps both outcomes defined. Returning the offset
+  directly from the test changes 55 instruction positions.
 - **A register copy of a pointer (`daddu $8, $7, $0`) that retail then uses in later blocks is a
   global or member read again in the source, not a local.** gcse replaces the second read with a
   copy of the first. `func_00127198` (`stage_actor_hooks.c`) writes every access as
@@ -1474,7 +1884,7 @@ statement it counts as one instruction for the short-loop padding above.
   Retail tests the first pass with constants folded (`bltz roll` with `lo = 0`) and then runs the
   body with the test at the bottom. That is the loop rotation of `while (!found) { ... }`. A
   `for (;;) { if (found) { ...; break; } ... }` is not rotated. If one exit must skip the store
-  after the loop, use a `goto` past that store. Example: the pick loops of `func_001BC810`
+  after the loop, use a `goto` past that store. Example: the pick loops of `RingForge_RollFromPool`
   (near miss).
 - **A pointer local to a global keeps one base register across joins.** With
   `McSaveWork *work = &mc_save_work;` every access after a join goes through one register;
@@ -1486,18 +1896,18 @@ statement it counts as one instruction for the short-loop padding above.
 - **A screen x written as `col * 32 + 0x50` is a giv of the counter; a position variable is
   not.** The strength-reduced giv gets its start value after the hoisted loop constants and can
   share a register with a value that is dead inside the loop; a `pos_x = 0x50; ... pos_x += 0x20`
-  variable is set first and keeps its own register. The func_00170D18 draft went from 80 to 44
-  of 676 off by dropping its position variable in four icon loops; the func_0016DFF8 draft
+  variable is set first and keeps its own register. The RingMenu_UpdateCollection draft went from 80 to 44
+  of 676 off by dropping its position variable in four icon loops; the StatusPanel_DrawElementRow draft
   (exact) computes `x = pos_x + i * 56 + 48` in the loop body and places its text at `x - 28`.
 - **Independent range `if`s become a `movz` chain; a `switch` with grouped cases a jump
   table.** Retail's `sltu`/`movz` run picking an icon per column (`col - 3` against 2 unsigned,
   and so on, then `col == 12`, `col == 13`) is `if (col >= 3 && col <= 5) icon = col + ...;`
-  written six times without `else` (func_00170D18 draft).
+  written six times without `else` (RingMenu_UpdateCollection draft).
 - **A `?:` compared with a call result is computed into a local before the call.** In
   `if (poll() == (id == 127 ? 0 : id) + 300)` the call is evaluated first and the `?:` becomes a
   branch after it; every coordinate gcse hoists to the function entry is then set on three
   paths. `disc_id = id == 127 ? 0 : id;` before the `if` gives retail's `xori`/`movz` ahead of the
-  call. The func_0016DA60 draft went from 455 to 355 instructions (retail 357) with it; the
+  call. The RingMenu_DrawRingDetails draft went from 455 to 355 instructions (retail 357) with it; the
   pixels-then-`*= 16` form of its sprite corners (see the gcse hash table fact) then gave retail's
   two y givs, and `CALL_UNPROTOTYPED` on two calls made it exact.
 
@@ -1583,5 +1993,236 @@ up with its example function.
   a `switch` stops hoisted loads.
 - `LC_ALL=C`, the `period_obstack` preload, 32-bit glibc 2.42 or newer, and no spaces in the
   checkout path are needed for the period tools to produce the same output.
-- When a function resists, compare RTL dumps (`-da`, `-fsched-verbose=6`) instead of permuting
+- When a function resists, compare RTL dumps (`-da`, `-fsched-verbose-6`) instead of permuting
   blindly.
+
+## Stage loading, animation and menu checks
+
+- In `Stage_LoadFile` and `CdArchive_RunLoadingScreen`, the three black
+  fog arguments reuse a single conversion. A scalar float or three literal
+  zeroes gives independent moves. The one-channel float array in
+  `GsState_FogChannelInline` preserves the shared conversion. Both complete
+  functions reproduce retail at 1,010 and 94 instructions respectively.
+- In `Model_ParseHmd`, reading the group and entry counts again when
+  advancing the cursor preserves both count loads. In
+  `Model_SyncTextureBank`, checking a track for the missing-part sentinel
+  before assigning its index and reading the strip count before the header
+  gives the retail ordering. The functions have 40 and 87 instructions.
+- `Model_FindFirstMarkerPosition` and `Model_FindMarkerPosition` need
+  independent raw and packet vertex counts. In the packet loop the skip
+  and scan branches can use the same counter. Reading the part index
+  after the sentinel check and the strip count before the header reduced
+  the second function from 16 differences to four. Sharing the packet
+  vertex count closed the remaining four. Both functions use the typed
+  model pointer for the part lookup.
+- `ModelAnim_SelectClip` sets `model->bones[i].keyframe_idx` with a
+  forward loop. The compiler starts at that member and steps by the bone
+  size. A direct bone cursor gives 17 instructions instead of 19.
+- `UiPanel_DrawFrame` and `UiPanel_DrawFrameAtDepth` both compute the
+  background shade. Only the former draws the background. Removing the
+  unused calculation from the depth variant loses the early division
+  check. A shared inline with one final return retains the check and
+  reproduces both frames. In `Hud_DrawSolidRectangle` the order of
+  scratchpad cursor and vertex reads accounts for six instructions.
+  Declaring the DMA send with a void return at this call adds three
+  differences.
+- `Collision_MoveActors` tests `ActorCtrl.motion` as a doubleword.
+  The union keeps that test after the position stores. The separate load
+  of the first eight bytes of `ModelInstance` tests bits 1 and 2 of the
+  second halfword. A fixed-size `__builtin_memcpy` into a `u64` emits one
+  load and avoids aliasing a model through a pointer to an unrelated type.
+  The usual `Memory_ZeroWords` prototype moves three instructions used to
+  calculate the actor list address. The implicit return form keeps their
+  order.
+- `Hud_DrawText` and `Hud_DrawMessageText` access the position and code
+  arrays through `ItemFontMap`. Keeping intermediate addresses in locals
+  adds address copies. Initialising the 0.75 glyph coordinate at declaration
+  and the palette mode before the mode flags recovers the five remaining
+  store positions in these renderers.
+- In `Collision_FindStageFloor` the first group and the group count are
+  read before the remainder. The initial test compares the decremented
+  remainder to the local sentinel used for the missing floor. The loop
+  back edge uses a literal -1. Using the literal for both tests folds the
+  first into a comparison with zero. Copying the first group into the
+  cursor after the transform keeps both loads in order.
+- All eight `ActorCtrl.on_weapon_hit` callbacks use the same two-argument
+  prototype. `Actor_ResolveWeaponPush` subtracts the previous weapon
+  endpoint from the current one. `Wyvern_CheckWeaponRecoil` compares the
+  current endpoint with two bone positions. In `Collision_CheckWeaponHits`,
+  reading `game_work_state.elem_power` into a local before the hit flags
+  keeps the timer and power pointers based on the same address as retail.
+- `sceCdIntToPos` calculates each pair of packed decimal digits from
+  the corresponding frame, second or minute value. Keeping separate
+  quotients for seconds and minutes recovers all 50 instructions.
+  `sceCdRead` and `sceCdReadIOPm` share the 24-byte command layout and
+  an inline initialiser. Their address fields are 32-bit bus addresses.
+- The integer command ID and 32-bit destination in `SifCmdHeader`
+  preserve the 16-byte packet header. `_sceSifSendCmd` and both callers
+  compile with the shared declaration. In `_getAllRefs`, keeping the
+  predictive picture type local to the field branch lets the first
+  comparison precede the image index clear.
+- `Model_DrawLitStrips` uses the same scratchpad layout as the immediate
+  primitives. A typed cursor for each change between quadwords and point
+  vertices preserves the strip loop. Loading the bone pointer after the
+  view matrix multiplication and before the light matrix multiplication
+  shortens the lifetime of the light matrix address. The second loop
+  optimisation pass then keeps its high half in the loop. This removes
+  the last two differences in 471 instructions. The shared colour vector
+  supplies the 16 bytes at 0x354140 also read by the sky draw.
+- `_decodeOrSkipField` loads the decoder state pointer before clearing the
+  second-field flag and initialising the decode decision. For the second
+  field a single local records whether the reference update succeeded,
+  then the short-circuit result of the picture decode. A second local for
+  the first decision shortens the function by five instructions. With the
+  shared result all 94 instructions agree in the library build.
+- In `ModelShadow_DrawSilhouette`, the missing-part sentinel and the
+  later vertex count share the part limit local. Initialising it just
+  before the animated-part check leaves the sentinel in the branch
+  delay slot. Separate variables swap that instruction and the index
+  shift. The two draw-environment helpers and `Model_ProjectVertices`
+  have this single caller. Placing all four together in the strip draw
+  unit retains their instruction order and both colour initialisers.
+- `sceCdInit` has separate delay loops for a rejected RPC bind and a
+  bind without a server. A shared exit from the successful path and
+  nested debug response checks reproduce all 168 words.
+- `_csc_storeRefImage`, `_doCSC` and `_doCSC2` use the same eight-word
+  callback record. Assigning the first word through its type member gives
+  the layout expected by the callback dispatcher. The reference-image
+  transfer matches in 85 words.
+- In `sceGsExecStoreImage`, computing the padded transfer length before
+  subtracting full groups and indexing the final bytes after the DMA and
+  FIFO quadwords preserves the cleanup paths. The command terminator,
+  jump table and diagnostic strings match alongside the code.
+- `Model_DrawSkyStrips` and `Model_DrawLitStrips` read the same floating
+  colour template at 0x354140. The integer sky colour starts at 0x354170.
+  The two initialisers between them belong to the model draws at 0x104D48
+  and 0x106230. One shared definition and a local integer initialiser
+  preserve the order. In the sky loop, clearing clip history before
+  computing the remaining strip count and advancing the cursor before
+  reading the vertex count preserve the saved registers. The projected
+  vertex countdown can also hold the remaining strip count.
+- In `RingSelectBar_Draw` the local test for a timer below 165 precedes
+  the hidden-bar test. The two explicit returns now reproduce all 358
+  instructions. The caller ignores the result. The decremented timer
+  is inferred from the value left at the final return.
+  `RingSelectBar_Hide` reads the same slot member as `RingSelectBar_Show`.
+  Its two calls from `Hud_Reset` and `Hud_ClearOverlays` require the
+  implicit integer return. A void call first differs at 0x17BBF8 and
+  0x17BC80 respectively. The two small-text format strings compile
+  consecutively at 0x3559D0 and 0x3559E0.
+- In `Hud_DrawTexturedQuad` and `Hud_DrawShadedTexturedQuad`, the two
+  palette data stores precede the two register stores. The packet builder
+  advances the pair pointer before the primitive tag, then writes the new
+  cursor through the address of the member. A plain store moves ahead of
+  three tag words. Both routines share the same setup and send helpers,
+  with the uniform draw repeating its colour at all four corners.
+- In `MovieDisplay_BuildFieldPackets`, round the field height up in units
+  of 32 rows before rounding the display width up in units of 64 pixels.
+  Keeping the stride in pixels separate from the width in blocks gives the
+  expected texture base and removes the final 14 differences. The caller
+  can pass the packet and picture byte arrays directly. Both fields and
+  the caller retain their original instructions.
+- `sceSifRebootIop` uses one cursor to scan the input and write the
+  command. It keeps a separate read-only path cursor between the RPC
+  initialisation and exit calls. The normal void prototype at
+  `sceSifExitRpc` changes five instructions in the copy loops. The
+  implicit integer return form reproduces all 62 instructions.
+- In `ModelAnim_BlendToClipWithRotationLimits` the explicit loop jump
+  preserves multiplication by the bone stride. A single-pass block with
+  an early break for a skipped bone or missing keyframe recovers the
+  floating-point registers. The version using a direct jump to the
+  advance step had 18 differences. As in `ModelAnim_BlendToClip`, the
+  final halfword read must be independent of the loop test. An ordinary
+  read leaves 165 instructions instead of 166.
+- `Actor_SpawnSpell` reads the typed spell definition and stores the
+  caster index in the low eight-bit field through a pointer to the
+  control record. A direct nested union access moved the controller
+  load. The pointer to the bit-field record preserves all 33 words with
+  no volatile access. The initial word of 0x200 occupies four bytes in
+  small data.
+- `AuraSpell_SpawnGlow` initialises its colour array just after the local
+  scale vector. Writing the four components in separate assignments led
+  to ten differences. The array initialiser also preserves the scale
+  constant's 16 bytes at 0x355F80.
+- `Particle_SetSpawnControlInline` clears the word and applies the flag
+  mask to the top byte. The pillar spell passes 0x81. The forge link,
+  snare beam and kind 9 beam pass zero. In those three callers ee-gcc
+  drops the zero mask after register allocation. Replacing the shared
+  initialiser with just a word store changes the generated order.
+- `Particle_SetSpiralScaleInline` updates the top-byte mode and the
+  scale delay. `RankSpell_EncircleTarget` clears the control word later.
+  The first spiral in each of `SpiralSpell_Update`, `GroundSpiral_Update`
+  and `CrawlSpell_Update` has that order too. The second clears the word
+  before setting mode one and delay 30. Moving both clears to the start
+  of setup changes the allocation and the first group's store sequence.
+  All three complete functions and the existing rank spell match with
+  the shared helper.
+- `OrbChild_Init` cycles through the four positions read by
+  `OrbChild_AdvanceOffset`. The slot starts at -1. Using an enum for
+  these choices keeps the word independent from the signed turn count,
+  so the allocator gives the increment and the byte reload different
+  registers. A plain signed counter differs at five positions. The
+  contiguous offset table, tuning values, initial slot and callbacks
+  reproduce the original data and all twelve functions in the unit.
+- `ActorWorkLinked.link` is a motion function for an orb child, a target
+  position for the aiming routines, or a spell or effect pointer in the
+  other actors. In `func_00133FC0` assigning through the address of the
+  pointer member preserves the relative order of the callback and reset
+  stores. Writing the union member directly first differs at 0x133FD8.
+
+### Returning the directory lookup base
+
+In `McSave_CreateSlotDirectory`, direct indexing and a separate return
+expression make ee-gcc calculate the scaled base twice. Adding the slot to
+the table pointer shares the calculation but exchanges the two operands
+of the addition. Measuring the signed byte distance back to the first
+entry and subtracting it from the work address keeps one base for the
+directory read and for the existing-directory return. A typed address
+union follows the pattern in `Wyvern_Init`. The save unit reproduces all
+26 instructions as well as its string data. The returned value describes
+what the executable does. The original source's intended status on that
+path is unknown.
+
+### Particle draw calls and shared model declarations
+
+The two calls to `Model_DrawFoggedStrips` in `Particle_DrawAll` use the integer
+return convention even though the caller discards the result. Calling
+the void prototype directly changes instruction order. Keeping
+`CALL_UNPROTOTYPED` at both sites reproduces all 351 instructions. The
+sibling `Model_DrawOpaqueFoggedStrips` call already uses the void prototype. Both draw
+routines end by toggling the packet index and have no consistent result
+for a hidden or culled part.
+
+The definition of `Vu0_ApplyMatrixNoTranslate` takes a vector, a four-row
+matrix and a vector. Using this prototype in `Model_GetPartFacingAngles`
+preserves its code and removes the older untyped matrix declaration.
+The two target setters use `game_camera.rot` directly. The separate
+rotation symbol is unnecessary for their instructions.
+
+### Streaming audio callback types
+
+`_sdrCB` dispatches commands 1 through 3 to callbacks with no arguments
+and commands 11 through 13 to callbacks with two integers. Declaring
+these signatures at the shared globals removes the integer-to-function
+casts and preserves all 56 instructions. The RPC server record in
+`_sdrCBThread` can be a `sceSifServeData` directly. The frame already
+provides the alignment and tail space that the old byte array reserved.
+
+The `sceSdRemote` comparison uses the SDK header's argument cursor.
+The forward loop over six payload words gives the retail placement of
+the client address and the loop count. The reverse spelling exchanges
+those two instructions. The draft still has unsafe inputs as described
+in the [SDK comparison](near_misses/sceSdRemote.md).
+
+### Access to the four aura timers
+
+The timer at 0x1FF52C is the Protect slot in
+`player_render_work.aura_timers`. The same array subscript works for
+the initial cast, the repeat cast and the ambient lightning test.
+The initial cast and lightning test previously used a second global
+symbol for that field. Both references now resolve through the player
+record, with the same retail instructions and linked bytes.
+
+In the [Orbiter comparison](near_misses/func_0019B6D0.md), adding the
+slot to a pointer within the loop and using the named slot in the final
+timer check reduces the difference from 14 to eight positions.

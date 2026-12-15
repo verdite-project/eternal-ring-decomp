@@ -1,4 +1,5 @@
 /* libc.a member vfprintf.o */
+#include "types.h"
 #include "sdk/stdlib.h"
 #include "sdk/stdio.h"
 #include "sdk/string.h"
@@ -100,7 +101,6 @@ typedef int wchar_t;
 #define __SRW 0x0010
 #define __SEOF 0x0020
 #define __SERR 0x0040
-#define NULL 0
 
 /* called with a double; math.h and s_isinf.c/s_isnan.c take the bits as a long long */
 extern int isinf(double d);
@@ -469,7 +469,7 @@ reswitch:
             goto nosign;
         case 'p':
             /* NOSTRICT */
-            _uquad = (unsigned long)(unsigned long)va_arg(ap, void *);
+            _uquad = (unsigned long)(sptr)va_arg(ap, void *);
             base = HEX;
             xdigs = "0123456789abcdef";
             flags |= HEXPREFIX;

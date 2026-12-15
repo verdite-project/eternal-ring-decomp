@@ -7,8 +7,8 @@
 #include "game/player.h"
 
 void player_stalker_hover_pause(ActorCtrl *ctrl) {
-    if (entity_w41_b_set_band_step_handler(ctrl, func_001418B8, func_001418B8, NULL, NULL, NULL) !=
-            0) {
+    if (entity_w41_b_set_band_step_handler(ctrl, OrbStalker_StepTowardGoal,
+                OrbStalker_StepTowardGoal, NULL, NULL, NULL) != 0) {
         return;
     }
 
@@ -20,7 +20,8 @@ void player_stalker_hover_pause(ActorCtrl *ctrl) {
 
     ctrl->wait_timer -= 1;
     if ((s16)ctrl->wait_timer < 0) {
-        entity_w41_b_set_band_step_handler(ctrl, func_001418B8, func_001418B8, func_001418B8,
-                player_stalker_idle, player_stalker_idle);
+        entity_w41_b_set_band_step_handler(ctrl, OrbStalker_StepTowardGoal,
+                OrbStalker_StepTowardGoal, OrbStalker_StepTowardGoal, player_stalker_idle,
+                player_stalker_idle);
     }
 }

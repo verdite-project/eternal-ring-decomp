@@ -9,5 +9,4 @@
 #include "game/math.h"
 #include "game/core.h"
 
-extern ModelInstance player_actor_data;
 #endif

@@ -5,11 +5,11 @@
 #include "actor.h"
 
 /* One side of a damage calculation (Damage_CalcAgainstActor, Damage_CalcAgainstPlayer): the
-   attack, the stats it reads by index, the guard rate (a bit per status effect it resists) and its status timers. */
+   attack, the stats it reads by index, the status resistance mask and its timers. */
 typedef struct DamageTarget {
     ActorAttack *attack;
     s16 *resist_table;
-    u16 guard_rate;
+    u16 status_resist_mask;
     u8 pad_0A[2];
     s16 *status_timers;
     s32 unk_10;

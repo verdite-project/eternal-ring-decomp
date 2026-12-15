@@ -1,6 +1,5 @@
 /* Collision entity behavior callbacks and motion timer reset (0x0013D7A8 - 0x0013D834). */
 #include "common.h"
-#include "collision/collision_w31_f.h"
 #include "actor.h"
 #include "game/collision.h"
 #include "game/effect.h"

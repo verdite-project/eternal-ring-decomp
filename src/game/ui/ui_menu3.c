@@ -17,7 +17,7 @@ u64 ui_menu_effect_check_target_flag80(Spell *spell) {
         return 1;
     }
 
-    flag_val = ACTOR_DATA_FLAGS_LO(target->actor->data);
+    flag_val = ACTOR_STATUS_RESIST_LOW(target->actor->data);
 
     return flag_val >> 7;
 }
@@ -52,9 +52,9 @@ void ui_menu_effect_aim_player_bones(Spell *spell) {
     f32 aim_target[4];
     f32 pitch;
 
-    func_00113ED8(&stage_actor_model_slots[23], 0x22, left_hand, 0);
-    func_00113ED8(&stage_actor_model_slots[23], 0x27, right_hand, 0);
-    func_00113ED8(&stage_actor_model_slots[23], 3, aim_target, 0);
+    Model_FindMarkerPosition(&stage_actor_model_slots[23], 0x22, left_hand, 0);
+    Model_FindMarkerPosition(&stage_actor_model_slots[23], 0x27, right_hand, 0);
+    Model_FindMarkerPosition(&stage_actor_model_slots[23], 3, aim_target, 0);
     Vector_Scale(left_hand, left_hand, 0.5f);
     Vector_Scale(right_hand, right_hand, 0.5f);
     Vector_Add(left_hand, left_hand, right_hand);

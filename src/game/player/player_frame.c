@@ -3,10 +3,26 @@
 #include "game/core.h"
 #include "game/gfx.h"
 #include "game/math.h"
+#include "game/player.h"
 #include "include_asm.h"
 
 INCLUDE_ASM(func_001BA038);
-INCLUDE_ASM(func_001BA848);
+
+void Player_DrawDamageFlash(void) {
+    GameWork *work = &game_work_state;
+
+    if (work->damage_flash > 16) {
+        Sprite_DrawFullscreenQuad(255, 0, 0, (4 - (work->damage_flash % 4)) * 24);
+        game_camera.rot[0] +=
+                (f32)work->damage_flash * sin_cos_table[(work->damage_flash % 4) << 10] * 0.001f;
+    } else {
+        Sprite_DrawFullscreenQuad(255, 0, 0, work->damage_flash * 4);
+        game_camera.rot[0] +=
+                (f32)work->damage_flash * sin_cos_table[(work->damage_flash % 4) << 10] * 0.001f;
+    }
+
+    game_work_state.damage_flash--;
+}
 
 /* The poison wobble, run while status_timers[0] lasts: the timer's 128-frame cycle rolls the
    camera near both ends of each half, takes 2 HP at the two peaks and, when draw is set, tints

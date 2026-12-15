@@ -6,6 +6,8 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "gs_reg.h"
+#include "ee_cache.h"
+#include "game/math.h"
 
 /* The uncached alias of a pointer into EE main memory. */
 #define EE_UNCACHED_PTR(p) ((u8 *)(((u32)(p) & 0x0FFFFFFF) | 0x20000000))
@@ -47,7 +49,7 @@ extern f32 D_0035B838;
 extern f32 D_0035B83C;
 
 /* The product the model cull tests build on the scratchpad, and its translation x and z. */
-#define SPR_CULL_MATRIX ((void *)0x70000000)
+#define SPR_CULL_MATRIX ((void *)SPR_VERTEX_BASE)
 #define SPR_CULL_MATRIX_X (*(f32 *)0x70000030)
 #define SPR_CULL_MATRIX_Z (*(f32 *)0x70000038)
 /* The stage file's base light matrix and light colour matrix, kept for the time-of-day blend
@@ -70,6 +72,10 @@ extern sceVu0FVECTOR D_0032EAF0[24];
 
 extern u64 game_dbuff_clear_rgbaq[];
 extern u64 game_dbuff_context2_clear_rgbaq[];
+extern ModelInstance *stage_shadow_receivers[];
+extern ActorCtrl *actor_shadow_casters[];
+extern s32 stage_shadow_receiver_count;
+extern s32 actor_shadow_caster_count;
 /* The forward vector (0, 0, 1) that the look-at and item pickup code turn by the camera angles. */
 extern const Vec4 D_00354380;
 /* A unit scale vector and a colour of 128 per channel that particle spawners copy. */
@@ -94,13 +100,42 @@ typedef struct {
     u64 cld : 3;
 } GsTex0Bits;
 
+typedef union {
+    u64 word;
+    GsTex0Bits bits;
+} GsTex0;
+
 /* One strip of a model part as the OMD file stores it. */
 typedef struct {
     u16 tri_count;
-    u16 pad_02[3];
-    GsTex0Bits tex0;
-    u8 pad_10[0x10];
+    u16 pad_02[2];
+    u16 prim;
+    GsTex0 tex0;
+    u8 pad_10[8];
+    u64 tex1;
 } ModelStripHeader;
+
+/* The S and T texture coordinates copied into a GIF strip vertex as one word. */
+typedef union {
+    u64 word;
+    f32 uv[2];
+} GsST;
+
+/* Each model strip header is followed by its vertices. */
+typedef struct {
+    u16 vert_index;
+    u16 norm_index;
+    u16 pad_04[2];
+    GsST st;
+    f32 color[3];
+    u8 pad_1C[4];
+} ModelStripVertex;
+
+typedef union {
+    ModelStripHeader *head;
+    ModelStripVertex *vert;
+    const GsST *st;
+} ModelStripCursor;
 
 /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
    strips, and its vertices and normals as quadwords. */
@@ -125,7 +160,8 @@ typedef struct {
     u16 part_count;
     u16 pad_02;
     u32 total_size;
-    u8 pad_08[8];
+    u32 unk_08;
+    u8 pad_0C[4];
 } ModelOmdHeader;
 
 /* The part list head of a model's TP2 or OP2 data, 8 bytes into it: its part definitions follow. */
@@ -133,6 +169,11 @@ typedef struct {
     u16 part_count;
     u8 pad_02[6];
 } ModelPartsHeader;
+
+typedef struct {
+    u32 point_count;
+    u8 pad_04[0xC];
+} ModelVmdHeader;
 
 /* A position in a model's OMD, TP2 or OP2 data, read as whatever record starts there. */
 typedef union {
@@ -227,12 +268,14 @@ typedef struct {
 } ModelHmdGroup;
 
 typedef union {
+    u8 *bytes;
+    struct ModelHmdHeader *header;
     ModelHmdGroup *group;
     ModelHmdEntry *entry;
     sceVu0FVECTOR *vert;
 } ModelHmdCursor;
 
-typedef struct {
+typedef struct ModelHmdHeader {
     u32 group_count;
     ModelHmdGroup *groups;
     sceVu0FVECTOR *verts;
@@ -286,7 +329,7 @@ typedef struct {
    register data. */
 typedef struct {
     f32 st[3];
-    u32 st_pad;
+    f32 st_pad;
     u32 rgbaq[4];
     u32 xyz[4];
 } GifTexVertex;
@@ -299,11 +342,25 @@ typedef struct {
     s32 pad;
 } SpriteVertex;
 
+typedef union {
+    SpriteVertex *screen;
+    GifQword *color;
+} ModelWorkCursor;
+
 /* One vertex of an untextured point in a GIF packet: the RGBAQ and XYZ2 register data. */
 typedef struct {
-    u32 rgbaq[4];
+    GifQword rgbaq;
     SpriteVertex xyz;
 } GifPointVertex;
+
+/* The STQ, RGBAQ and XYZ registers of one GIF strip vertex. */
+typedef struct {
+    GsST st;
+    f32 q;
+    u32 q_pad;
+    u32 rgbaq[4];
+    u32 xyz[4];
+} GifStripVertex;
 
 /* The write position in a GIF packet, as a pointer to what is written next and as a DMA address. */
 typedef union {
@@ -311,25 +368,47 @@ typedef union {
     GsAdPair *pair;
     GifTexVertex *tex_vert;
     GifPointVertex *point_vert;
+    GifStripVertex *strip_vert;
 } GifCursor;
 
 /* The immediate-mode draw area of the scratchpad: the GIF tag of the primitive being built, the
    tags of the two A+D blocks that set up its texture, and the write position in the GIF packet
    being filled (one for the untextured primitives, one for the textured ones). */
 typedef struct {
-    u8 pad_00[0x90];
+    sceVu0FMATRIX matrix;
+    sceVu0FMATRIX light;
+    u8 pad_80[8];
+    s32 vert_count;
+    s32 norm_count;
     GifQword prim_tag;
     GifQword tex_tag;
     GifQword tex2_tag;
-    u8 pad_C0[0x20];
+    u8 pad_C0[0x10];
+    GifPointVertex *strip_cursor;
+    ModelPartDef *current_part;
+    ModelStripHeader *strip_head;
+    ModelStripVertex *strip_vert;
     GifCursor cursor;
     GifCursor tex_cursor;
 } SprGifArea;
 
-void func_00108A18(s32 *color, SpriteVertex *verts, u32 prim);
-void func_00109398(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
+void GifPrim_DrawTexturedSprite(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
+void GifPrim_DrawTexturedSpriteContext2(
+        s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
+void GifPrim_DrawSolidSprite(s32 *color, SpriteVertex *verts, u32 prim);
+void GifPrim_DrawTexturedQuad(
+        s32 colors[][4], SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
+void GifPrim_DrawShadedTriangle(
+        s32 colors[][4], SpriteVertex *verts, u64 tex0, f32 tex_uv[][4], u32 prim);
+void func_00109090(s32 *color, SpriteVertex *verts, u32 prim);
+void GifPrim_DrawNearestSprite(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
 
-#define SPR_GIF_AREA ((SprGifArea *)0x70000000)
+#define SPR_VERTEX_BASE 0x70000000
+#define SPR_VERTEX_AT(base, index) ((SpriteVertex *)((index) * sizeof(SpriteVertex) + (base)))
+#define SPR_GIF_AREA ((SprGifArea *)SPR_VERTEX_BASE)
+/* Fog projection reuses the scratchpad for the array of projected vertices. */
+#define SPR_SCREEN_VERTS ((sceVu0IVECTOR *)SPR_VERTEX_BASE)
+#define SPR_SHADOW_VERTS ((SpriteVertex *)SPR_VERTEX_BASE)
 
 /* A write position in a VIF1 DMA chain: DMA tags and VIF codes as words, data rows inline. */
 typedef union {
@@ -350,11 +429,11 @@ extern s32 gif_packet_index;
 /* An EE work buffer: the backup of the scratch VRAM texture pages, and the projected positions of
    the menu particles while their packet is built. */
 extern SpriteVertex gfx_work_buffer[];
+extern GifQword model_lit_colors[];
 
 void Backdrop_DrawSkyQuad(void);
 void Backdrop_DrawHorizonBand(void);
 void Backdrop_DrawDepthFogLayers(void);
-void DrawEnv_PutScreen(void);
 void gfx_enable_stage_model_groups(void);
 void gfx_enable_stage_model_range(void);
 void gfx_trigger_scene_subflag_group(void);
@@ -362,7 +441,7 @@ void gfx_reset_all_model_colors(void);
 void gfx_set_primary_subflag(void);
 void gfx_alloc_stage_slot_14700(void);
 void gfx_mark_special_prop_models(void);
-void gfx_hide_stage_prop_parts(void);
+void Stage_EnableFirstActorEnvironmentMap(void);
 void gfx_spawn_stage_particles_c(void);
 void gfx_stage_nop_a(void);
 void gfx_stage_nop_b(void);
@@ -372,7 +451,6 @@ void gfx_stage_nop_c(void);
 void gfx_update_pendulum_stage(void);
 void gfx_scroll_stage_slot_14700(void);
 void gfx_w28_c_draw_center_flash_quad(void);
-void gfx_w29_h_project_vertices(sceVu0FVECTOR *dst, sceVu0FVECTOR *src, s32 count);
 void gfx_w32_g_copy_vram_1_to_0(void);
 void gfx_w32_g_copy_vram_0_to_1(void);
 void GsState_SetTexA(s32 ta0, s32 aem, s32 ta1);
@@ -380,8 +458,10 @@ void GsState_SetFogColor(s32 red, s32 green, s32 blue);
 void GsState_SetZbuf(s32 zbp, s32 psm, s32 zmsk, s32 context);
 void GsState_SetTex1(s32 lcm, s32 mxl, s32 mmag, s32 mmin, s32 mtba, s32 l, s32 k, s32 context);
 void GsState_SetTex2(s32 psm, s32 cbp, s32 cpsm, s32 csm, s32 csa, s32 cld, s32 context);
-void func_00110588(void);
-void func_00110678(void);
+void Screen_DrawAfterimage(void);
+void Screen_DrawLetterbox(s32 top, s32 bottom);
+void GsState_SetStageDefaults(void);
+void GsState_SetBlackFogDefaults(void);
 u8 *Model_AllocPartNodes(u8 *arena_ptr, ModelInstance *model);
 void Model_ResetTransform(ModelInstance *model);
 u8 *Model_LoadOmdFile(char *filename, u8 *buf, ModelInstance *model, s32 skip_alloc);
@@ -389,6 +469,7 @@ u8 *Model_ParseOmd(u8 *data, ModelInstance *model, s32 skip_alloc);
 u8 *Model_ParseOmdKeepPartDefs(u8 *data, ModelInstance *model, s32 skip_alloc);
 void ModelXform_BuildInstanceMatrix(ModelInstance *inst);
 void ModelXform_BuildPlanarMatrix(ModelInstance *inst);
+void ModelShadow_ProjectOntoSurface(ModelInstance *surface, ModelInstance *caster, f32 scale);
 void ModelXform_BuildShadowViewMatrix(ModelInstance *inst);
 void ModelXform_BuildXyzViewMatrix(
         ModelInstance *inst, sceVu0FVECTOR pos, sceVu0FVECTOR rot, sceVu0FVECTOR scale);
@@ -464,19 +545,19 @@ void tex_ops_a_load_vram_pair(s32 use_alt);
 void tex_ops_a_store_vram_pair(s32 use_alt);
 void tex_ops_a_load_vram_half(s32 slot);
 void tex_ops_a_load_slot_buffers(s32 slot);
-void tex_ops_a_hermite_blend(
-        void *dst, void *vector0, void *vector1, void *vector2, void *vector3, f32 blend_t);
-void tex_ops_a_select_anim_slot(s32 entity, s32 slot);
-void tex_ops_c_calc_part_angles(ModelInstance *model, s32 part_id, f32 *out_angles);
+void ModelAnim_BlendHermite(
+        f32 *dst, f32 *start, f32 *end, f32 *out_tangent, f32 *in_tangent, f32 blend_t);
+void ModelAnim_SelectClip(ModelInstance *model, s32 slot);
+void Model_GetPartFacingAngles(ModelInstance *model, s32 part_id, f32 *out_angles);
 void tex_ops_c_nop(void);
 void tex_ops_c_run_active_callbacks(void);
-u8 *Texture_UploadChunkGuarded(s32 guard_flag, u8 *chunk, s32 upload);
+u8 *Texture_UploadChunkGuarded(const char *filename, u8 *chunk, s32 upload);
 u8 *Texture_UploadChunk(u8 *chunk, s32 upload);
 void Texture_UploadTableAll(u8 *base);
 void Texture_SendTexFlush(void);
-void func_00166410(s32 tex_id, s32 vram_addr, s32 clut_addr);
+void Texture_UploadUiPage(s32 image, s32 tex_vram, s32 clut_vram);
 void Texture_UploadStagePage(s32 unused, s32 page);
-u8 *Texture_UploadTableGuarded(s32 guard_flag, u8 *base, s32 upload);
+u8 *Texture_UploadTableGuarded(const char *filename, u8 *base, s32 upload);
 u8 *Texture_UploadTableMode1(s32 guard_flag, u8 *base, s32 upload);
 u8 *Texture_UploadTable(u8 *base, s32 upload);
 void Texture_LoadTm2(TextureHeader *header);
@@ -488,8 +569,10 @@ extern s32 context1_buffer_half;
 /* The same for the context 2 double buffer. */
 extern s32 context2_buffer_half;
 /* The A+D packet buffers of the GS state setters (GsAdCursor in gs_reg.h walks them). */
-extern u32 D_01ADD530[];
-extern u32 D_01ADD6C0[];
+extern Bone static_clip_bones[];
+extern s32 tex_slot_upper_bank;
+extern u32 gs_stage_state_packet[];
+extern u32 gs_black_fog_state_packet[];
 extern u32 gs_alpha_packet[];
 extern u32 gs_test_packet[];
 extern u32 gs_zbuf_packet[];
@@ -497,18 +580,24 @@ extern u32 gs_texa_packet[];
 extern u32 gs_fogcol_packet[];
 extern u32 gs_tex1_packet[];
 extern u32 gs_tex2_packet[];
+extern u32 gs_reverse_copy_packet[];
+extern u32 gs_copy_packet[];
 
 void Vram_SaveTexturePages(void);
 void Vram_RestoreTexturePages(void);
 void Vu1_UploadMicroprograms(void);
 u8 *ModelAnim_BindClip(u8 *data, ModelInstance *model, s32 relocate);
+u8 *ModelAnim_LoadMi2File(const char *filename, u8 *data, ModelInstance *model, s32 relocate);
+u8 *ModelAnim_LoadMixFile(const char *filename, u8 *data, ModelInstance *model, s32 relocate);
 u8 *ModelAnim_BindPack(u8 *data, ModelInstance *model, s32 relocate);
-u8 *func_00112E18(u8 *data, ModelInstance *model);
-void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
-void func_00113ED8(ModelInstance *model, s32 part_id, f32 *out_pos, s32 index);
-s32 func_001141D0(ModelInstance *model, s32 part_id);
+u8 *ModelAnim_BindStaticClip(u8 *data, ModelInstance *model);
+void Model_FindFirstMarkerPosition(ModelInstance *model, s32 part_id, f32 *out_pos);
+void Model_FindMarkerPosition(ModelInstance *model, s32 part_id, f32 *out_pos, s32 skip);
+s32 Model_CountMarkerStrips(ModelInstance *model, s32 part_id);
+void ModelShadow_Draw(ModelInstance *model);
 void Texture_CaptureTableToSlot(void *buf, s32 slot_idx);
 void Vram_BackupFrame(void);
+s32 ModelCull_AllVmdPointsOutside(ModelInstance *model);
 s32 ModelCull_Test(ModelInstance *model);
 s32 ModelCull_TestWide(ModelInstance *model);
 s32 ModelCull_TestSmall(ModelInstance *model);
@@ -528,32 +617,43 @@ u8 *Model_ParseTp2(u8 *data, ModelInstance *model, s32 skip_alloc);
 u8 *Model_ParseOp2(u8 *data, ModelInstance *model);
 u8 *Model_ParseTp2ToArena(u8 *data, ModelInstance *model, u8 **arena);
 u8 *ModelAnim_BindClipToNewBank(u8 *data, ModelInstance *model, u8 **arena);
-u8 *func_00103EC8(u8 *data, ModelInstance *model);
+u8 *Model_ParseHmd(u8 *data, ModelInstance *model);
 s32 MovieAudio_SendTwoAreas(s32 first_dest, s32 first_dest_size, s32 second_dest,
         s32 second_dest_size, u8 *first_src, s32 first_src_size, u8 *second_src,
         s32 second_src_size);
-s32 func_00114450(s32 entity, s32 param);
+s32 Model_FindPartBone(ModelInstance *model, s32 part);
 void ModelAnim_StepActiveClip(ModelInstance *model);
-s32 tex_ops_c_is_anim_finished(ModelInstance *model);
-s32 func_00113460(s32 entity, u8 param, f32 amount);
+s32 ModelAnim_IsClipFinished(ModelInstance *model);
+s32 ModelAnim_BlendToClip(ModelInstance *model, u8 slot, f32 amount);
+s32 ModelAnim_BlendToClipWithRotationLimits(
+        ModelInstance *model, u8 slot, f32 amount, f32 step_min, f32 step_max);
 void LightMatrix_BuildScaled(
         ModelInstance *params, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 
 /* Cleared before the particle passes; the model draws read it. */
-extern u64 D_0035B940;
+extern u64 model_strip_tex0;
+extern const Vec4 model_strip_default_color;
 
-void func_00106230(ModelInstance *model, s32 arg);
-void func_0010A530(ModelInstance *model, f32 *color);
-s32 func_00109FD8(ModelInstance *model, f32 *color);
-s32 func_00109738(ModelInstance *model, f32 *color);
-void func_00109B88(ModelInstance *model, f32 *color);
-s32 func_00108798(s32 *color, sceVu0IVECTOR *verts, u64 tex0, void *work, u32 arg);
+/* Model draw calls pass a mode and, for the textured variant, TEX0.
+   Both routines overwrite those extra arguments before reading them. */
+void Model_DrawLitTexturedStrips(ModelInstance *model, s32 unused_mode);
+void Model_DrawEnvironmentMappedStrips(ModelInstance *model, s32 unused_mode, u64 unused_tex0);
+void ModelShadow_DrawSilhouette(ModelInstance *model);
+void Model_DrawSkyStrips(ModelInstance *model, s32 billboard);
+s32 tex_ops_b_check_depth_cull(ModelInstance *inst);
+void Model_DrawLitStrips(ModelInstance *model, s32 build_instance);
+void Model_DrawProjectedStrips(ModelInstance *model, s32 unused_mode);
+void Model_DrawOpaqueFoggedStrips(ModelInstance *model, f32 *color);
+void Model_DrawFoggedStrips(ModelInstance *model, f32 *color);
+void Model_DrawTexturedStrips(ModelInstance *model, f32 *color);
+void Model_DrawOpaqueTexturedStrips(ModelInstance *model, f32 *color);
 void LightMatrix_Build(ModelInstance *model, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
 void ModelXform_BuildPartMatrix(void *unused, Bone *part, sceVu0FMATRIX out_mat);
-u8 *func_001139C8(u8 *arena_ptr, ModelInstance *slot);
+u8 *Model_CopyDrawPacket(u8 *arena, ModelInstance *model);
 u8 *ModelAnim_CopyPartVerts(u8 *arena, ModelInstance *model);
 void func_00113AC8(ModelInstance *model, s32 part);
-void func_00103F68(ModelInstance *slot);
+void Model_SyncTextureBank(ModelInstance *model);
+void Model_ApplyPointLight(ModelInstance *model, u8 *packet, f32 *light, Vec4 *color);
 void func_001152D8(ModelInstance *model, u8 *packet, s32 period, f32 amplitude);
 void func_00115408(ModelInstance *model, u8 *packet, f32 amplitude, s32 period);
 void core_w29_a_set_packet_prim_bits(ModelInstance *model, u8 *packet_data, s32 prim_bits);
@@ -564,9 +664,57 @@ void func_00115AC8(ModelInstance *model, u8 *packet);
 void func_00115B78(ModelInstance *model);
 void func_00115C08(ModelInstance *model);
 void func_00115C78(ModelInstance *model);
+void GsVram_CopyRectReverse(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height,
+        s32 dbp, s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
+void GsVram_ShiftDown(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_y);
+void GsVram_ShiftLeft(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_x);
 void GsVram_CopyRect(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height,
         s32 dbp, s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
 void GsVram_ShiftUp(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_y);
+
+static inline s32 GsState_FogChannelInline(f32 shade) {
+    /* A one-element array keeps the three colour arguments on a single conversion. */
+    f32 channel[1];
+
+    channel[0] = shade;
+
+    return channel[0];
+}
+
+/* Use once per function. The back edge to the VU transfer keeps the exit unpadded.
+   Keep the transfer in one statement to issue the clip read right after ST. */
+#define MODEL_WRITE_FOG_STRIP(src, dst, count, base, screen, q_value, history) \
+    do {                                                                       \
+        ModelStripVertex *vertex;                                              \
+        const GsST *texture;                                                   \
+        GsST st;                                                               \
+        s32 clip_flags;                                                        \
+        do {                                                                   \
+next_fog_vertex:                                                               \
+            vertex = (src).vert;                                               \
+            EE_PREFETCH(0, vertex + 1);                                        \
+            texture = &vertex->st;                                             \
+            (screen) = SPR_VERTEX_AT(base, vertex->vert_index);                \
+            VU0_LOAD_STRIP_POS(screen);                                        \
+            (src).st = texture;                                                \
+            st = *(src).st;                                                    \
+            (src).vert = vertex;                                               \
+            VU0_STORE_STRIP_VERTEX((dst).strip_vert);                          \
+        } while (0);                                                           \
+        (dst).strip_vert->st = st;                                             \
+        clip_flags = (screen)->pad;                                            \
+        (history) = (((history) << 1) & 7) | ((clip_flags & 0x8000) >> 15);    \
+        if ((history) != 0) {                                                  \
+            clip_flags = (dst).strip_vert->xyz[3];                             \
+            (dst).strip_vert->xyz[3] = clip_flags | 0x8000;                    \
+        }                                                                      \
+        (dst).strip_vert->q = (q_value);                                       \
+        (src).vert++;                                                          \
+        (dst).strip_vert++;                                                    \
+        if (--(count) != 0) {                                                  \
+            goto next_fog_vertex;                                              \
+        }                                                                      \
+    } while (0)
 
 /* Waits until the path-2 DMA and the GIF are idle after an image transfer (needs sdk/eeregs.h). */
 #define GS_WAIT_TRANSFER_IDLE()                                                     \

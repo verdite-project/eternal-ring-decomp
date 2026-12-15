@@ -36,5 +36,5 @@ s32 enemy_w30_a_dispatch_by_band(ActorCtrl *ctrl, void *mid_handler, void *far_h
 }
 
 void enemy_w30_a_enter_wyvern_init(ActorCtrl *ctrl) {
-    entity_w31_d_queue_step_handler(ctrl, func_00155CA8);
+    entity_w31_d_queue_step_handler(ctrl, Wyvern_Init);
 }

@@ -14,14 +14,14 @@
 void BarrierSpell_Init(Spell *spell) {
     Spell *preset;
 
-    player_render_work.aura_timer_a = 0x258;
+    player_render_work.aura_timers[AURA_BLESS] = 0x258;
     effect_w29_b_set_spell_faction(spell, 0);
     sound_ops_a_play_se_simple(0x206, 0x320050);
     preset = menu_spell_find_matching_slot(spell);
     if (preset != NULL) {
         printf("barrier redo!!\n");
         *spell = *preset;
-        player_render_work.aura_timer_a = 0x23A;
+        player_render_work.aura_timers[AURA_BLESS] = 0x23A;
         spell->timer = 2;
         preset->active = 0;
 
@@ -45,10 +45,10 @@ void BarrierSpell_Update(Spell *spell) {
     rot[3] = 1.0f;
     scale = D_00355DD0;
     color = effect_color_128_vec4;
-    if (player_render_work.aura_timer_a >= 0x23A) {
-        fade = (f32)(0x258 - player_render_work.aura_timer_a) / 30.0f;
-    } else if (player_render_work.aura_timer_a < 0x1F) {
-        fade = (f32)player_render_work.aura_timer_a / 30.0f;
+    if (player_render_work.aura_timers[AURA_BLESS] >= 0x23A) {
+        fade = (f32)(0x258 - player_render_work.aura_timers[AURA_BLESS]) / 30.0f;
+    } else if (player_render_work.aura_timers[AURA_BLESS] < 0x1F) {
+        fade = (f32)player_render_work.aura_timers[AURA_BLESS] / 30.0f;
     } else {
         fade = 1.0f;
     }
@@ -60,7 +60,7 @@ void BarrierSpell_Update(Spell *spell) {
     effect_particle_params.ctrl = 0;
     Vector_Scale(&color, &color, fade);
     Particle_Spawn(0x4A, 0xA, spell->pos, rot, &scale, &color);
-    if (player_render_work.aura_timer_a > 0) {
+    if (player_render_work.aura_timers[AURA_BLESS] > 0) {
         spell->timer = 2;
     }
 }

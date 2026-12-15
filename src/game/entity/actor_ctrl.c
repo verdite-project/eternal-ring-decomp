@@ -54,7 +54,7 @@ void Actor_InitCtrl(ActorCtrl *ctrl, ModelInstance *actor, s32 entity_id) {
     ctrl->active = 1;
     ctrl->entity_id = entity_id;
     ctrl->actor = actor;
-    ctrl->flags = 0;
+    ctrl->motion.fields.flags = 0;
     for (i = 0; (u32)i < sizeof(ctrl->voice_id); i++) {
         ctrl->voice_id[i] = 0x50;
     }
@@ -76,7 +76,7 @@ void Actor_InitCtrl(ActorCtrl *ctrl, ModelInstance *actor, s32 entity_id) {
     ctrl->sight_range = 0.0f;
     ctrl->on_update = entity_act_c_step_ctrl;
     ctrl->on_damage = effect_burst_trigger;
-    ctrl->step_mode = 0;
+    ctrl->motion.fields.step_mode = 0;
     ctrl->step_timer = 0;
     ctrl->step_state = 0;
     ctrl->spell_mark = 0;
@@ -84,7 +84,7 @@ void Actor_InitCtrl(ActorCtrl *ctrl, ModelInstance *actor, s32 entity_id) {
     ctrl->prev_step_fn = NULL;
     ctrl->on_hit_a = NULL;
     ctrl->on_hit_b = NULL;
-    ctrl->on_default_mode = NULL;
+    ctrl->on_weapon_hit = NULL;
     ctrl->on_check_guard = NULL;
     ctrl->on_in_range = NULL;
     ctrl->unk_E0 = NULL;
@@ -101,15 +101,15 @@ void Actor_InitCtrl(ActorCtrl *ctrl, ModelInstance *actor, s32 entity_id) {
     }
 
     if (data->unk_08 & 2) {
-        ctrl->flags &= ~2;
+        ctrl->motion.fields.flags &= ~2;
     } else {
-        ctrl->flags |= 2;
+        ctrl->motion.fields.flags |= 2;
     }
 
     if (data->unk_08 & 1) {
-        ctrl->flags &= ~1;
+        ctrl->motion.fields.flags &= ~1;
     } else {
-        ctrl->flags |= 1;
+        ctrl->motion.fields.flags |= 1;
     }
 
     ACTOR_WORK(ctrl, ActorWorkSpawnY)->spawn_y = info->pos[1];
@@ -158,12 +158,12 @@ void Actor_Update(ActorCtrl *ctrl) {
         ctrl->mark_expired = 1;
     }
 
-    if (ctrl->part_vals[7] > 0) {
+    if (ctrl->status_timers[7] > 0) {
         return;
     }
 
-    if (ctrl->health <= 0 && !(ctrl->flags & 0x40)) {
-        ctrl->flags |= 0x40;
+    if (ctrl->health <= 0 && !(ctrl->motion.fields.flags & 0x40)) {
+        ctrl->motion.fields.flags |= 0x40;
         ACTOR_ACTION_BITS(ctrl) |= (u64)0x8000 << 34;
         entity_w31_d_queue_step_handler(ctrl, ctrl->on_damage);
     } else if ((ctrl->unk_60 | ctrl->mark_expired) != 0 &&
@@ -187,12 +187,12 @@ void Actor_Update(ActorCtrl *ctrl) {
     }
 
     ctrl->step_timer++;
-    if (ctrl->part_vals[4] != 0) {
+    if (ctrl->status_timers[4] != 0) {
         ctrl->target_pos = ctrl->target_a;
         ctrl->target_rot = ctrl->cam_rot;
     }
 
-    actor_step_modes[ctrl->step_mode](ctrl, ctrl->actor);
+    actor_step_modes[ctrl->motion.fields.step_mode](ctrl, ctrl->actor);
     while (ctrl->actor->rot[0] > PI) {
         ctrl->actor->rot[0] -= TWO_PI;
     }

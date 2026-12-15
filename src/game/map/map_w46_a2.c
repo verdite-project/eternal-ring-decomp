@@ -11,7 +11,7 @@ void map_w46_a_flyer_init(ActorCtrl *ctrl) {
     ctrl->on_hit_b = ctrl->on_hit_a = enemy_flyer_on_hit;
     ctrl->unk_F8 = enemy_flyer_on_wake;
     ctrl->on_update = enemy_flyer_pause;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     entity_set_part_flag(ctrl->actor, 4, 2);
     entity_set_part_flag(ctrl->actor, 5, 2);
     entity_w31_d_queue_step_handler(ctrl, enemy_flyer_idle);

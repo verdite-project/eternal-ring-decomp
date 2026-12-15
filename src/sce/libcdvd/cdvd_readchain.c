@@ -21,14 +21,7 @@ typedef struct {
     int *cur_pos;
 } CdReadChainCmd;
 
-extern int ncmd_prechk(int cmd);
-extern void cd_callback(void *data);
-
-extern volatile int D_003513E0;
-extern volatile int D_003513EC;
-extern sceSifRpcClientData D_01B77300;
 extern CdReadChainCmd D_01B77480;
-extern int D_01B777C0;
 
 int sceCdReadChain(sceCdRChain *tag, sceCdRMode *mode) {
     int i;

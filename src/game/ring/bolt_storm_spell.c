@@ -29,8 +29,7 @@ void BoltStormSpell_Update(Spell *spell) {
     color = effect_color_128_vec4;
     if (spell->timer == 0xC8) {
         effect_particle_params.life = 5;
-        effect_w29_b_spawn_spell(
-                0xC, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
+        effect_w29_b_spawn_spell(0xC, spell->pos, spell->rot, spell->attack, 0);
     }
 
     if (spell->timer < 0xB9) {
@@ -44,8 +43,8 @@ void BoltStormSpell_Update(Spell *spell) {
             for (i = 0; i < 32; i++) {
                 rot[0] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 3.1415927f + -1.5707964f;
                 rot[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 6.2831855f + -3.1415927f;
-                effect_w29_b_spawn_spell(0x54, spell->pos, rot, spell->kind, spell->flags)->meta =
-                        SPELL_DEF(0x2D);
+                effect_w29_b_spawn_spell(0x54, spell->pos, rot, spell->attack, spell->flags)->meta =
+                        Spell_GetParamsInline(0x2D);
             }
 
             Sound_StopOrFadeSeSlot(spell->se_slot, 0);

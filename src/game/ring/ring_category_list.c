@@ -34,7 +34,7 @@ void RingMenu_BuildCategoryList(s32 category, s32 skip_equipped) {
             if (equipped != ring_owned_counts[i]) {
                 ring_menu_list_entries[count].slot_id = i;
                 ring_menu_list_entries[count].quantity = ring_owned_counts[i] - equipped;
-                ring_menu_list_entries[count].category = func_00166A60(i);
+                ring_menu_list_entries[count].category = RingMenu_GetCategory(i);
                 count++;
             }
         }

@@ -72,11 +72,12 @@ void model_combat_on_hit(ActorCtrl *ctrl, ModelInstance *target) {
     }
 }
 
-void model_combat_evade_check(ActorCtrl *ctrl, Spell *hit) {
+void model_combat_evade_check(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info) {
     f32 local_pos[4];
     void *handler;
     f64 abs_x;
 
+    (void)hit_info;
     handler = entity_w31_d_get_step_handler(ctrl);
     if ((handler != model_combat_idle) && (handler != model_combat_approach) &&
             (handler != model_combat_lunge) && (handler != model_combat_turn_to_attack) &&

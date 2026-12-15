@@ -30,7 +30,7 @@ void FloatOrbSpell_Fly(Spell *spell) {
     (void)rot;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    if (func_0017C738(spell, 2, 0.8f) != 0) {
+    if (Spell_CheckHits(spell, 2, 0.8f) != 0) {
         spell->timer = 0x12D;
         spell->state = 2;
         sound_ops_a_play_se_3d(0x200, 0x2B006C, spell->pos, 2560.0f);
@@ -85,7 +85,7 @@ void FloatOrbSpell_SpinRings(Spell *spell) {
     }
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
-    func_0017C738(spell, 4, 0.4f);
+    Spell_CheckHits(spell, 4, 0.4f);
     if (spell->timer >= 0x10F) {
         fade = (f32)(0x12C - spell->timer) / 30.0f;
     }

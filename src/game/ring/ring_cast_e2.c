@@ -64,7 +64,7 @@ void ring_cast_e_orbit_follow_a(Spell *spell, s32 mode) {
         break;
     case 2:
         owner = spell->owner;
-        if (owner == NULL || (owner->flags & 0x80)) {
+        if (owner == NULL || (owner->motion.fields.flags & 0x80)) {
             return;
         }
 

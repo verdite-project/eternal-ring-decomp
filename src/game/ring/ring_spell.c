@@ -10,7 +10,7 @@
 #include "game/item.h"
 
 void ring_spell_snare_hide_target(Spell *spell) {
-    tex_ops_a_select_anim_slot((s32)SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
+    ModelAnim_SelectClip(SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
 }
 
 void ring_spell_snare_release_target(Spell *spell) {

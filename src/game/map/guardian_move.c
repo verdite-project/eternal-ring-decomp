@@ -65,7 +65,7 @@ s32 Guardian_StepAndAimHead(ActorCtrl *ctrl, s32 aim_flag) {
     entity_actor_move_strafe(ctrl->actor, ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0],
             ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[1]);
     actor = ctrl->actor;
-    actor->pos[1] += ((ctrl->anchor_pos[1] + actor->height_limit) - actor->pos[1]) * blend;
+    actor->pos[1] += ((ctrl->anchor_pos[1] + actor->limits.height_limit) - actor->pos[1]) * blend;
     map_w35_i_set_track_mode(ctrl, (s8)track);
     map_w35_i_set_anim_mode(ctrl, 0, 0x14, blend);
     entity_act_h_ease_angle_toward(&ACTOR_WORK(ctrl, ActorWorkAim)->move_speed, yaw.value, 20.0f);

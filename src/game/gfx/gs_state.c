@@ -4,10 +4,75 @@
 #include "game_work.h"
 #include "game/core.h"
 #include "game/gfx.h"
-#include "include_asm.h"
 
-INCLUDE_ASM(func_00110588);
-INCLUDE_ASM(func_00110678);
+void GsState_SetStageDefaults(void) {
+    GsAdCursor p;
+    GsAdPair *pairs;
+    s32 red;
+    s32 green;
+    s32 blue;
+
+    p.word = gs_stage_state_packet;
+    *p.word++ = 0x8007;
+    *p.word++ = 0x10004000;
+    *p.word++ = 0xE;
+    *p.word++ = 0;
+    pairs = p.pair;
+    pairs[0].data = 0;
+    pairs[0].reg = GS_REG_PABE;
+    pairs[1].data = 0xA;
+    pairs[1].reg = GS_REG_ALPHA_1;
+    pairs += 2;
+    p.pair = pairs;
+    p.pair[0].data = 0;
+    p.pair[0].reg = GS_REG_PABE;
+    p.pair[1].data = 0x44;
+    p.pair[1].reg = GS_REG_ALPHA_2;
+    pairs = p.pair + 2;
+    pairs[0].data = 0x70FF5;
+    pairs[0].reg = GS_REG_TEST_1;
+    pairs[1].data = 0x70FF5;
+    pairs[1].reg = GS_REG_TEST_2;
+    red = stage_control->settings.fog_red;
+    green = stage_control->settings.fog_green;
+    blue = stage_control->settings.fog_blue;
+    pairs[2].data = (s64)red | ((s64)green << 8) | ((s64)blue << 16);
+    pairs[2].reg = GS_REG_FOGCOL;
+    p.pair = pairs + 3;
+    GifDma_SendChainWithTag((uptr)gs_stage_state_packet, (p.word - gs_stage_state_packet) / 4);
+}
+
+void GsState_SetBlackFogDefaults(void) {
+    GsAdCursor p;
+    GsAdPair *pairs;
+
+    p.word = gs_black_fog_state_packet;
+    *p.word++ = 0x8007;
+    *p.word++ = 0x10004000;
+    *p.word++ = 0xE;
+    *p.word++ = 0;
+    pairs = p.pair;
+    pairs[0].data = 0;
+    pairs[0].reg = GS_REG_PABE;
+    pairs[1].data = 0x48;
+    pairs[1].reg = GS_REG_ALPHA_1;
+    pairs += 2;
+    p.pair = pairs;
+    p.pair[0].data = 0;
+    p.pair[0].reg = GS_REG_PABE;
+    p.pair[1].data = 0x48;
+    p.pair[1].reg = GS_REG_ALPHA_2;
+    pairs = p.pair + 2;
+    pairs[0].data = 0x70FF5;
+    pairs[0].reg = GS_REG_TEST_1;
+    pairs[1].data = 0x71FF1;
+    pairs[1].reg = GS_REG_TEST_2;
+    pairs[2].data = 0;
+    pairs[2].reg = GS_REG_FOGCOL;
+    p.pair = pairs + 3;
+    GifDma_SendChainWithTag(
+            (uptr)gs_black_fog_state_packet, (p.word - gs_black_fog_state_packet) / 4);
+}
 
 void GsState_SetAlpha(s32 a, s32 b, s32 c, s32 d, s32 fix, s32 context) {
     GsAdCursor p;

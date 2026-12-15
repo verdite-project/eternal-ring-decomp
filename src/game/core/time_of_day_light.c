@@ -53,7 +53,7 @@ void TimeOfDay_UpdateLight(void) {
     game_clock_state.minute = frames / 60 % 60;
     game_clock_state.hour = (frames / 3600 + 12) % 24;
     game_clock_state.day = (frames + 43200) / 86400;
-    if (stage_control->time_of_day_light == 0) {
+    if (stage_control->settings.time_of_day_light == 0) {
         return;
     }
 
@@ -103,11 +103,11 @@ void TimeOfDay_UpdateLight(void) {
     Vector_Scale(light[1], light[1], 0.25f);
     Vector_Scale(light[2], light[2], 0.25f);
     sceVu0CopyMatrix(D_001F5880.m, light);
-    stage_control->fog.fog_near = D_001FF318[0] * ((0.5f - sky[0]) * 5.0f + 1.0f);
+    stage_control->settings.fog_near = D_001FF318[0] * ((0.5f - sky[0]) * 5.0f + 1.0f);
     fog[0] = sky[0] * stage_fog_color[0];
     fog[1] = sky[1] * stage_fog_color[1];
     fog[2] = sky[2] * stage_fog_color[2];
-    Vector_CopyQuadword(&stage_control->fog.red, fog);
+    Vector_CopyQuadword(&stage_control->settings.fog_red, fog);
     game_dbuff_clear_rgbaq[0] = FOG_CLEAR_RGBAQ(fog);
     game_dbuff_clear_rgbaq[DBUFF_CLEAR1_RGBAQ] = FOG_CLEAR_RGBAQ(fog);
     game_dbuff_context2_clear_rgbaq[0] = FOG_CLEAR_RGBAQ(fog);

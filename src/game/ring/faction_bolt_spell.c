@@ -14,9 +14,7 @@
 void func_001B2EC0(Spell *spell) {
     if (spell->timer == 0xA) {
         effect_particle_params.life = 4;
-        /* the element values go on to the cast effect in place of a kind */
-        effect_w29_b_spawn_spell(
-                0xE, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
+        effect_w29_b_spawn_spell(0xE, spell->pos, spell->rot, spell->attack, 0);
     }
 
     if (spell->timer < 2) {
@@ -41,7 +39,7 @@ void func_001B2F50(Spell *spell) {
     color = D_00356130;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    if (func_0017C738(spell, 2, 1.0f) != 0) {
+    if (Spell_CheckHits(spell, 2, 1.0f) != 0) {
         spell->timer = 0x3D;
         spell->state = 2;
         sound_ops_a_play_se_3d(0x1776, 0x3C006C, spell->pos, 2560.0f);

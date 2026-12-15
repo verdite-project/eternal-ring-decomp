@@ -4,17 +4,19 @@
 #include "actor.h"
 #include "game/entity.h"
 
-s32 entity_act_e_debug_enter_cam(ActorCtrl *ctrl) {
+s32 ActorDebug_OnWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage) {
+    (void)damage;
     if (!Actor_ResyncPeers(ctrl)) {
-        return 0;
+        return WEAPON_HIT_IGNORE;
     }
 
     entity_w31_d_queue_step_handler(ctrl, ActorDebug_PlaceAtCamera);
 
-    return 1;
+    return WEAPON_HIT_DAMAGE;
 }
 
-s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, EntityActEHitInfo *hit) {
+s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info) {
+    (void)hit_info;
     if (((hit->flags >> 8) & 3) == 2) {
         return 0;
     }

@@ -9,7 +9,7 @@ void entity_patrol_init(ActorCtrl *ctrl) {
     ModelInstance *actor;
 
     ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 0;
-    ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action = NULL;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->link.target_pos = NULL;
     if (entity_act_d_has_parent_id(ctrl, ctrl->entity_id) != 0) {
         ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl = ctrl->parent;
     } else if (entity_w41_b_has_entity_id(ctrl->child, ctrl->entity_id) != 0) {
@@ -23,8 +23,8 @@ void entity_patrol_init(ActorCtrl *ctrl) {
     ctrl->on_update = enemy_act_c_update_linked;
     ctrl->on_hit_b = ctrl->on_hit_a = enemy_act_c_on_hit;
     ctrl->unk_F8 = enemy_act_c_on_state_change;
-    if (actor->clip_dist == 0.0f) {
-        actor->clip_dist = 2000.0f;
+    if (actor->limits.clip_dist == 0.0f) {
+        actor->limits.clip_dist = 2000.0f;
     }
 
     entity_w31_d_queue_step_handler(ctrl, enemy_act_c_init);

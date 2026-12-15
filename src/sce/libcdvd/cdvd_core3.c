@@ -4,14 +4,7 @@
 #include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
-extern int ncmd_prechk(int cmd);
-
-extern volatile int D_003513E0;
-extern volatile int D_003513EC;
-extern sceSifRpcClientData D_01B77300;
 extern int D_01B78010;
-
-extern void cd_callback(void *data);
 
 int sceCdSeek(int lsn) {
     if (sceCdNcmdDiskReady() == 6) {

@@ -1,13 +1,12 @@
-/* Debug guard printf helper. */
 #include "common.h"
-#include "core/game_sys.h"
 #include "game/core.h"
+#include "sdk/stdio.h"
 
-s32 stage_debug_guard_log(s32 code, s32 result_val) {
-    if (System_GuardCheckStubA() != 0) {
-        printf(D_0035B950, code);
-        printf(D_003541F0);
+void *Stage_CheckArrayFile(const char *filename, void *buffer) {
+    if (System_GuardCheckStubA(filename, buffer) != 0) {
+        printf("%s\n", filename);
+        printf("Cannot Read ARRAY File\n");
     }
 
-    return result_val;
+    return buffer;
 }

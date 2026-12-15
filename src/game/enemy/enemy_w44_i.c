@@ -14,7 +14,7 @@ s32 enemy_w44_i_count_active_spawns(ActorCtrl *ctrl) {
     if (child != NULL) {
         do {
             if (entity_w41_b_has_entity_id(child, 0x30) != 0) {
-                if (!(child->flags & 0x80)) {
+                if (!(child->motion.fields.flags & 0x80)) {
                     count++;
                 }
             }
@@ -30,7 +30,8 @@ void enemy_w44_i_deactivate_spawns(ActorCtrl *ctrl) {
     ActorCtrl *child;
 
     for (child = ctrl->child; child != NULL; child = child->sibling) {
-        if ((entity_w41_b_has_entity_id(child, 0x30) != 0) && !(child->flags & 0x80)) {
+        if ((entity_w41_b_has_entity_id(child, 0x30) != 0) &&
+                !(child->motion.fields.flags & 0x80)) {
             entity_free_voice(child, 0);
             entity_act_e_deactivate(child);
         }

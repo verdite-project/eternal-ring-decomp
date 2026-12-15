@@ -56,7 +56,7 @@ void player_flyer_hover_attack(ActorCtrl *ctrl, ModelInstance *target) {
             next_sub = ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer - 1;
             ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer = next_sub;
             if (next_sub < 0) {
-                func_0012C360(ctrl, 0x87, 0, target->pos, target->rot);
+                Actor_SpawnSpell(ctrl, 0x87, 0, target->pos, target->rot);
                 ACTOR_WORK(ctrl, ActorWorkAim)->sub_timer = entity_rand_range(9, 15);
                 ACTOR_WORK(ctrl, ActorWorkAim)->action_timer -= 1;
             }

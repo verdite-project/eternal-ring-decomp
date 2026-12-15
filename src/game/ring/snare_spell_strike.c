@@ -47,7 +47,7 @@ void SnareSpell_Strike(Spell *spell) {
 
     if (spell->timer == 0x69) {
         Vector_Copy(effect_last_spawn_pos, spell->pos);
-        hit = func_0017C738(spell, 4, 3.0f);
+        hit = Spell_CheckHits(spell, 4, 3.0f);
         if (hit != 0 && (hit & 0x201)) {
             sound_ops_a_play_se_3d(0x216, 0x340070, spell->pos, 2560.0f);
         }

@@ -9,7 +9,7 @@ void GamePad_Update(void) {
 
     mode = Pad_GetMode(0, 0);
     player_render_work.pad_mode = mode;
-    if (game_work_state.unk_26C == 0) {
+    if (game_work_state.ring_menu_open_timer == 0) {
         if (game_work_state.pressure_mode != 0) {
             if (mode == PAD_MODE_DIGITAL) {
                 Pad_RequestAnalog(0, 0, 0);

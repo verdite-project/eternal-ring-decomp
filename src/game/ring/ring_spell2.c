@@ -23,7 +23,7 @@ void ring_spell_snare_fade(Spell *spell) {
 }
 
 void ring_spell_snare_hide_actor(Spell *spell) {
-    tex_ops_a_select_anim_slot((s32)SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
+    ModelAnim_SelectClip(SPELL_WORK(spell, SpellWorkMove)->active_slot->model, 0);
 }
 
 void ring_spell_snare_show_actor(Spell *spell) {

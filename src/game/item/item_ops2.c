@@ -17,5 +17,5 @@ void Sound_InitAudioSystem(void) {
     SoundDriver_EnableOutput();
     FlushCache(0);
     sceGsSyncV(0);
-    D_0035C1D0 = 0;
+    voice_stream_located = 0;
 }

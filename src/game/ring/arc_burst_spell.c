@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
 #include "game/core.h"
@@ -32,7 +31,7 @@ void ArcBurstSpell_Fly(Spell *spell) {
     pos_b[3] = 1.0f;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    hit = func_0017C738(spell, 2, 1.0f);
+    hit = Spell_CheckHits(spell, 2, 1.0f);
     if (hit != 0) {
         target = spell->target;
         if (((spell->flags & 0x300) >> 8) == 2 || ring_act_check_target_timeout(spell) == 0 ||
@@ -79,7 +78,67 @@ void ArcBurstSpell_Fly(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_00187150);
+void ArcBurstSpell_Gather(Spell *spell) {
+    f32 rot[4];
+    f32 pos_a[4];
+    f32 pos_b[4];
+    Vec4 scale;
+    ActorCtrl *target;
+    f32 radius;
+    f32 center_y;
+    f32 alpha;
+    s32 i;
+
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    memset(pos_a, 0, sizeof(pos_a));
+    pos_a[3] = 1.0f;
+    memset(pos_b, 0, sizeof(pos_b));
+    pos_b[3] = 1.0f;
+    target = spell->target;
+    scale = effect_scale_one_vec4;
+    effect_w33_c_follow_target_center(spell);
+    rot[0] = PI - (rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+    rot[1] = PI - (rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+    rot[2] = PI - (rand() & 0xFFFF) * (1.0f / 65536.0f) * TWO_PI;
+    if (spell->timer > 150) {
+        if (target == NULL) {
+            spell->timer = 30;
+
+            return;
+        }
+
+        center_y = target->actor->pos[1] - target->actor->height * 0.5f;
+        spell->pos[0] += (target->actor->pos[0] - spell->pos[0]) / (f32)(spell->timer - 150);
+        spell->pos[1] += (center_y - spell->pos[1]) / (f32)(spell->timer - 150);
+        spell->pos[2] += (target->actor->pos[2] - spell->pos[2]) / (f32)(spell->timer - 150);
+        radius = (f32)(spell->timer - 150) * 32.0f / 60.0f;
+        scale.vec[0] = (SPELL_WORK(spell, SpellWorkWave)->max_height - 0.5f) * 4.0f *
+                               ((f32)(210 - spell->timer) / 60.0f) +
+                       2.0f;
+        scale.vec[1] = (f32)(spell->timer - 150) / 60.0f * 0.875f;
+        alpha = 128.0f - (f32)(210 - spell->timer) * 112.0f / 60.0f;
+        Spell_OrbitPointPair(spell, pos_a, pos_b, radius);
+        func_0019D380(pos_a, rot, scale.vec, alpha);
+        func_0019D380(pos_b, rot, scale.vec, alpha);
+    } else if (spell->timer < 30) {
+        spell->timer = 61;
+        spell->state = 3;
+    } else {
+        alpha = 32.0f;
+        scale.vec[0] = SPELL_WORK(spell, SpellWorkWave)->max_height * 4.0f;
+        scale.vec[1] = 0.0f;
+        func_0019D380(spell->pos, rot, scale.vec, alpha);
+        func_0019D380(spell->pos, rot, scale.vec, alpha);
+        for (i = 0; i < 3; i++) {
+            ring_act_spawn_random_arc(spell, SPELL_WORK(spell, SpellWorkWave)->max_height);
+        }
+
+        if (rand() % 100 > 80) {
+            sound_ops_a_play_se_3d(0x20A, 0x3C0040, spell->pos, 2560.0f);
+        }
+    }
+}
 
 void ArcBurstSpell_Strike(Spell *spell) {
     f32 pos[4];
@@ -172,4 +231,62 @@ void ArcBurstSpell_Strike(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_00187BD8);
+void ArcBurstSpell_Burst(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    s32 i;
+    f32 zero;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    scale = effect_scale_one_vec4;
+    color = effect_color_128_vec4;
+    rot[3] = 1.0f;
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    Spell_CheckHits(spell, 2, 1.0f);
+    sound_ops_a_play_se_3d(0x208, 0x430040, spell->pos, 2560.0f);
+    effect_particle_params.life = 20;
+    effect_particle_params.fade = 10;
+    effect_particle_params.ctrl = 0;
+    effect_particle_extra.color[0] = 128.0f;
+    effect_particle_extra.color[2] = 96.0f;
+    effect_particle_extra.color[1] = 96.0f;
+    color.vec[0] = 192.0f;
+    color.vec[2] = 144.0f;
+    color.vec[1] = 144.0f;
+    for (i = 0; i < 16; i++) {
+        scale.vec[0] = scale.vec[1] = scale.vec[2] =
+                (rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.25f + 0.1f;
+        effect_particle_extra.unk_00 = (rand() & 0xFFFF) * (1.0f / 65536.0f) * 6.0f + 2.0f;
+        effect_particle_extra.unk_04 =
+                effect_particle_extra.unk_00 * -0.25f / effect_particle_params.life;
+        rot[2] = i * TWO_PI * 0.0625f;
+        Particle_Spawn(0x25, 0xC, spell->pos, rot, &scale, &color);
+    }
+
+    effect_particle_extra.unk_10 = 0.0f;
+    effect_particle_params.life = 8;
+    effect_particle_params.fade = 4;
+    effect_particle_params.ctrl = 0;
+    effect_particle_extra.color[0] = 160.0f;
+    effect_particle_extra.color[1] = 176.0f;
+    effect_particle_extra.color[2] = 192.0f;
+    zero = effect_particle_extra.unk_10;
+    rot[0] = rot[1] = rot[2] = zero;
+    scale.vec[0] = zero;
+    color.vec[0] = 64.0f;
+    color.vec[1] = 64.0f;
+    color.vec[2] = 96.0f;
+    rot[3] = 1.0f;
+    scale.vec[1] = 2.5f;
+    Particle_Spawn(0x17, 0x10, spell->pos, rot, &scale, &color);
+    scale.vec[0] = zero;
+    scale.vec[1] = 4.0f;
+    Particle_Spawn(0x22, 0x10, spell->pos, rot, &scale, &color);
+    scale.vec[0] = zero;
+    scale.vec[1] = 3.5f;
+    Particle_Spawn(0x17, 0x10, spell->pos, rot, &scale, &color);
+}

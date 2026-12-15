@@ -2,12 +2,10 @@
 #include "common.h"
 #include "model/model_behav.h"
 #include "actor.h"
+#include "game/gfx.h"
 #include "game/model.h"
 #include "game/math.h"
 #include "game/effect.h"
-
-// match: arg1 is s32 bone index (0x1D, 0x1A) in retail call sites
-extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 
 void model_behav_sentinel_on_death(ActorCtrl *ctrl, ModelInstance *target) {
     if (ctrl->step_state == 0) {
@@ -22,8 +20,8 @@ void model_behav_calc_beam_origin(f32 *out_pos, ModelInstance *actor) {
     f32 bone_a[4];
     f32 bone_b[4];
 
-    func_00113C30(actor, 0x1D, bone_a);
-    func_00113C30(actor, 0x1A, bone_b);
+    Model_FindFirstMarkerPosition(actor, 0x1D, bone_a);
+    Model_FindFirstMarkerPosition(actor, 0x1A, bone_b);
     Vector_Add(out_pos, bone_a, bone_b);
     out_pos[0] *= 0.5f;
     out_pos[1] *= 0.5f;

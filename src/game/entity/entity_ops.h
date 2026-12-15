@@ -7,7 +7,6 @@
 #include "game/debug.h"
 
 void debug_tune_f32_default(DebugTuneF32 *entries, s32 count);
-s32 func_0012C208(ActorCtrl *slot, s32 mode);
 
 extern char D_0035B9A0[];
 #endif

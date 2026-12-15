@@ -12,6 +12,4 @@ extern ModelInstance *stage_model_slots;
 extern ModelInstance *stage_prop_model_slots;
 extern ModelInstance *stage_actor_model_slots;
 extern TexOpsCCallback model_slot_callbacks[];
-
-extern void Vu0_ApplyMatrixNoTranslate(f32 *dst, void *matrix, f32 *vec);
 #endif

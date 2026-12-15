@@ -73,7 +73,7 @@ s32 Sound_StartSeVoice(void) {
             slot->pos = se_voice_scratch_ptr->pos;
         }
 
-        slot->volume = Sound_ScaleSeVolume(func_001768F0(
+        slot->volume = Sound_ScaleSeVolume(Sound_ComputeSpatialMix(
                 &game_camera, slot->pos, se_voice_scratch_ptr->range, slot->sound_id, &spatial));
         slot->pan = spatial.pan;
         slot->bend = spatial.bend;
@@ -102,8 +102,8 @@ s32 Sound_StartSeVoice(void) {
         }
 
         slot->range = se_voice_scratch_ptr->range;
-        slot->volume = Sound_ScaleSeVolume(
-                func_001768F0(&game_camera, slot->pos, slot->range, slot->sound_id, &spatial));
+        slot->volume = Sound_ScaleSeVolume(Sound_ComputeSpatialMix(
+                &game_camera, slot->pos, slot->range, slot->sound_id, &spatial));
         slot->pan = spatial.pan;
         slot->bend = spatial.bend;
         slot->note_key = SoundDriver_NoteOn(index, slot->pitch, 0, slot->channel, slot->program,

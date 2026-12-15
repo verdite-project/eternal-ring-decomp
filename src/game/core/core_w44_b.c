@@ -12,8 +12,9 @@ void core_w44_b_init_stage_resources(void) {
     RingDef *entry;
 
     if (player_render_work.accessory_id != 0) {
-        item_w29_c_load_stage_data(D_0035B864, player_render_work.accessory_id);
-        item_w29_c_init_stage_model(&D_00204360, D_0035B864, player_render_work.accessory_id);
+        item_w29_c_load_stage_data(equipped_model_buf, player_render_work.accessory_id);
+        item_w29_c_init_stage_model(
+                &equipped_weapon_model, equipped_model_buf, player_render_work.accessory_id);
     }
 
     Texture_UploadTable(tex_table_base_ptr, 1);

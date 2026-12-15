@@ -74,7 +74,7 @@ void ArcBolt_Update(Spell *spell) {
 
             effect_particle_extra.color[1] = length;
             ring_act_steer_target(spell, &effect_particle_extra);
-            effect_w29_b_spawn_spell(0x12, spell->pos, spell->rot, spell->kind, spell->flags)
+            effect_w29_b_spawn_spell(0x12, spell->pos, spell->rot, spell->attack, spell->flags)
                     ->meta = spell->meta;
         }
     }

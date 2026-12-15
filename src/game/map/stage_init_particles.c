@@ -46,11 +46,11 @@ void func_00125EA0(void) {
 
     (void)unused;
     model = &stage_model_slots[1];
-    memory_arena->primary_base = func_001139C8(memory_arena->primary_base, model);
+    memory_arena->primary_base = Model_CopyDrawPacket(memory_arena->primary_base, model);
     func_00115AC8(model, model->alt_packet_end);
     model = &stage_model_slots[2];
     core_w29_a_set_packet_prim_bits(model, model->omd_packet_end, 0x3C0000);
-    memory_arena->primary_base = func_001139C8(memory_arena->primary_base, model);
+    memory_arena->primary_base = Model_CopyDrawPacket(memory_arena->primary_base, model);
 }
 
 void func_00125F18(void) {

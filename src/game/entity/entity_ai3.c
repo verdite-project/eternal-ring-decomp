@@ -1,79 +1,10 @@
-/* Entity sentinel hit/death callbacks, aiming helpers, and caster init/idle. */
+/* Target aiming and caster behaviour. */
 #include "common.h"
 #include "entity/entity_ai.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/math.h"
 #include "game/enemy.h"
-
-s32 entity_sentinel_check_owner_hit(ActorCtrl *ctrl, EntityAiHitInfo *hit) {
-    ActorCtrl *cur;
-
-    if (entity_w41_b_has_entity_id(ctrl->parent, 0x2E) == 0) {
-        return 1;
-    }
-
-    if (hit->owner == ctrl->parent) {
-        return 2;
-    }
-
-    cur = ctrl->parent->child;
-    while (cur != NULL) {
-        if (entity_w41_b_has_entity_id(cur, 0x30) != 0 && hit->owner == cur) {
-            return 2;
-        }
-
-        cur = cur->sibling;
-    }
-
-    return 1;
-}
-
-void entity_sentinel_on_hit(ActorCtrl *ctrl) {
-    if (ctrl->step_state == 0) {
-        ctrl->wait_timer = 0x1E;
-        ctrl->step_state++;
-    }
-
-    ctrl->velocity[1] += 0.5f;
-    if (ctrl->step_timer > ctrl->wait_timer) {
-        entity_w31_d_queue_step_handler(ctrl, entity_sentinel_idle_or_attack);
-    }
-}
-
-void entity_sentinel_on_die(ActorCtrl *ctrl, ModelInstance *actor) {
-    f32 progress;
-    f32 scale;
-
-    if (ctrl->step_state == 0) {
-        entity_free_voice(ctrl, 0);
-        ctrl->step_state++;
-    }
-
-    progress = entity_act_d_sin_quarter_turn(ctrl->step_timer, 0x78);
-    scale = 1.0f - progress;
-    actor->scale[2] = scale;
-    actor->scale[1] = scale;
-    actor->scale[0] = scale;
-    if (0.99f <= progress) {
-        entity_act_e_deactivate(ctrl);
-    }
-}
-
-void entity_ai_set_sub_action(ActorCtrl *ctrl, EntityAiSubActionFn action_fn) {
-    ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action = action_fn;
-    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[6] = 0;
-    ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[5] = 0;
-}
-
-void entity_sentinel_advance_offset(ActorCtrl *ctrl) {
-    s32 idx;
-
-    idx = (ACTOR_WORK(ctrl, ActorWorkLinked)->track_target + 1) & 3;
-    ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = idx;
-    ACTOR_WORK(ctrl, ActorWorkLinked)->offset_x = D_003302F0[idx].x;
-    ACTOR_WORK(ctrl, ActorWorkLinked)->offset_y = D_003302F0[idx].y;
-}
 
 void entity_ai_aim_at_target(ActorCtrl *ctrl, ModelInstance *actor, f32 turn_rate) {
     f32 mat[4][4];

@@ -5,14 +5,5 @@
 #include "common.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x08]; /* 0x00 */
-    void *owner; /* 0x08 */
-    u8 pad_0C[0x44]; /* 0x0C */
-    f32 hit_pos[4]; /* 0x50 */
-} MapW35JHit;
-
-void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, MapW35JHit *hit);
-
 extern f32 D_0035BCF4;
 #endif

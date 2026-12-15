@@ -42,7 +42,7 @@ void Orb_FireVolley(ActorCtrl *ctrl, ModelInstance *actor) {
             rot[1] = yaw;
             rot[2] = 0.0f;
             rot[3] = 0.0f;
-            func_0012C360(ctrl, 0xAA, 1, pos, rot);
+            Actor_SpawnSpell(ctrl, 0xAA, 1, pos, rot);
             ACTOR_WORK(ctrl, ActorWorkOrb)->aim_yaw =
                     yaw + entity_act_h_rand_signed_range_f32(0.5235988f, PI);
             if (--ACTOR_WORK(ctrl, ActorWorkOrb)->shots_left > 0) {

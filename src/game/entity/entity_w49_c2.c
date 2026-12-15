@@ -1,10 +1,9 @@
-/* Entity controller array initialization, hierarchy linking, and initial step dispatch (0x001316A8 - 0x001318A0). */
 #include "common.h"
-#include "entity/entity_w49_c.h"
 #include "actor.h"
+#include "game/core.h"
 #include "game/entity.h"
 
-void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors) {
+void Actor_InitStageControllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors) {
     s32 i;
     ActorCtrl *ctrl;
     ModelInstance *actor;
@@ -26,7 +25,7 @@ void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *a
             if ((stage_entity_spawn_flags[current_stage_id][i / 8] >> (i % 8)) & 1) {
                 ctrl->unk_6A = 0;
                 ctrl->health = 0;
-                ctrl->flags |= 0x80;
+                ctrl->motion.fields.flags |= 0x80;
                 actor->flags |= 4;
                 ctrl->active = 0;
             }
@@ -52,7 +51,7 @@ void entity_w49_c_init_controllers(s32 count, ActorCtrl *ctrls, ModelInstance *a
 
     ctrl = ctrls;
     for (i = 0; i < count; i++, ctrl++) {
-        if (!(ctrl->flags & 0x80)) {
+        if (!(ctrl->motion.fields.flags & 0x80)) {
             entity_w31_d_call_step_handler(ctrl, entity_start_steps[ctrl->entity_id]);
         }
     }

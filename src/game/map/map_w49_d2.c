@@ -14,8 +14,8 @@ void map_w49_d_stalker_init(ActorCtrl *ctrl) {
     ctrl->on_damage = map_stalker_on_die;
     ctrl->on_update = map_stalker_cleanup;
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 3, 0xC, 2);
-    if (ctrl->actor->clip_dist == 0.0f) {
-        ctrl->actor->clip_dist = 500.0f;
+    if (ctrl->actor->limits.clip_dist == 0.0f) {
+        ctrl->actor->limits.clip_dist = 500.0f;
     }
 
     ACTOR_AUX(ctrl, ActorAuxEvent)->move_slot = 0x50;

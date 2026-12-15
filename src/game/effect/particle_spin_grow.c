@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "particle.h"
 #include "game/effect.h"
 
@@ -205,4 +204,29 @@ void Particle_UpdateGrowRoll(Particle *particle) {
     }
 }
 
-INCLUDE_ASM(func_0015A6E0);
+static inline u16 Model_FindActivePartInline(ModelInstance *model) {
+    s32 i;
+
+    for (i = 0; i < model->part_count; i++) {
+        if (model->bones[i].hidden == 1) {
+            return i;
+        }
+    }
+
+    return 0x270F;
+}
+
+void Particle_InitPartCycleFlipPitch(Particle *particle) {
+    s32 part;
+
+    particle->sub_state = 0;
+    particle->timer = particle->duration;
+    Model_NumberPartsInline(particle->model);
+    part = Model_FindActivePartInline(particle->model);
+    PARTICLE_WORK(particle, ParticleWorkPartCycle)->part = part;
+    if (part == 0x270F) {
+        particle->active = 0;
+    } else {
+        particle->rot[0] = -particle->rot[0];
+    }
+}

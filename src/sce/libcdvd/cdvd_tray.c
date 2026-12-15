@@ -18,7 +18,7 @@ int sceCdTrayReq(int param, unsigned int *traychk) {
     D_01B78580[0] = param;
     sceSifWriteBackDCache(D_01B78580, 4);
     if (sceSifCallRpc(&_sceCd_cd_scmd, 5, 0, D_01B78580, 4, _sceCd_scmdrdata, 8, 0, 0) < 0) {
-        SignalSema(*(volatile int *)&_sceCd_scmd_semid);
+        SignalSema(_sceCd_scmd_semid);
 
         return -1;
     }
@@ -28,7 +28,7 @@ int sceCdTrayReq(int param, unsigned int *traychk) {
     }
 
     ret = *(int *)((int)_sceCd_scmdrdata | 0x20000000);
-    SignalSema(*(volatile int *)&_sceCd_scmd_semid);
+    SignalSema(_sceCd_scmd_semid);
 
     return ret;
 }

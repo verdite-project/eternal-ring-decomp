@@ -58,8 +58,8 @@ void script_behav_init_guard(ActorCtrl *ctrl) {
     ctrl->on_hit_a = script_behav_guard_on_hit;
     ctrl->on_hit_b = script_behav_guard_on_hit;
     ctrl->on_damage = script_behav_guard_on_damage;
-    if (actor->clip_dist == 0.0f) {
-        actor->clip_dist = 3000.0f;
+    if (actor->limits.clip_dist == 0.0f) {
+        actor->limits.clip_dist = 3000.0f;
     }
 
     ACTOR_AUX(ctrl, ActorAuxEvent)->move_slot = (s8)D_0035BABC;

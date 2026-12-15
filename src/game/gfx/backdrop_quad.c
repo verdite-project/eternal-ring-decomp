@@ -4,8 +4,6 @@
 #include "gfx/sprite_draw.h"
 #include "game/gfx.h"
 
-extern void func_00108518(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
-
 static f32 backdrop_scroll_x;
 static f32 backdrop_scroll_y;
 static f32 backdrop_scroll_z;
@@ -31,7 +29,7 @@ void Backdrop_DrawSkyQuad(void) {
     verts[1].pos_z = 0xFFFFFF;
     verts[0].pad = 0;
     verts[1].pad = 0;
-    func_00108518(color, verts, 0x8007F405E1313840ULL, tex_uv, 0x304B4000U);
+    GifPrim_DrawTexturedSprite(color, verts, 0x8007F405E1313840ULL, tex_uv, 0x304B4000U);
 }
 
 void Backdrop_DrawHorizonBand(void) {
@@ -62,7 +60,7 @@ void Backdrop_DrawHorizonBand(void) {
         verts[1].pos_y = 0x8100;
         verts[1].pos_z = 0x10;
         verts[1].pad = 0;
-        func_00108518(color, verts, 0x8007680629341A40ULL, tex_uv, 0x304B4000U);
+        GifPrim_DrawTexturedSprite(color, verts, 0x8007680629341A40ULL, tex_uv, 0x304B4000U);
         base_x = next_x;
     }
 }
@@ -94,6 +92,6 @@ void Backdrop_DrawDepthFogLayers(void) {
         verts[1].pos_y = 0x8A00;
         verts[1].pos_z = depth;
         verts[1].pad = 0;
-        func_00108A18(color, verts, 0x21234000U);
+        GifPrim_DrawSolidSprite(color, verts, 0x21234000U);
     } while (layer < 0x20);
 }

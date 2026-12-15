@@ -16,9 +16,7 @@
 void HoverOrbSpell_Charge(Spell *spell) {
     if (spell->timer == 0xA) {
         effect_particle_params.life = 0;
-        /* the element values go on to the cast effect in place of a kind */
-        effect_w29_b_spawn_spell(
-                0xE, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
+        effect_w29_b_spawn_spell(0xE, spell->pos, spell->rot, spell->attack, 0);
     }
 
     if (spell->timer < 2) {
@@ -104,7 +102,7 @@ void HoverOrbSpell_Hover(Spell *spell) {
         rot[0] = zero;
         rot[2] = (game_frame_counter & 0x7F) * (1.0f / 128.0f) * TWO_PI;
         Particle_Spawn(0x1F, 0xA, spell->pos, rot, scale.vec, color.vec);
-        if (func_0017C738(spell, 2, 1.0f) != 0) {
+        if (Spell_CheckHits(spell, 2, 1.0f) != 0) {
             spell->state = 2;
             spell->timer = 0x3D;
         }
@@ -172,10 +170,10 @@ void HoverOrbSpell_Land(Spell *spell) {
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     if (spell->timer >= 0x1F) {
-        func_0017C738(spell, 4, 1.0f);
+        Spell_CheckHits(spell, 4, 1.0f);
     }
 
     func_0019D808(spell);
-    func_0019DD48(spell);
+    HoverOrbSpell_EmitSpirals(spell);
     func_0019E038(spell);
 }

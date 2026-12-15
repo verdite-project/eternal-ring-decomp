@@ -29,7 +29,7 @@ void ClusterSpell_Update(Spell *spell) {
     (void)color;
     if (spell->timer < 6) {
         Vector_Copy(effect_last_spawn_pos, spell->pos);
-        func_0017C738(spell, 4, 1.0f);
+        Spell_CheckHits(spell, 4, 1.0f);
     }
 
     if (spell->timer == 0xB) {

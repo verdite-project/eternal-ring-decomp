@@ -4,11 +4,8 @@
 #include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
-extern int D_003513F4;
 extern sceSifRpcClientData D_01B770E0;
 extern int D_01B77108;
-
-extern void cd_callback(void *data);
 
 int PowerOffCB(void) {
     int i;

@@ -5,12 +5,12 @@
 #include "game/enemy.h"
 
 s32 enemy_w48_f_set_linked_progress(ActorCtrl *ctrl, f32 value) {
-    BoneFxHandle *link = ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action;
+    BoneFxHandle *link = ACTOR_WORK(ctrl, ActorWorkLinked)->link.effect;
 
     if (link != NULL) {
         link->unk_4C = value;
         if (1.0f <= value) {
-            ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action = NULL;
+            ACTOR_WORK(ctrl, ActorWorkLinked)->link.effect = NULL;
 
             return 1;
         }

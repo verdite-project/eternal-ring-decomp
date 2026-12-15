@@ -74,6 +74,7 @@ void model_behav_sentinel_on_death(ActorCtrl *ctrl, ModelInstance *target);
 void model_behav_update_beam_pos(ActorCtrl *ctrl);
 f32 model_behav_get_beam_alpha(ActorCtrl *ctrl);
 s32 model_behav_step_wing_flap(ActorCtrl *ctrl);
+s32 Actor_ResolveWeaponPush(ActorCtrl *ctrl, ModelDamageInfo *damage);
 s32 model_combat_can_attack(ActorCtrl *ctrl, ModelInstance *target);
 f32 model_combat_apply_push(ActorCtrl *ctrl, ModelInstance *target, f32 scale);
 f32 model_combat_step_push(ActorCtrl *ctrl, f32 scale);
@@ -136,5 +137,5 @@ void model_w46_i_sentinel_on_alert(ActorCtrl *ctrl);
 s32 model_w46_i_sentinel_set_beam_alpha(ActorCtrl *ctrl, f32 alpha);
 void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target);
 s32 model_w48_d_can_dodge_or_turn(ActorCtrl *ctrl, ModelInstance *target, s32 should_turn);
-void model_combat_evade_check(ActorCtrl *ctrl, Spell *hit);
+void model_combat_evade_check(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info);
 #endif

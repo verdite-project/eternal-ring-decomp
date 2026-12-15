@@ -14,7 +14,6 @@ typedef struct {
     u32 flag_20 : 1;
 } RingParticleFlags;
 
-extern s32 D_001FF52C[];
 extern SpellStateFunc D_0034C290[];
 extern SpellStateFunc D_0034C2A0[];
 extern SpellStateFunc D_0034C2B0[];

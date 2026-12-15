@@ -60,7 +60,8 @@ void effect_behav_primary_update(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_act_c_step_ctrl_masked(ctrl, 4);
     }
 
-    if (!(ctrl->flags & 0x40) && entity_w31_d_get_step_handler(ctrl) != effect_behav_dive_finish) {
+    if (!(ctrl->motion.fields.flags & 0x40) &&
+            entity_w31_d_get_step_handler(ctrl) != effect_behav_dive_finish) {
         effect_behav_aim_wing_bones(actor, 0.0f);
         func_001527B0(ctrl, actor);
     }

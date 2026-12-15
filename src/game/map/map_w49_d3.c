@@ -17,7 +17,7 @@ s32 map_w49_d_stalker_swim_step(ActorCtrl *ctrl, ModelInstance *actor, s32 sync_
     timer = ACTOR_WORK(ctrl, ActorWorkAim)->move_timer + 1;
     switch (step) {
     case 0:
-        if (entity_w30_e_is_target_visible(ctrl) == 0) {
+        if (Actor_CanPursueTarget(ctrl) == 0) {
             return 1;
         }
 

@@ -1,13 +1,7 @@
+#include "sdk/libpad.h"
 /* libpad.a: scePadInit (0x001D6308..0x001D6418). */
 #include "sdk/stdio.h"
 #include "sdk/sifrpc.h"
-
-extern int scePadInited;
-extern sceSifRpcClientData scePadClient[2];
-extern const char D_00357370[];
-
-extern int scePadGetModVersion(void);
-extern int scePadInit2(int);
 
 int scePadInit(int mode) {
     int i;

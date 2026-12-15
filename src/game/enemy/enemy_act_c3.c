@@ -49,7 +49,8 @@ void enemy_act_c_on_state_change(ActorCtrl *ctrl) {
 
 void enemy_act_c_update_linked(ActorCtrl *ctrl, void *actor) {
     (void)actor;
-    if (ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl != NULL && (ctrl->flags & 0x80)) {
+    if (ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl != NULL &&
+            (ctrl->motion.fields.flags & 0x80)) {
         ACTOR_WORK(ctrl, ActorWorkLinked)->linked_ctrl = NULL;
     }
 

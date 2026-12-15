@@ -7,17 +7,10 @@
 #include "game/player.h"
 
 typedef struct {
-    f32 hit_pos[4]; /* 0x00 */
-    f32 attacker_pos[4]; /* 0x10 */
-} ModelDamageInfo;
-
-typedef struct {
     s32 part_id; /* 0x00 */
     f32 offset_x; /* 0x04 */
     f32 offset_z; /* 0x08 */
 } ModelHitEffectEntry;
-
-s32 model_combat_on_damage(ActorCtrl *ctrl, ModelDamageInfo *damage);
 
 extern ModelHitEffectEntry D_0032FD90[];
 extern f32 D_0035B9F0;

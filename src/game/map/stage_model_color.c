@@ -20,6 +20,6 @@ void func_00125A38(void) {
     }
 
     model = &stage_model_slots[1];
-    memory_arena->primary_base = func_001139C8(memory_arena->primary_base, model);
+    memory_arena->primary_base = Model_CopyDrawPacket(memory_arena->primary_base, model);
     ModelPacket_SetColor(model, model->omd_packet_end, &color);
 }

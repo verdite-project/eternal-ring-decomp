@@ -22,9 +22,10 @@ void effect_orb_update(ActorCtrl *ctrl, ModelInstance *actor) {
     effect_orb_update_child_rings(ctrl);
 }
 
-s32 effect_orb_check_child_hit(ActorCtrl *ctrl, Spell *hit) {
+s32 effect_orb_check_child_hit(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info) {
     ActorCtrl *node = ctrl->child;
 
+    (void)hit_info;
     while (node != NULL) {
         if (entity_w41_b_has_entity_id(node, 0x30) != 0 && hit->owner == node) {
             return 2;

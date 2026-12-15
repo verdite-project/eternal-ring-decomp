@@ -27,7 +27,7 @@ void ring_cast_e_detonate_target(Spell *spell) {
     }
 
     rot[1] = angle;
-    effect_w29_b_spawn_spell(0x42, spell->pos, target->rot, spell->kind, 0);
+    effect_w29_b_spawn_spell(0x42, spell->pos, target->rot, spell->attack, 0);
     target->active = 0;
     sound_ops_a_play_se_3d(0x209, 0x3C006C, spell->pos, 2560.0f);
     player_add_mp(target->meta->mp_cost);

@@ -17,7 +17,7 @@ void collision_w39_h_wing_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             if (wing_state < 0x1E) {
                 entity_w31_d_turn_toward_target(ctrl, 15.0f);
             } else if (wing_state >= 0x36) {
-                func_0012C360(ctrl, 0x86, 0, model[3].mat[3], actor->rot);
+                Actor_SpawnSpell(ctrl, 0x86, 0, model[3].mat[3], actor->rot);
                 ctrl->wait_timer = 0;
                 ctrl->step_state++;
             }

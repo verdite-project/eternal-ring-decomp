@@ -11,30 +11,35 @@ void item_w29_c_load_stage_data(void *dst_buf, s32 stage_id) {
     CdArchive_ReadEntry(stage_id + 0x320, dst_buf, 0, 1);
 }
 
-void item_w29_c_init_stage_model(ModelInstance *model, u8 *model_buf, s32 anim_slot) {
+void item_w29_c_init_stage_model(ModelInstance *model, void *model_buf, s32 anim_slot) {
+    /* Retail reserves this frame space while binding the model pack. */
     volatile u8 reserved[0x80];
-    u8 *tex_data;
+    WeaponModelData *data;
+    void *tex_data;
 
     (void)reserved;
-    player_render_work.model_data = model_buf;
-    tex_data = core_w28_a_bind_anim_pack_static(Model_ParseOmd(model_buf + 0x100, model, 1), model);
-    D_0035B8CC = tex_data;
+    data = model_buf;
+    player_render_work.model_data = data;
+    tex_data = core_w28_a_bind_anim_pack_static(Model_ParseOmd(data->omd, model, 1), model);
+    /* Texture storage doubles as a trail buffer once the upload completes. */
+    weapon_trail_frames = tex_data;
     Texture_UploadTable(tex_data, 1);
     core_w29_a_set_packet_prim_bits(model, model->omd_packet_end, 0xC0000);
     model->scale[2] = 1.0f;
     model->scale[1] = 1.0f;
     model->scale[0] = 1.0f;
     player_render_work.accessory_id = (s8)anim_slot;
-    tex_ops_a_select_anim_slot((s32)model, 0);
+    ModelAnim_SelectClip(model, 0);
     Texture_SendTexFlush();
 }
 
-void item_w29_c_load_se_voice_bank(void) {
+void Sound_LoadEffectVoiceBank(void) {
+    /* The voice upload reserves one extra quadword in the frame. */
     volatile u8 reserved[0x10];
     ItemW29CVoicePack *pack;
 
     (void)reserved;
-    pack = (ItemW29CVoicePack *)((memory_main_pool_addr & 0xFFFFFF00U) + 0x100);
+    pack = (ItemW29CVoicePack *)(((uptr)memory_main_pool_addr & 0xFFFFFF00U) + 0x100);
     CdArchive_ReadEntry(2, pack, 0, 1);
     FlushCache(0);
     bgm_driver_state->se_voice = SoundDriver_LoadVoice(4, (s32)((u8 *)pack + pack->header_offset),

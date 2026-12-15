@@ -21,7 +21,7 @@ void map_w49_d_lurker_spit(ActorCtrl *ctrl, ModelInstance *actor) {
         if (entity_act_c_blend_or_play(ctrl, 1, 9, ctrl->step_timer, 0xF, blend_speed, 0) != 0) {
             model = actor->bones;
             if (model[10].frame_timer >= 0xBU) {
-                func_0012C360(ctrl, 0x92, 1, model[13].mat[3], actor->rot);
+                Actor_SpawnSpell(ctrl, 0x92, 1, model[13].mat[3], actor->rot);
                 ctrl->step_timer = 0;
                 ctrl->step_state += 1;
             }

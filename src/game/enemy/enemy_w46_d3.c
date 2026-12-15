@@ -22,5 +22,5 @@ void enemy_w46_d_wyvern_spawn_breath(ActorCtrl *ctrl, ModelInstance *actor) {
     Vector_ApplyMatrix(spawn_pos, actor->bones[40].mat, local_offset);
     Vector_Add(spawn_pos, actor->bones[40].mat[3], spawn_pos);
     Vector_Scale(dir, rot_mat[2], -1.0f);
-    entity_w30_e_spawn_spell_dir(ctrl, 0x9A, 1, spawn_pos, dir);
+    Actor_SpawnSpellInDirection(ctrl, 0x9A, 1, spawn_pos, dir);
 }

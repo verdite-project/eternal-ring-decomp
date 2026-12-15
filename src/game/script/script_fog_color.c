@@ -8,7 +8,7 @@
 
 void Script_SetFogColor(ScriptCmd *cmd) {
     ScriptCmdFloats *fargs = SCRIPT_CMD_WORK(cmd, ScriptCmdFloats);
-    StageFog *fog = &stage_control->fog;
+    StageSettings *fog = &stage_control->settings;
 
     game_dbuff_clear_rgbaq[0] = (u64)fargs->args[0].value | ((u64)fargs->args[1].value << 8) |
                                 ((u64)fargs->args[2].value << 16) | ((u64)0x80 << 24) |
@@ -22,8 +22,8 @@ void Script_SetFogColor(ScriptCmd *cmd) {
     game_dbuff_context2_clear_rgbaq[DBUFF_CLEAR1_RGBAQ] =
             (u64)fargs->args[0].value | ((u64)fargs->args[1].value << 8) |
             ((u64)fargs->args[2].value << 16) | ((u64)0x80 << 24) | ((u64)1 << 32);
-    fog->red = fargs->args[0].value;
-    fog->green = fargs->args[1].value;
-    fog->blue = fargs->args[2].value;
+    fog->fog_red = fargs->args[0].value;
+    fog->fog_green = fargs->args[1].value;
+    fog->fog_blue = fargs->args[2].value;
     cmd->opcode = 0;
 }

@@ -10,5 +10,5 @@ void Sound_InitAudioNoReverb(void) {
     bgm_driver_state_buf.current_slot = -1;
     bgm_driver_state = &bgm_driver_state_buf;
     SoundDriver_EnableOutput();
-    D_0035C1D0 = 0;
+    voice_stream_located = 0;
 }

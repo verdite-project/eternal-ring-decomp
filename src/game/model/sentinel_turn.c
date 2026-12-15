@@ -89,7 +89,7 @@ void Sentinel_TurnAndHop(ActorCtrl *ctrl, ModelInstance *actor) {
     case 3:
         ctrl->step_timer = 0;
         if (entity_w46_h_clamp_and_check_pos(NULL, ctrl, actor->pos) != 0 &&
-                entity_w30_e_is_point_in_front(actor, ctrl->anchor_pos) == 0) {
+                Actor_IsPointBehindXZ(actor, ctrl->anchor_pos) == 0) {
             ACTOR_WORK(ctrl, ActorWorkBeam)->dash_count = 0;
             ctrl->step_state = 5;
             break;

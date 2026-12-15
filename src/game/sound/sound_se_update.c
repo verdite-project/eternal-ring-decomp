@@ -25,8 +25,8 @@ void Sound_UpdateSeVoices(void) {
 
             break;
         case 2:
-            slot->volume =
-                    func_001768F0(&game_camera, slot->pos, slot->range, slot->sound_id, &spatial);
+            slot->volume = Sound_ComputeSpatialMix(
+                    &game_camera, slot->pos, slot->range, slot->sound_id, &spatial);
             slot->volume = Sound_ScaleSeVolume(slot->volume);
             slot->pan = spatial.pan;
             slot->bend = spatial.bend;

@@ -42,8 +42,8 @@ void Particle_UpdateDrop(Particle *particle) {
         pos[3] = 1.0f;
         memset(rot, 0, sizeof(rot));
         rot[3] = 1.0f;
-        scale = D_00354D80;
-        color = D_00354D70;
+        scale = particle_default_scale;
+        color = particle_default_color;
         particle->timer = 1;
         floor = (f32)PARTICLE_WORK(particle, ParticleWorkDrop)->floor_y;
         effect_particle_params.unk_08 = floor;

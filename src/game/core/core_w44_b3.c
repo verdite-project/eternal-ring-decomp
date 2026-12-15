@@ -2,10 +2,11 @@
 #include "common.h"
 #include "core/core_w44_b.h"
 #include "game/core.h"
+#include "game/gfx.h"
 
 void core_w44_b_draw_menu_overlay(void) {
     s32 color[4];
-    CoreW44BSpriteVertex verts[2];
+    SpriteVertex verts[2];
     f32 tex_uv[4];
 
     sceGsSyncPath(0, 0);
@@ -25,5 +26,5 @@ void core_w44_b_draw_menu_overlay(void) {
     verts[1].pos_y = 0x8700;
     verts[1].pos_z = 0xFFFFFF;
     verts[1].pad = 0;
-    func_00108518(color, verts, 0x8007F40628029180ULL, tex_uv, 0x304B4000U);
+    GifPrim_DrawTexturedSprite(color, verts, 0x8007F40628029180ULL, tex_uv, 0x304B4000U);
 }

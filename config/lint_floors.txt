@@ -1,19 +1,19 @@
 # The most findings each tools/lint.py check may report (AGENTS.md, rules 13-28).
 # `tools/lint.py --update` lowers these to the current counts; it never raises one.
 # Raising a floor is a hand edit with a reason in the commit message.
-extern_in_c                57   # `extern` declarations in a .c file (a kept one, with its reason above, is info)
+extern_in_c                47   # `extern` declarations in a .c file (a kept one, with its reason above, is info)
 proto_in_c                  0   # non-static function prototypes at file scope in a .c file
 typedef_record_in_c         0   # `typedef struct|union` in a .c file
-game_headers_in_src       267   # header files under src/game (they belong in include/game/<subsystem>.h)
-legacy_include            815   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
-label_types                64   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
-label_funcs               950   # game function names in symbol_addrs.txt with a work-batch or file label
-label_files               661   # game .c file names with a work-batch label, fragment letter or fragment number
-d_refs                   1191   # references to D_XXXXXXXX placeholders
-raw_offset                 44   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
-ptr_casts                 211   # pointer casts (rough)
-fn_casts                    9   # casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)
-volatile                   35   # `volatile` without a comment on the same or the previous line
+game_headers_in_src       245   # header files under src/game (they belong in include/game/<subsystem>.h)
+legacy_include            748   # #include of a per-file header under src/game (include/game/<subsystem>.h instead)
+label_types                56   # struct/union/enum typedef names with a work-batch or file label (CoreW43ICamera)
+label_funcs               895   # game function names in symbol_addrs.txt with a work-batch or file label
+label_files               634   # game .c file names with a work-batch label, fragment letter or fragment number
+d_refs                   1074   # references to D_XXXXXXXX placeholders
+raw_offset                 41   # lines with raw offset access (`+ 0x..)`, `*(T *)((u8 *)p + n)`)
+ptr_casts                 177   # pointer casts (rough)
+fn_casts                    6   # casts to a function-pointer type outside CALL_UNPROTOTYPED / ACTOR_VALUE_STEP (rule 15)
+volatile                   30   # `volatile` without a comment on the same or the previous line
 aligned                    12   # `__attribute__((aligned` without a comment on the same or the previous line
 section                     0   # `__attribute__((section` without a comment on the same or the previous line
 register                    0   # `register` without a comment on the same or the previous line
@@ -21,20 +21,20 @@ asm_in_c                    4   # game .c files with inline asm (asm belongs in 
 asm_in_h                    0   # header asm outside the policy (a #define'd asm("..." : ...) with a VU0 instruction, or the named EE_PREFETCH pref macro)
 preproc_if                  3   # #if/#ifdef/#ifndef/#elif in game code (include guards excepted)
 nonmatching                 0   # NONMATCHING anywhere
-comment_addr              514   # comments with an address (0x00XXXXXX)
+comment_addr              491   # comments with an address (0x00XXXXXX)
 comment_m2c                 0   # comments mentioning m2c
 comment_match_word          3   # comments saying match/matches/matching/matched (other than `// match:`)
-comment_match_colon        26   # old-style `// match:` comments
-comment_regs               16   # comments naming CPU registers ($v0, a0, s1, ra ...)
-comment_offsets           608   # offset comments on struct members (`s32 x; /* 0x1C */`)
+comment_match_colon        23   # old-style `// match:` comments
+comment_regs               14   # comments naming CPU registers ($v0, a0, s1, ra ...)
+comment_offsets           563   # offset comments on struct members (`s32 x; /* 0x1C */`)
 non_ascii                   0   # lines with non-ASCII bytes
 m2c_locals                  0   # m2c-style names in code (temp_, var_, phi_, spXX, argN)
 hex_names                   0   # offset-style names (f1B4, s44, p0C)
 match_artifacts             0   # permuter leftovers (new_var, dummy)
-raw_types                 223   # raw C types in code (int, unsigned, short, long, float, double)
+raw_types                 217   # raw C types in code (int, unsigned, short, long, float, double)
 inline_address              0   # raw addresses in code ((u32 *)0x1000B000, 0x7000xxxx) outside a #define
-proto_conflict             18   # a prototype that disagrees with the definition (or most declarations)
-data_conflict               1   # a global declared with another type/shape than its definition (or most declarations)
+proto_conflict             14   # a prototype that disagrees with the definition (or most declarations)
+data_conflict               0   # a global declared with another type/shape than its definition (or most declarations)
 symbol_table                0   # config/symbol_addrs.txt: a name twice, two names for one address, game section out of order
 stale_names                 0   # func_/D_XXXXXXXX in code where symbol_addrs.txt names the address
 function_order              0   # functions of a .c file out of address order
@@ -43,5 +43,5 @@ file_modes                  0   # files under src/ or include/ committed executa
 line_endings                0   # files under src/ or include/ committed with CRLF line endings
 format                      0   # files tools/format.py --check (with uncrustify) would change
 period_warnings             0   # warnings from the period compiler on game units
-clang_errors                1   # modern clang errors (-fsyntax-only, 32-bit MIPS), each distinct one once
-clang_warnings            117   # modern clang warnings (-Wall -Wextra), each distinct one once
+clang_errors                0   # modern clang errors (-fsyntax-only, 32-bit MIPS), each distinct one once
+clang_warnings             88   # modern clang warnings (-Wall -Wextra), each distinct one once

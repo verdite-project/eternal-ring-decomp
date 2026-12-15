@@ -1,9 +1,6 @@
-/* libsdr.a: sceSdTransToIOP and sceSdRemoteSetEndFunc (0x001E2850..0x001E28D0). */
+/* Audio DMA and completion callback. */
 #include "sdk/eekernel.h"
-#include "sdk/sifrpc.h"
-
-extern sceSifDmaData sceSdrDma[20];
-extern void *sceSdrEndFunc;
+#include "sdk/libsdr.h"
 
 int sceSdTransToIOP(unsigned int src, unsigned int dest, int size, int wait) {
     int id;
@@ -21,6 +18,6 @@ int sceSdTransToIOP(unsigned int src, unsigned int dest, int size, int wait) {
     return id != 0 ? 0 : -1;
 }
 
-void sceSdRemoteSetEndFunc(void *fn) {
+void sceSdRemoteSetEndFunc(sceSifEndFunc fn) {
     sceSdrEndFunc = fn;
 }

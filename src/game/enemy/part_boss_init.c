@@ -18,7 +18,7 @@ void PartBoss_Init(ActorCtrl *ctrl) {
     ctrl->velocity[2] = 0.0f;
     ctrl->velocity[3] = 0.0f;
     ctrl->on_update = collision_act_b_boss_release;
-    ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = collision_act_b_boss_sync_parts;
+    ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = BossPart_SyncStatusEffects;
     ctrl->on_hit_a = collision_act_b_boss_on_die;
     ctrl->on_hit_b = collision_act_b_boss_on_die;
     ctrl->on_damage = PartBoss_Die;

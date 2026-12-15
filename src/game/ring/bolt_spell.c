@@ -29,7 +29,7 @@ void BoltSpell_Fly(Spell *spell) {
     color = effect_color_128_vec4;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    if (func_0017C738(spell, 2, 0.5f) != 0) {
+    if (Spell_CheckHits(spell, 2, 0.5f) != 0) {
         spell->timer = 2;
         spell->state = 1;
 

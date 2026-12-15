@@ -6,14 +6,14 @@
 #include "game/enemy.h"
 
 void enemy_w48_f_caster_decide(ActorCtrl *ctrl, ModelInstance *actor) {
-    entity_caster_ensure_summon(ctrl);
+    Caster_EnsureSummon(ctrl);
     switch (ctrl->step_state) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkLinked)->slot_counts[0] = entity_rand_range(0x78, 0x12C);
         ctrl->step_state++;
     /* fallthrough */
     case 1:
-        entity_ai_reset_sub_timers(ctrl);
+        Actor_ClearLinkedCounters(ctrl);
         ctrl->step_state++;
     /* fallthrough */
     case 2:

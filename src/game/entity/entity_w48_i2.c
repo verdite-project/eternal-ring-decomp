@@ -1,6 +1,5 @@
 /* Player combat alert blend and push handlers (0x00135610 - 0x0013573C). */
 #include "common.h"
-#include "entity/entity_w48_i.h"
 #include "actor.h"
 #include "game/entity.h"
 #include "game/model.h"

@@ -42,7 +42,7 @@ void collision_act_a_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     case 2:
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         if (entity_motion_op_b890(ctrl, 1, ctrl->step_timer, 0x14, 1, 0.1f) != 0) {
-            entity_w31_d_queue_step_handler(ctrl, func_0013EBA8);
+            entity_w31_d_queue_step_handler(ctrl, HoverFlyer_TrackTarget);
         }
 
         break;
@@ -56,6 +56,6 @@ void collision_act_a_push_recover(ActorCtrl *ctrl) {
     ctrl->velocity[1] += 0.1f;
     if (effect_push_step_primary(ctrl, 3) != 0) {
         collision_w37_a_set_wings_active(ctrl, 1);
-        entity_w31_d_queue_step_handler(ctrl, func_0013EBA8);
+        entity_w31_d_queue_step_handler(ctrl, HoverFlyer_TrackTarget);
     }
 }

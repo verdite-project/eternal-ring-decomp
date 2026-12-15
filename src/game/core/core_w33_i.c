@@ -16,7 +16,7 @@ s32 core_w33_i_check_bone_player_hit(
     target_pos[1] = player_eye_height_offset[0];
     target_pos[2] = game_camera.pos[2];
     CORE_W33_I_COLLISION->hit = 0;
-    func_00113ED8(actor, bone_id, bone_pos, mode);
+    Model_FindMarkerPosition(actor, bone_id, bone_pos, mode);
     core_w45_d_point_cylinder(bone_pos, target_pos, radius * radius, height);
 
     return CORE_W33_I_COLLISION->hit;

@@ -4,6 +4,8 @@
 #include "common.h"
 #include "actor.h"
 
+struct EffectOrbSlot;
+
 /* One entry of the ring menu's item list: what it shows and how many. */
 typedef struct {
     u8 category;
@@ -48,12 +50,24 @@ typedef struct {
    the description text. */
 typedef struct {
     s16 elem_power[8];
-    s16 elem_bonus[8];
-    RingMenuListEntry list_items[128];
+    /* The unequip row shares the last two bonus values, cleared before preview. */
+    union {
+        s16 elem_bonus[8];
+        struct {
+            s16 bonus_prefix[6];
+            RingMenuListEntry rows[129];
+        } list;
+    } preview;
     RingMenuList name_list;
     u8 pad_1980[0x880];
     u8 desc_buf[0x8000];
 } RingMenuBuffer;
+
+/* Shadows index the shared texture coordinates by vertex, environment maps by normal. */
+typedef union {
+    RingMenuBuffer menu;
+    sceVu0FVECTOR projected_uv[sizeof(RingMenuBuffer) / sizeof(sceVu0FVECTOR)];
+} RingMenuStorage;
 
 /* The ring menu explain window: its state (0 closed, 1 opening or open, 2 closing) and its
    open timer (0-8). The game also tests both halves at once through the word. */
@@ -93,9 +107,9 @@ typedef struct {
     s16 charge_time; /* the frames its ring takes to charge, in eighths of the charge gauge time */
     s8 unk_06;
     s8 load_flag;
-    u8 pad_08[8];
-    s16 elem_power[8]; /* the eight element values its spell acts with */
-    u8 pad_20[0x20];
+    u16 cast_flags;
+    u8 pad_0A[6];
+    ActorAttack attack;
     char name[0x18];
     char desc[0xA8];
 } RingDef;
@@ -128,28 +142,29 @@ typedef void (*RingMenuStateFn)(void);
 extern RingMenuWork ring_menu_work;
 extern RingMenuStateFn ring_menu_state_handlers[];
 extern RingMenuBuffer *ring_menu_buffer;
-/* the RingMenuBuffer the ring menu loop hands to RingMenu_Init */
-extern RingMenuBuffer ring_menu_storage;
+extern RingMenuStorage ring_menu_storage;
 extern RingMenuListEntry *ring_menu_list_entries;
 extern s32 ring_menu_entry_count;
 extern RingDef *spell_entry_table;
 extern s8 ring_owned_counts[128];
 /* one bit per ring id whose ring_owned_counts entry is not zero */
-extern u32 D_01ADE968[4];
+extern u32 ring_owned_bits[4];
+extern char ring_type_names[6][20];
 extern RingInfo *ring_info_table;
 extern RingShopSlot shop_inventory_slots[][64];
 /* the gem shop's copy of the open shop's inventory, with the quantity bought per slot */
 extern RingShopSlot D_01ADE990[64];
 /* The colours a cycling spell blends through, red, green, blue and red again. */
 extern Vec4 spell_color_cycle[];
+extern const Vec4 pillar_beam_rotation;
 /* the equipped accessory's name, formatted for the status screen */
 extern char D_00344A60[];
 /* the level of each magic spell learned, 0 = not learned */
 extern s8 magic_level_table[64];
 extern s32 D_0035C4D0;
-extern s32 D_0035C4D4;
-extern s32 D_0035C4D8;
-extern s32 D_0035C4DC;
+extern s32 shop_gems_owned;
+extern s32 shop_gems_needed;
+extern s32 shop_gems_selected;
 /* the shop the gem shop screen was opened for */
 extern s32 shop_menu_idx;
 /* the bursts of the cluster spell (kind 0x15), one picked at random */
@@ -157,7 +172,9 @@ extern SpellBurstFn cluster_spell_bursts[];
 /* the burst of the burst orb spell (kind 0x18), set off around the orb and at it */
 extern SpellBurstFn burst_orb_spell_bursts[];
 
-void ring_act_aura_noop(void);
+s32 RingForge_RollFromTrios(struct EffectOrbSlot **orbs);
+s32 RingForge_RollFromPool(struct EffectOrbSlot **orbs);
+void AuraSpell_DoNothing(void);
 void ring_act_bind_hold(void);
 void ring_cast_b_snap_pos_to_ground(f32 *pos);
 s32 ring_cast_c_snap_pos_to_ground(f32 *pos);
@@ -184,7 +201,7 @@ void RingMenu_FormatEquippedLabels(void);
 void ring_format_accessory_name(void);
 void ring_clear_menu_selection(void);
 void item_act_c_reset_list_menu(RingMenuList *list);
-s32 func_0016CAC0(RingMenuList *list);
+s32 RingMenu_UpdateItemList(RingMenuList *list);
 void ring_upload_64x64_texture(s32 tex_vram, void *tex_data);
 void ring_upload_256x64_texture(s32 tex_vram, void *tex_data);
 void ring_load_category_desc(s32 category, s32 item_id);
@@ -195,7 +212,7 @@ void Spell_EmitWaveRing(Spell *spell, s32 elapsed, f32 scale);
 void Spell_EmitWaveSpark(Spell *spell, s32 elapsed);
 void Spell_EmitFloorSplash(f32 *pos);
 void PillarSpell_SpawnBurst(Spell *spell);
-void func_001A2BE0(Spell *spell, s32 angle);
+void PillarSpell_SpawnBeam(Spell *spell, s32 angle);
 void Spell_EmitFloorSpin(Spell *spell);
 void Spell_EmitFloorSpray(Spell *spell);
 void SkySpell_SpawnColumn(f32 *pos, s32 timer, f32 scale);
@@ -214,8 +231,8 @@ void CureWaveSpell_SpawnSprites(void);
 void func_0019E590(Spell *spell);
 void func_001A3DD8(Spell *spell);
 void func_001A3FC8(Spell *spell);
-void func_001A47B0(Spell *spell);
-void func_0019F440(Spell *spell);
+void VortexSpell_EmitSpinningPair(Spell *spell);
+void TrackSpell_EmitOrbitSparks(Spell *spell);
 s32 SeekSpell_HoverAroundCaster(Spell *spell);
 void SeekSpell_EmitGlow(Spell *spell);
 s32 SeekSpell_TrackTarget(Spell *spell);
@@ -229,7 +246,7 @@ Spell *OrbSpell_FindNearestSpell(Spell *self, s32 team);
 void OrbSpell_EmitBeam(f32 *from, f32 *to);
 void Spell_EmitGyroRings(Spell *spell);
 void func_0019D808(Spell *spell);
-void func_0019DD48(Spell *spell);
+void HoverOrbSpell_EmitSpirals(Spell *spell);
 void func_0019E038(Spell *spell);
 void ChargeOrbSpell_Init(Spell *spell);
 void ChargeOrbSpell_Update(Spell *spell);
@@ -245,6 +262,7 @@ void SpiralBoltSpell_Launch(Spell *spell);
 void SpiralBoltSpell_Fly(Spell *spell);
 void SpiralBoltSpell_Burst(Spell *spell);
 void HoldBoltSpell_Launch(Spell *spell);
+void HoldBoltSpell_Fly(Spell *spell);
 void HoldBoltSpell_Hold(Spell *spell);
 void TripleRingSpell_Update(Spell *spell);
 void FanSpell_Update(Spell *spell);
@@ -260,25 +278,31 @@ void ForwardShockwave_Update(Spell *spell);
 void FloatOrbSpell_SpinRings(Spell *spell);
 void RadialShockwave_Update(Spell *spell);
 void ArcBurstSpell_Fly(Spell *spell);
+void ArcBurstSpell_Gather(Spell *spell);
 void LobSpell_AimArc(Spell *spell);
+void LobSpell_Impact(Spell *spell);
 void SpinSpell_Init(Spell *spell);
 void SpinSpell_Charge(Spell *spell);
 void SpinSpell_Fly(Spell *spell);
 void MarkSpell_Charge(Spell *spell);
+void MarkSpell_Fly(Spell *spell);
 void MarkSpell_Hold(Spell *spell);
 void HoverOrbSpell_Charge(Spell *spell);
 void HoverOrbSpell_Hover(Spell *spell);
 void HoverOrbSpell_Land(Spell *spell);
 void GlowPillarSpell_FadeIn(Spell *spell);
 void RadialBurstSpell_Update(Spell *spell);
+void GroundBurstSpell_Update(Spell *spell);
 void BlastSpell_Update(Spell *spell);
 void TargetOrbSpell_Burst(Spell *spell);
 void ArcBurstSpell_Init(Spell *spell);
 void ArcBurstSpell_Strike(Spell *spell);
+void ArcBurstSpell_Burst(Spell *spell);
 void BlastBoltSpell_Update(Spell *spell);
 void BlastBoltSpell_PickTrailPoint(Spell *spell, f32 *pos, f32 *rot);
 void TrapSpell_Charge(Spell *spell);
 void GroundTrailSpell_Charge(Spell *spell);
+void GroundTrailSpell_Move(Spell *spell);
 void LatchSpell_Charge(Spell *spell);
 void LatchSpell_Cling(Spell *spell);
 void WhirlSpell_Charge(Spell *spell);
@@ -308,8 +332,9 @@ void SkySpell_Dissipate(Spell *spell);
 void PillarSpell_Rise(Spell *spell);
 void PillarSpell_Strike(Spell *spell);
 void DropSpell_Lift(Spell *spell);
-void ScreenFlashSpell_Update(Spell *spell);
-void ScreenFlashSpell_SpawnSprite(void);
+void InvisibleSpell_Init(Spell *spell);
+void InvisibleSpell_Update(Spell *spell);
+void InvisibleSpell_SpawnSprite(void);
 void PillarSpell_Swirl(Spell *spell);
 void PillarSpell_Burst(Spell *spell);
 void BarrierSpell_Init(Spell *spell);
@@ -321,11 +346,12 @@ void LastingSpell_Burst(Spell *spell);
 void LastingSpell_TurnBack(Spell *spell);
 void RankSpell_Launch(Spell *spell);
 void RankSpell_Fly(Spell *spell);
+void RankSpell_EncircleTarget(Spell *spell);
 void LobSpell_Init(Spell *spell);
 void BurstShotSpell_Init(Spell *spell);
 void BurstShotSpell_Update(Spell *spell);
 void WindBladeSpell_Update(Spell *spell);
-void ring_act_aura_init(Spell *spell);
+void AuraSpell_Init(Spell *spell);
 void RingSeal_EmitSideGlows(Spell *spell, s32 timer);
 void RingBind_EmitStarBurst(Spell *spell);
 void RingBind_EmitFinalStarBurst(Spell *spell);
@@ -335,8 +361,8 @@ void RingSeal_EmitStrikeGlows(Spell *spell, s32 timer);
 void RingSeal_EmitRestrikeGlows(Spell *spell, s32 timer);
 void Spell_EmitScaledBeam(Spell *spell, f32 *pos, f32 *dst_pos, f32 radius);
 void func_0019B6D0(Spell *spell);
-void func_0019B808(Spell *spell, f32 angle, f32 alpha);
-void ring_act_aura_hold(Spell *spell);
+void AuraSpell_SpawnGlow(Spell *spell, f32 angle, f32 alpha);
+void AuraSpell_Hold(Spell *spell);
 void RingBind_Init(Spell *spell);
 void RingBind_EmitFlankingSparks(Spell *spell);
 void func_001A9DF8(Spell *spell);
@@ -374,7 +400,7 @@ void TargetSnareSpell_Grow(Spell *spell);
 void TargetSnareSpell_Strike(Spell *spell);
 void ring_cast_k_hide_target(Spell *spell);
 void ring_cast_k_release_target(Spell *spell);
-void func_001A7000(f32 *from, f32 *rot, f32 *to);
+void TargetSnareSpell_SpawnBeam(f32 *from, f32 *rot, f32 *to);
 void func_001A7130(Spell *spell, f32 scale);
 void TargetSnareSpell_SpawnSpinRing(Spell *spell, f32 scale_a, f32 scale_b);
 void func_001A75D0(Spell *spell, f32 scale_a, f32 scale_b);
@@ -439,9 +465,9 @@ void ring_spell_snare_show_actor(Spell *spell);
 void HealWaveSpell_Update(Spell *spell);
 void HealWaveSpell_SpawnSprites(void);
 void ring_spell_cure_init(Spell *spell);
-void ring_spell_barrier_init(Spell *spell);
-void func_00198218(Spell *spell);
-void func_00198368(void);
+void ProtectSpell_Init(Spell *spell);
+void ProtectSpell_Update(Spell *spell);
+void ProtectSpell_SpawnSprite(void);
 void MissileSpell_Init(Spell *spell);
 void ring_spell_missile_update(Spell *spell);
 void MissileSpell_Launch(Spell *spell);
@@ -452,6 +478,9 @@ void ring_spell_beam_sustain(Spell *spell);
 void BeamSpell_Fade(Spell *spell);
 void func_001A6D30(Spell *spell);
 void BoltSpell_Init(Spell *spell);
+void SparkRingBurst_Update(Spell *spell);
+void FanBolt_Update(Spell *spell);
+void OrbStormSpell_Update(Spell *spell);
 void OrbBoltSpell_Init(Spell *spell);
 void FanBoltStrike_Update(Spell *spell);
 void OrbBoltSpell_Impact(Spell *spell);
@@ -463,7 +492,8 @@ void ring_w33_a_init_beam_spell(Spell *spell);
 void ring_w33_a_update_beam_spell(Spell *spell);
 void ring_w33_a_beam_charge_update(Spell *spell);
 void ring_w33_a_beam_fire_update(Spell *spell);
-void ring_w33_a_init_floor_spell(Spell *spell);
+void GroundSpiral_Init(Spell *spell);
+void GroundSpiral_Update(Spell *spell);
 void ring_w34_g_update_spell(Spell *spell);
 void ring_w37_g_spawn_floor_ripple(Spell *spell);
 void ring_w49_j_init_bound_spell(Spell *spell);
@@ -472,13 +502,15 @@ void ring_w50_g_update_orbit_pos(Spell *spell, s32 step);
 void ring_w50_i_spawn_cast_flash(Spell *spell);
 void BoltSpell_Fly(Spell *spell);
 void BoltSpell_Burst(Spell *spell);
-void func_0019A4C0(Spell *spell);
+void WaveSpell_Fly(Spell *spell);
 void WaveSpell_OrbitPointPair(Spell *spell, f32 *pos_a, f32 *pos_b, f32 radius);
 void func_0019D380(f32 *pos, f32 *rot, f32 *scale, f32 alpha);
 void func_001A8F58(f32 *dst, f32 *src, f32 *scale, f32 size);
 void WaveSpell_EmitBeam(Spell *spell, f32 *from, f32 *to);
 void BoltStormSpell_Update(Spell *spell);
+void CameraFieldSpell_Update(Spell *spell);
 void WaveSpell_Init(Spell *spell);
+void WaveSpell_Gather(Spell *spell);
 void WaveSpell_Strike(Spell *spell);
 void SeekSpell_Init(Spell *spell);
 void SeekSpell_Chase(Spell *spell);
@@ -487,7 +519,10 @@ void FactionSpell_Init(Spell *spell);
 void FactionSpell_Launch(Spell *spell);
 void FactionPillarSpell_Init(Spell *spell);
 void FactionPillarSpell_Launch(Spell *spell);
+void CrawlSpell_Update(Spell *spell);
+s32 CrawlSpell_Move(Spell *spell);
 void BoundSpell_Launch(Spell *spell);
+void BoundSpell_Fly(Spell *spell);
 void BoundSpell_Hold(Spell *spell);
 void LastingSpell_Launch(Spell *spell);
 void FactionSpell_Fly(Spell *spell);

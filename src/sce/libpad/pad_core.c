@@ -1,30 +1,11 @@
-/* libpad.a: scePadPortOpen (0x001D6530..0x001D6688). */
 #include "sdk/stdio.h"
 #include "sdk/string.h"
-#include "sdk/sifrpc.h"
 #include "sdk/libpad.h"
-
-typedef unsigned int u_long128 __attribute__((mode(TI)));
-
-typedef struct {
-    int stat;
-    int mode;
-    int lock;
-    void *dmaArea;
-    unsigned int iopBuf;
-    int pad14[3];
-    u_long128 cmdBuf[4];
-} PadSlotWork;
-
-extern sceSifRpcClientData scePadClient[2];
-extern PadSlotWork D_01B76950[2][8];
-extern int scePadRpcBuf[32];
-extern const char D_00357398[];
 
 int scePadPortOpen(int port, int slot, void *addr) {
     int ret;
     int i;
-    char *p;
+    PadDmaArea *p;
 
     if (((unsigned int)addr & 0x3F) != 0) {
         printf(D_00357398, addr);
@@ -32,15 +13,15 @@ int scePadPortOpen(int port, int slot, void *addr) {
         return 0;
     }
 
-    p = (char *)addr;
+    p = addr;
     for (i = 0; i < 2; i++) {
-        *(int *)(p + 0x58) = 0;
-        p[0x70] = 5;
-        p[0x71] = 2;
-        p[0x67] = 0;
-        memset(p, 0xFF, 0x20);
-        *(int *)(p + 0x60) = 0;
-        p += 0x80;
+        p->frame = 0;
+        p->state = 5;
+        p->req_state = 2;
+        p->unk_67 = 0;
+        memset(p->data, 0xFF, sizeof(p->data));
+        p->size = 0;
+        p++;
     }
 
     scePadRpcBuf[0] = 1;
@@ -52,10 +33,10 @@ int scePadPortOpen(int port, int slot, void *addr) {
         return 0;
     }
 
-    D_01B76950[port][slot].stat = 1;
-    D_01B76950[port][slot].dmaArea = addr;
-    D_01B76950[port][slot].iopBuf = (unsigned int)scePadRpcBuf[5];
-    D_01B76950[port][slot].cmdBuf[0] = 0;
+    pad_slots[port][slot].stat = 1;
+    pad_slots[port][slot].dma_area = addr;
+    pad_slots[port][slot].iop_buf = (unsigned int)scePadRpcBuf[5];
+    pad_slots[port][slot].cmd_buf[0] = 0;
 
     return scePadRpcBuf[3];
 }

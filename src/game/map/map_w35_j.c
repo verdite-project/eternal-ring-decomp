@@ -13,7 +13,7 @@ void map_w35_j_leap_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;
 
     step_state = ctrl->step_state;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     switch (step_state) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 1.0f);
@@ -176,15 +176,16 @@ void GuardianLeaper_Update(ActorCtrl *ctrl, ModelInstance *actor) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
 }
 
-void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, MapW35JHit *hit) {
+void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info) {
     f32 local_pos[4];
     f32 aim_angles[4];
 
+    (void)hit_info;
     if (hit->owner == ctrl) {
         return;
     }
 
-    Actor_WorldToLocalPos(local_pos, ctrl->actor, hit->hit_pos);
+    Actor_WorldToLocalPos(local_pos, ctrl->actor, hit->pos);
     if (local_pos[2] < 0.0f) {
         return;
     }
@@ -197,11 +198,16 @@ void map_w35_j_check_target_in_sight(ActorCtrl *ctrl, MapW35JHit *hit) {
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 1;
 }
 
-s32 map_w35_j_can_react_a(ActorCtrl *ctrl) {
+s32 Guardian_CheckWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage) {
+    (void)damage;
+
     return map_w35_j_is_idle_anim(ctrl);
 }
 
-s32 map_w35_j_can_react_b(ActorCtrl *ctrl) {
+s32 map_w35_j_can_react_b(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info) {
+    (void)spell;
+    (void)hit_info;
+
     return map_w35_j_is_idle_anim(ctrl);
 }
 

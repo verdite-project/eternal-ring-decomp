@@ -5,7 +5,7 @@
 #include "game/model.h"
 
 s32 ModelCombat_DodgeJump(ActorCtrl *ctrl, ModelInstance *target, CombatDodge *dodge) {
-    ctrl->reset_flag = 0;
+    ctrl->motion.fields.reset_flag = 0;
     switch (ctrl->step_state) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkDodge)->start_pos[0] = target->pos[0];

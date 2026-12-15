@@ -1,11 +1,12 @@
 /* Particle scatter position init (0x00158DF8 - 0x00158F13). */
 #include "common.h"
+#include "particle.h"
 #include "enemy/enemy_w48_j.h"
 #include "sdk/stdlib.h"
 #include "game/math.h"
 
 void enemy_w48_j_scatter_init(EnemyW48JParticle *particle) {
-    Vec4 default_color = D_00354D70;
+    Vec4 default_color = particle_default_color;
 
     particle->work.origin[0] = particle->pos[0];
     particle->work.origin[1] = particle->pos[1];

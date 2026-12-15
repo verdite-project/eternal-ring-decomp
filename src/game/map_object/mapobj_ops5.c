@@ -13,8 +13,7 @@
 extern void map_w31_b_set_action_if_changed(ActorCtrl *ctrl, void *handler);
 
 void mapobj_winged_spawn_bone14_fx(ActorCtrl *ctrl) {
-    entity_w30_e_spawn_aimed_spell_at_offset(
-            ctrl, 0xAC, 1, ctrl->actor->bones[14].mat[3], 0.0f, 10.0f);
+    Actor_SpawnSpellAtTargetOffset(ctrl, 0xAC, 1, ctrl->actor->bones[14].mat[3], 0.0f, 10.0f);
 }
 
 s32 mapobj_winged_toggle_shot_anim(s32 anim_id) {

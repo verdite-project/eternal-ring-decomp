@@ -22,6 +22,12 @@ typedef struct {
     struct MpegSys *sys; /* 0x40 */
 } sceMpeg;
 
+/* The first word selects a callback. Its handler receives the full eight-word buffer. */
+typedef union {
+    int type;
+    int words[8];
+} MpegCallbackData;
+
 /* a callback sceMpegAddCallback registers: called with the handle, the
  * callback's data record (its first word the type) and the registered data */
 typedef int (*sceMpegCallback)(sceMpeg *mp, void *cbdata, void *anyData);

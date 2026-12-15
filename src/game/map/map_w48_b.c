@@ -17,7 +17,7 @@ void map_w48_b_stalker_spit_attack(ActorCtrl *ctrl, ModelInstance *actor) {
         break;
     case 1:
         if (entity_motion_op_ba30(actor, 0xB) != 0) {
-            entity_w31_d_queue_step_handler(ctrl, func_001418B8);
+            entity_w31_d_queue_step_handler(ctrl, OrbStalker_StepTowardGoal);
         }
 
         break;

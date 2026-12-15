@@ -18,7 +18,7 @@ void effect_emit_d_beam_update(Spell *spell) {
     memset(pos, 0, sizeof(pos));
     owner = spell->owner;
     pos[3] = 1.0f;
-    if (owner != NULL && !(owner->flags & 0x80)) {
+    if (owner != NULL && !(owner->motion.fields.flags & 0x80)) {
         Vector_Copy(pos, game_camera.pos);
         effect_particle_params.life = 0xF;
         effect_particle_params.unk_14 = 0x5A;
@@ -33,8 +33,8 @@ void effect_emit_d_beam_update(Spell *spell) {
         effect_particle_extra.color[1] = 1.0f;
         effect_particle_extra.color[0] = 1.0f;
         effect_particle_extra.color[2] = 1.0f;
-        effect_w29_b_spawn_spell(0x12, spell->pos, spell->rot, spell->kind, spell->flags)->meta =
-                SPELL_DEF(0x81);
+        effect_w29_b_spawn_spell(0x12, spell->pos, spell->rot, spell->attack, spell->flags)->meta =
+                Spell_GetParamsInline(0x81);
     }
 }
 

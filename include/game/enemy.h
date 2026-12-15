@@ -26,14 +26,6 @@ typedef struct {
     EnemyDebugMenuFn page;
 } EnemyDebugMenuEntry;
 
-/* The values the hit point and size page edits (DebugTune_EditS16 lines HP, damageHP, R, tall). */
-typedef struct {
-    u16 hp;
-    u16 damage_hp;
-    s16 radius;
-    s16 height;
-} EnemyDebugBodyEdit;
-
 /* One shockwave (a pool of 32): kind, strength, radius, timer, position and direction. */
 typedef struct ShockwaveEffect {
     s8 active_id;
@@ -51,8 +43,6 @@ typedef struct ShockwaveEffect {
 typedef void (*ShockwaveCallback)(ShockwaveEffect *wave);
 
 extern ShockwaveEffect D_00205B70[32];
-extern const Vec4 D_00354D70;
-extern const Vec4 D_00354D80;
 extern const Vec4 D_00354D90;
 extern f32 D_0035BB08;
 extern f32 D_0035BB54;
@@ -64,9 +54,23 @@ extern f32 D_0035BB10;
 extern f32 D_0035BB14;
 extern f32 D_0035BB18;
 extern f32 D_0035BB1C;
-extern f32 D_0035BAD4;
-extern f32 D_0035BAD8;
-extern f32 D_0035BADC;
+extern f32 orb_stalker_step_speed;
+extern f32 orb_stalker_speed_decay;
+extern f32 orb_stalker_peer_distance;
+extern f32 orb_stalker_goal_offset;
+extern f32 orb_stalker_goal_radius;
+extern f32 orb_stalker_move_min_frames;
+extern f32 orb_stalker_move_max_frames;
+extern f32 orb_stalker_turn_decay;
+extern f32 orb_stalker_max_turn_deg;
+extern f32 patrol_boss_charge_start_speed;
+extern f32 patrol_boss_charge_accel;
+extern f32 patrol_boss_charge_max_speed;
+extern f32 patrol_boss_advance_start_speed;
+extern f32 patrol_boss_advance_accel;
+extern f32 patrol_boss_advance_max_speed;
+extern f32 patrol_boss_max_turn_deg;
+extern f32 patrol_boss_tracking_rate;
 extern f32 D_0035BC98;
 extern f32 D_0035BC9C;
 extern f32 D_0035BCA0;
@@ -121,7 +125,10 @@ extern f32 strafe_turn_rate;
 extern f32 home_return_watch_time;
 extern EnemyDebugMenu enemy_debug_menu;
 extern EnemyDebugMenuEntry enemy_debug_menu_pages[9];
-extern EnemyDebugBodyEdit enemy_debug_body_edit;
+extern s16 enemy_debug_body_hp;
+extern s16 enemy_debug_body_damage_hp;
+extern s16 enemy_debug_body_radius;
+extern s16 enemy_debug_body_height;
 extern DebugTuneS16 enemy_debug_body_lines[4];
 extern char D_0035C1B8[];
 
@@ -131,11 +138,11 @@ void PatrolFlyer_Init(ActorCtrl *ctrl);
 void PatrolFlyer_Hover(ActorCtrl *ctrl, ModelInstance *actor);
 void PatrolFlyer_Engage(ActorCtrl *ctrl, ModelInstance *actor);
 f32 PatrolFlyer_PickStrafeSpeed(ActorCtrl *ctrl, ModelInstance *actor, f32 speed);
-void func_0013EBA8(ActorCtrl *ctrl, ModelInstance *actor);
+void HoverFlyer_TrackTarget(ActorCtrl *ctrl, ModelInstance *actor);
 void PartBoss_Init(ActorCtrl *ctrl);
 void PartBoss_Die(ActorCtrl *ctrl, ModelInstance *actor);
 void OrbStalker_Init(ActorCtrl *ctrl);
-void func_001418B8(ActorCtrl *ctrl, ModelInstance *actor);
+void OrbStalker_StepTowardGoal(ActorCtrl *ctrl, ModelInstance *actor);
 void OrbStalker_TurnToTarget(ActorCtrl *ctrl);
 void BossPart_SyncSpellMarks(ActorCtrl *ctrl_a, ActorCtrl *ctrl_b);
 void PerchFlyer_TakeOff(ActorCtrl *ctrl, ModelInstance *target);
@@ -149,7 +156,7 @@ void particle_update_noop(void);
 void enemy_debug_menu_init(void);
 void enemy_debug_menu_set_state(EnemyDebugMenu *menu, EnemyDebugMenuFn page);
 void EnemyDebugMenu_RunMainPage(EnemyDebugMenu *menu);
-void func_00157E40(EnemyDebugMenu *menu, ActorCtrl *ctrl, ActorData *data);
+void EnemyDebugMenu_EditBody(EnemyDebugMenu *menu, ActorCtrl *ctrl, ActorData *data);
 void enemy_w30_a_nop_a(void);
 void enemy_w30_a_nop_b(void);
 void enemy_w34_i_noop_a(void);
@@ -170,9 +177,31 @@ void *Particle_Spawn(s32 type_a, s32 type_b, f32 *pos, f32 *vel, void *scale, vo
 void func_00144520(ActorCtrl *ctrl, ModelInstance *actor);
 void func_00144718(ActorCtrl *ctrl, ModelInstance *actor);
 void Ambusher_OrbitTarget(ActorCtrl *ctrl, ModelInstance *actor);
+void PatrolBoss_Init(ActorCtrl *ctrl);
+void PatrolBoss_SelectIdleAction(ActorCtrl *ctrl);
+void PatrolBoss_SelectAlertAction(ActorCtrl *ctrl);
+void PatrolBoss_Strike(ActorCtrl *ctrl, ModelInstance *actor);
+void PatrolBoss_Patrol(ActorCtrl *ctrl);
+void PatrolBoss_StartAttack(ActorCtrl *ctrl);
+void PatrolBoss_RecoverFromAttack(ActorCtrl *ctrl);
+void PatrolBoss_UpdateMovement(ActorCtrl *ctrl, ModelInstance *actor);
+s32 Boss_PatrolOnWeaponHit(ActorCtrl *ctrl, ModelDamageInfo *damage);
+void PatrolBoss_HandleAlert(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
+s32 PatrolBoss_CheckGuard(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info);
+void PatrolBoss_ReactToHit(ActorCtrl *ctrl, ModelInstance *actor);
+void PatrolBoss_InterruptIdle(ActorCtrl *ctrl);
 void PatrolBoss_Die(ActorCtrl *ctrl, ModelInstance *actor);
 void PatrolBoss_Advance(ActorCtrl *ctrl, ModelInstance *actor);
+void PatrolBoss_WaitForModeChange(ActorCtrl *ctrl, ModelInstance *actor);
 void func_0013D088(ActorCtrl *ctrl, ModelInstance *actor);
+void PatrolBoss_UpdateHeadAim(ActorCtrl *ctrl, ModelInstance *actor);
+void PatrolBoss_SetPartChannels(ActorCtrl *ctrl);
+void PatrolBoss_RequestMode(ActorCtrl *ctrl, s32 mode);
+void PatrolBoss_SetMode(ActorCtrl *ctrl, s32 mode);
+u8 PatrolBoss_GetMovementAnimation(ActorCtrl *ctrl);
+s32 PatrolBoss_IsMovementAnimationFinished(ActorCtrl *ctrl);
+s32 PatrolBoss_PlayChargeAnimation(ActorCtrl *ctrl);
+s32 PatrolBoss_PlayAdvanceAnimation(ActorCtrl *ctrl);
 void Flyer_DiveDrop(ActorCtrl *ctrl, ModelInstance *actor);
 void Flyer_Descend(ActorCtrl *ctrl, ModelInstance *actor);
 void func_001527B0(ActorCtrl *ctrl, ModelInstance *actor);
@@ -218,36 +247,34 @@ void enemy_hover_orbit(ActorCtrl *ctrl, ModelInstance *target);
 /* A wyvern action: the sub-handler the wyvern's step handlers run each frame. */
 typedef void (*EnemyActionFn)(ActorCtrl *ctrl);
 
-/* The wyvern's controller work as its per-frame update uses it: the hit-this-frame flag, whether
-   the tail aims at the target, the frames left in the current move, the frames spent in the
-   current action, the pitch of its breath (eased back to level every frame) and the action
-   run every frame. */
 typedef struct {
-    u8 pad_00[0xC];
+    u8 pad_00[0xB];
+    s8 swim_anim;
     s8 hit_flag;
-    u8 pad_0D[2];
+    s8 swim_step;
+    u8 pad_0E[1];
     s8 track_target;
     u8 pad_10[0x10];
     s32 move_timer;
-    u8 pad_24[4];
+    s32 swim_timer;
     s32 action_timer;
-    u8 pad_2C[0x18];
+    u8 pad_2C[0x14];
+    s32 turn_count;
     f32 breath_pitch;
-    u8 pad_48[4];
+    f32 sweep_angle;
     EnemyActionFn action;
     u8 pad_50[8];
 } ActorWorkWyvern;
 
-/* What the wyvern collided with: the owning controller. */
-typedef struct {
-    u8 pad_00[8];
-    ActorCtrl *owner;
-} EnemyHitInfo;
+typedef union {
+    uptr addr;
+    Bone *ptr;
+} BoneAddress;
 
 /* Rest length of each bone of the wyvern's neck chain (bones 12 to 18). */
-extern f32 D_01ADE598[7];
+extern f32 wyvern_bone_lengths[7];
 /* Where the wyvern's neck chain (bones 12 to 18) is aimed this frame. */
-extern f32 D_01ADE510[7][4];
+extern f32 wyvern_chain_points[7][4];
 /* Tunables of the hover dive and strike step (func_00144718): two turn rates in degrees, the
    speed decay per frame, the take-off speed and the frames of the strike. */
 extern f32 D_0035BC5C;
@@ -261,13 +288,13 @@ extern f32 D_0035C108;
 extern f32 D_0035C10C;
 extern f32 D_0035C110;
 
-void enemy_wyvern_on_collide(ActorCtrl *ctrl, EnemyHitInfo *hit);
+void enemy_wyvern_on_collide(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit);
 void enemy_wyvern_set_action(ActorCtrl *ctrl, EnemyActionFn action_fn);
 void enemy_wyvern_nop(void);
 void enemy_w37_j_wyvern_sweep_step(ActorCtrl *ctrl, ModelInstance *actor);
-void func_00156890(ActorCtrl *ctrl, ModelInstance *actor);
-s32 enemy_wyvern_check_hit_range(ActorCtrl *ctrl, f32 *target_pos);
-s32 enemy_wyvern_on_hit(ActorCtrl *ctrl);
+void Wyvern_Update(ActorCtrl *ctrl, ModelInstance *actor);
+s32 Wyvern_CheckWeaponRecoil(ActorCtrl *ctrl, ModelDamageInfo *damage);
+s32 enemy_wyvern_on_hit(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit);
 void enemy_wyvern_update_death(ActorCtrl *ctrl);
 void WindZone_Init(ActorCtrl *wind);
 void WindZone_PushCamera(ActorCtrl *wind);
@@ -284,7 +311,7 @@ void wind_zone_setup(ActorCtrl *wind, ModelInstance *actor);
 void wind_zone_think(ActorCtrl *wind, ModelInstance *actor);
 f32 enemy_w30_a_linked_dist_xz(ActorCtrl *ctrl);
 void enemy_w30_a_enter_wyvern_init(ActorCtrl *ctrl);
-void func_00155CA8(ActorCtrl *ctrl, ModelInstance *actor);
+void Wyvern_Init(ActorCtrl *ctrl, ModelInstance *actor);
 void Wyvern_FlyToGoalAndLand(ActorCtrl *ctrl, ModelInstance *actor);
 void enemy_w41_e_wyvern_combo_step(ActorCtrl *ctrl, ModelInstance *actor);
 void enemy_w30_a_wyvern_alert(ActorCtrl *ctrl);
@@ -308,7 +335,6 @@ void SentryScout_StrafeFire(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Leaper_HopAside(ActorCtrl *ctrl, ModelInstance *actor);
 s32 Guardian_StepAndAimHead(ActorCtrl *ctrl, s32 aim_flag);
 void Flyer_Circle(ActorCtrl *ctrl, ModelInstance *actor);
-s32 func_00154800(ActorCtrl *ctrl, Spell *summon);
 void Swooper_Update(ActorCtrl *ctrl, ModelInstance *actor);
 void Swooper_Lunge(ActorCtrl *ctrl, ModelInstance *actor);
 void Colossus_Init(ActorCtrl *ctrl);

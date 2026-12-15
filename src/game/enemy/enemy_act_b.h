@@ -35,7 +35,6 @@ typedef struct {
     f32 color_step[3]; /* 0x84 */
 } EnemyActBEffect; /* 0x90 */
 
-extern void func_00162D80(struct ModelInstance *model);
 void enemy_act_b_part_track_init(EnemyActBEffect *effect);
 void enemy_act_b_spin_init(EnemyActBEffect *effect);
 void enemy_act_b_ember_start(EnemyActBEffect *effect);

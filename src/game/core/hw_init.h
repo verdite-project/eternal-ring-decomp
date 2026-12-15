@@ -8,5 +8,4 @@
 #define GS_MODE_NTSC 2
 #define GS_MODE_FRAME 1
 
-extern s32 save_card_b_cd_search_file(const char *archive_path);
 #endif

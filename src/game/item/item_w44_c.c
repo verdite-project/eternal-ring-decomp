@@ -13,21 +13,13 @@ void item_w44_c_copy_block64(void *src, void *dst) {
     *to = *from;
 }
 
-s32 item_w44_c_find_active_part(ModelInstance *model) {
-    u16 count = model->part_count;
-    s32 i = 0;
-    u8 *state_ptr;
+s32 Model_FindActivePart(ModelInstance *model) {
+    s32 i;
 
-    if (count != 0) {
-        state_ptr = &model->bones->hidden;
-        do {
-            if (*state_ptr == 1) {
-                return i & 0xFFFF;
-            }
-
-            i++;
-            state_ptr += sizeof(Bone);
-        } while (i < count);
+    for (i = 0; i < model->part_count; i++) {
+        if (model->bones[i].hidden == 1) {
+            return (u16)i;
+        }
     }
 
     return 0x270F;

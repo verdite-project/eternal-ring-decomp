@@ -32,7 +32,7 @@ void StarShotSpell_Update(Spell *spell) {
     scale = D_00356020;
     color = D_00356030;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
-    func_0017C738(spell, 2, 1.0f);
+    Spell_CheckHits(spell, 2, 1.0f);
     effect_spell_state_funcs[2](spell);
     if (spell->timer == 0x78) {
         effect_particle_params.life = spell->timer;

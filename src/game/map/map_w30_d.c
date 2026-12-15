@@ -26,7 +26,7 @@ void map_w30_d_init(ActorCtrl *ctrl, ModelInstance *init_arg) {
     ctrl->actor->bones[39].skip_anim = 1;
     ctrl->on_update = effect_behav_primary_update;
     ctrl->on_damage = effect_behav_retract_step;
-    ctrl->flags |= 0xA;
+    ctrl->motion.fields.flags |= 0xA;
     ACTOR_ACTION_BITS(ctrl) &= ~((u64)1 << 50);
     ctrl->push_scale = D_0035BF94;
     effect_behav_init_slot(ctrl, init_arg, 1);

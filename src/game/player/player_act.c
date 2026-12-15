@@ -19,7 +19,7 @@ void player_spell_track_update(Spell *spell) {
         player_w48_g_reflect_target_spell(spell);
     }
 
-    func_0019F440(spell);
+    TrackSpell_EmitOrbitSparks(spell);
     switch (team) {
     case 1:
         next_team = 2;
@@ -30,7 +30,7 @@ void player_spell_track_update(Spell *spell) {
         owner = spell->owner;
         if (owner == NULL) {
             spell->active = 0;
-        } else if ((owner->flags & 0x80) != 0) {
+        } else if ((owner->motion.fields.flags & 0x80) != 0) {
             spell->active = 0;
         } else {
             next_team = 1;

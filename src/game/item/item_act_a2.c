@@ -16,7 +16,7 @@ void item_act_a_draw_window_title(s32 pos_x, s32 pos_y) {
     pos[1][3] = 0;
     pos[1][2] = 0;
     GsState_SetAlpha(0, 1, 0, 1, 0, 1);
-    func_00166410(8, 0, 0);
+    Texture_UploadUiPage(8, 0, 0);
     tex_uv[0] = 0.001f;
     tex_uv[1] = 0.001f;
     tex_uv[2] = 0.999f;
@@ -29,7 +29,7 @@ void item_act_a_draw_window_title(s32 pos_x, s32 pos_y) {
     pos[0][1] = (pos_y + 0x790) * 16;
     pos[1][0] = (pos_x + 0x740) * 16;
     pos[1][1] = (pos_y + 0x7D0) * 16;
-    func_00178700(rgba, pos, 0x40078805DD30A640ULL, tex_uv, 0x302B4000, 1);
+    Hud_DrawTexturedSprite(rgba, pos, 0x40078805DD30A640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 }
@@ -44,7 +44,7 @@ void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y) {
     pos[1][3] = 0;
     pos[1][2] = 0;
     GsState_SetAlpha(0, 1, 0, 1, 0, 1);
-    func_00166410(tex_offset + 0x36, 0, 0);
+    Texture_UploadUiPage(tex_offset + 0x36, 0, 0);
     tex_uv[0] = 0.0f;
     tex_uv[1] = 0.0f;
     tex_uv[2] = 0.749f;
@@ -57,7 +57,7 @@ void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y) {
     pos[0][1] = (pos_y + 0x790) * 16;
     pos[1][0] = (pos_x + 0x6F0) * 16;
     pos[1][1] = (pos_y + 0x79C) * 16;
-    func_00178700(rgba, pos, 0x4007880559306640ULL, tex_uv, 0x302B4000, 1);
+    Hud_DrawTexturedSprite(rgba, pos, 0x4007880559306640ULL, tex_uv, 0x302B4000, 1);
     while ((*D2_CHCR & D_CHCR_STR) != 0 || (*GIF_STAT & GIF_STAT_APATH) != 0) {
     }
 }

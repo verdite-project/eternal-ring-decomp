@@ -1,6 +1,7 @@
-/* Video elementary-stream PTS/DTS timestamp queue insertion (IsPtsInRegion..viBufPutTs). */
+/* Video elementary-stream PTS/DTS timestamp queue (IsPtsInRegion..viBufGetTs). */
 #include "gfx/movie.h"
 #include "sdk/eekernel.h"
+#include "sdk/eeregs.h"
 #include "game/save.h"
 
 static inline s32 MovieStream_IsInRegionInline(s32 target, s32 pos, s32 len, s32 size) {
@@ -106,4 +107,50 @@ int MovieStream_PutStamp(MovieStreamBuffer *stream, MovieTimeStamp *stamp) {
     SignalSema(stream->sema);
 
     return is_queued;
+}
+
+s32 MovieStream_GetStamp(MovieStreamBuffer *stream, MovieTimeStamp *stamp_out) {
+    u32 madr = *D4_MADR;
+    u32 ipu_bp = *IPU_BP;
+    s32 bit_pos = stream->saved.ipu_bp & IPU_BP_BIT_POSITION_MASK;
+    s32 fifo_qwords = (ipu_bp >> IPU_BP_FP_SHIFT & IPU_BP_FP_MASK) +
+                      (ipu_bp >> IPU_BP_IFC_SHIFT & IPU_BP_IFC_MASK);
+    s32 size = stream->block_count << 11;
+    u32 read_pos = madr - (fifo_qwords << 4);
+    s32 found = 0;
+    s32 passed = 0;
+    s32 stop;
+    s32 count;
+    s32 write;
+    s32 i;
+
+    WaitSema(stream->sema);
+    stamp_out->dts = stamp_out->pts = -1;
+    stop = (read_pos + (bit_pos >> 3) + size - (uptr)stream->data) % size;
+    count = stream->stamp_count;
+    write = stream->stamp_write;
+    if (count > 0) {
+        for (i = 0; i < count && !found; i++) {
+            MovieTimeStamp *stamp =
+                    &stream->stamps[(write - stream->stamp_count + stream->stamp_capacity + i) %
+                                    stream->stamp_capacity];
+
+            if (MovieStream_IsInRegionInline(stop, stamp->pos, stamp->len, size)) {
+                found = 1;
+                if (stamp->pts >= 0) {
+                    stamp_out->pts = stamp->pts;
+                    stamp_out->dts = stamp->dts;
+                    stamp->dts = stamp->pts = -1;
+                }
+            } else {
+                passed++;
+            }
+        }
+
+        stream->stamp_count -= stream->stamp_count < passed ? stream->stamp_count : passed;
+    }
+
+    SignalSema(stream->sema);
+
+    return 1;
 }
