@@ -316,6 +316,15 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
             : "r"(vertex), "r"(screen), "r"(uv)             \
             : "memory")
 
+#define VU0_LOAD_STRIP_POS(screen) \
+    __asm__ volatile("lqc2 $vf16, %0\n" : : "m"(VU0_QUADWORD(screen)))
+
+#define VU0_STORE_STRIP_VERTEX(vertex)  \
+    __asm__ volatile("vnop\n"           \
+                     "sqc2 $vf17, %0\n" \
+                     "sqc2 $vf16, %1\n" \
+            : "=m"((vertex)->rgbaq), "=m"((vertex)->xyz))
+
 #define VU0_LOAD_LIGHT_DIRECTIONS(rows)      \
     __asm__ volatile("lqc2 $vf5, 0x0(%0)\n"  \
                      "lqc2 $vf6, 0x10(%0)\n" \

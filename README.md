@@ -4,7 +4,7 @@ A byte-for-byte matching decompilation of **Eternal Ring** (FromSoftware, 2000) 
 
 Compilers: the game is built with `ee-gcc 2.9-ee-991111-01` (`-O2 -G 8 -fno-edge-lcm`; three units without `-fno-edge-lcm`); most Sony SDK units with `ee-gcc 2.9-ee-990721`; libc/libm/libgcc, libvu0 and `sifrpc_ops` with `ee-gcc 2.9-ee-991111-01` (`-G 0`). `ee-gcc 2.96` is used only for its SCE `ee-as 2.10` (libvu0, `sifrpc_ops`); see `tools/compile_c.sh`; the link is GNU `ld 2.10` built from source (`tools/setup.sh`).
 
-**Status (measured 2026-12-15, `make progress` on a clean build):** `940,844 / 977,084` code bytes (`96.29%`), `3,592 / 3,609` functions: the game (`src/game/`) `2,817 / 2,830` functions, `804,272 / 838,368` bytes, `95.93%`; the SDK, CRT and C libraries (`src/sce/`) `775 / 779` functions, `136,572 / 138,716` bytes, `98.45%`. What is left and the open decisions: [`docs/PLAN.md`](docs/PLAN.md); the remaining functions and their drafts are listed in the [game report](docs/NEAR_MISSES.md) and [SDK report](docs/SDK_NEAR_MISSES.md).
+**Status (measured 2026-12-15, `make progress` on a clean build):** `945,656 / 977,084` code bytes (`96.78%`), `3,595 / 3,609` functions: the game (`src/game/`) `2,820 / 2,830` functions, `809,084 / 838,368` bytes, `96.51%`; the SDK, CRT and C libraries (`src/sce/`) `775 / 779` functions, `136,572 / 138,716` bytes, `98.45%`. What is left and the open decisions: [`docs/PLAN.md`](docs/PLAN.md); the remaining functions and their drafts are listed in the [game report](docs/NEAR_MISSES.md) and [SDK report](docs/SDK_NEAR_MISSES.md).
 
 > No game data is in this repository. You supply your own disc image (`Eternal Ring.iso`); `tools/extract_elf.py` extracts `SLUS_200.15` and `er.rom` and verifies their SHA-1 digests.
 

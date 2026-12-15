@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 341 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 344 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 461 |
 | 1 | subsystem clear, exact role guessed | 119 |
 | 0 | best guess | 1745 |
@@ -976,6 +976,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-15 | `0013D488` | `collision_w31_f_set_sub_mode` 0 -> `PatrolBoss_SetMode` 3 | It installs the active movement mode selected by PatrolBoss_UpdateMovement and resets the movement phase and timer. |
 | 2026-12-15 | `0013CF78` | `PatrolBoss_Advance` 1 -> `PatrolBoss_Advance` 3 | PatrolBoss_UpdateMovement selects this for mode zero and it advances for up to 46 frames, waits for the channel animation to end and installs a requested mode. |
 | 2026-12-15 | `00125CC0` | `gfx_hide_stage_prop_parts` 0 -> `Stage_EnableFirstActorEnvironmentMap` 3 | The stage 53 init hook sets the environment pass flag on every bone of actor slot zero, and the lit draw tests this flag before generating reflection coordinates and drawing a second pass. |
+| 2026-12-15 | `00106230` | `func_00106230` - -> `Model_DrawProjectedStrips` 3 | It projects linked and unlinked OP2 vertices into the scratchpad and packs their textured strips into GIF chains with an explicit packet size check. |
+| 2026-12-15 | `00109FD8` | `func_00109FD8` - -> `Model_DrawFoggedStrips` 3 | It projects model vertices with the fog terms and draws the textured strips with fog enabled and the supplied colour. |
+| 2026-12-15 | `0010A530` | `func_0010A530` - -> `Model_DrawOpaqueFoggedStrips` 3 | It projects model vertices with fog and clears the blending bit for each textured strip before sending the GIF packet. |
 
 ## Functions
 
@@ -1037,6 +1040,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001044D8` | GifDma_SendNormal | 0 | inherited from the handover, not reviewed (handover note: submits normal SPR DMA transfer on GIF channel 2) |
 | `00104548` | GifDma_SendChainWithTag | 0 | inherited from the handover, not reviewed (handover note: flushes cache and triggers tagged GIF DMA chain via D_0032EAE0) |
 | `001045E8` | Model_DrawLitStrips | 3 | Projects the model vertices, lights the normals, pairs each screen position with its indexed colour and sends the resulting untextured strips to the GS. |
+| `00106230` | Model_DrawProjectedStrips | 3 | It projects linked and unlinked OP2 vertices into the scratchpad and packs their textured strips into GIF chains with an explicit packet size check. |
 | `00107A60` | Bone_TransformChildren | 3 | multiplies the matrix of each child of the bone (child, then the sibling chain) by the bone matrix on VU0; callers run it over every bone of a model |
 | `00107BE0` | game_loop_a_set_spr_gif_tag | 0 | inherited from the handover, not reviewed |
 | `00107BF8` | game_loop_a_send_vif1_light_packet | 0 | inherited from the handover, not reviewed |
@@ -1055,6 +1059,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00109610` | gfx_w28_h_send_vif1_part | 0 | inherited from the handover, not reviewed |
 | `00109738` | Model_DrawTexturedStrips | 3 | Projects visible model vertices and sends textured strips with a three-vertex clip history and a cached context-two TEX0 register. |
 | `00109B88` | Model_DrawOpaqueTexturedStrips | 3 | Sends the same textured strips as Model_DrawTexturedStrips with the alpha blending and fog bits cleared from the primitive. |
+| `00109FD8` | Model_DrawFoggedStrips | 3 | It projects model vertices with the fog terms and draws the textured strips with fog enabled and the supplied colour. |
+| `0010A530` | Model_DrawOpaqueFoggedStrips | 3 | It projects model vertices with fog and clears the blending bit for each textured strip before sending the GIF packet. |
 | `0010AAA0` | Model_DrawSkyStrips | 3 | The stage draw passes its sky model to the billboard transform, then sets a fixed depth, applies the stage offset and fade, and sends textured strips. |
 | `0010B188` | ModelShadow_ProjectOntoSurface | 3 | The stage shadow pass supplies a surface, a caster and a scale to project shadow texture coordinates onto nearby model strips and send their GIF packets. |
 | `0010C090` | ModelShadow_DrawSilhouette | 2 | Switches to the offscreen draw environment, projects the model using planar and bone transforms and emits dark untextured strips before restoring the screen. |

@@ -425,23 +425,24 @@ per packet. The small-part path combines strips only when the current byte
 count plus the next strip's vertex bytes stays below 0xFF0. A host renderer
 can maintain explicit byte counts instead of subtracting EE addresses.
 
-In the [fogged strip draws](near_misses/func_00109FD8.md#packed-st-comparison)
-the ST pair is an eight-byte payload. The packet builder copies both
-32-bit components together, writes Q separately as 1.0 and reuses the
-same colour across a strip. A host packet builder can copy the bits
-through `GsST`. It must still refresh TEX0 only when the texture changes.
-The [projected draw](near_misses/func_00106230.md) writes the texture
+In the [fogged strip draws](../src/game/gfx/model_strip_draw.c)
+the ST pair is an eight-byte payload. The [shared vertex loop](../include/game/gfx.h)
+copies both 32-bit components together, writes Q separately as 1.0 and
+reuses the same colour across a strip. A host packet builder can copy the
+bits through `GsST`. Refresh TEX0 only when the texture changes.
+
+The [projected draw](../src/game/gfx/model_gif_draw.c) writes the texture
 registers for every strip. It clears the blend bit. Fog is enabled
 when the stage requests it or when the strip already has its fog bit
-set. The [packet size check](near_misses/func_00106230.md#projected-packet-checks)
-reserves five quadwords for the next strip's tags and register pairs.
-An exact fit sends one packet.
+set. Its packet size check reserves five quadwords for the next strip's
+tags and register pairs. An exact fit sends one packet.
 
-The textured strip tests use synthetic vertices on both host architectures.
-They check the two primitive masks, a hidden bone, one clipped coordinate,
-the three-vertex clip history, texture changes between packets, and buffer
-selection. The GS and VU operations are simulated, so these checks cover
-packet contents and counts without validating timing or rasterisation.
+Each host width passed 1,984 synthetic fog draw cases and 16,384
+projected draw cases. The tests cover the primitive masks, hidden
+bones, clipping, texture changes, buffer selection and packet boundaries.
+Scalar substitutes for the VU and DMA operations let the tests check
+packet contents and counts. They do not cover hardware timing or
+rasterisation.
 
 ### Environment-mapped parts
 

@@ -1,4 +1,4 @@
-/* See func_00109FD8.headers.diff for the shared graphics declarations. */
+/* See func_00104D48.headers.diff for the shared graphics declarations. */
 #include "common.h"
 #include "actor.h"
 #include "ee_cache.h"

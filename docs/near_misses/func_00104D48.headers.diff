@@ -1,30 +1,9 @@
---- a/include/game/gfx.h
-+++ b/include/game/gfx.h
-@@ -132,6 +132,7 @@
- typedef union {
-     ModelStripHeader *head;
-     ModelStripVertex *vert;
-+    const GsST *st;
- } ModelStripCursor;
-
- /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
 --- a/include/game/math.h
 +++ b/include/game/math.h
-@@ -314,6 +314,195 @@
-                      "sqc2 $vf18, 0x0(%0)\n"                \
-             :                                               \
-             : "r"(vertex), "r"(screen), "r"(uv)             \
-+            : "memory")
-+
-+/* Fogged vertices carry the packed ST pair between the VU load and stores. */
-+#define VU0_LOAD_STRIP_POS(screen) \
-+    __asm__ volatile("lqc2 $vf16, %0\n" : : "m"(VU0_QUADWORD(screen)))
-+
-+#define VU0_STORE_STRIP_VERTEX(vertex)                    \
-+    __asm__ volatile("vnop\n"                              \
-+                     "sqc2 $vf17, %0\n"                    \
-+                     "sqc2 $vf16, %1\n"                    \
-+            : "=m"((vertex)->rgbaq), "=m"((vertex)->xyz))
+@@ -324,6 +324,185 @@
+                      "sqc2 $vf17, %0\n" \
+                      "sqc2 $vf16, %1\n" \
+             : "=m"((vertex)->rgbaq), "=m"((vertex)->xyz))
 +
 +#define VU0_COPY_COLORED_STRIP_VERTEX(vertex, screen, color) \
 +    __asm__ volatile("lqc2 $vf16, 0x0(%1)\n"                 \
@@ -203,6 +182,7 @@
 +                     "sqc2 $vf16, 0x0(%3)\n"            \
 +            :                                           \
 +            : "r"(n0), "r"(d0), "r"(eye), "r"(out)      \
-             : "memory")
++            : "memory")
 
  #define VU0_LOAD_LIGHT_DIRECTIONS(rows)      \
+     __asm__ volatile("lqc2 $vf5, 0x0(%0)\n"  \

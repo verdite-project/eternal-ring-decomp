@@ -6,6 +6,8 @@
 #include "sdk/libvu0.h"
 #include "actor.h"
 #include "gs_reg.h"
+#include "ee_cache.h"
+#include "game/math.h"
 
 /* The uncached alias of a pointer into EE main memory. */
 #define EE_UNCACHED_PTR(p) ((u8 *)(((u32)(p) & 0x0FFFFFFF) | 0x20000000))
@@ -47,7 +49,7 @@ extern f32 D_0035B838;
 extern f32 D_0035B83C;
 
 /* The product the model cull tests build on the scratchpad, and its translation x and z. */
-#define SPR_CULL_MATRIX ((void *)0x70000000)
+#define SPR_CULL_MATRIX ((void *)SPR_VERTEX_BASE)
 #define SPR_CULL_MATRIX_X (*(f32 *)0x70000030)
 #define SPR_CULL_MATRIX_Z (*(f32 *)0x70000038)
 /* The stage file's base light matrix and light colour matrix, kept for the time-of-day blend
@@ -132,6 +134,7 @@ typedef struct {
 typedef union {
     ModelStripHeader *head;
     ModelStripVertex *vert;
+    const GsST *st;
 } ModelStripCursor;
 
 /* One part of a model as the OMD file stores it (ModelInstance.part_defs): its rest pose, its
@@ -400,10 +403,12 @@ void GifPrim_DrawShadedTriangle(
 void func_00109090(s32 *color, SpriteVertex *verts, u32 prim);
 void GifPrim_DrawNearestSprite(s32 *color, SpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
 
-#define SPR_GIF_AREA ((SprGifArea *)0x70000000)
+#define SPR_VERTEX_BASE 0x70000000
+#define SPR_VERTEX_AT(base, index) ((SpriteVertex *)((index) * sizeof(SpriteVertex) + (base)))
+#define SPR_GIF_AREA ((SprGifArea *)SPR_VERTEX_BASE)
 /* Fog projection reuses the scratchpad for the array of projected vertices. */
-#define SPR_SCREEN_VERTS ((sceVu0IVECTOR *)0x70000000)
-#define SPR_SHADOW_VERTS ((SpriteVertex *)0x70000000)
+#define SPR_SCREEN_VERTS ((sceVu0IVECTOR *)SPR_VERTEX_BASE)
+#define SPR_SHADOW_VERTS ((SpriteVertex *)SPR_VERTEX_BASE)
 
 /* A write position in a VIF1 DMA chain: DMA tags and VIF codes as words, data rows inline. */
 typedef union {
@@ -637,9 +642,9 @@ void ModelShadow_DrawSilhouette(ModelInstance *model);
 void Model_DrawSkyStrips(ModelInstance *model, s32 billboard);
 s32 tex_ops_b_check_depth_cull(ModelInstance *inst);
 void Model_DrawLitStrips(ModelInstance *model, s32 build_instance);
-void func_00106230(ModelInstance *model, s32 arg);
-void func_0010A530(ModelInstance *model, f32 *color);
-void func_00109FD8(ModelInstance *model, f32 *color);
+void Model_DrawProjectedStrips(ModelInstance *model, s32 unused_mode);
+void Model_DrawOpaqueFoggedStrips(ModelInstance *model, f32 *color);
+void Model_DrawFoggedStrips(ModelInstance *model, f32 *color);
 void Model_DrawTexturedStrips(ModelInstance *model, f32 *color);
 void Model_DrawOpaqueTexturedStrips(ModelInstance *model, f32 *color);
 void LightMatrix_Build(ModelInstance *model, sceVu0FMATRIX out_light, sceVu0FMATRIX out_color);
@@ -675,6 +680,41 @@ static inline s32 GsState_FogChannelInline(f32 shade) {
 
     return channel[0];
 }
+
+/* Use once per function. The back edge to the VU transfer keeps the exit unpadded.
+   Keep the transfer in one statement to issue the clip read right after ST. */
+#define MODEL_WRITE_FOG_STRIP(src, dst, count, base, screen, q_value, history) \
+    do {                                                                       \
+        ModelStripVertex *vertex;                                              \
+        const GsST *texture;                                                   \
+        GsST st;                                                               \
+        s32 clip_flags;                                                        \
+        do {                                                                   \
+next_fog_vertex:                                                               \
+            vertex = (src).vert;                                               \
+            EE_PREFETCH(0, vertex + 1);                                        \
+            texture = &vertex->st;                                             \
+            (screen) = SPR_VERTEX_AT(base, vertex->vert_index);                \
+            VU0_LOAD_STRIP_POS(screen);                                        \
+            (src).st = texture;                                                \
+            st = *(src).st;                                                    \
+            (src).vert = vertex;                                               \
+            VU0_STORE_STRIP_VERTEX((dst).strip_vert);                          \
+        } while (0);                                                           \
+        (dst).strip_vert->st = st;                                             \
+        clip_flags = (screen)->pad;                                            \
+        (history) = (((history) << 1) & 7) | ((clip_flags & 0x8000) >> 15);    \
+        if ((history) != 0) {                                                  \
+            clip_flags = (dst).strip_vert->xyz[3];                             \
+            (dst).strip_vert->xyz[3] = clip_flags | 0x8000;                    \
+        }                                                                      \
+        (dst).strip_vert->q = (q_value);                                       \
+        (src).vert++;                                                          \
+        (dst).strip_vert++;                                                    \
+        if (--(count) != 0) {                                                  \
+            goto next_fog_vertex;                                              \
+        }                                                                      \
+    } while (0)
 
 /* Waits until the path-2 DMA and the GIF are idle after an image transfer (needs sdk/eeregs.h). */
 #define GS_WAIT_TRANSFER_IDLE()                                                     \

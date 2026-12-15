@@ -1118,20 +1118,28 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 
 - **Identical local initialisers share one `.rodata` constant within a unit.**
   `sceVu0FVECTOR color = {128.0f, 128.0f, 128.0f, 128.0f};` is copied from an anonymous
-  read-only constant with `ld`/`sd`; a second function of the same unit with the same
-  initialiser copies the same constant. So the functions that share one must land in that unit
-  in address order: the first user owns the constant. Example: func_00104D48, func_00106230 and
-  func_00106A38 (near misses, `gfx/model_gif_draw.c`).
+  read-only constant with `ld` and `sd`. In `gfx/model_gif_draw.c`,
+  `Model_DrawProjectedStrips` emits the float and integer templates at
+  0x354150 and 0x354160. The two other lit draws can still use
+  `INCLUDE_ASM`. Substituting both C drafts in that unit left the read-only
+  data unchanged, including the shared float template.
+- **Keep the ST copy in C between the VU0 stores and the clip read.** In
+  `Model_DrawFoggedStrips`, a single block ending after the ST store
+  swaps the two masks. Ending it immediately before the store gives
+  the order in the executable. A regular outer loop then adds a padding
+  word at 0x10A49C. The back edge to the start of the transfer inside
+  `MODEL_WRITE_FOG_STRIP` keeps the exit unpadded. The same macro works in
+  `Model_DrawOpaqueFoggedStrips` and `Model_DrawProjectedStrips`. All
+  1,203 words and the full image agree with the executable.
 - **A count-down loop has two spellings.** `for (n = count - 1; n != -1; n--)` decrements at
   the bottom and compares with -1; `for (n = count; --n != -1;)` decrements before the test at
-  the top. Retail uses both, in the same function. In func_00106230 (near miss) choosing the
+  the top. Retail uses both, in the same function. In Model_DrawProjectedStrips choosing the
   right one per loop took the draft from 234 to 130 differing instructions.
 - **A packet loop that sends only when full is `for (;;)` with `continue`.** Retail's strip
   loop jumps straight back after `strip_count--` on the "still fits" path and decrements again
   after the send with the test at the bottom. `for (;;) { ...; if (fits) { strip_count--;
   continue; } send; if (--strip_count == 0) break; }` gives it; a `do`/`while` sends the "fits"
-  path through the shared test and hoists the constant 1. Example: func_00106230 (near miss,
-  85 to 48).
+  path through the shared test and hoists the constant 1. The original Model_DrawProjectedStrips draft went from 85 to 48 differences.
 - **A pointer local that gets no register is put back as its constant.** A local set to a
   constant address (`SprGifArea *area = SPR_GIF_AREA;`) is a global pseudo with a known value.
   If global allocation gives it no register (priority floor(log2(refs)) x refs / live length,
@@ -1202,11 +1210,11 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `daddu` copy of the `gif_packet_bufs` address before a strip loop (one copy for the packet
   start, the other for the send) came from `bufs = gif_packet_bufs;` written after the strip
   count is read, with only the packet start reading `bufs[gif_packet_index]` and the send left
-  on the global. Example: the func_00109FD8 and func_0010A530 drafts (59 to 57, 69 to 67).
+  on the global. Example: early drafts of the two fog draws (59 to 57, 69 to 67).
 - **Test a table entry before reading it into a local.** `if (tracks[slot][i].part_index ==
   0xFFFF) continue; index = tracks[slot][i].part_index;` (the entry read twice in the source)
   gives retail's register for the test and the copy after it; reading into `index` first and
-  testing the local moves both. Example: the func_00104D48 and func_00106230 drafts (300 from
+  testing the local moves both. Example: early drafts of func_00104D48 and Model_DrawProjectedStrips (300 from
   340, 43 from 45).
 - **Long VU0 blocks in a loop: the number of asm statements changes the schedule.** The light
   loop of func_00104D48 came closest written as four or
@@ -2137,11 +2145,11 @@ path is unknown.
 
 ### Particle draw calls and shared model declarations
 
-The two calls to `func_00109FD8` in `Particle_DrawAll` use the integer
+The two calls to `Model_DrawFoggedStrips` in `Particle_DrawAll` use the integer
 return convention even though the caller discards the result. Calling
 the void prototype directly changes instruction order. Keeping
 `CALL_UNPROTOTYPED` at both sites reproduces all 351 instructions. The
-sibling `func_0010A530` call already uses the void prototype. Both draw
+sibling `Model_DrawOpaqueFoggedStrips` call already uses the void prototype. Both draw
 routines end by toggling the packet index and have no consistent result
 for a hidden or culled part.
 

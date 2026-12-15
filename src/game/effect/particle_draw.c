@@ -70,7 +70,7 @@ void func_0010E690(void) {
                 Matrix_Multiply(model->bones[j].mat, model->world_mat, model->bones[j].mat);
             }
 
-            func_00106230(model, 0);
+            Model_DrawProjectedStrips(model, 0);
         } else {
             Model_DrawOpaqueTexturedStrips(model, particle->color);
         }
@@ -239,9 +239,9 @@ void Particle_DrawAll(void) {
                 Matrix_Multiply(model->bones[j].mat, model->world_mat, model->bones[j].mat);
             }
 
-            func_00106230(model, 0);
+            Model_DrawProjectedStrips(model, 0);
         } else {
-            func_0010A530(model, particle->color);
+            Model_DrawOpaqueFoggedStrips(model, particle->color);
         }
 
         if (particle->timer == 0) {
@@ -284,7 +284,8 @@ void Particle_DrawAll(void) {
         }
 
         /* Retail assumes an integer return before testing the particle timer. */
-        CALL_UNPROTOTYPED(s32, func_00109FD8, (ModelInstance *, f32 *))(model, particle->color);
+        CALL_UNPROTOTYPED(s32, Model_DrawFoggedStrips, (ModelInstance *, f32 *))(
+                model, particle->color);
         if (particle->timer == 0) {
             particle->active = 0;
         }
@@ -339,7 +340,8 @@ void Particle_DrawAll(void) {
         }
 
         /* Retail assumes an integer return before testing the particle timer. */
-        CALL_UNPROTOTYPED(s32, func_00109FD8, (ModelInstance *, f32 *))(model, particle->color);
+        CALL_UNPROTOTYPED(s32, Model_DrawFoggedStrips, (ModelInstance *, f32 *))(
+                model, particle->color);
         if (particle->timer == 0) {
             particle->active = 0;
         }

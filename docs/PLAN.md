@@ -10,12 +10,12 @@ The clean build and `make progress` give the following counts.
 
 | | functions | code bytes | |
 | --- | ---: | ---: | ---: |
-| game (`src/game/`) | 2,817 / 2,830 | 804,272 / 838,368 | 95.93% |
+| game (`src/game/`) | 2,820 / 2,830 | 809,084 / 838,368 | 96.51% |
 | Sony SDK, libc, libm, libgcc (`src/sce/`) | 775 / 779 | 136,572 / 138,716 | 98.45% |
-| overall | 3,592 / 3,609 | 940,844 / 977,084 | 96.29% |
+| overall | 3,595 / 3,609 | 945,656 / 977,084 | 96.78% |
 
 When the repository was taken over, 1,915 of the 2,830 game functions were matched, 274,296
-bytes or 32.7% of the game code. 13 game functions are left, 34,096 bytes; each has a row
+bytes or 32.7% of the game code. 10 game functions are left, 29,284 bytes; each has a row
 in [NEAR_MISSES.md](NEAR_MISSES.md). The [SDK list](SDK_NEAR_MISSES.md) covers
 4 functions and 2,144 bytes. There are 3 library drafts and a separate
 analysis of the cache write-back routine. Three of those SDK functions
@@ -69,8 +69,8 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 | --- | --- | --- | ---: |
 | 0x1000C0-0x103518 | `main`, frame tick, display init, memory arenas, game pad, ring menu loop, title sequence, CD read wait | `core/main.c`, `core/frame_tick.c`, `core/memory.c`, `core/memory_config.c`, `input/game_pad_update.c`, `core/ring_menu_loop.c`, `core/title_sequence.c`. `main` and the title sequence (func_00101F20) are separate retail files (each has its own copies of the memory card strings) | 1 |
 | 0x103518-0x1045E8 | model file loaders (`Model_LoadTp2`/`Omd`/`Op2`/`Vmd`/`HmdFile` and their parsers), TEX0 bank shift, a debug frame-page viewer | `gfx/model_load.c` (0x103518-0x1040C4), including the texture bank shift, followed by the debug viewer | 0 |
-| 0x1045E8-0x109FD8 | graphics: VU0 model draws that build GIF packets (lights, fog, projection) and the bone transform; VIF1 light and matrix packet senders; VIF1 DMA chain senders for model packets; immediate-mode GIF primitives drawn through the scratchpad draw area into the GIF packet double buffer; per-bone textured strip draws | `gfx/model_gif_draw.c` (0x1045E8-0x107BE0), legacy `core/game_loop_a.c` (the VIF1 light/matrix senders, misnamed), `gfx/vu1_model_send.c` (0x107F50-0x108508), `gfx/gif_prim.c` (0x108518-0x109610), legacy `gfx/gfx_w28_h.c`, `gfx/model_strip_draw.c` from 0x109738 | 3 |
-| 0x109FD8-0x110CB0 | fogged strip draws and sky draw, model packet bone binders, light matrix, afterimage and letterbox overlays, particle draw, frame backup, VU0 projection and model cull tests, GS state setters | `gfx/model_strip_draw.c`, `gfx/model_packet_bones.c`, `gfx/light_matrix.c`, `gfx/screen_overlay.c`, `effect/particle_draw.c`, `gfx/frame_backup.c`, `gfx/model_cull.c`, `gfx/model_vmd_cull.c`, `gfx/gs_state.c` (one retail file with its neighbour: consecutive `.bss` packet buffers) | 2 |
+| 0x1045E8-0x109FD8 | graphics: VU0 model draws that build GIF packets (lights, fog, projection) and the bone transform; VIF1 light and matrix packet senders; VIF1 DMA chain senders for model packets; immediate-mode GIF primitives drawn through the scratchpad draw area into the GIF packet double buffer; per-bone textured strip draws | `gfx/model_gif_draw.c` (0x1045E8-0x107BE0), legacy `core/game_loop_a.c` (the VIF1 light/matrix senders, misnamed), `gfx/vu1_model_send.c` (0x107F50-0x108508), `gfx/gif_prim.c` (0x108518-0x109610), legacy `gfx/gfx_w28_h.c`, `gfx/model_strip_draw.c` from 0x109738 | 2 |
+| 0x109FD8-0x110CB0 | fogged strip draws and sky draw, model packet bone binders, light matrix, afterimage and letterbox overlays, particle draw, frame backup, VU0 projection and model cull tests, GS state setters | `gfx/model_strip_draw.c`, `gfx/model_packet_bones.c`, `gfx/light_matrix.c`, `gfx/screen_overlay.c`, `effect/particle_draw.c`, `gfx/frame_backup.c`, `gfx/model_cull.c`, `gfx/model_vmd_cull.c`, `gfx/gs_state.c` (one retail file with its neighbour: consecutive `.bss` packet buffers) | 0 |
 | 0x110CB0-0x115CE8 | time-of-day light, TM2 and texture table upload, animation pack/clip binding, model animation steps, part marker search, model shadow pass, model packet colour and mirror edits | `core/time_of_day_light.c`, `gfx/texture_upload.c`, `gfx/anim_clip_bind.c`, `gfx/anim_pack_bind.c`, `gfx/model_anim.c`, `gfx/model_shadow.c`, `gfx/model_packet_edit.c`, legacy `gfx/tex_ops_*.c` | 0 |
 | 0x115CE8-0x119FE0 | GS VRAM rectangle copies, stage load, stage model setup and shadow lists, frame draw with fades, stage colours and matrices, model slot arrays, stage model init, shadow receiver pass | `gfx/vram_copy.c`, `core/stage_main.c`, `core/stage_scene.c`, `core/stage_models.c`, `core/stage_shadows.c` (boundaries unproven) | 0 |
 | 0x119FE0-0x11E488 | the player's first-person controller: the per-frame update called from `main` (input, turning, walking, ring select bar, casting, camera), angle-step helpers, an unreferenced free-fly camera, walk cycle, fall and climb to the floor, platform and camera recoil, weapon model step, death camera; then the two player collision movers chosen per stage | `player/player_control.c` (0x119FE0-0x11C518), `player/platform_camera.c`, `player/player_motion.c` (0x11C620-0x11CE58), `core/actor_targets.c`, then the player movers in `collision/movement.c` from 0x11CF80 | 2 |
@@ -104,12 +104,12 @@ their boundaries are unproven. "Left" counts the functions in [NEAR_MISSES.md](N
 
 ## What is left
 
-Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (13 functions, 34,096 bytes). Every one of
+Counts from [NEAR_MISSES.md](NEAR_MISSES.md) (10 functions, 29,284 bytes). Every one of
 them has a draft and notes in the linked table.
 
 | state | functions | bytes |
 | --- | ---: | ---: |
-| near, within 12 instructions | 9 | 22,576 |
+| near, within 12 instructions | 6 | 17,764 |
 | near, further (including full drafts measured as "N off") | 2 | 4,888 |
 | exact, blocked by a rule | 2 | 6,632 |
 | exact, waiting on another function | 0 | 0 |
@@ -120,21 +120,22 @@ them has a draft and notes in the linked table.
   `Collision_MoveActors` and both stage rendering passes are in C.
   The [porting notes](PORTING.md) describe how they share data and which
   landing paths need further investigation.
-- **A few instructions off.** 9 drafts have a measured difference of 12 instructions
+- **A few instructions off.** 6 drafts have a measured difference of 12 instructions
   or fewer. Two instructions differ in func_001BA038.
   The rows describe the remaining differences in register allocation, store order and
   delay-slot scheduling. Check the compiler notes against the current headers before
   using an earlier instruction count.
-- **Order constraints.** func_00104D48 must become C before func_00106230 and func_00106A38:
-  the floating-point colour template is shared. The first user of the integer
-  template is func_00106230. The compiler emits each once per file.
+- **Order constraints.** `Model_DrawProjectedStrips` supplies both colour
+  templates in `gfx/model_gif_draw.c`. The other two lit draws use the same
+  four floating-point values. Their drafts can now be tested in that unit
+  without a separate assembly copy of either template.
 - **Shared records.** The player controller and weapon model declarations are now in
   the shared headers. The actor update draft also uses the shared signed
   damage field, the spawn flags and the drop prototype. The graphics patch
-  now covers only the vertex cursor and the VU macros.
-- **`pref`.** 8 of the functions left contain `pref` (func_00104D48, func_00106230,
-  func_00106A38, func_00109FD8, func_0010A530, func_0011CF80,
-  func_0011D9E0, func_0011E488); their drafts use `EE_PREFETCH` (open decision 2).
+  covers only the extra VU0 macros for the two remaining lit draws.
+- **`pref`.** Five remaining functions contain `pref`. Their drafts use
+  `EE_PREFETCH` (open decision 2). They are func_00104D48, func_00106A38,
+  func_0011CF80, func_0011D9E0 and func_0011E488.
 
 ## Open decisions
 
@@ -149,7 +150,7 @@ The following questions remain open for maintainers. The current build follows t
 2. **`pref` instructions.** The `EE_PREFETCH(hint, addr)` macro in `include/ee_cache.h` is the
    one non-VU0 asm macro, accepted by the lint check by name; it is provisional under rule 23
    and awaits confirmation. `ModelShadow_DrawSilhouette`, `Model_ProjectVertices`,
-   `Collision_MoveActors` and other matched functions use it. Eight remaining
+   `Collision_MoveActors` and other matched functions use it. Five remaining
    functions contain `pref` (see "What is left"). The Shadow Tower Abyss project's policy, which this one follows, allows VU0 header
    macros plus three named exceptions (quadword copy, `ei`, DMA wait); this would be a fourth.
    Related and also open: `Vector_Copy` and `Vector_CopyQuadword` keep inline asm in a `.c`
@@ -201,7 +202,7 @@ The remaining structural work is tracked separately from function coverage.
    - `label_funcs` 912: game function names in `config/symbol_addrs.txt` with a work-batch or
      file label (each needs a real name with evidence, or `func_<ADDR>`);
    - `d_refs` 1,074: references to `D_<ADDR>` data placeholders.
-2. **Name the data**: 451 of 1,439 game globals have names (`make progress`, readability).
+2. **Name the data**: 451 of 1,437 game globals have names (`make progress`, readability).
 3. **Remove the per-file headers** under `src/game` (250 left, `game_headers_in_src`) by moving
    each record and prototype to its subsystem header.
 4. **Data ownership**: define every data object in the C file that owns it, in retail order
@@ -230,8 +231,7 @@ rebase (check it against the Functions table after resolving one).
 4. Replace the `INCLUDE_ASM(<name>);` line with the draft from `near_misses/`, apply its
    header diff by hand (the headers have moved since), and update renamed callees and members.
    Some drafts share one `.headers.diff`, named after one member of the family:
-   func_00109FD8.headers.diff for the strip draws; the row's attempt column links the ones it
-   needs.
+   `func_00104D48.headers.diff` covers both lit draws. Each row links its header changes.
 5. Re-measure before you start: a row's instruction count was measured against the headers of
    its date, so the draft may now be closer or further. Iterate with `make` and
    `tools/match.py diff <unit>`. `match.py diff` reports OK for functions that are still
