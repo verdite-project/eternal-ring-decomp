@@ -37,7 +37,8 @@ void func_00106230(ModelInstance *model, s32 unused_mode) {
     GifQword *start;
     s32 strip_count;
     s32 tri_count;
-    s32 adc;
+    s32 clip_history;
+    s32 clip_flags;
     GsST st;
     const GsST *uv;
     ModelStripVertex *current;
@@ -204,7 +205,7 @@ void func_00106230(ModelInstance *model, s32 unused_mode) {
         start = dst.qw;
         for (;;) {
             src.head = strip + 1;
-            adc = 0;
+            clip_history = 0;
             tri_count = strip->tri_count;
             *dst.qw++ = tex_tag;
             dst.pair[1].data = strip->tex0.word;
@@ -227,15 +228,19 @@ void func_00106230(ModelInstance *model, s32 unused_mode) {
                 /* Reading ST through the cursor keeps its address separate from the load. */
                 src.st = uv;
                 st = *src.st;
+                src.vert = current;
                 VU0_STORE_STRIP_VERTEX(dst.strip_vert);
                 dst.strip_vert->st = st;
-                adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
-                if (adc != 0) {
-                    dst.strip_vert->xyz[3] |= 0x8000;
+
+                clip_flags = screen->pad;
+                clip_history = ((clip_history << 1) & 7) | ((clip_flags & 0x8000) >> 15);
+                if (clip_history != 0) {
+                    clip_flags = dst.strip_vert->xyz[3];
+                    dst.strip_vert->xyz[3] = clip_flags | 0x8000;
                 }
 
                 dst.strip_vert->q = 1.0f;
-                src.vert = ++current;
+                src.vert++;
                 dst.strip_vert++;
             } while (--tri_count != 0);
 

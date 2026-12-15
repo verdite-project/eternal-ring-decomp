@@ -68,14 +68,14 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x104D48 | `func_00104D48` | 5,348 | `gfx/model_gif_draw.c` | near 8 of 1,337 (9 aligned) | The C texture copy and clip load still differ. An isolated exact link used two EE transfer instructions outside the permitted VU0 helper list. | [func_00104D48.c](near_misses/func_00104D48.c) [notes](near_misses/func_00104D48.md) [headers](near_misses/func_00109FD8.headers.diff) |
-| 0x106230 | `func_00106230` | 2,052 | `gfx/model_gif_draw.c` | near 3 of 513 (2 aligned) | The clip load follows the shift and mask. A separate hardware experiment left the two ST transfers using the wrong register. | [func_00106230.c](near_misses/func_00106230.c) [notes](near_misses/func_00106230.md) [headers](near_misses/func_00109FD8.headers.diff) |
+| 0x106230 | `func_00106230` | 2,052 | `gfx/model_gif_draw.c` | near 3 of 513 (2 aligned) | The clip load follows the shift and mask. An isolated exact build requires a packed ST store excluded by rule 23. | [func_00106230.c](near_misses/func_00106230.c) [notes](near_misses/func_00106230.md) [headers](near_misses/func_00109FD8.headers.diff) |
 | 0x106A38 | `func_00106A38` | 4,136 | `gfx/model_gif_draw.c` | near 195 of 1,034 (2 short, 30 aligned) | The index loads agree. The buffer bases are in a different order. Retail computes an unused environment address in the first pass and forms the base again in the second. | [func_00106A38.c](near_misses/func_00106A38.c) [notes](near_misses/func_00106A38.md) [headers](near_misses/func_00109FD8.headers.diff) |
 
 ## 0x109FD8-0x110CB0: Graphics: fogged strip and sky draws, screen overlays, particle draw, VU0 projection, GS state setters
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x109FD8 | `func_00109FD8` | 1,368 | `gfx/model_strip_draw.c` | near 3 of 342 (2 aligned) | In C the clip load follows the history shift and mask. A separate exact build with the lit draw uses two helpers excluded by rule 23. | [func_00109FD8.c](near_misses/func_00109FD8.c) [notes](near_misses/func_00109FD8.md) [headers](near_misses/func_00109FD8.headers.diff) |
+| 0x109FD8 | `func_00109FD8` | 1,368 | `gfx/model_strip_draw.c` | near 3 of 342 (2 aligned) | The clip load follows the history shift and mask. The exact experimental transfer uses the same excluded ST store as the projected draw. | [func_00109FD8.c](near_misses/func_00109FD8.c) [notes](near_misses/func_00109FD8.md) [headers](near_misses/func_00109FD8.headers.diff) |
 | 0x10A530 | `func_0010A530` | 1,392 | `gfx/model_strip_draw.c` | near 3 of 348 (2 aligned) | The clip load follows the shift and mask. The same rule 23 issue as the other fog draw prevents using the exact transfer. | [func_0010A530.c](near_misses/func_0010A530.c) [notes](near_misses/func_00109FD8.md) [headers](near_misses/func_00109FD8.headers.diff) |
 
 ## 0x119FE0-0x11E488: The player's first-person controller (per-frame update, turning, weapon model, death camera) and the two per-stage player collision movers

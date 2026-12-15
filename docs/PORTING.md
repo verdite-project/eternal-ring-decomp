@@ -431,7 +431,11 @@ the ST pair is an eight-byte payload. The packet builder copies both
 same colour across a strip. A host packet builder can copy the bits
 through `GsST`. It must still refresh TEX0 only when the texture changes.
 The [projected draw](near_misses/func_00106230.md) writes the texture
-registers for every strip.
+registers for every strip. It clears the blend bit. Fog is enabled
+when the stage requests it or when the strip already has its fog bit
+set. The [packet size check](near_misses/func_00106230.md#projected-packet-checks)
+reserves five quadwords for the next strip's tags and register pairs.
+An exact fit sends one packet.
 
 The textured strip tests use synthetic vertices on both host architectures.
 They check the two primitive masks, a hidden bone, one clipped coordinate,

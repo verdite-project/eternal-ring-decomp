@@ -30,7 +30,8 @@ void func_0010A530(ModelInstance *model, f32 *color) {
     GifCursor dst;
     s32 strip_count;
     s32 remaining;
-    s32 adc;
+    s32 clip_history;
+    s32 clip_flags;
     GsST st;
     const GsST *uv;
     ModelStripVertex *current;
@@ -122,7 +123,7 @@ void func_0010A530(ModelInstance *model, f32 *color) {
         bufs = gif_packet_bufs;
         do {
             dst.qw = bufs[gif_packet_index];
-            adc = 0;
+            clip_history = 0;
             if (model_strip_tex0 != strip.head->tex0.word) {
                 *dst.qw++ = tex_tag;
                 dst.pair[1].data = strip.head->tex0.word;
@@ -154,9 +155,12 @@ void func_0010A530(ModelInstance *model, f32 *color) {
                 src.vert = current;
                 VU0_STORE_STRIP_VERTEX(dst.strip_vert);
                 dst.strip_vert->st = st;
-                adc = ((adc << 1) & 7) | (((*screen)[3] & 0x8000) >> 15);
-                if (adc != 0) {
-                    dst.strip_vert->xyz[3] |= 0x8000;
+
+                clip_flags = (*screen)[3];
+                clip_history = ((clip_history << 1) & 7) | ((clip_flags & 0x8000) >> 15);
+                if (clip_history != 0) {
+                    clip_flags = dst.strip_vert->xyz[3];
+                    dst.strip_vert->xyz[3] = clip_flags | 0x8000;
                 }
 
                 dst.strip_vert->q = 1.0f;
