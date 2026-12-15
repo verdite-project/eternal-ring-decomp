@@ -67,7 +67,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x104D48 | `func_00104D48` | 5,348 | `gfx/model_gif_draw.c` | near 8 of 1,337 (9 aligned) | The cursor increment now follows the clip test. The ST and clip registers and the order of the clip load still differ. | [func_00104D48.c](near_misses/func_00104D48.c) [notes](near_misses/func_00104D48.md) [headers](near_misses/func_00109FD8.headers.diff) |
+| 0x104D48 | `func_00104D48` | 5,348 | `gfx/model_gif_draw.c` | near 8 of 1,337 (9 aligned) | The C texture copy and clip load still differ. An isolated exact link used two EE transfer instructions outside the permitted VU0 helper list. | [func_00104D48.c](near_misses/func_00104D48.c) [notes](near_misses/func_00104D48.md) [headers](near_misses/func_00109FD8.headers.diff) |
 | 0x106230 | `func_00106230` | 2,052 | `gfx/model_gif_draw.c` | near 3 of 513 (2 aligned) | Only the screen clip load and the two instructions updating the clip history are out of order. | [func_00106230.c](near_misses/func_00106230.c) [notes](near_misses/func_00106230.md) [headers](near_misses/func_00109FD8.headers.diff) |
 | 0x106A38 | `func_00106A38` | 4,136 | `gfx/model_gif_draw.c` | near 198 of 1,034 (2 short, 34 aligned) | The part and link table loads agree. Retail forms an unused environment address in the first pass and computes its base again in the second. | [func_00106A38.c](near_misses/func_00106A38.c) [notes](near_misses/func_00106A38.md) [headers](near_misses/func_00109FD8.headers.diff) |
 

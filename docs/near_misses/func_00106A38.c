@@ -31,7 +31,7 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
     ModelOp2Link *link;
     SpriteVertex *screen;
     GifQword *colors;
-    sceVu0FVECTOR *point;
+    ModelOmdCursor source;
     sceVu0FVECTOR *uv;
     sceVu0FVECTOR *environment;
     s32 n;
@@ -41,7 +41,7 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
     f32 factor;
     f32 x0, y0, x1, y1, x2, y2;
     ModelStripHeader *strip;
-    ModelStripVertex *src;
+    ModelStripCursor src;
     GifCursor dst;
     s32 strip_count;
     s32 tri_count;
@@ -89,14 +89,14 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
         SPR_GIF_AREA->vert_count = part->vert_count;
         SPR_GIF_AREA->norm_count = part->norm_count;
         SPR_GIF_AREA->current_part = part;
-        point = part->verts;
+        source.vec = part->verts;
         screen = gfx_work_buffer;
         if (link->vert_count != 0) {
             Matrix_Multiply(
                     SPR_GIF_AREA->matrix, world_view_matrix, model->bones[link->part_id].mat);
             Vu0_LoadMatrix(SPR_GIF_AREA->matrix);
             for (n = link->vert_count; --n != -1;) {
-                Vu0_ProjectToScreenFog(&screen[0], point[0]);
+                Vu0_ProjectToScreenFog(&screen[0], source.vec[0]);
                 if (screen[0].pad < 0) {
                     screen[0].pad = 0;
                 } else if (screen[0].pad > 0xFF0) {
@@ -109,7 +109,7 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
                 }
 
                 screen++;
-                point++;
+                source.vec++;
             }
         }
 
@@ -118,9 +118,9 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
         Vu0_LoadMatrix(SPR_GIF_AREA->matrix);
         n = SPR_GIF_AREA->vert_count / 3;
         do {
-            EE_PREFETCH(0, point + 3);
+            EE_PREFETCH(0, source.vec + 3);
             Vu0_ProjectToScreenFog3(
-                    &screen[0], &screen[1], &screen[2], point[0], point[1], point[2]);
+                    &screen[0], &screen[1], &screen[2], source.vec[0], source.vec[1], source.vec[2]);
             if (screen[0].pad < 0) {
                 screen[0].pad = 0;
             } else if (screen[0].pad > 0xFF0) {
@@ -160,12 +160,12 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             }
 
             screen[2].pad = w;
-            point += 3;
+            source.vec += 3;
             screen += 3;
         } while (--n != 0);
 
         for (n = SPR_GIF_AREA->vert_count % 3 - 1; n != -1; n--) {
-            Vu0_ProjectToScreenFog(&screen[0], point[0]);
+            Vu0_ProjectToScreenFog(&screen[0], source.vec[0]);
             if (screen[0].pad < 0) {
                 screen[0].pad = 0;
             } else if (screen[0].pad > 0xFF0) {
@@ -178,11 +178,11 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             }
 
             screen++;
-            point++;
+            source.vec++;
         }
 
         colors = model_lit_colors;
-        point = (sceVu0FVECTOR *)SPR_GIF_AREA->current_part->norms;
+        source.quad = SPR_GIF_AREA->current_part->norms;
         LightMatrix_Build(model, light, color_mat);
         Vu0_LoadLightColors(color_mat);
         if (link->vert_count != 0) {
@@ -190,9 +190,9 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             Matrix_Multiply(area->light, light, model->bones[link->part_id].mat);
             Vu0_LoadLightDirections(area->light);
             for (n--; n != -1; n--) {
-                VU0_LIGHT_COLOR_N(colors, point, color);
+                VU0_LIGHT_COLOR_N(colors, source.vec, color);
                 colors++;
-                point++;
+                source.vec++;
             }
         }
 
@@ -200,17 +200,17 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
         Vu0_LoadLightDirections(area->light);
         SPR_GIF_AREA->norm_count = SPR_GIF_AREA->norm_count - link->norm_count;
         for (n = SPR_GIF_AREA->norm_count / 3 - 1; n != -1; n--) {
-            EE_PREFETCH(0, point + 3);
-            VU0_LIGHT_COLORS3(&point[0], &point[1], &point[2], color, color, color);
+            EE_PREFETCH(0, source.vec + 3);
+            VU0_LIGHT_COLORS3(&source.vec[0], &source.vec[1], &source.vec[2], color, color, color);
             VU0_STORE_COLORS3(&colors[0], &colors[1], &colors[2]);
             colors += 3;
-            point += 3;
+            source.vec += 3;
         }
 
         for (n = SPR_GIF_AREA->norm_count % 3 - 1; n != -1; n--) {
-            Vu0_LightColor(colors, point, color);
+            Vu0_LightColor(colors, source.vec, color);
             colors++;
-            point++;
+            source.vec++;
         }
 
         if (model->bones[i].unk_79) {
@@ -220,24 +220,24 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             Vu0_ApplyMatrixNoTranslate(eye, D_001FF180, eye);
             sceVu0Normalize(eye, eye);
             SPR_GIF_AREA->norm_count = SPR_GIF_AREA->current_part->norm_count;
-            point = (sceVu0FVECTOR *)SPR_GIF_AREA->current_part->norms;
+            source.quad = SPR_GIF_AREA->current_part->norms;
             for (n = SPR_GIF_AREA->norm_count / 3 - 1; n != -1; n--) {
-                EE_PREFETCH(0, point + 3);
-                d0 = eye[0] * point[0][0] + eye[1] * point[0][1] + eye[2] * point[0][2];
-                d1 = eye[0] * point[1][0] + eye[1] * point[1][1] + eye[2] * point[1][2];
-                d2 = eye[0] * point[2][0] + eye[1] * point[2][1] + eye[2] * point[2][2];
+                EE_PREFETCH(0, source.vec + 3);
+                d0 = eye[0] * source.vec[0][0] + eye[1] * source.vec[0][1] + eye[2] * source.vec[0][2];
+                d1 = eye[0] * source.vec[1][0] + eye[1] * source.vec[1][1] + eye[2] * source.vec[1][2];
+                d2 = eye[0] * source.vec[2][0] + eye[1] * source.vec[2][1] + eye[2] * source.vec[2][2];
                 d0 += d0;
                 d1 += d1;
                 d2 += d2;
                 reflected = refl;
-                VU0_REFLECT3(reflected, &point[0], &point[1], &point[2], d0, d1, d2, 1.0f, eye);
+                VU0_REFLECT3(reflected, &source.vec[0], &source.vec[1], &source.vec[2], d0, d1, d2, 1.0f, eye);
                 d0 = 0.5f / sqrtf(refl[0][0] * refl[0][0] + refl[0][1] * refl[0][1] +
                                     refl[0][2] * refl[0][2]);
                 d1 = 0.5f / sqrtf(refl[1][0] * refl[1][0] + refl[1][1] * refl[1][1] +
                                     refl[1][2] * refl[1][2]);
                 d2 = 0.5f / sqrtf(refl[2][0] * refl[2][0] + refl[2][1] * refl[2][1] +
                                     refl[2][2] * refl[2][2]);
-                point += 3;
+                source.vec += 3;
                 x0 = refl[0][0] * d0 + 0.5f;
                 y0 = refl[0][1] * d0 + 0.5f;
                 x1 = refl[1][0] * d1 + 0.5f;
@@ -255,13 +255,13 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             }
 
             for (n = SPR_GIF_AREA->norm_count % 3 - 1; n != -1; n--) {
-                factor = eye[0] * point[0][0] + eye[1] * point[0][1] + eye[2] * point[0][2];
+                factor = eye[0] * source.vec[0][0] + eye[1] * source.vec[0][1] + eye[2] * source.vec[0][2];
                 factor += factor;
-                VU0_REFLECT(refl, &point[0], factor, eye);
+                VU0_REFLECT(refl, &source.vec[0], factor, eye);
                 refl[0][2] += 1.0f;
                 factor = 0.5f / sqrtf(refl[0][0] * refl[0][0] + refl[0][1] * refl[0][1] +
                                         refl[0][2] * refl[0][2]);
-                point++;
+                source.vec++;
                 uv[0][2] = 1.0f;
                 uv[0][0] = refl[0][0] * factor + 0.5f;
                 uv[0][1] = refl[0][1] * factor + 0.5f;
@@ -284,7 +284,7 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             area->prim_tag.words[0] = tri_count | 0x8000;
             *dst.qw++ = area->tex_tag;
             adc = 0;
-            src = (ModelStripVertex *)(strip + 1);
+            src.head = strip + 1;
             dst.pair[1].data = strip->tex0.word;
             dst.pair[1].reg = GS_REG_TEX0_1;
             dst.pair[0].data = strip->tex1;
@@ -295,17 +295,17 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
             area->prim_tag.words[1] = ((strip->prim & 0x7FF) << 15) | prim;
             *dst.qw++ = area->prim_tag;
             do {
-                EE_PREFETCH(0, src + 1);
-                screen = gfx_work_buffer + src->vert_index;
-                VU0_COPY_SKY_VERTEX(dst.strip_vert, screen, &model_lit_colors[src->norm_index]);
+                EE_PREFETCH(0, src.vert + 1);
+                screen = gfx_work_buffer + src.vert->vert_index;
+                VU0_COPY_SKY_VERTEX(dst.strip_vert, screen, &model_lit_colors[src.vert->norm_index]);
                 adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
                 if (adc != 0) {
                     dst.strip_vert->xyz[3] |= 0x8000;
                 }
 
-                dst.strip_vert->st.word = src->st.word;
+                dst.strip_vert->st.word = src.vert->st.word;
                 dst.strip_vert->q = 1.0f;
-                src++;
+                src.vert++;
                 dst.strip_vert++;
             } while (--tri_count != 0);
 
@@ -314,7 +314,7 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
                 sceGsSyncPath(0, 0);
             }
 
-            strip = (ModelStripHeader *)src;
+            strip = src.head;
             GifDma_SendSprChain((uptr)gif_packet_bufs[gif_packet_index],
                     dst.qw - gif_packet_bufs[gif_packet_index]);
             gif_packet_index = gif_packet_index == 0;
@@ -335,15 +335,15 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
                 dst.pair[2].reg = GS_REG_CLAMP_2;
                 adc = 0;
                 dst.pair[2].data = 0;
-                src = (ModelStripVertex *)(strip + 1);
+                src.head = strip + 1;
                 dst.pair += 3;
                 area->prim_tag.words[1] = ((strip->prim & 0x7FF) << 15) | 0x31204000;
                 *dst.qw++ = area->prim_tag;
                 do {
-                    EE_PREFETCH(0, src + 1);
-                    screen = gfx_work_buffer + src->vert_index;
-                    VU0_COPY_ENV_VERTEX(dst.strip_vert, screen, &model_lit_colors[src->norm_index],
-                            environment + src->norm_index);
+                    EE_PREFETCH(0, src.vert + 1);
+                    screen = gfx_work_buffer + src.vert->vert_index;
+                    VU0_COPY_ENV_VERTEX(dst.strip_vert, screen, &model_lit_colors[src.vert->norm_index],
+                            environment + src.vert->norm_index);
                     dst.strip_vert->xyz[2] += 2000;
                     alpha = dst.strip_vert->xyz[3];
                     adc = ((adc << 1) & 7) | ((screen->pad & 0x8000) >> 15);
@@ -353,10 +353,10 @@ void func_00106A38(ModelInstance *model, s32 unused_mode, u64 unused_tex0) {
                     }
 
                     dst.strip_vert++;
-                    src++;
+                    src.vert++;
                 } while (--tri_count != 0);
 
-                strip = (ModelStripHeader *)src;
+                strip = src.head;
                 GifDma_SendSprChain((uptr)gif_packet_bufs[gif_packet_index],
                         dst.qw - gif_packet_bufs[gif_packet_index]);
                 gif_packet_index = gif_packet_index == 0;

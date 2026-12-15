@@ -43,9 +43,9 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
     ModelPartDef *part;
     ModelOp2Link *link;
     SpriteVertex *screen;
-    GifQword *lit;
+    ModelWorkCursor lit;
     GifQword *colors;
-    sceVu0FVECTOR *point;
+    ModelOmdCursor source;
     s32 vert_count;
     s32 norm_count;
     s32 count;
@@ -98,18 +98,18 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
         link = &model->op2_extra[part_index];
         vert_count = part->vert_count;
         norm_count = part->norm_count;
-        point = part->verts;
+        source.vec = part->verts;
         if (vert_count + norm_count >= 0x200) {
             screen = gfx_work_buffer;
             clipped = 0;
             if (link->vert_count != 0) {
                 VU0_LOAD_MATRIX_PRODUCT(world_view_matrix, model->bones[link->part_id].mat);
                 for (n = link->vert_count - 1; n != -1; n--) {
-                    EE_PREFETCH(0, point + 1);
-                    Vu0_ProjectToScreenFog(&screen[0], point[0]);
+                    EE_PREFETCH(0, source.vec + 1);
+                    Vu0_ProjectToScreenFog(&screen[0], source.vec[0]);
                     CLIP_SCREEN_VERTEX(screen[0], 0xFFFFFF);
                     screen++;
-                    point++;
+                    source.vec++;
                 }
             }
 
@@ -117,28 +117,28 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
             VU0_LOAD_MATRIX_PRODUCT(world_view_matrix, model->bones[i].mat);
             vert_count = n;
             for (n = vert_count / 3 - 1; n != -1; n--) {
-                EE_PREFETCH(0, point + 3);
+                EE_PREFETCH(0, source.vec + 3);
                 Vu0_ProjectToScreenFog3(
-                        &screen[0], &screen[1], &screen[2], point[0], point[1], point[2]);
+                        &screen[0], &screen[1], &screen[2], source.vec[0], source.vec[1], source.vec[2]);
                 CLIP_SCREEN_VERTEX(screen[0], 0xFFFFFF);
                 CLIP_SCREEN_VERTEX(screen[1], 0xFFFFFF);
                 CLIP_SCREEN_VERTEX(screen[2], 0xFFFFFF);
                 screen += 3;
-                point += 3;
+                source.vec += 3;
             }
 
             for (n = vert_count % 3 - 1; n != -1; n--) {
-                Vu0_ProjectToScreenFog(&screen[0], point[0]);
+                Vu0_ProjectToScreenFog(&screen[0], source.vec[0]);
                 CLIP_SCREEN_VERTEX(screen[0], 0xFFFFFF);
                 screen++;
-                point++;
+                source.vec++;
             }
 
             if (clipped >= part->vert_count) {
                 continue;
             }
 
-            point = (sceVu0FVECTOR *)part->norms;
+            source.quad = part->norms;
             colors = model_lit_colors;
             Vu0_LoadLightColors(light_colors);
             if (link->vert_count != 0) {
@@ -146,9 +146,9 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
                 Matrix_Multiply3x3(mat, light_dirs, model->bones[link->part_id].mat);
                 Vu0_LoadLightDirections(mat);
                 for (n = count - 1; n != -1; n--) {
-                    VU0_LIGHT_COLOR_N(colors, point, color);
+                    VU0_LIGHT_COLOR_N(colors, source.vec, color);
                     colors++;
-                    point++;
+                    source.vec++;
                 }
             }
 
@@ -156,20 +156,20 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
             Vu0_LoadLightDirections(mat);
             norm_count -= link->norm_count;
             for (n = norm_count / 3 - 1; n != -1; n--) {
-                EE_PREFETCH(0, point + 3);
-                VU0_LIGHT_COLORS3(point, point + 1, point + 2, color, color, color);
+                EE_PREFETCH(0, source.vec + 3);
+                VU0_LIGHT_COLORS3(source.vec, source.vec + 1, source.vec + 2, color, color, color);
                 VU0_STORE_COLORS3(colors, colors + 1, colors + 2);
                 colors += 3;
-                point += 3;
+                source.vec += 3;
             }
 
             n = norm_count % 3 - 1;
             strips_left = part->strip_count;
             strips = part->strips;
             for (; n != -1; n--) {
-                VU0_LIGHT_COLOR_N(colors, point, color);
+                VU0_LIGHT_COLOR_N(colors, source.vec, color);
                 colors++;
-                point++;
+                source.vec++;
             }
 
             strip_count = strips_left;
@@ -222,11 +222,11 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
             if (link->vert_count != 0) {
                 VU0_LOAD_MATRIX_PRODUCT(world_view_matrix, model->bones[link->part_id].mat);
                 for (n = link->vert_count - 1; n != -1; n--) {
-                    EE_PREFETCH(0, point + 1);
-                    Vu0_ProjectToScreenFog(&screen[0], point[0]);
+                    EE_PREFETCH(0, source.vec + 1);
+                    Vu0_ProjectToScreenFog(&screen[0], source.vec[0]);
                     CLIP_SCREEN_VERTEX(screen[0], 0xFFFFFF);
                     screen++;
-                    point++;
+                    source.vec++;
                 }
             }
 
@@ -234,38 +234,38 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
             VU0_LOAD_MATRIX_PRODUCT(world_view_matrix, model->bones[i].mat);
             vert_count = n;
             for (n = vert_count / 3 - 1; n != -1; n--) {
-                EE_PREFETCH(0, point + 3);
+                EE_PREFETCH(0, source.vec + 3);
                 Vu0_ProjectToScreenFog3(
-                        &screen[0], &screen[1], &screen[2], point[0], point[1], point[2]);
+                        &screen[0], &screen[1], &screen[2], source.vec[0], source.vec[1], source.vec[2]);
                 CLIP_SCREEN_VERTEX(screen[0], 0xFFFFF0);
                 CLIP_SCREEN_VERTEX(screen[1], 0xFFFFF0);
                 CLIP_SCREEN_VERTEX(screen[2], 0xFFFFF0);
                 screen += 3;
-                point += 3;
+                source.vec += 3;
             }
 
             for (n = vert_count % 3 - 1; n != -1; n--) {
-                Vu0_ProjectToScreenFog(&screen[0], point[0]);
+                Vu0_ProjectToScreenFog(&screen[0], source.vec[0]);
                 CLIP_SCREEN_VERTEX(screen[0], 0xFFFFF0);
                 screen++;
-                point++;
+                source.vec++;
             }
 
             if (clipped >= part->vert_count) {
                 continue;
             }
 
-            point = (sceVu0FVECTOR *)part->norms;
+            source.quad = part->norms;
             Vu0_LoadLightColors(light_colors);
-            lit = (GifQword *)screen;
+            lit.screen = screen;
             if (link->norm_count != 0) {
                 count = link->norm_count;
                 Matrix_Multiply3x3(mat, light_dirs, model->bones[link->part_id].mat);
                 Vu0_LoadLightDirections(mat);
                 for (n = count - 1; n != -1; n--) {
-                    VU0_LIGHT_COLOR_N(screen, point, color);
+                    VU0_LIGHT_COLOR_N(screen, source.vec, color);
                     screen++;
-                    point++;
+                    source.vec++;
                 }
             }
 
@@ -274,11 +274,11 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
             Vu0_LoadLightColors(light_colors);
             norm_count -= link->norm_count;
             for (n = norm_count / 3 - 1; n != -1; n--) {
-                EE_PREFETCH(0, point + 3);
-                VU0_LIGHT_COLORS3(point, point + 1, point + 2, color, color, color);
+                EE_PREFETCH(0, source.vec + 3);
+                VU0_LIGHT_COLORS3(source.vec, source.vec + 1, source.vec + 2, color, color, color);
                 VU0_STORE_COLORS3(screen, screen + 1, screen + 2);
                 screen += 3;
-                point += 3;
+                source.vec += 3;
             }
 
             n = norm_count % 3 - 1;
@@ -286,9 +286,9 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
             packet_index = gif_packet_index;
             strips = part->strips;
             for (; n != -1; n--) {
-                VU0_LIGHT_COLOR_N(screen, point, color);
+                VU0_LIGHT_COLOR_N(screen, source.vec, color);
                 screen++;
-                point++;
+                source.vec++;
             }
 
             strip_count = strips_left;
@@ -316,7 +316,7 @@ void func_00104D48(ModelInstance *model, s32 unused_mode) {
                     EE_PREFETCH(0, current + 1);
                     screen = &SPR_SHADOW_VERTS[current->vert_index];
                     uv = &current->st;
-                    VU0_LOAD_STRIP_VERTEX(screen, &lit[current->norm_index]);
+                    VU0_LOAD_STRIP_VERTEX(screen, &lit.color[current->norm_index]);
                     /* Reading ST through the cursor keeps its address separate from the load. */
                     src.st = uv;
                     st = *src.st;
