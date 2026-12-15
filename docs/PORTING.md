@@ -471,7 +471,7 @@ packets before DMA.
 The [stage draw](../src/game/core/stage_main.c) and the
 [scene draw](../src/game/core/stage_scene.c) test `flags2 & 0x20`
 on the OP2 path when the depth test selects the CPU strip draw.
-The [environment draw](near_misses/func_00106A38.md) skips hidden
+The [environment draw](../src/game/gfx/model_gif_draw.c) skips hidden
 bones. A visible bone with `environment_mapped` set gets a second
 pass after its ordinary lit strips. Two hooks enable it on every
 bone of the actor indicated below. The stage IDs and slots are decimal.
@@ -497,6 +497,25 @@ writes only slots 0 through 12. With those bones visible, part 10
 writes 92 entries and parts 11 and 12 write 12 each, so slot 13
 still holds part 10's values. This follows from the records and draw
 order. Visibility in a running scene has yet to be checked.
+
+The first pass forms the UV address even on a bone without an
+overlay. It never reads the corresponding entry. A host renderer can
+skip that calculation and use the strip ST directly. The overlay
+selects TEX0 `0x8007CC05DD31F240`. Changing the caller's last argument
+from `0x80076A85E1322400` to zero left the generated packets unchanged.
+
+I scanned 550,308 strip entries in 230 OP2 model records across 55
+stage archives. The largest normal index was 720. The shared table
+holds 2,592 entries. Three model records had both OP2 data and the
+environment draw flag, in stages 1, 53 and 80. Replaying the address
+arithmetic and transfer instructions for their 12,734 strip entries
+formed the UV address in both passes and read it only in the overlay.
+The replay exercises both paths independently of in-game visibility.
+
+Each host width also ran 21,507 synthetic draws covering 209,742
+output vertices, including clip history across two strips, linked
+vertices, all three normal-count remainders and scratch buffer reuse.
+These tests use substitutes for projection, lighting and DMA.
 
 ## Spell and particle updates
 

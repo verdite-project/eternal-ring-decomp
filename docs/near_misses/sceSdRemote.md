@@ -65,6 +65,20 @@ by the wrapper. A host port should collect only the fields the caller
 supplies for its command. The register save area is not a portable source
 of additional arguments.
 
+## Argument count check
+
+In `sceSdRemoteCallbackInit`, the six registers following the command
+still contain 0x00350000 when the call at 0x1E2B3C executes. The
+instructions starting at 0x1E2AF4 loaded that value to address the
+callback table. The caller supplies no payload. Passing six explicit
+zeros in a scratch build grew that caller from 53 to 59 instructions.
+
+A comparison that counted the arguments by command and returned
+the RPC result on 0x8140 emitted 177 words against 132. Moving the
+dispatch into a fixed-argument inline helper kept the same length.
+These tests used the SDK variadic declaration. They establish no
+return convention for a host implementation of 0x8140.
+
 ## Retail instruction test
 
 A small integer interpreter stepped the retail wrapper, including its

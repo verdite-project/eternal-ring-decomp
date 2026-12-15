@@ -735,6 +735,7 @@ GifDma_SendChainWithTag = 0x00104548; // type:func (flushes cache and triggers t
 Model_DrawLitStrips = 0x001045E8; // type:func
 Model_DrawLitTexturedStrips = 0x00104D48; // type:func
 Model_DrawProjectedStrips = 0x00106230; // type:func
+Model_DrawEnvironmentMappedStrips = 0x00106A38; // type:func
 Bone_TransformChildren = 0x00107A60; // type:func
 game_loop_a_set_spr_gif_tag = 0x00107BE0; // type:func
 game_loop_a_send_vif1_light_packet = 0x00107BF8; // type:func

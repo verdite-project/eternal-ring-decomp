@@ -7,13 +7,13 @@ objdiff report (`build/report.json` after `make progress`) at the date in
 are grouped by address range, with one line on what that stretch of code is
 ([PLAN.md](PLAN.md) has the full map).
 
-The [drafts directory](near_misses/) contains the remaining C attempts, notes
-and proposed header changes. The normal build and lint exclude these files.
+The [drafts directory](near_misses/) contains the remaining C attempts and notes.
+The normal build and lint exclude these files.
 Rule 22 of [AGENTS.md](../AGENTS.md) keeps unfinished code in this directory.
 
 ## Reading the table
 
-All 9 game drafts were compiled again with the current shared headers on
+All 8 game drafts were compiled again with the current shared headers on
 2026-12-15. The separate [SDK report](SDK_NEAR_MISSES.md) accounts for
 the remaining 4 library functions. No previous match was lost in the
 clean build.
@@ -30,12 +30,12 @@ clean build.
 - **Blocked by another function** identifies shared strings or initialisers
   emitted with the first user in the unit.
 - **Attempt** links the C, notes and any header edits needed for isolated
-  comparison. Some pairs share notes or proposed headers. Historical results
+  comparison. The current drafts use the shared game headers. Historical results
   in those notes use the layouts and compiler comparisons available at the time.
 
 The initial pass started with 158 unmatched game functions and matched nine.
 The subsequent pass started at 2,681 game functions and 762 SDK functions in
-C. It added 140 game functions and 13 SDK functions. The table below
+C. It added 141 game functions and 13 SDK functions. The table below
 reflects the combined result.
 
 ## Trying a draft
@@ -62,12 +62,6 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 0x101F20 | `func_00101F20` | 4,668 | `core/title_sequence.c` | near 4 of 1,167 | Four positions differ at the fade exit. An isolated link with the restart test first and an assembler listing matched retail. The triangle inputs are still unwritten. | [func_00101F20.c](near_misses/func_00101F20.c) [notes](near_misses/func_00101F20.md) |
-
-## 0x1045E8-0x109FD8: Graphics: VU0 model draws that build GIF packets, VIF1 model packet senders, immediate-mode GIF primitives, per-bone textured strip draws
-
-| address | name | size | unit | state | what differs / what blocks it | attempt |
-| --- | --- | ---: | --- | --- | --- | --- |
-| 0x106A38 | `func_00106A38` | 4,136 | `gfx/model_gif_draw.c` | near 70 of 1,034 (26 aligned) | Both passes load the indices in order. The draft saves the ST address and reuses the environment base. Retail computes an unused environment address. The linked comparison has 73 differences. | [func_00106A38.c](near_misses/func_00106A38.c) [notes](near_misses/func_00106A38.md) [headers](near_misses/func_00106A38.headers.diff) |
 
 ## 0x119FE0-0x11E488: The player's first-person controller (per-frame update, turning, weapon model, death camera) and the two per-stage player collision movers
 

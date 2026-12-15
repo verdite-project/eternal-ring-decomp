@@ -11,7 +11,7 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 345 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 346 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 461 |
 | 1 | subsystem clear, exact role guessed | 119 |
 | 0 | best guess | 1745 |
@@ -980,6 +980,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-15 | `00109FD8` | `func_00109FD8` - -> `Model_DrawFoggedStrips` 3 | It projects model vertices with the fog terms and draws the textured strips with fog enabled and the supplied colour. |
 | 2026-12-15 | `0010A530` | `func_0010A530` - -> `Model_DrawOpaqueFoggedStrips` 3 | It projects model vertices with fog and clears the blending bit for each textured strip before sending the GIF packet. |
 | 2026-12-15 | `00104D48` | `func_00104D48` - -> `Model_DrawLitTexturedStrips` 3 | It lights the normals, combines each indexed colour and projected position with the strip texture coordinates, and sends GIF packets through scratchpad or main memory. |
+| 2026-12-15 | `00106A38` | `func_00106A38` - -> `Model_DrawEnvironmentMappedStrips` 3 | It lights the model strips and uses reflected normals to draw a second texture pass on bones with environment mapping enabled. |
 
 ## Functions
 
@@ -1043,6 +1044,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `001045E8` | Model_DrawLitStrips | 3 | Projects the model vertices, lights the normals, pairs each screen position with its indexed colour and sends the resulting untextured strips to the GS. |
 | `00104D48` | Model_DrawLitTexturedStrips | 3 | It lights the normals, combines each indexed colour and projected position with the strip texture coordinates, and sends GIF packets through scratchpad or main memory. |
 | `00106230` | Model_DrawProjectedStrips | 3 | It projects linked and unlinked OP2 vertices into the scratchpad and packs their textured strips into GIF chains with an explicit packet size check. |
+| `00106A38` | Model_DrawEnvironmentMappedStrips | 3 | It lights the model strips and uses reflected normals to draw a second texture pass on bones with environment mapping enabled. |
 | `00107A60` | Bone_TransformChildren | 3 | multiplies the matrix of each child of the bone (child, then the sibling chain) by the bone matrix on VU0; callers run it over every bone of a model |
 | `00107BE0` | game_loop_a_set_spr_gif_tag | 0 | inherited from the handover, not reviewed |
 | `00107BF8` | game_loop_a_send_vif1_light_packet | 0 | inherited from the handover, not reviewed |

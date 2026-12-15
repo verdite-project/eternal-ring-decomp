@@ -1122,7 +1122,23 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   `Model_DrawLitTexturedStrips` and `Model_DrawProjectedStrips` share the
   template at 0x354150. The latter adds the integer template at 0x354160.
   When only the projected draw was in C it emitted both templates.
-  Substituting the environment draft leaves the read-only data unchanged.
+  `Model_DrawEnvironmentMappedStrips` also uses the float template.
+- **The environment draw prepares the same three addresses in both passes.**
+  In `Model_CopyEnvironmentVertexInline` the vertex index selects the
+  projected position and the normal index selects both the colour and UV.
+  At 0x107754 the first pass adds the scaled normal index to the UV
+  base. Only position and colour are loaded at 0x107760 and 0x107764.
+  The UV address is overwritten before use. The overlay repeats the
+  calculation at 0x10795C and loads the UV at 0x107970.
+
+  `VU0_COPY_ENV_BASE_VERTEX` lists the computed address as
+  `unused_uv` so the compiler preserves the calculation. The template
+  never dereferences it. The overlay macro uses that address for the
+  third quadword. Removing just the base pass address input in a
+  scratch compile of the unit gives 1,032 words instead of 1,034 and
+  changes the buffer setup. With the shared inputs all 1,034 words
+  and the complete image agree. The retail instructions show the
+  calculation and the loads. The original macro interface is inferred.
 - **Share the vertex index and colour pointer between the two lit paths.**
   In `Model_DrawLitTexturedStrips`, sharing only the colour pointer changed
   both index loads in the main memory loop. Sharing the vertex index as
@@ -1383,7 +1399,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
   local array handed to an asm block (or to any call) may alias every `f32 *` store, so
   `uv[0][0] = refl[0][0] * r + 0.5f; uv[0][1] = refl[0][1] * r + 0.5f; ...` reloads and computes
   each value between the stores. Where retail loads all the inputs first and then stores, the
-  source computed every value into locals before the first store (func_00106A38 draft, 386 to
+  source computed every value into locals before the first store (early Model_DrawEnvironmentMappedStrips draft, 386 to
   379).
 - **A `static inline` function's pointer parameter becomes a register of its own; an array read
   straight off the stack pointer was written in the caller.** Inlining copies every argument into

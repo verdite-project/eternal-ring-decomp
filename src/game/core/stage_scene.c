@@ -175,7 +175,7 @@ void Stage_DrawTranslucentModelsAndOverlays(s32 stage_id) {
                 sceGsSyncPath(0, 0);
                 GsState_SetTest(1, 2, 0xFF, 0, 0, 0, 1, 3, 1);
                 GsState_SetAlpha(1, 0, 2, 0, model->death_frames, 1);
-                func_00106A38(model, 1, 0x80076A85E1322400);
+                Model_DrawEnvironmentMappedStrips(model, 1, 0x80076A85E1322400);
             } else {
                 sceGsSyncPath(0, 0);
                 /* Retail assumes an integer return before the alpha flag check. */

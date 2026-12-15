@@ -443,6 +443,79 @@ void Vector_Cross(void *dst, void *lhs, void *rhs);
             : "r"(color_out)                             \
             : "memory")
 
+/* Retail computes all three addresses in both passes. Only the overlay loads the UV. */
+#define VU0_COPY_ENV_BASE_VERTEX(vertex, screen, color, unused_uv) \
+    __asm__ volatile("lqc2 $vf16, 0x0(%1)\n"                       \
+                     "lqc2 $vf17, 0x0(%2)\n"                       \
+                     "vnop\n"                                      \
+                     "vnop\n"                                      \
+                     "sqc2 $vf16, 0x20(%0)\n"                      \
+                     "sqc2 $vf17, 0x10(%0)\n"                      \
+            :                                                      \
+            : "r"(vertex), "r"(screen), "r"(color), "r"(unused_uv) \
+            : "memory")
+
+#define VU0_COPY_ENV_OVERLAY_VERTEX(vertex, screen, color, uv) \
+    __asm__ volatile("lqc2 $vf16, 0x0(%1)\n"                   \
+                     "lqc2 $vf17, 0x0(%2)\n"                   \
+                     "lqc2 $vf18, 0x0(%3)\n"                   \
+                     "vnop\n"                                  \
+                     "sqc2 $vf16, 0x20(%0)\n"                  \
+                     "sqc2 $vf17, 0x10(%0)\n"                  \
+                     "sqc2 $vf18, 0x0(%0)\n"                   \
+            :                                                  \
+            : "r"(vertex), "r"(screen), "r"(color), "r"(uv)    \
+            : "memory")
+
+/* Reflection of the eye vector about three normals (d = 2 * dot(eye, normal)), z + 1. */
+#define VU0_REFLECT3(out, n0, n1, n2, d0, d1, d2, one, eye)                                      \
+    __asm__ volatile("lqc2 $vf16, 0x0(%0)\n"                                                     \
+                     "qmtc2.ni %3, $vf31\n"                                                      \
+                     "lqc2 $vf26, 0x0(%7)\n"                                                     \
+                     "lqc2 $vf17, 0x0(%1)\n"                                                     \
+                     "lqc2 $vf18, 0x0(%2)\n"                                                     \
+                     "vmulx.xyz $vf16, $vf16, $vf31x\n"                                          \
+                     "qmtc2.ni %4, $vf31\n"                                                      \
+                     "qmtc2.ni %5, $vf27\n"                                                      \
+                     "ctc2.ni %6, $vi21\n"                                                       \
+                     "vsub.xyz $vf16, $vf16, $vf26\n"                                            \
+                     "vmulx.xyz $vf17, $vf17, $vf31x\n"                                          \
+                     "vmulx.xyz $vf18, $vf18, $vf27x\n"                                          \
+                     "vnop\n"                                                                    \
+                     "vaddi.z $vf16, $vf16, I\n"                                                 \
+                     "vsub.xyz $vf17, $vf17, $vf26\n"                                            \
+                     "vsub.xyz $vf18, $vf18, $vf26\n"                                            \
+                     "vnop\n"                                                                    \
+                     "sqc2 $vf16, 0x0(%8)\n"                                                     \
+                     "vaddi.z $vf17, $vf17, I\n"                                                 \
+                     "vaddi.z $vf18, $vf18, I\n"                                                 \
+                     "vnop\n"                                                                    \
+                     "vnop\n"                                                                    \
+                     "sqc2 $vf17, 0x10(%8)\n"                                                    \
+                     "sqc2 $vf18, 0x20(%8)\n"                                                    \
+            :                                                                                    \
+            : "r"(n0), "r"(n1), "r"(n2), "r"(d0), "r"(d1), "r"(d2), "r"(one), "r"(eye), "r"(out) \
+            : "memory")
+
+#define VU0_REFLECT(out, n0, d0, eye)                   \
+    __asm__ volatile("lqc2 $vf16, 0x0(%0)\n"            \
+                     "qmtc2.ni %1, $vf31\n"             \
+                     "lqc2 $vf18, 0x0(%2)\n"            \
+                     "vnop\n"                           \
+                     "vnop\n"                           \
+                     "vmulx.xyz $vf16, $vf16, $vf31x\n" \
+                     "vnop\n"                           \
+                     "vnop\n"                           \
+                     "vnop\n"                           \
+                     "vsub.xyz $vf16, $vf16, $vf18\n"   \
+                     "vnop\n"                           \
+                     "vnop\n"                           \
+                     "vnop\n"                           \
+                     "sqc2 $vf16, 0x0(%3)\n"            \
+            :                                           \
+            : "r"(n0), "r"(d0), "r"(eye), "r"(out)      \
+            : "memory")
+
 #define VU0_LOAD_LIGHT_DIRECTIONS(rows)      \
     __asm__ volatile("lqc2 $vf5, 0x0(%0)\n"  \
                      "lqc2 $vf6, 0x10(%0)\n" \

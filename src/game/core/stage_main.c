@@ -668,7 +668,7 @@ void Stage_DrawOpaqueModels(s32 stage_id) {
 
             if (tex_ops_b_check_depth_cull(model) != 0) {
                 if (model->flags2 & 0x20) {
-                    func_00106A38(model, 1, 0x80076A85E1322400);
+                    Model_DrawEnvironmentMappedStrips(model, 1, 0x80076A85E1322400);
                 } else {
                     Model_DrawLitTexturedStrips(model, 1);
                 }
