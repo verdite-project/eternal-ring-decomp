@@ -89,7 +89,7 @@ Numbers per state are in [PLAN.md](PLAN.md), "What is left".
 
 | address | name | size | unit | state | what differs / what blocks it | attempt |
 | --- | --- | ---: | --- | --- | --- | --- |
-| 0x11E488 | `func_0011E488` | 5,008 | `collision/movement.c` | exact, blocked by rule | All 1,252 words agree. The combined prop test sets the landing byte without writing the floor kind. The switch can read it after a prop-only landing. Reachability remains unresolved. | [func_0011E488.c](near_misses/func_0011E488.c) [notes](near_misses/func_0011E488.md) |
+| 0x11E488 | `func_0011E488` | 5,008 | `collision/movement.c` | exact, blocked by rule | All 1,252 words agree. A constructed stage 11 step reached a prop landing without a kind write. Normal gameplay reachability remains unconfirmed. | [func_0011E488.c](near_misses/func_0011E488.c) [notes](near_misses/func_0011E488.md) |
 
 ## 0x13A490-0x142A68: Flying enemies and bosses
 

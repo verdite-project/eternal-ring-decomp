@@ -10,21 +10,14 @@
 #include "game/ring.h"
 
 void func_0019B6D0(Spell *spell) {
-    PlayerRenderWork *render_work;
+    const PlayerRenderWork *render_work = &player_render_work;
     f32 angle;
     s32 i;
 
-    render_work = &player_render_work;
     for (i = 0; i < 6; i++) {
         angle = PI - (f32)(render_work->aura_timer_d & 0xFF) * TWO_PI * (1.0f / 256.0f);
         angle += (f32)i / 6.0f * TWO_PI;
-        if (angle > PI) {
-            angle -= TWO_PI;
-        } else if (angle < -PI) {
-            angle -= -TWO_PI;
-        } else {
-            angle -= 0.0f;
-        }
+        angle -= (angle > PI) ? TWO_PI : ((angle < -PI) ? -TWO_PI : 0.0f);
 
         AuraSpell_SpawnGlow(spell, angle, 1.0f);
     }

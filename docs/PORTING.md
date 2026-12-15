@@ -176,7 +176,7 @@ port and card slot and supplied five different return codes.
 | Path | Evidence and implication |
 | --- | --- |
 | [Title fade](near_misses/func_00101F20.md) | The four untextured triangles still copy texture arguments from unwritten stack storage into their packets. A host renderer should supply defined inputs for unused fields. |
-| [Side-filtered actor movement](near_misses/func_0011E488.md) | The prop pass can set the landing flag without recording the floor kind. Stage visibility affects whether an earlier pass set it. Runtime reachability remains unverified. |
+| [Side-filtered actor movement](near_misses/func_0011E488.md) | A constructed stage 11 step passed actor culling and landed on prop 2 without a floor kind. The port must define a fallback for prop-only landings while preserving the previous kind when the stage already supplied one. |
 | [Player movement](near_misses/func_0011CF80.md) and [alternate movement](near_misses/func_0011D9E0.md) | An actor can set the landing flag without setting the floor model. The platform check can then read an unwritten stack slot. |
 | [Ring selection](near_misses/func_00171D38.md) | Two paths can index equipped rings without first setting the list index. The caller's saved value is an address. |
 | [Drop position](near_misses/func_001BA038.md) | The secondary drop calculation can read an uninitialised height. A successful spawn overwrites the position. |
