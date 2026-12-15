@@ -25,7 +25,7 @@ s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power
     Damage_CalcAgainstActor();
     damage = (s32)((f32)craft_preview_result.damage * power_scale);
     actor_slot->hit_damage += damage;
-    entity_w43_j_dispatch_event(actor_slot, craft_preview_result.event_flags);
+    Actor_DispatchStatusEffects(actor_slot, craft_preview_result.event_flags);
     if (is_player_cast != 0) {
         actor_slot->player_damage += damage;
     }

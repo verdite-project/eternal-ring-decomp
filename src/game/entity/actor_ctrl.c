@@ -158,7 +158,7 @@ void Actor_Update(ActorCtrl *ctrl) {
         ctrl->mark_expired = 1;
     }
 
-    if (ctrl->part_vals[7] > 0) {
+    if (ctrl->status_timers[7] > 0) {
         return;
     }
 
@@ -187,7 +187,7 @@ void Actor_Update(ActorCtrl *ctrl) {
     }
 
     ctrl->step_timer++;
-    if (ctrl->part_vals[4] != 0) {
+    if (ctrl->status_timers[4] != 0) {
         ctrl->target_pos = ctrl->target_a;
         ctrl->target_rot = ctrl->cam_rot;
     }

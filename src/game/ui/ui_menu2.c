@@ -38,7 +38,7 @@ s32 ui_menu_effect_check_target_flag40(Spell *spell) {
         return 1;
     }
 
-    if (target->actor->data->unk_1E4 & 0x40) {
+    if (target->actor->data->status_resist_mask & 0x40) {
         return 1;
     }
 
@@ -77,7 +77,7 @@ s32 ui_menu_effect_check_target_flag20(Spell *spell) {
         return 1;
     }
 
-    if (target->actor->data->unk_1E4 & 0x20) {
+    if (target->actor->data->status_resist_mask & 0x20) {
         return 1;
     }
 

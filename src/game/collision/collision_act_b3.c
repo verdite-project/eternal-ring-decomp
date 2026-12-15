@@ -134,7 +134,7 @@ void collision_act_b_boss_release(ActorCtrl *ctrl) {
     BossPart_SyncSpellMarks(ctrl, ctrl->child);
 }
 
-void collision_act_b_boss_sync_parts(ActorCtrl *ctrl, u16 flags) {
+void BossPart_SyncStatusEffects(ActorCtrl *ctrl, u16 flags) {
     ActorCtrl *other;
     s32 other_type;
 
@@ -156,19 +156,19 @@ void collision_act_b_boss_sync_parts(ActorCtrl *ctrl, u16 flags) {
         entity_act_e_init_targets(other);
     }
 
-    collision_act_b_sync_part_hp(other, ctrl, 2);
-    collision_act_b_sync_part_hp(other, ctrl, 4);
-    collision_act_b_sync_part_hp(other, ctrl, 5);
-    collision_act_b_sync_part_hp(other, ctrl, 6);
-    collision_act_b_sync_part_hp(other, ctrl, 7);
+    BossPart_SyncStatusTimer(other, ctrl, 2);
+    BossPart_SyncStatusTimer(other, ctrl, 4);
+    BossPart_SyncStatusTimer(other, ctrl, 5);
+    BossPart_SyncStatusTimer(other, ctrl, 6);
+    BossPart_SyncStatusTimer(other, ctrl, 7);
     BossPart_SyncSpellMarks(ctrl, other);
 }
 
-void collision_act_b_sync_part_hp(ActorCtrl *dst, ActorCtrl *src, s32 idx) {
-    if (dst->part_vals[idx] < src->part_vals[idx]) {
-        dst->part_vals[idx] = src->part_vals[idx];
+void BossPart_SyncStatusTimer(ActorCtrl *part, ActorCtrl *other, s32 status) {
+    if (part->status_timers[status] < other->status_timers[status]) {
+        part->status_timers[status] = other->status_timers[status];
     } else {
-        src->part_vals[idx] = dst->part_vals[idx];
+        other->status_timers[status] = part->status_timers[status];
     }
 }
 

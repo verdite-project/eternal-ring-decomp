@@ -135,7 +135,7 @@ s32 Spell_CheckHits(Spell *spell, s32 hit_flag, f32 scale) {
             spell->target = ctrl;
         }
 
-        if (guard == 1 && ctrl->part_vals[7] <= 0) {
+        if (guard == 1 && ctrl->status_timers[7] <= 0) {
             effect_w33_c_mark_actor_hit(spell, ctrl);
             if (menu_spell_apply_actor_damage(spell, ctrl, scale) != 0) {
                 ctrl->mark_expired |= hit_flag;

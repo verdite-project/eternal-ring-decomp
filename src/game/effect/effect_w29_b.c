@@ -54,15 +54,15 @@ void effect_w29_b_init_actor_target(
 
         target->attack = attack;
         target->resist_table = meta->stats;
-        target->guard_rate = meta->unk_1E4;
-        target->status_timers = actor_slot->part_vals;
+        target->status_resist_mask = meta->status_resist_mask;
+        target->status_timers = actor_slot->status_timers;
     }
 }
 
 void effect_w29_b_init_player_target(ActorAttack *attack, DamageTarget *target) {
     target->attack = attack;
     target->resist_table = game_work_state.elem_power;
-    target->guard_rate = 0;
+    target->status_resist_mask = 0;
     target->status_timers = game_work_state.status_timers;
 }
 

@@ -37,12 +37,12 @@ s32 Actor_AttackPlayer(ActorCtrl *ctrl, s32 attack_index) {
     data = ctrl->actor->data;
     spell_damage_target_buf.attack = &game_work_state.player_attack;
     spell_damage_target_buf.resist_table = game_work_state.elem_power;
-    spell_damage_target_buf.guard_rate = 0;
+    spell_damage_target_buf.status_resist_mask = 0;
     spell_damage_target_buf.status_timers = game_work_state.status_timers;
     spell_damage_target_buf.unk_10 = 0x10;
     spell_damage_attacker_buf.attack = &data->attacks[attack_index];
     spell_damage_attacker_buf.resist_table = data->stats;
-    spell_damage_attacker_buf.status_timers = ctrl->part_vals;
+    spell_damage_attacker_buf.status_timers = ctrl->status_timers;
     Damage_CalcAgainstPlayer();
     game_work_state.pending_damage += craft_preview_result.damage;
     if (craft_preview_result.damage != 0) {
@@ -90,7 +90,7 @@ Spell *Actor_SpawnSpell(ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos
     /* Addressing the control fields separately preserves the byte store before the word load. */
     ActorSpellControl *flags = &spawn_flags.control;
 
-    if (ctrl->part_vals[2] != 0) {
+    if (ctrl->status_timers[2] != 0) {
         return NULL;
     }
 

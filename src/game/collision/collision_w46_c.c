@@ -16,7 +16,7 @@ void collision_w46_c_init_boss_part(ActorCtrl *ctrl) {
 
     ctrl->motion.fields.flags |= 4;
     ctrl->on_update = collision_act_c_part_update;
-    ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = collision_act_b_boss_sync_parts;
+    ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = BossPart_SyncStatusEffects;
     ctrl->on_hit_b = ctrl->on_hit_a = collision_act_c_part_on_hit;
     ctrl->on_damage = BossPart_KillParent;
     ctrl->on_check_guard = player_behav_check_owner_hit;

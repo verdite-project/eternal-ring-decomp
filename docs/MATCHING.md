@@ -352,7 +352,7 @@ is the evidence for this table; `tools/compile_c.sh` records why each choice was
 - **A byte load means a byte member (or a byte view of a wider one).**
   `ui_menu_effect_check_target_flag80` (`ui_menu3.c`) loads 0x1E4 of the actor data with `lbu`
   where others read the halfword; reading the `u16` member gives `lhu`
-  (`ACTOR_DATA_FLAGS_LO` in `actor.h` reads the low byte).
+  (`ACTOR_STATUS_RESIST_LOW` in `actor.h` reads the low byte).
   The reverse does not hold: when only the low byte of a word member is used, gcc narrows the
   load itself. `func_001597D0` (`particle_flags.c`) does `flags &= fade_start | ~1` with a `u8`
   `flags` and an `s32` `fade_start`; it compiles to retail's `lbu` of the word, `or` with -2 and

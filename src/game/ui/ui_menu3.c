@@ -17,7 +17,7 @@ u64 ui_menu_effect_check_target_flag80(Spell *spell) {
         return 1;
     }
 
-    flag_val = ACTOR_DATA_FLAGS_LO(target->actor->data);
+    flag_val = ACTOR_STATUS_RESIST_LOW(target->actor->data);
 
     return flag_val >> 7;
 }

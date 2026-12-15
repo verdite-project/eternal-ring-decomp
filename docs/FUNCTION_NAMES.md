@@ -11,10 +11,10 @@ How sure the name is accurate and representative:
 
 | certainty | meaning | functions |
 | ---: | --- | ---: |
-| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 346 |
+| 3 | clear evidence in the function itself (strings, SDK calls, an unambiguous body) | 349 |
 | 2 | supported by its callers and callees, or by the game data its body reads | 461 |
 | 1 | subsystem clear, exact role guessed | 119 |
-| 0 | best guess | 1745 |
+| 0 | best guess | 1742 |
 
 Evidence is what this repository's code and the retail disc show. A name shared with another
 game's decompilation is a lead, not evidence. A function without a supported name keeps its
@@ -981,6 +981,9 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | 2026-12-15 | `0010A530` | `func_0010A530` - -> `Model_DrawOpaqueFoggedStrips` 3 | It projects model vertices with fog and clears the blending bit for each textured strip before sending the GIF packet. |
 | 2026-12-15 | `00104D48` | `func_00104D48` - -> `Model_DrawLitTexturedStrips` 3 | It lights the normals, combines each indexed colour and projected position with the strip texture coordinates, and sends GIF packets through scratchpad or main memory. |
 | 2026-12-15 | `00106A38` | `func_00106A38` - -> `Model_DrawEnvironmentMappedStrips` 3 | It lights the model strips and uses reflected normals to draw a second texture pass on bones with environment mapping enabled. |
+| 2026-12-15 | `0013FBB8` | `collision_act_b_sync_part_hp` 0 -> `BossPart_SyncStatusTimer` 3 | It copies the longer of two remaining durations into the shorter one at the same status index on both controllers. |
+| 2026-12-15 | `0013FAC8` | `collision_act_b_boss_sync_parts` 0 -> `BossPart_SyncStatusEffects` 3 | For the linked 0x13 and 0x20 actors it synchronises five status timers and the spell marks, and resets the other target on event bit 4. |
+| 2026-12-15 | `001320B8` | `entity_w43_j_dispatch_event` 0 -> `Actor_DispatchStatusEffects` 3 | The spell damage path passes the applied status bits here to reset the target on bit 4 and notify the registered controller callback. |
 
 ## Functions
 
@@ -1487,7 +1490,7 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `00132060` | entity_w43_j_tick_wait_timer | 0 | inherited from the handover, not reviewed |
 | `001320A8` | entity_w43_j_noop_a | 0 | inherited from the handover, not reviewed |
 | `001320B0` | entity_w43_j_noop_b | 0 | inherited from the handover, not reviewed |
-| `001320B8` | entity_w43_j_dispatch_event | 0 | inherited from the handover, not reviewed |
+| `001320B8` | Actor_DispatchStatusEffects | 3 | The spell damage path passes the applied status bits here to reset the target on bit 4 and notify the registered controller callback. |
 | `00132108` | entity_act_e_init_targets | 0 | inherited from the handover, not reviewed |
 | `001321D8` | entity_act_e_dispatch_actor_action | 0 | inherited from the handover, not reviewed |
 | `001321E8` | entity_act_e_deactivate | 0 | inherited from the handover, not reviewed |
@@ -1752,8 +1755,8 @@ rebuild and run the gate. A certainty change without a rename is the same comman
 | `0013F580` | collision_act_b_boss_idle | 0 | inherited from the handover, not reviewed |
 | `0013F748` | collision_act_b_boss_attack | 0 | inherited from the handover, not reviewed |
 | `0013FA88` | collision_act_b_boss_release | 0 | inherited from the handover, not reviewed |
-| `0013FAC8` | collision_act_b_boss_sync_parts | 0 | inherited from the handover, not reviewed |
-| `0013FBB8` | collision_act_b_sync_part_hp | 0 | inherited from the handover, not reviewed |
+| `0013FAC8` | BossPart_SyncStatusEffects | 3 | For the linked 0x13 and 0x20 actors it synchronises five status timers and the spell marks, and resets the other target on event bit 4. |
+| `0013FBB8` | BossPart_SyncStatusTimer | 3 | It copies the longer of two remaining durations into the shorter one at the same status index on both controllers. |
 | `0013FBF8` | collision_act_b_boss_on_die | 0 | inherited from the handover, not reviewed |
 | `0013FCF8` | PartBoss_Die | 2 | on_damage step of the part boss (PartBoss_Init): flags the child, lifts the head bone 23 by a decaying speed while easing its rotation to zero, then eases the tail pitch to zero and deactivates itself and its child |
 | `0013FF70` | collision_act_c_ease_tail_pitch_zero | 0 | inherited from the handover, not reviewed |

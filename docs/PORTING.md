@@ -296,11 +296,45 @@ The [stage 13 check](near_misses/func_001BA038.md#stage-13-drop-check)
 explains why a port can build the secondary drop position on success
 without reading a previous height.
 
+## Actor status timers
+
+`ActorCtrl.status_timers` holds eight signed 16-bit countdowns.
+[Damage_CalcAgainstActor](../src/game/libdev/player_stats.c) tests
+`status_resist_mask` one bit at a time. A set bit suppresses that
+effect and skips its random roll. A nonzero timer 7 suppresses all
+eight rolls. A successful roll copies the duration from the attack
+and sets the corresponding bit in the event flags.
+
+[Actor_DispatchStatusEffects](../src/game/entity/entity_w43_j.c)
+resets the target on bit 4 and then calls the actor's status callback.
+The [linked boss parts](../src/game/collision/collision_act_b3.c)
+with entity IDs `0x13` and `0x20` copy the larger duration of each
+of timers 2, 4, 5, 6 and 7 to both parts. They also share the higher
+spell mark and rank. Their health values stay separate.
+
+| Timer | Behaviour in the actor update and its callers |
+| --- | --- |
+| 0 | After decrement, adds two hit points of damage on every multiple of 64, including zero |
+| 2 | Prevents `Actor_SpawnSpell` from spawning a spell while nonzero |
+| 4 | Uses the controller's saved target. On expiry the camera or distant target is restored according to Invisible and resistance bit 3 |
+| 5 and 6 | Count down while nonzero |
+| 7 | Suppresses actor updates while positive and clears hit damage before counting down |
+
+The [actor update draft](near_misses/func_001BA038.md) leaves timers
+1 and 3 alone. A host check covered both directions of the boss pair,
+all 256 resistance masks, 256 roll values and both initial states of
+timer 7. The 262,144 combinations per host width used zero base damage
+to isolate the status changes. Three extra cases checked a missing
+part, the expected partner and the wrong entity. Another 2,056 cases
+per width exercised the timer section of the draft. The harness kept
+the event callback in separate host storage and recorded target resets.
+It skipped the unresolved drop calculation.
+
 ## Actor targets and spawn flags
 
 Casting ring `0x2F` calls [Actor_SetDistantTargets](../src/game/core/actor_targets.c).
 The position comes from a fixed vector with components 100,000,000,
-−100,000,000, 100,000,000 and 1. Actors with bit 3 of `ActorData.unk_1E4`
+−100,000,000, 100,000,000 and 1. Actors with bit 3 of `ActorData.status_resist_mask`
 set keep their original targets. Affected actors point at the distant
 position while their rotation target still points at the camera. The
 setter also copies the current values into the controller. When

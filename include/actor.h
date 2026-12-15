@@ -661,7 +661,7 @@ typedef struct ActorAuxEvent {
     u8 pad_155[0x1];
     s8 move_slot;
     u8 pad_157[0xD];
-    void *event_fn;
+    void (*event_fn)(ActorCtrl *ctrl, u16 event_flags);
 } ActorAuxEvent;
 
 typedef struct ActorAuxParam {
@@ -752,7 +752,7 @@ struct ActorCtrl {
     u8 pad_F4[4];
     void *unk_F8;
     u8 pad_FC[4];
-    s16 part_vals[8];
+    s16 status_timers[8];
     f32 target_a[4];
     f32 cam_rot[4];
     f32 *target_pos;
@@ -827,7 +827,7 @@ struct ActorData {
     s16 exp_reward;
     s16 init_hp;
     s16 sfx_ids[32];
-    u16 unk_1E4;
+    u16 status_resist_mask;
     s16 unk_1E6;
     f32 shadow_scale;
     s16 mp_reward;
@@ -836,8 +836,8 @@ struct ActorData {
 
 extern ActorData *actor_data_table;
 
-/* the low byte of unk_1E4, as ui_menu_effect_check_target_flag80 loads it (lbu) */
-#define ACTOR_DATA_FLAGS_LO(data) (*(u8 *)&(data)->unk_1E4)
+/* The spell target check reads only the low byte of the resistance mask. */
+#define ACTOR_STATUS_RESIST_LOW(data) (*(u8 *)&(data)->status_resist_mask)
 
 /* The parameters of a kind of spell (Spell.meta; spell_def_table holds them, 0x40 bytes each):
    its id, hit shapes (kind and radius/height of two volumes), range, speed, whether the owner

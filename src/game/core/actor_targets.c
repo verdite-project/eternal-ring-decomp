@@ -12,7 +12,7 @@ void Actor_SetDistantTargets(void) {
     slot = active_actor_slots;
     if (active_count != 0) {
         for (i = active_count; i != 0; i--) {
-            if (!(slot->actor->data->unk_1E4 & 8)) {
+            if (!(slot->actor->data->status_resist_mask & 8)) {
                 slot->target_pos = actor_distant_target;
                 slot->target_rot = game_camera.rot;
                 Vector_Copy(slot->target_a, actor_distant_target);

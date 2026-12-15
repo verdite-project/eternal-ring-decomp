@@ -18,7 +18,7 @@ void func_001BA038(void) {
     f32 delta[4];
     f32 pos[4];
     f32 rot[4];
-    s32 aura_active;
+    s32 invisible;
     ActorCtrl *slot;
     ModelInstance *actor;
     u16 count;
@@ -26,11 +26,11 @@ void func_001BA038(void) {
     s32 reset;
     s32 value;
     s32 strength;
-    u16 tick;
+    u16 poison_frames;
 
     count = stage_control->active_slots;
     slot = active_actor_slots;
-    aura_active = player_render_work.aura_timers[AURA_INVISIBLE] != 0;
+    invisible = player_render_work.aura_timers[AURA_INVISIBLE] != 0;
     for (i = 0; i < count; i++) {
         if (!(slot->motion.fields.flags & 0x80) &&
                 (slot->actor->info->stage_layer & 1) == game_work_state.active_stage_layer &&
@@ -46,23 +46,23 @@ void func_001BA038(void) {
         if (slot->active) {
             actor = slot->actor;
             if (slot->entity_id) {
-                if (slot->part_vals[0]) {
-                    slot->part_vals[0]--;
-                    tick = slot->part_vals[0];
-                    if (!(tick & 0x3F)) {
+                if (slot->status_timers[0]) {
+                    slot->status_timers[0]--;
+                    poison_frames = slot->status_timers[0];
+                    if (!(poison_frames & 0x3F)) {
                         slot->hit_damage += 2;
                     }
                 }
 
-                if (slot->part_vals[2]) {
-                    slot->part_vals[2]--;
+                if (slot->status_timers[2]) {
+                    slot->status_timers[2]--;
                 }
 
-                if (slot->part_vals[4]) {
-                    slot->part_vals[4]--;
-                    if (slot->part_vals[4] == 0) {
-                        if (aura_active) {
-                            if (slot->actor->data->unk_1E4 & 8) {
+                if (slot->status_timers[4]) {
+                    slot->status_timers[4]--;
+                    if (slot->status_timers[4] == 0) {
+                        if (invisible) {
+                            if (slot->actor->data->status_resist_mask & 8) {
                                 slot->target_pos = game_camera.pos;
                                 slot->target_rot = game_camera.rot;
                                 Vector_Copy(slot->target_a, game_camera.pos);
@@ -82,17 +82,17 @@ void func_001BA038(void) {
                     }
                 }
 
-                if (slot->part_vals[5]) {
-                    slot->part_vals[5]--;
+                if (slot->status_timers[5]) {
+                    slot->status_timers[5]--;
                 }
 
-                if (slot->part_vals[6]) {
-                    slot->part_vals[6]--;
+                if (slot->status_timers[6]) {
+                    slot->status_timers[6]--;
                 }
 
-                if (slot->part_vals[7]) {
+                if (slot->status_timers[7]) {
                     slot->hit_damage = 0;
-                    slot->part_vals[7]--;
+                    slot->status_timers[7]--;
                 }
 
                 if (slot->spell_rank) {

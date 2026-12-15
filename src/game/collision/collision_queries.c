@@ -180,11 +180,11 @@ void Collision_CheckWeaponHits(ModelInstance *weapon, s32 mode) {
             ctrl->unk_62 |= player_render_work.model_data->flags;
             spell_damage_attacker_buf.attack = &attack;
             spell_damage_attacker_buf.status_timers = game_work_state.status_timers;
-            spell_damage_target_buf.status_timers = ctrl->part_vals;
+            spell_damage_target_buf.status_timers = ctrl->status_timers;
             spell_damage_attacker_buf.resist_table = powers;
             spell_damage_target_buf.attack = ctrl->actor->data->attacks;
             spell_damage_target_buf.resist_table = ctrl->actor->data->stats;
-            spell_damage_target_buf.guard_rate = ctrl->actor->data->unk_1E4;
+            spell_damage_target_buf.status_resist_mask = ctrl->actor->data->status_resist_mask;
             Damage_CalcAgainstActor();
             ctrl->hit_damage += craft_preview_result.damage;
             ctrl->player_damage += craft_preview_result.damage;
@@ -195,7 +195,7 @@ void Collision_CheckWeaponHits(ModelInstance *weapon, s32 mode) {
             }
         }
 
-        if (ctrl->part_vals[7] == 0 && ctrl->entity_id != 5) {
+        if (ctrl->status_timers[7] == 0 && ctrl->entity_id != 5) {
             effect_w29_b_spawn_spell(2, COLLISION_RESULT->point, COLLISION_RESULT->point,
                     &game_work_state.player_attack, 0x100);
         }

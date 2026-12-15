@@ -192,14 +192,14 @@ The remaining structural work is tracked separately from function coverage.
 1. **Merge the legacy fragment files into retail files**, by the evidence above (`tools/unit.py
    merge`), renaming each merged file for what it holds and moving it to the right directory.
    The counts below are held to the floors in `config/lint_floors.txt`.
-   - `legacy_include` 758: `#include`s of a per-file header under `src/game` (a merged unit
+   - `legacy_include` 757: `#include`s of a per-file header under `src/game` (a merged unit
      includes only `include/` headers);
    - `label_files` 641: game `.c` file names with a work-batch label, fragment letter or number;
-   - `label_funcs` 912: game function names in `config/symbol_addrs.txt` with a work-batch or
+   - `label_funcs` 909: game function names in `config/symbol_addrs.txt` with a work-batch or
      file label (each needs a real name with evidence, or `func_<ADDR>`);
    - `d_refs` 1,074: references to `D_<ADDR>` data placeholders.
 2. **Name the data**: 451 of 1,437 game globals have names (`make progress`, readability).
-3. **Remove the per-file headers** under `src/game` (250 left, `game_headers_in_src`) by moving
+3. **Remove the per-file headers** under `src/game` (249 left, `game_headers_in_src`) by moving
    each record and prototype to its subsystem header.
 4. **Data ownership**: define every data object in the C file that owns it, in retail order
    (rule 10), and the four VU1 microprograms in the ELF's `.DVP.overlay` sections, so that the

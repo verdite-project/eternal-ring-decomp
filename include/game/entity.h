@@ -317,7 +317,7 @@ void *Actor_SpawnSpellInDirection(
         ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, f32 *pos, f32 *dir);
 void entity_w31_a_spawn_bone_spell_simple(
         s8 effect_id, ModelInstance *actor, s32 bone_idx, f32 *local_offset);
-void entity_w43_j_dispatch_event(ActorCtrl *ctrl, u16 event_flags);
+void Actor_DispatchStatusEffects(ActorCtrl *ctrl, u16 event_flags);
 void *entity_w44_e_spawn_aimed_bone_spell(
         ActorCtrl *ctrl, u16 effect_id, s32 attack_idx, s32 bone_idx);
 void Actor_InitStageControllers(s32 count, ActorCtrl *ctrls, ModelInstance *actors);

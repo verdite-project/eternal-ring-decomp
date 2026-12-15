@@ -230,7 +230,7 @@ void Damage_CalcAgainstActor(void) {
     craft_preview_result.damage = (stat < 0) ? 0 : stat;
     if (spell_damage_target_buf.status_timers[7] == 0) {
         for (i = 0; i < 8; i++) {
-            if (!((spell_damage_target_buf.guard_rate >> i) & 1)) {
+            if (!((spell_damage_target_buf.status_resist_mask >> i) & 1)) {
                 power = spell_damage_attacker_buf.attack->status[i].chance;
                 if (power != 0 && rand() % 256 <= power - 1) {
                     craft_preview_result.event_flags |= 1 << i;
