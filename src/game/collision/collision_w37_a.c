@@ -33,7 +33,7 @@ void collision_w37_a_wing_flap_update(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 ease_rate;
     Bone *model;
 
-    ctrl->reset_flag = 0;
+    ctrl->motion.fields.reset_flag = 0;
     if (ACTOR_WORK(ctrl, ActorWorkAim)->track_target != 0) {
         step_a = entity_rand_range(0x2A, 0x3C);
         ease_rate = 0.3f;
@@ -97,7 +97,7 @@ void collision_w37_a_set_wings_active(ActorCtrl *ctrl, s32 active) {
 }
 
 void collision_w37_a_init_serpent(ActorCtrl *ctrl) {
-    ctrl->flags |= 2;
+    ctrl->motion.fields.flags |= 2;
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
     ctrl->on_hit_a = collision_act_b_on_die;
     ctrl->on_hit_b = collision_act_b_on_die;

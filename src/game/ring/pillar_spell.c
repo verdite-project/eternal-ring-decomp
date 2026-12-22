@@ -68,8 +68,8 @@ void PillarSpell_Burst(Spell *spell) {
     map_spell_pillar_sync_target(spell);
     ring_cast_d_spawn_aura_pulse(spell, 1.0f);
     if ((spell->timer & 3) == 0) {
-        func_001A2BE0(spell, (0x24 - spell->timer) * 64 + 2048);
-        func_001A2BE0(spell, (spell->timer - 4) * 64);
+        PillarSpell_SpawnBeam(spell, (0x24 - spell->timer) * 64 + 2048);
+        PillarSpell_SpawnBeam(spell, (spell->timer - 4) * 64);
     }
 
     if (spell->timer == 4) {
@@ -113,7 +113,7 @@ void PillarSpell_Strike(Spell *spell) {
 
     if (spell->timer == 64) {
         Vector_Copy(effect_last_spawn_pos, spell->pos);
-        hit = func_0017C738(spell, 4, 3.0f);
+        hit = Spell_CheckHits(spell, 4, 3.0f);
         if (hit != 0 && (hit & 0x201)) {
             sound_ops_a_play_se_3d(0x1F5, 0x3C006C, spell->pos, 2560.0f);
         }

@@ -16,7 +16,7 @@ void map_w46_a_beholder_init(ActorCtrl *ctrl) {
     ctrl->unk_F8 = map_beholder_on_extra;
     ctrl->unk_E0 = effect_free_voice_cb;
     ctrl->on_damage = map_w46_a_beholder_die_step;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     ACTOR_AUX(ctrl, ActorAuxParam)->sub_param = 0x50;
     entity_w44_e_set_forward_velocity(ctrl, 0.0f);
     ctrl->actor->bones[1].skip_anim = 1;

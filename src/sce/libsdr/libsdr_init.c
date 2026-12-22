@@ -1,18 +1,15 @@
-/* libsdr.a: sceSdRemoteInit (0x001E2788..0x001E284C). */
+/* Streaming audio RPC client binding. */
 #include "sdk/stdio.h"
 #include "sdk/eekernel.h"
-#include "sdk/sifrpc.h"
-
-extern sceSifRpcClientData D_00351FA8;
-extern const char D_00357CD0[];
+#include "sdk/libsdr.h"
 
 int sceSdRemoteInit(void) {
     int i;
 
     sceSifInitRpc(0);
     while (1) {
-        if (sceSifBindRpc(&D_00351FA8, 0x80000701, 0) < 0) {
-            printf(D_00357CD0);
+        if (sceSifBindRpc(&sound_remote_client, 0x80000701, 0) < 0) {
+            printf("error \n");
             while (1) {
             }
         }
@@ -21,7 +18,7 @@ int sceSdRemoteInit(void) {
         while (--i != -1) {
         }
 
-        if (D_00351FA8.serve != 0) {
+        if (sound_remote_client.serve != 0) {
             break;
         }
     }

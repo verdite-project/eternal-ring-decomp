@@ -96,7 +96,7 @@ void model_w28_f_leap_attack(ActorCtrl *ctrl, ModelInstance *target) {
         entity_w31_d_turn_toward_target(ctrl, 10.0f);
         entity_motion_op_b540(target, 9, 0);
         entity_set_velocity_toward(ctrl, ctrl->target_pos, D_0035BA4C);
-        ctrl->flags |= 8;
+        ctrl->motion.fields.flags |= 8;
         ctrl->step_state += 1;
         ctrl->gravity = D_0035BA58;
         ctrl->velocity[1] = -D_0035BA54;
@@ -111,7 +111,7 @@ void model_w28_f_leap_attack(ActorCtrl *ctrl, ModelInstance *target) {
 
         if (entity_ctrl_apply_vertical_step(ctrl, ctrl->velocity[1]) != 0) {
             ctrl->velocity[1] = 0.0f;
-            ctrl->flags &= 0xF7;
+            ctrl->motion.fields.flags &= 0xF7;
             ctrl->step_state += 1;
         }
 
@@ -217,7 +217,7 @@ void model_w28_f_sub_roar_attack(ActorCtrl *ctrl, ModelInstance *target) {
         if (bone_state == 0x28) {
             Actor_PlaySfx(ctrl, 3);
         } else if (bone_state == 0x2D) {
-            entity_w30_e_spawn_aimed_spell_at_offset(ctrl, 0x84, 2, skel[18].mat[3], 0.0f,
+            Actor_SpawnSpellAtTargetOffset(ctrl, 0x84, 2, skel[18].mat[3], 0.0f,
                     entity_act_h_rand_signed_range_f32(0.0f, 100.0f));
         } else if (entity_act_c_is_anim_finished(target, 1, 0xB) != 0) {
             sub_timer = 0;
@@ -243,7 +243,7 @@ void model_w28_f_sub_damage_idle(ActorCtrl *ctrl, ModelInstance *target) {
     if (ACTOR_WORK(ctrl, ActorWorkWalk)->sub_state == 0) {
         ACTOR_WORK(ctrl, ActorWorkWalk)->sub_state = 1;
         ACTOR_WORK(ctrl, ActorWorkWalk)->aim_sub_flag = 0;
-        ctrl->flags &= 0xF7;
+        ctrl->motion.fields.flags &= 0xF7;
     }
 
     entity_act_c_try_play_anim(ctrl, 1, 3, 0.3f, 0);

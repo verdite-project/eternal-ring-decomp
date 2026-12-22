@@ -22,7 +22,7 @@ void map_spell_vortex_charge(Spell *spell) {
         scale = 0.0f;
     }
 
-    func_001A47B0(spell);
+    VortexSpell_EmitSpinningPair(spell);
     Vector_Scale(color.vec, color.vec, scale);
     ring_cast_h_spawn_orb_a(spell, color.vec);
     if (spell->timer == 0xB4) {

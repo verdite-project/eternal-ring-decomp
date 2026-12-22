@@ -43,7 +43,6 @@ typedef struct {
 
 extern f32 sin_cos_table[];
 extern sceVu0FMATRIX D_001FF180;
-extern const Vec4 D_00354D70;
 
 void enemy_w34_i_burst_init_b(EnemyW34IParticle *particle);
 void enemy_w34_i_rise_init(EnemyW34IParticle *particle);

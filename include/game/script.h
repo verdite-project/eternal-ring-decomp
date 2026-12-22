@@ -168,7 +168,7 @@ typedef struct ScriptVm {
 #define SCRIPT_CODE_BYTE(code, i) (((ScriptCodeWord *)(code))->byte[i])
 
 extern s8 D_001FF990[];
-extern s8 D_001FF991[];
+extern s8 script_command_overflow[];
 extern s8 D_001FF992[];
 extern s8 D_001FF993[];
 extern s8 D_001FF994[];
@@ -194,14 +194,14 @@ void Script_BindModelTables(void);
 void ScriptOp_StopAllVms(ScriptCmd *cmd);
 s32 script_vm_is_active(s32 slot_idx);
 u32 *script_vm_skip_op(u32 *code);
-s32 func_001BCF68(ScriptVm *script);
+s32 Script_FindFreeCommandSlot(ScriptVm *vm);
 s32 func_001BD028(void);
 s32 func_001BD0C0(void);
 s32 Script_RunVmCommands(ScriptVm *vm);
 s32 save_w41_a_update_slots(ScriptVm *script);
 s32 save_w41_a_step_vm(ScriptVm *script);
 s32 Script_EvalCondition(ScriptVm *script, u32 *code);
-u32 *func_001BD790(ScriptVm *script, u32 *code);
+u32 *Script_EvalAssignment(ScriptVm *script, u32 *code);
 void save_w41_a_read_table_var(ScriptArg *out, u32 packed, s32 offset);
 void save_w41_a_read_global_var(ScriptArg *out, u32 packed, s32 offset);
 void save_w41_a_read_local_var(ScriptArg *out, ScriptVm *script, u32 packed, s32 offset);
@@ -246,10 +246,10 @@ void script_behav_set_shield_flag(ActorCtrl *ctrl, s32 enabled);
 s32 script_behav_is_shield_up(ActorCtrl *ctrl);
 Spell *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset);
 void script_behav_drop_shield_zero(ActorCtrl *ctrl);
-void script_behav_boss_idle(ActorCtrl *ctrl);
-void script_behav_boss_alert(ActorCtrl *ctrl);
 void func_001BF5E8(ScriptCmd *cmd);
 void func_001BF638(ScriptCmd *cmd);
+void ScriptOp_SetStageLayerAndCamera(ScriptCmd *cmd);
+void ScriptOp_ClearAuraTimers(ScriptCmd *cmd);
 void ScriptOp_GetCameraDistanceSq(ScriptCmd *cmd);
 void ScriptOp_OpenMenu(ScriptCmd *cmd);
 void ScriptOp_OpenShop(ScriptCmd *cmd);

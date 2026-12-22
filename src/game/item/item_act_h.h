@@ -21,20 +21,12 @@ typedef struct {
     u8 pad_5C[0x34]; /* 0x5C */
 } ItemActHParticle; /* 0x90 */
 
-extern s8 D_003559D0[];
-extern s8 D_003559E0[];
 extern u8 *stage_asset_buf_a;
-extern s32 D_0035C33C;
 extern s8 D_0035C348[];
-extern u8 *D_0035C530;
-extern u8 *D_0035C540;
-extern s32 D_0035C544;
-extern s32 D_0035C548;
 extern char item_format_text_buf[];
 
 void item_act_h_step_particle_lerp(ItemActHParticle *particle);
 void item_act_h_step_particle_fall(ItemActHParticle *particle);
-void item_act_h_init_font_data(u8 *font_buf);
 void item_act_h_draw_text_fmt_a(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 void item_act_h_draw_text_fmt_b(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
 #endif

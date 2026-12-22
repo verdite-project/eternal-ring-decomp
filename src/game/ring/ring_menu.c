@@ -50,9 +50,9 @@ void RingMenu_Init(s32 mode, void *buffer) {
     menu_cursor_x = -0x80;
     menu_cursor_y = ring_menu_work.page_index * 16 + 0x70;
     item_cursor_interp.duration = 0;
-    D_0035C4D4 = 0;
+    shop_gems_owned = 0;
     for (i = 0; i < 64; i++) {
-        D_0035C4D4 += magic_level_table[i];
+        shop_gems_owned += magic_level_table[i];
     }
 
     for (i = 7; i >= 0; i--) {
@@ -65,7 +65,7 @@ void RingMenu_Init(s32 mode, void *buffer) {
         *bytes++ = 0;
     }
 
-    ring_menu_list_entries = ring_menu_buffer->list_items;
+    ring_menu_list_entries = &ring_menu_buffer->preview.list.rows[1];
     Player_UpdateElemPower();
     item_act_g_reset_cd_req();
     item_act_g_play_cancel_sfx(1);

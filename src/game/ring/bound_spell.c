@@ -11,13 +11,11 @@
 #include "game/ring.h"
 #include "game/sound.h"
 #include "game/ui.h"
-#include "include_asm.h"
 
 void BoundSpell_Launch(Spell *spell) {
     if (spell->timer == 0xA) {
         effect_particle_params.life = 3;
-        effect_w29_b_spawn_spell(
-                0xE, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
+        effect_w29_b_spawn_spell(0xE, spell->pos, spell->rot, spell->attack, 0);
     }
 
     if (spell->timer < 2) {
@@ -28,7 +26,116 @@ void BoundSpell_Launch(Spell *spell) {
     }
 }
 
-INCLUDE_ASM(func_001ACA68);
+void BoundSpell_Fly(Spell *spell) {
+    f32 pos[4];
+    f32 rot[4];
+    Vec4 scale;
+    Vec4 color;
+    s32 hit;
+    f32 dist;
+    s32 i;
+
+    memset(pos, 0, sizeof(pos));
+    pos[3] = 1.0f;
+    memset(rot, 0, sizeof(rot));
+    rot[3] = 1.0f;
+    scale = D_00356020;
+    color = D_00356030;
+    Vector_Copy(effect_last_spawn_pos, spell->pos);
+    effect_spell_state_funcs[0](spell);
+    if (spell->timer >= 25 && (hit = Spell_CheckHits(spell, 0x80, 1.0f)) != 0) {
+        switch (hit) {
+        case 1:
+        case 0x200:
+            spell->timer = 61;
+            spell->state = 2;
+            spell->active_flag = 0;
+            break;
+        case 0x100:
+            spell->timer = 2;
+            spell->state = 3;
+            spell->active_flag = 0;
+            break;
+        }
+    } else {
+        effect_particle_params.life = 1;
+        effect_particle_params.fade = 0;
+        effect_particle_params.ctrl = 0;
+        effect_particle_extra.unk_04 = 0.0f;
+        effect_particle_extra.unk_08 = 0.0f;
+        effect_particle_extra.unk_0C = 0.0f;
+        if (spell->timer < 32) {
+            scale.vec[0] = scale.vec[1] = scale.vec[2] = (f32)spell->timer * 0.03125f;
+        }
+
+        Particle_Spawn(0x27, 0xA, spell->pos, spell->rot, &scale, &color);
+        for (i = 0; i < 4; i++) {
+            f32 pitch;
+            f32 yaw;
+            s32 pitch_idx;
+            s32 yaw_idx;
+
+            pitch = spell->rot[0] + PI / 16.0f -
+                    (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 8.0f);
+            yaw = spell->rot[1] + PI / 16.0f -
+                  (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 8.0f);
+            pitch = -pitch;
+            dist = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 32.0f + 80.0f;
+            pitch_idx = (s32)(pitch * 4096.0f / TWO_PI) & 0xFFF;
+            yaw_idx = (s32)((yaw + PI) * 4096.0f / TWO_PI) & 0xFFF;
+            Vector_Copy(pos, spell->pos);
+            effect_particle_params.fade = 0;
+            effect_particle_params.ctrl = 0;
+            effect_particle_params.life = 1;
+            pos[0] -= dist * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx];
+            pos[1] -= dist * sin_cos_table[pitch_idx];
+            pos[2] -= dist * sin_cos_table[pitch_idx + 0x400] * sin_cos_table[yaw_idx + 0x400];
+            effect_particle_extra.unk_04 = 0.0f;
+            effect_particle_extra.unk_08 = 0.0f;
+            effect_particle_extra.unk_0C = 0.0f;
+            if (spell->timer < 32) {
+                scale.vec[0] = scale.vec[1] = scale.vec[2] = (f32)(rand() & 0xFFFF) *
+                                                             (1.0f / 65536.0f) * 0.16f *
+                                                             ((f32)spell->timer * 0.03125f);
+            } else {
+                scale.vec[0] = scale.vec[1] = scale.vec[2] =
+                        (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 0.16f;
+            }
+
+            Particle_Spawn(0x11, 0xA, pos, spell->rot, &scale, &color);
+        }
+
+        if (!(game_frame_counter & 1)) {
+            s32 pitch_idx;
+            s32 yaw_idx;
+            f32 pitch;
+            f32 yaw;
+
+            effect_particle_params.life = 32;
+            effect_particle_extra.unk_10 = 0.0f;
+            effect_particle_params.fade = 12;
+            effect_particle_params.ctrl = 0;
+            effect_particle_extra.color[0] = effect_particle_extra.color[1] =
+                    effect_particle_extra.color[2] =
+                            (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 16.0f + 32.0f;
+            color.vec[0] = color.vec[1] = color.vec[2] = 16.0f;
+            scale.vec[0] = 3.0f;
+            scale.vec[1] = (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * 4.0f + 4.0f;
+            pitch = spell->rot[0] + PI / 8.0f -
+                    (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 4.0f);
+            yaw = spell->rot[1] + PI / 8.0f -
+                  (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 4.0f);
+            pitch = -pitch;
+            pitch_idx = (s32)(pitch * 4096.0f / TWO_PI) & 0xFFF;
+            yaw_idx = (s32)((yaw + PI) * 4096.0f / TWO_PI) & 0xFFF;
+            Vector_Copy(pos, spell->pos);
+            pos[0] += sin_cos_table[pitch_idx + 0x400] * 48.0f * sin_cos_table[yaw_idx];
+            pos[1] += sin_cos_table[pitch_idx] * 48.0f;
+            pos[2] += sin_cos_table[pitch_idx + 0x400] * 48.0f * sin_cos_table[yaw_idx + 0x400];
+            Particle_Spawn(0xC, 0x10, pos, spell->rot, &scale, &color);
+        }
+    }
+}
 
 void BoundSpell_Hold(Spell *spell) {
     f32 pos[4];

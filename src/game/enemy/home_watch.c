@@ -22,7 +22,7 @@ void HomeReturn_WatchTarget(ActorCtrl *ctrl, ModelInstance *actor) {
         case 1:
         case 2:
         case 3:
-            if (entity_w30_e_is_target_visible(ctrl) != 0) {
+            if (Actor_CanPursueTarget(ctrl) != 0) {
                 entity_w31_d_queue_step_handler(ctrl, Strafe_HopAroundTarget);
 
                 return;

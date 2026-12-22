@@ -8,7 +8,7 @@
 
 void map_w44_a_reset_action(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkLinked)->track_target = 0;
-    ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action = NULL;
+    ACTOR_WORK(ctrl, ActorWorkLinked)->link.target_pos = NULL;
 }
 
 void map_w44_a_reset_timers(ActorCtrl *ctrl) {

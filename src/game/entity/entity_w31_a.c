@@ -19,7 +19,7 @@ void *entity_w31_a_spawn_aimed_bone_spell(
     wrapped_yaw = aim_angles[1] + TWO_PI;
     aim_angles[1] = (wrapped_yaw - (f32)(s32)(wrapped_yaw / TWO_PI) * TWO_PI) - PI;
 
-    return func_0012C360(ctrl, effect_id, attack_idx, spawn_pos, aim_angles);
+    return Actor_SpawnSpell(ctrl, effect_id, attack_idx, spawn_pos, aim_angles);
 }
 
 void entity_w31_a_spawn_bone_spell_simple(
@@ -125,7 +125,7 @@ void entity_w31_a_get_bone_pos_and_angles(
         f32 *out_pos, f32 *out_angles, ModelInstance *actor, s32 bone_idx) {
     sceVu0FMATRIX bone_mat;
 
-    tex_ops_c_calc_part_angles(actor, bone_idx, out_angles);
+    Model_GetPartFacingAngles(actor, bone_idx, out_angles);
     entity_w31_a_copy_bone_matrix(bone_mat, actor, bone_idx);
     Vector_Copy(out_pos, bone_mat[3]);
 }

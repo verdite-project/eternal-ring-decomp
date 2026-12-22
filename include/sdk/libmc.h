@@ -11,6 +11,8 @@
 #ifndef SDK_LIBMC_H
 #define SDK_LIBMC_H
 
+#include "sdk/libvu0.h"
+
 /* a file's date and time as the card stores it */
 typedef struct sceMcStDateTime {
     unsigned char Resv2;
@@ -43,10 +45,10 @@ typedef struct sceMcIconSys {
     unsigned short OffsLF;
     unsigned int Reserv2;
     unsigned int TransRate;
-    int BgColor[4][4];
-    float LightDir[3][4];
-    float LightColor[3][4];
-    float Ambient[4];
+    sceVu0IVECTOR BgColor[4];
+    sceVu0FVECTOR LightDir[3];
+    sceVu0FVECTOR LightColor[3];
+    sceVu0FVECTOR Ambient;
     unsigned char TitleName[68];
     unsigned char FnameView[64];
     unsigned char FnameCopy[64];

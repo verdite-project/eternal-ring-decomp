@@ -61,7 +61,7 @@ void map_w31_j_sentry_init(ActorCtrl *ctrl) {
     }
 
     ctrl->on_update = sentry_scout_update;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     entity_w31_d_queue_step_handler(ctrl, map_w31_j_sentry_action);
 }
 

@@ -10,9 +10,6 @@ void Movie_Yield(void) {
     RotateThreadReadyQueue(0);
 }
 
-/* the linker-defined small-data base; no SDK header declares it */
-extern void *_gp;
-
 void Movie_InitPlayback(char *file_path) {
     struct ThreadParam param;
     s32 i;
@@ -34,10 +31,10 @@ void Movie_InitPlayback(char *file_path) {
             ((u32)movie_work_buffers.out_data & EE_PHYSICAL_ADDRESS_MASK) | EE_UNCACHED_ALIAS,
             movie_work_buffers.out_tag, 5);
     for (i = 0; i < movie_out_buffer.size; i++) {
-        MovieDisplay_BuildFieldPackets(&movie_display,
-                (u32)movie_out_buffer.tag[i].field_packets[0], (u32)&movie_out_buffer.data[i], 0);
-        MovieDisplay_BuildFieldPackets(&movie_display,
-                (u32)movie_out_buffer.tag[i].field_packets[1], (u32)&movie_out_buffer.data[i], 1);
+        MovieDisplay_BuildFieldPackets(&movie_display, movie_out_buffer.tag[i].field_packets[0],
+                movie_out_buffer.data[i].pixels, 0);
+        MovieDisplay_BuildFieldPackets(&movie_display, movie_out_buffer.tag[i].field_packets[1],
+                movie_out_buffer.data[i].pixels, 1);
     }
 
     param.entry = Movie_IdleThread;

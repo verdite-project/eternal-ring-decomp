@@ -12,7 +12,7 @@ void collision_act_b_sync_parent_flag(ActorCtrl *ctrl) {
         parent = ctrl->parent;
         if (parent->active == 0) {
             parent->active = 1;
-            ctrl->parent->flags &= ~4;
+            ctrl->parent->motion.fields.flags &= ~4;
         }
     }
 }

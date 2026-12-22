@@ -14,14 +14,16 @@ s32 entity_w47_d_clamp_pos_radius(f32 *out_pos, ActorCtrl *ctrl, f32 *target_pos
     actor = ctrl->actor;
     clamped = 0;
     Vector_Copy(clamped_pos, target_pos);
-    if (actor->clip_dist != 0.0f) {
+    if (actor->limits.clip_dist != 0.0f) {
         dist_xz = Vec_DistanceXZ(ctrl->anchor_pos, target_pos);
-        if (actor->clip_dist < dist_xz) {
+        if (actor->limits.clip_dist < dist_xz) {
             clamped_pos[0] = ctrl->anchor_pos[0];
             clamped_pos[2] = ctrl->anchor_pos[2];
-            if (actor->clip_dist > 0.0f) {
-                clamped_pos[0] += (target_pos[0] - clamped_pos[0]) * actor->clip_dist / dist_xz;
-                clamped_pos[2] += (target_pos[2] - clamped_pos[2]) * actor->clip_dist / dist_xz;
+            if (actor->limits.clip_dist > 0.0f) {
+                clamped_pos[0] +=
+                        (target_pos[0] - clamped_pos[0]) * actor->limits.clip_dist / dist_xz;
+                clamped_pos[2] +=
+                        (target_pos[2] - clamped_pos[2]) * actor->limits.clip_dist / dist_xz;
             }
 
             clamped = 1;

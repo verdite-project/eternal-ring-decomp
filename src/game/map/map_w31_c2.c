@@ -9,7 +9,7 @@
 void map_w31_c_state_ambush(ActorCtrl *ctrl) {
     switch (ctrl->step_state) {
     case 0:
-        if (entity_w30_e_is_target_visible(ctrl) == 0) {
+        if (Actor_CanPursueTarget(ctrl) == 0) {
             entity_w31_d_pick_step_handler(ctrl, 0x1E, map_w43_f_ambush_wait, NULL);
 
             return;
@@ -23,7 +23,7 @@ void map_w31_c_state_ambush(ActorCtrl *ctrl) {
         map_w46_a_strafe_orbit_step(ctrl, 0.0f);
         if (entity_w41_b_set_band_step_handler(
                     ctrl, enemy_leap_pursue, NULL, map_w46_f_leap_approach, NULL, NULL) == 0) {
-            if ((ctrl->step_timer >= 0x15) && (entity_w30_e_is_target_visible(ctrl) == 0)) {
+            if ((ctrl->step_timer >= 0x15) && (Actor_CanPursueTarget(ctrl) == 0)) {
                 entity_w31_d_pick_step_handler(ctrl, 0x46, map_w43_f_ambush_wait, enemy_leap_slam);
             }
         }

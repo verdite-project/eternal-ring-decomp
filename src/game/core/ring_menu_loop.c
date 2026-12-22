@@ -21,7 +21,7 @@ s32 RingMenu_Run(s32 mode) {
     fbp1 = (s32)game_dbuff.disp[1].dispfb & 0x1FF;
     Vram_SaveTexturePages();
     Memory_ZeroWords(&item_use_request, sizeof(ItemUseRequest) / sizeof(u32));
-    RingMenu_Init(mode, &ring_menu_storage);
+    RingMenu_Init(mode, &ring_menu_storage.menu);
     while (1) {
         frames++;
         Display_SwapMainBuffer();

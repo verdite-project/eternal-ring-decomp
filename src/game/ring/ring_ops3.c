@@ -22,7 +22,7 @@ void ring_build_owned_list(void) {
         if (owned_counts[i] != 0) {
             ring_menu_list_entries[entry_count].slot_id = i;
             ring_menu_list_entries[entry_count].quantity = (u8)owned_counts[i];
-            ring_menu_list_entries[entry_count].category = func_00166A60(i);
+            ring_menu_list_entries[entry_count].category = RingMenu_GetCategory(i);
             entry_count += 1;
         }
     }

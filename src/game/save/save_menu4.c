@@ -2,6 +2,7 @@
 #include "common.h"
 #include "save/save_menu.h"
 #include "game/item.h"
+#include "game/ui.h"
 #include "game/collision.h"
 #include "game/entity.h"
 
@@ -16,9 +17,9 @@ void script_op_trigger_event_121720(ScriptCmd *cmd) {
 }
 
 void script_op_start_dialog(ScriptCmd *cmd) {
-    if (player_combat_flag[0] == 0 && game_work_state.unk_26C == 0) {
-        item_act_f_close_quick_item_bar();
-        game_work_state.unk_26C = 1;
+    if (player_combat_flag[0] == 0 && game_work_state.ring_menu_open_timer == 0) {
+        RingSelectBar_Hide();
+        game_work_state.ring_menu_open_timer = 1;
         game_work_state.dialog_trigger = 1;
         game_work_state.dialog_id = cmd->args[0].value.as_u16;
     }

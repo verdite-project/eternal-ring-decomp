@@ -38,7 +38,7 @@ void Stalker_ChaseTarget(ActorCtrl *ctrl, ModelInstance *actor) {
 
         func_00142788(&ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], turn, D_0035BC00);
     } else {
-        func_001427F0(&ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], D_0035BBF8, D_0035BBFC);
+        Stalker_ScaleTurnSpeed(&ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0], D_0035BBF8, D_0035BBFC);
     }
 
     frame = actor->bones[0].frame_timer;

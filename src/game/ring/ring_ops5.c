@@ -71,7 +71,7 @@ void ring_build_magic_menu_entries(void) {
             strcpy((void *)ring_menu_buffer->name_list.names[entry_count],
                     magic_info_table[i].name);
             ring_menu_buffer->name_list.icon_ids[entry_count] = magic_levels[i];
-            ring_menu_buffer->name_list.item_kinds[entry_count] = magic_info_table[i].unk_01;
+            ring_menu_buffer->name_list.item_kinds[entry_count] = magic_info_table[i].level;
             ring_menu_buffer->name_list.magic_ids[entry_count] = magic_info_table[i].unk_00;
             ring_menu_buffer->name_list.chosen_counts[entry_count] = 0;
             ring_menu_buffer->name_list.slot_indices[entry_count] = i;

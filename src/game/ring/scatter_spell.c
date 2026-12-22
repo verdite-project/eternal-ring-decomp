@@ -29,7 +29,7 @@ void func_001B1248(Spell *spell) {
     color = D_00356030;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    hit = func_0017C738(spell, 2, 1.0f);
+    hit = Spell_CheckHits(spell, 2, 1.0f);
     if (hit != 0) {
         switch (hit) {
         case 1:

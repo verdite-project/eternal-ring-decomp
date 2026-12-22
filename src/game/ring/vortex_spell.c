@@ -54,7 +54,7 @@ void VortexSpell_Strike(Spell *spell) {
 
     if (spell->timer == 0x91) {
         Vector_Copy(effect_last_spawn_pos, spell->pos);
-        func_0017C738(spell, 4, 3.0f);
+        Spell_CheckHits(spell, 4, 3.0f);
     }
 
     if (spell->timer == 0xA0) {

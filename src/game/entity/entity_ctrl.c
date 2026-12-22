@@ -2,11 +2,11 @@
 #include "common.h"
 #include "entity/entity_ctrl.h"
 #include "actor.h"
+#include "game/gfx.h"
 #include "game/entity.h"
 #include "game/math.h"
 #include "game/effect.h"
 
-extern void func_00113C30(ModelInstance *actor, s32 bone_idx, f32 *out_pos);
 // match: caller omits trailing s32 arg to match callsite register allocation
 extern void entity_w31_a_get_bone_pos_and_angles(f32 *out_pos, f32 *out_rot, ModelInstance *actor);
 
@@ -16,7 +16,7 @@ void *entity_ctrl_spawn_effect_at_actor(ActorCtrl *ctrl, u16 effect_id, s32 flag
 
     entity_w31_a_get_bone_pos_and_angles(pos, rot, ctrl->actor);
 
-    return func_0012C360(ctrl, effect_id, flag, pos, rot);
+    return Actor_SpawnSpell(ctrl, effect_id, flag, pos, rot);
 }
 
 void *entity_ctrl_spawn_bone_back_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx) {
@@ -27,7 +27,7 @@ void *entity_ctrl_spawn_bone_back_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s
     dir[2] = -ctrl->actor->bones[bone_idx].mat[2][2];
     dir[3] = 0.0f;
 
-    return entity_w30_e_spawn_spell_dir(
+    return Actor_SpawnSpellInDirection(
             ctrl, effect_id, flag, ctrl->actor->bones[bone_idx].mat[3], dir);
 }
 
@@ -37,7 +37,7 @@ void entity_ctrl_spawn_bone_offset_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, 
 
     entity_bone_offset_yz_to_world(pos, ctrl->actor, bone_idx, offset_y, offset_z);
     Vector_Add(pos, ctrl->actor->bones[bone_idx].mat[3], pos);
-    entity_w30_e_spawn_spell_dir(ctrl, effect_id, flag, pos, dir);
+    Actor_SpawnSpellInDirection(ctrl, effect_id, flag, pos, dir);
 }
 
 void *entity_ctrl_spawn_bone_up_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx) {
@@ -45,16 +45,16 @@ void *entity_ctrl_spawn_bone_up_fx(ActorCtrl *ctrl, u16 effect_id, s32 flag, s32
 
     bone = &ctrl->actor->bones[bone_idx];
 
-    return entity_w30_e_spawn_spell_dir(ctrl, effect_id, flag, bone->mat[3], bone->mat[1]);
+    return Actor_SpawnSpellInDirection(ctrl, effect_id, flag, bone->mat[3], bone->mat[1]);
 }
 
 void *entity_ctrl_spawn_local_effect(
         ActorCtrl *ctrl, u16 effect_id, s32 flag, s32 bone_idx, f32 *rot) {
     f32 world_pos[4];
 
-    func_00113C30(ctrl->actor, bone_idx, world_pos);
+    Model_FindFirstMarkerPosition(ctrl->actor, bone_idx, world_pos);
 
-    return func_0012C360(ctrl, effect_id, flag, world_pos, rot);
+    return Actor_SpawnSpell(ctrl, effect_id, flag, world_pos, rot);
 }
 
 Spell *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot) {
@@ -64,7 +64,7 @@ Spell *entity_spawn_effect_simple(s8 effect_id, f32 *pos, f32 *rot) {
 Spell *entity_actor_spawn_local_effect(ModelInstance *actor, s8 effect_id, s32 bone_idx) {
     f32 world_pos[4];
 
-    func_00113C30(actor, bone_idx, world_pos);
+    Model_FindFirstMarkerPosition(actor, bone_idx, world_pos);
 
     return effect_w29_b_spawn_spell(effect_id, world_pos, actor->rot, 0, 0);
 }

@@ -73,7 +73,7 @@ Spell *script_behav_drop_shield(ActorCtrl *ctrl, f32 y_offset) {
     pos[2] = actor->rot[2];
     pos[3] = 0.0f;
 
-    return func_0012C360(ctrl, 0x85, 1, actor->bones[16].mat[3], pos);
+    return Actor_SpawnSpell(ctrl, 0x85, 1, actor->bones[16].mat[3], pos);
 }
 
 void script_behav_drop_shield_zero(ActorCtrl *ctrl) {

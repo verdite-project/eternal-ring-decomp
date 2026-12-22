@@ -1,5 +1,4 @@
 #include "common.h"
-#include "include_asm.h"
 #include "actor.h"
 #include "particle.h"
 #include "sdk/libvu0.h"
@@ -13,7 +12,31 @@
 #include "game/ring.h"
 #include "game/sound.h"
 
-INCLUDE_ASM(func_001A7000);
+void TargetSnareSpell_SpawnBeam(f32 *from, f32 *rot, f32 *to) {
+    Vec4 scale;
+    Vec4 color;
+
+    scale = effect_scale_one_vec4;
+    color = D_00355C30;
+    effect_particle_extra.unk_00 = Vec_Distance3D(from, to);
+    if (!(effect_particle_extra.unk_00 < 50.0f)) {
+        effect_particle_extra.unk_04 = to[0];
+        effect_particle_extra.unk_08 = to[1];
+        effect_particle_extra.unk_0C = to[2];
+        effect_particle_params.life = 1;
+        effect_particle_params.fade = 0;
+        effect_particle_params.unk_08 = 1;
+        effect_particle_params.unk_10 = 1;
+        effect_particle_params.unk_14 = 0x5F;
+        effect_particle_params.unk_18 = 0;
+        Particle_SetSpawnControlInline(0);
+        scale.vec[1] = 1.0f;
+        scale.vec[0] = 1.0f;
+        scale.vec[2] = 1.5f;
+        menu_spell_get_palette_color(color.vec, 9, 2.0f);
+        Particle_Spawn(0xB, 0x2B, from, rot, scale.vec, color.vec);
+    }
+}
 
 void func_001A7130(Spell *spell, f32 scale) {
     f32 pos[4];
@@ -45,14 +68,14 @@ void func_001A7130(Spell *spell, f32 scale) {
     to[0] = pos[0] - drop * sin_cos_table[0xE00 + 0x400] * sin_cos_table[angle + 0x400];
     to[1] = pos[1] - drop * sin_cos_table[0xE00];
     to[2] = pos[2] - drop * sin_cos_table[0xE00 + 0x400] * sin_cos_table[angle];
-    func_001A7000(pos, rot, to);
+    TargetSnareSpell_SpawnBeam(pos, rot, to);
     Vector_Copy(pos, to);
     rot[0] = -1.3744469f - (f32)(rand() & 0xFFFF) * (1.0f / 65536.0f) * (PI / 8);
     pitch = (s32)(rot[0] * 4096.0f / (2 * PI)) & 0xFFF;
     to[0] = pos[0] - sin_cos_table[pitch + 0x400] * 1024.0f * sin_cos_table[angle + 0x400];
     to[1] = pos[1] - sin_cos_table[pitch] * 1024.0f;
     to[2] = pos[2] - sin_cos_table[pitch + 0x400] * 1024.0f * sin_cos_table[angle];
-    func_001A7000(pos, rot, to);
+    TargetSnareSpell_SpawnBeam(pos, rot, to);
     if ((game_frame_counter & 7) == 0) {
         sound_ops_a_play_se_3d(0x20A, 0x3E0050, pos, 2560.0f);
     }

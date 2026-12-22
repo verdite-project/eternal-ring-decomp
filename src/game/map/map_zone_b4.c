@@ -17,7 +17,7 @@ void map_zone_b_action_attack_b(ActorCtrl *ctrl, ModelInstance *actor) {
                     (s16)ACTOR_WORK(ctrl, ActorWorkAim)->action_timer, 0, 0.15f) != 0) {
             if (actor->bones[0].frame_timer == 7) {
                 Actor_PlaySfx(ctrl, 3);
-                func_0012C360(ctrl, 0x91, 1, actor->bones[6].mat[3], actor->rot);
+                Actor_SpawnSpell(ctrl, 0x91, 1, actor->bones[6].mat[3], actor->rot);
                 ctrl->step_state += 1;
             }
         }

@@ -27,7 +27,7 @@ void func_00189200(Spell *spell) {
         break;
     case 0:
     default:
-        if (func_0017C738(spell, 2, 1.0f) != 0) {
+        if (Spell_CheckHits(spell, 2, 1.0f) != 0) {
             spell->state = 1;
             sound_ops_a_play_se_3d(0x1771, 0x3C007F, spell->pos, 2560.0f);
             spell->timer = 2;

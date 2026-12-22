@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-extern s32 func_0012C208(ActorCtrl *ctrl, s32 mode);
-
 void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target) {
     f32 *effect_pos;
 
@@ -31,10 +29,10 @@ void model_w48_d_charge_attack(ActorCtrl *ctrl, ModelInstance *target) {
             if ((entity_ctrl_dist_xz_to_target(ctrl) <= (target->radius + D_001FF46C[0] + 5.0f)) &&
                     (entity_ctrl_abs_yaw_diff_to_target(ctrl) <= 1.2217306f)) {
                 if (ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag == 0) {
-                    func_0012C208(ctrl, 3);
+                    Actor_AttackPlayer(ctrl, 3);
                     ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 0xC;
                 } else {
-                    func_0012C208(ctrl, 4);
+                    Actor_AttackPlayer(ctrl, 4);
                     ACTOR_WORK(ctrl, ActorWorkAim)->action_timer = 6;
                 }
 

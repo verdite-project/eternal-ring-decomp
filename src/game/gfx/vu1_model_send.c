@@ -79,7 +79,7 @@ void ModelPacket_SendToVu1WithVectors(void *packet, sceVu0FMATRIX view_mat, sceV
     *p.word++ = 0;
     *p.word++ = 0x6C010014;
     *p.word++ = 0x30000001;
-    *p.word++ = (u32)stage_control->fog.fog_vec;
+    *p.word++ = (u32)stage_control->settings.fog_vec;
     *p.word++ = 0;
     *p.word++ = 0;
     *p.word++ = 0x20000000;

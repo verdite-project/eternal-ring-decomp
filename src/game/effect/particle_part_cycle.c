@@ -18,7 +18,7 @@ void Particle_CycleModelParts(Particle *particle) {
     }
 
     if (interval == 0 || game_frame_counter % interval == 0) {
-        part = item_w44_c_find_active_part(particle->model);
+        part = Model_FindActivePart(particle->model);
         if (part == 0x270F) {
             particle->timer = 1;
 

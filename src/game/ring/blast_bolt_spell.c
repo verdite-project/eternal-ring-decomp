@@ -27,9 +27,7 @@ void BlastBoltSpell_Update(Spell *spell) {
     rot[3] = 1.0f;
     if (spell->timer == 0xD2) {
         effect_particle_params.life = 3;
-        /* the element values go on to the cast effect in place of a kind */
-        effect_w29_b_spawn_spell(
-                0xE, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
+        effect_w29_b_spawn_spell(0xE, spell->pos, spell->rot, spell->attack, 0);
         spell->se_slot = sound_ops_a_play_se_3d_loop(0x1770, 0x3C006C, spell->pos, 2560.0f);
     }
 
@@ -47,8 +45,8 @@ void BlastBoltSpell_Update(Spell *spell) {
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    if (func_0017C738(spell, 2, 1.0f) != 0) {
-        blast = effect_w29_b_spawn_spell(0x22, spell->pos, spell->rot, spell->kind, spell->flags);
+    if (Spell_CheckHits(spell, 2, 1.0f) != 0) {
+        blast = effect_w29_b_spawn_spell(0x22, spell->pos, spell->rot, spell->attack, spell->flags);
         spell->timer = 1;
         blast->meta = spell->meta;
         Sound_StopOrFadeSeSlot(spell->se_slot, 0);

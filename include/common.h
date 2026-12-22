@@ -29,6 +29,9 @@
    conversion compilers do not warn about. */
 #define CALL_UNPROTOTYPED(ret, fn, params) ((ret(*) params)(void (*)(void))(fn))
 
+/* One bit per actor slot. The save image holds 100 stage rows of 32 bytes. */
+typedef u8 StageEntitySpawnFlags[100][32];
+
 /* A vector as one record, so that it can be copied and initialised by assignment. */
 typedef struct {
     f32 vec[4];

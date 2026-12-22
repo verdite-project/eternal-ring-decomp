@@ -9,35 +9,7 @@
 
 #define TEX_OPS_A_GIF_MODE ((volatile s32 *)0x10003010)
 
-typedef struct {
-    u8 pad_00[0x101]; /* 0x000 */
-    u8 active_slot; /* 0x101 */
-    u16 frame_timer; /* 0x102 */
-} TexOpsAAnimState;
-
-typedef struct {
-    u8 pad_00[0x7C]; /* 0x00 */
-    s32 reset_flag; /* 0x7C */
-    u8 pad_80[0x20]; /* 0x80 */
-} TexOpsAPartNode; /* 0xA0 */
-
-typedef struct {
-    u8 pad_00[0x04]; /* 0x00 */
-    u16 part_count; /* 0x04 */
-    u8 pad_06[0xDA]; /* 0x06 */
-    TexOpsAPartNode *part_nodes; /* 0xE0 */
-    TexOpsAAnimState *anim; /* 0xE4 */
-} TexOpsAModelInstance;
-
 extern u8 tex_slot_page_bufs[];
 extern u8 tex_slot_clut_bufs[];
-extern const s8 D_003541B0[];
-extern const s8 D_003541C8[];
-extern s32 D_0035B8E4;
 extern sceGsLoadImage tex_gs_load_image;
-
-extern s32 System_GuardCheckStubA(s32 guard_flag, u8 *target);
-extern s32 printf(const s8 *fmt, ...);
-u8 *tex_ops_a_bind_anim_guarded(s32 guard_flag, u8 *data, ModelInstance *model, s32 relocate);
-u8 *tex_ops_a_bind_anim_pack_guarded(s32 guard_flag, u8 *data, ModelInstance *model, s32 relocate);
 #endif

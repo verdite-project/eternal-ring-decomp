@@ -1,8 +1,6 @@
-/*
- * func_0011E488 (0x11E488): near 1044 of 1253 (481 after aligning when drafted).
- * Best attempt so far, kept for reference; not part of the build
- * (docs/NEAR_MISSES.md says how to try it).
- */
+/* Exact instruction comparison. A prop-only landing can leave the floor kind unset. */
+#include "common.h"
+#include "actor.h"
 #include "ee_cache.h"
 #include "game_work.h"
 #include "game/collision.h"
@@ -11,29 +9,29 @@
 #include "game/math.h"
 #include "sdk/libvu0.h"
 
-extern ModelInstance player_actor_data;
-extern ActorCtrl *D_01ADDE60[];
-
 void func_0011E488(void) {
     s32 k;
     ModelHmdHeader *hmd;
     s32 slot_count;
     s32 prop_count;
-    s32 count;
-    s32 side;
-    s32 landed_model;
     sceVu0FVECTOR pos;
     sceVu0FVECTOR push;
-    sceVu0FVECTOR down = {0.0f, -1.0f, 0.0f, 1.0f};
-    sceVu0FVECTOR up = {0.0f, 1.0f, 0.0f, 1.0f};
-    u8 landed[0x80];
-    u8 skip[0x80];
-    u8 kinds[0x80];
-    f32 floors[0x80];
-    f32 reach[0x80];
+    /* Retail copies both direction vectors even though neither is read. */
+    Vec4 down = collision_down;
+    Vec4 up = collision_up;
+    union {
+        struct {
+            u8 landed[128];
+            u8 skip[128];
+        } fields;
+        u32 words[64];
+    } contact;
+    u8 kinds[128];
+    f32 floors[128];
+    f32 reach[128];
+    s32 i;
     ActorCtrl *ctrl;
     ModelInstance *actor;
-    ModelInstance *other;
     ModelInstance *model;
     ActorData *data;
     ModelHmdCursor p;
@@ -47,68 +45,98 @@ void func_0011E488(void) {
     s32 weight;
     s32 actor_count;
     s32 far;
-    s32 i;
     s32 n;
     s32 tri;
+    u64 excluded_flags;
+    u64 model_bits;
+    ActorCtrl *next;
+    s32 next_index;
+    s32 count;
+    s32 side;
+    s32 landed_model;
+    ModelInstance *next_model;
+    s32 next_slot;
 
     (void)down;
     (void)up;
     count = 0;
-    side = game_work_state.alt_tex_table_active;
-    actor_count = stage_control->active_slots;
+    side = game_work_state.active_stage_layer;
     slot_count = stage_control->slot_count;
     prop_count = stage_control->prop_count;
-    Memory_ZeroWords(landed, 0x40);
+    actor_count = stage_control->active_slots;
+    /* Retail calls the clear routine without a prototype here. */
+    CALL_UNPROTOTYPED(s32, Memory_ZeroWords, (void *, s32))(
+            contact.words, sizeof(contact.words) / sizeof(u32));
     ctrl = active_actor_slots;
-    for (n = actor_count; n != 0; n--, ctrl++) {
-        actor = ctrl->actor;
-        if (!ctrl->falling) {
-            ctrl->reset_flag = 0;
+    /* The separate count check leaves the countdown setup inside the active path. */
+    if (actor_count != 0) {
+        excluded_flags = 0x60000;
+        for (i = actor_count; i != 0; i--, ctrl++) {
+            actor = ctrl->actor;
+            if (!ctrl->motion.fields.falling) {
+                ctrl->motion.fields.reset_flag = 0;
+            }
+
+            if (!ctrl->motion.fields.climbing) {
+                ctrl->motion.fields.climb_frames = 0;
+            }
+
+            ctrl->unk_78 = 0;
+            /* The low doubleword contains the model flags in its second halfword. */
+            __builtin_memcpy(&model_bits, actor, sizeof(model_bits));
+            if (model_bits & excluded_flags) {
+                continue;
+            }
+
+            if (actor->flags & 0x20) {
+                continue;
+            }
+
+            if ((ctrl->motion.fields.flags & 2) && (ctrl->motion.fields.flags & 1)) {
+                continue;
+            }
+
+            if ((actor->info->stage_layer & 1) != side) {
+                continue;
+            }
+
+            floors[count] = 65536.0f;
+            collision_actor_list[count] = ctrl;
+            reach[count] = actor->radius + actor->radius;
+            count++;
         }
-        if (!ctrl->climbing) {
-            ctrl->climb_frames = 0;
-        }
-        ctrl->unk_78 = 0;
-        if (*(u64 *)actor & 0x60000) {
-            continue;
-        }
-        if (actor->flags & 0x20) {
-            continue;
-        }
-        if ((ctrl->flags & 2) && (ctrl->flags & 1)) {
-            continue;
-        }
-        if ((actor->info->unk_34 & 1) != side) {
-            continue;
-        }
-        floors[count] = 65536.0f;
-        D_01ADDE60[count] = ctrl;
-        reach[count] = actor->radius + actor->radius;
-        count++;
     }
+
     if (count == 0) {
         return;
     }
 
     ctrl = active_actor_slots;
-    for (i = 0; i < actor_count; i++, ctrl++) {
+    for (i = 0; i < actor_count; i = next_index, ctrl = next) {
+        next_index = i + 1;
+        next = ctrl + 1;
         actor = ctrl->actor;
         data = actor->data;
         if (actor->flags & 4) {
             continue;
         }
+
         if (actor->flags & 2) {
             continue;
         }
+
         if (actor->flags & 0x20) {
             continue;
         }
-        if ((actor->info->unk_34 & 1) != side) {
+
+        if ((actor->info->stage_layer & 1) != side) {
             continue;
         }
+
         if (!(data->unk_08 & 4)) {
             continue;
         }
+
         weight = data->unk_1E6;
         radius = actor->radius;
         height = actor->height;
@@ -117,16 +145,19 @@ void func_0011E488(void) {
                 if (ctrl->entity_id == 0) {
                     continue;
                 }
+
+                model = &player_actor_data;
                 COLLISION_RESULT->hit = 0;
-                core_w45_d_cylinder_cylinder(actor->pos, radius, height, player_actor_data.pos,
-                        player_actor_data.radius, player_actor_data.height);
+                core_w45_d_cylinder_cylinder(
+                        actor->pos, radius, height, model->pos, model->radius, model->height);
                 if (COLLISION_HIT == 0) {
                     continue;
                 }
-                if (actor->pos[1] < player_actor_data.pos[1] - player_actor_data.height * 0.8f) {
-                    actor->pos[1] = ctrl->floor_height = player_actor_data.pos[1] - player_actor_data.height;
+
+                if (actor->pos[1] < model->pos[1] - model->height * 0.8f) {
+                    ctrl->floor_height = actor->pos[1] = model->pos[1] - model->height;
                     ctrl->unk_78 |= 0xC;
-                } else if (actor->pos[1] - actor->height * 0.8f < player_actor_data.pos[1]) {
+                } else if (actor->pos[1] - actor->height * 0.8f < model->pos[1]) {
                     push[0] = actor->pos[0] - COLLISION_POINT(0);
                     push[1] = 0.0f;
                     push[2] = actor->pos[2] - COLLISION_RESULT->point[2];
@@ -137,29 +168,35 @@ void func_0011E488(void) {
                     ctrl->unk_78 |= 4;
                 }
             } else {
-                other = active_actor_slots[k].actor;
-                if (other->flags & 4) {
+                model = active_actor_slots[k].actor;
+                if (model->flags & 4) {
                     continue;
                 }
-                if (other->flags & 2) {
+
+                if (model->flags & 2) {
                     continue;
                 }
-                if (other->flags & 0x20) {
+
+                if (model->flags & 0x20) {
                     continue;
                 }
-                if ((other->info->unk_34 & 1) != side) {
+
+                if ((model->info->stage_layer & 1) != side) {
                     continue;
                 }
+
                 COLLISION_RESULT->hit = 0;
-                core_w45_d_cylinder_cylinder(actor->pos, radius, height, other->pos, other->radius, other->height);
+                core_w45_d_cylinder_cylinder(
+                        actor->pos, radius, height, model->pos, model->radius, model->height);
                 if (COLLISION_HIT == 0) {
                     continue;
                 }
-                if (actor->pos[1] < other->pos[1] - other->height * 0.8f) {
-                    actor->pos[1] = ctrl->floor_height = other->pos[1] - other->height;
+
+                if (actor->pos[1] < model->pos[1] - model->height * 0.8f) {
+                    ctrl->floor_height = actor->pos[1] = model->pos[1] - model->height;
                     ctrl->unk_78 |= 0xC;
-                } else if (other->data->unk_1E6 >= weight &&
-                        actor->pos[1] - actor->height * 0.8f < COLLISION_POINT(1)) {
+                } else if (model->data->unk_1E6 >= weight &&
+                           actor->pos[1] - actor->height * 0.8f < COLLISION_POINT(1)) {
                     push[0] = actor->pos[0] - COLLISION_POINT(0);
                     push[1] = 0.0f;
                     push[2] = actor->pos[2] - COLLISION_RESULT->point[2];
@@ -174,32 +211,42 @@ void func_0011E488(void) {
     }
 
     model = stage_model_slots;
-    for (k = 0; k < slot_count; k++, model++) {
+    for (k = 0; k < slot_count; k = next_slot, model = next_model) {
+        next_slot = k + 1;
+        next_model = model + 1;
         if (model->flags & 0x20) {
             continue;
         }
+
         if (model->flags & 2) {
             continue;
         }
-        if ((model->info->unk_34 & 1) != side) {
+
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
+
         hmd = model->hmd_data;
         if (hmd->vert_count < 4) {
             continue;
         }
+
         range = hmd->radius;
         far = 0;
-        for (i = count - 1; i != -1; i--) {
-            ctrl = D_01ADDE60[i];
+        i = count - 1;
+        do {
+            ctrl = collision_actor_list[i];
             actor = ctrl->actor;
-            if ((skip[i] = Model_IsBeyondRangeXZ(model, actor->pos, reach[i] + range)) != 0) {
+            if ((contact.fields.skip[i] =
+                                Model_IsBeyondRangeXZ(model, actor->pos, reach[i] + range)) != 0) {
                 far++;
             }
-        }
+        } while (--i != -1);
+
         if (far == count) {
             continue;
         }
+
         Vu0_LoadMatrix(model->world_mat);
         dst = COLLISION_VERTS;
         src = hmd->verts;
@@ -211,25 +258,28 @@ void func_0011E488(void) {
             n--;
             dst += 3;
         } while (n != 0);
-        n = hmd->vert_count % 3;
-        n--;
+
+        n = hmd->vert_count % 3 - 1;
         while (n != -1) {
             VU0_APPLY_LOADED_MATRIX(dst, src);
             src++;
             dst++;
             n--;
         }
-        for (i = count - 1; i != -1; i--) {
-            if (skip[i]) {
+
+        i = count - 1;
+        do {
+            if (contact.fields.skip[i]) {
                 continue;
             }
-            ctrl = D_01ADDE60[i];
+
+            ctrl = collision_actor_list[i];
             radius = reach[i];
             floor = floors[i];
             actor = ctrl->actor;
-            pos[0] = actor->pos[0];
             height = actor->height;
             landed_model = actor->model_index;
+            pos[0] = actor->pos[0];
             pos[2] = actor->pos[2];
             p.group = hmd->groups;
             n = hmd->group_count;
@@ -240,66 +290,74 @@ void func_0011E488(void) {
                     if (entry->color[0] == 0xFF) {
                         pos[1] = actor->pos[1];
                         do {
-                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
-                            if (COLLISION_HIT != 0) {
-                                push[0] = pos[0] - COLLISION_POINT(0);
+                            Collision_TestCylinderTriangle(entry[0].target, entry[1].target,
+                                    entry[2].target, pos, radius, height);
+                            if (COLLISION_RESULT->hit != 0) {
+                                push[0] = pos[0] - COLLISION_RESULT->point[0];
                                 push[1] = 0.0f;
                                 push[2] = pos[2] - COLLISION_RESULT->point[2];
                                 sceVu0Normalize(push, push);
                                 Vector_Scale(push, push, radius);
-                                Vector_Copy(ctrl->fly_dir, (f32 *)0x70000030);
-                                pos[0] = COLLISION_POINT(0) + push[0];
+                                Vector_Copy(ctrl->fly_dir, COLLISION_RESULT->normal);
+                                pos[0] = COLLISION_RESULT->point[0] + push[0];
                                 pos[2] = COLLISION_RESULT->point[2] + push[2];
                                 ctrl->unk_78 |= 1;
                             }
+
                             tri--;
                             entry++;
                         } while (tri != 0);
                     } else if (entry->color[1] == 0xFF) {
                         pos[1] = actor->pos[1] - 80.0f;
                         do {
-                            core_w45_d_drop_onto_triangle(entry[0].target, entry[1].target, entry[2].target, pos);
+                            core_w45_d_drop_onto_triangle(
+                                    entry[0].target, entry[1].target, entry[2].target, pos);
                             if (COLLISION_HIT != 0 && COLLISION_POINT(1) < floor) {
-                                landed[i] = 1;
                                 floor = COLLISION_POINT(1);
+                                contact.fields.landed[i] = 1;
                                 landed_model = k;
                                 kinds[i] = entry->color[2];
                                 ctrl->unk_78 |= 2;
                             }
+
                             tri--;
                             entry++;
                         } while (tri != 0);
                     } else {
                         entry += tri;
                     }
+
                     p.entry = entry + 2;
                     n--;
                 } while (n != 0);
-            } else if (ctrl->flags & 2) {
+            } else if (ctrl->motion.fields.flags & 2) {
                 do {
                     entry = p.group->entries;
                     tri = p.group->entry_count - 2;
                     if (entry->color[0] == 0xFF) {
                         pos[1] = actor->pos[1];
                         do {
-                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
-                            if (COLLISION_HIT != 0) {
-                                push[0] = pos[0] - COLLISION_POINT(0);
+                            Collision_TestCylinderTriangle(entry[0].target, entry[1].target,
+                                    entry[2].target, pos, radius, height);
+                            if (COLLISION_RESULT->hit != 0) {
+                                push[0] = pos[0] - COLLISION_RESULT->point[0];
                                 push[1] = 0.0f;
                                 push[2] = pos[2] - COLLISION_RESULT->point[2];
                                 sceVu0Normalize(push, push);
                                 Vector_Scale(push, push, radius);
-                                Vector_Copy(ctrl->fly_dir, (f32 *)0x70000030);
-                                pos[0] = COLLISION_POINT(0) + push[0];
+                                Vector_Copy(ctrl->fly_dir, COLLISION_RESULT->normal);
+                                pos[0] = COLLISION_RESULT->point[0] + push[0];
                                 pos[2] = COLLISION_RESULT->point[2] + push[2];
                                 ctrl->unk_78 |= 1;
                             }
+
                             tri--;
                             entry++;
                         } while (tri != 0);
                     } else {
                         entry += tri;
                     }
+
                     p.entry = entry + 2;
                     n--;
                 } while (n != 0);
@@ -310,59 +368,74 @@ void func_0011E488(void) {
                     if (entry->color[1] == 0xFF) {
                         pos[1] = actor->pos[1] - 80.0f;
                         do {
-                            core_w45_d_drop_onto_triangle(entry[0].target, entry[1].target, entry[2].target, pos);
+                            core_w45_d_drop_onto_triangle(
+                                    entry[0].target, entry[1].target, entry[2].target, pos);
                             if (COLLISION_HIT != 0) {
                                 if (COLLISION_POINT(1) < floor) {
                                     floor = COLLISION_POINT(1);
                                 }
-                                landed[i] = 1;
+
+                                contact.fields.landed[i] = 1;
                                 landed_model = k;
                                 ctrl->unk_78 |= 2;
                                 kinds[i] = entry->color[2];
                             }
+
                             tri--;
                             entry++;
                         } while (tri != 0);
                     } else {
                         entry += tri;
                     }
+
                     p.entry = entry + 2;
                     n--;
                 } while (n != 0);
             }
+
             actor->pos[0] = pos[0];
             actor->pos[2] = pos[2];
             if (actor->model_index != 0xFFFF) {
                 actor->model_index = landed_model;
             }
+
             floors[i] = floor;
-        }
+        } while (--i != -1);
     }
 
     model = stage_prop_model_slots;
-    for (k = 0; k < prop_count; k++, model++) {
+    for (k = 0; k < prop_count; k = next_slot, model = next_model) {
+        next_slot = k + 1;
+        next_model = model + 1;
         if (model->flags & 2) {
             continue;
         }
-        if ((model->info->unk_34 & 1) != side) {
+
+        if ((model->info->stage_layer & 1) != side) {
             continue;
         }
+
         hmd = model->hmd_data;
         if (hmd->vert_count < 4) {
             continue;
         }
+
         range = hmd->radius;
         far = 0;
-        for (i = count - 1; i != -1; i--) {
-            ctrl = D_01ADDE60[i];
+        i = count - 1;
+        do {
+            ctrl = collision_actor_list[i];
             actor = ctrl->actor;
-            if ((skip[i] = Model_IsBeyondRangeXZ(model, actor->pos, reach[i] + range)) != 0) {
+            if ((contact.fields.skip[i] =
+                                Model_IsBeyondRangeXZ(model, actor->pos, reach[i] + range)) != 0) {
                 far++;
             }
-        }
+        } while (--i != -1);
+
         if (far == count) {
             continue;
         }
+
         Vu0_LoadMatrix(model->world_mat);
         dst = COLLISION_VERTS;
         src = hmd->verts;
@@ -374,24 +447,27 @@ void func_0011E488(void) {
             n--;
             dst += 3;
         } while (n != 0);
-        n = hmd->vert_count % 3;
-        n--;
+
+        n = hmd->vert_count % 3 - 1;
         while (n != -1) {
             VU0_APPLY_LOADED_MATRIX(dst, src);
             src++;
             dst++;
             n--;
         }
-        for (i = count - 1; i != -1; i--) {
-            if (skip[i]) {
+
+        i = count - 1;
+        do {
+            if (contact.fields.skip[i]) {
                 continue;
             }
-            ctrl = D_01ADDE60[i];
+
+            ctrl = collision_actor_list[i];
             radius = reach[i];
             floor = floors[i];
             actor = ctrl->actor;
-            pos[0] = actor->pos[0];
             height = actor->height;
+            pos[0] = actor->pos[0];
             pos[2] = actor->pos[2];
             p.group = hmd->groups;
             n = hmd->group_count;
@@ -402,64 +478,72 @@ void func_0011E488(void) {
                     if (entry->color[0] == 0xFF) {
                         pos[1] = actor->pos[1];
                         do {
-                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
-                            if (COLLISION_HIT != 0) {
-                                push[0] = pos[0] - COLLISION_POINT(0);
+                            Collision_TestCylinderTriangle(entry[0].target, entry[1].target,
+                                    entry[2].target, pos, radius, height);
+                            if (COLLISION_RESULT->hit != 0) {
+                                push[0] = pos[0] - COLLISION_RESULT->point[0];
                                 push[1] = 0.0f;
                                 push[2] = pos[2] - COLLISION_RESULT->point[2];
                                 sceVu0Normalize(push, push);
                                 Vector_Scale(push, push, radius);
-                                Vector_Copy(ctrl->fly_dir, (f32 *)0x70000030);
-                                pos[0] = COLLISION_POINT(0) + push[0];
+                                Vector_Copy(ctrl->fly_dir, COLLISION_RESULT->normal);
+                                pos[0] = COLLISION_RESULT->point[0] + push[0];
                                 pos[2] = COLLISION_RESULT->point[2] + push[2];
                                 ctrl->unk_78 |= 1;
                             }
+
                             tri--;
                             entry++;
                         } while (tri != 0);
                     } else if (entry->color[1] == 0xFF) {
                         pos[1] = actor->pos[1] - 80.0f;
                         do {
-                            core_w45_d_drop_onto_triangle(entry[0].target, entry[1].target, entry[2].target, pos);
+                            core_w45_d_drop_onto_triangle(
+                                    entry[0].target, entry[1].target, entry[2].target, pos);
                             if (COLLISION_HIT != 0 && COLLISION_POINT(1) < floor) {
-                                landed[i] = 1;
                                 floor = COLLISION_POINT(1);
+                                contact.fields.landed[i] = 1;
                                 ctrl->unk_78 |= 2;
                             }
+
                             tri--;
                             entry++;
                         } while (tri != 0);
                     } else {
                         entry += tri;
                     }
+
                     p.entry = entry + 2;
                     n--;
                 } while (n != 0);
-            } else if (ctrl->flags & 2) {
+            } else if (ctrl->motion.fields.flags & 2) {
                 do {
                     entry = p.group->entries;
                     tri = p.group->entry_count - 2;
                     if (entry->color[0] == 0xFF) {
                         pos[1] = actor->pos[1];
                         do {
-                            func_00122FD8(entry[0].target, entry[1].target, entry[2].target, pos, radius, height);
-                            if (COLLISION_HIT != 0) {
-                                push[0] = pos[0] - COLLISION_POINT(0);
+                            Collision_TestCylinderTriangle(entry[0].target, entry[1].target,
+                                    entry[2].target, pos, radius, height);
+                            if (COLLISION_RESULT->hit != 0) {
+                                push[0] = pos[0] - COLLISION_RESULT->point[0];
                                 push[1] = 0.0f;
                                 push[2] = pos[2] - COLLISION_RESULT->point[2];
-                                Vector_Copy(ctrl->fly_dir, (f32 *)0x70000030);
+                                Vector_Copy(ctrl->fly_dir, COLLISION_RESULT->normal);
                                 sceVu0Normalize(push, push);
                                 Vector_Scale(push, push, radius);
-                                pos[0] = COLLISION_POINT(0) + push[0];
+                                pos[0] = COLLISION_RESULT->point[0] + push[0];
                                 pos[2] = COLLISION_RESULT->point[2] + push[2];
                                 ctrl->unk_78 |= 1;
                             }
+
                             tri--;
                             entry++;
                         } while (tri != 0);
                     } else {
                         entry += tri;
                     }
+
                     p.entry = entry + 2;
                     n--;
                 } while (n != 0);
@@ -470,70 +554,85 @@ void func_0011E488(void) {
                     if (entry->color[1] == 0xFF) {
                         pos[1] = actor->pos[1] - 80.0f;
                         do {
-                            core_w45_d_drop_onto_triangle(entry[0].target, entry[1].target, entry[2].target, pos);
+                            core_w45_d_drop_onto_triangle(
+                                    entry[0].target, entry[1].target, entry[2].target, pos);
                             if (COLLISION_HIT != 0 && COLLISION_POINT(1) < floor) {
-                                landed[i] = 1;
                                 floor = COLLISION_POINT(1);
+                                contact.fields.landed[i] = 1;
                                 ctrl->unk_78 |= 2;
                                 kinds[i] = entry->color[2];
                             }
+
                             tri--;
                             entry++;
                         } while (tri != 0);
                     } else {
                         entry += tri;
                     }
+
                     p.entry = entry + 2;
                     n--;
                 } while (n != 0);
             }
+
             actor->pos[0] = pos[0];
             actor->pos[2] = pos[2];
             floors[i] = floor;
-        }
+        } while (--i != -1);
     }
 
-    for (i = count - 1; i != -1; i--) {
-        ctrl = D_01ADDE60[i];
+    i = count - 1;
+    do {
+        ctrl = collision_actor_list[i];
         actor = ctrl->actor;
-        if (landed[i]) {
-            if (kinds[i] == 1) {
-                if (!(ctrl->flags & 8) && -50.0f < actor->pos[1] - ctrl->floor_height) {
+        if (contact.fields.landed[i]) {
+            /* A prop hit in the combined pass leaves the previous kind untouched. */
+            switch (kinds[i]) {
+            case 1:
+                if (!(ctrl->motion.fields.flags & 8) &&
+                        -50.0f < actor->pos[1] - ctrl->floor_height) {
                     ctrl->health = 0;
                     actor->unk_15A = 1;
                 }
-            } else if (kinds[i] == 2) {
-                if (!(ctrl->flags & 8) && -50.0f < actor->pos[1] - ctrl->floor_height) {
+
+                break;
+            case 2:
+                if (!(ctrl->motion.fields.flags & 8) &&
+                        -50.0f < actor->pos[1] - ctrl->floor_height) {
                     ctrl->health = 0;
-                    actor->unk_15A = kinds[i];
+                    actor->unk_15A = 2;
                 }
+
+                break;
             }
+
             if (actor->unk_15A != 1) {
                 if (actor->pos[1] < floors[i]) {
-                    ctrl->climbing = 0;
-                    ctrl->climb_frames = 0;
+                    ctrl->motion.fields.climbing = 0;
+                    ctrl->motion.fields.climb_frames = 0;
                     if (!(ctrl->unk_78 & 8)) {
                         ctrl->floor_height = floors[i];
-                        if (!(ctrl->flags & 8)) {
+                        if (!(ctrl->motion.fields.flags & 8)) {
                             Actor_FallToFloor(ctrl);
                         }
                     }
                 } else if (floors[i] < actor->pos[1]) {
-                    ctrl->falling = 0;
-                    ctrl->reset_flag = 0;
+                    ctrl->motion.fields.falling = 0;
+                    ctrl->motion.fields.reset_flag = 0;
                     ctrl->floor_height = floors[i];
                     Actor_ClimbToFloor(ctrl);
                 } else {
-                    ctrl->climbing = 0;
-                    ctrl->falling = 0;
-                    ctrl->climb_frames = 0;
-                    ctrl->reset_flag = 0;
+                    ctrl->motion.fields.climbing = 0;
+                    ctrl->motion.fields.falling = 0;
+                    ctrl->motion.fields.climb_frames = 0;
+                    ctrl->motion.fields.reset_flag = 0;
                 }
             }
         }
+
         if (actor->unk_15A == 1) {
             ctrl->floor_height = 65536.0f;
             Actor_FallToFloor(ctrl);
         }
-    }
+    } while (--i != -1);
 }

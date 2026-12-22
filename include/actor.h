@@ -5,6 +5,12 @@
 #include "particle.h"
 #include "sdk/libvu0.h"
 
+enum {
+    PATROL_BOSS_ADVANCE = 0,
+    PATROL_BOSS_WAIT = 1,
+    PATROL_BOSS_CHARGE = 2
+};
+
 /* One colour or light matrix row as Light_SetBrightnessMode and the stage load copy it: only
    4-byte aligned, so a row copy moves it with unaligned double-word loads and stores. */
 typedef struct {
@@ -21,7 +27,7 @@ typedef struct Bone {
     struct Bone *child;
     struct Bone *sibling;
     u8 hidden;
-    u8 unk_79;
+    u8 environment_mapped; /* adds a reflection pass on models with the environment flag */
     u16 unk_7A;
     s32 keyframe_idx;
     u8 pad_80[4];
@@ -39,6 +45,9 @@ typedef struct ActorData ActorData;
 typedef struct ActorCtrl ActorCtrl;
 typedef struct AnimBank AnimBank;
 
+struct Spell;
+struct SpellHitInfo;
+
 /* One mesh of a model's OMD data (ModelInstance.omd_slots): its draw packet holds strip_count
    triangle strips. */
 typedef struct ModelOmdSlot {
@@ -51,10 +60,18 @@ typedef struct ModelOmdSlot {
 /* One mesh link of an OP2 model (ModelInstance.op2_extra, render flag 0x4000): the part id it
    follows, replaced by the unk_06 of the animation track with that part id when a clip binds. */
 typedef struct ModelOp2Link {
-    u8 pad_00[8];
+    s32 vert_count;
+    s32 norm_count;
     s32 part_id;
     s32 resolved;
 } ModelOp2Link;
+
+typedef struct {
+    f32 unk_00;
+    f32 height_limit;
+    f32 unk_08;
+    f32 clip_dist;
+} ActorLimits;
 
 /* One instance of a model in the world: an actor's body, a prop or a piece of the stage.
    entity_model_slots and the stage's model, prop and actor slot arrays hold them. */
@@ -71,8 +88,7 @@ typedef struct ModelInstance {
     f32 rot[4];
     f32 scale[4];
     f32 color[4];
-    u8 pad_D0[0xC];
-    f32 unk_DC;
+    f32 packet_vector[4];
     Bone *bones;
     AnimBank *anim_bank;
     u16 render_flags;
@@ -80,7 +96,7 @@ typedef struct ModelInstance {
     u8 *omd_packet_end;
     ModelOmdSlot *omd_slots;
     ModelOp2Link *op2_extra;
-    void *hmd_data;
+    struct ModelHmdHeader *hmd_data;
     ActorInfo *info;
     u32 vmd_count;
     void *vmd_data;
@@ -89,10 +105,7 @@ typedef struct ModelInstance {
     f32 radius;
     f32 height;
     ActorData *data;
-    f32 unk_120;
-    f32 height_limit;
-    f32 unk_128;
-    f32 clip_dist;
+    ActorLimits limits;
     f32 engage_range;
     u8 *alt_packet_end;
     struct ModelInstance *linked_model;
@@ -102,7 +115,7 @@ typedef struct ModelInstance {
     u8 loop_mask;
     u8 anim_flags;
     u8 channel_anims[8];
-    u16 unk_150;
+    s16 death_frames; /* counts up to 0x80 while a defeated actor fades out */
     s16 flash_timer;
     u8 *sub_packet_end;
     u16 model_index;
@@ -118,21 +131,36 @@ struct ActorInfo {
     f32 rot[4];
     f32 base_scale[4];
     s32 item_id; /* an item model's id: items below 200, rings to 300, spell rings to 500, then magic */
-    u16 unk_34;
+    u16 stage_layer;
     u8 spawn_mode;
     u8 pad_37;
-    u16 default_flags2;
-    u8 pad_3A[2];
-    u8 area; /* the stage area the model belongs to (StageControl.area_visible) */
-    u8 pad_3D;
-    u16 unk_3E;
-    u8 pad_40[0xC];
+    union {
+        struct {
+            u16 default_flags2;
+            u8 pad_02[2];
+            u8 area; /* the stage area the model belongs to (StageControl.area_visible) */
+            u8 unk_05;
+            u16 script_id;
+        } fields;
+        u32 word;
+        u64 bits;
+    } flags;
+    f32 base_radius;
+    f32 base_height;
+    s32 data_index;
     f32 far_threshold; /* replaces the controller's last target range threshold when set */
-    u8 pad_50[0x1C];
-    u16 unk_6C;
+    ActorLimits limits;
+    s16 color[4];
+    u8 packet_vector[4];
+    u16 interaction_script_id;
     u8 parent_index;
     u8 placement_index;
     s16 init_param;
+    s16 drop_model_id;
+    s16 alt_drop_model_id;
+    u8 drop_chance;
+    u8 alt_drop_chance;
+    u8 pad_78[8];
 };
 
 /* An effect attached to a bone of a model. */
@@ -230,6 +258,28 @@ typedef struct ActorWorkCombat {
     f32 vel_z;
     u8 pad_50[0x8];
 } ActorWorkCombat;
+
+/* The patrol boss switches movement mode independently of the current AI step. */
+typedef struct ActorWorkPatrolBoss {
+    u8 pad_00[0x8];
+    s8 strike_hit;
+    u8 pad_09[3];
+    s8 attack_active;
+    s8 move_mode;
+    u8 pad_0E;
+    s8 requested_mode;
+    s32 action_timer;
+    s32 out_of_range_frames;
+    u8 pad_18[8];
+    s32 turn_frames;
+    u8 pad_24[4];
+    s32 move_phase;
+    s32 move_timer;
+    u8 pad_30[0x18];
+    f32 start_yaw;
+    f32 turn_delta;
+    u8 pad_50[4];
+} ActorWorkPatrolBoss;
 
 typedef struct ActorWorkAim {
     u8 pad_00[0x8];
@@ -335,7 +385,12 @@ typedef struct ActorWorkLinked {
     s8 phase;
     s8 track_target;
     s32 slot_counts[7];
-    void *sub_action;
+    union {
+        ActorEventFn action;
+        f32 *target_pos;
+        struct Spell *spell;
+        BoneFxHandle *effect;
+    } link;
     f32 turn_start_yaw;
     f32 turn_yaw_diff;
     u8 pad_38[0x8];
@@ -606,7 +661,7 @@ typedef struct ActorAuxEvent {
     u8 pad_155[0x1];
     s8 move_slot;
     u8 pad_157[0xD];
-    void *event_fn;
+    void (*event_fn)(ActorCtrl *ctrl, u16 event_flags);
 } ActorAuxEvent;
 
 typedef struct ActorAuxParam {
@@ -614,6 +669,19 @@ typedef struct ActorAuxParam {
     s8 sub_param;
     u8 pad_155[0x13];
 } ActorAuxParam;
+
+enum {
+    WEAPON_HIT_IGNORE = 0,
+    WEAPON_HIT_DAMAGE = 1,
+    WEAPON_HIT_NO_DAMAGE = 2
+};
+
+/* Two successive samples of the same endpoint of the swinging weapon. */
+typedef struct {
+    f32 hit_pos[4];
+    f32 previous_pos[4];
+    u16 weapon_flags;
+} ModelDamageInfo;
 
 /* The controller of one actor (elements of active_actor_slots, 0x180 bytes each): its model
    instance, the step machine (timer, state, handlers), motion, links to parent and child
@@ -626,19 +694,25 @@ struct ActorCtrl {
     u8 active;
     u8 work[0x4C];
     f32 floor_height;
-    u8 falling;
-    u8 climbing;
-    u8 flags;
-    u8 step_mode;
-    s16 reset_flag;
-    s16 climb_frames;
+    /* Collision tests read the two low flags as part of one doubleword. */
+    union {
+        struct {
+            u8 falling;
+            u8 climbing;
+            u8 flags;
+            u8 step_mode;
+            s16 reset_flag;
+            s16 climb_frames;
+        } fields;
+        u64 bits;
+    } motion;
     u8 unk_60;
     u8 mark_expired;
     u8 unk_62;
     u8 unk_63;
     s16 health;
     s16 hit_damage;
-    u16 player_damage;
+    s16 player_damage;
     s16 unk_6A;
     s16 step_timer;
     s16 step_state;
@@ -666,9 +740,9 @@ struct ActorCtrl {
     void *on_hit_a;
     void *on_hit_b;
     void *on_damage;
-    void *on_default_mode;
-    void *on_check_guard;
-    void *on_alert;
+    s32 (*on_weapon_hit)(ActorCtrl *ctrl, ModelDamageInfo *damage);
+    s32 (*on_check_guard)(ActorCtrl *ctrl, struct Spell *spell, struct SpellHitInfo *hit);
+    void (*on_alert)(ActorCtrl *ctrl, struct Spell *spell, struct SpellHitInfo *hit);
     void *on_in_range;
     void *unk_E0;
     f32 sight_range;
@@ -678,7 +752,7 @@ struct ActorCtrl {
     u8 pad_F4[4];
     void *unk_F8;
     u8 pad_FC[4];
-    s16 part_vals[8];
+    s16 status_timers[8];
     f32 target_a[4];
     f32 cam_rot[4];
     f32 *target_pos;
@@ -696,17 +770,14 @@ struct ActorCtrl {
 #define ACTOR_WORK(ctrl, type) ((type *)(ctrl))
 #define ACTOR_AUX(ctrl, type) ((type *)(ctrl))
 /* 0x58..0x5F as one word: bits 16..23 are `flags` */
-#define ACTOR_STATUS_BITS(ctrl) (*(u64 *)&(ctrl)->falling)
+#define ACTOR_STATUS_BITS(ctrl) ((ctrl)->motion.bits)
 /* 0x70..0x77 as one word: bits 48 and 49 are sub_flag_a and sub_flag_b */
 #define ACTOR_ACTION_BITS(ctrl) (*(u64 *)&(ctrl)->prev_step_timer)
-
-/* Actor_SelectBestSlot's model instances hold a pointer to seven s16 scores where others
-   keep world_mat[2][0] */
-#define MODEL_SCORES(actor) (*(s16 **)&(actor)->world_mat[2][0])
 
 /* The controllers of the actors on the stage, and the player's. */
 extern ActorCtrl active_actor_slots[0x40];
 extern ActorCtrl player_actor_slot;
+extern ModelInstance player_actor_data;
 /* The entity model pool, set up by System_Init. */
 extern ModelInstance entity_model_slots[0x100];
 /* The stage environment models (StageControl.slot_count of them). */
@@ -731,12 +802,15 @@ typedef struct ActorAttackStatus {
     s16 duration;
 } ActorAttackStatus;
 
-/* One attack of an actor (ActorData.attacks; the player's is GameWork.player_attack): the
-   damage code reads it through DamageTarget.attack; power per element, hit_se is played when
-   it hits, status per status effect (DamageTarget.status_timers). */
+/* Actor attacks also use the eighth element word as the hit sound. */
 typedef struct ActorAttack {
-    s16 power[7];
-    s16 hit_se;
+    union {
+        s16 power[8];
+        struct {
+            s16 power[7];
+            s16 hit_se;
+        } actor;
+    } elements;
     ActorAttackStatus status[8];
 } ActorAttack;
 
@@ -753,20 +827,23 @@ struct ActorData {
     s16 exp_reward;
     s16 init_hp;
     s16 sfx_ids[32];
-    u16 unk_1E4;
+    u16 status_resist_mask;
     s16 unk_1E6;
-    u8 pad_1E8[4];
+    f32 shadow_scale;
     s16 mp_reward;
+    u8 pad_1EE[0x12];
 };
 
-/* the low byte of unk_1E4, as ui_menu_effect_check_target_flag80 loads it (lbu) */
-#define ACTOR_DATA_FLAGS_LO(data) (*(u8 *)&(data)->unk_1E4)
+extern ActorData *actor_data_table;
+
+/* The spell target check reads only the low byte of the resistance mask. */
+#define ACTOR_STATUS_RESIST_LOW(data) (*(u8 *)&(data)->status_resist_mask)
 
 /* The parameters of a kind of spell (Spell.meta; spell_def_table holds them, 0x40 bytes each):
    its id, hit shapes (kind and radius/height of two volumes), range, speed, whether the owner
    may cast it and its MP cost. */
 typedef struct SpellParams {
-    s16 spell_id;
+    u16 spell_id;
     u8 shape_a;
     u8 shape_b;
     f32 radius_a;
@@ -777,19 +854,14 @@ typedef struct SpellParams {
     f32 speed;
     u8 pad_1C[4];
     u16 turn_rate;
-    u8 pad_22[0xA];
+    u8 pad_22[2];
+    u8 model_ids[8];
     u8 enabled;
     u8 mp_cost;
     u8 pad_2E[0x12];
 } SpellParams;
 
-/* The spell parameter table, loaded from the boot archive. A byte pointer: its readers add
-   (index << 6), which indexing a SpellParams array does not reproduce
-   (core_w32_d_reset_stage_and_spells swaps the addu operands); SPELL_DEF(index) is entry
-   index as they compute it. */
-extern u8 *spell_def_table;
-
-#define SPELL_DEF(index) ((SpellParams *)(spell_def_table + ((index) << 6)))
+extern SpellParams *spell_def_table;
 
 typedef struct SpellWorkVel {
     u8 pad_00[0x24];
@@ -900,6 +972,21 @@ typedef struct SpellWorkSlot {
     u8 pad_28[0x28];
 } SpellWorkSlot;
 
+typedef struct SpellWorkFanBolt {
+    u8 pad_00[0x2C];
+    union {
+        struct {
+            u32 : 6;
+            u32 armed : 1;
+            u32 drawn : 1;
+            u32 : 24;
+        } bits;
+        u32 word;
+    } ring;
+    u8 pad_30[0x20];
+    /* The flag test reads a doubleword and needs the alignment of Spell. */
+} __attribute__((aligned(8))) SpellWorkFanBolt;
+
 /* The sky strike spell: the target it struck last and the height it started from. */
 typedef struct SpellWorkSky {
     u8 pad_00[0x24];
@@ -927,6 +1014,14 @@ typedef struct SpellWorkWave {
     f32 spin_b;
     u8 pad_4C[0x4];
 } SpellWorkWave;
+
+/* The kind-9 initialiser copies the spawn block, including the two beam endpoints. */
+typedef struct SpellWorkBeam {
+    u8 pad_00[0x30];
+    f32 start[3];
+    f32 end[3];
+    u8 pad_48[8];
+} SpellWorkBeam;
 
 typedef struct SpellExtraHits {
     u8 pad_00[0x80];
@@ -959,13 +1054,6 @@ typedef struct SpellEffectState {
     Particle *effect;
 } SpellEffectState;
 
-/* Kinds spawned with a pointer to the eight element values they act with, where the others keep
-   `kind` (the heal spells pass it to Spell_CalcHealPower). */
-typedef struct SpellElemPower {
-    u8 pad_00[0x70];
-    s16 *elem_power;
-} SpellElemPower;
-
 /* Kinds whose target is another spell (a homing or absorbing spell). */
 typedef struct SpellTargetSpell {
     u8 pad_00[0x20];
@@ -979,7 +1067,7 @@ typedef struct SpellTargetAny {
 } SpellTargetAny;
 
 /* One spell or effect instance (menu_spell_slots, 0xA0 bytes each): its timers and state, the
-   actor that cast it and the one it targets, position and rotation, its kind and parameters.
+   actor that cast it and the one it targets, position and rotation, its attack and parameters.
    The area `work` is laid out per kind of spell by the SpellWork* records and `extra` by the
    SpellExtra* records (reached with SPELL_WORK / SPELL_EXTRA, as for ActorCtrl). */
 typedef struct Spell {
@@ -996,14 +1084,14 @@ typedef struct Spell {
     u8 work[0x2C];
     f32 pos[4];
     f32 rot[4];
-    s32 kind;
+    ActorAttack *attack;
     SpellParams *meta;
     s8 active_flag;
     u8 pad_79[2];
     s8 se_slot;
     u8 pad_7C[4];
     u8 extra[0x20];
-    /* 8-aligned: whole-record copies are ld/sd pairs (player_w31_e_screen_flash_init) */
+    /* 8-aligned: whole-record copies are ld/sd pairs (InvisibleSpell_Init) */
 } __attribute__((aligned(8))) Spell;
 
 /* A spell kind's init, update or state function; its tables are called as
@@ -1016,11 +1104,16 @@ typedef s32 (*SpellMoveFn)(Spell *spell);
 typedef void (*SpellBurstFn)(Spell *spell, f32 *pos);
 
 /* The hit report a spell's hit callbacks get with the spell (a scratchpad record built by
-   func_0017C738): where the spell hit. */
+   Spell_CheckHits): where the spell hit. */
 typedef struct SpellHitInfo {
-    u8 pad_00[0x10];
+    f32 spell_pos[4];
     f32 pos[4];
+    u16 spell_id;
 } SpellHitInfo;
+
+#define SPELL_HIT_INFO ((SpellHitInfo *)0x70000000)
+
+typedef s32 (*SpellHitTestFn)(Spell *spell, ActorCtrl *target);
 
 #define SPELL_WORK(spell, type) ((type *)(spell))
 #define SPELL_EXTRA(spell, type) ((type *)(spell))
@@ -1034,4 +1127,11 @@ typedef struct SpellHitInfo {
 
 /* The spell and effect pool. */
 extern Spell menu_spell_slots[0x200];
+
+/* A local base preserves the address order used by the stage spell setup. */
+static inline SpellParams *Spell_GetParamsInline(s32 index) {
+    SpellParams *table = spell_def_table;
+
+    return &table[index];
+}
 #endif

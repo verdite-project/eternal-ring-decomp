@@ -15,9 +15,7 @@
 void LatchSpell_Charge(Spell *spell) {
     if (spell->timer == 0xA) {
         effect_particle_params.life = 2;
-        /* the element values go on to the cast effect in place of a kind */
-        effect_w29_b_spawn_spell(
-                0xE, spell->pos, spell->rot, (s32)SPELL_AS(spell, SpellElemPower)->elem_power, 0);
+        effect_w29_b_spawn_spell(0xE, spell->pos, spell->rot, spell->attack, 0);
     }
 
     if (spell->timer < 2) {
@@ -53,7 +51,7 @@ void LatchSpell_Fly(Spell *spell) {
     effect_w33_c_find_spell_target(spell);
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     effect_spell_state_funcs[0](spell);
-    if (func_0017C738(spell, 2, 0.0f) != 0) {
+    if (Spell_CheckHits(spell, 2, 0.0f) != 0) {
         spell->state = 2;
         spell->timer = 0x12D;
         SPELL_WORK(spell, SpellWorkEmit)->radius_scale = ring_cast_e_get_target_scale(spell);

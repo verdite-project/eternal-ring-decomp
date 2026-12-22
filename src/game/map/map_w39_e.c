@@ -11,9 +11,9 @@ void map_w39_e_orb_sweep_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     effect_orb_steer_hover(ctrl, actor);
     switch (ctrl->step_state) {
     case 0:
-        ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action =
-                func_0012C360(ctrl, 0xA9, 0, actor->pos, actor->rot);
-        if (ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action == NULL) {
+        ACTOR_WORK(ctrl, ActorWorkLinked)->link.spell =
+                Actor_SpawnSpell(ctrl, 0xA9, 0, actor->pos, actor->rot);
+        if (ACTOR_WORK(ctrl, ActorWorkLinked)->link.spell == NULL) {
             return;
         }
 

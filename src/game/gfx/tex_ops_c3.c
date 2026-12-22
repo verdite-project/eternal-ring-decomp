@@ -27,7 +27,7 @@ void tex_ops_c_run_active_callbacks(void) {
             if (flags & 1) {
             } else if (flags & 0x20) {
             } else if (slot->flags2 & 8) {
-                model_slot_callbacks[(s32)slot->unk_DC](slot);
+                model_slot_callbacks[(s32)slot->packet_vector[3]](slot);
             }
 
             remaining--;
@@ -43,7 +43,7 @@ void tex_ops_c_run_active_callbacks(void) {
             if (flags & 1) {
             } else if (flags & 0x20) {
             } else if (slot->flags2 & 8) {
-                model_slot_callbacks[(s32)slot->unk_DC](slot);
+                model_slot_callbacks[(s32)slot->packet_vector[3]](slot);
             }
 
             remaining--;
@@ -59,7 +59,7 @@ void tex_ops_c_run_active_callbacks(void) {
             if (flags & 1) {
             } else if (flags & 0x20) {
             } else if (slot->flags2 & 8) {
-                model_slot_callbacks[(s32)slot->unk_DC](slot);
+                model_slot_callbacks[(s32)slot->packet_vector[3]](slot);
             }
 
             remaining--;

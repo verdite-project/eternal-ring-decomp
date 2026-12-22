@@ -69,7 +69,7 @@ void entity_act_f_retreat(ActorCtrl *ctrl, ModelInstance *actor) {
 s32 entity_act_f_jump_arc(ActorCtrl *ctrl, ModelInstance *actor, EntityActFAttackParam *param) {
     f32 start_pos[4];
 
-    ctrl->reset_flag = 0;
+    ctrl->motion.fields.reset_flag = 0;
     switch (ctrl->step_state) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = actor->pos[0];
@@ -116,6 +116,6 @@ void entity_act_f_init_wings(ActorCtrl *ctrl) {
     ctrl->actor->bones[0x16].skip_anim = 1;
     ctrl->unk_E0 = effect_free_voice_cb;
     ctrl->on_damage = entity_w44_e_death_fall;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     entity_w31_d_queue_step_handler(ctrl, WingFlyer_FlyStep);
 }

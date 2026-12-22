@@ -2,7 +2,6 @@
    and the first command handlers. */
 #include "common.h"
 #include "game/libdev.h"
-#include "include_asm.h"
 #include "game/script.h"
 #include "game/effect.h"
 #include "game/ui.h"
@@ -76,7 +75,24 @@ s32 script_vm_is_active(s32 slot_idx) {
     return script_vm_contexts[slot_idx].script_id != 0;
 }
 
-INCLUDE_ASM(func_001BCF68);
+s32 Script_FindFreeCommandSlot(ScriptVm *vm) {
+    s32 i;
+    s32 slot;
+
+    for (i = 0; i < 16; i++) {
+        if (vm->cmds[i].opcode == 0) {
+            return i;
+        }
+    }
+
+    slot = 16;
+    if (i == slot) {
+        script_command_overflow[0] = 1;
+        slot = 0;
+    }
+
+    return slot;
+}
 
 u32 *script_vm_skip_op(u32 *code) {
     u32 word = *code;
@@ -268,13 +284,13 @@ s32 save_w41_a_step_vm(ScriptVm *script) {
             code += (s16)arg;
             break;
         case 0x196:
-            code = func_001BD790(script, code);
+            code = Script_EvalAssignment(script, code);
             break;
         case 0x19D:
             running = cont;
             result = 1;
             code = func_001BDFA0(code, arg);
-            script->cmds[func_001BCF68(script)].opcode = 4;
+            script->cmds[Script_FindFreeCommandSlot(script)].opcode = 4;
             break;
         default:
             running = cont;
@@ -379,7 +395,133 @@ s32 Script_EvalCondition(ScriptVm *script, u32 *code) {
     return (result == 0) ? offset : 0;
 }
 
-INCLUDE_ASM(func_001BD790);
+static inline s32 Script_FloatBitsInline(f32 value) {
+    ScriptValue bits;
+
+    bits.as_f32 = value;
+
+    return bits.as_s32;
+}
+
+u32 *Script_EvalAssignment(ScriptVm *script, u32 *code) {
+    ScriptArg dest;
+    ScriptArg target;
+    ScriptArg operand;
+    s32 running;
+    s32 op;
+    s32 odd;
+    s32 is_float;
+    s32 ivalue;
+    f32 fvalue;
+    u32 word;
+    s32 packed;
+    s32 param;
+    s32 kind;
+    u32 shift;
+
+    odd = 0;
+    code++;
+    op = 0xFF;
+    dest.type = code[0];
+    running = 1;
+    dest.value.as_s32 = code[1];
+    Script_ReadOperand(script, code, &target);
+    code += 2;
+    is_float = target.type == 6;
+    do {
+        if (!odd) {
+            Script_ReadOperand(script, code, &operand);
+            code += 2;
+            if (!is_float) {
+                switch (op) {
+                case 0xFF:
+                    ivalue = operand.value.as_s32;
+                    break;
+                case 0:
+                    ivalue += operand.value.as_s32;
+                    break;
+                case 1:
+                    ivalue -= operand.value.as_s32;
+                    break;
+                case 2:
+                    ivalue *= operand.value.as_s32;
+                    break;
+                case 3:
+                    ivalue /= operand.value.as_s32;
+                    break;
+                case 4:
+                    ivalue %= operand.value.as_s32;
+                    break;
+                case 5:
+                    ivalue <<= operand.value.as_s32;
+                    break;
+                case 6:
+                    ivalue >>= operand.value.as_s32;
+                    break;
+                case 7:
+                    ivalue &= operand.value.as_s32;
+                    break;
+                case 8:
+                    ivalue |= operand.value.as_s32;
+                    break;
+                }
+            } else {
+                switch (op) {
+                case 0xFF:
+                    fvalue = operand.value.as_f32;
+                    break;
+                case 0:
+                    fvalue += operand.value.as_f32;
+                    break;
+                case 1:
+                    fvalue -= operand.value.as_f32;
+                    break;
+                case 2:
+                    fvalue *= operand.value.as_f32;
+                    break;
+                case 3:
+                    fvalue /= operand.value.as_f32;
+                    break;
+                }
+            }
+
+            op = 0xFF;
+        } else {
+            word = *code;
+            switch (word & 0xFF) {
+            case 0xFF:
+                code++;
+                running = 0;
+                break;
+            case 4:
+                op = word >> 8;
+                code++;
+                break;
+            }
+        }
+
+        odd ^= 1;
+    } while (running);
+
+    target.value.as_s32 = is_float ? Script_FloatBitsInline(fvalue) : ivalue;
+    packed = dest.type;
+    param = dest.value.as_s32;
+    kind = packed & 0xFF;
+    shift = (u32)packed >> 8;
+    switch (kind) {
+    case 1:
+        save_w41_a_write_table_var(&target, shift, param);
+        break;
+    case 2:
+        save_w41_a_write_local_var(&target, script, shift, param);
+        break;
+    case 3:
+        save_w41_a_write_global_var(&target, shift, param);
+        break;
+    }
+
+    return code;
+}
 
 void Script_ReadOperand(ScriptVm *vm, u32 *operand, ScriptArg *out) {
     u8 reserved[0x50]; /* unused: retail reserves the stack space */
@@ -607,7 +749,7 @@ u32 *Script_IssueCommand(ScriptVm *vm, u32 *code) {
     u32 word = *code++;
     s32 count = word & 0xFFFF;
     u32 opcode = word >> 16;
-    s32 slot = func_001BCF68(vm);
+    s32 slot = Script_FindFreeCommandSlot(vm);
     s32 i;
 
     vm->cmds[slot].opcode = opcode;

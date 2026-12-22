@@ -1,11 +1,11 @@
-/* Entity step-state dispatch, wait timer, no-op callbacks, and event dispatch (0x00132020 - 0x00132108). */
 #include "common.h"
-#include "entity/entity_w43_j.h"
 #include "game/entity.h"
 #include "actor.h"
 
 s32 entity_w43_j_run_step_and_check_changed(ActorCtrl *ctrl) {
-    ((EntityW43JStepFn)ctrl->step_fn)(ctrl);
+    ActorCallbackFn step = ctrl->step_fn;
+
+    step(ctrl);
 
     return ctrl->prev_step_fn != ctrl->step_fn;
 }
@@ -24,12 +24,12 @@ void entity_w43_j_noop_a(void) {}
 
 void entity_w43_j_noop_b(void) {}
 
-void entity_w43_j_dispatch_event(ActorCtrl *ctrl, u16 event_flags) {
+void Actor_DispatchStatusEffects(ActorCtrl *ctrl, u16 event_flags) {
     if (event_flags & 0x10) {
         entity_act_e_init_targets(ctrl);
     }
 
     if (ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn != NULL) {
-        ((EntityW43JEventFn)ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn)(ctrl, event_flags);
+        ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn(ctrl, event_flags);
     }
 }

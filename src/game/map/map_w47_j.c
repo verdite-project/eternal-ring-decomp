@@ -20,7 +20,7 @@ void map_w47_j_colossus_slam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             if (state_id == 0x28) {
                 Actor_PlaySfx(ctrl, 3);
             } else if (state_id >= 0x29) {
-                func_0012C360(ctrl, 0x8E, 1, model[10].mat[3], actor->rot);
+                Actor_SpawnSpell(ctrl, 0x8E, 1, model[10].mat[3], actor->rot);
                 ctrl->wait_timer = 0;
                 ctrl->step_state += 1;
             }

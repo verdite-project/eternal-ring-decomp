@@ -16,7 +16,7 @@
 void Boot_InitHardware(void) {
     Boot_InitIopAndModules();
     save_card_b_cd_search_file("\\ERDATA.BIN;1");
-    save_card_b_cd_read_header(cd_archive_state.base_lsn, cd_archive_entries);
+    save_card_b_cd_read_header(cd_archive_state.file.lsn, cd_archive_entries);
     sceMcInit();
     sceDevVif0Reset();
     sceDevVu0Reset();

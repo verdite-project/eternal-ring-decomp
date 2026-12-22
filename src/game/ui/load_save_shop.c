@@ -27,7 +27,7 @@ void LoadMenu_PickCard(void) {
     (void)unused;
     ring_menu_work.step++;
     if (ring_menu_work.step < 9) {
-        func_00166CD0();
+        Menu_DrawScreenBorder();
         if (D_0035C4D0 != 2) {
             slide = (8 - ring_menu_work.step) * 2;
             StatusPanel_DrawStats(0x1C, slide * 0xC - 0xB0);
@@ -45,9 +45,9 @@ void LoadMenu_PickCard(void) {
     }
 
     if (ring_menu_work.equip_slots[0] == 0) {
-        func_00166CD0();
-        func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Load Data");
+        Menu_DrawScreenBorder();
+        MenuBar_DrawShaded(0xB0, 8, 0x80, 0xC0, 1);
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x10A, 0xA, "Load Data");
         choice = ListMenu_Update(6, 0);
         if (choice == 0) {
             ring_clear_menu_selection();
@@ -63,9 +63,9 @@ void LoadMenu_PickCard(void) {
             item_act_a_set_cursor_target(0x294, 0x70, 0xC);
         }
     } else {
-        func_00166CD0();
-        func_001683B0(0xB0, 8, 0x80, 0xC0, 1);
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Load Data");
+        Menu_DrawScreenBorder();
+        MenuBar_DrawShaded(0xB0, 8, 0x80, 0xC0, 1);
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x10A, 0xA, "Load Data");
         ring_clear_menu_selection();
         ring_menu_work.state = 0x15;
         item_w44_h_clear_icon_flag();
@@ -85,16 +85,16 @@ void LoadMenu_Run(void) {
         return;
     }
 
-    func_00166CD0();
-    func_001683B0(0x24, 8, 0x80, 0x1D8, 1);
-    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x8C, 0xA, "Load Data - ");
+    Menu_DrawScreenBorder();
+    MenuBar_DrawShaded(0x24, 8, 0x80, 0x1D8, 1);
+    CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x8C, 0xA, "Load Data - ");
     if (mc_menu_port == 0) {
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(
                 0x11C, 0xA, "MEMORY CARD Slot 1");
     }
 
     if (mc_menu_port == 1) {
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(
                 0x11C, 0xA, "MEMORY CARD Slot 2");
     }
 
@@ -132,9 +132,9 @@ void SaveMenu_PickCard(void) {
 
     ring_menu_work.step++;
     if (ring_menu_work.equip_slots[0] == 0) {
-        func_00166CD0();
+        Menu_DrawScreenBorder();
         MenuBar_DrawStyled(0xB0, 8, 0x80, 0xC0, 2);
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Save Data");
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x10A, 0xA, "Save Data");
         choice = ListMenu_Update(6, 0);
         if (choice == 0) {
             ring_clear_menu_selection();
@@ -150,11 +150,11 @@ void SaveMenu_PickCard(void) {
             item_act_a_set_cursor_target(0x294, 0x70, 0xC);
         }
     } else {
-        func_00166CD0();
+        Menu_DrawScreenBorder();
         MenuBar_DrawStyled(0xB0, 8, 0x80, 0xC0, 2);
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x10A, 0xA, "Save Data");
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x10A, 0xA, "Save Data");
         McSave_DrawAccessIcon(0x18, 0xB8, 0);
-        if (D_001F6BBC[0] == game_work_state.dialog_id + 0x4B0 + 1) {
+        if (cd_archive_state.last_completed == game_work_state.dialog_id + 0x4B0 + 1) {
             ring_clear_menu_selection();
             ring_menu_work.state = 0x17;
         }
@@ -166,16 +166,16 @@ void SaveMenu_PickCard(void) {
 void SaveMenu_Run(void) {
     s32 result;
 
-    func_00166CD0();
+    Menu_DrawScreenBorder();
     MenuBar_DrawStyled(0x24, 8, 0x80, 0x1D8, 2);
-    CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x8C, 0xA, "Save Data - ");
+    CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x8C, 0xA, "Save Data - ");
     if (mc_menu_port == 0) {
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(
                 0x11C, 0xA, "MEMORY CARD Slot 1");
     }
 
     if (mc_menu_port == 1) {
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(
                 0x11C, 0xA, "MEMORY CARD Slot 2");
     }
 
@@ -218,25 +218,25 @@ void *ShopMenu_Init(s32 shop_idx, void *buffer) {
     item_tex_state = &D_002103B0;
     menu_cursor_y = ring_menu_work.page_index * 16 + 0x70;
     for (i = 5; i >= 0; i--) {
-        D_01ADE978[i] = &D_00210BB0[i];
+        forge_orb_slots[i] = &forge_orb_storage[i];
     }
 
     item_tex_state->state = 0;
     item_tex_state->fade_timer = 0;
     item_tex_state->frame_count = 0;
-    item_tex_state->unk_04 = 0;
+    item_tex_state->gem_cursor = 0;
     item_tex_state->upload_active = 0;
     item_tex_state->backdrop_alpha = 0;
     for (i = 0; i < 6; i++) {
-        slot = D_01ADE978[i];
+        slot = forge_orb_slots[i];
         slot->unk_30 = 0;
         slot->magic_id = 0;
     }
 
     item_act_c_clear_ring_slots();
-    D_0035C4D4 = 0;
+    shop_gems_owned = 0;
     for (i = 0; i < 64; i++) {
-        D_0035C4D4 += magic_level_table[i];
+        shop_gems_owned += magic_level_table[i];
     }
 
     ring_menu_buffer = buffer;
@@ -245,7 +245,7 @@ void *ShopMenu_Init(s32 shop_idx, void *buffer) {
         *bytes++ = 0;
     }
 
-    ring_menu_list_entries = ring_menu_buffer->list_items;
+    ring_menu_list_entries = &ring_menu_buffer->preview.list.rows[1];
     Player_UpdateElemPower();
     ring_build_shop_list(shop_idx);
     ring_menu_buffer->name_list.item_count = ring_menu_entry_count;
@@ -282,20 +282,20 @@ s32 ShopMenu_Run(void) {
     switch (item_tex_state->state) {
     case 0:
         func_0016C9A0();
-        if (D_0035C4D8 != 0) {
+        if (shop_gems_needed != 0) {
             item_act_a_draw_item_icon(1, 0, 0x80, 0xCA);
         }
 
         item_act_a_draw_item_icon(0, 1, 0xD0, 0xCA);
         item_act_a_draw_item_icon(5, 2, 0x138, 0xCA);
         item_act_a_draw_item_icon(4, 4, 0x1A0, 0xCA);
-        if (D_0035C4D8 == 0) {
+        if (shop_gems_needed == 0) {
             ring_menu_buffer->name_list.flags |= 8;
         } else {
             ring_menu_buffer->name_list.flags &= ~8;
         }
 
-        result = func_0016CAC0(&ring_menu_buffer->name_list);
+        result = RingMenu_UpdateItemList(&ring_menu_buffer->name_list);
         if (result == 9) {
             ring_clear_menu_selection();
             ring_menu_work.result = -1;
@@ -322,31 +322,31 @@ s32 ShopMenu_Run(void) {
             item_tex_state->state++;
         }
 
-        func_00167B20(0x20, 0x40, 0x200, 0, 0x80);
+        UiPanel_DrawFrame(0x20, 0x40, 0x200, 0, 0x80);
         sel = ring_menu_buffer->name_list.selected;
         id = ring_menu_buffer->name_list.slot_indices[sel];
         if (ring_menu_buffer->name_list.entry_types[sel] == 0) {
             item_act_h_draw_text_fmt_a(0x38, 0x44, item_info_table[id].name);
             item_act_h_draw_text_fmt_b(0x50, 0x52, "_773Type: Item");
-            item_act_h_draw_text_fmt_c(0x140, 0x48, item_info_table[id].desc, 0x555);
+            Hud_DrawSmallTextWithColor(0x140, 0x48, item_info_table[id].desc, 0x555);
         }
 
         if (ring_menu_buffer->name_list.entry_types[sel] == 1) {
             item_act_h_draw_text_fmt_a(0x38, 0x44, ring_info_table[id].name);
             item_act_h_draw_text_fmt_b(0x50, 0x52, "_773Type: Weapon");
-            item_act_h_draw_text_fmt_c(0x140, 0x48, ring_info_table[id].desc, 0x555);
+            Hud_DrawSmallTextWithColor(0x140, 0x48, ring_info_table[id].desc, 0x555);
         }
 
-        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        UiPanel_DrawFrame(0x180, 8, 0xA0, 8, 0x80);
         item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
-        sprintf(text, "~%4d", D_0035C4D4);
-        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_owned);
+        MenuText_DrawString(0x21C, 0x10, text, 0, 0x100);
         item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
-        sprintf(text, "~%4d", D_0035C4D8);
-        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_needed);
+        MenuText_DrawString(0x21C, 0x18, text, 0, 0x100);
         break;
     case 1:
-        if (D_0035C4D8 == D_0035C4DC) {
+        if (shop_gems_needed == shop_gems_selected) {
             item_act_a_draw_item_icon(1, 0, 0x80, 0xCA);
         }
 
@@ -354,18 +354,18 @@ s32 ShopMenu_Run(void) {
         item_act_a_draw_item_icon(5, 2, 0x138, 0xCA);
         item_act_a_draw_item_icon(4, 4, 0x1A0, 0xCA);
         func_0016C9F0();
-        result = func_0016CAC0(&ring_menu_buffer->name_list);
-        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        result = RingMenu_UpdateItemList(&ring_menu_buffer->name_list);
+        UiPanel_DrawFrame(0x180, 8, 0xA0, 8, 0x80);
         item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
-        sprintf(text, "~%4d", D_0035C4D4);
-        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_owned);
+        MenuText_DrawString(0x21C, 0x10, text, 0, 0x100);
         item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
-        sprintf(text, "~%4d", D_0035C4D8);
-        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_needed);
+        MenuText_DrawString(0x21C, 0x18, text, 0, 0x100);
         item_act_h_draw_text_fmt_b(0x198, 0x20, "Gems Selected :");
-        sprintf(text, "~%4d", D_0035C4DC);
-        func_001689C0(0x21C, 0x20, text, 0, 0x100);
-        if (result == 4 && D_0035C4D8 == D_0035C4DC) {
+        sprintf(text, "~%4d", shop_gems_selected);
+        MenuText_DrawString(0x21C, 0x20, text, 0, 0x100);
+        if (result == 4 && shop_gems_needed == shop_gems_selected) {
             item_tex_state->fade_timer = 0;
             ring_menu_buffer->name_list.flags |= 0x10;
             item_tex_state->state++;
@@ -391,33 +391,33 @@ s32 ShopMenu_Run(void) {
         item_act_a_draw_item_icon(0, 0, 0x80, 0xCA);
         item_act_a_draw_item_icon(1, 1, 0xD0, 0xCA);
         item_act_a_draw_item_icon(5, 2, 0x138, 0xCA);
-        func_0016CAC0(&ring_menu_buffer->name_list);
-        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        RingMenu_UpdateItemList(&ring_menu_buffer->name_list);
+        UiPanel_DrawFrame(0x180, 8, 0xA0, 8, 0x80);
         item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
-        sprintf(text, "~%4d", D_0035C4D4);
-        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_owned);
+        MenuText_DrawString(0x21C, 0x10, text, 0, 0x100);
         item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
-        sprintf(text, "~%4d", D_0035C4D8);
-        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_needed);
+        MenuText_DrawString(0x21C, 0x18, text, 0, 0x100);
         item_act_h_draw_text_fmt_b(0x198, 0x20, "Gems Selected :");
-        sprintf(text, "~%4d", D_0035C4DC);
-        func_001689C0(0x21C, 0x20, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_selected);
+        MenuText_DrawString(0x21C, 0x20, text, 0, 0x100);
         UiPanel_DrawBackground(0xAA, 0x4A, 0x12C, 0x34, 0xF0);
-        func_00167B20(0xA8, 0x48, 0xF0, 0x18, 0x80);
-        CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(
+        UiPanel_DrawFrame(0xA8, 0x48, 0xF0, 0x18, 0x80);
+        CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(
                 0xE4, 0x4E, "_883Is this okay?");
-        CALL_UNPROTOTYPED(s32, func_0017ADC0, (s32, s32, s32, s32, s32, s32))(
+        CALL_UNPROTOTYPED(s32, Hud_DrawSolidRectangle, (s32, s32, s32, s32, s32, s32))(
                 0xF8, item_tex_state->fade_timer * 14 + 0x5E, 0x98, 0xC, 0x202080, alpha);
         if (item_tex_state->fade_timer == 0) {
-            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x120, 0x5E, "Yes");
+            CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x120, 0x5E, "Yes");
         } else {
-            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x120, 0x5E, "_444Yes");
+            CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x120, 0x5E, "_444Yes");
         }
 
         if (item_tex_state->fade_timer == 1) {
-            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x120, 0x6C, "No");
+            CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x120, 0x6C, "No");
         } else {
-            CALL_UNPROTOTYPED(s32, func_00177858, (s32, s32, const char *))(0x120, 0x6C, "_444No");
+            CALL_UNPROTOTYPED(s32, Hud_DrawText, (s32, s32, const char *))(0x120, 0x6C, "_444No");
         }
 
         if (((pad_buttons_held & 0x10) && (pad_buttons_pressed & 0x10)) ||
@@ -445,14 +445,14 @@ s32 ShopMenu_Run(void) {
             }
         }
 
-        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        UiPanel_DrawFrame(0x180, 8, 0xA0, 8, 0x80);
         item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
-        sprintf(text, "~%4d", D_0035C4D4 - item_tex_state->fade_timer);
-        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_owned - item_tex_state->fade_timer);
+        MenuText_DrawString(0x21C, 0x10, text, 0, 0x100);
         item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
-        sprintf(text, "~%4d", D_0035C4D8 - item_tex_state->fade_timer);
-        func_001689C0(0x21C, 0x18, text, 0, 0x100);
-        if (item_tex_state->fade_timer == D_0035C4D8) {
+        sprintf(text, "~%4d", shop_gems_needed - item_tex_state->fade_timer);
+        MenuText_DrawString(0x21C, 0x18, text, 0, 0x100);
+        if (item_tex_state->fade_timer == shop_gems_needed) {
             item_tex_state->state = 10;
             for (i = 0; i < 64; i++) {
                 sel = ring_menu_buffer->name_list.slot_indices[i];
@@ -478,18 +478,18 @@ s32 ShopMenu_Run(void) {
 
         break;
     case 10:
-        D_0035C4D4 = 0;
+        shop_gems_owned = 0;
         for (i = 0; i < 64; i++) {
-            D_0035C4D4 += magic_level_table[i];
+            shop_gems_owned += magic_level_table[i];
         }
 
-        func_00167B20(0x180, 8, 0xA0, 8, 0x80);
+        UiPanel_DrawFrame(0x180, 8, 0xA0, 8, 0x80);
         item_act_h_draw_text_fmt_b(0x198, 0x10, "Gems Owned    :");
-        sprintf(text, "~%4d", D_0035C4D4);
-        func_001689C0(0x21C, 0x10, text, 0, 0x100);
+        sprintf(text, "~%4d", shop_gems_owned);
+        MenuText_DrawString(0x21C, 0x10, text, 0, 0x100);
         item_act_h_draw_text_fmt_b(0x198, 0x18, "Gems Needed   :");
         sprintf(text, "~%4d", 0);
-        func_001689C0(0x21C, 0x18, text, 0, 0x100);
+        MenuText_DrawString(0x21C, 0x18, text, 0, 0x100);
         CALL_UNPROTOTYPED(s32, item_act_g_play_cancel_sfx, (s32))(2);
         ring_build_shop_list(shop_menu_idx);
         ring_menu_buffer->name_list.item_count = ring_menu_entry_count;

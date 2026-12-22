@@ -4,9 +4,10 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-void enemy_wyvern_on_collide(ActorCtrl *ctrl, EnemyHitInfo *hit) {
-    if (hit->owner != ctrl) {
-        ACTOR_WORK(ctrl, ActorWorkWalk)->stance_flag = 1;
+void enemy_wyvern_on_collide(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit) {
+    (void)hit;
+    if (spell->owner != ctrl) {
+        ACTOR_WORK(ctrl, ActorWorkWyvern)->hit_flag = 1;
     }
 }
 

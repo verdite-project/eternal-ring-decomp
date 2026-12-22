@@ -17,7 +17,7 @@ f32 player_w33_d_get_target_hp_ratio(Spell *spell) {
         return 0.0f;
     }
 
-    max_hp = D_0035B8D4[target->entity_id].max_hp;
+    max_hp = actor_data_table[target->entity_id].init_hp;
     if (max_hp <= 0) {
         return 0.0f;
     }

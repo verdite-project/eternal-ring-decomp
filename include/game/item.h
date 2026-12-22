@@ -38,7 +38,35 @@ typedef struct {
     u32 clut[16 * 16];
 } IconImage;
 
+typedef struct {
+    u8 column;
+    u8 row;
+} FontPosition;
+
+typedef struct {
+    u8 trail;
+    u8 lead;
+} FontCode;
+
+typedef struct {
+    FontPosition positions[128 * 128];
+    FontCode codes[1259];
+} ItemFontMap;
+
+/* The two 16 by 16 palettes precede the glyph rasters in the common archive's font file. */
+typedef struct {
+    u32 wide_palette[16 * 16];
+    u32 narrow_palette[16 * 16];
+    u8 wide_glyphs[30 * 42][24 * 24];
+    u8 narrow_glyphs[77][16 * 24];
+    u8 pad_B8E80[0x1180];
+    u8 small_glyphs[30 * 42][16 * 16];
+    ItemFontMap character_map;
+} ItemFontData;
+
 extern IconImage icon_images[];
+extern ItemFontData *item_font_data;
+extern ItemFontMap *item_font_map;
 
 /* One item of item_info_table (common archive entry 6, 0x80 bytes per item id): its name and
    description. */
@@ -58,7 +86,7 @@ typedef struct {
    leading bytes (unk_00 is also the spell's palette index), its name and description. */
 typedef struct {
     u8 unk_00;
-    s8 unk_01;
+    s8 level;
     u8 pad_02[2];
     char name[0x18];
     char desc[0x64];
@@ -68,12 +96,23 @@ extern ItemInfo *item_info_table;
 /* A copy of the ItemInfo of the item last used. */
 extern ItemInfo item_used_info;
 extern MagicInfo *magic_info_table;
+extern char magic_level_labels[6][8];
+
+typedef enum {
+    FORGE_BEGIN = 0,
+    FORGE_OPEN_SLOTS = 1,
+    FORGE_CHOOSE_SLOT = 2,
+    FORGE_CHOOSE_GEM = 3,
+    FORGE_CONFIRM_CANCEL = 8,
+    FORGE_CONFIRM_COMBINE = 9,
+    FORGE_CLOSE_SLOTS = 10
+} RingForgePhase;
 
 /* The ring craft menu state (item_tex_state): its state, the fade-in timer, the texture buffers,
    eight step variables of the current state and the slot icon upload. */
 typedef struct {
     s32 state;
-    s16 unk_04;
+    s16 gem_cursor;
     s16 fade_timer;
     s32 frame_count;
     u8 *magic_tex_buf;
@@ -116,13 +155,42 @@ typedef struct ItemDrop {
     f32 fall[4];
 } ItemDrop;
 
+typedef struct WeaponModelData {
+    u8 flags;
+    u8 sound_id;
+    u8 tip_index;
+    u8 bone_index;
+    s16 hit_start;
+    s16 hit_end;
+    u8 pad_08[4];
+    ActorAttack attack;
+    u8 pad_3C[0xC4];
+    u8 omd[0];
+} WeaponModelData;
+
+typedef struct {
+    sceVu0FVECTOR points[2];
+} WeaponTrailFrame;
+
+typedef union {
+    uptr addr;
+    WeaponTrailFrame *ptr;
+    f32 *point;
+} WeaponTrailAddress;
+
+extern WeaponTrailFrame *weapon_trail_frames;
 extern ItemDrop item_drops[128];
 extern ModelInstance item_drop_models[128];
 /* the equipped weapon's model and the buffer its model file is read into */
-extern ModelInstance D_00204360;
-extern u8 *D_0035B864;
+extern ModelInstance equipped_weapon_model;
+extern u8 *equipped_model_buf;
 
+void ItemDrop_Spawn(s32 model_id, s32 kind, f32 *pos, f32 *rot);
+void ItemDrop_ResetStage(s32 stage_id);
 void ItemDrop_Update(void);
+s32 func_00166BE8(s32 item_id);
+void Menu_DrawScreenBorder(void);
+void Menu_DrawPressureGauge(s32 level, s32 pos_x, s32 pos_y, s32 alpha);
 s32 item_act_a_get_item_tier(s32 item_id);
 void item_act_a_draw_window_title(s32 pos_x, s32 pos_y);
 void item_act_a_draw_category_label(s32 tex_offset, s32 pos_x, s32 pos_y);
@@ -130,7 +198,7 @@ void item_act_a_draw_all_category_icons(s32 pos_x, s32 pos_y);
 void item_act_a_draw_category_icon(s32 tex_offset, s32 pos_x, s32 pos_y);
 void item_act_a_draw_item_icon(s32 mode, s32 icon_idx, s32 pos_x, s32 pos_y);
 void item_act_a_set_cursor_target(s32 target_x, s32 target_y, s32 duration);
-void func_001683B0(s32 pos_x, s32 pos_y, s32 alpha, s32 width, s32 highlight);
+void MenuBar_DrawShaded(s32 pos_x, s32 pos_y, s32 shade, s32 width, s32 highlight);
 void MenuBar_DrawStyled(s32 pos_x, s32 pos_y, s32 alpha, s32 width, s32 style);
 void item_act_a_move_cursor_to_slot(s32 slot_idx, s32 row_idx, s32 duration);
 void item_act_c_upload_slot_icon(void);
@@ -141,7 +209,6 @@ void item_act_d_close_ring_menu(void);
 void item_act_e_menu_top(void);
 void item_act_e_menu_sub(void);
 void item_act_f_set_digit_uv(f32 *tex_uv, u8 digit_char);
-void item_act_f_close_quick_item_bar(void);
 void item_act_g_draw_element_icon(
         s32 elem_idx, s32 pos_x, s32 pos_y, s32 depth_z, s32 shade, s32 alpha);
 void item_act_g_play_cancel_sfx(s32 sfx_id);
@@ -153,11 +220,12 @@ void item_act_g_noop_b(void);
 void item_act_g_interp_point(ItemCursorInterp *interp);
 void MenuCursor_Draw(void);
 void item_act_h_reset_font_state(void);
+void item_act_h_init_font_data(ItemFontData *font);
 void item_act_h_upload_glyph_tex(void *glyph_data, void *clut_data, s32 flags);
 void item_act_h_upload_small_glyph(s32 glyph_idx, s32 load_clut);
 void IconImage_Upload(s32 icon_id, s32 mode);
-void item_act_h_draw_text_fmt_c(s32 pos_x, s32 pos_y, const char *text, s32 color);
-void item_act_h_draw_text_fmt_d(s32 pos_x, s32 pos_y, s32 val_a, s32 val_b);
+void Hud_DrawSmallTextWithColor(s32 pos_x, s32 pos_y, const char *text, s32 color);
+void Hud_DrawSmallTextWithAlpha(s32 pos_x, s32 pos_y, const char *text, s32 alpha);
 void menu_spell_noop_a(void);
 s32 menu_spell_return_zero(void);
 void menu_spell_noop_b(void);
@@ -178,10 +246,11 @@ void Sound_StopAllSeVoices(void);
 s32 Sound_ScaleSeVolume(s32 volume);
 void Sound_StopOrFadeSeSlot(s32 slot_index, s32 fade);
 void item_w28_i_draw_item_preview(s32 category, s32 item_id, s32 pos_x, s32 pos_y);
+void Sound_LoadEffectVoiceBank(void);
 void item_w29_c_load_stage_data(void *dst_buf, s32 stage_id);
-void item_w29_c_init_stage_model(ModelInstance *model, u8 *model_buf, s32 anim_slot);
+void item_w29_c_init_stage_model(ModelInstance *model, void *model_buf, s32 anim_slot);
 void item_w44_c_copy_block64(void *src, void *dst);
-s32 item_w44_c_find_active_part(ModelInstance *model);
+s32 Model_FindActivePart(ModelInstance *model);
 s32 item_w44_h_poll_menu_choice(s32 mode);
 void item_w44_h_set_label_text(s32 slot_idx, const s8 *text);
 void item_w44_h_format_label_text(s32 slot_idx, const char *text);
@@ -190,7 +259,7 @@ void item_w44_h_clear_icon_flag(void);
 void item_w44_h_set_icon_flag(void);
 void item_w44_h_draw_footer_icons(s32 mode);
 void item_w44_h_update_particles(void);
-void func_001689C0(s32 pos_x, s32 pos_y, char *str, s32 color, s32 scale);
+void MenuText_DrawString(s32 pos_x, s32 pos_y, char *str, s32 color, s32 scale);
 
 /* The spell colours (RGB, 0-255) menu_spell_get_palette_color scales, by palette index. */
 extern Vec4 D_0034BFB0[];
@@ -202,13 +271,12 @@ s32 menu_spell_move_ground(Spell *spell);
 s32 menu_spell_move_gravity(Spell *spell);
 s32 Spell_SteerToTarget(Spell *spell);
 s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power_scale);
-s32 menu_spell_apply_player_damage(Spell *spell, s32 kind, f32 power_scale);
+s32 menu_spell_apply_player_damage(Spell *spell, ActorCtrl *attacker, f32 power_scale);
 void menu_spell_clear_extra(Spell *spell);
 Spell *menu_spell_find_matching_slot(Spell *spell);
 s32 Spell_CheckInView(Spell *spell, f32 *out_dist);
-s32 func_0017C738(Spell *spell, s32 param, f32 scale);
+s32 Spell_CheckHits(Spell *spell, s32 hit_flag, f32 scale);
 void menu_spell_bind_owner(Spell *spell);
 Spell *Spell_FindNearestOfTeam(Spell *self, f32 *pos, s32 team, f32 *out_dist);
-void func_00178700(s32 *rgba, s32 (*coords)[4], u64 prim, f32 *tex_uv, u32 tex0_hi, s32 count);
 void item_w44_c_aim_effect_xz(Particle *particle, f32 *target_pos);
 #endif

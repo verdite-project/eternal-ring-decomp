@@ -43,7 +43,7 @@ s32 Leaper_HopAside(ActorCtrl *ctrl, ModelInstance *actor) {
                 if (dist < ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2]) {
                     side_speed = -side_speed;
                 }
-            } else if (entity_w30_e_is_point_in_front(actor, ctrl->anchor_pos) == 0) {
+            } else if (Actor_IsPointBehindXZ(actor, ctrl->anchor_pos) == 0) {
                 side_speed = -side_speed;
             }
 

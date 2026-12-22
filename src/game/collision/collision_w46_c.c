@@ -7,8 +7,6 @@
 #include "game/entity.h"
 #include "game/player.h"
 
-extern s32 player_behav_check_owner_hit(void *ctrl, void *hit);
-
 void collision_w46_c_init_boss_part(ActorCtrl *ctrl) {
     if (entity_act_d_has_parent_id(ctrl, 0x13) == 0) {
         entity_act_e_deactivate(ctrl);
@@ -16,9 +14,9 @@ void collision_w46_c_init_boss_part(ActorCtrl *ctrl) {
         return;
     }
 
-    ctrl->flags |= 4;
+    ctrl->motion.fields.flags |= 4;
     ctrl->on_update = collision_act_c_part_update;
-    ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = collision_act_b_boss_sync_parts;
+    ACTOR_AUX(ctrl, ActorAuxEvent)->event_fn = BossPart_SyncStatusEffects;
     ctrl->on_hit_b = ctrl->on_hit_a = collision_act_c_part_on_hit;
     ctrl->on_damage = BossPart_KillParent;
     ctrl->on_check_guard = player_behav_check_owner_hit;

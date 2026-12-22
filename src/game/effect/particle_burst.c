@@ -22,7 +22,7 @@ void Particle_StepTowardGoal(Particle *particle) {
 }
 
 void Particle_InitMotion(Particle *particle) {
-    Vec4 default_color = D_00354D70;
+    Vec4 default_color = particle_default_color;
     f32 target_scale;
 
     particle->timer = 0x3C;

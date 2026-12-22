@@ -25,5 +25,5 @@ void ring_format_item_code(s32 param0, s32 param1, s8 *suffix, s32 code_num) {
     char code_buf[0x80];
 
     sprintf(code_buf, (const void *)D_0035C1D8, code_num, suffix);
-    func_00177858(param0, param1, code_buf);
+    Hud_DrawText(param0, param1, code_buf);
 }

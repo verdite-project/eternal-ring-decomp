@@ -3,6 +3,7 @@
 #define ER_GFX_MOVIE_H
 
 #include "common.h"
+#include "game/display.h"
 #include "sdk/libmpeg.h"
 
 typedef struct {
@@ -50,22 +51,6 @@ typedef struct {
     s32 iop_buffer;
     s32 file_fd;
 } MovieFile;
-
-typedef struct {
-    s64 pmode;
-    s64 smode2;
-    s32 dispfb_lo;
-    s32 dispfb_hi;
-    s64 display;
-    s64 bgcolor;
-    s32 frame_base[2];
-    s32 screen_x;
-    s32 screen_y;
-    s32 width;
-    s32 height;
-    s32 picture_width;
-    s32 picture_height;
-} MovieDisplay;
 
 typedef struct {
     u8 pixels[0x118000];
@@ -163,7 +148,6 @@ typedef struct {
 } MovieStreamCallbackData;
 
 extern MovieOutBuffer movie_out_buffer;
-extern MovieDisplay movie_display;
 extern MovieVideoDecoder movie_decoder;
 extern MovieAudio movie_audio;
 extern s32 movie_idle_vblanks;
@@ -184,13 +168,6 @@ void MovieAudio_Start(MovieAudio *audio);
 s32 MovieAudio_SendToIop(MovieAudio *audio);
 void MovieAudio_GetIopSpace(int *first, int *first_size, int *second, int *second_size,
         MovieAudio *audio, int play_pos);
-void MovieDisplay_Init(MovieDisplay *display, s32 screen_x, s32 screen_y, s32 width, s32 height,
-        s32 picture_width, s32 picture_height);
-void MovieDisplay_Delete(MovieDisplay *display);
-void MovieDisplay_BuildFieldPackets(
-        MovieDisplay *display, u32 packet_start, u32 picture, s32 field);
-void MovieDisplay_ShowField(MovieDisplay *display, s32 second);
-void MovieDisplay_Clear(MovieDisplay *display, u32 color);
 s32 Movie_VideoCallback(sceMpeg *mpeg, void *callback_data, void *user_data);
 s32 Movie_AudioCallback(sceMpeg *mpeg, void *callback_data, void *user_data);
 

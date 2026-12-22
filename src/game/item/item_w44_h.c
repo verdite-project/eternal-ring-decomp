@@ -30,5 +30,5 @@ void item_w44_h_format_label_text(s32 slot_idx, const char *text) {
 }
 
 void item_w44_h_draw_panel_default(s32 pos_x, s32 pos_y, s32 width, s32 height, s32 depth) {
-    func_00167B20(pos_x, pos_y, width, height, depth);
+    UiPanel_DrawFrame(pos_x, pos_y, width, height, depth);
 }

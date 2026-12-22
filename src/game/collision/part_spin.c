@@ -2,6 +2,7 @@
 #include "actor.h"
 #include "game/collision.h"
 #include "game/entity.h"
+#include "game/enemy.h"
 #include "game/ring.h"
 #include "sdk/math.h"
 
@@ -16,7 +17,7 @@ s32 PartSpin_Step(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (state) {
     case 0:
         ctrl->velocity[2] = D_0035BAF0;
-        collision_w42_d_play_channel_anim_a(ctrl);
+        PatrolBoss_PlayChargeAnimation(ctrl);
         state = 1;
     /* fallthrough */
     case 1:
@@ -27,7 +28,7 @@ s32 PartSpin_Step(ActorCtrl *ctrl, ModelInstance *actor) {
 
         break;
     case 2:
-        if (collision_w31_f_is_channel_anim_finished(ctrl) != 0) {
+        if (PatrolBoss_IsMovementAnimationFinished(ctrl) != 0) {
             state = 0;
             count = 0;
             done = 1;

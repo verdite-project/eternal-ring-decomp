@@ -132,7 +132,7 @@ void map_w37_d_colossus_beam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             beam_rot[1] = ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0];
             beam_rot[2] = 0.0f;
             beam_rot[3] = 0.0f;
-            func_0012C360(ctrl, 0x8D, 1, actor->bones[14].mat[3], beam_rot);
+            Actor_SpawnSpell(ctrl, 0x8D, 1, actor->bones[14].mat[3], beam_rot);
         }
     }
 }

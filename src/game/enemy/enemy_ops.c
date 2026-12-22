@@ -6,18 +6,20 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-s32 enemy_wyvern_check_hit_range(ActorCtrl *ctrl, f32 *target_pos) {
-    if (Vec_Distance3D(ctrl->actor->bones[23].mat[3], target_pos) <= D_0035C134 ||
-            Vec_Distance3D(ctrl->actor->bones[24].mat[3], target_pos) <= D_0035C134) {
+s32 Wyvern_CheckWeaponRecoil(ActorCtrl *ctrl, ModelDamageInfo *damage) {
+    if (Vec_Distance3D(ctrl->actor->bones[23].mat[3], damage->hit_pos) <= D_0035C134 ||
+            Vec_Distance3D(ctrl->actor->bones[24].mat[3], damage->hit_pos) <= D_0035C134) {
         enemy_wyvern_set_action(ctrl, enemy_wyvern_action_recoil);
     }
 
-    return 1;
+    return WEAPON_HIT_DAMAGE;
 }
 
-s32 enemy_wyvern_on_hit(ActorCtrl *ctrl) {
-    EnemyActionFn action_fn = ((EnemyActionFn)ACTOR_WORK(ctrl, ActorWorkWalk)->sub_handler);
+s32 enemy_wyvern_on_hit(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit) {
+    EnemyActionFn action_fn = ACTOR_WORK(ctrl, ActorWorkWyvern)->action;
 
+    (void)spell;
+    (void)hit;
     if (action_fn == enemy_wyvern_action_hover) {
         return 2;
     }
@@ -31,7 +33,7 @@ s32 enemy_wyvern_on_hit(ActorCtrl *ctrl) {
 
 void enemy_wyvern_update_death(ActorCtrl *ctrl) {
     if (ctrl->step_state == 0) {
-        ACTOR_WORK(ctrl, ActorWorkWalk)->track_target = 0;
+        ACTOR_WORK(ctrl, ActorWorkWyvern)->track_target = 0;
         enemy_wyvern_set_action(ctrl, enemy_wyvern_action_recoil);
     }
 

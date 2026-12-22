@@ -5,9 +5,53 @@
 #include "game/collision.h"
 #include "game/gfx.h"
 #include "game/math.h"
-#include "include_asm.h"
 
-INCLUDE_ASM(func_0012A320);
+void ItemDrop_ResetStage(s32 stage_id) {
+    ModelInstance *item;
+    ItemDrop *drop;
+    s32 i;
+    u16 count;
+
+    count = stage_control->item_count;
+    item = stage_item_model_slots;
+    for (i = 0; i < count; i++, item++) {
+        switch (item->info->spawn_mode) {
+        case 0:
+            break;
+        case 1:
+            if ((stage_field_state_b[stage_id][i / 8] >> (i % 8)) & 0x1) {
+                item->flags |= 0x3;
+            }
+
+            break;
+        case 2:
+            if (stage_prop_placements[stage_prop_model_slots[item->info->init_param]
+                                              .info->placement_index]
+                            .unk_20 == 1) {
+                if ((stage_field_state_b[stage_id][i / 8] >> (i % 8)) & 0x1) {
+                    item->flags |= 0x3;
+                }
+            } else {
+                item->flags |= 0x3;
+            }
+
+            break;
+        case 3:
+            item->flags |= 0x3;
+            break;
+        }
+    }
+
+    drop = item_drops;
+    item = item_drop_models;
+    for (i = 0; i < 128; i++) {
+        drop->model = item;
+        drop->timer = 0;
+        drop->active = 0;
+        item++;
+        drop++;
+    }
+}
 
 void ItemDrop_Spawn(s32 model_id, s32 kind, f32 *pos, f32 *rot) {
     s32 i;
@@ -52,7 +96,7 @@ void ItemDrop_Spawn(s32 model_id, s32 kind, f32 *pos, f32 *rot) {
     case 0:
         break;
     case 1:
-        if (func_00121438(pos, &floor_y) != 0) {
+        if (Collision_FindStageFloor(pos, &floor_y) != 0) {
             drop->fall[0] = floor_y;
         } else {
             drop->fall[0] = 65536.0f;

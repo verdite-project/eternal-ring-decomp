@@ -16,25 +16,15 @@
 #define CORE_W44_B_MEMORY_WORK_BUF_PRIMARY_WORDS 0x4800
 #define CORE_W44_B_MEMORY_WORK_BUF_SECONDARY_WORDS 0x6000
 
-typedef struct {
-    s32 pos_x; /* 0x00 */
-    s32 pos_y; /* 0x04 */
-    s32 pos_z; /* 0x08 */
-    s32 pad; /* 0x0C */
-} CoreW44BSpriteVertex;
-
 extern u32 memory_arena_primary_size;
 extern u32 memory_arena_mid_size;
 extern u32 memory_arena_tail_size;
 extern u32 memory_arena_main_offset;
 extern u32 memory_arena_sub_offset;
-extern u32 memory_main_pool_addr;
 extern u8 *stage_asset_buf_a;
 extern u8 *stage_asset_buf_b;
 extern u8 *stage_asset_buf_c;
 extern u8 memory_pool_storage[];
 extern u8 D_0185C700[];
 extern u8 D_018BC700[];
-
-extern void func_00108518(s32 *color, CoreW44BSpriteVertex *verts, u64 tex0, f32 *tex_uv, u32 prim);
 #endif

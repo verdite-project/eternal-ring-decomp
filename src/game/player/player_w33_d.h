@@ -8,15 +8,8 @@
 #include "particle.h"
 #include "actor.h"
 
-typedef struct {
-    u8 pad_00[0x1A2]; /* 0x000 */
-    s16 max_hp; /* 0x1A2 */
-    u8 pad_1A4[0x5C]; /* 0x1A4 */
-} PlayerW33DEnemyDef;
-
 extern const Vec4 effect_scale_one_vec4;
 extern const Vec4 effect_color_128_vec4;
-extern PlayerW33DEnemyDef *D_0035B8D4;
 
 s32 player_w33_d_snap_target_to_floor(Spell *spell);
 #endif

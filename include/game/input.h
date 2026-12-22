@@ -39,7 +39,8 @@ typedef struct {
     u8 right_stick_y;
     u8 left_stick_x;
     u8 left_stick_y;
-    u8 pad_08[0x18];
+    u8 pressure[12];
+    u8 pad_14[0xC];
     u16 pressed;
     u16 repeated;
 } PadReport;

@@ -5,7 +5,7 @@
 #include "game/model.h"
 
 void Stalker_Init(ActorCtrl *ctrl) {
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     ACTOR_WORK(ctrl, ActorWorkStalker)->move_speed = 0.0f;
     ACTOR_WORK(ctrl, ActorWorkStalker)->unk_4C = 0;
     ctrl->on_hit_a = model_behav_stalk_on_damage;

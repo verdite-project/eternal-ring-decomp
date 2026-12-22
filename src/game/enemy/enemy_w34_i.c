@@ -7,7 +7,7 @@
 #include "game/math.h"
 
 void enemy_w34_i_burst_init_b(EnemyW34IParticle *particle) {
-    Vec4 default_color = D_00354D70;
+    Vec4 default_color = particle_default_color;
     f32 target_scale;
 
     particle->timer = 0x3C;
@@ -28,7 +28,7 @@ void enemy_w34_i_burst_init_b(EnemyW34IParticle *particle) {
 void enemy_w34_i_noop_a(void) {}
 
 void enemy_w34_i_rise_init(EnemyW34IParticle *particle) {
-    Vec4 default_color = D_00354D70;
+    Vec4 default_color = particle_default_color;
 
     particle->timer = 0x3C;
     Vector_Copy(particle->color, default_color.vec);
@@ -51,7 +51,7 @@ void enemy_w34_i_rise_update(EnemyW34IParticle *particle) {
 }
 
 void enemy_w34_i_orbit_init(EnemyW34IParticle *particle) {
-    Vec4 default_color = D_00354D70;
+    Vec4 default_color = particle_default_color;
 
     particle->timer = (u32)(((particle->rot[0] * (f32)rand()) * RAND_SCALE) * 30.0 + 50.0);
     particle->rot[1] += HALF_PI;

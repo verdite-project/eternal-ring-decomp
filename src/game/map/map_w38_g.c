@@ -13,7 +13,7 @@
 void map_w38_g_hover_guard_drop_step(ActorCtrl *ctrl, ModelInstance *actor) {
     switch (ctrl->step_state) {
     case 0:
-        ctrl->flags &= ~4;
+        ctrl->motion.fields.flags &= ~4;
         actor->pos[1] = ctrl->anchor_pos[1] + 150.0f;
         entity_w31_d_turn_toward_target(ctrl, 1.0f);
         entity_motion_op_b540(actor, 0xC, 0);

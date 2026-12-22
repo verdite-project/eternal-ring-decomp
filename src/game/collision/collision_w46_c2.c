@@ -14,7 +14,7 @@ void collision_w46_c_flyer_init(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[0] = 0.0f;
     actor = ctrl->actor;
     ctrl->sight_range = 1000000.0f;
-    ctrl->flags = (ctrl->flags | 8) & 0xFC;
+    ctrl->motion.fields.flags = (ctrl->motion.fields.flags | 8) & 0xFC;
     ACTOR_WORK(ctrl, ActorWorkAim)->goal_pos[2] = ctrl->anchor_pos[1];
     ACTOR_WORK(ctrl, ActorWorkAim)->phase = 0;
     ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
@@ -25,8 +25,8 @@ void collision_w46_c_flyer_init(ActorCtrl *ctrl) {
     ctrl->on_damage = player_flyer_on_die;
     ctrl->on_alert = PerchFlyer_EvadeSpell;
     ctrl->on_update = PerchFlyer_Update;
-    if (actor->clip_dist == speed) {
-        actor->clip_dist = 200000.0f;
+    if (actor->limits.clip_dist == speed) {
+        actor->limits.clip_dist = 200000.0f;
     }
 
     ACTOR_AUX(ctrl, ActorAuxEvent)->flyer_timer = 0x1E;

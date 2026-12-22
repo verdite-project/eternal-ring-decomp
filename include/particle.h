@@ -36,7 +36,7 @@ typedef struct {
 #define PARTICLE_CTRL_BITS(params) ((ParticleCtrlBits *)&(params)->ctrl)
 
 /* The spawn parameters as the screen sprite kind (0x35) reads them: the GS TEX0 register of the
-   sprite where the others keep life and fade (reached with PARTICLE_PARAMS_AS). */
+   sprite where the others keep life and fade. */
 typedef struct {
     u64 tex0;
     s32 unk_08;
@@ -47,7 +47,30 @@ typedef struct {
     u32 ctrl;
 } ParticleParamsSprite;
 
-#define PARTICLE_PARAMS_AS(params, type) ((type *)(params))
+/* The spiral particle copies the spawn flags and reads its mode from the top byte. */
+typedef struct {
+    u16 low;
+    u16 spawn_flags : 8;
+    u16 mode : 8;
+} ParticleSpiralControl;
+
+/* The second spiral kind turns the target scale into a per-frame step at spawn. */
+typedef struct {
+    s32 life;
+    s32 fade;
+    s32 radius_delay;
+    s32 scale_delay;
+    s32 scale_milli;
+    s32 target_scale_milli;
+    s32 unk_18;
+    ParticleSpiralControl control;
+} ParticleParamsSpiral;
+
+typedef union {
+    ParticleParams params;
+    ParticleParamsSprite sprite;
+    ParticleParamsSpiral spiral;
+} ParticleSpawnParams;
 
 /* The float spawn parameters that go with ParticleParams. */
 typedef struct {
@@ -90,11 +113,12 @@ typedef struct Particle {
 /* A kind's init or update callback. */
 typedef void (*ParticleFn)(Particle *particle);
 
-/* Sprite kinds (flag 0x20): duration and fade_start read as one double word, passed to the sprite
-   draw func_00108798 where func_00109398 takes a GS TEX0 value. */
+/* Sprite kinds use duration and fade_start for TEX0 and the work area for texture coordinates. */
 typedef struct {
     u8 pad_00[0x50];
     u64 tex0;
+    u8 pad_58[0x18];
+    f32 tex_uv[4];
 } ParticleWorkSprite;
 
 /* Kinds that fly along an angle: speed and its change per frame, the spin added to rot[2] per
@@ -204,7 +228,7 @@ typedef struct {
     f32 color_step[3];
 } ParticleWorkRingBurst;
 
-/* The orb-slot kind (48): the orb (index into D_00210BB0) the particle drives. */
+/* The orb-slot kind (48): the orb (index into forge_orb_storage) the particle drives. */
 typedef struct {
     u8 pad_00[0x54];
     s32 slot;
@@ -529,10 +553,28 @@ typedef struct {
     u8 pad_80[0x10];
 } ParticleWorkCircleSpot;
 
+/* Floating ember angle into sin_cos_table, horizontal sway and vertical speed. */
+typedef struct {
+    u8 pad_00[0x54];
+    s32 phase;
+    u8 pad_58[0x18];
+    f32 sway_x;
+    f32 sway_z;
+    f32 rise;
+    u8 pad_7C[0x14];
+} ParticleWorkEmber;
+
 #define PARTICLE_WORK(particle, type) ((type *)(particle))
 
 /* The parameters the next particle effect spawns with. */
-extern ParticleParams effect_particle_params;
+extern const Vec4 particle_default_color;
+extern const Vec4 particle_default_scale;
+extern ParticleSpawnParams effect_particle_spawn;
+
+/* Access through the member's address to preserve the store order of the individual records. */
+#define PARTICLE_SPAWN_PARAMS(kind) (*(&effect_particle_spawn.kind))
+#define effect_particle_params PARTICLE_SPAWN_PARAMS(params)
+
 extern ParticleExtra effect_particle_extra;
 /* The particle pool. */
 extern Particle memory_work_buf_primary[0x200];
@@ -540,6 +582,7 @@ extern Particle memory_work_buf_primary[0x200];
 extern Particle *D_01ADCD30[0x200];
 extern s32 D_0035C48C;
 
+void func_0010E690(void);
 void Particle_DrawAll(void);
 
 /* Where the next spawn starts looking for a free particle. */

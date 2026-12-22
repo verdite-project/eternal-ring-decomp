@@ -1,11 +1,18 @@
-/* libcdvd.a: sceCdPosToInt (0x001D8540..0x001D85A0). */
+#include "sdk/libcdvd.h"
 
-typedef struct {
-    unsigned char minute;
-    unsigned char second;
-    unsigned char sector;
-    unsigned char track;
-} sceCdlLOCCD;
+sceCdlLOCCD *sceCdIntToPos(int sector, sceCdlLOCCD *pos) {
+    int seconds;
+    int minutes;
+
+    sector += 150;
+    pos->sector = (((sector % 75) / 10) << 4) + (sector % 75) % 10;
+    seconds = sector / 75;
+    pos->second = (((seconds % 60) / 10) << 4) + (seconds % 60) % 10;
+    minutes = seconds / 60;
+    pos->minute = ((minutes / 10) << 4) + minutes % 10;
+
+    return pos;
+}
 
 int sceCdPosToInt(sceCdlLOCCD *p) {
     unsigned char min = p->minute;

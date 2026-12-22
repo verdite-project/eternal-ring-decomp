@@ -91,7 +91,7 @@ void Ring_GetElemBonus(s32 ring_id, s16 *bonus) {
     }
 
     for (i = 0; i < 7; i++) {
-        bonus[i] = spell_entry_table[ring_id].elem_power[i] / 2;
+        bonus[i] = spell_entry_table[ring_id].attack.elements.power[i] / 2;
     }
 }
 
@@ -171,7 +171,7 @@ void Damage_CalcAgainstActor(void) {
 
     /* eight passes over the seven powers: the last one reads hit_se, as retail does */
     for (i = 0; i < 8; i++) {
-        power = spell_damage_attacker_buf.attack->power[i];
+        power = spell_damage_attacker_buf.attack->elements.power[i];
         negative = 0;
         scale = 0x1000;
         if (power == 0) {
@@ -230,7 +230,7 @@ void Damage_CalcAgainstActor(void) {
     craft_preview_result.damage = (stat < 0) ? 0 : stat;
     if (spell_damage_target_buf.status_timers[7] == 0) {
         for (i = 0; i < 8; i++) {
-            if (!((spell_damage_target_buf.guard_rate >> i) & 1)) {
+            if (!((spell_damage_target_buf.status_resist_mask >> i) & 1)) {
                 power = spell_damage_attacker_buf.attack->status[i].chance;
                 if (power != 0 && rand() % 256 <= power - 1) {
                     craft_preview_result.event_flags |= 1 << i;
@@ -258,7 +258,7 @@ void Damage_CalcAgainstPlayer(void) {
     u8 hour;
 
     craft_clear_preview();
-    if (player_render_work.aura_timer_a > 0) {
+    if (player_render_work.aura_timers[AURA_BLESS] > 0) {
         return;
     }
 
@@ -310,12 +310,12 @@ void Damage_CalcAgainstPlayer(void) {
 
     /* eight passes over the seven powers: the last one reads hit_se, as retail does */
     for (i = 0; i < 8; i++) {
-        if (player_render_work.aura_timer_d > 0 && i == 6) {
+        if (player_render_work.aura_timers[AURA_ORBITER] > 0 && i == 6) {
             damage[i] = 0;
             continue;
         }
 
-        power = spell_damage_attacker_buf.attack->power[i];
+        power = spell_damage_attacker_buf.attack->elements.power[i];
         negative = 0;
         scale = 0x1000;
         if (power == 0) {
@@ -372,7 +372,8 @@ void Damage_CalcAgainstPlayer(void) {
 
     stat /= 0x1000;
     craft_preview_result.damage = (stat < 1) ? 1 : stat;
-    if (player_render_work.aura_timer_c > 0 || player_render_work.aura_timer_a > 0) {
+    if (player_render_work.aura_timers[AURA_PROTECT] > 0 ||
+            player_render_work.aura_timers[AURA_BLESS] > 0) {
         return;
     }
 

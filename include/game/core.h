@@ -18,8 +18,7 @@ typedef struct {
    the entry being read (index + 1, 0 when idle), its sector count, the last entry finished and
    the destination buffer. */
 typedef struct {
-    u32 base_lsn;
-    u8 pad_04[0x1C];
+    sceCdlFILE file;
     sceCdRMode read_mode;
     s32 active_entry;
     s32 sector_count;
@@ -27,6 +26,21 @@ typedef struct {
     void *read_buf;
 } CdArchiveState;
 
+typedef struct {
+    u32 size;
+    u32 offset;
+    u8 pad_08[8];
+} CommonArchiveEntry;
+
+typedef struct {
+    s32 total_size;
+    s32 entry_count;
+    u8 pad_08[8];
+    CommonArchiveEntry entries[0];
+} CommonArchiveHeader;
+
+extern u8 common_archive_buf[];
+extern u8 *common_archive_ptr;
 extern CdArchiveState cd_archive_state;
 extern CdArchiveEntry cd_archive_entries[];
 extern u8 *stage_asset_buf_a;
@@ -43,14 +57,15 @@ typedef struct MemoryArena {
     StageControl *stage_header; /* the loaded stage file, also stage_control */
     void *primary_base;
     u8 *tail_base;
-    u8 *primary_cursor;
+    void *primary_cursor;
     u8 *tail_cursor;
     u32 *script_code; /* the stage's event script code (Script_InitVms) */
     u8 *tex_table; /* the stage texture table, uploaded when the stage loads */
     u8 *alt_tex_table; /* the stage texture table loaded but not uploaded with it */
     u8 *mid_base;
     u8 *vram_buf_b;
-    u32 pad_28[2];
+    u32 pad_28;
+    u8 *icon_tex_buf;
     /* the stage model slot arrays, laid out one after the other when the stage loads */
     ModelInstance *model_slots;
     ModelInstance *prop_slots;
@@ -74,13 +89,12 @@ typedef struct GameClock {
     u32 unk_10[2];
 } GameClock;
 
-/* One entry per stage: per-stage settings (unk_00 picks the player collision mover). */
 typedef struct StageParams {
-    s8 unk_00;
+    s8 filter_collision_by_side;
     u8 pad_01[3];
-    f32 unk_04;
-    f32 unk_08;
-    s32 unk_0C;
+    f32 shadow_height_range;
+    f32 shadow_receiver_y_offset;
+    s32 sky_y_offset;
     u8 pad_10[0x10];
 } StageParams;
 
@@ -102,12 +116,18 @@ extern u8 stage_field_state_b[][16];
 extern s32 current_stage_id;
 /* the name of each stage as the status screens print it, 0x18 bytes per entry */
 extern char stage_names[][0x18];
-extern StageParams D_001F5910[];
+extern StageParams stage_params[100];
 extern u8 stage_world_flags[];
-extern u32 stage_entity_spawn_flags[];
+extern StageEntitySpawnFlags stage_entity_spawn_flags;
+extern f32 actor_distant_target[4];
 extern MemoryArena memory_arena_work;
 /* the memory pool and the offset and sizes its arenas are carved with */
 extern u8 memory_pool_storage[];
+extern u8 *memory_pool_base;
+extern u8 *memory_main_pool_addr;
+extern u8 *tex_preload_cursor;
+extern u8 *tex_preload_limit;
+extern u8 *memory_sub_cursor;
 extern u32 memory_arena_main_offset;
 extern u32 memory_arena_primary_size;
 extern u32 memory_arena_mid_size;
@@ -124,8 +144,6 @@ void core_w32_d_noop_a(void);
 void core_w32_d_noop_b(void);
 void core_w32_d_load_stage_model_pair(void);
 void core_w32_d_load_stage_model_slot_12(void);
-void core_w33_h_apply_platform_delta(void);
-void core_w33_h_decay_camera_recoil(void);
 void core_w33_i_noop(void);
 s32 core_w33_i_check_bone_player_hit(
         ModelInstance *actor, s32 bone_id, s32 mode, f32 radius, f32 height);
@@ -165,17 +183,16 @@ void game_loop_c_call_stage_hook(void);
 void game_loop_c_noop_c(void);
 void game_loop_c_noop_d(void);
 void game_loop_c_set_render_masks(void);
-void game_loop_d_sync_actor_saved_camera(void);
-void game_loop_d_sync_actor_camera(void);
+void Actor_SetDistantTargets(void);
+void Actor_RestoreCameraTargets(void);
 void GameLoop_BeginFrame(void);
 void stage_model_step_scroll_phase(ModelInstance *model);
 void stage_model_wave_scroll_phase(ModelInstance *model);
 void stage_model_draw_alt_pass(ModelInstance *model);
-void gs_vram_shift_down(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_y);
-void gs_vram_shift_right(s32 vram_bp, s32 width, s32 height, s32 psm, s32 shift_x);
-s32 stage_debug_guard_log(s32 code, s32 result_val);
+void *Stage_CheckArrayFile(const char *filename, void *buffer);
 void stage_shift_overlay_queue(void);
 void stage_clear_effect_slots(void);
+s32 System_GuardCheckStubA(const char *filename, void *target);
 s32 System_GuardCheckStubB(void);
 void Boot_InitHardware(void);
 void Boot_InitIopAndModules(void);
@@ -191,16 +208,21 @@ void Timer_Restart(void);
 s32 Timer_GetTicks(void);
 s32 Timer_Setup(u32 timer, s32 mode, s32 compare, void *handler);
 void Ring_UpdateAccessoryFlags(void);
-void func_001198E8(void);
+void Stage_DrawOpaqueModels(s32 stage_id);
+void Stage_DrawTranslucentModelsAndOverlays(s32 stage_id);
+void Stage_DrawActorShadows(void);
 void Memory_ResetArenas(void);
-void GsVram_CopyRectReverse(s32 sbp, s32 sbw, s32 spsm, s32 src_x, s32 src_y, s32 width, s32 height,
-        s32 dbp, s32 dbw, s32 dpsm, s32 dst_x, s32 dst_y);
 void Memory_ConfigureArenas(s32 reset_defaults);
 void func_00110C00(s32 hour, s32 minute, s32 second);
 void Stage_SelectTextureTable(s32 table);
 u8 *Stage_LoadLightAndFog(u8 *end);
-void Stage_BeginPlay(void);
-void Stage_CullModelsByArea(void);
+void *Stage_AllocateModelSlots(void *base);
+s32 func_00101F20(s32 skip_intro);
+s32 CdArchive_RunLoadingScreen(void);
+u8 *Stage_LoadFile(s32 stage_id, StageFile *file);
+void Stage_BeginPlay(s32 stage_id);
+void Stage_InitModelFromSpawn(ModelInstance *model, ActorInfo *info);
+void Stage_CullModelsByArea(s32 stage_id);
 ActorCtrl *Actor_FindNearestInRange(f32 *pos, f32 *out_pos, f32 range);
 s32 CdArchive_ReadEntry(s32 entry_index, void *dst_buf, s32 sector_count, s32 sync_wait);
 #endif

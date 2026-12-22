@@ -23,7 +23,7 @@ void Script_LoadBgmPack(ScriptCmd *cmd) {
         cmd->state++;
         break;
     case 2:
-        if (D_001F6BBC[0] != 0) {
+        if (cd_archive_state.last_completed != 0) {
             cmd->state++;
         }
 
@@ -44,12 +44,12 @@ void Script_LoadBgmPack(ScriptCmd *cmd) {
 void Script_LoadStageBgmPack(ScriptCmd *cmd) {
     u8 reserved[0x80]; /* unused: retail reserves the stack space */
     u8 *buf = memory_arena->primary_base;
-    u8 kind = memory_arena->stage_header->bgm_kind;
+    u8 kind = memory_arena->stage_header->settings.bgm_kind;
 
     (void)reserved;
     switch (cmd->state) {
     case 0:
-        if (D_001F6BB4[0] == 0) {
+        if (cd_archive_state.active_entry == 0) {
             CALL_UNPROTOTYPED(s32, Sound_FreeStageBgm, (void))();
             cmd->state++;
         }
@@ -60,7 +60,7 @@ void Script_LoadStageBgmPack(ScriptCmd *cmd) {
         cmd->state++;
         break;
     case 2:
-        if (D_001F6BBC[0] != 0) {
+        if (cd_archive_state.last_completed != 0) {
             cmd->state++;
         }
 

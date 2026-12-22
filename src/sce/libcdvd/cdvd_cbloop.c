@@ -4,10 +4,6 @@
 #include "sdk/libcdvd.h"
 #include <libcdvd_internal.h>
 
-extern volatile int D_003513E0;
-extern volatile int D_003513E8;
-extern volatile int D_003513EC;
-extern volatile int D_003513F0;
 extern int D_0035141C;
 extern volatile int D_00351424;
 extern int sceCdCbThreadId;
@@ -26,7 +22,7 @@ void cd_callback(void *data) {
     if (sceCdCbThreadId != 0 && D_0035141C != 0) {
         iSignalSema(D_003513E8);
     } else {
-        *(int *)&D_003513EC = 0;
+        D_003513EC = 0;
     }
 
     sceCdCbfunc_num = 0;

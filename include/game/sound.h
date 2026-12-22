@@ -2,6 +2,7 @@
 #define ER_GAME_SOUND_H
 
 #include "common.h"
+#include "sdk/libcdvd.h"
 
 /* SoundDriver_Remote command bits: the reply is taken into a buffer; a buffer is sent with the command */
 #define SOUND_COMMAND_REPLY 0x80000
@@ -116,7 +117,7 @@ typedef struct {
     s32 slot_active[4];
     s32 voice_ids[4];
     s32 seq_ids[4]; /* -1 when the slot holds no sequence */
-    s32 se_voice; /* the sound effect voice bank (item_w29_c_load_se_voice_bank) */
+    s32 se_voice; /* the sound effect voice bank (Sound_LoadEffectVoiceBank) */
     s32 stage_se_voice; /* the stage sound effect voice bank (voice 5) */
     s32 reverb_slot;
     u8 pad_3C[0x24];
@@ -174,13 +175,10 @@ typedef struct {
     u8 bytes[4];
 } BgmTag;
 
-/* what func_001768F0 works out for a sound at a point: the volume, pan and pitch bend
-   (written as words; the callers read the low halves) */
 typedef struct {
-    u8 pad_00[0x04];
-    u16 pan;
-    u16 pad_06;
-    u16 bend;
+    s32 volume;
+    s32 pan;
+    s32 bend;
 } SeSpatialResult;
 
 extern BgmTag D_0035C1C0[];
@@ -188,12 +186,10 @@ extern BgmDriverState bgm_driver_state_buf;
 extern SeVoiceSlot se_voice_slots[64];
 extern SeVoiceSlot se_voice_scratch_slot;
 extern s32 sound_stream_active;
-extern s32 D_0035C1D0;
+extern sceCdlFILE voice_stream_file;
+extern s32 voice_stream_located;
 extern BgmDriverState *bgm_driver_state;
 extern BgmPackHeader *bgm_pack_header;
-/* CD read state words next to the read mode D_001F6BB0 (lui-addressed: part of a larger object) */
-extern s32 D_001F6BB4[];
-extern s32 D_001F6BBC[];
 extern s32 bgm_load_step;
 extern s32 bgm_pending_id;
 extern s32 bgm_transfer_substep;
@@ -272,7 +268,8 @@ void Sound_FreeStageBgm(void);
 void Sound_QueueBgmPack(s32 bgm_id, void *pack_buf);
 void Sound_ApplyBgmVolume(void);
 void Sound_UpdateSeVoices(void);
-s32 func_001768F0(Camera *camera, f32 *pos, f32 range, s32 sound_id, SeSpatialResult *out_spatial);
+s32 Sound_ComputeSpatialMix(
+        Camera *camera, f32 *pos, f32 range, s32 volume, SeSpatialResult *out_spatial);
 s32 Sound_PlaySeLoopAtPoint(
         s32 se_id, s32 sound_id, s32 program, f32 pos_x, f32 pos_y, f32 pos_z, f32 range);
 void func_00164198(void);

@@ -1,6 +1,5 @@
 /* Entity root-tree nearest peer lookup helper (0x0012E428 - 0x0012E488). */
 #include "common.h"
-#include "entity/entity_w49_c.h"
 #include "actor.h"
 #include "game/entity.h"
 

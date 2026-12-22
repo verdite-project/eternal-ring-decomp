@@ -12,7 +12,11 @@ void map_w31_j_stalker_update(ActorCtrl *ctrl, ModelInstance *actor) {
     }
 }
 
-void map_w31_j_stalker_nop(void) {}
+void map_w31_j_stalker_nop(ActorCtrl *ctrl, Spell *spell, SpellHitInfo *hit_info) {
+    (void)ctrl;
+    (void)spell;
+    (void)hit_info;
+}
 
 void *map_w31_j_stalker_get_chase_fn(void) {
     return Stalker_ChaseTarget;

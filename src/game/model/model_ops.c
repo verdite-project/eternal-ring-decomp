@@ -7,30 +7,30 @@
 #include "game/entity.h"
 #include "game/model.h"
 
-s32 model_combat_on_damage(ActorCtrl *ctrl, ModelDamageInfo *damage) {
+s32 Actor_ResolveWeaponPush(ActorCtrl *ctrl, ModelDamageInfo *damage) {
     f32 push_dir[4];
 
     if (ACTOR_WORK(ctrl, ActorWorkAim)->track_target == 0) {
-        return 1;
+        return WEAPON_HIT_DAMAGE;
     }
 
     if (entity_ctrl_abs_target_angle(ctrl, ctrl->actor->pos) > 572.95776f) {
         ACTOR_WORK(ctrl, ActorWorkAim)->track_target = 0;
 
-        return 1;
+        return WEAPON_HIT_DAMAGE;
     }
 
     if (entity_w31_d_get_step_handler(ctrl) == entity_w48_i_player_alert_push) {
-        return 0;
+        return WEAPON_HIT_IGNORE;
     }
 
-    Vector_Subtract(push_dir, damage->hit_pos, damage->attacker_pos);
+    Vector_Subtract(push_dir, damage->hit_pos, damage->previous_pos);
     push_dir[1] = 0.0f;
     Vector_Scale(ctrl->velocity, push_dir, 3.0f);
     Actor_PlaySfx(ctrl, 3);
     entity_w31_d_queue_step_handler(ctrl, entity_w48_i_player_alert_push);
 
-    return 2;
+    return WEAPON_HIT_NO_DAMAGE;
 }
 
 s32 model_combat_can_attack(ActorCtrl *ctrl, ModelInstance *target) {

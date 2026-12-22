@@ -33,8 +33,7 @@ void func_001B4570(Spell *spell) {
     effect_particle_extra.unk_00 = Vec_Distance3D(spell->pos, pos);
     effect_particle_extra.unk_04 = spell->pos[0];
     effect_particle_extra.unk_08 = spell->pos[1];
-    effect_particle_params.ctrl = 0;
-    PARTICLE_CTRL_BITS(&effect_particle_params)->top |= 0x81;
+    Particle_SetSpawnControlInline(0x81);
     effect_particle_params.life = 1;
     effect_particle_extra.unk_0C = spell->pos[2];
     effect_particle_params.unk_08 = 2;
@@ -67,7 +66,7 @@ void func_001B4730(Spell *spell) {
     color = D_00356030;
     rot[3] = 1.0f;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
-    hit = func_0017C738(spell, 2, 1.0f);
+    hit = Spell_CheckHits(spell, 2, 1.0f);
     if (hit != 0) {
         if (hit == 0x100) {
             spell->timer = 1;

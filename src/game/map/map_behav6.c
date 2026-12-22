@@ -18,7 +18,7 @@ void map_sentry_on_hit(ActorCtrl *ctrl) {
 
 void map_sentry_on_die(ActorCtrl *ctrl, void *target) {
     if (ctrl->step_state == 0) {
-        ctrl->flags &= ~1;
+        ctrl->motion.fields.flags &= ~1;
     }
 
     effect_burst_run(ctrl, target);
@@ -33,8 +33,8 @@ void map_lurker_init(ActorCtrl *ctrl) {
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0xA, 0xC, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 6, 9, 2);
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0xE, 0x11, 2);
-    if (ctrl->actor->clip_dist == 0.0f) {
-        ctrl->actor->clip_dist = 1000.0f;
+    if (ctrl->actor->limits.clip_dist == 0.0f) {
+        ctrl->actor->limits.clip_dist = 1000.0f;
     }
 
     entity_w31_d_queue_step_handler(ctrl, map_lurker_action_idle);

@@ -12,10 +12,10 @@ void core_w43_i_init_player_render(void) {
     player_render_work.height = 150.0f;
     player_render_work.eye_height_offset = zero_val;
     player_render_work.floor_height = zero_val;
-    player_render_work.unk_170 = 0;
-    player_render_work.unk_C3 = 0;
+    player_render_work.death_frames = 0;
+    player_render_work.platform_active = 0;
     player_render_work.platform_actor = NULL;
-    player_render_work.unk_166 = 0;
+    player_render_work.stage_floor_index = 0;
     Memory_ZeroWords(&player_render_work.cam_path, 0x10);
     core_w43_i_reset_camera_vectors();
     sceVu0CopyMatrix(player_render_work.camera_matrix, identity_matrix);
@@ -31,50 +31,50 @@ void core_w43_i_init_player_render(void) {
 void Ring_UpdateAccessoryFlags(void) {
     s32 i;
 
-    game_work_state.mode_flags = 0;
+    game_work_state.accessory_flags = 0;
     for (i = 5; i < 10; i++) {
         switch (game_work_state.equipped_rings[i]) {
         case 0x12:
-            game_work_state.mode_flags |= 1;
+            game_work_state.accessory_flags |= ACCESSORY_ANIMATED_SWORD;
             break;
         case 0x13:
-            game_work_state.mode_flags |= 2;
+            game_work_state.accessory_flags |= ACCESSORY_POWER_OF_BRANCH;
             break;
         case 0x14:
-            game_work_state.mode_flags |= 4;
+            game_work_state.accessory_flags |= ACCESSORY_BURN_EDGE;
             break;
         case 0x26:
-            game_work_state.mode_flags |= 8;
+            game_work_state.accessory_flags |= ACCESSORY_FORTUNE;
             break;
         case 0x27:
-            game_work_state.mode_flags |= 0x10;
+            game_work_state.accessory_flags |= ACCESSORY_ENLIGHTENMENT;
             break;
         case 0x28:
-            game_work_state.mode_flags |= 0x20;
+            game_work_state.accessory_flags |= ACCESSORY_SACRIFICE;
             break;
         case 0x3A:
-            game_work_state.mode_flags |= 0x40;
+            game_work_state.accessory_flags |= ACCESSORY_POWER_OF_SEEK;
             break;
         case 0x3B:
-            game_work_state.mode_flags |= 0x100;
+            game_work_state.accessory_flags |= ACCESSORY_CLARITY;
             break;
         case 0x3C:
-            game_work_state.mode_flags |= 0x200;
+            game_work_state.accessory_flags |= ACCESSORY_POWER_OF_TIME;
             break;
         case 0x4E:
-            game_work_state.mode_flags |= 0x400;
+            game_work_state.accessory_flags |= ACCESSORY_RING_OF_INSIGHT;
             break;
         case 0x4F:
-            game_work_state.mode_flags |= 0x800;
+            game_work_state.accessory_flags |= ACCESSORY_POWER_OF_GROWTH;
             break;
         case 0x50:
-            game_work_state.mode_flags |= 0x1000;
+            game_work_state.accessory_flags |= ACCESSORY_TRUE_SIGHT;
             break;
         case 0x5A:
-            game_work_state.mode_flags |= 0x2000;
+            game_work_state.accessory_flags |= ACCESSORY_CREATE_LIFE;
             break;
         case 0x64:
-            game_work_state.mode_flags |= 0x4000;
+            game_work_state.accessory_flags |= ACCESSORY_DARK_PACT;
             break;
         }
     }

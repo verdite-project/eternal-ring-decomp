@@ -80,10 +80,10 @@ void model_act_a_init_flyer(ActorCtrl *ctrl) {
     ACTOR_WORK(ctrl, ActorWorkAnchor)->turn_rate = 0.0f;
     ACTOR_WORK(ctrl, ActorWorkAnchor)->move_speed = 0.0f;
     script_behav_set_handlers_b(ctrl);
-    if (ctrl->actor->clip_dist == 0.0f) {
-        ctrl->actor->clip_dist = 1000.0f;
+    if (ctrl->actor->limits.clip_dist == 0.0f) {
+        ctrl->actor->limits.clip_dist = 1000.0f;
     }
 
-    ctrl->flags = (ctrl->flags | 8) & 0xFD;
+    ctrl->motion.fields.flags = (ctrl->motion.fields.flags | 8) & 0xFD;
     entity_w31_d_queue_step_handler(ctrl, Flyer_Circle);
 }

@@ -17,11 +17,11 @@ void Flyer_Init(ActorCtrl *ctrl) {
     entity_act_c_set_bone_channel_mask_range(ctrl->actor, 0x1A, 0x1E, 2);
     ctrl->on_hit_b = ctrl->on_hit_a = mapobj_flyer_on_hit;
     ctrl->on_update = Flyer_Update;
-    ctrl->on_default_mode = mapobj_flyer_check_aggro;
+    ctrl->on_weapon_hit = Flyer_ReactToWeaponHit;
     ctrl->on_check_guard = mapobj_flyer_check_slot_aggro;
     ctrl->on_alert = map_w48_e_flyer_evade_check;
     ctrl->sight_range = 1000000.0f;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     if (ctrl->entity_id == 0x26) {
         entity_w31_d_queue_step_handler(ctrl, map_w41_h_flyer_hover);
     } else {

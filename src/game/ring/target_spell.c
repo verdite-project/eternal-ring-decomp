@@ -57,7 +57,7 @@ void TargetSpell_SpawnBolts(Spell *spell) {
         pos[1] = spell->pos[1] - radius * sin_cos_table[pitch];
         pos[2] = spell->pos[2] - cos_pitch * sin_cos_table[yaw + 0x400];
         rot[1] -= (rot[1] > PI) ? TWO_PI : ((rot[1] < -PI) ? -TWO_PI : 0.0f);
-        spawned = effect_w29_b_spawn_spell(0x47, pos, rot, spell->kind, spell->flags);
+        spawned = effect_w29_b_spawn_spell(0x47, pos, rot, spell->attack, spell->flags);
         spawned->meta = spell->meta;
     }
 }

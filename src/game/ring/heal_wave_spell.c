@@ -43,9 +43,9 @@ void HealWaveSpell_Update(Spell *spell) {
     }
 
     if (spell->timer == 0x3C) {
-        player_add_hp(Spell_CalcHealPower(game_work_state.elem_power,
-                              SPELL_AS(spell, SpellElemPower)->elem_power) *
-                      32 / 10);
+        player_add_hp(
+                Spell_CalcHealPower(game_work_state.elem_power, spell->attack->elements.power) *
+                32 / 10);
     }
 }
 
@@ -63,19 +63,17 @@ void HealWaveSpell_SpawnSprites(void) {
     scale = effect_scale_one_vec4;
     color = D_00355D10;
     for (i = 0; i < 32; i++) {
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_08 = 60;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_0C = 20;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_08 = 60;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_0C = 20;
         scale.vec[0] = (f32)((rand() & 0xFFFF) * (1.0f / 65536.0f)) * 0.75 + 0.25;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_14 = 0;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_18 = 0;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->unk_10 =
-                scale.vec[0] * 20.0f;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_14 = 0;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_18 = 0;
+        PARTICLE_SPAWN_PARAMS(sprite).unk_10 = scale.vec[0] * 20.0f;
         pos[0] = (rand() % 640 + 1728) * 16;
         pos[1] = (rand() % 32 + 2272) * 16;
         pos[2] = 16777200.0f;
         effect_particle_extra.unk_00 = 0.25f;
-        PARTICLE_PARAMS_AS(&effect_particle_params, ParticleParamsSprite)->tex0 =
-                0x6007C8059D30B140ULL;
+        PARTICLE_SPAWN_PARAMS(sprite).tex0 = 0x6007C8059D30B140ULL;
         effect_particle_extra.unk_08 = 0.499999f;
         effect_particle_extra.unk_0C = 0.999999f;
         pos[3] = 0.0f;

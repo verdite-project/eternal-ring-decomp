@@ -12,7 +12,7 @@ void Script_SwingBone(ScriptCmd *cmd) {
     ScriptWorkBoneSwing *work = SCRIPT_CMD_WORK(cmd, ScriptWorkBoneSwing);
     ModelInstance *entity =
             script_get_target_entity(cmd->args[0].value.as_s32, cmd->args[1].value.as_s32);
-    s32 bone = func_00114450((s32)entity, cmd->args[2].value.as_s32);
+    s32 bone = Model_FindPartBone(entity, cmd->args[2].value.as_s32);
     f32 delta;
 
     entity->bones[bone].skip_anim = 1;

@@ -8,7 +8,7 @@ s32 Sound_ScaleSeVolume(s32 volume) {
 
     is_full = (volume == 0x80);
     scaled = (volume * game_work_state.volume[1]) / 32;
-    if (game_work_state.unk_26C != 0 && !is_full) {
+    if (game_work_state.ring_menu_open_timer != 0 && !is_full) {
         scaled /= 2;
     }
 

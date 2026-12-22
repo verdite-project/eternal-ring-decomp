@@ -16,7 +16,7 @@ s32 collision_w47_h_all_parts_clear(ActorCtrl *ctrl) {
     node = node->child;
     while (node->sibling != NULL) {
         if (entity_w41_b_has_entity_id(node, 0xF) != 0) {
-            if ((node->flags & 0x80) == 0) {
+            if ((node->motion.fields.flags & 0x80) == 0) {
                 return 0;
             }
 

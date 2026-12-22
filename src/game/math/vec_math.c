@@ -91,13 +91,13 @@ void Vu0_ProjectWorldToScreen(void *point, void *screen) {
     Vu0_ProjectToScreen(screen, point);
 }
 
-s32 Actor_SelectBestSlot(ModelInstance *actor) {
+s32 Spell_FindStrongestElement(Spell *spell) {
     s16 *scores;
     s32 best_idx;
     s32 i;
     s32 best_score;
 
-    scores = MODEL_SCORES(actor);
+    scores = spell->attack->elements.power;
     best_idx = 0;
     best_score = scores[0];
     for (i = 1; i < 7; i++) {

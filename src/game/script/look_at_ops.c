@@ -12,7 +12,7 @@ void ScriptOp_AdvanceEntityAnim(ScriptCmd *cmd) {
     ModelAnim_StepActiveClip(entity);
     frames = ints->args[2].value;
     if (frames == -1) {
-        while (tex_ops_c_is_anim_finished(entity) == 0) {
+        while (ModelAnim_IsClipFinished(entity) == 0) {
             ModelAnim_StepActiveClip(entity);
         }
     } else {
@@ -46,9 +46,9 @@ void ScriptOp_SetLookAtTarget(ScriptCmd *cmd) {
 }
 
 void ScriptOp_ShowItemModel(ScriptCmd *cmd) {
-    player_render_work.unk_F8 = &stage_item_model_slots[cmd->args[0].value.as_s32];
-    player_render_work.unk_160 = cmd->args[0].value.as_u8;
-    player_render_work.unk_161 = 0xFF;
+    player_render_work.interaction_target = &stage_item_model_slots[cmd->args[0].value.as_s32];
+    player_render_work.pickup_index = cmd->args[0].value.as_u8;
+    player_render_work.pickup_source = 0xFF;
     game_work_state.clock_pause_b = 1;
     game_work_state.cam_anchor_flag_b = 2;
     cmd->opcode = 0;

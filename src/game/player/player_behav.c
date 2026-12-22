@@ -5,7 +5,9 @@
 #include "game/math.h"
 #include "game/player.h"
 
-s32 player_behav_check_owner_hit(ActorCtrl *ctrl, PlayerBehavHitInfo *hit) {
+s32 player_behav_check_owner_hit(ActorCtrl *ctrl, Spell *hit, SpellHitInfo *hit_info) {
+    (void)hit_info;
+
     return hit->owner != ctrl->parent;
 }
 

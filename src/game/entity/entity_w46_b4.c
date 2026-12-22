@@ -5,7 +5,7 @@
 #include "game/entity.h"
 
 void entity_w46_b_on_hit_reset_hp(ActorCtrl *ctrl, ModelInstance *actor) {
-    ctrl->flags = 0;
+    ctrl->motion.fields.flags = 0;
     ctrl->health = actor->data->init_hp;
     entity_act_e_dispatch_actor_action(ctrl);
 }

@@ -8,7 +8,7 @@
 extern s32 map_w39_g_idle_step(ActorCtrl *ctrl, void *actor);
 
 void enemy_leap_slam(ActorCtrl *ctrl) {
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     switch (ctrl->step_state) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 4.0f);
@@ -29,7 +29,7 @@ void enemy_leap_slam(ActorCtrl *ctrl) {
         break;
     case 2:
         if (entity_motion_op_b890(ctrl, 0x12, ctrl->step_timer, 0x1E, 0, 0.2f) != 0) {
-            ctrl->flags &= ~8;
+            ctrl->motion.fields.flags &= ~8;
             entity_w31_d_queue_step_handler(ctrl, ACTOR_VALUE_STEP(map_w39_g_idle_step));
         }
 

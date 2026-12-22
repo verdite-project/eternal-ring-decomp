@@ -10,8 +10,6 @@
 #include "game/enemy.h"
 #include "game/entity.h"
 
-extern s32 func_0012C208(void *slot, s32 mode);
-
 void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {
     f32 unused[4];
     f32 hit_start[4];
@@ -63,7 +61,7 @@ void collision_w47_h_flyer_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             Collision_TestSegmentCylinder(hit_start, hit_end, hit_dir, player_render_work.radius,
                     player_render_work.height, speed);
             if (COLLISION_W47_H_COLLISION->hit != 0) {
-                func_0012C208(ctrl, 0);
+                Actor_AttackPlayer(ctrl, 0);
                 ACTOR_WORK(ctrl, ActorWorkAim)->hit_flag = 1;
             }
         }

@@ -5,11 +5,7 @@
 #include "actor.h"
 #include "game/item.h"
 #include "game/entity.h"
-
-// match: caller passes s32 spell kind in $a0 while definition reads f32 *pos
-extern void effect_w29_b_init_actor_target(s32 kind, void *buf, ActorCtrl *actor_slot);
-// match: caller passes s32 spell kind in $a0 while definition reads f32 *pos
-extern void effect_w29_b_init_player_target(s32 kind, void *buf);
+#include "game/effect.h"
 
 s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power_scale) {
     s32 spell_faction;
@@ -19,17 +15,17 @@ s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power
     is_player_cast = 0;
     spell_faction = (spell->flags & 0x300) >> 8;
     if (spell_faction == 1) {
-        effect_w29_b_init_player_target(spell->kind, &spell_damage_attacker_buf);
+        effect_w29_b_init_player_target(spell->attack, &spell_damage_attacker_buf);
         is_player_cast = 1;
     } else if (spell_faction == 2) {
-        effect_w29_b_init_actor_target(spell->kind, &spell_damage_attacker_buf, actor_slot);
+        effect_w29_b_init_actor_target(spell->attack, &spell_damage_attacker_buf, actor_slot);
     }
 
-    effect_w29_b_init_actor_target(spell->kind, &spell_damage_target_buf, actor_slot);
+    effect_w29_b_init_actor_target(spell->attack, &spell_damage_target_buf, actor_slot);
     Damage_CalcAgainstActor();
     damage = (s32)((f32)craft_preview_result.damage * power_scale);
     actor_slot->hit_damage += damage;
-    entity_w43_j_dispatch_event(actor_slot, craft_preview_result.event_flags);
+    Actor_DispatchStatusEffects(actor_slot, craft_preview_result.event_flags);
     if (is_player_cast != 0) {
         actor_slot->player_damage += damage;
     }
@@ -37,21 +33,21 @@ s32 menu_spell_apply_actor_damage(Spell *spell, ActorCtrl *actor_slot, f32 power
     return (u32)damage > 0;
 }
 
-s32 menu_spell_apply_player_damage(Spell *spell, s32 kind, f32 power_scale) {
+s32 menu_spell_apply_player_damage(Spell *spell, ActorCtrl *attacker, f32 power_scale) {
     s32 spell_faction;
     s32 damage;
 
     spell_faction = (spell->flags & 0x300) >> 8;
     if (spell_faction == 1) {
-        effect_w29_b_init_player_target(spell->kind, &spell_damage_attacker_buf);
+        effect_w29_b_init_player_target(spell->attack, &spell_damage_attacker_buf);
     } else if (spell_faction == 2) {
-        effect_w29_b_init_actor_target(spell->kind, &spell_damage_attacker_buf, (ActorCtrl *)kind);
+        effect_w29_b_init_actor_target(spell->attack, &spell_damage_attacker_buf, attacker);
     }
 
-    effect_w29_b_init_player_target(spell->kind, &spell_damage_target_buf);
+    effect_w29_b_init_player_target(spell->attack, &spell_damage_target_buf);
     Damage_CalcAgainstPlayer();
     damage = (s32)((f32)craft_preview_result.damage * power_scale);
-    game_work_state.unk_20E += damage;
+    game_work_state.pending_damage += damage;
 
     return (u32)damage > 0;
 }

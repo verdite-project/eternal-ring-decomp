@@ -16,7 +16,7 @@ void map_beholder_spawn_beam(ActorCtrl *ctrl, ModelInstance *actor, s32 play_sfx
     entity_w31_a_bone_offset_to_world_neg(offset, actor, 2, D_0032FF80);
     Vector_Add(offset, offset, actor->bones[2].mat[3]);
     Matrix_ToEulerZYX(rot, actor->bones[2].mat);
-    if ((func_0012C360(ctrl, 0x93, 0, offset, rot) != NULL) && (play_sfx != 0)) {
+    if ((Actor_SpawnSpell(ctrl, 0x93, 0, offset, rot) != NULL) && (play_sfx != 0)) {
         Actor_PlaySfx(ctrl, 2);
     }
 }

@@ -1,6 +1,5 @@
 /* Collision entity part idle behavior (0x0013D688 - 0x0013D7A3). */
 #include "common.h"
-#include "collision/collision_w47_i.h"
 #include "game/entity.h"
 #include "actor.h"
 #include "game/collision.h"

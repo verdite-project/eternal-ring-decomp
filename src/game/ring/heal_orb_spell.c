@@ -35,7 +35,7 @@ void HealOrbSpell_Sparkle(Spell *spell) {
     }
 
     Vector_Copy(effect_last_spawn_pos, spell->pos);
-    hit = func_0017C738(spell, 4, 0.0f);
+    hit = Spell_CheckHits(spell, 4, 0.0f);
     if (hit != 0 && (hit & 0x201)) {
         sound_ops_a_play_se_3d(0x207, 0x48006C, spell->pos, 2560.0f);
     }

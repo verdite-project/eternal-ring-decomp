@@ -10,7 +10,7 @@ void map_zone_b_action_swoop_b(ActorCtrl *ctrl, ModelInstance *actor) {
     s32 step_state;
 
     step_state = ctrl->step_state;
-    ctrl->flags |= 8;
+    ctrl->motion.fields.flags |= 8;
     switch (step_state) {
     case 0:
         entity_w31_d_turn_toward_target(ctrl, 4.0f);
@@ -42,7 +42,7 @@ void map_zone_b_action_swoop_b(ActorCtrl *ctrl, ModelInstance *actor) {
         entity_w31_d_turn_toward_target(ctrl, 50.0f);
         entity_w31_d_scale_velocity_and_move(ctrl, 0.97f);
         if (entity_motion_op_b890(ctrl, 0xA, ctrl->step_timer, 0x3C, 0, 0.15f) != 0) {
-            ctrl->flags &= ~8;
+            ctrl->motion.fields.flags &= ~8;
             entity_w31_d_queue_step_handler(ctrl, Swooper_Lunge);
         }
 

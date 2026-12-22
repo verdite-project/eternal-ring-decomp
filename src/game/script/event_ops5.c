@@ -7,7 +7,7 @@ void script_op_wait_entity_done(ScriptCmd *cmd) {
             script_get_target_entity(cmd->args[0].value.as_s32, cmd->args[1].value.as_s32);
 
     ModelAnim_StepActiveClip(entity);
-    if (tex_ops_c_is_anim_finished(entity) != 0) {
+    if (ModelAnim_IsClipFinished(entity) != 0) {
         cmd->opcode = 0;
     }
 }

@@ -3,12 +3,7 @@
 #include "sdk/sifrpc.h"
 #include <libcdvd_internal.h>
 
-extern int ncmd_prechk(int cmd);
-
-extern volatile int D_003513E0;
 extern int D_01B77080[];
-extern sceSifRpcClientData D_01B77300;
-extern int D_01B777C0;
 
 int sceCdNcmdDiskReady(void) {
     if (ncmd_prechk(2) == 0) {

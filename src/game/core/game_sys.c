@@ -1,6 +1,7 @@
 /* Stage model scroll phase updates and alternate pass rendering. */
 #include "common.h"
-#include "core/game_sys.h"
+#include "game/math.h"
+#include "sdk/libgraph.h"
 #include "actor.h"
 #include "game/core.h"
 #include "game/gfx.h"

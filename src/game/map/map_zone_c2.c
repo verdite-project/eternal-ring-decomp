@@ -43,8 +43,7 @@ void map_zone_c_beam_attack(ActorCtrl *ctrl, ModelInstance *actor) {
             entity_w31_d_queue_step_handler(ctrl, effect_beam_recover);
         } else if (ctrl->step_timer >= 2) {
             ctrl->step_timer = 0;
-            entity_w30_e_spawn_aimed_spell_at_offset(
-                    ctrl, 0xA7, 0, ctrl->actor->bones[9].mat[3], 0.0f, 0.0f);
+            Actor_SpawnSpellAtTargetOffset(ctrl, 0xA7, 0, ctrl->actor->bones[9].mat[3], 0.0f, 0.0f);
         }
 
         break;

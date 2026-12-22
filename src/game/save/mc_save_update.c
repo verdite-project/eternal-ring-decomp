@@ -6,7 +6,6 @@
 #include "game/item.h"
 #include "game/input.h"
 #include "sdk/libmc.h"
-#include "include_asm.h"
 
 s32 McSave_UpdateScreen(void) {
     s32 result = 0;
@@ -165,12 +164,12 @@ s32 McSave_CheckDirectory(void) {
                     result = 1000;
                     break;
                 case -2:
-                    if (mc_save_work.card_type == 2) {
+                    if (mc_save_work.card_type == MC_CARD_TYPE_PS2) {
                         result = 3;
-                        mc_save_work.slot_has_data[mc_save_work.port] = 1;
+                        mc_save_work.ps2_card_present[mc_save_work.port] = 1;
                     } else {
                         result = 2000;
-                        mc_save_work.slot_has_data[mc_save_work.port] = 0;
+                        mc_save_work.ps2_card_present[mc_save_work.port] = 0;
                     }
 
                     break;
@@ -191,4 +190,114 @@ s32 McSave_CheckDirectory(void) {
     return result;
 }
 
-INCLUDE_ASM(McSave_WatchPorts);
+s32 McSave_WatchPorts(void) {
+    s32 card_detected = 0;
+
+    if (mc_save_work.current_op == 0) {
+        if (mc_save_work.mc_state == 0 && McSave_RequestCardInfo() == 0) {
+            mc_save_work.sync_done = 0;
+            mc_save_work.mc_state = 1;
+        }
+
+        if (mc_save_work.mc_state == 1 && mc_save_work.sync_done != 0) {
+            switch (mc_save_work.sync_result) {
+            case 0:
+                mc_save_work.mc_state = 0;
+                mc_save_work.sync_done = 0;
+                mc_save_work.info_checked = 0;
+                mc_save_work.current_op = 1;
+                if (mc_save_work.card_type == MC_CARD_TYPE_PS2) {
+                    mc_save_work.ps2_card_present[mc_save_work.port] = 1;
+                    card_detected = 1;
+                } else {
+                    if (mc_save_work.port == 0) {
+                        mc_save_work.ps2_card_present[0] = 0;
+                        mc_save_work.save_space_kb[0] = 0;
+                    } else {
+                        mc_save_work.ps2_card_present[1] = 0;
+                        mc_save_work.save_space_kb[1] = 0;
+                    }
+
+                    card_detected = 0;
+                }
+
+                break;
+            case -2:
+                mc_save_work.mc_state = 0;
+                mc_save_work.sync_done = 0;
+                mc_save_work.info_checked = 0;
+                mc_save_work.current_op = 1;
+                if (mc_save_work.card_type == MC_CARD_TYPE_PS2) {
+                    mc_save_work.ps2_card_present[mc_save_work.port] = 1;
+                    card_detected = 1;
+                } else {
+                    card_detected = 0;
+                    mc_save_work.ps2_card_present[mc_save_work.port] = 0;
+                }
+
+                break;
+            default:
+                mc_save_work.current_op = 1;
+                mc_save_work.mc_state = 0;
+                mc_save_work.sync_done = 0;
+                mc_save_work.info_checked = 0;
+                if (mc_save_work.port == 0) {
+                    mc_save_work.ps2_card_present[0] = 0;
+                    mc_save_work.save_space_kb[0] = 0;
+                } else {
+                    mc_save_work.ps2_card_present[1] = 0;
+                    mc_save_work.save_space_kb[1] = 0;
+                }
+
+                card_detected = 0;
+                break;
+            }
+        }
+    } else if (mc_save_work.current_op == 1) {
+        if (mc_save_work.card_type == MC_CARD_TYPE_PS2 &&
+                mc_save_work.ps2_card_present[mc_save_work.port] != 0) {
+            s32 status = McSave_CheckDirectory();
+
+            if (status != 1) {
+                if (status == 2) {
+                    mc_save_work.mc_state = 0;
+                    mc_save_work.sync_done = 0;
+                    mc_save_work.info_checked = 0;
+                    mc_save_work.save_space_kb[mc_save_work.port] =
+                            mc_save_work.free_blocks + mc_save_work.file_count * MC_SAVE_SLOT_KB;
+                    mc_save_work.current_op = 0;
+                    mc_save_work.port = mc_save_work.port == 0;
+                } else {
+                    mc_save_work.mc_state = 0;
+                    mc_save_work.sync_done = 0;
+                    mc_save_work.info_checked = 0;
+                    mc_save_work.save_space_kb[mc_save_work.port] = 8000;
+                    mc_save_work.current_op = 0;
+                    mc_save_work.port = mc_save_work.port == 0;
+                }
+
+                mc_save_work.op_seq++;
+            }
+        } else {
+            mc_save_work.mc_state = 0;
+            mc_save_work.sync_done = 0;
+            mc_save_work.info_checked = 0;
+            mc_save_work.save_space_kb[mc_save_work.port] = 0;
+            mc_save_work.ps2_card_present[mc_save_work.port] = 0;
+            mc_save_work.current_op = 0;
+            mc_save_work.port = mc_save_work.port == 0;
+            mc_save_work.op_seq++;
+        }
+    }
+
+    if (sceMcSync(1, &mc_save_work.sync_cmd, &mc_save_work.sync_result) == 1) {
+        mc_save_work.sync_done = mc_save_work.sync_cmd;
+    }
+
+    return card_detected;
+}
+
+s32 McSave_RequestCardInfo(void) {
+    return sceMcGetInfo(mc_save_work.port, mc_save_work.slot, &mc_save_work.card_type,
+            &mc_save_work.free_blocks, &mc_save_work.card_format);
+}

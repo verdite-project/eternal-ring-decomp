@@ -9,12 +9,12 @@ f32 entity_w46_b_turn_bone_aim(ActorCtrl *ctrl, f32 turn_rate) {
     f32 angle;
 
     actor = ctrl->actor;
-    if (ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action == NULL) {
+    if (ACTOR_WORK(ctrl, ActorWorkLinked)->link.target_pos == NULL) {
         return 99999.0f;
     }
 
     angle = entity_w31_a_calc_bone_aim_yaw_wrapped(
-                    actor, 0, ACTOR_WORK(ctrl, ActorWorkLinked)->sub_action) +
+                    actor, 0, ACTOR_WORK(ctrl, ActorWorkLinked)->link.target_pos) +
             TWO_PI;
     angle = (angle - (f32)(s32)(angle / TWO_PI) * TWO_PI) - PI;
 

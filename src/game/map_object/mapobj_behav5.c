@@ -29,7 +29,7 @@ void mapobj_drake_emit_breath(ActorCtrl *ctrl, ModelInstance *actor) {
 }
 
 s32 mapobj_leap_move_step(ActorCtrl *ctrl, ModelInstance *actor, MapObjBehavMoveCfg *move_cfg) {
-    ctrl->reset_flag = 0;
+    ctrl->motion.fields.reset_flag = 0;
     switch (ctrl->step_state) {
     case 0:
         ACTOR_WORK(ctrl, ActorWorkAim)->aim_pos[0] = actor->pos[0];
@@ -71,6 +71,9 @@ s32 mapobj_leap_move_step(ActorCtrl *ctrl, ModelInstance *actor, MapObjBehavMove
     }
 }
 
-s32 mapobj_behav_get_default_mode(void) {
-    return 2;
+s32 MapObject_BlockWeaponDamage(ActorCtrl *ctrl, ModelDamageInfo *damage) {
+    (void)ctrl;
+    (void)damage;
+
+    return WEAPON_HIT_NO_DAMAGE;
 }

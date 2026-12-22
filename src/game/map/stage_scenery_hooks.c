@@ -9,7 +9,7 @@ void func_00126520(void) {
     ModelInstance *actor;
     s32 i;
 
-    if (active_actor_slots[0].flags & 0x80) {
+    if (active_actor_slots[0].motion.fields.flags & 0x80) {
         stage_world_flags[0x43] = 1;
     }
 
@@ -45,13 +45,13 @@ void func_00126520(void) {
         break;
     }
 
-    gs_vram_shift_down(0x3240, 0x80, 0x80, 0x13, 1);
+    GsVram_ShiftDown(0x3240, 0x80, 0x80, 0x13, 1);
     actor = &stage_actor_model_slots[3];
     for (i = 0; i < actor->part_count; i++) {
-        actor->bones[i].unk_79 = 1;
+        actor->bones[i].environment_mapped = 1;
     }
 
-    gs_vram_shift_down(0x2040, 0x40, 0x40, 0, 1);
+    GsVram_ShiftDown(0x2040, 0x40, 0x40, 0, 1);
     for (i = 0; i < 4; i++) {
         stage_model_slots[0x16 + i].flags |= 1;
         stage_model_slots[0x16 + i].flags2 |= 4;
@@ -76,7 +76,7 @@ void Stage_BobFloatingModels(void) {
     func_001152D8(slot, slot->omd_packet_end, 0x80, 0.03f);
     func_00115408(slot, slot->omd_packet_end, 0.8f, 0x50);
     if (stage_world_flags[0xAE] == 1) {
-        gs_vram_shift_down(0x3240, 0x80, 0x80, 0x13, 1);
+        GsVram_ShiftDown(0x3240, 0x80, 0x80, 0x13, 1);
     }
 }
 
@@ -86,7 +86,7 @@ void Stage_CenterModelsOnCamera(void) {
     stage_model_slots[1].rot[1] += 0.001f;
     stage_model_slots[0].pos[0] = game_camera.pos[0] + 1.0f;
     stage_model_slots[0].pos[2] = game_camera.pos[2];
-    gs_vram_shift_down(0x3240, 0x80, 0x80, 0x13, 1);
+    GsVram_ShiftDown(0x3240, 0x80, 0x80, 0x13, 1);
     if (game_camera.pos[2] < 8800.0f) {
         stage_model_slots[0].flags &= ~3;
         stage_model_slots[1].flags &= ~3;

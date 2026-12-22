@@ -8,7 +8,7 @@
 #include "game/entity.h"
 
 void map_w31_c_recover_push(ActorCtrl *ctrl) {
-    ctrl->flags &= ~8;
+    ctrl->motion.fields.flags &= ~8;
     if (effect_push_step_primary(ctrl, 3) != 0) {
         entity_w31_d_queue_step_handler(ctrl, Swooper_Lunge);
     }

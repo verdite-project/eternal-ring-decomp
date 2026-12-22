@@ -1,6 +1,6 @@
 /* MPEG video decoder wrapper and libmpeg callbacks (videoDecCreate..videoDecTimeStamp). */
 #include "gfx/movie.h"
-#include "game/input.h"
+#include "sdk/eekernel.h"
 #include "sdk/eeregs.h"
 #include <libkernl_internal.h>
 #include "sdk/stdio.h"
@@ -173,12 +173,17 @@ int MovieVideo_DecodeAll(MovieVideoDecoder *decoder) {
 int Movie_OnMpegError(sceMpeg *mpeg, void *callback_data, void *user_data) {
     MovieErrorCallbackData *error = callback_data;
 
+    (void)mpeg;
+    (void)user_data;
     scePrintf("%s\n", error->err_message);
 
     return 1;
 }
 
 int Movie_OnMpegNoData(sceMpeg *mpeg, void *callback_data, void *user_data) {
+    (void)mpeg;
+    (void)callback_data;
+    (void)user_data;
     Movie_PumpAudio();
     Movie_Yield();
     MovieStream_AddDma(&movie_decoder.stream);
@@ -187,18 +192,27 @@ int Movie_OnMpegNoData(sceMpeg *mpeg, void *callback_data, void *user_data) {
 }
 
 int Movie_OnMpegStopDma(sceMpeg *mpeg, void *callback_data, void *user_data) {
+    (void)mpeg;
+    (void)callback_data;
+    (void)user_data;
     MovieStream_StopDma(&movie_decoder.stream);
 
     return 1;
 }
 
 int Movie_OnMpegRestartDma(sceMpeg *mpeg, void *callback_data, void *user_data) {
+    (void)mpeg;
+    (void)callback_data;
+    (void)user_data;
     MovieStream_RestartDma(&movie_decoder.stream);
 
     return 1;
 }
 
 int Movie_OnMpegBackground(sceMpeg *mpeg, void *callback_data, void *user_data) {
+    (void)mpeg;
+    (void)callback_data;
+    (void)user_data;
     Pad_Update();
     Movie_PumpAudio();
 
@@ -208,6 +222,8 @@ int Movie_OnMpegBackground(sceMpeg *mpeg, void *callback_data, void *user_data) 
 int Movie_OnMpegTimeStamp(sceMpeg *mpeg, MovieStampCallbackData *callback_data, void *user_data) {
     MovieTimeStamp stamp;
 
+    (void)mpeg;
+    (void)user_data;
     MovieStream_GetStamp(&movie_decoder.stream, &stamp);
     callback_data->pts = stamp.pts;
     callback_data->dts = stamp.dts;

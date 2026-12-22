@@ -6,11 +6,6 @@
 #include "actor.h"
 
 typedef struct {
-    u8 pad_00[0x0C]; /* 0x00 */
-    u32 flags; /* 0x0C */
-} EntityActEHitInfo;
-
-typedef struct {
     s32 field_id; /* 0x00 */
     s32 *target; /* 0x04 */
     s32 step; /* 0x08 */
@@ -40,5 +35,4 @@ extern f32 D_0035C494;
 extern f32 D_0035C498;
 
 extern void debug_tune_f32_default(EntityActETuneField *entries, s32 count);
-s32 entity_act_e_debug_enter_menu(ActorCtrl *ctrl, EntityActEHitInfo *hit);
 #endif

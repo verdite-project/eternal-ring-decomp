@@ -17,7 +17,7 @@ s32 CdArchive_ReadEntry(s32 entry_index, void *dst_buf, s32 sector_count, s32 sy
         cd_archive_state.last_completed = 0;
         cd_archive_state.read_buf = dst_buf;
         FlushCache(0);
-        while (sceCdRead(cd_archive_state.base_lsn + cd_archive_entries[entry_index].offset + 0x10,
+        while (sceCdRead(cd_archive_state.file.lsn + cd_archive_entries[entry_index].offset + 0x10,
                        cd_archive_entries[entry_index].sectors, dst_buf,
                        &cd_archive_state.read_mode) == 0) {
         }

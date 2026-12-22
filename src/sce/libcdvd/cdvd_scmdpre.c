@@ -6,15 +6,13 @@
 #include <libcdvd_internal.h>
 
 extern int D_003513D4;
-extern int D_00351404;
-extern int sceCdAppThreadId;
 extern struct ThreadParam sceCdAppThreadStat;
 
 int scmd_prechk(int cmd) {
     int w;
 
     cmd_sem_init();
-    if (_sceCd_scmd_semid != PollSema(*(volatile int *)&_sceCd_scmd_semid)) {
+    if (_sceCd_scmd_semid != PollSema(_sceCd_scmd_semid)) {
         if (*(volatile int *)&SCE_CD_debug > 0) {
             printf("Scmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, D_003513D4);
         }
@@ -25,7 +23,7 @@ int scmd_prechk(int cmd) {
     D_003513D4 = cmd;
     ReferThreadStatus(sceCdAppThreadId, &sceCdAppThreadStat);
     if (sceCdSyncS(1) != 0) {
-        SignalSema(*(volatile int *)&_sceCd_scmd_semid);
+        SignalSema(_sceCd_scmd_semid);
 
         return 0;
     }

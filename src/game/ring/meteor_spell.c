@@ -24,7 +24,7 @@ void func_001B3B08(Spell *spell) {
     color = D_003560D0;
     Vector_Copy(effect_last_spawn_pos, spell->pos);
     ui_panel_d_advance_pos(spell);
-    func_0017C738(spell, 2, 1.0f);
+    Spell_CheckHits(spell, 2, 1.0f);
     effect_particle_params.life = 1;
     effect_particle_params.fade = 0;
     effect_particle_params.ctrl = 0;
