@@ -28,6 +28,9 @@ cd "$ROOT"
 PYTHON="${PYTHON:-python3}"
 VENV="${VENV:-${ER_VENV:-.venv}}"
 CC_DIR="${ER_CC_DIR:-$ROOT/tools/cc}"
+# build.sh passes ER_CC_DIR relative to the checkout; configure --prefix and the
+# steps run from inside $CCSRC need it absolute.
+[[ "$CC_DIR" == /* ]] || CC_DIR="$ROOT/$CC_DIR"
 CCSRC="$CC_DIR/src"
 # binutils' autoconf trees and LD_PRELOAD (tools/period_env.sh) both break on
 # paths with spaces.
